@@ -1,0 +1,126 @@
+// Prisma schema · 趣味测试站积分系统（青铜版）
+// 使用 SQLite 作为本地/生产数据库，文件位于 ./data/quiz.db
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ========== 用户表 ==========
+model User {
+  id                Int      @id @default(autoincrement())
+  email             String   @unique
+  passwordHash      String   @map("password_hash")
+  points            Int      @default(0)
+  role              String   @default("user") // user / admin
+  invitedById       Int?     @map("invited_by")
+  deviceFingerprint String?  @map("device_fingerprint")
+  ip                String?
+  dailyInviteCount  Int      @default(0) @map("daily_invite_count")
+  lastInviteDate    String?  @map("last_invite_date") // YYYY-MM-DD
+  lastSigninDate    String?  @map("last_signin_date") // YYYY-MM-DD
+  dailyShareCount   Int      @default(0) @map("daily_share_count")
+  lastShareDate     String?  @map("last_share_date") // YYYY-MM-DD
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  pointsLogs       PointsLog[]
+  orders           Order[]
+  invitationsMade  Invitation[] @relation("Inviter")
+  invitationsFrom  Invitation[] @relation("Invitee")
+  testCompletions  TestCompletion[]
+
+  @@map("users")
+}
+
+// ========== 积分流水表 ==========
+model PointsLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  type      String   // register / invite / signin / share / consume / recharge / admin_adjust
+  delta     Int
+  balance   Int
+  meta      String?  // JSON 字符串，存储 testId、orderId 等额外信息
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("points_log")
+}
+
+// ========== 充值订单表 ==========
+model Order {
+  id           String   @id // 订单号，前缀 ORD + 时间戳 + 随机
+  userId       Int      @map("user_id")
+  amount       Int      // 金额（分）
+  points       Int      // 对应的积分
+  status       String   @default("pending") // pending / claimed / approved / rejected / cancelled
+  payEvidence  String?  @map("pay_evidence") // 用户上报的付款订单号末4位或备注
+  payMethod    String?  @map("pay_method")   // wechat / alipay
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@map("orders")
+}
+
+// ========== 邀请关系表 ==========
+model Invitation {
+  id         Int      @id @default(autoincrement())
+  inviterId  Int      @map("inviter_id")
+  inviteeId  Int      @unique @map("invitee_id") // 一个被邀请人只能有一个邀请人
+  status     String   @default("approved") // approved / pending_review / rejected
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  inviter User @relation("Inviter", fields: [inviterId], references: [id])
+  invitee User @relation("Invitee", fields: [inviteeId], references: [id])
+
+  @@index([inviterId])
+  @@map("invitations")
+}
+
+// ========== 测试完成记录（识别首次免费） ==========
+model TestCompletion {
+  id                Int      @id @default(autoincrement())
+  userId            Int      @map("user_id")
+  testId            String   @map("test_id")
+  firstCompletedAt  DateTime @default(now()) @map("first_completed_at")
+  unlockedPermanent Boolean  @default(false) @map("unlocked_permanent") // v1 老用户迁移的永久解锁标记
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, testId])
+  @@map("test_completions")
+}
+
+// ========== 审计日志 ==========
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  actorId   Int?     @map("actor_id") // 操作人用户ID（管理员或本人）
+  action    String   // register / recharge_approved / admin_adjust_points / order_rejected ...
+  target    String?  // 被操作对象标识
+  detail    String?  // JSON 详情
+  ip        String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([action, createdAt])
+  @@map("audit_log")
+}
+
+// ========== 风控告警 ==========
+model RiskAlert {
+  id        Int      @id @default(autoincrement())
+  userId    Int?     @map("user_id")
+  type      String   // daily_points_spike / same_ip_invite / fingerprint_collision
+  detail    String?
+  resolved  Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("risk_alerts")
+}

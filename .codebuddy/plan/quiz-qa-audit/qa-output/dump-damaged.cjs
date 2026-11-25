@@ -1,0 +1,23 @@
+// 读取当前损坏行并写入 utf8 文件
+const fs = require('fs');
+const path = require('path');
+const dataPath = path.join(__dirname, '..', '..', '..', '..', 'js', 'data.js');
+const lines = fs.readFileSync(dataPath, 'utf8').split('\n');
+const out = [];
+out.push('=== L1093 (extrovert) ===');
+out.push('LENGTH: ' + lines[1092].length);
+out.push(lines[1092]);
+out.push('');
+out.push('=== L1094 (introvert) ===');
+out.push('LENGTH: ' + lines[1093].length);
+out.push(lines[1093]);
+out.push('');
+out.push('=== L1095 ===');
+out.push('LENGTH: ' + lines[1094].length);
+out.push(lines[1094]);
+out.push('');
+out.push('=== L1096 ===');
+out.push('LENGTH: ' + lines[1095].length);
+out.push(lines[1095]);
+fs.writeFileSync(path.join(__dirname, 'damaged-lines.txt'), out.join('\n'), 'utf8');
+console.log('written');

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>趣味心理测试站 - 发现更真实的自己</title>
+  <!-- API 基础地址：仅本地开发自动指向 3001，生产环境（非 localhost/127.0.0.1）走同源 /api，无需手动删除 -->
+  <script>
+    (function () {
+      var h = location.hostname;
+      if (h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0') {
+        var m = document.createElement('meta');
+        m.setAttribute('name', 'api-base');
+        m.setAttribute('content', 'http://localhost:3001');
+        document.head.appendChild(m);
+      }
+    })();
+  </script>
+  <meta name="description" content="精选热门趣味心理测试，涵盖性格、爱情、职业、情绪等多种类型。免费在线测试，发现更真实的自己！">
+  <meta name="keywords" content="心理测试,性格测试,爱情测试,MBTI,趣味测试,心理测评,性格分析,在线测试">
+  <link rel="canonical" href="https://fun.yaoxing.store/">
+  <!-- Open Graph -->
+  <meta property="og:title" content="趣味心理测试站 - 发现更真实的自己">
+  <meta property="og:description" content="精选热门趣味心理测试，涵盖性格、爱情、职业、情绪等多种类型。快来探索你的内心世界！">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fun.yaoxing.store/">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gradient-to-br from-purple-50 via-pink-50 to-indigo-50 min-h-screen">
+  <!-- 顶部导航 -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg shadow-sm border-b border-purple-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3 cursor-pointer" id="nav-logo">
+          <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center shadow-lg">
+            <i class="fas fa-brain text-white text-lg"></i>
+          </div>
+          <span class="text-xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">趣味心理测试站</span>
+        </div>
+        <div class="hidden md:flex items-center gap-6">
+          <a href="#" class="nav-link active" data-category="all">全部测试</a>
+          <a href="#" class="nav-link" data-category="personality">性格测试</a>
+          <a href="#" class="nav-link" data-category="love">爱情测试</a>
+          <a href="#" class="nav-link" data-category="career">职业测试</a>
+          <a href="#" class="nav-link" data-category="fun">趣味测试</a>
+          <a href="#" class="nav-link" data-category="emotion">情绪测试</a>
+          <!-- 积分徽章占位（由 userCenter.js 动态渲染） -->
+          <div id="points-badge-slot"></div>
+        </div>
+        <div class="md:hidden flex items-center gap-2">
+          <!-- 移动端积分徽章占位 -->
+          <div id="points-badge-slot-mobile"></div>
+          <button id="mobile-menu-btn" class="text-gray-600 hover:text-purple-600 transition">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- 移动端菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-purple-100 pb-4">
+      <div class="flex flex-wrap gap-2 px-4 pt-3">
+        <a href="#" class="mobile-nav-link active" data-category="all">全部</a>
+        <a href="#" class="mobile-nav-link" data-category="personality">性格</a>
+        <a href="#" class="mobile-nav-link" data-category="love">爱情</a>
+        <a href="#" class="mobile-nav-link" data-category="career">职业</a>
+        <a href="#" class="mobile-nav-link" data-category="fun">趣味</a>
+        <a href="#" class="mobile-nav-link" data-category="emotion">情绪</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero 区域 -->
+  <section class="pt-24 pb-12 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="hero-banner rounded-3xl overflow-hidden relative p-8 md:p-12 lg:p-16">
+        <div class="relative z-10 max-w-2xl">
+          <h1 class="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
+            探索内心世界<br>
+            <span class="text-yellow-200">发现更真实的自己</span>
+          </h1>
+          <p class="text-white/80 text-lg mb-8 leading-relaxed">
+            精选热门趣味心理测试，涵盖性格、爱情、职业、情绪等多种类型，每一道题都是一面镜子，照见你不曾注意的自己。
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button id="start-random-test" class="bg-white text-purple-600 font-semibold px-6 py-3 rounded-xl hover:bg-yellow-50 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+              <i class="fas fa-random mr-2"></i>随机开始一个测试
+            </button>
+            <button id="scroll-to-tests" class="bg-white/20 backdrop-blur-sm text-white font-semibold px-6 py-3 rounded-xl hover:bg-white/30 transition-all border border-white/30">
+              <i class="fas fa-th-large mr-2"></i>浏览全部测试
+            </button>
+          </div>
+        </div>
+        <!-- 浮动 emoji 装饰 -->
+        <div id="hero-emojis" class="absolute inset-0 pointer-events-none hidden lg:block"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 统计数据 -->
+  <section class="pb-8 px-4" id="stats-section">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="stat-card bg-white rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition-all">
+          <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-3">
+            <i class="fas fa-clipboard-list text-purple-600 text-xl"></i>
+          </div>
+          <div class="text-2xl font-bold text-gray-800 stat-number" id="stat-tests" data-suffix="">0</div>
+          <div class="text-sm text-gray-500 mt-1">精选测试</div>
+        </div>
+        <div class="stat-card bg-white rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition-all">
+          <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center mx-auto mb-3">
+            <i class="fas fa-tags text-pink-600 text-xl"></i>
+          </div>
+          <div class="text-2xl font-bold text-gray-800 stat-number" id="stat-categories" data-target="5" data-suffix="">0</div>
+          <div class="text-sm text-gray-500 mt-1">测试分类</div>
+        </div>
+        <div class="stat-card bg-white rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition-all">
+          <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mx-auto mb-3">
+            <i class="fas fa-question-circle text-indigo-600 text-xl"></i>
+          </div>
+          <div class="text-2xl font-bold text-gray-800 stat-number" id="stat-questions" data-suffix="+">0</div>
+          <div class="text-sm text-gray-500 mt-1">趣味题目</div>
+        </div>
+        <div class="stat-card bg-white rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition-all">
+          <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-3">
+            <i class="fas fa-chart-pie text-green-600 text-xl"></i>
+          </div>
+          <div class="text-2xl font-bold text-gray-800 stat-number" id="stat-results" data-suffix="+">0</div>
+          <div class="text-sm text-gray-500 mt-1">结果类型</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 历史记录区域 -->
+  <section class="px-4" id="history-section">
+    <div class="max-w-7xl mx-auto" id="history-container">
+      <!-- 由JS动态渲染 -->
+    </div>
+  </section>
+
+  <!-- 测试卡片区域 -->
+  <section class="py-8 px-4" id="tests-section">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold text-gray-800">🔥 热门测试</h2>
+          <p class="text-gray-500 mt-2">选择一个感兴趣的测试，开始探索吧</p>
+        </div>
+        <div class="hidden md:flex items-center gap-2">
+          <span class="text-sm text-gray-400">排序：</span>
+          <select id="sort-select" class="text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-300 bg-white">
+            <option value="hot">最热门</option>
+            <option value="new">最新</option>
+            <option value="quick">最快完成</option>
+          </select>
+        </div>
+      </div>
+      <!-- 测试卡片网格 -->
+      <div id="test-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- 由JS动态渲染 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 测试进行中的模态框 -->
+  <div id="test-modal" class="fixed inset-0 z-[100] hidden">
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" id="modal-overlay"></div>
+    <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+      <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto" id="modal-content">
+        <!-- 由JS动态渲染 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 回到顶部按钮 -->
+  <button id="back-to-top" class="back-to-top" title="回到顶部">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- 页脚 -->
+  <footer class="mt-16 footer-enhanced">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="footer-grid">
+        <!-- 左列：品牌信息 -->
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="footer-logo-icon">
+              <i class="fas fa-brain text-white text-sm"></i>
+            </div>
+            <span class="footer-logo-text">趣味心理测试站</span>
+          </div>
+          <p class="footer-desc">
+            精选热门趣味心理测试，涵盖性格、爱情、职业、情绪等多种类型。每一道题都是一面镜子，帮你发现更真实的自己。快来探索你的内心世界吧！
+          </p>
+        </div>
+        <!-- 中列：测试分类 -->
+        <div class="footer-section">
+          <h4>测试分类</h4>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-cat-link" data-category="personality"><i class="fas fa-user-circle"></i> 性格测试</a></li>
+            <li><a href="#" class="footer-cat-link" data-category="love"><i class="fas fa-heart"></i> 爱情测试</a></li>
+            <li><a href="#" class="footer-cat-link" data-category="career"><i class="fas fa-briefcase"></i> 职业测试</a></li>
+            <li><a href="#" class="footer-cat-link" data-category="fun"><i class="fas fa-gamepad"></i> 趣味测试</a></li>
+            <li><a href="#" class="footer-cat-link" data-category="emotion"><i class="fas fa-smile-beam"></i> 情绪测试</a></li>
+          </ul>
+        </div>
+        <!-- 右列：网站说明 -->
+        <div class="footer-section">
+          <h4>关于本站</h4>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-info-circle"></i> 所有测试仅供娱乐</a></li>
+            <li><a href="#"><i class="fas fa-shield-alt"></i> 不收集个人隐私数据</a></li>
+            <li><a href="#"><i class="fas fa-mobile-alt"></i> 支持手机端访问</a></li>
+            <li><a href="#"><i class="fas fa-keyboard"></i> 支持键盘快捷操作</a></li>
+            <li><a href="#"><i class="fas fa-sync-alt"></i> 持续更新更多测试</a></li>
+          </ul>
+        </div>
+      </div>
+      <!-- 底部免责声明 -->
+      <div class="footer-bottom">
+        <p>本站测试仅供娱乐参考，不代表专业心理评估结果</p>
+        <p>© 2026 趣味心理测试站 · <a href="https://fun.yaoxing.store" style="color: #8A2BE2;">fun.yaoxing.store</a></p>
+        <p style="margin-top: 0.5rem; font-size: 0.7rem; color: rgba(255,255,255,0.2); cursor: default;" title="试试 ↑↑↓↓←→←→BA">🎮 这里有个秘密...</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 个人中心抽屉（由 userCenter.js 动态填充） -->
+  <div id="user-center-drawer" class="user-center-drawer" aria-hidden="true"></div>
+
+  <!-- 积分飘字容器（全局 Toast） -->
+  <div id="points-floaters" class="points-floaters"></div>
+
+  <!-- 认证弹窗容器（由 authModal.js 动态创建，此处只留占位） -->
+  <div id="auth-modal-slot"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

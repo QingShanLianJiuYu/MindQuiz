@@ -1,0 +1,103 @@
+// 在浏览器里端到端跑完 19 个测试 + 检查 4 个深度验证用例
+// 通过 agent-browser eval --stdin 注入并执行
+import * as TE from './js/tests.js';
+import { allTests } from './js/data.js';
+
+window.__qa_errors = window.__qa_errors || [];
+const oldErr = console.error;
+console.error = function (...args) { window.__qa_errors.push(args.map(a => String(a)).join(' ')); oldErr.apply(console, args); };
+window.addEventListener('error', e => window.__qa_errors.push('window.error: ' + e.message));
+
+const engine = new TE.TestEngine();
+const results = [];
+const t0 = Date.now();
+
+// ===== 1) 全 19 个测试做一次"中性答题"（每题选第二项，模拟"普通玩家"）=====
+allTests.forEach((test) => {
+  const start = Date.now();
+  let ok = true, err = null, finalResult = null, allScores = null, match = null;
+  try {
+    engine.startTest(test);
+    for (let qi = 0; qi < test.questions.length; qi++) {
+      const q = test.questions[qi];
+      const pick = Math.min(1, q.options.length - 1); // 选 B（第二项），统一行为
+      engine.selectAnswer(qi, pick);
+    }
+    if (!engine.isComplete()) { ok = false; err = 'incomplete after answering all'; }
+    finalResult = engine.calculateResult();
+    if (!finalResult || !finalResult.key) { ok = false; err = 'no result key'; }
+    if (!finalResult.name || !finalResult.description) { ok = false; err = 'missing name/description'; }
+    allScores = engine.getAllScores();
+    match = engine.getMatchPercent();
+    if (typeof match !== 'number' || match < 45 || match > 98) { ok = false; err = 'invalid match% ' + match; }
+  } catch (e) { ok = false; err = e.message; }
+  results.push({
+    id: test.id, name: test.name, ok, err,
+    elapsedMs: Date.now() - start,
+    resultKey: finalResult && finalResult.key,
+    resultName: finalResult && finalResult.name,
+    matchPercent: match,
+    descLen: finalResult && finalResult.description ? finalResult.description.length : 0,
+    profileLen: finalResult && finalResult.profile ? finalResult.profile.length : 0,
+    allScoresLen: allScores ? allScores.length : 0
+  });
+});
+
+// ===== 2) 深度验证：MBTI 两次不同选法应出不同结果 =====
+const mbti = allTests.find(t => t.id === 'mbti-simple');
+function runWithStrategy(test, picker) {
+  engine.startTest(test);
+  for (let qi = 0; qi < test.questions.length; qi++) {
+    engine.selectAnswer(qi, picker(qi, test.questions[qi]));
+  }
+  return engine.calculateResult();
+}
+const mbtiAllA = runWithStrategy(mbti, () => 0);
+const mbtiAllD = runWithStrategy(mbti, (qi, q) => q.options.length - 1);
+const mbtiDifferent = mbtiAllA && mbtiAllD && mbtiAllA.key !== mbtiAllD.key;
+
+// ===== 3) E-I 全选 E 类与全选 I 类应出 extrovert 与 introvert =====
+const ei = allTests.find(t => t.id === 'ei-person');
+let eiPositive = null, eiNegative = null;
+if (ei) {
+  // 找出每题最偏 extrovert 的选项
+  const findOptionForKey = (q, key) => {
+    let best = 0, bestVal = -Infinity;
+    q.options.forEach((opt, idx) => {
+      const s = (opt.scores && opt.scores[key]) || 0;
+      if (s > bestVal) { bestVal = s; best = idx; }
+    });
+    return best;
+  };
+  eiPositive = runWithStrategy(ei, (qi, q) => findOptionForKey(q, 'extrovert'));
+  eiNegative = runWithStrategy(ei, (qi, q) => findOptionForKey(q, 'introvert'));
+}
+const eiExtroOk = eiPositive && eiPositive.key === 'extrovert';
+const eiIntroOk = eiNegative && eiNegative.key === 'introvert';
+
+// ===== 4) 九型一定返回 9 种之一 =====
+const enn = allTests.find(t => t.id === 'enneagram-simple');
+const ennResult = enn ? runWithStrategy(enn, () => 0) : null;
+const ennOk = ennResult && /^type[1-9]$/.test(ennResult.key);
+
+// ===== 5) 前世测试结果与答案有正向关联（这里只检查能跑出结果） =====
+const past = allTests.find(t => t.id === 'past-life');
+const pastResult = past ? runWithStrategy(past, () => 0) : null;
+const pastOk = pastResult && pastResult.key && ['warrior', 'artist', 'healer', 'scholar'].includes(pastResult.key);
+
+const summary = {
+  durationMs: Date.now() - t0,
+  totalTests: results.length,
+  okCount: results.filter(r => r.ok).length,
+  failCount: results.filter(r => !r.ok).length,
+  consoleErrors: window.__qa_errors.slice(),
+  perTest: results,
+  deep: {
+    mbti: { allA: mbtiAllA && mbtiAllA.key, allD: mbtiAllD && mbtiAllD.key, different: !!mbtiDifferent },
+    ei: { positive: eiPositive && eiPositive.key, negative: eiNegative && eiNegative.key, extroOk: !!eiExtroOk, introOk: !!eiIntroOk },
+    enneagram: { key: ennResult && ennResult.key, ok: !!ennOk },
+    pastLife: { key: pastResult && pastResult.key, ok: !!pastOk }
+  }
+};
+window.__qa_e2e = summary;
+JSON.stringify(summary);

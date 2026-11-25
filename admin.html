@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理后台 · 趣味心理测试站</title>
+  <meta name="robots" content="noindex, nofollow">
+  <!-- API 基础地址：仅本地开发自动指向 3001，生产环境（非 localhost/127.0.0.1）走同源 /api，无需手动删除 -->
+  <script>
+    (function () {
+      var h = location.hostname;
+      if (h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0') {
+        var m = document.createElement('meta');
+        m.setAttribute('name', 'api-base');
+        m.setAttribute('content', 'http://localhost:3001');
+        document.head.appendChild(m);
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ========== 全局基底（与前台 index.html 同款字体栈 + 紫粉淡彩底） ========== */
+    :root {
+      --brand-purple: #7c3aed;
+      --brand-pink:   #ec4899;
+      --brand-indigo: #6366f1;
+      --brand-grad: linear-gradient(135deg, #7c3aed 0%, #a855f7 35%, #ec4899 100%);
+      --sidebar-grad: linear-gradient(180deg, #2e1065 0%, #4c1d95 50%, #6d28d9 100%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background: linear-gradient(135deg, #faf5ff 0%, #fdf2f8 50%, #eef2ff 100%);
+      min-height: 100vh;
+      color: #1f2937;
+    }
+
+    /* ========== 登录页：全屏渐变 + 浮动光斑 + 毛玻璃卡片 ========== */
+    .login-stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-grad);
+      overflow: hidden;
+      z-index: 10;
+    }
+    /* 浮动光斑 */
+    .login-stage::before,
+    .login-stage::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .login-stage::before {
+      width: 380px; height: 380px;
+      background: #f0abfc;
+      top: -60px; left: -80px;
+      animation: floatA 10s ease-in-out infinite;
+    }
+    .login-stage::after {
+      width: 460px; height: 460px;
+      background: #818cf8;
+      bottom: -120px; right: -100px;
+      animation: floatB 12s ease-in-out infinite;
+    }
+    @keyframes floatA { 0%,100%{ transform: translate(0,0); } 50%{ transform: translate(40px,30px); } }
+    @keyframes floatB { 0%,100%{ transform: translate(0,0); } 50%{ transform: translate(-50px,-40px); } }
+
+    /* 飘浮表情装饰 */
+    .login-emojis { position: absolute; inset: 0; pointer-events: none; }
+    .login-emojis span {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.55;
+      animation: emojiFloat 6s ease-in-out infinite;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
+    }
+    .login-emojis span:nth-child(1) { top: 12%; left: 10%; animation-delay: 0s; }
+    .login-emojis span:nth-child(2) { top: 20%; right: 12%; animation-delay: 1.2s; font-size: 2.4rem; }
+    .login-emojis span:nth-child(3) { bottom: 18%; left: 14%; animation-delay: 2.4s; font-size: 2.2rem; }
+    .login-emojis span:nth-child(4) { bottom: 12%; right: 8%; animation-delay: 0.6s; }
+    .login-emojis span:nth-child(5) { top: 50%; left: 6%; animation-delay: 3s; font-size: 1.8rem; }
+    @keyframes emojiFloat {
+      0%,100% { transform: translateY(0) rotate(-5deg); }
+      50%     { transform: translateY(-22px) rotate(5deg); }
+    }
+
+    .login-card {
+      position: relative;
+      z-index: 2;
+      width: calc(100% - 2.5rem);
+      max-width: 420px;
+      padding: 2.4rem 2rem 2rem;
+      border-radius: 1.5rem;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px -12px rgba(76, 29, 149, 0.45),
+                  0 0 0 1px rgba(255,255,255,0.6) inset;
+    }
+    .login-brand {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+    .login-brand-icon {
+      width: 44px; height: 44px;
+      border-radius: 0.75rem;
+      background: var(--brand-grad);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px -6px rgba(124, 58, 237, 0.5);
+    }
+    .login-brand-icon i { color: #fff; font-size: 1.15rem; }
+    .login-brand-text h2 {
+      font-size: 1.15rem; font-weight: 800;
+      background: var(--brand-grad);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      margin: 0;
+    }
+    .login-brand-text p { font-size: 0.78rem; color: #6b7280; margin: 2px 0 0; }
+
+    .login-card form { display: flex; flex-direction: column; gap: 0.75rem; }
+    .login-card .field {
+      position: relative;
+    }
+    .login-card .field i.field-icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: #a78bfa; font-size: 0.95rem;
+    }
+    .login-card input {
+      width: 100%;
+      padding: 0.85rem 0.9rem 0.85rem 2.4rem;
+      border: 1.5px solid #ede9fe;
+      border-radius: 0.8rem;
+      font-size: 0.92rem;
+      background: #faf5ff;
+      transition: all 0.25s;
+      outline: none;
+    }
+    .login-card input:focus {
+      border-color: var(--brand-purple);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+    }
+    .login-card .login-err {
+      display: none;
+      color: #dc2626;
+      font-size: 0.8rem;
+      padding: 0.55rem 0.75rem;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 0.5rem;
+    }
+    .login-card button[type=submit] {
+      margin-top: 0.4rem;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 0.8rem;
+      background: var(--brand-grad);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      box-shadow: 0 10px 25px -8px rgba(124, 58, 237, 0.55);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .login-card button[type=submit]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -8px rgba(124, 58, 237, 0.7);
+    }
+    .login-card button[type=submit]:active { transform: translateY(0); }
+    .login-tip {
+      margin-top: 1.1rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+    .login-tip i { color: #c4b5fd; margin-right: 4px; }
+
+    /* ========== 主面板布局 ========== */
+    .admin-shell {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 100vh;
+    }
+
+    /* 侧边栏：深紫渐变 + 玻璃高光 */
+    .admin-sidebar {
+      background: var(--sidebar-grad);
+      color: #fff;
+      padding: 1.6rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .admin-sidebar::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -40%;
+      width: 200%; height: 80%;
+      background: radial-gradient(ellipse, rgba(255,255,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .admin-brand {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-weight: 800;
+      margin-bottom: 1.8rem;
+      font-size: 1.05rem;
+      position: relative; z-index: 1;
+    }
+    .admin-brand-icon {
+      width: 36px; height: 36px;
+      border-radius: 0.6rem;
+      background: linear-gradient(135deg, #fff 0%, #f5d0fe 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      flex-shrink: 0;
+    }
+    .admin-brand-icon i {
+      color: var(--brand-purple);
+      font-size: 0.95rem;
+    }
+    .admin-brand-text {
+      display: flex; flex-direction: column; line-height: 1.15;
+    }
+    .admin-brand-text strong { font-size: 0.95rem; }
+    .admin-brand-text small { font-size: 0.68rem; opacity: 0.7; font-weight: 500; }
+
+    .admin-nav-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.6rem;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      margin-bottom: 0.3rem;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative; z-index: 1;
+    }
+    .admin-nav-item i { width: 18px; text-align: center; font-size: 0.9rem; }
+    .admin-nav-item:hover {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      transform: translateX(2px);
+    }
+    .admin-nav-item.active {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15) inset;
+    }
+    .admin-nav-item.active::before {
+      content: '';
+      position: absolute; left: 0; top: 20%; bottom: 20%;
+      width: 3px; border-radius: 2px;
+      background: linear-gradient(to bottom, #f0abfc, #fbcfe8);
+    }
+    .sidebar-divider {
+      margin-top: 1.6rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      position: relative; z-index: 1;
+    }
+
+    /* 主内容区 */
+    .admin-main {
+      padding: 1.8rem 2rem;
+      overflow-y: auto;
+      background: linear-gradient(135deg, #faf5ff 0%, #fdf2f8 50%, #eef2ff 100%);
+    }
+    .admin-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 1.4rem;
+      color: #1f2937;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .admin-title::before {
+      content: '';
+      width: 5px; height: 22px;
+      border-radius: 3px;
+      background: var(--brand-grad);
+    }
+
+    /* ========== 统计卡片 ========== */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 1.2rem 1.3rem;
+      box-shadow: 0 4px 14px -6px rgba(124, 58, 237, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.08);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      right: -20px; top: -20px;
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--brand-grad);
+      opacity: 0.06;
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px -10px rgba(124, 58, 237, 0.25);
+      border-color: rgba(139, 92, 246, 0.2);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    .stat-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #1f2937;
+      letter-spacing: -0.02em;
+    }
+    .stat-sub {
+      font-size: 0.75rem;
+      color: #10b981;
+      margin-top: 0.3rem;
+      font-weight: 600;
+    }
+
+    /* ========== 表格 ========== */
+    table {
+      width: 100%;
+      background: #fff;
+      border-radius: 0.9rem;
+      overflow: hidden;
+      box-shadow: 0 4px 14px -6px rgba(124, 58, 237, 0.1);
+      border: 1px solid rgba(139, 92, 246, 0.08);
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    th, td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      font-size: 0.85rem;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    th {
+      background: linear-gradient(to bottom, #faf5ff, #f5f3ff);
+      color: #6b21a8;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #faf5ff; }
+
+    /* ========== 按钮 ========== */
+    .btn {
+      padding: 0.42rem 0.85rem;
+      border-radius: 0.55rem;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px -2px rgba(0,0,0,0.15);
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 10px -2px rgba(0,0,0,0.2); }
+    .btn-approve { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-reject  { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
+    .btn-adjust  { background: linear-gradient(135deg, #7c3aed, #a855f7); color: #fff; }
+
+    /* ========== 筛选栏 ========== */
+    .filter-row {
+      display: flex; gap: 0.5rem; margin-bottom: 1rem; align-items: center;
+      flex-wrap: wrap;
+    }
+    .filter-row select, .filter-row input {
+      padding: 0.5rem 0.8rem;
+      border: 1.5px solid #ede9fe;
+      border-radius: 0.55rem;
+      font-size: 0.85rem;
+      background: #fff;
+      transition: all 0.2s;
+      outline: none;
+    }
+    .filter-row select:focus, .filter-row input:focus {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+    }
+
+    /* ========== 状态徽章 ========== */
+    .status-badge {
+      padding: 0.22rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .status-pending  { background: #fef3c7; color: #92400e; }
+    .status-claimed  { background: #dbeafe; color: #1e40af; }
+    .status-approved { background: #d1fae5; color: #065f46; }
+    .status-rejected { background: #fee2e2; color: #b91c1c; }
+    .status-expired  { background: #f3f4f6; color: #6b7280; }
+
+    /* ========== 移动端适配 ========== */
+    @media (max-width: 768px) {
+      .admin-shell { grid-template-columns: 1fr; }
+      .admin-sidebar {
+        display: flex; align-items: center; gap: 0.5rem;
+        padding: 0.8rem 1rem; overflow-x: auto;
+      }
+      .admin-brand { margin: 0 0.6rem 0 0; flex-shrink: 0; }
+      .admin-sidebar nav { display: flex; gap: 0.3rem; }
+      .admin-nav-item { padding: 0.45rem 0.7rem; font-size: 0.8rem; margin: 0; flex-shrink: 0; }
+      .sidebar-divider { display: none; }
+      .admin-main { padding: 1.2rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========== 登录页（紫粉渐变 + 毛玻璃 + 浮动装饰） ========== -->
+  <div id="login-gate" class="login-stage" style="display:none;">
+    <!-- 浮动表情装饰 -->
+    <div class="login-emojis" aria-hidden="true">
+      <span>🧠</span>
+      <span>✨</span>
+      <span>🔮</span>
+      <span>💫</span>
+      <span>🎯</span>
+    </div>
+
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-brand-icon"><i class="fas fa-shield-halved"></i></div>
+        <div class="login-brand-text">
+          <h2>管理后台登录</h2>
+          <p>趣味心理测试站 · Admin Console</p>
+        </div>
+      </div>
+
+      <form id="admin-login-form" autocomplete="off">
+        <div class="field">
+          <i class="fas fa-user field-icon"></i>
+          <input type="text" name="email" placeholder="管理员账号" required />
+        </div>
+        <div class="field">
+          <i class="fas fa-lock field-icon"></i>
+          <input type="password" name="password" placeholder="登录密码" required />
+        </div>
+        <div id="login-err" class="login-err"></div>
+        <button type="submit"><i class="fas fa-arrow-right-to-bracket" style="margin-right:6px;"></i>登 录</button>
+      </form>
+
+      <div class="login-tip">
+        <i class="fas fa-circle-info"></i>仅授权管理员可登录，所有操作将被审计记录
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 主面板 ========== -->
+  <div class="admin-shell" id="admin-shell" style="display:none;">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <div class="admin-brand-icon"><i class="fas fa-brain"></i></div>
+        <div class="admin-brand-text">
+          <strong>管理后台</strong>
+          <small>FunQuiz Admin</small>
+        </div>
+      </div>
+      <nav>
+        <a class="admin-nav-item active" data-tab="stats"><i class="fas fa-chart-pie"></i> 数据概览</a>
+        <a class="admin-nav-item" data-tab="orders"><i class="fas fa-receipt"></i> 订单审核</a>
+        <a class="admin-nav-item" data-tab="users"><i class="fas fa-users"></i> 用户管理</a>
+        <a class="admin-nav-item" data-tab="alerts"><i class="fas fa-exclamation-triangle"></i> 风控告警</a>
+        <a class="admin-nav-item" data-tab="audit"><i class="fas fa-history"></i> 审计日志</a>
+      </nav>
+      <div class="sidebar-divider">
+        <a class="admin-nav-item" id="btn-logout"><i class="fas fa-sign-out-alt"></i> 退出登录</a>
+        <a class="admin-nav-item" href="index.html" target="_blank"><i class="fas fa-home"></i> 回到主站</a>
+      </div>
+    </aside>
+
+    <main class="admin-main" id="admin-main">
+      <div id="panel-stats"></div>
+      <div id="panel-orders" style="display:none;"></div>
+      <div id="panel-users" style="display:none;"></div>
+      <div id="panel-alerts" style="display:none;"></div>
+      <div id="panel-audit" style="display:none;"></div>
+    </main>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

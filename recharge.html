@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>充值积分 · 趣味心理测试站</title>
+  <meta name="description" content="充值积分，解锁更多心理测试">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .recharge-page {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #faf5ff 0%, #fce7f3 100%);
+      padding: 2rem 1rem;
+    }
+    .recharge-container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 1.5rem;
+      box-shadow: 0 20px 60px rgba(124, 58, 237, 0.15);
+      overflow: hidden;
+    }
+    .recharge-header {
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      color: #fff;
+      padding: 1.8rem 2rem;
+    }
+    .recharge-header h1 { font-size: 1.35rem; font-weight: 700; }
+    .recharge-header p { font-size: 0.88rem; opacity: 0.9; margin-top: 0.3rem; }
+    .recharge-body { padding: 1.6rem 2rem 2rem; }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .tier-card {
+      border: 2px solid #ede9fe;
+      border-radius: 1rem;
+      padding: 1.1rem 0.8rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #fff;
+    }
+    .tier-card:hover {
+      border-color: #c4b5fd;
+      transform: translateY(-2px);
+    }
+    .tier-card.selected {
+      border-color: #7c3aed;
+      background: linear-gradient(135deg, #faf5ff, #fce7f3);
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.2);
+    }
+    .tier-amount { font-size: 1.4rem; font-weight: 800; color: #1f2937; }
+    .tier-points { font-size: 0.85rem; color: #7c3aed; margin-top: 0.3rem; }
+    .tier-rate { font-size: 0.7rem; color: #9ca3af; margin-top: 0.2rem; }
+
+    .pay-method-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .pay-method-tab {
+      flex: 1;
+      padding: 0.7rem;
+      border: 2px solid #e5e7eb;
+      background: #fff;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      font-weight: 600;
+      color: #6b7280;
+    }
+    .pay-method-tab.selected {
+      border-color: #7c3aed;
+      color: #7c3aed;
+      background: #faf5ff;
+    }
+
+    .qr-area {
+      text-align: center;
+      padding: 1.5rem;
+      background: #fafafa;
+      border-radius: 1rem;
+      margin-bottom: 1rem;
+    }
+    .qr-area img {
+      width: 200px;
+      height: 200px;
+      border-radius: 0.5rem;
+      border: 1px solid #e5e7eb;
+    }
+    .order-info {
+      font-size: 0.82rem;
+      color: #6b7280;
+      margin: 0.8rem 0;
+      text-align: center;
+    }
+    .order-info .order-id {
+      font-family: monospace;
+      color: #7c3aed;
+      font-weight: 700;
+    }
+
+    .evidence-input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 0.6rem;
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+    .evidence-input:focus { outline: none; border-color: #7c3aed; }
+
+    .btn-create, .btn-confirm {
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      color: #fff;
+      border: none;
+      border-radius: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+    .btn-create:disabled, .btn-confirm:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-back {
+      display: inline-block;
+      margin-bottom: 1rem;
+      color: #7c3aed;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    .tip-box {
+      background: #fef3c7;
+      padding: 0.7rem 1rem;
+      border-radius: 0.6rem;
+      font-size: 0.8rem;
+      color: #92400e;
+      margin-bottom: 1rem;
+    }
+    .success-box {
+      background: #d1fae5;
+      padding: 1rem;
+      border-radius: 0.8rem;
+      color: #065f46;
+      text-align: center;
+    }
+  </style>
+</head>
+<body class="recharge-page">
+  <div class="recharge-container">
+    <div class="recharge-header">
+      <a href="index.html" class="btn-back" style="color: #fff; opacity: 0.9;">
+        <i class="fas fa-arrow-left"></i> 返回首页
+      </a>
+      <h1><i class="fas fa-gem"></i> 充值积分</h1>
+      <p>¥1 = 100 积分 · 扫码支付 · 人工核验（24 小时内到账）</p>
+    </div>
+    <div class="recharge-body" id="recharge-body">
+      <div id="step-select">
+        <div class="tip-box">
+          <i class="fas fa-info-circle"></i> 请选择充值档位，下一步可选择 <strong>微信 / 支付宝</strong> 两种付款方式
+        </div>
+        <h3 style="font-weight:700;margin-bottom:0.7rem;">选择充值档位</h3>
+        <div class="tier-grid" id="tier-grid"></div>
+        <button class="btn-create" id="btn-create" disabled>
+          <i class="fas fa-arrow-right"></i> 生成订单
+        </button>
+      </div>
+
+      <div id="step-pay" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/recharge.js"></script>
+</body>
+</html>
