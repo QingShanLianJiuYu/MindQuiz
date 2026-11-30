@@ -12,12 +12,13 @@ const { hoursAgo } = require('../utils/helpers');
  * 检查设备指纹/IP 在 24 小时内的注册次数
  * 返回 { blocked, reason } —— blocked=true 表示拒绝注册
  */
-async function checkRegisterRisk({ fingerprint, ip }) {
+async function checkRegisterRisk({ fingerprint, ip }, db = prisma, excludeUserId) {
   const since = hoursAgo(24);
+  const recent = { createdAt: { gte: since }, id: excludeUserId === undefined ? undefined : { not: excludeUserId } };
 
   if (fingerprint) {
-    const fpCount = await prisma.user.count({
-      where: { deviceFingerprint: fingerprint, createdAt: { gte: since } },
+    const fpCount = await db.user.count({
+      where: { ...recent, deviceFingerprint: fingerprint },
     });
     if (fpCount >= config.risk.registerLimitPerFingerprint) {
       return { blocked: true, reason: 'fingerprint_limit', count: fpCount };
@@ -25,8 +26,8 @@ async function checkRegisterRisk({ fingerprint, ip }) {
   }
 
   if (ip) {
-    const ipCount = await prisma.user.count({
-      where: { ip, createdAt: { gte: since } },
+    const ipCount = await db.user.count({
+      where: { ...recent, ip },
     });
     if (ipCount >= config.risk.registerLimitPerIp) {
       return { blocked: true, reason: 'ip_limit', count: ipCount };
@@ -39,10 +40,7 @@ async function checkRegisterRisk({ fingerprint, ip }) {
 /**
  * 判断邀请关系是否可疑（同 IP 或同设备指纹）
  */
-async function isSuspiciousInvite(inviterId, inviteeData) {
-  if (!inviterId) return false;
-  const inviter = await prisma.user.findUnique({ where: { id: inviterId } });
-  if (!inviter) return false;
+function isSuspiciousInvite(inviter, inviteeData) {
   if (inviter.ip && inviter.ip === inviteeData.ip) return true;
   if (inviter.deviceFingerprint && inviter.deviceFingerprint === inviteeData.fingerprint) return true;
   return false;
@@ -60,8 +58,8 @@ async function recordAlert({ userId, type, detail }) {
         detail: detail ? JSON.stringify(detail) : null,
       },
     });
-  } catch (e) {
-    console.error('[risk] 告警写入失败:', e.message);
+  } catch {
+    console.error('[risk] 告警写入失败');
   }
 }
 

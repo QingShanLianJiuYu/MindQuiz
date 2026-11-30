@@ -4,20 +4,29 @@ import { join } from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { allTests } from '../../js/data.js';
 import { TestEngine } from '../../js/tests.js';
+import { routeBrowserAsset } from './browser-assets.mjs';
 
 // Playwright is installed in a dedicated temporary directory by the workflow.
 const require = createRequire(join(process.env.QA_BROWSER_DIR, 'package.json'));
 const { chromium } = require('playwright');
 const browser = await chromium.launch({ headless: true });
-const origin = 'http://127.0.0.1:5500';
+const origin = process.env.QA_SITE_ORIGIN || 'http://127.0.0.1:5500';
+const representative = [
+  ['desktop', 'spirit-animal'],
+  ['mobile', 'mbti-simple'],
+  ['desktop', 'love-animal'],
+  ['mobile', 'career-power'],
+  ['mobile', 'emotion-energy'],
+];
+const coverage = [...representative];
+if (process.env.QA_ALL_QUIZZES === '1') {
+  const coveredIds = new Set(representative.map(([, id]) => id));
+  const remaining = allTests.filter(quiz => !coveredIds.has(quiz.id));
+  remaining.forEach((quiz, i) => coverage.push([i % 2 === 0 ? 'desktop' : 'mobile', quiz.id]));
+}
 try {
-  for (const [name, viewport, id] of [
-    ['desktop', { width: 1440, height: 900 }, 'spirit-animal'],
-    ['mobile', { width: 390, height: 844 }, 'mbti-simple'],
-    ['desktop', { width: 1440, height: 900 }, 'love-animal'],
-    ['mobile', { width: 390, height: 844 }, 'career-power'],
-    ['mobile', { width: 390, height: 844 }, 'emotion-energy'],
-  ]) {
+  for (const [name, id] of coverage) {
+    const viewport = name === 'mobile' ? { width: 390, height: 844 } : { width: 1440, height: 900 };
     const quiz = allTests.find(q => q.id === id);
     assert.ok(quiz, id);
     const context = await browser.newContext({ viewport, acceptDownloads: true, isMobile: name === 'mobile', hasTouch: name === 'mobile' });
@@ -34,8 +43,7 @@ try {
             headers: { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Credentials': 'true' },
             body: JSON.stringify({ code: 401, message: 'CI guest' }) });
         }
-        if (url.origin === origin || (url.protocol === 'https:' && ['cdn.tailwindcss.com', 'cdnjs.cloudflare.com'].includes(url.hostname))) return route.continue();
-        return route.abort();
+        return routeBrowserAsset(route, origin);
       });
       await page.goto(origin + '/', { waitUntil: 'domcontentloaded' });
       const card = page.locator('.test-card[data-test-id="' + id + '"]');

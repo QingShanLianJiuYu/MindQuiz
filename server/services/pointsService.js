@@ -5,51 +5,39 @@
 const prisma = require('../db/prisma');
 const { checkDailyPointsSpike } = require('./riskControl');
 
-/**
- * 调整积分（原子）
- * @param {number} userId
- * @param {number} delta  正负数
- * @param {string} type   register / invite / signin / share / consume / recharge / admin_adjust
- * @param {object} meta   附加信息
- * @returns {Promise<{ points: number, logId: number }>}
- */
-async function addPoints(userId, delta, type, meta = null) {
-  const result = await prisma.$transaction(async (tx) => {
-    const user = await tx.user.findUnique({ where: { id: userId } });
-    if (!user) throw new Error('用户不存在');
+const MAX_POINTS = 2_147_483_647;
 
-    const newBalance = user.points + delta;
-    if (newBalance < 0) {
-      const err = new Error('积分不足');
-      err.code = 'INSUFFICIENT_POINTS';
-      err.currentPoints = user.points;
-      throw err;
-    }
-
-    await tx.user.update({
-      where: { id: userId },
-      data: { points: newBalance },
-    });
-
-    const log = await tx.pointsLog.create({
-      data: {
-        userId,
-        type,
-        delta,
-        balance: newBalance,
-        meta: meta ? JSON.stringify(meta) : null,
-      },
-    });
-
-    return { points: newBalance, logId: log.id };
-  });
-
-  // 事务之外异步检查日增长告警（不阻塞主流程）
-  if (delta > 0) {
-    checkDailyPointsSpike(userId).catch(() => {});
+// Called inside the transaction that owns the rest of the business operation.
+async function addPoints(tx, userId, delta, type, meta = null) {
+  if (!Number.isInteger(delta) || Math.abs(delta) > MAX_POINTS) {
+    throw new Error('Invalid points delta');
   }
 
-  return result;
+  const updated = await tx.user.updateMany({
+    where: { id: userId, points: { gte: Math.max(0, -delta), lte: MAX_POINTS - Math.max(0, delta) } },
+    data: { points: { increment: delta } },
+  });
+  const user = await tx.user.findUnique({ where: { id: userId }, select: { points: true } });
+  if (!user) {
+    const err = new Error('用户不存在');
+    err.code = 'USER_NOT_FOUND';
+    throw err;
+  }
+  if (!updated.count) {
+    const err = new Error(delta < 0 ? '积分不足' : '积分余额超出范围');
+    err.code = delta < 0 ? 'INSUFFICIENT_POINTS' : 'POINTS_LIMIT';
+    err.currentPoints = user.points;
+    throw err;
+  }
+
+  const log = await tx.pointsLog.create({
+    data: { userId, type, delta, balance: user.points, meta: meta ? JSON.stringify(meta) : null },
+  });
+  return { points: user.points, logId: log.id };
+}
+
+function checkPointsRisk(userId) {
+  checkDailyPointsSpike(userId).catch(() => {});
 }
 
 /**
@@ -60,7 +48,7 @@ async function getLogs(userId, { page = 1, pageSize = 30 } = {}) {
     prisma.pointsLog.count({ where: { userId } }),
     prisma.pointsLog.findMany({
       where: { userId },
-      orderBy: { createdAt: 'desc' },
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
       skip: (page - 1) * pageSize,
       take: pageSize,
     }),
@@ -89,4 +77,4 @@ function safeParse(s) {
   }
 }
 
-module.exports = { addPoints, getLogs };
+module.exports = { addPoints, checkPointsRisk, getLogs, MAX_POINTS };

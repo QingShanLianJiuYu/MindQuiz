@@ -2,9 +2,9 @@
  * 充值页面
  * - 选档位 → 生成订单 → 展示收款码（可切换微信/支付宝） → 上报凭证 → 等待人工审核
  */
-import { initAuth, isLoggedIn, getCurrentUser } from './auth.js';
-import { ordersApi } from './api.js';
-import { renderPayChannelTabs, getCurrentPayChannel, setPayChannel } from './payChannel.js';
+import { initAuth, isLoggedIn, getAuthRevision, onAuthChange } from './auth.js';
+import { ordersApi, createOperationKey, retryNetwork } from './api.js';
+import { renderPayChannelTabs, getCurrentPayChannel } from './payChannel.js';
 
 const TIERS = [
   { amount: 1, points: 100, tag: '体验' },
@@ -15,6 +15,8 @@ const TIERS = [
 
 let selectedTier = null;
 let currentOrder = null;
+let pendingCreation = null;
+let creatingOrder = false;
 let payChannelWidget = null; // renderPayChannelTabs 返回的控制器
 
 function renderTiers() {
@@ -29,6 +31,7 @@ function renderTiers() {
   `).join('');
   grid.querySelectorAll('.tier-card').forEach((el) => {
     el.addEventListener('click', () => {
+      if (creatingOrder) return;
       selectedTier = TIERS[Number(el.dataset.idx)];
       renderTiers();
       updateCreateBtn();
@@ -39,32 +42,38 @@ function renderTiers() {
 function updateCreateBtn() {
   const btn = document.getElementById('btn-create');
   if (!btn) return;
-  btn.disabled = !selectedTier;
+  btn.disabled = creatingOrder || !selectedTier;
 }
 
 async function handleCreate() {
+  if (creatingOrder || !selectedTier) return;
   if (!isLoggedIn()) {
     alert('请先登录再充值');
     location.href = 'index.html';
     return;
   }
-  const btn = document.getElementById('btn-create');
-  btn.disabled = true;
-  // 后端需要 tierId 来校验档位，此处按金额匹配后端的 config.rechargeTiers
-  // 现有后端 create 接口期望 { tierId, payMethod }，但旧前端传的是 { amount, payMethod } —— 为向后兼容都传上
-  const channel = getCurrentPayChannel();
-  const tierIdx = TIERS.findIndex((t) => t.amount === selectedTier.amount);
+  creatingOrder = true;
+  updateCreateBtn();
+  const payMethod = getCurrentPayChannel();
+  const tierId = `t${TIERS.indexOf(selectedTier) + 1}`;
+  const revision = getAuthRevision();
+  if (pendingCreation?.tierId !== tierId || pendingCreation.payMethod !== payMethod || pendingCreation.revision !== revision) {
+    pendingCreation = { tierId, payMethod, revision, key: createOperationKey() };
+  }
+  const request = pendingCreation;
+  const stillCurrent = () => getAuthRevision() === revision && pendingCreation === request;
   try {
-    const data = await ordersApi.create({
-      tierId: `t${tierIdx + 1}`, // 对应后端 config.rechargeTiers: t1/t2/t3/t4
-      amount: selectedTier.amount,
-      payMethod: channel,
-    });
+    const data = await retryNetwork(() => ordersApi.create({ tierId, payMethod }, request.key), stillCurrent);
+    if (!stillCurrent()) return;
+    pendingCreation = null;
     currentOrder = data.order;
-    showPayStep();
+    if (currentOrder.status === 'pending') showPayStep();
+    else showOrderStatus(currentOrder.status);
   } catch (e) {
-    alert('创建订单失败：' + e.message);
-    btn.disabled = false;
+    if (stillCurrent()) alert('创建订单失败：' + e.message);
+  } finally {
+    creatingOrder = false;
+    updateCreateBtn();
   }
 }
 
@@ -74,12 +83,13 @@ function showPayStep() {
   sel.style.display = 'none';
   pay.style.display = 'block';
 
+  const amountYuan = currentOrder.amount / 100;
   pay.innerHTML = `
     <a href="#" class="btn-back" id="btn-change-tier">
       <i class="fas fa-arrow-left"></i> 重新选择档位
     </a>
     <div class="tip-box">
-      <i class="fas fa-qrcode"></i> 请选择付款方式并扫码支付 <strong>¥${currentOrder.amount}</strong>
+      <i class="fas fa-qrcode"></i> 请选择付款方式并扫码支付 <strong>¥${amountYuan}</strong>
     </div>
     <div id="pay-channel-host"></div>
     <div class="order-info" style="margin-top: 0.8rem;">
@@ -98,12 +108,8 @@ function showPayStep() {
   // 挂载双码切换组件
   const host = document.getElementById('pay-channel-host');
   payChannelWidget = renderPayChannelTabs(host, {
-    amount: currentOrder.amount,
+    amount: amountYuan,
     initial: currentOrder.payMethod || getCurrentPayChannel(),
-    onChange: (ch) => {
-      // 切换时写入偏好；订单最终归属以 currentOrder.payMethod 为准
-      setPayChannel(ch);
-    },
   });
 
   document.getElementById('btn-change-tier').addEventListener('click', (e) => {
@@ -121,6 +127,32 @@ function showPayStep() {
   document.getElementById('btn-confirm').addEventListener('click', handleConfirm);
 }
 
+function showOrderStatus(status) {
+  payChannelWidget?.destroy();
+  payChannelWidget = null;
+  const messages = {
+    claimed: ['已提交审核', '管理员将在 24 小时内核验。审核通过后，积分将发放到您的账户。'],
+    approved: ['审核已通过', '积分已发放到您的账户。'],
+    rejected: ['审核未通过', '此订单没有发放积分。'],
+    cancelled: ['订单已取消', '请返回首页重新选择充值档位。'],
+  };
+  const [title, detail] = messages[status] ?? ['订单状态已更新', '请在个人中心查看订单详情。'];
+  const unsuccessful = status === 'rejected' || status === 'cancelled';
+  const pay = document.getElementById('step-pay');
+  document.getElementById('step-select').style.display = 'none';
+  pay.style.display = 'block';
+  pay.innerHTML = `
+    <div class="success-box">
+      <i class="fas ${unsuccessful ? 'fa-exclamation-circle' : 'fa-check-circle'}" style="font-size:2.2rem;color:${unsuccessful ? '#b45309' : '#10b981'};"></i>
+      <h3 style="font-weight:700;margin:0.5rem 0;">${title}</h3>
+      <p style="font-size:0.85rem;">${detail}</p>
+      <a href="index.html" class="btn-confirm" style="display:inline-block;text-decoration:none;margin-top:1rem;width:auto;padding:0.6rem 1.5rem;">
+        返回首页
+      </a>
+    </div>
+  `;
+}
+
 async function handleConfirm() {
   const btn = document.getElementById('btn-confirm');
   const evidence = document.getElementById('evidence').value.trim();
@@ -129,29 +161,19 @@ async function handleConfirm() {
     return;
   }
   btn.disabled = true;
+  const revision = getAuthRevision();
+  const order = currentOrder;
+  const stillCurrent = () => getAuthRevision() === revision && currentOrder === order;
+  const payload = { orderId: order.id, payMethod: payChannelWidget.getChannel(), payEvidence: evidence };
   try {
-    await ordersApi.confirm({
-      orderId: currentOrder.id,
-      payEvidence: evidence,
-      evidence, // 兼容老字段名
-    });
-    if (payChannelWidget) {
-      payChannelWidget.destroy();
-      payChannelWidget = null;
-    }
-    document.getElementById('step-pay').innerHTML = `
-      <div class="success-box">
-        <i class="fas fa-check-circle" style="font-size:2.2rem;color:#10b981;"></i>
-        <h3 style="font-weight:700;margin:0.5rem 0;">已提交审核</h3>
-        <p style="font-size:0.85rem;">管理员将在 24 小时内核验并发放积分到您的账户</p>
-        <a href="index.html" class="btn-confirm" style="display:inline-block;text-decoration:none;margin-top:1rem;width:auto;padding:0.6rem 1.5rem;">
-          返回首页
-        </a>
-      </div>
-    `;
+    const data = await retryNetwork(() => ordersApi.confirm(payload), stillCurrent);
+    if (!stillCurrent()) return;
+    showOrderStatus(data.order.status);
   } catch (e) {
-    alert('提交失败：' + e.message);
-    btn.disabled = false;
+    if (stillCurrent()) {
+      alert('提交失败：' + e.message);
+      btn.disabled = false;
+    }
   }
 }
 
@@ -172,6 +194,14 @@ async function handleConfirm() {
     `;
     return;
   }
+  const authRevision = getAuthRevision();
+  onAuthChange(() => {
+    if (authRevision === getAuthRevision()) return;
+    payChannelWidget?.destroy();
+    currentOrder = null;
+    document.getElementById('recharge-body')?.remove();
+    window.location.reload();
+  });
   renderTiers();
   document.getElementById('btn-create').addEventListener('click', handleCreate);
 })();

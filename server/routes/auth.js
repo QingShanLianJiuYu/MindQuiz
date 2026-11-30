@@ -16,7 +16,8 @@ const config = require('../config');
 const { sign, cookieOptions } = require('../utils/jwt');
 const { isValidEmail, getClientIp, todayStr } = require('../utils/helpers');
 const { checkRegisterRisk, isSuspiciousInvite, recordAlert } = require('../services/riskControl');
-const { addPoints } = require('../services/pointsService');
+const { addPoints, checkPointsRisk, MAX_POINTS } = require('../services/pointsService');
+const { writeTransaction } = require('../services/writeTransaction');
 
 const router = express.Router();
 
@@ -38,8 +39,12 @@ router.post('/register', authLimiter, async (req, res, next) => {
     if (!isValidEmail(email)) {
       return res.status(400).json({ code: 400, message: '邮箱格式不正确' });
     }
-    if (!password || password.length < 6) {
+    if (typeof password !== 'string' || password.length < 6) {
       return res.status(400).json({ code: 400, message: '密码至少 6 位' });
+    }
+
+    if (fingerprint != null && (typeof fingerprint !== 'string' || fingerprint.length > 200)) {
+      return res.status(400).json({ code: 400, message: '设备标识格式不正确' });
     }
 
     // 查重
@@ -48,82 +53,65 @@ router.post('/register', authLimiter, async (req, res, next) => {
       return res.status(400).json({ code: 400, message: '该邮箱已被注册' });
     }
 
-    // 风控
+    // Cheap pre-check before hashing, followed by a check under the write lock.
     const risk = await checkRegisterRisk({ fingerprint, ip });
-    if (risk.blocked) {
-      await recordAlert({
-        type: risk.reason === 'fingerprint_limit' ? 'fingerprint_collision' : 'ip_limit',
-        detail: { fingerprint, ip, count: risk.count },
-      });
-      return res.status(429).json({
-        code: 429,
-        message: risk.reason === 'fingerprint_limit'
-          ? '此设备 24 小时内注册账号过多，请稍后再试'
-          : '此网络注册请求过多，请稍后再试',
-      });
-    }
+    if (risk.blocked) return rejectRegistration(res, risk);
 
-    // 解析邀请人
-    let inviterId = null;
-    if (inviteCode) {
-      const inviter = await prisma.user.findUnique({
-        where: { id: Number(inviteCode) || -1 },
-      });
-      if (inviter) inviterId = inviter.id;
-    }
-
-    // 创建用户
+    const inviteId = Number(inviteCode);
     const passwordHash = await bcrypt.hash(password, 10);
-    const user = await prisma.user.create({
-      data: {
-        email,
-        passwordHash,
-        points: 0, // 先 0，再通过 addPoints 发放奖励以保证流水完整
-        deviceFingerprint: fingerprint || null,
-        ip: ip || null,
-        invitedById: inviterId,
-      },
-    });
-
-    // 注册送 100 积分（写入流水）
-    await addPoints(user.id, config.points.registerBonus, 'register', { email });
-
-    // 审计日志
-    await prisma.auditLog.create({
-      data: {
-        actorId: user.id,
-        action: 'register',
-        target: email,
-        detail: JSON.stringify({ fingerprint: fingerprint || null, ip }),
-        ip,
-      },
-    });
-
-    // 处理邀请关系（在任务 4 中会扩展每日上限、异步发积分等细节，这里先完成基础闭环）
-    if (inviterId) {
-      await handleInvitation({
-        inviterId,
-        inviteeId: user.id,
-        inviteeIp: ip,
-        inviteeFingerprint: fingerprint,
+    const { user, invite } = await writeTransaction(async (tx) => {
+      const created = await tx.user.create({
+        data: { email, passwordHash, deviceFingerprint: fingerprint || null, ip: ip || null },
       });
-    }
+      const currentRisk = await checkRegisterRisk({ fingerprint, ip }, tx, created.id);
+      if (currentRisk.blocked) {
+        const err = new Error('Registration risk threshold reached');
+        err.registrationRisk = currentRisk;
+        throw err;
+      }
+      await addPoints(tx, created.id, config.points.registerBonus, 'register');
+      await tx.auditLog.create({ data: { actorId: created.id, action: 'register', target: String(created.id) } });
 
-    // 重新读取最新积分
-    const fresh = await prisma.user.findUnique({
-      where: { id: user.id },
-      select: { id: true, email: true, points: true, role: true, createdAt: true },
+      let invite;
+      if (Number.isInteger(inviteId) && inviteId > 0 && inviteId <= MAX_POINTS) {
+        const inviter = await tx.user.findUnique({ where: { id: inviteId } });
+        if (inviter && inviter.id !== created.id) {
+          invite = await handleInvitation(tx, { inviter, inviteeId: created.id, ip, fingerprint });
+        }
+      }
+      const user = await tx.user.findUniqueOrThrow({
+        where: { id: created.id },
+        select: { id: true, email: true, points: true, role: true, createdAt: true },
+      });
+      return { user, invite };
     });
 
-    // 签发 JWT
+    if (invite?.suspicious) {
+      await recordAlert({ userId: inviteId, type: 'same_ip_invite', detail: { inviteeId: user.id } });
+    }
+    if (invite?.rewarded && config.points.inviteBonus > 0) checkPointsRisk(inviteId);
+    if (config.points.registerBonus > 0 || (invite?.rewarded && config.points.inviteBonus > 0)) checkPointsRisk(user.id);
+
     const token = sign({ uid: user.id, role: user.role });
     res.cookie('token', token, cookieOptions());
-
-    return res.json({ code: 0, message: '注册成功', data: { user: fresh, token } });
+    return res.json({ code: 0, message: '注册成功', data: { user, token } });
   } catch (err) {
+    if (err.registrationRisk) return rejectRegistration(res, err.registrationRisk);
+    if (err.code === 'P2002' && err.meta?.target?.includes('email')) {
+      return res.status(400).json({ code: 400, message: '该邮箱已被注册' });
+    }
     next(err);
   }
 });
+
+async function rejectRegistration(res, risk) {
+  const sameDevice = risk.reason === 'fingerprint_limit';
+  await recordAlert({ type: sameDevice ? 'fingerprint_collision' : 'ip_limit', detail: { count: risk.count } });
+  return res.status(429).json({
+    code: 429,
+    message: sameDevice ? '此设备 24 小时内注册账号过多，请稍后再试' : '此网络注册请求过多，请稍后再试',
+  });
+}
 
 // ========== 登录 ==========
 router.post('/login', authLimiter, async (req, res, next) => {
@@ -166,7 +154,9 @@ router.post('/login', authLimiter, async (req, res, next) => {
 
 // ========== 登出 ==========
 router.post('/logout', (req, res) => {
-  res.clearCookie('token', { path: '/' });
+  const options = cookieOptions();
+  delete options.maxAge;
+  res.clearCookie('token', options);
   res.json({ code: 0, message: '已登出' });
 });
 
@@ -178,65 +168,28 @@ router.post('/logout', (req, res) => {
  * - approved：双方各 +50 积分
  * - pending_review：记录风控告警 + 延迟发放（由管理员审核或定时任务）
  */
-async function handleInvitation({ inviterId, inviteeId, inviteeIp, inviteeFingerprint }) {
-  // 避免重复建立
-  const exists = await prisma.invitation.findUnique({ where: { inviteeId } });
-  if (exists) return;
-
-  // 每日上限检查
-  const inviter = await prisma.user.findUnique({ where: { id: inviterId } });
+async function handleInvitation(tx, { inviter, inviteeId, ip, fingerprint }) {
+  const inviterId = inviter.id;
   const today = todayStr();
   const todayCount = inviter.lastInviteDate === today ? inviter.dailyInviteCount : 0;
-  if (todayCount >= config.points.dailyInviteLimit) {
-    // 达到当日上限：仍建立邀请关系但不发积分，被邀请人仍保留邀请人信息
-    await prisma.invitation.create({
-      data: {
-        inviterId,
-        inviteeId,
-        status: 'pending_review',
-      },
+  const reachedLimit = todayCount >= config.points.dailyInviteLimit;
+  const suspicious = !reachedLimit && isSuspiciousInvite(inviter, { ip, fingerprint });
+  const rewarded = !reachedLimit && !suspicious;
+
+  await tx.user.update({ where: { id: inviteeId }, data: { invitedById: inviterId } });
+  await tx.invitation.create({
+    data: { inviterId, inviteeId, status: rewarded ? 'approved' : 'pending_review' },
+  });
+
+  if (rewarded) {
+    await addPoints(tx, inviterId, config.points.inviteBonus, 'invite', { role: 'inviter', inviteeId });
+    await addPoints(tx, inviteeId, config.points.inviteBonus, 'invite', { role: 'invitee', inviterId });
+    await tx.user.update({
+      where: { id: inviterId },
+      data: { dailyInviteCount: todayCount + 1, lastInviteDate: today },
     });
-    return;
   }
-
-  // 可疑邀请
-  const suspicious = await isSuspiciousInvite(inviterId, {
-    ip: inviteeIp,
-    fingerprint: inviteeFingerprint,
-  });
-
-  const status = suspicious ? 'pending_review' : 'approved';
-  await prisma.invitation.create({
-    data: { inviterId, inviteeId, status },
-  });
-
-  if (suspicious) {
-    await recordAlert({
-      userId: inviterId,
-      type: 'same_ip_invite',
-      detail: { inviteeId, ip: inviteeIp, fingerprint: inviteeFingerprint },
-    });
-    return;
-  }
-
-  // approved：双方各发 50 积分
-  await addPoints(inviterId, config.points.inviteBonus, 'invite', {
-    role: 'inviter',
-    inviteeId,
-  });
-  await addPoints(inviteeId, config.points.inviteBonus, 'invite', {
-    role: 'invitee',
-    inviterId,
-  });
-
-  // 更新邀请人当日计数
-  await prisma.user.update({
-    where: { id: inviterId },
-    data: {
-      dailyInviteCount: todayCount + 1,
-      lastInviteDate: today,
-    },
-  });
+  return { suspicious, rewarded };
 }
 
 module.exports = router;

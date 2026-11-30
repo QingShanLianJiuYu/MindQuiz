@@ -4,7 +4,7 @@
  * - 个人中心抽屉（积分、签到、邀请、流水、充值入口）
  * - 全局积分飘字（-20 / +10）
  */
-import { isLoggedIn, getCurrentUser, onAuthChange, refreshUser, logout, setLocalPoints } from './auth.js';
+import { isLoggedIn, getAuthRevision, getCurrentUser, onAuthChange, refreshUser, logout, setLocalPoints } from './auth.js';
 import { pointsApi } from './api.js';
 
 // ===== 积分徽章 =====
@@ -40,6 +40,7 @@ function renderAllBadges() {
 // ===== 个人中心抽屉 =====
 
 let currentTab = 'overview';
+let drawerRevision = 0;
 
 async function openDrawer(tab = 'overview') {
   const drawer = document.getElementById('user-center-drawer');
@@ -60,13 +61,18 @@ async function openDrawer(tab = 'overview') {
 function closeDrawer() {
   const drawer = document.getElementById('user-center-drawer');
   if (!drawer) return;
+  drawerRevision++;
   drawer.classList.remove('active');
   drawer.setAttribute('aria-hidden', 'true');
+  drawer.replaceChildren();
 }
 
 async function renderDrawer() {
   const drawer = document.getElementById('user-center-drawer');
-  if (!drawer) return;
+  if (!drawer?.classList.contains('active')) return;
+  const revision = ++drawerRevision;
+  const authRevision = getAuthRevision();
+  const isCurrent = () => revision === drawerRevision && authRevision === getAuthRevision();
 
   // 骨架
   drawer.innerHTML = `
@@ -83,6 +89,8 @@ async function renderDrawer() {
       pointsApi.status(),
       pointsApi.log(1, 15),
     ]);
+    if (!isCurrent()) return;
+    if (!user) throw new Error('无法读取账户信息');
 
     const inviteLink = `${location.origin}${location.pathname}?invite=${user.id}`;
 
@@ -118,7 +126,7 @@ async function renderDrawer() {
           </button>
         </div>
         <div class="uc-meta">
-          <div><i class="fas fa-envelope"></i> ${user.email}</div>
+          <div><i class="fas fa-envelope"></i> <span class="uc-account-email"></span></div>
           <div><i class="fas fa-user-friends"></i> 已邀请 ${user.stats.inviteCount} 人</div>
         </div>
         <button class="uc-logout" data-action="logout">
@@ -147,8 +155,8 @@ async function renderDrawer() {
             <div class="earn-card-title">邀请好友</div>
             <div class="earn-card-desc">好友通过你的链接注册 → 双方各得 ${status.rules.invite} 积分</div>
             <div class="invite-link-box">
-              <input type="text" value="${inviteLink}" readonly class="invite-link-input" />
-              <button class="invite-link-copy" data-action="copy-invite" data-link="${inviteLink}">
+              <input type="text" value="${escapeHtml(inviteLink)}" readonly class="invite-link-input" />
+              <button class="invite-link-copy" data-action="copy-invite" data-link="${escapeHtml(inviteLink)}">
                 <i class="fas fa-copy"></i> 复制
               </button>
             </div>
@@ -169,8 +177,8 @@ async function renderDrawer() {
             <div class="uc-log-item ${it.delta > 0 ? 'gain' : 'spend'}">
               <div class="log-icon"><i class="fas ${logIcon(it.type)}"></i></div>
               <div class="log-main">
-                <div class="log-title">${logLabel(it.type)}</div>
-                <div class="log-time">${formatTime(it.createdAt)}</div>
+                <div class="log-title">${escapeHtml(logLabel(it.type))}</div>
+                <div class="log-time">${escapeHtml(formatTime(it.createdAt))}</div>
               </div>
               <div class="log-delta">${it.delta > 0 ? '+' : ''}${it.delta}</div>
               <div class="log-balance">余额 ${it.balance}</div>
@@ -204,18 +212,27 @@ async function renderDrawer() {
         <div class="uc-body">${tabContent}</div>
       </div>
     `;
-  } catch (e) {
+    const email = drawer.querySelector('.uc-account-email');
+    if (email) email.textContent = user.email;
+  } catch (error) {
+    if (!isCurrent()) return;
     drawer.innerHTML = `
       <div class="uc-overlay" data-action="close-drawer"></div>
       <div class="uc-panel">
         <button class="uc-close" data-action="close-drawer"><i class="fas fa-times"></i></button>
-        <div class="uc-error">加载失败：${e.message}</div>
+        <div class="uc-error"></div>
       </div>
     `;
+    drawer.querySelector('.uc-error').textContent = `加载失败：${error.message || '请关闭后重试。'}`;
   }
 }
 
 // ===== 工具 =====
+
+function escapeHtml(value) {
+  const replacements = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return String(value).replace(/[&<>"']/g, (character) => replacements[character]);
+}
 
 function logIcon(type) {
   return {
@@ -253,12 +270,15 @@ function formatTime(s) {
 
 // ===== 签到 =====
 async function doSignin() {
+  const authRevision = getAuthRevision();
   try {
     const data = await pointsApi.signin();
+    if (authRevision !== getAuthRevision()) return;
     setLocalPoints(data.points);
     showFloat(`+${data.delta}`, 'gain');
     await renderDrawer();
   } catch (e) {
+    if (authRevision !== getAuthRevision()) return;
     if (e.code === 'ALREADY_SIGNED') {
       showFloat('今日已签到', 'info');
     } else {
@@ -273,7 +293,9 @@ export function showFloat(text, kind = 'gain') {
   if (!container) return;
   const el = document.createElement('div');
   el.className = `points-float points-float--${kind}`;
-  el.innerHTML = `<i class="fas fa-coins"></i> ${text}`;
+  const icon = document.createElement('i');
+  icon.className = 'fas fa-coins';
+  el.append(icon, ` ${text}`);
   container.appendChild(el);
   setTimeout(() => el.remove(), 1800);
 }
@@ -346,8 +368,14 @@ function bindEvents() {
       }
       const logoutBtn = e.target.closest('[data-action="logout"]');
       if (logoutBtn) {
-        await logout();
-        closeDrawer();
+        if (logoutBtn.disabled) return;
+        logoutBtn.disabled = true;
+        try {
+          await logout();
+        } catch {
+          logoutBtn.disabled = false;
+          showFloat('退出失败，请检查网络后重试', 'error');
+        }
         return;
       }
     });
@@ -373,21 +401,31 @@ function bindEvents() {
 export function initUserCenter() {
   renderAllBadges();
   bindEvents();
-  onAuthChange(() => renderAllBadges());
-
-  // 首次登录当日 / 未签到时弹出"签到吐司"
-  checkSigninToast();
+  let authRevision = getAuthRevision();
+  onAuthChange(() => {
+    const currentRevision = getAuthRevision();
+    if (authRevision !== currentRevision) {
+      authRevision = currentRevision;
+      closeDrawer();
+      document.getElementById('points-floaters')?.replaceChildren();
+      checkSigninToast();
+    }
+    renderAllBadges();
+  });
 }
 
 async function checkSigninToast() {
-  if (!isLoggedIn()) return;
+  const user = getCurrentUser();
+  if (!user) return;
+  const authRevision = getAuthRevision();
   const today = new Date().toISOString().slice(0, 10);
-  const key = `quiz_signin_toast_${today}`;
+  const key = `quiz_signin_toast_${user.id}_${today}`;
   if (sessionStorage.getItem(key)) return;
   try {
     const status = await pointsApi.status();
     if (!status.signedToday) {
       setTimeout(() => {
+        if (authRevision !== getAuthRevision()) return;
         showFloat(`每日签到 +${status.rules.signin}，点击右上角头像领取 →`, 'info');
         sessionStorage.setItem(key, '1');
       }, 1500);
