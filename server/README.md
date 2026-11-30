@@ -4,15 +4,16 @@
 
 ```bash
 cd server
-cp .env.example .env       # 首次：复制环境变量模板
-# 必须配置独立随机 JWT_SECRET；创建管理员前设置 ADMIN_EMAIL、ADMIN_PASSWORD
-# 管理员密码至少16字符且不超过72 UTF-8字节；不得使用模板或历史凭据
-
-npm install                 # 安装依赖
-npm run prisma:migrate      # 首次建表（会在 data/ 下生成 quiz.db）
-npm run seed                # 创建管理员账户
-npm start                   # 启动服务（默认 3001 端口）
+cp .env.example .env        # 首次：复制环境变量模板
+npm ci                      # 安装锁定依赖
+npm run prisma:generate
+npx --no-install prisma migrate deploy
+npm start                   # 默认端口 3001
 ```
+
+- 本地 SQLite 的默认相对路径解析为 `server/prisma/data/quiz.db`。
+- 需要管理后台时，配置有效的 `ADMIN_EMAIL` 和独立随机的 `ADMIN_PASSWORD`，再运行 `npm run seed`。密码至少 16 个字符，至多 72 个 UTF-8 字节。重复初始化已有管理员会保留其密码。历史 `npm run migrate` 仍可用于执行管理员初始化，应用数据库迁移请使用 Prisma CLI。
+- 生产环境使用 `NODE_ENV=production` 和独立的随机 `JWT_SECRET`。可用 `openssl rand -hex 32` 生成并保存到运行环境的秘密配置。设置 `CORS_ORIGIN` 为实际 HTTPS 前端来源，生产监听默认仅限 `127.0.0.1`。使用本机受控的 Nginx 反代时设置 `TRUST_PROXY=loopback`，并按部署配置覆写客户端 IP 头。
 
 ## 目录结构
 
@@ -27,8 +28,8 @@ server/
 │   └── schema.prisma         # 数据库 schema（7 张表）
 ├── db/
 │   ├── prisma.js             # PrismaClient 单例
-│   ├── migrate.js            # 首次初始化（data 目录 + 管理员）
-│   └── seed.js               # 独立管理员种子
+│   ├── migrate.js            # 兼容旧版管理员初始化命令
+│   └── seed.js               # 显式创建管理员
 ├── routes/                   # （任务 2-9）
 │   ├── auth.js               # 注册/登录/登出
 │   ├── user.js               # /api/user/me

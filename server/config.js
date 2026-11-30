@@ -3,6 +3,7 @@
  * 统一集中管理环境变量，避免散落在各个文件。
  */
 require('dotenv').config();
+const { randomBytes } = require('node:crypto');
 
 const toInt = (v, def) => {
   const n = parseInt(v, 10);
@@ -10,25 +11,35 @@ const toInt = (v, def) => {
 };
 
 const production = process.env.NODE_ENV === 'production';
+const jwtSecret = process.env.JWT_SECRET || '';
 if (production) {
-  const secret = process.env.JWT_SECRET || '';
-  if (secret.length < 32 || /change.?me|replace|example|placeholder|default|your.?secret/i.test(secret)) {
+  if (
+    jwtSecret.length < 32 ||
+    /\s|change.?me|replace|example|placeholder|default|your.?secret/i.test(jwtSecret)
+  ) {
     throw new Error('Production JWT_SECRET must be a strong, explicitly configured secret');
   }
 }
 
+const trustProxy = (process.env.TRUST_PROXY || '').trim();
+if (trustProxy && trustProxy !== 'loopback') {
+  throw new Error('TRUST_PROXY must be empty or loopback');
+}
+
 const config = {
   // 基础
+  host: process.env.API_BIND_HOST || (production ? '127.0.0.1' : undefined),
   port: toInt(process.env.PORT, 3001),
-  jwtSecret: process.env.JWT_SECRET || require('crypto').randomBytes(32).toString('hex'),
+  trustProxy: trustProxy || false,
+  jwtSecret: jwtSecret || randomBytes(32).toString('hex'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
-  corsOrigins: (process.env.CORS_ORIGIN || 'http://localhost:5500,http://127.0.0.1:5500')
+  corsOrigins: (process.env.CORS_ORIGIN ?? (production ? '' : 'http://localhost:5500,http://127.0.0.1:5500'))
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean),
 
   // 管理员种子
-  adminEmail: process.env.ADMIN_EMAIL || 'admin@yaoxing.store',
+  adminEmail: (process.env.ADMIN_EMAIL || '').trim(),
   adminPassword: process.env.ADMIN_PASSWORD || '',
 
   // 积分参数

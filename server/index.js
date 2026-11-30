@@ -18,22 +18,28 @@ const config = require('./config');
 const app = express();
 
 // ========== 基础中间件 ==========
-app.set('trust proxy', 1); // 配合 Nginx 反向代理拿真实 IP
-app.use(express.json({ limit: '256kb' }));
-app.use(cookieParser());
+app.disable('x-powered-by');
+app.set('trust proxy', config.trustProxy);
+app.use('/api', (req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
 
 // CORS：允许配置中的前端域名 + 携带 Cookie
+const originDenied = new Error('Origin not allowed');
 app.use(
   cors({
     origin: (origin, cb) => {
       // 同源或无 Origin（如 curl）直接放行
       if (!origin) return cb(null, true);
       if (config.corsOrigins.includes(origin)) return cb(null, true);
-      return cb(new Error('CORS not allowed: ' + origin));
+      return cb(originDenied);
     },
     credentials: true,
   })
 );
+app.use(express.json({ limit: '256kb' }));
+app.use(cookieParser());
 
 // 全局限频：每 IP 每分钟 120 次（API 总体保护）
 const globalLimiter = rateLimit({
@@ -69,12 +75,20 @@ app.use('/admin', express.static(path.join(rootDir, 'admin'), { index: 'admin.ht
 
 // ========== 统一错误处理 ==========
 app.use((err, req, res, next) => {
-  console.error('[error]', err.name || 'Error');
-  if (err.message && err.message.startsWith('CORS not allowed')) {
+  if (res.headersSent) return next(new Error('Response interrupted'));
+  if (err === originDenied) {
     return res.status(403).json({ code: 403, message: '请求来源不允许' });
   }
-  if (err.type === 'entity.parse.failed') return res.status(400).json({ code: 400, message: '请求格式不正确' });
-  if (err.type === 'entity.too.large') return res.status(413).json({ code: 413, message: '请求内容过大' });
+  if (err.type === 'entity.parse.failed' || err.type === 'request.size.invalid' || err.type === 'request.aborted') {
+    return res.status(400).json({ code: 400, message: '请求格式不正确' });
+  }
+  if (err.type === 'entity.too.large') {
+    return res.status(413).json({ code: 413, message: '请求内容过大' });
+  }
+  if (err.type === 'charset.unsupported' || err.type === 'encoding.unsupported') {
+    return res.status(415).json({ code: 415, message: '请求编码不受支持' });
+  }
+  console.error('[api] 请求处理失败');
   res.status(500).json({ code: 500, message: '服务器内部错误' });
 });
 
@@ -85,7 +99,7 @@ app.use((req, res) => {
 
 // ========== 启动 ==========
 if (require.main === module) {
-  app.listen(config.port, () => {
+  app.listen(config.port, config.host, () => {
     console.log(`[server] 积分系统服务已启动: http://localhost:${config.port}`);
     console.log(`[server] 健康检查: http://localhost:${config.port}/api/health`);
 
