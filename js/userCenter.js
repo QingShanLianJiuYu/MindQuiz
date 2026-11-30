@@ -126,7 +126,7 @@ async function renderDrawer() {
           </button>
         </div>
         <div class="uc-meta">
-          <div><i class="fas fa-envelope"></i> ${escapeHtml(user.email)}</div>
+          <div><i class="fas fa-envelope"></i> <span class="uc-account-email"></span></div>
           <div><i class="fas fa-user-friends"></i> 已邀请 ${user.stats.inviteCount} 人</div>
         </div>
         <button class="uc-logout" data-action="logout">
@@ -212,15 +212,18 @@ async function renderDrawer() {
         <div class="uc-body">${tabContent}</div>
       </div>
     `;
-  } catch {
+    const email = drawer.querySelector('.uc-account-email');
+    if (email) email.textContent = user.email;
+  } catch (error) {
     if (!isCurrent()) return;
     drawer.innerHTML = `
       <div class="uc-overlay" data-action="close-drawer"></div>
       <div class="uc-panel">
         <button class="uc-close" data-action="close-drawer"><i class="fas fa-times"></i></button>
-        <div class="uc-error">无法加载个人中心，请关闭后重试。</div>
+        <div class="uc-error"></div>
       </div>
     `;
+    drawer.querySelector('.uc-error').textContent = `加载失败：${error.message || '请关闭后重试。'}`;
   }
 }
 

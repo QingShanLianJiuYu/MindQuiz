@@ -34,6 +34,15 @@ async function loadUser(token) {
   return user;
 }
 
+function expectedAccountChanged(req, user) {
+  const expectedAccount = req.get('X-MindQuiz-Account');
+  return expectedAccount !== undefined && expectedAccount !== String(user.id);
+}
+
+function rejectChangedAccount(res) {
+  return res.status(409).json({ code: 'ACCOUNT_CHANGED', message: '登录账号已切换，请重试' });
+}
+
 async function requireAuth(req, res, next) {
   try {
     const token = extractToken(req);
@@ -41,6 +50,7 @@ async function requireAuth(req, res, next) {
     if (!user) {
       return res.status(401).json({ code: 401, message: '未登录或登录已过期' });
     }
+    if (expectedAccountChanged(req, user)) return rejectChangedAccount(res);
     req.user = user;
     next();
   } catch (e) {
@@ -69,6 +79,7 @@ async function requireAdmin(req, res, next) {
     if (user.role !== 'admin') {
       return res.status(403).json({ code: 403, message: '权限不足' });
     }
+    if (expectedAccountChanged(req, user)) return rejectChangedAccount(res);
     req.user = user;
     next();
   } catch (e) {

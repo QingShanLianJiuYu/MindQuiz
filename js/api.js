@@ -17,6 +17,11 @@ function getBaseUrl() {
 }
 
 const BASE = getBaseUrl();
+let browserAccountId = null;
+
+export function setApiAccountId(accountId) {
+  browserAccountId = accountId;
+}
 
 /**
  * 统一请求封装
@@ -26,10 +31,14 @@ const BASE = getBaseUrl();
  */
 export async function request(path, opts = {}) {
   const url = `${BASE}${path}`;
+  const requestAccountId = browserAccountId;
   const headers = {
     'Content-Type': 'application/json',
     ...(opts.headers || {}),
   };
+  if (opts.method === 'POST' && /^\/api\/(?:user|points|orders|admin)\//.test(path)) {
+    headers['X-MindQuiz-Account'] = requestAccountId === null ? 'guest' : String(requestAccountId);
+  }
 
   let resp;
   try {
@@ -52,6 +61,9 @@ export async function request(path, opts = {}) {
   }
 
   if (!resp.ok) {
+    if (resp.status === 409 && body?.code === 'ACCOUNT_CHANGED' && requestAccountId === browserAccountId) {
+      window.dispatchEvent(new Event('auth-account-mismatch'));
+    }
     const err = new Error((body && body.message) || `HTTP ${resp.status}`);
     err.status = resp.status;
     err.code = body && body.code;

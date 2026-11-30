@@ -35,8 +35,10 @@ test('history is scoped to the current browser session', async (t) => {
   const accounts = new Map([[accountA.email, accountA], [accountB.email, accountB]]);
   let cookieUser = null;
   let pendingProfile = null;
+  let pendingMutation = null;
   let logoutFails = false;
   const requestPaths = [];
+  const mutationAccounts = [];
   const response = (data, status = 200) => Response.json({ code: status === 200 ? 0 : status, data }, { status });
 
   t.mock.method(globalThis, 'fetch', async (path, options) => {
@@ -58,6 +60,19 @@ test('history is scoped to the current browser session', async (t) => {
         if (logoutFails) return response(null, 503);
         cookieUser = null;
         return response(null);
+      case '/api/points/signin': {
+        const expectedAccount = options.headers['X-MindQuiz-Account'];
+        mutationAccounts.push(expectedAccount);
+        if (pendingMutation) {
+          const pending = pendingMutation;
+          pendingMutation = null;
+          return pending.promise;
+        }
+        if (expectedAccount !== String(cookieUser?.id)) {
+          return Response.json({ code: 'ACCOUNT_CHANGED' }, { status: 409 });
+        }
+        return response({ points: 110 });
+      }
       default:
         assert.fail(`Unexpected request ${path}`);
     }
@@ -65,6 +80,7 @@ test('history is scoped to the current browser session', async (t) => {
 
   const auth = await import('../../js/auth.js');
   const history = await import('../../js/history.js');
+  const { pointsApi } = await import('../../js/api.js');
   const ids = () => history.getTestHistory().map((item) => item.testId);
   const save = (testId) => history.saveTestResult(testId, 'result', '◇', '测试结果');
 
@@ -122,5 +138,48 @@ test('history is scoped to the current browser session', async (t) => {
     await auth.initAuth();
     assert.equal(auth.getCurrentUser()?.id, accountB.id);
     assert.deepEqual(ids(), []);
+  });
+
+  await t.test('revalidates account on write mismatch before presenting new account data', async () => {
+    await auth.login({ email: accountA.email });
+    await pointsApi.signin();
+    assert.equal(mutationAccounts.at(-1), String(accountA.id));
+
+    cookieUser = accountB;
+    const nextProfile = Promise.withResolvers();
+    pendingProfile = nextProfile;
+    await assert.rejects(pointsApi.signin(), { code: 'ACCOUNT_CHANGED' });
+    assert.equal(mutationAccounts.at(-1), String(accountA.id));
+    assert.equal(auth.getCurrentUser(), null);
+    assert.deepEqual(ids(), []);
+
+    nextProfile.resolve(response(accountB));
+    await auth.initAuth();
+    await pointsApi.signin();
+    assert.equal(mutationAccounts.at(-1), String(accountB.id));
+
+    const lateMismatch = Promise.withResolvers();
+    pendingMutation = lateMismatch;
+    const previousWrite = pointsApi.signin();
+    await auth.login({ email: accountA.email });
+    const currentRevision = auth.getAuthRevision();
+    lateMismatch.resolve(Response.json({ code: 'ACCOUNT_CHANGED' }, { status: 409 }));
+    await assert.rejects(previousWrite, { code: 'ACCOUNT_CHANGED' });
+    assert.equal(auth.getAuthRevision(), currentRevision);
+    assert.equal(auth.getCurrentUser()?.id, accountA.id);
+  });
+
+  await t.test('uses an anonymous storage event if BroadcastChannel is unavailable', async () => {
+    window.BroadcastChannel = undefined;
+    const legacyBrowserAuth = await import('../../js/auth.js?without-broadcast-channel');
+    await legacyBrowserAuth.login({ email: accountA.email });
+    const key = 'quiz_site_session_signal';
+    assert.match(storage.get(key), /^\d+-[a-z0-9]*$/);
+
+    cookieUser = accountB;
+    window.dispatchEvent(Object.assign(new Event('storage'), { key, newValue: 'signal' }));
+    assert.equal(legacyBrowserAuth.getCurrentUser(), null);
+    await legacyBrowserAuth.initAuth();
+    assert.equal(legacyBrowserAuth.getCurrentUser()?.id, accountB.id);
   });
 });

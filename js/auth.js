@@ -3,7 +3,7 @@
  * - 内存缓存当前用户信息
  * - 发布 auth-state-change 事件，供 UI 统一刷新
  */
-import { authApi, userApi } from './api.js';
+import { authApi, setApiAccountId, userApi } from './api.js';
 
 let currentUser = null;
 let inited = false;
@@ -16,6 +16,7 @@ const listeners = new Set();
 const sessionChannel = typeof window.BroadcastChannel === 'function'
   ? new window.BroadcastChannel('mindquiz-session')
   : null;
+const sessionSignalKey = 'quiz_site_session_signal';
 
 function emit() {
   const snapshot = currentUser ? { ...currentUser } : null;
@@ -33,6 +34,7 @@ function emit() {
 function applySession(user, { ready = true, replace = false } = {}) {
   if (replace || currentUser?.id !== user?.id) authRevision++;
   currentUser = user;
+  setApiAccountId(user?.id ?? null);
   inited = ready;
   emit();
 }
@@ -52,9 +54,26 @@ function resyncSession() {
 sessionChannel?.addEventListener('message', (event) => {
   if (event.data === 'session-changed') resyncSession();
 });
+if (!sessionChannel) {
+  window.addEventListener('storage', (event) => {
+    if (event.key === sessionSignalKey && event.newValue) resyncSession();
+  });
+}
+window.addEventListener('auth-account-mismatch', resyncSession);
 window.addEventListener('pageshow', (event) => {
   if (event.persisted) resyncSession();
 });
+
+function announceSessionChange() {
+  if (sessionChannel) {
+    sessionChannel.postMessage('session-changed');
+    return;
+  }
+  try {
+    // Only trigger the storage event. No account data is shared.
+    localStorage.setItem(sessionSignalKey, `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  } catch {}
+}
 
 /**
  * 首次加载尝试拉取当前用户（静默失败）
@@ -95,7 +114,7 @@ async function changeSession(request) {
   try {
     const data = await request();
     applySession(data?.user ?? null, { replace: true });
-    sessionChannel?.postMessage('session-changed');
+    announceSessionChange();
     if (data?.user) await refreshUser();
     return getCurrentUser();
   } finally {

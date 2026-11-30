@@ -59,10 +59,11 @@ test('isolated API: health, auth, authorization, points, mock orders', { timeout
   server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const origin = 'http://127.0.0.1:' + server.address().port;
-  async function req(path, { method = 'GET', token, body, status = 200, code = 0 } = {}) {
+  async function req(path, { method = 'GET', token, body, expectedAccount, status = 200, code = 0 } = {}) {
     const headers = {};
     if (token) headers.Authorization = 'Bearer ' + token;
     if (body !== undefined) headers['Content-Type'] = 'application/json';
+    if (expectedAccount !== undefined) headers['X-MindQuiz-Account'] = String(expectedAccount);
     const res = await fetch(origin + '/api' + path, {
       method, headers, body: body === undefined ? undefined : JSON.stringify(body),
       signal: AbortSignal.timeout(10000)
@@ -101,6 +102,11 @@ test('isolated API: health, auth, authorization, points, mock orders', { timeout
   assert.equal((await req('/user/me', { token: tokenA })).json.data.email, aEmail);
   assert.equal((await req('/user/me', { token: tokenB })).json.data.email, bEmail);
   await req('/admin/stats', { token: tokenA, status: 403, code: 403 });
+  await req('/points/signin', {
+    method: 'POST', body: {}, token: tokenA, expectedAccount: b.json.data.user.id,
+    status: 409, code: 'ACCOUNT_CHANGED',
+  });
+  assert.equal(await prisma.pointsLog.count({ where: { userId: a.json.data.user.id, type: 'signin' } }), 0);
   await post('/points/consume', {}, tokenA, 400, 400);
   const first = (await post('/points/consume', { testId: 'spirit-animal' }, tokenA)).json.data;
   assert.equal(first.firstFree, true);
@@ -134,6 +140,12 @@ test('isolated API: health, auth, authorization, points, mock orders', { timeout
   assert.equal(created.status, 0);
   assert.equal((await prisma.user.findUnique({ where: { email: 'ci-new-admin@example.com' } })).role, 'admin');
   assert.ok(!(created.stdout + created.stderr).includes(seedEnv.ADMIN_PASSWORD), 'seed must not print password');
+  const adminLogin = await post('/auth/login', { email: 'ci-new-admin@example.com', password: seedEnv.ADMIN_PASSWORD });
+  await req(`/admin/users/${a.json.data.user.id}/adjust-points`, {
+    method: 'POST', body: { delta: 1 }, token: adminLogin.json.data.token,
+    expectedAccount: a.json.data.user.id, status: 409, code: 'ACCOUNT_CHANGED',
+  });
+  assert.equal((await req('/user/me', { token: tokenA })).json.data.points, 90);
   const logout = await post('/auth/logout', {}, tokenA);
   assert.match(logout.headers.get('set-cookie') || '', /token=/);
 });
