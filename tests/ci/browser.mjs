@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { readFile } from 'node:fs/promises';
 import { allTests } from '../../js/data.js';
+import { TestEngine } from '../../js/tests.js';
 
 // Playwright is installed in a dedicated temporary directory by the workflow.
 const require = createRequire(join(process.env.QA_BROWSER_DIR, 'package.json'));
@@ -12,6 +14,9 @@ try {
   for (const [name, viewport, id] of [
     ['desktop', { width: 1440, height: 900 }, 'spirit-animal'],
     ['mobile', { width: 390, height: 844 }, 'mbti-simple'],
+    ['desktop', { width: 1440, height: 900 }, 'love-animal'],
+    ['mobile', { width: 390, height: 844 }, 'career-power'],
+    ['mobile', { width: 390, height: 844 }, 'emotion-energy'],
   ]) {
     const quiz = allTests.find(q => q.id === id);
     assert.ok(quiz, id);
@@ -56,13 +61,40 @@ try {
       }
       await modal.locator('.result-emoji').waitFor({ state: 'visible', timeout: 15000 });
       await modal.locator('[data-action="generate-share"]').waitFor({ state: 'visible' });
-      // Check result/history path; card download is a separate coverage gap.
-      const history = await page.evaluate(() => JSON.parse(localStorage.getItem('quiz_history') || '[]'));
-      assert.ok(Array.isArray(history) && history.some(h => h.testId === id), 'result saved locally');
+      // Use the public history module rather than duplicating its storage key.
+      // Verify the stored result matches the answers actually selected.
+      const expected = new TestEngine();
+      expected.startTest(quiz);
+      quiz.questions.forEach((_, i) => expected.selectAnswer(i, i === 0 ? 1 : 0));
+      const result = expected.calculateResult();
+      const getRecord = () => page.evaluate(async testId => {
+        const history = await import('/js/history.js');
+        return history.getCompletedTest(testId);
+      }, id);
+      const record = await getRecord();
+      assert.ok(record && record.testId === id, 'result saved locally');
+      assert.equal(record.resultKey, result.key, 'saved result matches selected answers');
+      assert.equal(record.resultName, result.name);
+      assert.ok(Number.isFinite(Date.parse(record.completedAt)));
+
+      // Test actual PNG download, not merely existence of a share button.
+      await modal.locator('[data-action="generate-share"]').click();
+      const share = modal.locator('#share-card-area');
+      await share.locator('canvas').waitFor({ state: 'visible' });
+      const downloadPromise = page.waitForEvent('download', { timeout: 15000 });
+      await share.getByRole('button', { name: '保存图片' }).click();
+      const download = await downloadPromise;
+      assert.equal(await download.failure(), null);
+      assert.match(download.suggestedFilename(), /\.png$/i);
+      const bytes = await readFile(await download.path());
+      assert.ok(bytes.length > 8, 'downloaded image is nonempty');
+      assert.deepEqual([...bytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], 'PNG signature');
       await modal.locator('[data-action="go-home"]').click();
       await page.locator('#test-modal').waitFor({ state: 'hidden' });
       await page.reload({ waitUntil: 'domcontentloaded' });
       await card.waitFor({ state: 'visible', timeout: 30000 });
+      await page.locator('#history-container .history-item[data-test-id="' + id + '"]').waitFor({ state: 'visible' });
+      assert.deepEqual(await getRecord(), record, 'history survives reload');
       assert.deepEqual(pageErrors, [], 'unexpected uncaught browser errors');
       console.log('PASS guest browser path:', name, id);
     } finally { await context.close(); }
