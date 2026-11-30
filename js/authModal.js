@@ -134,7 +134,7 @@ function render() {
 
         <div class="auth-footer-text">
           ${isReg
-            ? '注册即代表同意我们的 <a href="#" style="color:#7c3aed;">使用条款</a>'
+            ? '注册需要邮箱。系统会使用设备标识和网络地址防止滥用。'
             : '还没有账号？<a href="#" data-mode="register" style="color:#7c3aed;">免费注册</a>'}
         </div>
       </div>

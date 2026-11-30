@@ -58,8 +58,8 @@ async function recordAlert({ userId, type, detail }) {
         detail: detail ? JSON.stringify(detail) : null,
       },
     });
-  } catch (e) {
-    console.error('[risk] 告警写入失败:', e.code || e.name);
+  } catch {
+    console.error('[risk] 告警写入失败');
   }
 }
 

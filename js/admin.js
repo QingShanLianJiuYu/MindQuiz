@@ -1,7 +1,7 @@
 /**
  * 管理后台逻辑
  */
-import { initAuth, isLoggedIn, getCurrentUser, getAuthRevision, login as doLogin, logout } from './auth.js';
+import { initAuth, getCurrentUser, getAuthRevision, login as doLogin, logout, onAuthChange } from './auth.js';
 import { adminApi, createOperationKey, retryNetwork } from './api.js';
 
 let currentTab = 'stats';
@@ -10,6 +10,14 @@ let currentTab = 'stats';
 (async () => {
   await initAuth();
   checkAccess();
+  if (getCurrentUser()?.role === 'admin') {
+    const authRevision = getAuthRevision();
+    onAuthChange(() => {
+      if (authRevision === getAuthRevision()) return;
+      document.getElementById('admin-shell')?.remove();
+      window.location.reload();
+    });
+  }
 })();
 
 function checkAccess() {
@@ -66,9 +74,15 @@ function showAdminShell() {
   });
 
   // 退出
-  document.getElementById('btn-logout').addEventListener('click', async () => {
-    await logout();
-    window.location.reload();
+  document.getElementById('btn-logout').addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    try {
+      await logout();
+    } catch {
+      button.disabled = false;
+      alert('退出失败，请检查网络后重试');
+    }
   });
 
   renderTab();

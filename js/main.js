@@ -136,7 +136,7 @@ import { ConfettiAnimation } from './confetti.js';
 import { generateShareCard, downloadShareCard } from './share.js';
 import { initWhimsy, burstStardust, playSound, getEncouragement, showWhimsyToast, animateMatchPercent, triggerCombo, resetCombo } from './whimsy.js';
 import { shouldShowPaywall, consumeFreeQuota, renderPaywall, renderPaywallModal, consumePointsForTest, renderPointsConfirm, renderInsufficientPoints } from './paywall.js';
-import { initAuth, isLoggedIn, getCurrentUser, onAuthChange, getAuthRevision, setLocalPoints } from './auth.js';
+import { initAuth, isLoggedIn, getAuthRevision, onAuthChange, setLocalPoints } from './auth.js';
 import { initUserCenter } from './userCenter.js';
 import { initAuthModal } from './authModal.js';
 import { pointsApi, createOperationKey, retryNetwork } from './api.js';
@@ -1169,15 +1169,28 @@ function init() {
   // 先显示骨架屏
   showSkeletonCards();
 
-  // 初始化认证状态（静默拉取当前用户 + 积分）
-  initAuth().then(() => {
-    // 登录态变更后刷新一次卡片标签（任务 7 会让卡片根据积分动态变化）
-    refreshCards();
-  });
-  // 登录/登出后自动刷新卡片
+  // 切换账号时移除上一个会话的报告和提示。
+  let authRevision = getAuthRevision();
   onAuthChange(() => {
+    const currentRevision = getAuthRevision();
+    if (authRevision !== currentRevision && currentTestData) {
+      document.querySelector('.points-confirm-modal [data-act="cancel"]')?.click();
+      document.querySelectorAll('.confirm-dialog, .points-confirm-modal, .points-insufficient-modal, .paywall-modal')
+        .forEach((dialog) => dialog.remove());
+      testModal.classList.remove('modal-active', 'modal-enter', 'modal-leave');
+      testModal.classList.add('hidden');
+      modalContent.replaceChildren();
+      document.body.style.overflow = '';
+      engine.reset();
+      currentTestData = null;
+      currentAttempt = null;
+      isAnswering = false;
+    }
+    authRevision = currentRevision;
     refreshCards();
+    refreshHistory();
   });
+  initAuth();
 
   // 短暂延迟后渲染真实卡片（模拟加载效果）
   setTimeout(() => {

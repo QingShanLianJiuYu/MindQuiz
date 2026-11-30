@@ -2,7 +2,7 @@
  * 充值页面
  * - 选档位 → 生成订单 → 展示收款码（可切换微信/支付宝） → 上报凭证 → 等待人工审核
  */
-import { initAuth, isLoggedIn, getAuthRevision } from './auth.js';
+import { initAuth, isLoggedIn, getAuthRevision, onAuthChange } from './auth.js';
 import { ordersApi, createOperationKey, retryNetwork } from './api.js';
 import { renderPayChannelTabs, getCurrentPayChannel } from './payChannel.js';
 
@@ -177,6 +177,14 @@ async function handleConfirm() {
     `;
     return;
   }
+  const authRevision = getAuthRevision();
+  onAuthChange(() => {
+    if (authRevision === getAuthRevision()) return;
+    payChannelWidget?.destroy();
+    currentOrder = null;
+    document.getElementById('recharge-body')?.remove();
+    window.location.reload();
+  });
   renderTiers();
   document.getElementById('btn-create').addEventListener('click', handleCreate);
 })();

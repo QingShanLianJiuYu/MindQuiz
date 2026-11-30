@@ -154,7 +154,9 @@ router.post('/login', authLimiter, async (req, res, next) => {
 
 // ========== 登出 ==========
 router.post('/logout', (req, res) => {
-  res.clearCookie('token', { path: '/' });
+  const options = cookieOptions();
+  delete options.maxAge;
+  res.clearCookie('token', options);
   res.json({ code: 0, message: '已登出' });
 });
 

@@ -10,35 +10,40 @@ const { requireAuth } = require('../middleware/auth');
 const router = express.Router();
 
 // ========== 获取当前用户 ==========
-router.get('/me', requireAuth, async (req, res) => {
-  const { id, email, points, role, createdAt, invitedById } = req.user;
+router.get('/me', requireAuth, async (req, res, next) => {
+  try {
+    const { id, email, points, role, createdAt, invitedById } = req.user;
 
-  // 附加：邀请统计（用于个人中心展示）
-  const [inviteCount, unlockedCount] = await Promise.all([
-    prisma.invitation.count({ where: { inviterId: id, status: 'approved' } }),
-    prisma.testCompletion.count({ where: { userId: id, unlockedPermanent: true } }),
-  ]);
+    // 附加：邀请统计（用于个人中心展示）
+    const [inviteCount, unlockedCount] = await Promise.all([
+      prisma.invitation.count({ where: { inviterId: id, status: 'approved' } }),
+      prisma.testCompletion.count({ where: { userId: id, unlockedPermanent: true } }),
+    ]);
 
-  res.json({
-    code: 0,
-    data: {
-      id,
-      email,
-      points,
-      role,
-      createdAt,
-      invitedById,
-      inviteLink: `/?invite=${id}`,
-      stats: {
-        inviteCount,
-        unlockedPermanentCount: unlockedCount,
+    res.json({
+      code: 0,
+      data: {
+        id,
+        email,
+        points,
+        role,
+        createdAt,
+        invitedById,
+        inviteLink: `/?invite=${id}`,
+        stats: {
+          inviteCount,
+          unlockedPermanentCount: unlockedCount,
+        },
       },
-    },
-  });
+    });
+  } catch (error) {
+    next(error);
+  }
 });
 
 // ========== 老数据迁移 ==========
 /**
+ * 兼容旧调用方。浏览器登录流程不会自动提交归属未确认的本地数据。
  * body: {
  *   unlockedTests: string[]  // v1 paywall 的 quiz_unlocked_tests
  *   completedTests: { testId, completedAt }[]  // 可选：已完成测试列表
