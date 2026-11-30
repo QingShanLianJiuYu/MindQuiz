@@ -69,11 +69,13 @@ app.use('/admin', express.static(path.join(rootDir, 'admin'), { index: 'admin.ht
 
 // ========== 统一错误处理 ==========
 app.use((err, req, res, next) => {
-  console.error('[error]', err.message);
+  console.error('[error]', err.name || 'Error');
   if (err.message && err.message.startsWith('CORS not allowed')) {
-    return res.status(403).json({ code: 403, message: err.message });
+    return res.status(403).json({ code: 403, message: '请求来源不允许' });
   }
-  res.status(500).json({ code: 500, message: err.message || '服务器内部错误' });
+  if (err.type === 'entity.parse.failed') return res.status(400).json({ code: 400, message: '请求格式不正确' });
+  if (err.type === 'entity.too.large') return res.status(413).json({ code: 413, message: '请求内容过大' });
+  res.status(500).json({ code: 500, message: '服务器内部错误' });
 });
 
 // 404
