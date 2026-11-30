@@ -26,16 +26,16 @@ async function seedAdmin() {
   const existing = await prisma.user.findUnique({ where: { email: config.adminEmail } });
   if (existing) {
     if (existing.role !== 'admin') {
-      await prisma.user.update({
-        where: { id: existing.id },
-        data: { role: 'admin' },
-      });
-      console.log('[seed] 已将现有用户提升为管理员:', config.adminEmail);
+      throw new Error('Administrator email is already assigned to a non-admin account');
     } else {
       console.log('[seed] 管理员已存在，跳过:', config.adminEmail);
     }
     return;
   }
+
+  if (!process.env.ADMIN_EMAIL || config.adminPassword.length < 16 || Buffer.byteLength(config.adminPassword, 'utf8') > 72) {
+      throw new Error('Set ADMIN_EMAIL and an explicit administrator password (16–72 UTF-8 bytes) before seeding');
+    }
 
   const passwordHash = await bcrypt.hash(config.adminPassword, 10);
   await prisma.user.create({
@@ -47,7 +47,7 @@ async function seedAdmin() {
     },
   });
   console.log('[seed] 管理员账户创建成功:', config.adminEmail);
-  console.log('[seed] 初始密码:', config.adminPassword, '（请尽快登录后台修改）');
+
 }
 
 async function main() {
