@@ -78,7 +78,7 @@ try {
 
   async function authenticate(email, mode) {
     await loginButton(page).click();
-    if (mode === 'register') await page.locator('#auth-modal [data-mode="register"]').click();
+    if (mode === 'register') await page.locator('#auth-modal .auth-tab[data-mode="register"]').click();
     await page.locator('#auth-form [name="email"]').fill(email);
     await page.locator('#auth-form [name="password"]').fill(password);
     const api = watchApi(page, `/auth/${mode}`, 'POST');

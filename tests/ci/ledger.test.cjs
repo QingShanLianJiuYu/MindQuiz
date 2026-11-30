@@ -175,7 +175,7 @@ test('isolated ledger and order transactions', { timeout: 90000 }, async (t) => 
     const claims = await Promise.all([switchToAlipay(), switchToAlipay()]);
     for (const result of claims) assert.equal(expect(result).order.status, 'claimed');
     expect(await post('/orders/confirm', { ...claim, payMethod: 'wechat' }, a.token), 400);
-    assert.equal((await detail(order.id)).payMethod, 'alipay');
+    assert.equal((await prisma.order.findUniqueOrThrow({ where: { id: order.id } })).payMethod, 'alipay');
     expect(await review(order.id, 'approve', a.token), 403);
     assert.equal((await prisma.order.findUniqueOrThrow({ where: { id: order.id } })).status, 'claimed');
 
