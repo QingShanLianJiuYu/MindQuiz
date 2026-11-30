@@ -5,7 +5,8 @@
 ```bash
 cd server
 cp .env.example .env       # 首次：复制环境变量模板
-# （可选）编辑 .env 修改 JWT_SECRET、ADMIN_PASSWORD 等
+# 必须配置独立随机 JWT_SECRET；创建管理员前设置 ADMIN_EMAIL、ADMIN_PASSWORD
+# 管理员密码至少16字符且不超过72 UTF-8字节；不得使用模板或历史凭据
 
 npm install                 # 安装依赖
 npm run prisma:migrate      # 首次建表（会在 data/ 下生成 quiz.db）
