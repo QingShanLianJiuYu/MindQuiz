@@ -1,4 +1,4 @@
-# P00-R02 自动化测试说明
+# P00-R02/R03 自动化测试说明与回归证据
 
 ## 目标
 
@@ -10,13 +10,13 @@
 |---|---|---|
 | Quiz data and scoring | tests/ci/quiz.test.mjs | 所有注册题库；ID、题数、数据结构、结果键与权重、固定种子输入、分数独立核对、确定性、修改答案、回退、非法索引、重置 |
 | Isolated SQLite API smoke | tests/ci/api.test.cjs | 实际 Express 服务与迁移后的临时 SQLite；健康检查、注册/登录、用户隔离、管理权限、首次免费/复测扣分、签到、虚拟订单与跨账号隔离 |
-| Desktop and mobile guest browser smoke | tests/ci/browser.mjs | Chromium 桌面及手机视口，真实点击两个代表性测试；首页、介绍、答题、回退改答、结果、历史保存、返回与刷新；游客身份接口模拟为401 |
+| Desktop and mobile guest browser smoke | tests/ci/browser.mjs | Chromium 桌面及手机视口，真实点击五个分类各一个代表性测试；首页、介绍、答题、回退改答、结果一致性、真实 PNG 下载、历史保存、返回与刷新后持久化；游客身份接口模拟为401 |
 
 后端使用随机测试密钥、临时数据库和虚拟账号，不接触真实支付、生产数据或部署环境。浏览器仅允许本机测试站及项目已有 CDN，游客身份接口为明确模拟，不能冒充前后端全链路测试。无测试数据或真实密钥写入仓库。
 
 ## 运行方式
 
-GitHub Actions 配置候选路径：`.github/workflows/quality.yml`。如果已获工作流写入权限并成功创建，它会在 main 的 push、面向 main 的 pull request 和手动运行时触发。以 Actions 实际运行记录为准；若配置未能写入，本文件不是已经启用 CI 的证明。
+GitHub Actions 配置：`.github/workflows/quality.yml`，已随 PR #1 合并至 main。它在 main 的 push、面向 main 的 pull request 和手动运行时触发。浏览器任务固定 Ubuntu 24.04 以兼容 Playwright 1.56.1。以 Actions 实际运行记录为准。
 
 本地可选命令（Node.js 22）：
 
@@ -38,5 +38,14 @@ node --test tests/ci/api.test.cjs
 - 不为绿色状态降低断言、删除失败用例或隐藏异常。
 - CI 失败必须定位、记录、修复或形成明确的阻塞报告；未验证不能关闭问题。
 - 本轮不修改业务代码、收费模式、题库文案和生产环境。
-- 当前仍缺少：所有30项的真实浏览器覆盖、真实分享下载验证、真实移动设备验证、登录态全链路、并发/幂等/异常恢复、完整安全审计、隐私合规、支付退款与对账、性能与无障碍、题库来源与科学效度审查。
+- 当前仍缺少：剩余25项的完整真实浏览器答题路径覆盖、外部社交平台分享验证、真实移动设备验证、登录态全链路、并发/幂等/异常恢复、完整安全审计、隐私合规、支付退款与对账、性能与无障碍、题库来源与科学效度审查。
 - GitHub 分支保护与强制合并检查须另行配置；仅建立 CI 不代表自动阻止合并。
+
+## 2026-11-30 · P00-R03 回归记录
+
+- 受测提交：`026233c0d18bcdbe821d85708cf63303a406d2fb`；[Actions 46417572927](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/46417572927) 三个任务全部成功。
+- 题库/计分：91/91 通过，0 失败；隔离 SQLite API：1 个综合用例通过，0 失败。
+- 浏览器：五个分类代表性用例通过（桌面 spirit-animal、love-animal；移动视口 mbti-simple、career-power、emotion-energy）。均完成回退改答、结果一致性、真实 PNG 下载和刷新后历史记录持久化验证。
+- 上一轮失败：浏览器依赖与运行器不兼容；修正后出现历史断言读取错误存储键的问题。本轮改用实际历史模块公开读取接口，并保留、强化断言，非放宽测试条件。
+- [PR #1](https://github.com/QingShanLianJiuYu/MindQuiz/pull/1) 已合并，合并提交 `f84bd54e4a2876d330f8304039f6ba72963e0038`。本轮未修改业务代码，未执行生产测试。
+- P00 阶段仍未整体验收：本次建立的是初步自动化回归基线，不是上线许可。账号历史迁移协议待单独处理，见 ISSUES.md；原 Moonlight 控制台接入未完成。
