@@ -1,8 +1,8 @@
 /**
  * 管理后台逻辑
  */
-import { initAuth, getCurrentUser, login as doLogin, logout } from './auth.js';
-import { adminApi } from './api.js';
+import { initAuth, isLoggedIn, getCurrentUser, getAuthRevision, login as doLogin, logout } from './auth.js';
+import { adminApi, createOperationKey, retryNetwork } from './api.js';
 
 let currentTab = 'stats';
 
@@ -111,8 +111,8 @@ async function renderStats() {
         </div>
         <div class="stat-card">
           <div class="stat-label">累计充值金额</div>
-          <div class="stat-value">¥${escapeHtml(data.totalRechargedAmount)}</div>
-          <div class="stat-sub">今日 ¥${escapeHtml(data.todayRechargedAmount)}</div>
+          <div class="stat-value">¥${escapeHtml(data.totalRechargedAmount / 100)}</div>
+          <div class="stat-sub">今日 ¥${escapeHtml(data.todayRechargedAmount / 100)}</div>
         </div>
       </div>
       <a href="${escapeHtml(adminApi.exportCsvUrl())}" class="btn btn-adjust" style="display:inline-block;text-decoration:none;">
@@ -138,7 +138,7 @@ async function renderOrders() {
         <option value="pending">未付款</option>
         <option value="approved">已通过</option>
         <option value="rejected">已拒绝</option>
-        <option value="expired">已过期</option>
+        <option value="cancelled">已过期</option>
       </select>
     </div>
     <div id="orders-table">加载中...</div>
@@ -173,7 +173,7 @@ async function loadOrders() {
             <tr>
               <td style="font-family:monospace;font-size:0.75rem;">${escapeHtml(o.id)}</td>
               <td>${escapeHtml(o.user?.email || '-')}</td>
-              <td>¥${escapeHtml(o.amount)}</td>
+              <td>¥${escapeHtml(o.amount / 100)}</td>
               <td>${escapeHtml(o.points)}</td>
               <td>${renderPayTag(o.payMethod)}</td>
               <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(o.payEvidence || '')}">${escapeHtml(o.payEvidence || '-')}</td>
@@ -260,6 +260,7 @@ async function loadUsers() {
       </table>
     `;
     tableEl.querySelectorAll('button[data-act="adjust"]').forEach((btn) => {
+      let pendingAdjustment;
       btn.addEventListener('click', async () => {
         const id = Number(btn.dataset.id);
         const deltaStr = prompt('积分变动（正数为加，负数为扣）：');
@@ -270,11 +271,22 @@ async function loadUsers() {
           return;
         }
         const reason = prompt('备注理由：') || '';
+        const revision = getAuthRevision();
+        const stillCurrent = () => getAuthRevision() === revision;
+        if (pendingAdjustment?.delta !== delta || pendingAdjustment.reason !== reason || pendingAdjustment.revision !== revision) {
+          pendingAdjustment = { delta, reason, revision, key: createOperationKey() };
+        }
+        const { key } = pendingAdjustment;
+        btn.disabled = true;
         try {
-          await adminApi.adjustPoints(id, delta, reason);
-          loadUsers();
+          await retryNetwork(() => adminApi.adjustPoints(id, delta, reason, key), stillCurrent);
+          if (!stillCurrent()) return;
+          pendingAdjustment = null;
+          await loadUsers();
         } catch (e) {
-          alert('操作失败：' + e.message);
+          if (stillCurrent()) alert('操作失败：' + e.message);
+        } finally {
+          btn.disabled = false;
         }
       });
     });

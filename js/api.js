@@ -73,8 +73,26 @@ export async function request(path, opts = {}) {
 
 // ===== 便捷方法 =====
 export const get = (path) => request(path, { method: 'GET' });
-export const post = (path, body) =>
-  request(path, { method: 'POST', body: JSON.stringify(body || {}) });
+export const post = (path, body, operationKey) => request(path, {
+  method: 'POST',
+  body: JSON.stringify(body || {}),
+  headers: operationKey ? { 'Idempotency-Key': operationKey } : undefined,
+});
+
+export function createOperationKey() {
+  return crypto.getRandomValues(new Uint32Array(4)).join('-');
+}
+
+// A network failure may arrive after commit. Replay the same keyed request
+// only while the original session still owns it.
+export async function retryNetwork(operation, stillCurrent) {
+  try {
+    return await operation();
+  } catch (error) {
+    if (error.kind !== 'network' || !stillCurrent()) throw error;
+    return operation();
+  }
+}
 
 // ===== 分组 API =====
 export const authApi = {
@@ -90,15 +108,15 @@ export const userApi = {
 
 export const pointsApi = {
   signin: () => post('/api/points/signin'),
-  consume: (testId) => post('/api/points/consume', { testId }),
-  shareReward: (payload) => post('/api/points/share-reward', payload || {}),
+  consume: (testId, options = {}, key) => post('/api/points/consume', { testId, ...options }, key),
+  shareReward: (payload, key) => post('/api/points/share-reward', payload, key),
   log: (page = 1, pageSize = 30) => get(`/api/points/log?page=${page}&pageSize=${pageSize}`),
   status: () => get('/api/points/status'),
 };
 
 export const ordersApi = {
   tiers: () => get('/api/orders/tiers'),
-  create: (payload) => post('/api/orders/create', payload),
+  create: (payload, key) => post('/api/orders/create', payload, key),
   confirm: (payload) => post('/api/orders/confirm', payload),
   mine: (page = 1, pageSize = 20) => get(`/api/orders/mine?page=${page}&pageSize=${pageSize}`),
   detail: (id) => get(`/api/orders/${encodeURIComponent(id)}`),
@@ -112,8 +130,8 @@ export const adminApi = {
   rejectOrder: (id, reason) => post(`/api/admin/orders/${encodeURIComponent(id)}/reject`, { reason }),
   users: (keyword = '', page = 1, pageSize = 30) =>
     get(`/api/admin/users?keyword=${encodeURIComponent(keyword)}&page=${page}&pageSize=${pageSize}`),
-  adjustPoints: (userId, delta, reason) =>
-    post(`/api/admin/users/${userId}/adjust-points`, { delta, reason }),
+  adjustPoints: (userId, delta, reason, key) =>
+    post(`/api/admin/users/${userId}/adjust-points`, { delta, reason }, key),
   alerts: () => get('/api/admin/alerts'),
   audit: () => get('/api/admin/audit'),
   exportCsvUrl: () => `${window.location.origin}/api/admin/stats/export`,

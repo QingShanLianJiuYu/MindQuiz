@@ -2,9 +2,9 @@
  * 充值页面
  * - 选档位 → 生成订单 → 展示收款码（可切换微信/支付宝） → 上报凭证 → 等待人工审核
  */
-import { initAuth, isLoggedIn, getCurrentUser } from './auth.js';
-import { ordersApi } from './api.js';
-import { renderPayChannelTabs, getCurrentPayChannel, setPayChannel } from './payChannel.js';
+import { initAuth, isLoggedIn, getAuthRevision } from './auth.js';
+import { ordersApi, createOperationKey, retryNetwork } from './api.js';
+import { renderPayChannelTabs, getCurrentPayChannel } from './payChannel.js';
 
 const TIERS = [
   { amount: 1, points: 100, tag: '体验' },
@@ -15,6 +15,7 @@ const TIERS = [
 
 let selectedTier = null;
 let currentOrder = null;
+let pendingCreation = null;
 let payChannelWidget = null; // renderPayChannelTabs 返回的控制器
 
 function renderTiers() {
@@ -50,21 +51,25 @@ async function handleCreate() {
   }
   const btn = document.getElementById('btn-create');
   btn.disabled = true;
-  // 后端需要 tierId 来校验档位，此处按金额匹配后端的 config.rechargeTiers
-  // 现有后端 create 接口期望 { tierId, payMethod }，但旧前端传的是 { amount, payMethod } —— 为向后兼容都传上
-  const channel = getCurrentPayChannel();
-  const tierIdx = TIERS.findIndex((t) => t.amount === selectedTier.amount);
+  const payMethod = getCurrentPayChannel();
+  const tierId = `t${TIERS.indexOf(selectedTier) + 1}`;
+  const revision = getAuthRevision();
+  const stillCurrent = () => getAuthRevision() === revision;
+  if (pendingCreation?.tierId !== tierId || pendingCreation.payMethod !== payMethod || pendingCreation.revision !== revision) {
+    pendingCreation = { tierId, payMethod, revision, key: createOperationKey() };
+  }
+  const { key } = pendingCreation;
   try {
-    const data = await ordersApi.create({
-      tierId: `t${tierIdx + 1}`, // 对应后端 config.rechargeTiers: t1/t2/t3/t4
-      amount: selectedTier.amount,
-      payMethod: channel,
-    });
+    const data = await retryNetwork(() => ordersApi.create({ tierId, payMethod }, key), stillCurrent);
+    if (!stillCurrent()) return;
+    pendingCreation = null;
     currentOrder = data.order;
     showPayStep();
   } catch (e) {
-    alert('创建订单失败：' + e.message);
-    btn.disabled = false;
+    if (stillCurrent()) {
+      alert('创建订单失败：' + e.message);
+      btn.disabled = false;
+    }
   }
 }
 
@@ -74,12 +79,13 @@ function showPayStep() {
   sel.style.display = 'none';
   pay.style.display = 'block';
 
+  const amountYuan = currentOrder.amount / 100;
   pay.innerHTML = `
     <a href="#" class="btn-back" id="btn-change-tier">
       <i class="fas fa-arrow-left"></i> 重新选择档位
     </a>
     <div class="tip-box">
-      <i class="fas fa-qrcode"></i> 请选择付款方式并扫码支付 <strong>¥${currentOrder.amount}</strong>
+      <i class="fas fa-qrcode"></i> 请选择付款方式并扫码支付 <strong>¥${amountYuan}</strong>
     </div>
     <div id="pay-channel-host"></div>
     <div class="order-info" style="margin-top: 0.8rem;">
@@ -98,12 +104,8 @@ function showPayStep() {
   // 挂载双码切换组件
   const host = document.getElementById('pay-channel-host');
   payChannelWidget = renderPayChannelTabs(host, {
-    amount: currentOrder.amount,
+    amount: amountYuan,
     initial: currentOrder.payMethod || getCurrentPayChannel(),
-    onChange: (ch) => {
-      // 切换时写入偏好；订单最终归属以 currentOrder.payMethod 为准
-      setPayChannel(ch);
-    },
   });
 
   document.getElementById('btn-change-tier').addEventListener('click', (e) => {
@@ -129,12 +131,13 @@ async function handleConfirm() {
     return;
   }
   btn.disabled = true;
+  const revision = getAuthRevision();
+  const order = currentOrder;
+  const stillCurrent = () => getAuthRevision() === revision && currentOrder === order;
+  const payload = { orderId: order.id, payMethod: payChannelWidget.getChannel(), payEvidence: evidence };
   try {
-    await ordersApi.confirm({
-      orderId: currentOrder.id,
-      payEvidence: evidence,
-      evidence, // 兼容老字段名
-    });
+    await retryNetwork(() => ordersApi.confirm(payload), stillCurrent);
+    if (!stillCurrent()) return;
     if (payChannelWidget) {
       payChannelWidget.destroy();
       payChannelWidget = null;
@@ -150,8 +153,10 @@ async function handleConfirm() {
       </div>
     `;
   } catch (e) {
-    alert('提交失败：' + e.message);
-    btn.disabled = false;
+    if (stillCurrent()) {
+      alert('提交失败：' + e.message);
+      btn.disabled = false;
+    }
   }
 }
 

@@ -7,8 +7,8 @@
  *
  * 兼容性：保留原有所有导出接口，额外增加登录态感知的版本。
  */
-import { isLoggedIn, getCurrentUser, setLocalPoints, refreshUser } from './auth.js';
-import { pointsApi } from './api.js';
+import { isLoggedIn, getCurrentUser, getAuthRevision, setLocalPoints, refreshUser } from './auth.js';
+import { pointsApi, retryNetwork } from './api.js';
 import { renderPayChannelTabs } from './payChannel.js';
 
 // ===== 常量 =====
@@ -107,6 +107,7 @@ export function getFreeTestsRemaining() {
  * 调用后端消耗积分做测试
  * @returns {Promise<{
  *   ok: boolean,
+ *   confirmationRequired?: boolean,
  *   firstFree?: boolean,
  *   unlockedPermanent?: boolean,
  *   charged?: number,
@@ -117,10 +118,16 @@ export function getFreeTestsRemaining() {
  *   error?: string
  * }>}
  */
-export async function consumePointsForTest(testId) {
+export async function consumePointsForTest(testId, options, key) {
+  const authRevision = getAuthRevision();
+  const stillCurrent = () => getAuthRevision() === authRevision;
   try {
-    const data = await pointsApi.consume(testId);
-    if (typeof data.points === 'number') setLocalPoints(data.points);
+    const consume = () => pointsApi.consume(testId, options, key);
+    const data = await (key || options?.attemptId ? retryNetwork(consume, stillCurrent) : consume());
+    if (stillCurrent() && typeof data.points === 'number') setLocalPoints(data.points);
+    if (data.confirmationRequired) {
+      return { ok: false, confirmationRequired: true, required: data.required, points: data.points };
+    }
     return {
       ok: true,
       firstFree: !!data.firstFree,
@@ -145,9 +152,9 @@ export async function consumePointsForTest(testId) {
  * 渲染"积分消耗确认层"
  * 已登录用户看到结果页前先确认是否消耗 20 积分
  *
- * @param {{testName: string, points: number, onConfirm: Function, onCancel: Function}} opts
+ * @param {{testName: string, points: number, required: number, onConfirm: Function, onCancel: Function}} opts
  */
-export function renderPointsConfirm({ testName, points, onConfirm, onCancel }) {
+export function renderPointsConfirm({ testName, points, required, onConfirm, onCancel }) {
   const existing = document.querySelector('.points-confirm-modal');
   if (existing) existing.remove();
 
@@ -160,15 +167,15 @@ export function renderPointsConfirm({ testName, points, onConfirm, onCancel }) {
       <h3 class="points-confirm-title">查看完整结果</h3>
       <p class="points-confirm-text">
         本次查看 <strong>《${testName}》</strong> 完整报告将消耗
-        <span class="points-confirm-cost">${POINTS_PER_TEST} 积分</span>
+        <span class="points-confirm-cost">${required} 积分</span>
       </p>
-      <p class="points-confirm-balance">当前积分：<strong>${points}</strong> · 扣除后剩余：<strong>${Math.max(0, points - POINTS_PER_TEST)}</strong></p>
+      <p class="points-confirm-balance">当前积分：<strong>${points}</strong> · 扣除后剩余：<strong>${Math.max(0, points - required)}</strong></p>
       <div class="points-confirm-actions">
         <button class="points-confirm-cancel" data-act="cancel">
           <i class="fas fa-times"></i> 暂不查看
         </button>
         <button class="points-confirm-ok" data-act="ok">
-          <i class="fas fa-check"></i> 确认消耗 ${POINTS_PER_TEST} 积分
+          <i class="fas fa-check"></i> 确认消耗 ${required} 积分
         </button>
       </div>
     </div>
@@ -176,23 +183,18 @@ export function renderPointsConfirm({ testName, points, onConfirm, onCancel }) {
   document.body.appendChild(modal);
   requestAnimationFrame(() => modal.classList.add('active'));
 
-  const close = () => {
+  let finished = false;
+  function finish(action) {
+    if (finished) return;
+    finished = true;
     modal.classList.remove('active');
     setTimeout(() => modal.remove(), 300);
-  };
+    action?.();
+  }
 
-  modal.querySelector('.points-confirm-overlay').addEventListener('click', () => {
-    close();
-    if (onCancel) onCancel();
-  });
-  modal.querySelector('[data-act="cancel"]').addEventListener('click', () => {
-    close();
-    if (onCancel) onCancel();
-  });
-  modal.querySelector('[data-act="ok"]').addEventListener('click', () => {
-    close();
-    if (onConfirm) onConfirm();
-  });
+  modal.querySelector('.points-confirm-overlay').addEventListener('click', () => finish(onCancel));
+  modal.querySelector('[data-act="cancel"]').addEventListener('click', () => finish(onCancel));
+  modal.querySelector('[data-act="ok"]').addEventListener('click', () => finish(onConfirm));
 }
 
 /**
