@@ -233,6 +233,15 @@ router.get('/audit', async (req, res, next) => {
 });
 
 // ========== 导出 CSV ==========
+function csvCell(value) {
+  let text = String(value);
+  // Keep text that spreadsheets might interpret as a formula as literal text.
+  if (typeof value === 'string' && (/^[\t\r\n]/.test(text) || /^\s*[=+@\-＝＋＠－]/u.test(text))) {
+    text = "'" + text;
+  }
+  return `"${text.replaceAll('"', '""')}"`;
+}
+
 router.get('/stats/export', async (req, res, next) => {
   try {
     const users = await prisma.user.findMany({
@@ -250,7 +259,7 @@ router.get('/stats/export', async (req, res, next) => {
         u.createdAt.toISOString(),
       ]),
     ];
-    const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const csv = rows.map((row) => row.map(csvCell).join(',')).join('\n');
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
     res.setHeader('Content-Disposition', `attachment; filename="users-${Date.now()}.csv"`);
     res.send('\ufeff' + csv); // BOM，Excel 打开不乱码
