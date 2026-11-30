@@ -148,6 +148,7 @@ let currentSort = 'hot';
 let currentTestData = null;
 let currentAttempt = null;
 let isAnswering = false; // 答题状态标记
+let closeModalTimer;
 
 // ===== DOM 元素引用 =====
 const testCardsGrid = document.getElementById('test-cards-grid');
@@ -206,6 +207,7 @@ function refreshCards() {
  * 打开模态框（带过渡动画）
  */
 function openModal() {
+  clearTimeout(closeModalTimer);
   testModal.classList.remove('hidden');
   testModal.classList.add('modal-enter');
   testModal.classList.remove('modal-active', 'modal-leave');
@@ -232,12 +234,14 @@ function closeModal(force = false) {
   testModal.classList.remove('modal-active');
   testModal.classList.add('modal-leave');
 
-  setTimeout(() => {
+  clearTimeout(closeModalTimer);
+  closeModalTimer = setTimeout(() => {
     testModal.classList.add('hidden');
     testModal.classList.remove('modal-leave', 'modal-enter');
     document.body.style.overflow = '';
     engine.reset();
     currentTestData = null;
+    currentAttempt = null;
     isAnswering = false;
   }, 350);
 }
@@ -246,17 +250,7 @@ function closeModal(force = false) {
  * 强制关闭模态框（跳过确认，带动画）
  */
 function forceCloseModal() {
-  testModal.classList.remove('modal-active');
-  testModal.classList.add('modal-leave');
-
-  setTimeout(() => {
-    testModal.classList.add('hidden');
-    testModal.classList.remove('modal-leave', 'modal-enter');
-    document.body.style.overflow = '';
-    engine.reset();
-    currentTestData = null;
-    isAnswering = false;
-  }, 350);
+  closeModal(true);
 }
 
 /**
@@ -835,8 +829,11 @@ if (modalContent) {
           if (candidates.length > 0) {
             const next = candidates[Math.floor(Math.random() * candidates.length)];
             // 关闭当前 → 打开新测试
+            const revision = getAuthRevision();
             closeModal();
-            setTimeout(() => openTestIntro(next.id), 220);
+            setTimeout(() => {
+              if (revision === getAuthRevision()) openTestIntro(next.id);
+            }, 220);
           }
         }
         break;
@@ -1187,6 +1184,7 @@ function init() {
       document.querySelectorAll('.whimsy-toast').forEach((toast) => toast.remove());
     }
     if (authRevision !== currentRevision && currentTestData) {
+      clearTimeout(closeModalTimer);
       document.querySelector('.points-confirm-modal [data-act="cancel"]')?.click();
       document.querySelectorAll('.confirm-dialog, .points-confirm-modal, .points-insufficient-modal, .paywall-modal')
         .forEach((dialog) => dialog.remove());

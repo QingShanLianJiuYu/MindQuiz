@@ -181,6 +181,16 @@ try {
   await modal.locator('.result-emoji').waitFor();
   assert.equal(await getBalance(), 80, 'accepting the quote deducts the configured cost once');
 
+  await modal.locator('[data-action="take-another"]').click();
+  const recommendedStart = modal.locator('[data-action="start-test"]');
+  const recommendedId = await recommendedStart.getAttribute('data-test-id');
+  assert.notEqual(recommendedId, accountA);
+  const recommendedQuiz = allTests.find(test => test.id === recommendedId);
+  assert.ok(recommendedQuiz);
+  await recommendedStart.click();
+  await modal.locator('[data-action="select-option"][data-option-index="0"]').click();
+  await modal.getByRole('heading', { name: recommendedQuiz.questions[1].question.trim(), exact: true }).waitFor();
+
   // Hold the first synthetic order request so a second tier click happens
   // while creation is in flight. Release it to the real isolated API.
   const recharge = await context.newPage();
