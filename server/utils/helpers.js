@@ -32,12 +32,7 @@ function hoursAgo(n) {
  * 从请求对象提取真实 IP（配合 trust proxy）
  */
 function getClientIp(req) {
-  return (
-    req.headers['x-forwarded-for']?.split(',')[0]?.trim() ||
-    req.ip ||
-    req.connection?.remoteAddress ||
-    ''
-  );
+  return req.ip || req.socket?.remoteAddress || '';
 }
 
 /**

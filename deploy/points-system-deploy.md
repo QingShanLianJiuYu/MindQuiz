@@ -1,165 +1,50 @@
 # 积分系统部署文档
 
-> 目标环境：宝塔面板 + CentOS/Ubuntu + Node.js 18+ + Nginx。
->
-> 域名：`fun.yaoxing.store`（前端） / `fun.yaoxing.store/api/*`（后端，通过 Nginx 反代到 `127.0.0.1:3001`）
+以下步骤以 Node.js 22、同机 Nginx 和 PM2 为例。Nginx 模板中的历史域名和目录需要按获批的发布配置替换。
 
----
+## 后端配置与数据库迁移
 
-## 📋 部署前置
+后端、SQLite 数据库、配置及仓库放在 Nginx 站点根目录之外。后端进程使用专用账户，并对数据库目录具有读写权限。已有部署升级前先备份数据库，并在隔离实例演练恢复。
 
-- 服务器已安装：Node.js 18+、npm 9+、pm2（`npm i -g pm2`）
-- 宝塔面板已配置域名 `fun.yaoxing.store` 并指向项目目录 `/www/wwwroot/quiz-fun`
-- 已将整个项目（含 `server/` 目录）上传到 `/www/wwwroot/quiz-fun`
-
-## 🔧 Step 1 · 后端部署
+首次部署时先创建 `DATABASE_URL` 指向的文件父目录（示例为 `/srv/mindquiz/data`）。将该目录归属后端专用账户并限制访问权限，确保进程能在同一目录写入 SQLite 数据库和日志文件。
 
 ```bash
-cd /www/wwwroot/quiz-fun/server
-
-# 1. 安装依赖
-npm install --production
-
-# 2. 复制环境变量
-cp .env.example .env
-vim .env
+cd /srv/mindquiz/server
+npm ci --include=dev
+cp .env.example .env         # 仅首次部署，保留已有运行配置
 ```
 
-**`.env` 必填项：**
+首次部署可从以下运行配置开始。限制配置文件权限，并在启动前设置独立的随机 `JWT_SECRET`。可用 `openssl rand -hex 32` 生成随机密钥并保存到服务的秘密配置。
 
 ```ini
 NODE_ENV=production
+API_BIND_HOST=127.0.0.1
 PORT=3001
-DATABASE_URL="file:./prisma/points.db"
-JWT_SECRET="换成一段 32 位以上的随机字符串"
-COOKIE_NAME="quiz_session"
-COOKIE_DOMAIN=".yaoxing.store"      # 让 fun.yaoxing.store 和 yaoxing.store 共享登录态
-COOKIE_SECURE=true                  # 生产必须开 HTTPS
-CORS_ORIGIN="https://fun.yaoxing.store,https://yaoxing.store"
-
-# 管理员账号（首次 seed 时写入数据库）
-ADMIN_EMAIL="你的邮箱@xx.com"
-ADMIN_PASSWORD="一个强密码"
-
-# 积分规则（可选覆盖，默认值见 config.js）
-POINTS_REGISTER=100
-POINTS_SIGNIN=10
-POINTS_SHARE=5
-POINTS_INVITE=50
-POINTS_PER_TEST=20
+TRUST_PROXY=loopback
+DATABASE_URL="file:/srv/mindquiz/data/quiz.db"
+JWT_SECRET=""
+CORS_ORIGIN="https://fun.yaoxing.store"
 ```
 
+`CORS_ORIGIN` 使用实际前端 HTTPS 来源，同源站点也需要列入。生产环境的会话 Cookie 自动启用 Secure，并按主机隔离。积分配置项和默认值见 [后端环境变量模板](../server/.env.example)。
+
 ```bash
-# 3. 生成 Prisma Client + 创建数据库
-npx prisma generate
-npm run migrate
-
-# 4. 创建管理员账号
-npm run seed
-
-# 5. 用 pm2 启动
+npm run prisma:generate
+npx --no-install prisma migrate deploy
 pm2 start index.js --name quiz-points-api
-pm2 save
-pm2 startup          # 按提示把 pm2 设为开机自启
+curl --fail http://127.0.0.1:3001/api/health
 ```
 
-验证：`curl http://127.0.0.1:3001/api/health` 应返回 `{"status":"ok",...}`
+健康检查成功时返回包含 `"ok":true` 的 JSON。需要创建管理员时，通过受控环境变量传入获批的 `ADMIN_EMAIL` 和独立随机的 `ADMIN_PASSWORD`，执行 `npm run seed`。完成后从服务配置移除种子变量。管理员初始化会保留已存在管理员的密码。密码恢复按组织批准的流程处理，并先在隔离副本验证。
 
-## 🌐 Step 2 · Nginx 反代配置
+## Nginx 与公开文件
 
-编辑宝塔面板中 `fun.yaoxing.store` 的站点配置（或直接改 `/www/server/panel/vhost/nginx/fun.yaoxing.store.conf`），在 `server {...}` 块内添加：
+按 [Nginx 模板](fun.yaoxing.store.conf) 配置 `/api/` 反向代理。Nginx 覆写客户端 IP 头，将包括 OPTIONS 在内的所有 API 请求转发给应用，由后端核对 CORS 来源。仅当 Nginx 直接接收入站请求、应用监听环回地址时使用 `TRUST_PROXY=loopback`。代理拓扑变更前，在隔离环境验证客户端 IP 和限频。
 
-```nginx
-# ========== 后端 API 反代 ==========
-location /api/ {
-    proxy_pass http://127.0.0.1:3001;
-    proxy_http_version 1.1;
-    proxy_set_header Host $host;
-    proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    proxy_set_header X-Forwarded-Proto $scheme;
-    proxy_set_header Upgrade $http_upgrade;
-    proxy_set_header Connection "upgrade";
-    proxy_read_timeout 60s;
-    proxy_send_timeout 60s;
-    # 跨域由后端处理，此处不再加 Access-Control 头以免冲突
-}
+Nginx 站点根目录只包含获批的静态资源。将首页、所需 JavaScript、CSS、图标和批准的图片复制到模板所用的 `/var/www/fun-quiz/public`。管理页面、充值页面及相关资产按首发范围发布。使用获批域名配置 HTTPS 和 HTTP 跳转，再用 `nginx -t` 校验配置。
 
-# ========== 管理后台额外保护（可选：IP 白名单） ==========
-# location = /admin.html {
-#     allow 你的家庭宽带IP;
-#     deny all;
-#     try_files $uri =404;
-# }
-```
+## 验收与更新
 
-重启 Nginx：`nginx -t && nginx -s reload`
+先在隔离实例中使用临时数据库、虚拟账号及模拟订单验证健康检查、登录与退出、管理权限、公开文件范围，以及 [积分端到端用例](../tests/points-e2e.md) 中纳入发布范围的核心路径。
 
-## 📂 Step 3 · 前端静态资源
-
-前端仍由宝塔默认 Nginx 托管 `/www/wwwroot/quiz-fun/` 目录（index.html、admin.html、recharge.html、js/、css/、assets/）。
-
-**无需额外构建**，所有前端代码都是原生 ES Module + CDN Tailwind，浏览器直接跑。
-
-确保以下文件已上传：
-- `index.html`、`admin.html`、`recharge.html`
-- `js/*.js`（api、auth、paywall、userCenter、authModal、admin、recharge 等）
-- `css/style.css`
-- `assets/pay.jpg`（收款码）
-- `favicon.svg`
-
-## 🔐 Step 4 · HTTPS 和安全
-
-- 在宝塔申请 Let's Encrypt 免费证书，开启"强制 HTTPS"
-- 确保 `.env` 里 `COOKIE_SECURE=true`
-- 管理后台建议加 IP 白名单（见 Nginx 配置注释）或使用临时 Basic Auth
-
-## ✅ Step 5 · 上线自检
-
-1. 访问 `https://fun.yaoxing.store`，页面正常渲染
-2. `https://fun.yaoxing.store/api/health` 返回健康状态
-3. 注册一个测试账号，完成 [tests/points-e2e.md](../tests/points-e2e.md) 清单中的核心用例（至少 Case 1-3、9、10）
-4. 管理后台 `https://fun.yaoxing.store/admin.html` 能正常登录并查看数据概览
-
-## 🔄 后续更新流程
-
-```bash
-cd /www/wwwroot/quiz-fun
-git pull                                  # 如果用 git 管理
-cd server && npm install --production    # 依赖有变化时
-npx prisma generate                       # schema 有变化时
-npm run migrate                           # 数据库有新迁移时
-pm2 restart quiz-points-api
-```
-
-## 🆘 常见问题
-
-**Q1：前端请求 `/api/*` 报 404**
-→ 检查 Nginx 的 `location /api/` 块是否正确，`proxy_pass` 地址是否含端口。
-
-**Q2：Cookie 不生效、每次刷新都要重新登录**
-→ 检查 `.env` 的 `COOKIE_DOMAIN` 是否与访问域名匹配，生产环境必须 `COOKIE_SECURE=true` 且站点用 HTTPS。
-
-**Q3：管理员账号忘记密码**
-→ 可以在服务器直接改数据库：
-```bash
-cd /www/wwwroot/quiz-fun/server
-node -e "const bcrypt=require('bcrypt');bcrypt.hash('新密码',10).then(h=>console.log(h))"
-# 拿到 hash 后用 sqlite3 命令更新 User 表的 passwordHash 字段
-```
-
-**Q4：订单 24 小时未确认自动过期没生效**
-→ 检查 pm2 日志：`pm2 logs quiz-points-api --lines 100`，查找 `orderCleanup` 输出；如未运行，可能是 index.js 未正确 require jobs/orderCleanup。
-
-**Q5：用户反馈充值后迟迟不到账**
-→ 登录管理后台 → 订单审核 → 找到 `claimed` 状态的订单 → 手动点击"通过"。本期无自动化支付网关，所有订单需人工核验。
-
-## 📊 监控建议
-
-- 每天早晨花 3 分钟扫一眼：管理后台 → 数据概览 → 看累计/今日的 4 个数字是否合理
-- 每周导出一次用户 CSV，本地备份
-- 关注"风控告警"tab，如有 `daily_points_spike` 或 `suspicious_invite` 告警即时复查
-
-## 🎯 下一步建议
-
-本期（青铜版）是积分系统的 MVP。跑 2 周数据后参考 [requirements.md · 成功标准](../.codebuddy/plan/points-system/requirements.md) 决定是否升级到白银版（七日签到、首充双倍、月卡会员、真实支付接口）。
+后续发布在已审查的应用版本上安装锁定依赖、生成 Prisma 客户端并执行 `prisma migrate deploy`，再重启服务并检查健康状态。数据库备份、访问和恢复须遵循已确认的保留范围和审计要求。

@@ -1,7 +1,7 @@
 /**
  * 管理后台逻辑
  */
-import { initAuth, isLoggedIn, getCurrentUser, login as doLogin, logout } from './auth.js';
+import { initAuth, getCurrentUser, login as doLogin, logout } from './auth.js';
 import { adminApi } from './api.js';
 
 let currentTab = 'stats';
@@ -96,31 +96,31 @@ async function renderStats() {
       <div class="stat-grid">
         <div class="stat-card">
           <div class="stat-label">累计用户</div>
-          <div class="stat-value">${data.totalUsers}</div>
-          <div class="stat-sub">今日 +${data.todayUsers}</div>
+          <div class="stat-value">${escapeHtml(data.totalUsers)}</div>
+          <div class="stat-sub">今日 +${escapeHtml(data.todayUsers)}</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">累计测试次数</div>
-          <div class="stat-value">${data.totalTests}</div>
-          <div class="stat-sub">今日 +${data.todayTests}</div>
+          <div class="stat-value">${escapeHtml(data.totalTests)}</div>
+          <div class="stat-sub">今日 +${escapeHtml(data.todayTests)}</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">累计消耗积分</div>
-          <div class="stat-value">${data.totalConsumedPoints}</div>
-          <div class="stat-sub">今日 ${data.todayConsumedPoints}</div>
+          <div class="stat-value">${escapeHtml(data.totalConsumedPoints)}</div>
+          <div class="stat-sub">今日 ${escapeHtml(data.todayConsumedPoints)}</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">累计充值金额</div>
-          <div class="stat-value">¥${data.totalRechargedAmount}</div>
-          <div class="stat-sub">今日 ¥${data.todayRechargedAmount}</div>
+          <div class="stat-value">¥${escapeHtml(data.totalRechargedAmount)}</div>
+          <div class="stat-sub">今日 ¥${escapeHtml(data.todayRechargedAmount)}</div>
         </div>
       </div>
-      <a href="${adminApi.exportCsvUrl()}" class="btn btn-adjust" style="display:inline-block;text-decoration:none;">
+      <a href="${escapeHtml(adminApi.exportCsvUrl())}" class="btn btn-adjust" style="display:inline-block;text-decoration:none;">
         <i class="fas fa-download"></i> 导出用户 CSV
       </a>
     `;
   } catch (e) {
-    panel.innerHTML = `<div class="admin-title">数据概览</div><div style="color:#dc2626;">加载失败：${e.message}</div>`;
+    panel.innerHTML = `<div class="admin-title">数据概览</div><div style="color:#dc2626;">加载失败：${escapeHtml(e.message)}</div>`;
   }
 }
 
@@ -171,18 +171,18 @@ async function loadOrders() {
         <tbody>
           ${data.items.map((o) => `
             <tr>
-              <td style="font-family:monospace;font-size:0.75rem;">${o.id}</td>
-              <td>${o.user?.email || '-'}</td>
-              <td>¥${o.amount}</td>
-              <td>${o.points}</td>
+              <td style="font-family:monospace;font-size:0.75rem;">${escapeHtml(o.id)}</td>
+              <td>${escapeHtml(o.user?.email || '-')}</td>
+              <td>¥${escapeHtml(o.amount)}</td>
+              <td>${escapeHtml(o.points)}</td>
               <td>${renderPayTag(o.payMethod)}</td>
-              <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;" title="${o.payEvidence || ''}">${o.payEvidence || '-'}</td>
-              <td><span class="status-badge status-${o.status}">${o.status}</span></td>
-              <td style="font-size:0.75rem;">${formatTime(o.createdAt)}</td>
+              <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(o.payEvidence || '')}">${escapeHtml(o.payEvidence || '-')}</td>
+              <td><span class="status-badge status-${escapeHtml(o.status)}">${escapeHtml(o.status)}</span></td>
+              <td style="font-size:0.75rem;">${escapeHtml(formatTime(o.createdAt))}</td>
               <td>
                 ${['pending','claimed'].includes(o.status) ? `
-                  <button class="btn btn-approve" data-id="${o.id}" data-act="approve">通过</button>
-                  <button class="btn btn-reject" data-id="${o.id}" data-act="reject">拒绝</button>
+                  <button class="btn btn-approve" data-id="${escapeHtml(o.id)}" data-act="approve">通过</button>
+                  <button class="btn btn-reject" data-id="${escapeHtml(o.id)}" data-act="reject">拒绝</button>
                 ` : '-'}
               </td>
             </tr>
@@ -209,7 +209,7 @@ async function loadOrders() {
       });
     });
   } catch (e) {
-    tableEl.innerHTML = `<div style="color:#dc2626;">加载失败：${e.message}</div>`;
+    tableEl.innerHTML = `<div style="color:#dc2626;">加载失败：${escapeHtml(e.message)}</div>`;
   }
 }
 
@@ -245,14 +245,14 @@ async function loadUsers() {
         <tbody>
           ${data.items.map((u) => `
             <tr>
-              <td>${u.id}</td>
-              <td>${u.email}</td>
-              <td style="font-weight:700;color:#7c3aed;">${u.points}</td>
-              <td>${u.role}</td>
-              <td>${u.invitedById || '-'}</td>
-              <td style="font-size:0.75rem;">${formatTime(u.createdAt)}</td>
+              <td>${escapeHtml(u.id)}</td>
+              <td>${escapeHtml(u.email)}</td>
+              <td style="font-weight:700;color:#7c3aed;">${escapeHtml(u.points)}</td>
+              <td>${escapeHtml(u.role)}</td>
+              <td>${escapeHtml(u.invitedById || '-')}</td>
+              <td style="font-size:0.75rem;">${escapeHtml(formatTime(u.createdAt))}</td>
               <td>
-                <button class="btn btn-adjust" data-id="${u.id}" data-act="adjust">±积分</button>
+                <button class="btn btn-adjust" data-id="${escapeHtml(u.id)}" data-act="adjust">±积分</button>
               </td>
             </tr>
           `).join('')}
@@ -279,7 +279,7 @@ async function loadUsers() {
       });
     });
   } catch (e) {
-    tableEl.innerHTML = `<div style="color:#dc2626;">加载失败：${e.message}</div>`;
+    tableEl.innerHTML = `<div style="color:#dc2626;">加载失败：${escapeHtml(e.message)}</div>`;
   }
 }
 
@@ -300,18 +300,18 @@ async function renderAlerts() {
         <tbody>
           ${data.items.map((a) => `
             <tr>
-              <td>${a.type}</td>
-              <td>${a.relatedId || '-'}</td>
-              <td style="max-width:260px;word-break:break-all;">${a.detail || '-'}</td>
-              <td><span class="status-badge status-${a.severity === 'high' ? 'rejected' : 'pending'}">${a.severity}</span></td>
-              <td style="font-size:0.75rem;">${formatTime(a.createdAt)}</td>
+              <td>${escapeHtml(a.type)}</td>
+              <td>${escapeHtml(a.relatedId || '-')}</td>
+              <td style="max-width:260px;word-break:break-all;">${escapeHtml(a.detail || '-')}</td>
+              <td><span class="status-badge status-${a.severity === 'high' ? 'rejected' : 'pending'}">${escapeHtml(a.severity)}</span></td>
+              <td style="font-size:0.75rem;">${escapeHtml(formatTime(a.createdAt))}</td>
             </tr>
           `).join('')}
         </tbody>
       </table>
     `;
   } catch (e) {
-    panel.innerHTML = `<div class="admin-title">风控告警</div><div style="color:#dc2626;">加载失败：${e.message}</div>`;
+    panel.innerHTML = `<div class="admin-title">风控告警</div><div style="color:#dc2626;">加载失败：${escapeHtml(e.message)}</div>`;
   }
 }
 
@@ -332,22 +332,31 @@ async function renderAudit() {
         <tbody>
           ${data.items.map((l) => `
             <tr>
-              <td>${l.actorId || '-'}</td>
-              <td>${l.action}</td>
-              <td>${l.target || '-'}</td>
-              <td style="max-width:300px;word-break:break-all;font-family:monospace;font-size:0.72rem;">${l.detail || '-'}</td>
-              <td style="font-size:0.75rem;">${formatTime(l.createdAt)}</td>
+              <td>${escapeHtml(l.actorId || '-')}</td>
+              <td>${escapeHtml(l.action)}</td>
+              <td>${escapeHtml(l.target || '-')}</td>
+              <td style="max-width:300px;word-break:break-all;font-family:monospace;font-size:0.72rem;">${escapeHtml(l.detail || '-')}</td>
+              <td style="font-size:0.75rem;">${escapeHtml(formatTime(l.createdAt))}</td>
             </tr>
           `).join('')}
         </tbody>
       </table>
     `;
   } catch (e) {
-    panel.innerHTML = `<div class="admin-title">审计日志</div><div style="color:#dc2626;">加载失败：${e.message}</div>`;
+    panel.innerHTML = `<div class="admin-title">审计日志</div><div style="color:#dc2626;">加载失败：${escapeHtml(e.message)}</div>`;
   }
 }
 
 // ===== 工具 =====
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
 function renderPayTag(ch) {
   if (ch === 'wechat') {
     return '<span class="pay-tag pay-tag-wechat"><i class="fab fa-weixin"></i>微信</span>';
