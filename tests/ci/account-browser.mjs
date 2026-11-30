@@ -100,12 +100,11 @@ try {
     assert.equal((await context.request.get(`${origin}/api/user/me`)).status(), 401);
   }
 
-  async function completeQuiz(id, authenticated) {
+  async function answerQuiz(id) {
     const quiz = allTests.find(test => test.id === id);
     assert.ok(quiz);
     await page.locator(`.test-card[data-test-id="${id}"] .start-btn`).click();
     const modal = page.locator('#modal-content');
-    const consume = authenticated ? watchApi(page, '/points/consume', 'POST') : null;
     await modal.locator('[data-action="start-test"]').click();
     for (const question of quiz.questions) {
       await page.waitForFunction(text => {
@@ -114,6 +113,12 @@ try {
       }, question.question.trim());
       await modal.locator('[data-action="select-option"][data-option-index="0"]').click();
     }
+    return modal;
+  }
+
+  async function completeQuiz(id, authenticated) {
+    const consume = authenticated ? watchApi(page, '/points/consume', 'POST') : null;
+    const modal = await answerQuiz(id);
     if (consume) {
       const response = await consume;
       assert.equal(response.status(), 200);
@@ -151,9 +156,34 @@ try {
   await page.reload({ waitUntil: 'domcontentloaded' });
   await userButton(page).waitFor();
   await expectHistory(page, accountA);
+
+  const beforeQuote = watchApi(page, '/points/consume', 'POST');
+  const modal = await answerQuiz(accountA);
+  const confirmation = page.locator('.points-confirm-modal');
+  const firstQuote = await beforeQuote;
+  assert.equal(firstQuote.status(), 200);
+  assert.equal((await firstQuote.json()).data.confirmationRequired, true);
+  await confirmation.locator('[data-act="cancel"]').click();
+  await confirmation.waitFor({ state: 'detached' });
+  const getBalance = async () => {
+    const me = await context.request.get(`${origin}/api/user/me`);
+    assert.equal(me.status(), 200);
+    return (await me.json()).data.points;
+  };
+  assert.equal(await getBalance(), 100, 'declining the quote leaves the balance intact');
+  await modal.locator('[data-action="select-option"][data-option-index="0"]').click();
+  await confirmation.locator('[data-act="ok"]').waitFor();
+  const paidRequest = watchApi(page, '/points/consume', 'POST');
+  await confirmation.locator('[data-act="ok"]').click();
+  const paid = await paidRequest;
+  assert.equal(paid.status(), 200);
+  assert.equal((await paid.json()).data.charged, 20);
+  await modal.locator('.result-emoji').waitFor();
+  assert.equal(await getBalance(), 80, 'accepting the quote deducts the configured cost once');
+
   assert.equal(migrations, 0, 'account transitions do not automatically claim legacy history');
   assert.deepEqual(pageErrors, []);
-  console.log('PASS real browser/API: registration, login, persistent account history, guest isolation and multi-tab logout');
+  console.log('PASS real browser/API: accounts, guest and tab isolation, and paid retest confirmation');
 } finally {
   try {
     if (browser) await browser.close();
