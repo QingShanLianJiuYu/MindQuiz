@@ -136,17 +136,24 @@ async function handleConfirm() {
   const stillCurrent = () => getAuthRevision() === revision && currentOrder === order;
   const payload = { orderId: order.id, payMethod: payChannelWidget.getChannel(), payEvidence: evidence };
   try {
-    await retryNetwork(() => ordersApi.confirm(payload), stillCurrent);
+    const data = await retryNetwork(() => ordersApi.confirm(payload), stillCurrent);
     if (!stillCurrent()) return;
     if (payChannelWidget) {
       payChannelWidget.destroy();
       payChannelWidget = null;
     }
+    const messages = {
+      claimed: ['已提交审核', '管理员将在 24 小时内核验。审核通过后，积分将发放到您的账户。'],
+      approved: ['审核已通过', '积分已发放到您的账户。'],
+      rejected: ['审核未通过', '此订单没有发放积分。'],
+    };
+    const [title, detail] = messages[data.order.status];
+    const rejected = data.order.status === 'rejected';
     document.getElementById('step-pay').innerHTML = `
       <div class="success-box">
-        <i class="fas fa-check-circle" style="font-size:2.2rem;color:#10b981;"></i>
-        <h3 style="font-weight:700;margin:0.5rem 0;">已提交审核</h3>
-        <p style="font-size:0.85rem;">管理员将在 24 小时内核验并发放积分到您的账户</p>
+        <i class="fas ${rejected ? 'fa-exclamation-circle' : 'fa-check-circle'}" style="font-size:2.2rem;color:${rejected ? '#b45309' : '#10b981'};"></i>
+        <h3 style="font-weight:700;margin:0.5rem 0;">${title}</h3>
+        <p style="font-size:0.85rem;">${detail}</p>
         <a href="index.html" class="btn-confirm" style="display:inline-block;text-decoration:none;margin-top:1rem;width:auto;padding:0.6rem 1.5rem;">
           返回首页
         </a>

@@ -115,9 +115,14 @@ router.post('/confirm', async (req, res, next) => {
       updated = current;
     }
 
+    const messages = {
+      claimed: '已收到您的付款上报，将在 24 小时内人工核验入账',
+      approved: '订单已通过审核，积分已入账',
+      rejected: '订单审核未通过',
+    };
     res.json({
       code: 0,
-      message: '已收到您的付款上报，将在 24 小时内人工核验入账',
+      message: messages[updated.status],
       data: {
         order: {
           id: updated.id,
