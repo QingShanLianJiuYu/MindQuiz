@@ -1,0 +1,87 @@
+name: MindQuiz regression checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quiz:
+    name: Quiz data and scoring
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: |
+          for f in js/*.js; do node --experimental-default-type=module --check "$f" || exit 1; done
+          find server -name '*.js' -not -path '*/node_modules/*' -print0 | xargs -0 -r -n 1 node --check
+      - name: All registered quiz regression tests
+        run: node --experimental-default-type=module --test tests/ci/quiz.test.mjs
+
+  api:
+    name: Isolated SQLite API smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Install locked server dependencies
+        working-directory: server
+        run: npm ci --no-audit --no-fund
+      - name: Generate Prisma client
+        working-directory: server
+        run: npx --no-install prisma generate
+      - name: Test isolated local API
+        run: node --test tests/ci/api.test.cjs
+
+  browser:
+    name: Desktop and mobile guest browser smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser test dependency
+        run: |
+          QA_BROWSER_DIR="$RUNNER_TEMP/mindquiz-browser"
+          mkdir -p "$QA_BROWSER_DIR"
+          npm install --prefix "$QA_BROWSER_DIR" --no-audit --no-fund --no-package-lock playwright@1.56.1
+          "$QA_BROWSER_DIR/node_modules/.bin/playwright" install --with-deps chromium
+          echo "QA_BROWSER_DIR=$QA_BROWSER_DIR" >> "$GITHUB_ENV"
+      - name: Run real browser clicks on loopback-only static server
+        run: |
+          # Expose only public UI files in a temporary test directory.
+          site="$RUNNER_TEMP/mindquiz-site"
+          mkdir -p "$site"
+          cp index.html favicon.svg "$site/"
+          cp -R js css "$site/"
+          python3 -m http.server 5500 --bind 127.0.0.1 --directory "$site" >"$RUNNER_TEMP/mindquiz-http.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            if curl --silent --fail http://127.0.0.1:5500/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --silent --fail http://127.0.0.1:5500/ >/dev/null
+          node --experimental-default-type=module tests/ci/browser.mjs
