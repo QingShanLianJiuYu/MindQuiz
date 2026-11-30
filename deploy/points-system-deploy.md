@@ -6,6 +6,8 @@
 
 后端、SQLite 数据库、配置及仓库放在 Nginx 站点根目录之外。后端进程使用专用账户，并对数据库目录具有读写权限。已有部署升级前先备份数据库，并在隔离实例演练恢复。
 
+首次部署时先创建 `DATABASE_URL` 指向的文件父目录（示例为 `/srv/mindquiz/data`）。将该目录归属后端专用账户并限制访问权限，确保进程能在同一目录写入 SQLite 数据库和日志文件。
+
 ```bash
 cd /srv/mindquiz/server
 npm ci --include=dev

@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { allTests } from '../../js/data.js';
 import { TestEngine } from '../../js/tests.js';
+import { routeBrowserAsset } from './browser-assets.mjs';
 
 // Playwright is installed in a dedicated temporary directory by the workflow.
 const require = createRequire(join(process.env.QA_BROWSER_DIR, 'package.json'));
@@ -34,8 +35,7 @@ try {
             headers: { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Credentials': 'true' },
             body: JSON.stringify({ code: 401, message: 'CI guest' }) });
         }
-        if (url.origin === origin || (url.protocol === 'https:' && ['cdn.tailwindcss.com', 'cdnjs.cloudflare.com'].includes(url.hostname))) return route.continue();
-        return route.abort();
+        return routeBrowserAsset(route, origin);
       });
       await page.goto(origin + '/', { waitUntil: 'domcontentloaded' });
       const card = page.locator('.test-card[data-test-id="' + id + '"]');
