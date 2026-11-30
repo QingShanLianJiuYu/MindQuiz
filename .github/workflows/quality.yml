@@ -85,7 +85,7 @@ jobs:
             sleep 1
           done
           curl --silent --fail http://127.0.0.1:5500/ >/dev/null
-          node --experimental-default-type=module tests/ci/browser.mjs
+          QA_ALL_QUIZZES=1 node --experimental-default-type=module tests/ci/browser.mjs
           node --experimental-default-type=module tests/ci/admin-browser.mjs
       - name: Install locked server dependencies for account browser checks
         working-directory: server

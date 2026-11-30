@@ -357,8 +357,13 @@ function showCurrentQuestion() {
  * 处理选项点击
  */
 function handleOptionSelect(optionIndex) {
+  const attempt = currentAttempt;
+  const questionIndex = engine.currentIndex;
+  const revision = getAuthRevision();
+  const isCurrentQuestion = () => attempt === currentAttempt && revision === getAuthRevision() &&
+    testModal.classList.contains('modal-active');
   // 记录答案
-  engine.selectAnswer(engine.currentIndex, optionIndex);
+  engine.selectAnswer(questionIndex, optionIndex);
 
   // 高亮选中项 + 涟漪动效 + 星尘爆发
   const options = modalContent.querySelectorAll('.option-btn');
@@ -393,6 +398,7 @@ function handleOptionSelect(optionIndex) {
 
   // 延迟后跳转
   setTimeout(() => {
+    if (!isCurrentQuestion() || engine.currentIndex !== questionIndex) return;
     if (engine.currentIndex < engine.getTotalQuestions() - 1) {
       engine.currentIndex++;
 
@@ -483,6 +489,7 @@ function renderPaywallVersion(result, recommended) {
  * 渲染完整结果（含所有动效和推荐）
  */
 function renderFullResult(result, recommended) {
+  const revision = getAuthRevision();
   renderResult(result, modalContent, recommended);
 
     // ✨ 播放庆祝音效
@@ -505,6 +512,7 @@ function renderFullResult(result, recommended) {
 
     // ✨ 匹配度数字弹性滚动
     setTimeout(() => {
+      if (revision !== getAuthRevision()) return;
       const ringValue = modalContent.querySelector('.ring-value');
       if (ringValue) {
         animateMatchPercent(ringValue, result.matchPercent || 0, 1800);
@@ -543,7 +551,9 @@ function renderFullResult(result, recommended) {
       `🌟 ${result.name} —— 这就是你！`
     ];
     setTimeout(() => {
-      showWhimsyToast(celebrateMessages[Math.floor(Math.random() * celebrateMessages.length)], 3000);
+      if (revision === getAuthRevision()) {
+        showWhimsyToast(celebrateMessages[Math.floor(Math.random() * celebrateMessages.length)], 3000);
+      }
     }, 1500);
 }
 
@@ -1173,6 +1183,9 @@ function init() {
   let authRevision = getAuthRevision();
   onAuthChange(() => {
     const currentRevision = getAuthRevision();
+    if (authRevision !== currentRevision) {
+      document.querySelectorAll('.whimsy-toast').forEach((toast) => toast.remove());
+    }
     if (authRevision !== currentRevision && currentTestData) {
       document.querySelector('.points-confirm-modal [data-act="cancel"]')?.click();
       document.querySelectorAll('.confirm-dialog, .points-confirm-modal, .points-insufficient-modal, .paywall-modal')

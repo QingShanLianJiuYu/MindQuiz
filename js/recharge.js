@@ -16,6 +16,7 @@ const TIERS = [
 let selectedTier = null;
 let currentOrder = null;
 let pendingCreation = null;
+let creatingOrder = false;
 let payChannelWidget = null; // renderPayChannelTabs 返回的控制器
 
 function renderTiers() {
@@ -30,6 +31,7 @@ function renderTiers() {
   `).join('');
   grid.querySelectorAll('.tier-card').forEach((el) => {
     el.addEventListener('click', () => {
+      if (creatingOrder) return;
       selectedTier = TIERS[Number(el.dataset.idx)];
       renderTiers();
       updateCreateBtn();
@@ -40,36 +42,38 @@ function renderTiers() {
 function updateCreateBtn() {
   const btn = document.getElementById('btn-create');
   if (!btn) return;
-  btn.disabled = !selectedTier;
+  btn.disabled = creatingOrder || !selectedTier;
 }
 
 async function handleCreate() {
+  if (creatingOrder || !selectedTier) return;
   if (!isLoggedIn()) {
     alert('请先登录再充值');
     location.href = 'index.html';
     return;
   }
-  const btn = document.getElementById('btn-create');
-  btn.disabled = true;
+  creatingOrder = true;
+  updateCreateBtn();
   const payMethod = getCurrentPayChannel();
   const tierId = `t${TIERS.indexOf(selectedTier) + 1}`;
   const revision = getAuthRevision();
-  const stillCurrent = () => getAuthRevision() === revision;
   if (pendingCreation?.tierId !== tierId || pendingCreation.payMethod !== payMethod || pendingCreation.revision !== revision) {
     pendingCreation = { tierId, payMethod, revision, key: createOperationKey() };
   }
-  const { key } = pendingCreation;
+  const request = pendingCreation;
+  const stillCurrent = () => getAuthRevision() === revision && pendingCreation === request;
   try {
-    const data = await retryNetwork(() => ordersApi.create({ tierId, payMethod }, key), stillCurrent);
+    const data = await retryNetwork(() => ordersApi.create({ tierId, payMethod }, request.key), stillCurrent);
     if (!stillCurrent()) return;
     pendingCreation = null;
     currentOrder = data.order;
-    showPayStep();
+    if (currentOrder.status === 'pending') showPayStep();
+    else showOrderStatus(currentOrder.status);
   } catch (e) {
-    if (stillCurrent()) {
-      alert('创建订单失败：' + e.message);
-      btn.disabled = false;
-    }
+    if (stillCurrent()) alert('创建订单失败：' + e.message);
+  } finally {
+    creatingOrder = false;
+    updateCreateBtn();
   }
 }
 
@@ -123,6 +127,32 @@ function showPayStep() {
   document.getElementById('btn-confirm').addEventListener('click', handleConfirm);
 }
 
+function showOrderStatus(status) {
+  payChannelWidget?.destroy();
+  payChannelWidget = null;
+  const messages = {
+    claimed: ['已提交审核', '管理员将在 24 小时内核验。审核通过后，积分将发放到您的账户。'],
+    approved: ['审核已通过', '积分已发放到您的账户。'],
+    rejected: ['审核未通过', '此订单没有发放积分。'],
+    cancelled: ['订单已取消', '请返回首页重新选择充值档位。'],
+  };
+  const [title, detail] = messages[status] ?? ['订单状态已更新', '请在个人中心查看订单详情。'];
+  const unsuccessful = status === 'rejected' || status === 'cancelled';
+  const pay = document.getElementById('step-pay');
+  document.getElementById('step-select').style.display = 'none';
+  pay.style.display = 'block';
+  pay.innerHTML = `
+    <div class="success-box">
+      <i class="fas ${unsuccessful ? 'fa-exclamation-circle' : 'fa-check-circle'}" style="font-size:2.2rem;color:${unsuccessful ? '#b45309' : '#10b981'};"></i>
+      <h3 style="font-weight:700;margin:0.5rem 0;">${title}</h3>
+      <p style="font-size:0.85rem;">${detail}</p>
+      <a href="index.html" class="btn-confirm" style="display:inline-block;text-decoration:none;margin-top:1rem;width:auto;padding:0.6rem 1.5rem;">
+        返回首页
+      </a>
+    </div>
+  `;
+}
+
 async function handleConfirm() {
   const btn = document.getElementById('btn-confirm');
   const evidence = document.getElementById('evidence').value.trim();
@@ -138,27 +168,7 @@ async function handleConfirm() {
   try {
     const data = await retryNetwork(() => ordersApi.confirm(payload), stillCurrent);
     if (!stillCurrent()) return;
-    if (payChannelWidget) {
-      payChannelWidget.destroy();
-      payChannelWidget = null;
-    }
-    const messages = {
-      claimed: ['已提交审核', '管理员将在 24 小时内核验。审核通过后，积分将发放到您的账户。'],
-      approved: ['审核已通过', '积分已发放到您的账户。'],
-      rejected: ['审核未通过', '此订单没有发放积分。'],
-    };
-    const [title, detail] = messages[data.order.status];
-    const rejected = data.order.status === 'rejected';
-    document.getElementById('step-pay').innerHTML = `
-      <div class="success-box">
-        <i class="fas ${rejected ? 'fa-exclamation-circle' : 'fa-check-circle'}" style="font-size:2.2rem;color:${rejected ? '#b45309' : '#10b981'};"></i>
-        <h3 style="font-weight:700;margin:0.5rem 0;">${title}</h3>
-        <p style="font-size:0.85rem;">${detail}</p>
-        <a href="index.html" class="btn-confirm" style="display:inline-block;text-decoration:none;margin-top:1rem;width:auto;padding:0.6rem 1.5rem;">
-          返回首页
-        </a>
-      </div>
-    `;
+    showOrderStatus(data.order.status);
   } catch (e) {
     if (stillCurrent()) {
       alert('提交失败：' + e.message);

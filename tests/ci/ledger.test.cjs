@@ -183,6 +183,11 @@ test('isolated ledger and order transactions', { timeout: 90000 }, async (t) => 
     const approvals = await Promise.all([review(order.id, 'approve'), review(order.id, 'approve')]);
     assert.deepEqual(approvals.map(result => result.status).sort(), [200, 400]);
     assert.equal(expect(await switchToAlipay()).order.status, 'approved');
+    const replayAfterApproval = expect(await create(orderBody, 'order-attempt'));
+    assert.equal(replayAfterApproval.order.id, order.id);
+    assert.equal(replayAfterApproval.order.status, 'approved');
+    assert.equal(replayAfterApproval.order.payMethod, 'alipay');
+    assert.equal(replayAfterApproval.qrCodeUrl, null);
     expect(await review(order.id, 'reject'), 400);
     assert.equal(await points(a), before + 100);
     const recharges = await logsOf(a.user.id, 'recharge');

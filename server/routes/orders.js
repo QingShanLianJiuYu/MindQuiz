@@ -19,6 +19,7 @@ const { runOperation } = require('../services/writeTransaction');
 
 const router = express.Router();
 const payMethods = ['wechat', 'alipay'];
+const orderSummary = { id: true, amount: true, points: true, status: true, payMethod: true, createdAt: true };
 
 // 生成订单号：ORD + yyyyMMddHHmmss + 6位随机
 function genOrderId() {
@@ -70,13 +71,21 @@ router.post('/create', async (req, res, next) => {
     }, async (tx) => {
       const order = await tx.order.create({
         data: { id: genOrderId(), userId, amount: tier.amount, points: tier.points, payMethod },
-        select: { id: true, amount: true, points: true, status: true, payMethod: true, createdAt: true },
+        select: orderSummary,
       });
       return {
         status: 200,
         body: { code: 0, message: '订单已创建，请扫码支付', data: { order, qrCodeUrl: '/assets/pay.jpg', tier } },
       };
     });
+    if (outcome.replayed) {
+      const data = outcome.body.data;
+      const order = await prisma.order.findUnique({ where: { id: data.order.id, userId }, select: orderSummary });
+      if (!order) return res.status(404).json({ code: 404, message: '订单不存在' });
+      if (order.status !== 'pending') {
+        return res.json({ code: 0, message: '订单状态已更新', data: { order, qrCodeUrl: null, tier } });
+      }
+    }
     res.status(outcome.status).json(outcome.body);
   } catch (err) {
     next(err);

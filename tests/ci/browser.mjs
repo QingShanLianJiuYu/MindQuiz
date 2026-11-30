@@ -10,15 +10,23 @@ import { routeBrowserAsset } from './browser-assets.mjs';
 const require = createRequire(join(process.env.QA_BROWSER_DIR, 'package.json'));
 const { chromium } = require('playwright');
 const browser = await chromium.launch({ headless: true });
-const origin = 'http://127.0.0.1:5500';
+const origin = process.env.QA_SITE_ORIGIN || 'http://127.0.0.1:5500';
+const representative = [
+  ['desktop', 'spirit-animal'],
+  ['mobile', 'mbti-simple'],
+  ['desktop', 'love-animal'],
+  ['mobile', 'career-power'],
+  ['mobile', 'emotion-energy'],
+];
+const coverage = [...representative];
+if (process.env.QA_ALL_QUIZZES === '1') {
+  const coveredIds = new Set(representative.map(([, id]) => id));
+  const remaining = allTests.filter(quiz => !coveredIds.has(quiz.id));
+  remaining.forEach((quiz, i) => coverage.push([i % 2 === 0 ? 'desktop' : 'mobile', quiz.id]));
+}
 try {
-  for (const [name, viewport, id] of [
-    ['desktop', { width: 1440, height: 900 }, 'spirit-animal'],
-    ['mobile', { width: 390, height: 844 }, 'mbti-simple'],
-    ['desktop', { width: 1440, height: 900 }, 'love-animal'],
-    ['mobile', { width: 390, height: 844 }, 'career-power'],
-    ['mobile', { width: 390, height: 844 }, 'emotion-energy'],
-  ]) {
+  for (const [name, id] of coverage) {
+    const viewport = name === 'mobile' ? { width: 390, height: 844 } : { width: 1440, height: 900 };
     const quiz = allTests.find(q => q.id === id);
     assert.ok(quiz, id);
     const context = await browser.newContext({ viewport, acceptDownloads: true, isMobile: name === 'mobile', hasTouch: name === 'mobile' });

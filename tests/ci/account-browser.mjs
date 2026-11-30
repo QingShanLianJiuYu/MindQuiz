@@ -43,15 +43,15 @@ try {
     cwd: serverDir, env: process.env, timeout: 60000, stdio: 'pipe',
   });
   prisma = requireServer('./db/prisma.js');
-  for (const file of ['index.html', 'favicon.svg']) {
+  for (const file of ['index.html', 'recharge.html', 'favicon.svg']) {
     site.get(file === 'index.html' ? '/' : `/${file}`, (req, res) => res.sendFile(join(root, file)));
   }
   for (const dir of ['js', 'css']) site.use(`/${dir}`, express.static(join(root, dir)));
   site.use(requireServer('./index.js'));
-  assert.equal((await fetch(`${origin}/api/health`, { signal: AbortSignal.timeout(5000) })).status, 200);
 
   browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  assert.equal((await context.request.get(`${origin}/api/health`)).status(), 200);
   const pageErrors = [];
   context.on('page', page => page.on('pageerror', error => pageErrors.push(error.message)));
   let migrations = 0;
@@ -181,9 +181,43 @@ try {
   await modal.locator('.result-emoji').waitFor();
   assert.equal(await getBalance(), 80, 'accepting the quote deducts the configured cost once');
 
+  // Hold the first synthetic order request so a second tier click happens
+  // while creation is in flight. Release it to the real isolated API.
+  const recharge = await context.newPage();
+  const createPath = `${origin}/api/orders/create`;
+  let releaseOrder;
+  const orderAllowed = new Promise(resolve => { releaseOrder = resolve; });
+  let noteOrderRequest;
+  const orderStarted = new Promise(resolve => { noteOrderRequest = resolve; });
+  await recharge.route(createPath, async route => {
+    noteOrderRequest();
+    await orderAllowed;
+    await route.fallback();
+  });
+  await recharge.goto(`${origin}/recharge.html`, { waitUntil: 'domcontentloaded' });
+  const createButton = recharge.locator('#btn-create');
+  await recharge.locator('.tier-card[data-idx="0"]').click();
+  const orderResponse = watchApi(recharge, '/orders/create', 'POST');
+  await createButton.click();
+  await Promise.race([orderStarted, orderResponse.then(() => assert.fail('creation should wait for release'))]);
+  try {
+    await recharge.locator('.tier-card[data-idx="1"]').click();
+    assert.equal(await createButton.isDisabled(), true);
+    assert.equal(await recharge.locator('.tier-card.selected').getAttribute('data-idx'), '0');
+  } finally {
+    releaseOrder();
+  }
+  const created = await orderResponse;
+  assert.equal(created.status(), 200);
+  assert.equal((await created.json()).data.order.amount, 100);
+  await recharge.locator('#step-pay .order-id').waitFor();
+  const mine = await context.request.get(`${origin}/api/orders/mine`);
+  assert.equal((await mine.json()).data.total, 1, 'single synthetic order created');
+  assert.equal(await getBalance(), 80, 'creating an order does not credit points');
+
   assert.equal(migrations, 0, 'account transitions do not automatically claim legacy history');
   assert.deepEqual(pageErrors, []);
-  console.log('PASS real browser/API: accounts, guest and tab isolation, and paid retest confirmation');
+  console.log('PASS real browser/API: accounts, guest and tab isolation, retest confirmation, and synthetic order creation');
 } finally {
   try {
     if (browser) await browser.close();
