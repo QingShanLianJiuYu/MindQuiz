@@ -9,10 +9,18 @@ const toInt = (v, def) => {
   return Number.isFinite(n) ? n : def;
 };
 
+const production = process.env.NODE_ENV === 'production';
+if (production) {
+  const secret = process.env.JWT_SECRET || '';
+  if (secret.length < 32 || /change.?me|replace|example|placeholder|default|your.?secret/i.test(secret)) {
+    throw new Error('Production JWT_SECRET must be a strong, explicitly configured secret');
+  }
+}
+
 const config = {
   // 基础
   port: toInt(process.env.PORT, 3001),
-  jwtSecret: process.env.JWT_SECRET || 'dev-insecure-secret-change-me',
+  jwtSecret: process.env.JWT_SECRET || require('crypto').randomBytes(32).toString('hex'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   corsOrigins: (process.env.CORS_ORIGIN || 'http://localhost:5500,http://127.0.0.1:5500')
     .split(',')
@@ -21,7 +29,7 @@ const config = {
 
   // 管理员种子
   adminEmail: process.env.ADMIN_EMAIL || 'admin@yaoxing.store',
-  adminPassword: process.env.ADMIN_PASSWORD || 'admin123456',
+  adminPassword: process.env.ADMIN_PASSWORD || '',
 
   // 积分参数
   points: {
