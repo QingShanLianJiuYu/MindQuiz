@@ -107,7 +107,7 @@ async function renderStats() {
     const data = await adminApi.stats();
     panel.innerHTML = `
       <div class="admin-title">数据概览</div>
-      <p class="stat-sub" style="margin: 0 0 1rem;">今日按服务器本地日期零点起算。</p>
+      <p class="stat-sub" style="margin: 0 0 1rem; color: #374151;">今日按服务器本地日期零点起算。</p>
       <div class="stat-grid">
         <div class="stat-card">
           <div class="stat-label">累计用户</div>
