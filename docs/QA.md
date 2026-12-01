@@ -320,3 +320,5 @@ MQ_CANDIDATE_PHASE=3 node tests/ci/product-browser.mjs
 ### 评审交接
 
 此轮从 `codex/p02-r01-product` 开始，评审差异为该基线到 `codex/p02-r02-experience`。先集中过目候选视觉、报告解释、原始下载和素材范围，再由负责人确认后续。正式主线、收费、付费墙、权益和生产开关由其各自的发布门约束。 [分支比较](https://github.com/QingShanLianJiuYu/MindQuiz/compare/codex/p02-r01-product...codex/p02-r02-experience) [负责人待签收事项](DECISIONS.md#负责人签收事项)
+
+候选分支已成功推送。外部 GitHub 草稿 PR 的创建请求由自动审批拦截，原因涉及持久写入和既有 403 后避免重复尝试的约束。使用分支比较评审本轮候选差异。

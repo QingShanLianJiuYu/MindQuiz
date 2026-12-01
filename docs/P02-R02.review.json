@@ -398,6 +398,11 @@
   "handoff": {
     "review_target": "codex/p02-r01-product",
     "candidate_branch": "codex/p02-r02-experience",
-    "review_scope": "独立评审 R02。正式主线归并、上线、素材发行及付费各自另审。"
+    "review_scope": "独立评审 R02。正式主线归并、上线、素材发行及付费各自另审。",
+    "pull_request": {
+      "status": "自动审批拦截，未创建",
+      "reason": "创建草稿 PR 会对外部 GitHub 仓库产生持久写入。自动审批依据既有 403 限制和避免重复尝试的要求拦截。",
+      "comparison": "https://github.com/QingShanLianJiuYu/MindQuiz/compare/codex/p02-r01-product...codex/p02-r02-experience"
+    }
   }
 }
