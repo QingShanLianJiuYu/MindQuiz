@@ -43,8 +43,24 @@ curl --fail http://127.0.0.1:3001/api/health
 
 Nginx 站点根目录只包含获批的静态资源。将首页、所需 JavaScript、CSS、图标和批准的图片复制到模板所用的 `/var/www/fun-quiz/public`。管理页面、充值页面及相关资产按首发范围发布。使用获批域名配置 HTTPS 和 HTTP 跳转，再用 `nginx -t` 校验配置。
 
+本地使用显式白名单准备一个新的检查目录。默认范围是现有首页及其静态依赖。命令输出实际文件清单，供 MQ-001 核对。运行它只生成本地目录，正式站点范围及文件权限按发布审批决定。
+
+```sh
+staging_parent=$(mktemp -d)
+node scripts/stage-public-site.mjs "$staging_parent/site"
+python3 -m http.server 5509 --bind 127.0.0.1 --directory "$staging_parent/site"
+```
+
+已有管理员和充值页面需按批准范围分别选 `--admin`、`--recharge`。后者也包含原充值图片。默认包可用于游客答题回归，完整账号、充值及支付路径另按实际范围在隔离系统验证。
+
 ## 验收与更新
 
 先在隔离实例中使用临时数据库、虚拟账号及模拟订单验证健康检查、登录与退出、管理权限、公开文件范围，以及 [积分端到端用例](../tests/points-e2e.md) 中纳入发布范围的核心路径。
 
 后续发布在已审查的应用版本上安装锁定依赖、生成 Prisma 客户端并执行 `prisma migrate deploy`，再重启服务并检查健康状态。数据库备份、访问和恢复须遵循已确认的保留范围和审计要求。
+
+隔离备份恢复演练可从装好锁定后端依赖并生成 Prisma 客户端的仓库根目录执行。使用 Node 22.16 或更新的 Node 22，脚本创建和自动清理临时 SQLite、迁移和合成记录。 [步骤和已执行结果](../docs/evidence/mq-v2/restore/README.md)
+
+```sh
+node scripts/rehearse-sqlite-restore.mjs
+```

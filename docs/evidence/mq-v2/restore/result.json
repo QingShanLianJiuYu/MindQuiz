@@ -1,0 +1,41 @@
+{
+  "task_id": "MQD-011",
+  "application_sha": "07a1718c66cdcfe9ecd838131a0604b03060ce11",
+  "tool_sha256": "6276d7f1cd9a2046706f6ab701973a8f5ea802763bea8138977ce40269256ce1",
+  "scope": "synthetic temporary SQLite and loopback application only",
+  "started_utc": "2026-12-01T16:13:36.076869+00:00",
+  "finished_utc": "2026-12-01T16:13:36.923692+00:00",
+  "exit_code": 0,
+  "checks": {
+    "result": "pass",
+    "fixture": "synthetic",
+    "node": "v22.23.5",
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0,
+    "walBytes": 49472,
+    "backupBytes": 94208,
+    "restored": {
+      "users": 1,
+      "balance": 80,
+      "ledgerRows": 2,
+      "ledgerDelta": 80,
+      "pendingOrders": 1,
+      "permanentCompletions": 1,
+      "mutationReceipts": 1,
+      "migrations": [
+        "20260507123055_init",
+        "20261201090000_add_mutation_receipts"
+      ]
+    },
+    "sourceAfterSnapshot": {
+      "balance": 85,
+      "ledgerRows": 3
+    },
+    "app": {
+      "health": 200,
+      "ormReadRestoredBalance": 80
+    }
+  },
+  "argument_refusal_exit_code": 1,
+  "inherited_database_url_left_untouched": true
+}
