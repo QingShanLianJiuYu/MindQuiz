@@ -111,5 +111,21 @@
       "docs/evidence/mq-v2/share-visit/fixed/permanent-browser.jsonl",
       "docs/evidence/mq-v2/share-visit/isolated/summary.json"
     ]
+  },
+  "bootstrap_followup": {
+    "code": "194bb2620cd901e163eab63feb085af8c8b8f382",
+    "chromium_targeted": 26,
+    "webkit_independent": 5,
+    "permanent_bootstrap": 6,
+    "registered_path_and_headers": 38,
+    "legacy_default_files_byte_identical": 19,
+    "scope": "loopback_candidate_only",
+    "inherited_full": "queued",
+    "evidence": [
+      "docs/evidence/mq-v2/initial-bootstrap/README.md",
+      "docs/evidence/mq-v2/initial-bootstrap/chromium-observations.json",
+      "docs/evidence/mq-v2/initial-bootstrap/webkit.json",
+      "docs/evidence/mq-v2/initial-bootstrap/inherited-bootstrap.jsonl"
+    ]
   }
 }

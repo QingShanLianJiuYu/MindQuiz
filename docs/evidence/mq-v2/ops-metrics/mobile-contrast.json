@@ -1,0 +1,56 @@
+{
+  "source": {
+    "kind": "isolated-basis",
+    "variant": "labels",
+    "commit": "d211c86591806cbbc19e25afae54ba41d5aef184",
+    "consumedAdminCommit": "e8964f72582ab596fac1dc8e3e3b567d1cf400fc",
+    "consumedAdminSha256": "c74bb198d252e820a3121505b4386d1f5902fe6b9e786c09bf8ce0ae7e49fdcf",
+    "exactArchiveAndActiveAdminMatch": true,
+    "serverTimezone": "Asia/Shanghai",
+    "allExternalBrowserRequestsBlockedOrBlank": true,
+    "actualAdminLogin": true,
+    "noExternalPayment": true,
+    "realUsers": false,
+    "syntheticDatabaseRemovedOnExit": true
+  },
+  "serverLocalMidnightAsUtc": "2026-12-01T16:00:00.000Z",
+  "previousOrderAtUtc": "2026-12-01T15:59:00.000Z",
+  "currentOrderAtUtc": "2026-12-01T16:01:00.000Z",
+  "orderAggregatesCents": {
+    "cumulative": 600,
+    "todayCreatedAndApproved": 500,
+    "todayApprovedRegardlessOfCreation": 600
+  },
+  "metrics": [
+    {
+      "width": 320,
+      "latestBackgroundPixel": [
+        250,
+        244,
+        253
+      ],
+      "oldGreenApproxContrast": 2.346,
+      "verifiedNewContrast": 9.534,
+      "fixedNoteColor": "rgb(55, 65, 81)",
+      "fixedNoteFontSize": "12px",
+      "allMetricTextFits": true,
+      "csvKeyboardFocus": true,
+      "inheritedSidebarTabSkip": true
+    },
+    {
+      "width": 390,
+      "latestBackgroundPixel": [
+        250,
+        244,
+        254
+      ],
+      "oldGreenApproxContrast": 2.348,
+      "verifiedNewContrast": 9.54,
+      "fixedNoteColor": "rgb(55, 65, 81)",
+      "fixedNoteFontSize": "12px",
+      "allMetricTextFits": true,
+      "csvKeyboardFocus": true,
+      "inheritedSidebarTabSkip": true
+    }
+  ]
+}

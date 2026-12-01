@@ -22,7 +22,8 @@
 - `0ee77fa` 的 22 个进程均退出 0。35 文件独立制品通过 HTTP、实际答题和焦点，未选的旧资源在物理范围之外。旧默认仍为 19 文件。 [路由复验](evidence/mq-v2/candidate-route/README.md) · [全量](evidence/mq-v2/candidate-route/final/final-regression.json)
 - `1b55a5d` 是最近完整受测功能，22 个进程均退出 0。主动保存、结果重开、清除、存储拒绝和研究作用域已另外定向通过。36 文件独立制品通过 70 条 HTTP 和十条完整旅程。 [本机历史](evidence/mq-v2/candidate-history/README.md) · [全量](evidence/mq-v2/candidate-history/final/final-regression.json)
 - `a1cfb5e` 共享分享动作并修复重开及并发时序。Chromium 与 WebKit 独立 16 条通过，37 文件本地制品通过 70 条 HTTP 和十次完整旅程。永久 Chromium 回归已加，精确全量运行中。 [独立复现与修订](evidence/mq-v2/share-visit/README.md)
-- `7858a43` 修正管理端台账标签。实际合成登录、时间窗口、八个 API 聚合值及统计权限通过。 [实际运营口径](evidence/mq-v2/ops-metrics/README.md)
+- `7858a43` 修正管理端台账标签。实际合成登录、八个 API 聚合值及统计权限通过。`e8964f7` 追加文字对比修订，独立窄屏及上海时区窗口验证通过。 [实际运营口径](evidence/mq-v2/ops-metrics/README.md)
+- `194bb26` 增加仅环回候选的首屏等待和恢复。Chromium、独立 WebKit 及既有下游恢复通过，默认旧制品仍为相同 19 文件。组合全量待冻结运行。 [首屏基线与修订](evidence/mq-v2/initial-bootstrap/README.md)
 
 ## 风险、审批和下一项
 

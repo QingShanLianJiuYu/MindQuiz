@@ -27,6 +27,10 @@
 
 `7858a43c548c467a61b783baba04343cccd49496` 只改 `js/admin.js` 的文字与本地零点说明。在同一冻结服务器上重新建立两份独立合成 SQLite，分别运行原公开制品与只替换这一份页面模块的本地制品。两份的实际登录、统计权限、八个 API 聚合字段及其值、确认去重、订单审核、币种和单位均相同。修订版实际浏览器显示准确的两个标签和时间提示。精确提交重新解包、明确选择 `--admin`、执行真实迁移和实际登录后再次通过。首次隔离迁移遇到无详细输出的 schema engine 错误，按既有研发日志用 `RUST_LOG=error,schema_engine=info` 后使用同一迁移成功。 [补丁](admin-metric-labels.patch) · [原版合成证据](before.jsonl) · [修订合成证据](labels.jsonl) · [精确提交](integrated.jsonl) · [同源核对](comparison.json) · [恢复证据](restore.json) · [修订后截图](aggregate-only-labels.png)
 
+独立 320px 和 390px 实跑发现新增时间说明的原绿色约为 2.35∶1。`e8964f7` 只调此说明颜色，真实背景取样复验为 9.534∶1 和 9.540∶1。两种宽度无横向溢出，文字完整，导出链接有键盘焦点。另将服务器设为 `Asia/Shanghai`，合成订单项目实际跨本地零点但处在同一 UTC 日期。当天创建且已通过的仍为 ¥5，全量已通过的为 ¥6。 [精确文件及背景取样](mobile-contrast.json) · [两种视口](mobile-contrast.jsonl) · [320px 截图](mobile-320.png)
+
+`489d546` 将四张指标卡的 12px 绿色说明提高到 5.484∶1，旧值 2.537∶1。两种窄屏显示的八处文字均用实际计算颜色和白底图像取样验证，标签、金额和日期说明一致。 [八处取样](card-contrast.json) · [最新版 320px](mobile-card-contrast-320.png)
+
 在 Node 22.23.5、锁定 Prisma 和 Chromium 156 下复现。复制 [验证脚本](verify.mjs) 到临时目录，在 `commit.txt` 放入冻结版本的 Git SHA，把其源码放入 `source/` 并安装锁定依赖。执行 `node source/scripts/stage-public-site.mjs public --admin > staged.json`，复制制品得到 `public-labels/` 并只应用列出的页面补丁。精确修订可直接暂存到 `public-labels/`。设置 `QA_BROWSER_DIR` 指向 Playwright 安装目录，`MQ_CHROMIUM_EXECUTABLE` 可指定 Chromium。
 
 ```sh

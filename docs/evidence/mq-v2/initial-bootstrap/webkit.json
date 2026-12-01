@@ -1,0 +1,181 @@
+{
+  "exact": "e8964f72582ab596fac1dc8e3e3b567d1cf400fc",
+  "patchSha": "93755b2e1273a4995e04bc14ab6afa0f2ffd9cc63cd6cd9cd21f2c4d21b583da",
+  "browser": "26.0",
+  "files": {
+    "scripts/serve-product-candidate.mjs": "78bf3584f72fb3d9881aa62df32e8e34a84a30c022e63b3e688f42a17a6c4131",
+    "js/productCandidateBoot.js": "3afa4528ae968d1055936019be6d98f6321101f4ea3f30cdde6c631969fb7ec1",
+    "js/main.js": "a199fabe808f14ac22279cd22bb23e0d655ce8aae7183685ae6000ac168b6f3c"
+  },
+  "viewport": [
+    320,
+    600
+  ],
+  "observations": [
+    {
+      "case": "baseline data 503",
+      "legacyCta": "随机开始一个测试",
+      "wrongLegacyCtaVisible": true,
+      "nativeTapHadNoHandler": true,
+      "dataHttp": 503,
+      "pageErrors": []
+    },
+    {
+      "case": "proposed data 503 + native touch retry",
+      "firstHeading": {
+        "x": 20,
+        "y": 40,
+        "width": 280,
+        "height": 39,
+        "firstScreen": true,
+        "focused": true,
+        "widthCSS": 320,
+        "heightCSS": 600
+      },
+      "firstRetry": {
+        "x": 20,
+        "y": 155,
+        "width": 64.015625,
+        "height": 44,
+        "firstScreen": true,
+        "focused": false,
+        "widthCSS": 320,
+        "heightCSS": 600
+      },
+      "cards": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "dataWire": [
+        {
+          "path": "/js/data.js",
+          "method": "GET",
+          "status": 503,
+          "injected": true
+        },
+        {
+          "path": "/js/data.js",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "cssCountTotal": 1,
+      "navigationType": "navigate"
+    },
+    {
+      "case": "held actual HTTP CSS + native keyboard focus handoff",
+      "earlyHeading": {
+        "x": 20,
+        "y": 40,
+        "width": 280,
+        "height": 39,
+        "firstScreen": true,
+        "focused": false,
+        "widthCSS": 320,
+        "heightCSS": 600
+      },
+      "earlyRetry": {
+        "x": 20,
+        "y": 129,
+        "width": 64.015625,
+        "height": 44,
+        "firstScreen": true,
+        "focused": false,
+        "widthCSS": 320,
+        "heightCSS": 600
+      },
+      "bootLinkFocused": {
+        "id": "",
+        "tag": "A",
+        "text": "刷新页面",
+        "href": "/candidate/"
+      },
+      "catalogHeadingRestored": {
+        "id": "",
+        "tag": "H1",
+        "text": "慢一点，认识自己。",
+        "href": null
+      },
+      "cards": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "cssRequests": [
+        {
+          "path": "/css/style.css",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/css/product-candidate.css",
+          "method": "GET",
+          "held": true,
+          "status": 200
+        },
+        {
+          "path": "/css/product-brand.css",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "criticalSheetRequestCount": 1
+    },
+    {
+      "case": "bootstrap itself HTTP 503 + static keyboard retry deep route",
+      "initialHeading": {
+        "x": 20,
+        "y": 56.078125,
+        "width": 280,
+        "height": 39,
+        "firstScreen": true,
+        "focused": false,
+        "widthCSS": 320,
+        "heightCSS": 600
+      },
+      "initialRetry": {
+        "x": 20,
+        "y": 149.15625,
+        "width": 64.015625,
+        "height": 44,
+        "firstScreen": true,
+        "focused": false,
+        "widthCSS": 320,
+        "heightCSS": 600
+      },
+      "deepIntroFocused": true,
+      "bootWire": [
+        {
+          "path": "/js/productCandidateBoot.js",
+          "method": "GET",
+          "status": 503,
+          "injected": true
+        },
+        {
+          "path": "/js/productCandidateBoot.js",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "usedNativeKeyboard": true
+    },
+    {
+      "case": "one marker removed, query cannot enable isolated candidate",
+      "legacyCards": 30,
+      "legacyCtaVisible": true,
+      "candidateProductRequests": 0,
+      "changedDocument": {
+        "path": "/candidate/",
+        "method": "GET",
+        "status": 200,
+        "onlyMarkerOmitted": true
+      }
+    }
+  ],
+  "scope": "WebKit GTK Linux with real touch and keyboard events, actual local HTTP 503 and held response. No production or real device."
+}

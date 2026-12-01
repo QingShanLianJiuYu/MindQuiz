@@ -1616,7 +1616,7 @@
       "depends_on": [
         "MQD-011"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "实际合成积分和审批核对两个当前字段的口径",
         "真正管理端显示精确标签及服务器本地零点",
@@ -1624,17 +1624,53 @@
         "新增说明可在窄屏读取且文本颜色满足对比"
       ],
       "files": [
-        "js/admin.js"
+        "js/admin.js",
+        "admin.html"
       ],
-      "tested_code": "e8964f72582ab596fac1dc8e3e3b567d1cf400fc",
+      "tested_code": "489d546290f0563a76c0e70c677dfe5309916573",
       "evidence": [
         "docs/evidence/mq-v2/ops-metrics/README.md",
-        "docs/evidence/mq-v2/ops-metrics/integrated.jsonl"
+        "docs/evidence/mq-v2/ops-metrics/integrated.jsonl",
+        "docs/evidence/mq-v2/ops-metrics/mobile-contrast.json",
+        "docs/evidence/mq-v2/ops-metrics/card-contrast.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "初步标签精确归档、同值及权限通过。提高新增说明对比后进行独立窄屏及非 UTC 时间复验。"
+      "next": "精确聚合和权限、上海零点、两窄屏及背景像素对比均通过。漏斗和真实支付仍按原边界。"
+    },
+    {
+      "id": "MQD-055",
+      "stage": "P04-R06",
+      "title": "在首屏依赖未取得时提供实际候选恢复",
+      "user_value": "手机和桌面可以从静态脚本或样式故障恢复，等待时只见当前候选入口",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-038",
+        "MQD-047"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "真实脚本或关键 CSS 失败和延迟时提供原生恢复",
+        "候选样式到位后才打开直接介绍",
+        "Chromium 与 WebKit 实跑，旧标记移除及白名单保持"
+      ],
+      "files": [
+        "js/productCandidateBoot.js",
+        "scripts/serve-product-candidate.mjs",
+        "tests/ci/product-standalone-bootstrap-browser.mjs"
+      ],
+      "tested_code": "194bb2620cd901e163eab63feb085af8c8b8f382",
+      "evidence": [
+        "docs/evidence/mq-v2/initial-bootstrap/README.md",
+        "docs/evidence/mq-v2/initial-bootstrap/chromium-observations.json",
+        "docs/evidence/mq-v2/initial-bootstrap/webkit.json",
+        "docs/evidence/mq-v2/initial-bootstrap/inherited-bootstrap.jsonl"
+      ],
+      "attempts": 3,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "初始依赖、两引擎和默认制品已定向通过，等待精确组合全量。"
     }
   ]
 }
