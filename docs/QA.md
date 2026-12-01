@@ -488,3 +488,9 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 ### 并行存量审计
 
 `a0f7579` 的 `js/data.js` 和 `js/tests.js` 已核对。对决策与思维两套旧题的全部合法位置向量，独立加总及旧引擎交叉验证共 4,096 / 4,096 组一致。审计命令在实际工作区重新运行并与独立原始结果逐字节相同。候选交互及正式文案另验。 [逐题对照](evidence/p03-r07/decision-audit/README.md) · [实际结果](evidence/p03-r07/decision-audit/mechanical-evidence.json)
+
+## P03-R04 独立顺序复原
+
+`1f4a111` 冻结浏览器 7/7，包括 5 个视口各完整 5 轮、独立开关和模块 503 短屏恢复。180 项量表、记忆及存量单元检查均已通过，其中新增记忆 13 项，另有 4 项公开暂存和 22 API。继承候选全量仍在收尾。 [五视口](evidence/p03-r04/README.md) · [结构化评审](P03-R04.review.json)
+
+用固定数字走全对、全错、错序和重复位。平板与短屏复现 1/111，通过真实触控缩小跨阶段保护范围，再实测相同坐标屏蔽与正常数字连续输入。单独的真导航和缓存夹具验退出清除，`visibilitychange` 以明确的合成事件验证，因为当前 Chrome 标签切换和最小化均未发生 trusted hidden。 [独立前后对照](evidence/p03-r04/independent/independent-review-summary.json)

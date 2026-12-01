@@ -243,14 +243,15 @@
         "js/",
         "tests/ci/"
       ],
-      "tested_code": null,
+      "tested_code": "1f4a111f0f8019699897e0bf467bb235dd2fc8b9",
       "evidence": [
-        "docs/evidence/p03-r03/final-regression.json"
+        "docs/evidence/p03-r04/memory-browser.jsonl",
+        "docs/evidence/p03-r04/content.md"
       ],
-      "attempts": 1,
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "接入无计时、逐位核对和独立记忆状态。真实浏览器覆盖后台遮盖、重复数字和退出。"
+      "next": "候选五视口已通过，核收冻结提交的继承全量。"
     },
     {
       "id": "MQD-009",
@@ -272,11 +273,14 @@
         "docs/ROADMAP.md"
       ],
       "tested_code": null,
-      "evidence": [],
+      "evidence": [
+        "docs/evidence/p03-r05/ONET-preflight.md",
+        "docs/evidence/p03-r05/onet-evidence.json"
+      ],
       "attempts": 0,
       "blocker": "在确立记忆候选后切换至下一产品任务。",
       "unblock_when": "MQD-008 达到工程验收或因具体条件受阻。",
-      "next": "核查 O*NET Interest Profiler 版本、授权和 RIASEC 解释。"
+      "next": "使用六维框架和独立原创活动题，复用量表计分；正式改编须另核权及验证。"
     },
     {
       "id": "MQD-010",
@@ -613,6 +617,36 @@
       "blocker": "按产品优先级先完成顺序记忆候选。",
       "unblock_when": "记忆练习工程门通过，且决策候选保持低风险场景。",
       "next": "制作一个独立低风险任务，验证正确性与旧路径兼容。"
+    },
+    {
+      "id": "MQD-022",
+      "stage": "P03-R04",
+      "title": "保留合法的快速重复数字",
+      "user_value": "观察切换后，三个有意触控应填三个位置，又不应误记点击下一阶段后的同点连击",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-006"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "768×1024 与 320×600 复现旧 1/111 并严格对照点击坐标",
+        "终版同点误触不进答案",
+        "同一数字三次及 86624 可输入"
+      ],
+      "files": [
+        "js/productMemoryController.js",
+        "tests/ci/product-memory-browser.mjs"
+      ],
+      "tested_code": "1f4a111f0f8019699897e0bf467bb235dd2fc8b9",
+      "evidence": [
+        "docs/evidence/p03-r04/repeat-before.jsonl",
+        "docs/evidence/p03-r04/repeat-after.jsonl",
+        "docs/evidence/p03-r04/exact-trusted-touch.jsonl"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "在正式移动浏览器范围单独复验，保留程序回归。"
     }
   ]
 }

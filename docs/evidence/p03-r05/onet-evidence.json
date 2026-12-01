@@ -1,0 +1,123 @@
+{
+  "task": "P03-R05 official-source preflight",
+  "verifiedDateUtc": "2026-12-01",
+  "scope": "Public sources only. No account, questionnaire submissions, adaptation, repository edits or release.",
+  "method": "Read current official licensing, tool format, downloadable paper form, and API references via web search connector. Verify historical scoring using the O*NET Technical Manual and confirm current product form with official launch news and product format page. Search official sites, English terms and Chinese-language terms for localization availability.",
+  "sources": {
+    "toolsLicense": {
+      "url": "https://www.onetcenter.org/license_tools.html",
+      "usedFor": "License choices, current attribution examples, optional developer application, material coverage"
+    },
+    "toolsDeveloperTerms": {
+      "url": "https://www.onetcenter.org/license_toolsdev.html",
+      "usedFor": "Sections 1, 2 and 3(b) define translations, permitted use, validation and user notification"
+    },
+    "byNdLegalCode": {
+      "url": "https://creativecommons.org/licenses/by-nd/4.0/legalcode.en",
+      "usedFor": "Authoritative license conditions for unchanged content"
+    },
+    "currentToolFormats": {
+      "url": "https://www.onetcenter.org/IP.html",
+      "usedFor": "English and Spanish web Mini-IP, English paper Short Form, available formats, six domains"
+    },
+    "paperForm": {
+      "url": "https://www.onetcenter.org/dl_tools/ipsf/Interest_Profiler.pdf",
+      "usedFor": "Current download labels itself v1; count checked activities separately for each of six dimensions. Paper ties use respondent preference"
+    },
+    "technicalManualForms": {
+      "url": "https://www.onetcenter.org/dl_files/IP_Manual.pdf#page=15",
+      "usedFor": "March 2021 manual, Table 1 compares 180/60/30 forms and supporting studies"
+    },
+    "technicalManualScoring": {
+      "url": "https://www.onetcenter.org/dl_files/IP_Manual.pdf#page=31",
+      "usedFor": "Chapter 3 pp31–32; paper dichotomous marks versus five-point computerized response; score ranges"
+    },
+    "technicalManualAudience": {
+      "url": "https://www.onetcenter.org/dl_files/IP_Manual.pdf#page=30",
+      "usedFor": "High school, college, career-transition adults; approximate lower age recommendation and eighth grade English reading goal"
+    },
+    "technicalManualTranslation": {
+      "url": "https://www.onetcenter.org/dl_files/IP_Manual.pdf#page=136",
+      "usedFor": "Chapter 8 pp136–137; verified Spanish example and expert translation/back-translation for others",
+      "retrieval": "Supported by official indexed page extracts; one follow-up direct PDF-fragment open timed out"
+    },
+    "miniDevelopment": {
+      "url": "https://www.onetcenter.org/reports/Mini-IP.html",
+      "usedFor": "2016 primary 30-item development study"
+    },
+    "currentMiniLaunch": {
+      "url": "https://services.onetcenter.org/whatsnew",
+      "usedFor": "2025-10-07 Mini-IP app version 2.0; distinct from 2025-11-20 API version 2.0"
+    },
+    "shortApiQuestions": {
+      "url": "https://services.onetcenter.org/reference/mnm/ip/ip_questions",
+      "usedFor": "Current Short Form 60-question web service contract"
+    },
+    "miniApiQuestions": {
+      "url": "https://services.onetcenter.org/reference/mnm/ip/ip_questions_30",
+      "usedFor": "Current 30-question Mini-IP page, serialized choice values 1–5; conflicts internally on result payload length"
+    },
+    "apiResults": {
+      "url": "https://services.onetcenter.org/reference/mnm/ip/ip_results",
+      "usedFor": "Six scores from answers; public document refers back to source questionnaire for encoding"
+    },
+    "spanishApi": {
+      "url": "https://services.onetcenter.org/reference/mpp/ip",
+      "usedFor": "Spanish Web Services reference includes Mini-IP and Short Form"
+    },
+    "databaseDownloadLicense": {
+      "url": "https://www.onetcenter.org/license_db.html",
+      "usedFor": "Versioned 31.0 downloadable database under separate CC BY 4.0 conditions"
+    },
+    "careerInterestSchema": {
+      "url": "https://www.onetcenter.org/dictionary/31.0/excel/career_interest_types.html",
+      "usedFor": "Career Interest Types data with occupation code, taxonomy title, scale, source and rating"
+    },
+    "webServiceLicense": {
+      "url": "https://services.onetcenter.org/help/license_data",
+      "usedFor": "Separate API data license and registered account conditions"
+    },
+    "webServiceTerms": {
+      "url": "https://services.onetcenter.org/terms",
+      "usedFor": "Section 8(c) concerns paid/registration-required products and the free public area exception"
+    },
+    "webServiceExceptions": {
+      "url": "https://services.onetcenter.org/help/datasources",
+      "usedFor": "External service examples including CareerOneStop media, BLS projections and wages"
+    },
+    "assetGuidance": {
+      "url": "https://www.onetcenter.org/graphics.html",
+      "usedFor": "Specific downloadable logos and anchor images, with context-specific usage guidance"
+    },
+    "occupationLinkage": {
+      "url": "https://www.onetcenter.org/reports/IP_Career_Returns.html",
+      "usedFor": "October 2025 primary methodology on profile-shape correlation and U.S. occupational matching"
+    },
+    "taxonomy": {
+      "url": "https://www.onetcenter.org/taxonomy.html",
+      "usedFor": "U.S. O*NET-SOC 2019 aligned to 2018 Standard Occupational Classification"
+    }
+  },
+  "verified": {
+    "respondentDimensions": ["Realistic", "Investigative", "Artistic", "Social", "Enterprising", "Conventional"],
+    "forms": [
+      {"id":"paper-short-form-v1","totalItems":60,"itemsPerDimension":10,"response":"check marked preferred activity","scorePerMarkedItem":1,"scorePerUnmarkedItem":0,"rawMin":0,"rawMax":10,"listedPublicLanguages":["en"]},
+      {"id":"web-short-form","totalItems":60,"itemsPerDimension":10,"response":"five levels of liking","scorePoints":[0,1,2,3,4],"rawMin":0,"rawMax":40,"documentedApiLanguages":["en","es"]},
+      {"id":"mini-ip","totalItems":30,"itemsPerDimension":5,"response":"five levels of liking","scorePoints":[0,1,2,3,4],"rawMin":0,"rawMax":20,"listedPublicLanguages":["en","es"],"developmentStudy":2016,"webVersion2Publication":"2025-10-07"}
+    ],
+    "scoringRelation": "Give each item only its keyed interest domain. Manual raw contribution equals documented API input digit minus 1 for computer forms. Aggregate within each dimension. Do not use paper range for computerized forms. Calls to score through official service were outside preflight.",
+    "toolVerbatim": "CC BY-ND 4.0, proper credit and license link, no distribution of adaptations; commercial copying of unmodified material is allowed by the CC conditions.",
+    "toolAdapted": "Tools Developer License. Translation explicitly included in Adapted Material. Validate original-purpose changes or content changes/partial use under §3(b) for intended purpose, audience and end user; content clause stipulates prior to introduction. Announce changes and absence of USDOL/ETA endorsement with prescribed notice placement and accessible changes information. Software-only integration clause does not cover translation.",
+    "database": "O*NET 31.0 downloadable database scope CC BY 4.0 subject to defined exceptions: credit exact version and USDOL/ETA, license link, identify changes. Dataset license does not determine questionnaire license.",
+    "audience": "Career exploration, guidance, educational planning. Official English design aims approximately eighth-grade reading level and manual recommends a rough lower age near 14. Applicability to a Chinese-language audience and cultural settings needs its own evidence.",
+    "careerMapping": "Correlation between six-dimensional score profile shapes in current official method. Geographic applicability of the underlying O*NET-SOC data is U.S.; interpretation cannot establish capabilities, hiring fit, income or performance."
+  },
+  "uncertainties": [
+    {"id":"chinese-version","finding":"No official zh-Hans or zh-Hant release or independently validated, permission-traceable Chinese copy located in the public sources searched. Public third-party variants are leads only.","status":"not-verified"},
+    {"id":"live-api-mini-length","finding":"Mini-IP question page says 30 items but also says serialize 60 answer characters. Results page defers to question docs. Treat as unresolved documentation discrepancy until confirmed by official support or an authorized synthetic request. Use Technical Manual for local raw scoring.","status":"not-verified"},
+    {"id":"software-license","finding":"No current web application source code with applicable open-source license was established. The material licenses support defined content uses. Brand assets, external data, software and third-party translations each require their own provenance.","status":"not-verified"},
+    {"id":"app-live-experience","finding":"Official launch web address returned only a JavaScript requirement through the search connector; current UI, live scoring and accessibility were not exercised.","status":"not-run"},
+    {"id":"local-applicability","finding":"No approved Chinese data processing, psychometric validation, occupational crosswalk or local market interpretation completed here.","status":"pending-research"}
+  ],
+  "recommendedDecision": "For the next Chinese research candidate, treat RIASEC as a conceptual framework and use independently authored activities and reports with its own versioning; keep official tools as external references. An actual translated tool waits for a deliberate license and validation plan, target-population research, and ownership/release review. Avoid adding external service calls, automated occupation matching or rankings during source preflight."
+}

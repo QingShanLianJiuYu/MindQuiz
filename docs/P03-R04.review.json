@@ -1,0 +1,89 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "P03-R04-2026-12-02",
+  "project": "MindQuiz",
+  "title": "不限时数字顺序练习",
+  "reviewed_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "status": "inherited_regression_running",
+  "source": {
+    "baseline_functional": "a0f7579e3e1fecdb781dc9a2c620cafe7ad7d859",
+    "candidate_branch": "codex/mindquiz-development",
+    "state_module": "a2902e5",
+    "tested_functional": "1f4a111f0f8019699897e0bf467bb235dd2fc8b9"
+  },
+  "scope": {
+    "opt_in": "--memory",
+    "path": "/candidate/research/sequence-memory/",
+    "rounds": 5,
+    "positions": 20,
+    "timer": false,
+    "data": "session only, no storage or API",
+    "technical_default_catalog": 5
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "priority": "P1",
+      "issue": "MQ-025",
+      "observed": "触控浏览器将已收起按钮与合法邻近新按键归为连续点击。两个新输入在两个尺寸被忽略。",
+      "change": "跨阶段、与上一物理落点 6 CSS px 内的连续点击才忽略。真实同点无选中，三次数字录入成功。",
+      "evidence": [
+        "docs/evidence/p03-r04/repeat-before.jsonl",
+        "docs/evidence/p03-r04/repeat-after.jsonl",
+        "docs/evidence/p03-r04/exact-trusted-touch.jsonl"
+      ]
+    },
+    {
+      "id": "F02",
+      "priority": "P2",
+      "observed": "Chromium 的普通标签切换、环境最小化均无真实 hidden 事件。",
+      "change": "独立记录合成可见事件；常规导航、返回、刷新实际操作，另用保持应用字节的夹具验证 BFCache。",
+      "evidence": [
+        "docs/evidence/p03-r04/independent/real-tab-visibility.log",
+        "docs/evidence/p03-r04/independent/bfcache-compatible-fixture.jsonl"
+      ]
+    },
+    {
+      "id": "F03",
+      "priority": "P2",
+      "observed": "当前主机默认 Node 24 不识别历史项目的 Node 22 实验参数。",
+      "change": "用锁定测试环境 Node 22 复验，保留首次调用的退出 9。",
+      "evidence": "docs/evidence/p03-r04/initial-shell-syntax.log"
+    }
+  ],
+  "tests": {
+    "new_memory_units": 13,
+    "new_browser": 7,
+    "full_viewports": 5,
+    "total_checked_rounds": 25,
+    "independent_mixed_positions": 16,
+    "independent_mixed_complete_rounds": 3,
+    "network_api": 0,
+    "storage_writes": 0,
+    "evidence": [
+      "docs/evidence/p03-r04/memory-browser.jsonl",
+      "docs/evidence/p03-r04/runner-matrix.jsonl",
+      "docs/evidence/p03-r04/independent/independent-review-summary.json"
+    ]
+  },
+  "pending": [
+    "继承精确回归收尾",
+    "真实前后台切换、真机、Safari、完整读屏和正式部署"
+  ],
+  "next": "MQD-009 从正式来源和授权核对转向独立原创职业活动兴趣候选",
+  "final_release": false,
+  "open_p0": [
+    "MQ-001",
+    "MQ-002",
+    "MQ-003",
+    "MQ-004",
+    "MQ-005"
+  ],
+  "console_sync": {
+    "submitted": false,
+    "status": "stored_in_repository",
+    "reason": "现有控制台尚无 MindQuiz 映射。"
+  }
+}

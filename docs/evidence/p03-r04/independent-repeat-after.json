@@ -1,0 +1,335 @@
+{
+  "source_head": "ceab1c9591d519486c7268496c7e6bcca731aede",
+  "source_files": {
+    "productMemoryController.js": "6b10ab111fcea049972921e5cb37514bbd63f9d1ae62b0c24cc23375c273706f",
+    "productMemoryView.js": "44f02ee0357c4df989039c9171467b492702f4ae75fa92ce87be88b9bacf8dee"
+  },
+  "runs": [
+    {
+      "scenario": "rapid-tablet",
+      "scroll_before": 0,
+      "positions_before": "\u00b7\u00b7\u00b7",
+      "positions_after": "111",
+      "events": [
+        {
+          "action": "memory-cover",
+          "detail": 1,
+          "digit": null,
+          "x": 95,
+          "y": 332,
+          "phase": "recall",
+          "positions": "\u00b7\u00b7\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 2,
+          "digit": "1",
+          "x": 91,
+          "y": 352,
+          "phase": "recall",
+          "positions": "1\u00b7\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 3,
+          "digit": "1",
+          "x": 91,
+          "y": 352,
+          "phase": "recall",
+          "positions": "11\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 1,
+          "digit": "1",
+          "x": 91,
+          "y": 352,
+          "phase": "recall",
+          "positions": "111"
+        }
+      ]
+    },
+    {
+      "scenario": "screenshot-tablet",
+      "scroll_before": 0,
+      "positions_before": "\u00b7\u00b7\u00b7",
+      "positions_after": "111",
+      "events": [
+        {
+          "action": "memory-cover",
+          "detail": 1,
+          "digit": null,
+          "x": 95,
+          "y": 332,
+          "phase": "recall",
+          "positions": "\u00b7\u00b7\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 2,
+          "digit": "1",
+          "x": 91,
+          "y": 352,
+          "phase": "recall",
+          "positions": "1\u00b7\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 3,
+          "digit": "1",
+          "x": 91,
+          "y": 352,
+          "phase": "recall",
+          "positions": "11\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 1,
+          "digit": "1",
+          "x": 91,
+          "y": 352,
+          "phase": "recall",
+          "positions": "111"
+        }
+      ]
+    },
+    {
+      "scenario": "scroll-tablet",
+      "scroll_before": 120,
+      "positions_before": "\u00b7\u00b7\u00b7",
+      "positions_after": "111",
+      "events": [
+        {
+          "action": "memory-cover",
+          "detail": 1,
+          "digit": null,
+          "x": 95,
+          "y": 332,
+          "phase": "recall",
+          "positions": "\u00b7\u00b7\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 1,
+          "digit": "1",
+          "x": 91,
+          "y": 232,
+          "phase": "recall",
+          "positions": "1\u00b7\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 2,
+          "digit": "1",
+          "x": 91,
+          "y": 232,
+          "phase": "recall",
+          "positions": "11\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 3,
+          "digit": "1",
+          "x": 91,
+          "y": 232,
+          "phase": "recall",
+          "positions": "111"
+        }
+      ]
+    },
+    {
+      "scenario": "spaced-cover-tablet",
+      "scroll_before": 0,
+      "positions_before": "\u00b7\u00b7\u00b7",
+      "positions_after": "111",
+      "events": [
+        {
+          "action": "memory-cover",
+          "detail": 1,
+          "digit": null,
+          "x": 95,
+          "y": 332,
+          "phase": "recall",
+          "positions": "\u00b7\u00b7\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 1,
+          "digit": "1",
+          "x": 91,
+          "y": 352,
+          "phase": "recall",
+          "positions": "1\u00b7\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 2,
+          "digit": "1",
+          "x": 91,
+          "y": 352,
+          "phase": "recall",
+          "positions": "11\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 3,
+          "digit": "1",
+          "x": 91,
+          "y": 352,
+          "phase": "recall",
+          "positions": "111"
+        }
+      ]
+    },
+    {
+      "scenario": "physical-second-tap-cover-tablet",
+      "scroll_before": 0,
+      "positions_before": "\u00b7\u00b7\u00b7",
+      "positions_after": "111",
+      "events": [
+        {
+          "action": "memory-cover",
+          "detail": 1,
+          "digit": null,
+          "x": 95,
+          "y": 332,
+          "phase": "recall",
+          "positions": "\u00b7\u00b7\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 2,
+          "digit": "1",
+          "x": 95,
+          "y": 332,
+          "phase": "recall",
+          "positions": "\u00b7\u00b7\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 3,
+          "digit": "1",
+          "x": 91,
+          "y": 352,
+          "phase": "recall",
+          "positions": "1\u00b7\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 1,
+          "digit": "1",
+          "x": 91,
+          "y": 352,
+          "phase": "recall",
+          "positions": "11\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 2,
+          "digit": "1",
+          "x": 91,
+          "y": 352,
+          "phase": "recall",
+          "positions": "111"
+        }
+      ]
+    },
+    {
+      "scenario": "rapid-phone",
+      "scroll_before": 0,
+      "positions_before": "\u00b7\u00b7\u00b7",
+      "positions_after": "111",
+      "events": [
+        {
+          "action": "memory-cover",
+          "detail": 1,
+          "digit": null,
+          "x": 73,
+          "y": 317,
+          "phase": "recall",
+          "positions": "\u00b7\u00b7\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 2,
+          "digit": "1",
+          "x": 63,
+          "y": 309,
+          "phase": "recall",
+          "positions": "1\u00b7\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 3,
+          "digit": "1",
+          "x": 63,
+          "y": 309,
+          "phase": "recall",
+          "positions": "11\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 1,
+          "digit": "1",
+          "x": 63,
+          "y": 309,
+          "phase": "recall",
+          "positions": "111"
+        }
+      ]
+    },
+    {
+      "scenario": "physical-jitter-tap-cover-tablet",
+      "scroll_before": 0,
+      "positions_before": "\u00b7\u00b7\u00b7",
+      "positions_after": "111",
+      "events": [
+        {
+          "action": "memory-cover",
+          "detail": 1,
+          "digit": null,
+          "x": 95,
+          "y": 332,
+          "phase": "recall",
+          "positions": "\u00b7\u00b7\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 2,
+          "digit": "1",
+          "x": 99,
+          "y": 336,
+          "phase": "recall",
+          "positions": "\u00b7\u00b7\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 3,
+          "digit": "1",
+          "x": 91,
+          "y": 352,
+          "phase": "recall",
+          "positions": "1\u00b7\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 1,
+          "digit": "1",
+          "x": 91,
+          "y": 352,
+          "phase": "recall",
+          "positions": "11\u00b7"
+        },
+        {
+          "action": "memory-digit",
+          "detail": 2,
+          "digit": "1",
+          "x": 91,
+          "y": 352,
+          "phase": "recall",
+          "positions": "111"
+        }
+      ]
+    }
+  ]
+}

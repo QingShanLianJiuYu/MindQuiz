@@ -8,6 +8,7 @@
 - 已核对 `07a1718` 业务代码和历史功能受测 `6f9d2d5` 一致。本次独立 Git 快照复验的 12 个进程均通过，覆盖既有五项、30 条游客及大五研究。 [复验及退出码](evidence/mq-v2/takeover/07a1718-verification.json)
 - `5a0371f` 公共文件暂存已在环回静态服务器验证，首页游客五条路径通过。SQLite 使用真实迁移、合成数据和环回服务验证备份恢复，精确归档复验通过。 [本地演练及退出码](QA.md#v2-接管与发布准备)
 - 最后验证的完整功能提交 `a0f7579`。通过原创 16 题的完整五视口、报告、资源 503 首屏恢复与全部继承回归，14 个隔离进程退出 0。入口为 `/candidate/research/logic-challenge/`，启动时选 `--logic`。 [阶段证据](evidence/p03-r03/README.md) · [最终回归](evidence/p03-r03/final-regression.json)
+- 当前待收尾 `1f4a111`，数字顺序练习五视口、触控修复和独立开关已通过。入口为 `/candidate/research/sequence-memory/`，启动时选 `--memory`。最终继承回归运行中。 [阶段证据](evidence/p03-r04/README.md)
 
 ## 风险、审批和下一项
 
@@ -22,6 +23,7 @@ git status --short --branch
 git log -6 --oneline
 node scripts/serve-product-candidate.mjs 5508 --research
 node scripts/serve-product-candidate.mjs 5509 --logic
+node scripts/serve-product-candidate.mjs 5510 --memory
 node --experimental-default-type=module --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs tests/ci/product-scale.test.mjs
 ```
 

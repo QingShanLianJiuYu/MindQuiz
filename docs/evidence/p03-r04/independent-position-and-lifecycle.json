@@ -1,0 +1,1303 @@
+{
+  "outcome": "passed",
+  "execution": "v22.23.5",
+  "gitHead": "1f4a111f0f8019699897e0bf467bb235dd2fc8b9",
+  "fixedFixture": {
+    "target": [
+      "649",
+      "397",
+      "5817",
+      "75213",
+      "86624"
+    ],
+    "submitted": [
+      "649",
+      "379",
+      "5817",
+      "75123",
+      "86624"
+    ],
+    "correctPerRound": [
+      3,
+      1,
+      4,
+      3,
+      5
+    ],
+    "exactRounds": 3,
+    "correctPositions": 16,
+    "totalPositions": 20
+  },
+  "sourceHashes": {
+    "js/main.js": "89217af229d27e06bab695ab1ad202d4c6b2e60fc8c4ccf717d22fa739bd0eba",
+    "js/productMemory.js": "5fe1dcf42f667046c12917763af0fe9a053918f65665e0b5fa2549aa4f8d8337",
+    "js/productMemoryContent.js": "4a4c87857069a753312b9f478d6770163b68c971ea486207450fd5ecca8778af",
+    "js/productMemoryController.js": "6b10ab111fcea049972921e5cb37514bbd63f9d1ae62b0c24cc23375c273706f",
+    "js/productMemoryView.js": "44f02ee0357c4df989039c9171467b492702f4ae75fa92ce87be88b9bacf8dee",
+    "css/product-memory.css": "13022a55307a8a08e5c20126da564b94eb72240496d407cd9f6f2cc2dd35e1cb",
+    "scripts/serve-product-candidate.mjs": "40627bb20b199b6e702bc473838897dca22fac052162a8f052c0f045712dbe2e"
+  },
+  "measurements": [
+    {
+      "check": "background from study and explicit resume",
+      "method": "synthetic document visibility fallback",
+      "before": {
+        "hidden": false,
+        "pageVisibility": "visible",
+        "lifecycle": [
+          {
+            "event": "pageshow",
+            "trusted": true,
+            "persisted": false,
+            "visibility": "visible"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          }
+        ],
+        "boot": "lycqvuwmq0e",
+        "round": "1",
+        "phase": "study",
+        "stimulusCount": 1,
+        "visibleOriginal": 3,
+        "retainedInput": "",
+        "reportTables": 0,
+        "heading": "先看这一排数字",
+        "focus": "先看这一排数字",
+        "navigationType": "navigate"
+      },
+      "covered": {
+        "hidden": false,
+        "pageVisibility": "visible",
+        "lifecycle": [
+          {
+            "event": "pageshow",
+            "trusted": true,
+            "persisted": false,
+            "visibility": "visible"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "visibilitychange",
+            "trusted": false,
+            "persisted": null,
+            "visibility": "hidden"
+          },
+          {
+            "event": "visibilitychange",
+            "trusted": false,
+            "persisted": null,
+            "visibility": "visible"
+          }
+        ],
+        "boot": "lycqvuwmq0e",
+        "round": "1",
+        "phase": "covered",
+        "stimulusCount": 0,
+        "visibleOriginal": 0,
+        "retainedInput": "",
+        "reportTables": 0,
+        "heading": "数字已收起",
+        "focus": "数字已收起",
+        "navigationType": "navigate"
+      }
+    },
+    {
+      "check": "background from recall preserves only entered digits",
+      "method": "synthetic document visibility fallback",
+      "before": {
+        "hidden": false,
+        "pageVisibility": "visible",
+        "lifecycle": [
+          {
+            "event": "pageshow",
+            "trusted": true,
+            "persisted": false,
+            "visibility": "visible"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "visibilitychange",
+            "trusted": false,
+            "persisted": null,
+            "visibility": "hidden"
+          },
+          {
+            "event": "visibilitychange",
+            "trusted": false,
+            "persisted": null,
+            "visibility": "visible"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "6"
+          }
+        ],
+        "boot": "lycqvuwmq0e",
+        "round": "1",
+        "phase": "recall",
+        "stimulusCount": 0,
+        "visibleOriginal": 0,
+        "retainedInput": "6",
+        "reportTables": 0,
+        "heading": "按顺序填数字",
+        "focus": "6",
+        "navigationType": "navigate"
+      },
+      "after": {
+        "hidden": false,
+        "pageVisibility": "visible",
+        "lifecycle": [
+          {
+            "event": "pageshow",
+            "trusted": true,
+            "persisted": false,
+            "visibility": "visible"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "visibilitychange",
+            "trusted": false,
+            "persisted": null,
+            "visibility": "hidden"
+          },
+          {
+            "event": "visibilitychange",
+            "trusted": false,
+            "persisted": null,
+            "visibility": "visible"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "6"
+          },
+          {
+            "event": "visibilitychange",
+            "trusted": false,
+            "persisted": null,
+            "visibility": "hidden"
+          },
+          {
+            "event": "visibilitychange",
+            "trusted": false,
+            "persisted": null,
+            "visibility": "visible"
+          }
+        ],
+        "boot": "lycqvuwmq0e",
+        "round": "1",
+        "phase": "recall",
+        "stimulusCount": 0,
+        "visibleOriginal": 0,
+        "retainedInput": "6",
+        "reportTables": 0,
+        "heading": "按顺序填数字",
+        "focus": "6",
+        "navigationType": "navigate"
+      }
+    },
+    {
+      "check": "consecutive 6 pressed twice on same keypad button",
+      "clickEvents": [
+        {
+          "event": "click",
+          "trusted": true,
+          "persisted": null,
+          "visibility": "visible",
+          "detail": 1,
+          "digits": "6"
+        },
+        {
+          "event": "click",
+          "trusted": true,
+          "persisted": null,
+          "visibility": "visible",
+          "detail": 2,
+          "digits": "6"
+        }
+      ],
+      "inputAfterFirst": "86",
+      "inputAfterSecond": "866",
+      "elapsedMs": 46
+    },
+    {
+      "check": "full five-round independent positional oracle and summary",
+      "positions": [
+        {
+          "round": 1,
+          "rows": [
+            {
+              "matches": true,
+              "values": [
+                "6",
+                "6"
+              ]
+            },
+            {
+              "matches": true,
+              "values": [
+                "4",
+                "4"
+              ]
+            },
+            {
+              "matches": true,
+              "values": [
+                "9",
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "rows": [
+            {
+              "matches": true,
+              "values": [
+                "3",
+                "3"
+              ]
+            },
+            {
+              "matches": false,
+              "values": [
+                "9",
+                "7"
+              ]
+            },
+            {
+              "matches": false,
+              "values": [
+                "7",
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "rows": [
+            {
+              "matches": true,
+              "values": [
+                "5",
+                "5"
+              ]
+            },
+            {
+              "matches": true,
+              "values": [
+                "8",
+                "8"
+              ]
+            },
+            {
+              "matches": true,
+              "values": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "matches": true,
+              "values": [
+                "7",
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 4,
+          "rows": [
+            {
+              "matches": true,
+              "values": [
+                "7",
+                "7"
+              ]
+            },
+            {
+              "matches": true,
+              "values": [
+                "5",
+                "5"
+              ]
+            },
+            {
+              "matches": false,
+              "values": [
+                "2",
+                "1"
+              ]
+            },
+            {
+              "matches": false,
+              "values": [
+                "1",
+                "2"
+              ]
+            },
+            {
+              "matches": true,
+              "values": [
+                "3",
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "round": 5,
+          "rows": [
+            {
+              "matches": true,
+              "values": [
+                "8",
+                "8"
+              ]
+            },
+            {
+              "matches": true,
+              "values": [
+                "6",
+                "6"
+              ]
+            },
+            {
+              "matches": true,
+              "values": [
+                "6",
+                "6"
+              ]
+            },
+            {
+              "matches": true,
+              "values": [
+                "2",
+                "2"
+              ]
+            },
+            {
+              "matches": true,
+              "values": [
+                "4",
+                "4"
+              ]
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "exactRounds": 3,
+        "totalRounds": 5,
+        "correctPositions": 16,
+        "totalPositions": 20
+      }
+    },
+    {
+      "check": "real cross-document navigation then browser Back",
+      "restoredBFCache": false,
+      "before": {
+        "hidden": false,
+        "pageVisibility": "visible",
+        "lifecycle": [
+          {
+            "event": "pageshow",
+            "trusted": true,
+            "persisted": false,
+            "visibility": "visible"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "visibilitychange",
+            "trusted": false,
+            "persisted": null,
+            "visibility": "hidden"
+          },
+          {
+            "event": "visibilitychange",
+            "trusted": false,
+            "persisted": null,
+            "visibility": "visible"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "6"
+          },
+          {
+            "event": "visibilitychange",
+            "trusted": false,
+            "persisted": null,
+            "visibility": "hidden"
+          },
+          {
+            "event": "visibilitychange",
+            "trusted": false,
+            "persisted": null,
+            "visibility": "visible"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "4"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "9"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "3"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "7"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "9"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "5"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "8"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "1"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "7"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "7"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "5"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "1"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "2"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "3"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "8"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "6"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 2,
+            "digits": "6"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "2"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": "4"
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          },
+          {
+            "event": "click",
+            "trusted": true,
+            "persisted": null,
+            "visibility": "visible",
+            "detail": 1,
+            "digits": null
+          }
+        ],
+        "boot": "lycqvuwmq0e",
+        "round": null,
+        "phase": "summary",
+        "stimulusCount": 0,
+        "visibleOriginal": 0,
+        "retainedInput": "",
+        "reportTables": 5,
+        "heading": "本次练习总结",
+        "focus": "本次练习总结",
+        "navigationType": "navigate"
+      },
+      "after": {
+        "hidden": false,
+        "pageVisibility": "visible",
+        "lifecycle": [
+          {
+            "event": "pageshow",
+            "trusted": true,
+            "persisted": false,
+            "visibility": "visible"
+          }
+        ],
+        "boot": "hxd4rv031a7",
+        "round": null,
+        "phase": "intro",
+        "stimulusCount": 0,
+        "visibleOriginal": 0,
+        "retainedInput": "",
+        "reportTables": 0,
+        "heading": "数字顺序练习",
+        "focus": "数字顺序练习",
+        "navigationType": "back_forward"
+      }
+    },
+    {
+      "check": "reload during partial recall clears it",
+      "after": {
+        "hidden": false,
+        "pageVisibility": "visible",
+        "lifecycle": [
+          {
+            "event": "pageshow",
+            "trusted": true,
+            "persisted": false,
+            "visibility": "visible"
+          }
+        ],
+        "boot": "zvjp9m7nub",
+        "round": null,
+        "phase": "intro",
+        "stimulusCount": 0,
+        "visibleOriginal": 0,
+        "retainedInput": "",
+        "reportTables": 0,
+        "heading": "数字顺序练习",
+        "focus": "数字顺序练习",
+        "navigationType": "reload"
+      }
+    }
+  ],
+  "network": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/candidate/research/sequence-memory/"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/css/style.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/css/product-candidate.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/css/product-memory.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/main.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/data.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/tests.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/components.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/history.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/confetti.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/share.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/whimsy.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/paywall.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/auth.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/userCenter.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/authModal.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/api.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/payChannel.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productMemoryController.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productView.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/assets/p02-r03/brand-favicon.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productBrand.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productMemory.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productMemoryContent.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productMemoryView.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productArt.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productShare.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/css/product-brand.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/candidate/"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/css/style.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/css/product-candidate.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/main.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/data.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/tests.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/components.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/history.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/confetti.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/share.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/whimsy.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/paywall.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/auth.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/userCenter.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/authModal.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/api.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/payChannel.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productContent.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productView.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productShare.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productStorage.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/assets/p02-r03/brand-favicon.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productSocialContent.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productTeamContent.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/candidate/research/sequence-memory/"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productArt.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productBrand.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/css/style.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/css/product-candidate.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/css/product-memory.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/main.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/data.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/tests.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/components.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/history.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/confetti.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/share.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/whimsy.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/paywall.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/auth.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/userCenter.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/authModal.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/api.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/payChannel.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productMemoryController.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productView.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/assets/p02-r03/brand-favicon.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productBrand.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productMemory.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productMemoryContent.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productMemoryView.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productArt.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productShare.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/css/product-brand.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/candidate/research/sequence-memory/"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/css/style.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/css/product-candidate.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/css/product-memory.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/main.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/data.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/tests.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/components.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/history.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/confetti.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/share.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/whimsy.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/paywall.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/auth.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/userCenter.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/authModal.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/api.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/payChannel.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productMemoryController.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productView.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/assets/p02-r03/brand-favicon.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productBrand.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productMemory.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productMemoryContent.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productMemoryView.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productArt.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/js/productShare.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:37783/css/product-brand.css"
+    }
+  ],
+  "errors": [],
+  "browser": "156.0.8078.79"
+}

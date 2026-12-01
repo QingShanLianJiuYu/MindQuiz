@@ -8,12 +8,13 @@
 - 接管时工作区干净。各功能提交和测试退出均应记录精确版本。未完成的文件以 `git status --short` 为准。
 - 上轮 320×600 大五研究触控重复点按已修复。保留同位置复验，不重做已经证实的修复。 [原失败和终版日志](evidence/p03-r02/README.md#50-题实跑与截图)
 - `MQD-007` 和 `MQD-011` 两项发布准备的隔离演练已通过。MQ-001 至 MQ-005 的正式发行为另一项验收，全部继续开放。 [状态与证据](QA.md#v2-接管与发布准备)
-- `MQD-008` 已开始数字顺序练习的实际开发，使用 `/candidate/research/sequence-memory/` 和 `--memory`。当前的状态模块、原始轮次、专用界面与浏览器用例用 `git status --short` 识别，最终验收提交单独记录。
+- `MQD-008` 数字顺序练习冻结功能 `1f4a111`，新浏览器 7/7 已通过，继承全量正在收尾。下一项职业兴趣已核对官方工具许可条件，预案使用独立原创活动题。 [记忆入口](evidence/p03-r04/README.md) · [职业来源](evidence/p03-r05/ONET-preflight.md)
 
 ```sh
 git switch codex/mindquiz-development
 git status --short --branch
 node scripts/serve-product-candidate.mjs 5508 --research
+node scripts/serve-product-candidate.mjs 5510 --memory
 node --experimental-default-type=module tests/ci/product-scale-browser.mjs
 ```
 

@@ -1,0 +1,272 @@
+{
+  "outcome": "passed",
+  "environment": {
+    "node": "v22.23.5",
+    "browser": "156.0.8078.79",
+    "viewport": [
+      320,
+      600
+    ],
+    "browserInteraction": "Actual Chromium touchscreen inputs at a loopback candidate. Tab visibility fallback explicitly synthetic. Emulated viewport; physical phone and full screen reader unavailable."
+  },
+  "sourceBefore": "9782555ff8b6cb2c4fd36594ae293c3ba89d7c919b158f345c14d81c6e6dce1b",
+  "sourceAfter": "6b10ab111fcea049972921e5cb37514bbd63f9d1ae62b0c24cc23375c273706f",
+  "fixedFixtures": {
+    "target": [
+      "649",
+      "397",
+      "5817",
+      "75213",
+      "86624"
+    ],
+    "submitted": [
+      "649",
+      "379",
+      "5817",
+      "75123",
+      "86624"
+    ],
+    "correctPerRound": [
+      3,
+      1,
+      4,
+      3,
+      5
+    ],
+    "exactRounds": 3,
+    "correctPositions": 16,
+    "totalPositions": 20
+  },
+  "directTouchDecision": {
+    "tablet-repeat-before-fix.jsonl": [
+      {
+        "width": 768,
+        "sample": "same-key1",
+        "positions": [
+          "",
+          "",
+          "1"
+        ]
+      },
+      {
+        "width": 768,
+        "sample": "real-6s-after-8",
+        "positions": [
+          "8",
+          "86",
+          "866"
+        ]
+      },
+      {
+        "width": 768,
+        "sample": "same-key1-direct-CDP",
+        "positions": [
+          "",
+          "",
+          "1"
+        ]
+      },
+      {
+        "width": 320,
+        "sample": "same-key1",
+        "positions": [
+          "",
+          "",
+          "1"
+        ]
+      },
+      {
+        "width": 320,
+        "sample": "real-6s-after-8",
+        "positions": [
+          "8",
+          "86",
+          "866"
+        ]
+      },
+      {
+        "width": 320,
+        "sample": "same-key1-direct-CDP",
+        "positions": [
+          "",
+          "",
+          "1"
+        ]
+      }
+    ],
+    "tablet-repeat-after-fix.jsonl": [
+      {
+        "width": 768,
+        "sample": "same-key1",
+        "positions": [
+          "1",
+          "11",
+          "111"
+        ]
+      },
+      {
+        "width": 768,
+        "sample": "real-6s-after-8",
+        "positions": [
+          "8",
+          "86",
+          "866"
+        ]
+      },
+      {
+        "width": 768,
+        "sample": "same-key1-direct-CDP",
+        "positions": [
+          "1",
+          "11",
+          "111"
+        ]
+      },
+      {
+        "width": 768,
+        "sample": "same-point-cover-double-tap-then-111",
+        "positions": [
+          "1",
+          "11",
+          "111"
+        ]
+      },
+      {
+        "width": 320,
+        "sample": "same-key1",
+        "positions": [
+          "1",
+          "11",
+          "111"
+        ]
+      },
+      {
+        "width": 320,
+        "sample": "real-6s-after-8",
+        "positions": [
+          "8",
+          "86",
+          "866"
+        ]
+      },
+      {
+        "width": 320,
+        "sample": "same-key1-direct-CDP",
+        "positions": [
+          "1",
+          "11",
+          "111"
+        ]
+      },
+      {
+        "width": 320,
+        "sample": "same-point-cover-double-tap-then-111",
+        "positions": [
+          "1",
+          "11",
+          "111"
+        ]
+      }
+    ]
+  },
+  "visibility": {
+    "actualHeadlessTabHiddenSeen": false,
+    "actualHeadlessMinimizeHiddenSeen": false,
+    "syntheticStudyCovered": true,
+    "originalStimulusNodesWhenCovered": 0,
+    "syntheticHiddenRecallPreservedPriorDigit": "6",
+    "originalStimulusNodesAfterHiddenRecall": 0
+  },
+  "history": {
+    "actualBackRoutesClean": true,
+    "actualBackRestorationUsedCache": false,
+    "exactNoStoreBrowserReasons": [
+      [
+        {
+          "reason": "masked"
+        },
+        {
+          "reason": "response-cache-control-no-store"
+        },
+        {
+          "reason": "response-cache-control-no-store-with-js-network-request"
+        }
+      ],
+      [
+        {
+          "reason": "masked"
+        },
+        {
+          "reason": "response-cache-control-no-store"
+        },
+        {
+          "reason": "response-cache-control-no-store-with-js-network-request"
+        }
+      ]
+    ],
+    "isolatedCacheCompatibleHeaderFixture": {
+      "scope": "Loopback test proxy only. No application bytes or original server policy changed; only this research document Cache-Control header overridden.",
+      "headerChanges": [
+        {
+          "path": "/candidate/research/sequence-memory/",
+          "original": "no-store",
+          "fixture": "private, max-age=60"
+        }
+      ],
+      "restoredBFCache": true,
+      "before": {
+        "boot": 0.6426479303114965,
+        "events": [
+          [
+            "pageshow",
+            true,
+            false
+          ]
+        ]
+      },
+      "after": {
+        "boot": 0.6426479303114965,
+        "events": [
+          [
+            "pageshow",
+            true,
+            false
+          ],
+          [
+            "pagehide",
+            true,
+            true
+          ],
+          [
+            "pageshow",
+            true,
+            true
+          ]
+        ],
+        "nav": "navigate",
+        "reasons": null,
+        "state": "intro",
+        "privateNodes": 0
+      }
+    },
+    "actualReloadClearsPartial": true
+  },
+  "networkCount": 110,
+  "networkLoopbackOnly": true,
+  "requestMethods": [
+    "GET"
+  ],
+  "errors": [],
+  "evidence": [
+    "memory-independent.json",
+    "memory-independent-first.json",
+    "tablet-repeat-before-fix.jsonl",
+    "tablet-repeat-after-fix.jsonl",
+    "bfcache-diagnostic.jsonl",
+    "bfcache-compatible-fixture.jsonl",
+    "native-visibility-attempt.jsonl",
+    "screens/320x600-covered.png",
+    "screens/320x600-repeated-6.png",
+    "screens/320x600-summary.png"
+  ]
+}
