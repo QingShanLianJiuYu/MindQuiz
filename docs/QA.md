@@ -502,3 +502,9 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 ## P03-R06 同设备轮流与授权
 
 `e30423e` 于上海时间 01:33:08 完成冻结全量，17 个隔离进程退出 0。通过 207 单元（新增 16）、4 发布文件、22 API、30 游客、11 可靠性、63 产品、55 目录，四个研究各 7、职业 6，隔离账号与管理员，38 张实际 PNG。旧版标准套件仍保留其实际通过结果。独立补充测试发现同点原生单选误填，因此验收使用修正提交。终版同点清零并保留有意输入，五视口、空闲清理、撤回及实际导航清除另有证据。 [证据](evidence/p03-r06/README.md) · [全量](evidence/p03-r06/final-regression.json) · [退出码](evidence/p03-r06/final-exits.jsonl)
+
+## P03-R07 决策候选与存量专项
+
+`5562516` 于上海时间 01:49:19 完成 18 个冻结进程，全部退出 0。207 单元、4 发布文件、22 API、30 游客、11 可靠性、63 产品（38 次实际 PNG）、55 目录、四套研究各 7、职业和决策各 6，运行了实际隔离账号和合成管理员。决策五视口及四分支、旧路径和另行 503 故障回退通过。 [分支与对照](evidence/p03-r07/checklist/README.md) · [全量](evidence/p03-r07/checklist/final-regression.json) · [原始退出](evidence/p03-r07/checklist/final-exits.jsonl) · [结构化评审](P03-R07.review.json)
+
+一字修正 `ce877f6` 由相同题库及引擎全枚举 16,384 组并对照旧访客、旧历史和实际下载。后续冻结 `c5fdc5a` 增加了候选元信息过滤及旧圆环动画上限，各自有定向前后证据。实际发布范围仍需签收。 [错字证据](evidence/p03-r07/life-copy/README.md) · [元信息](evidence/p03-r07/metadata/README.md) · [圆环](evidence/p03-r07/animation/README.md)

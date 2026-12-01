@@ -1,0 +1,119 @@
+{
+  "commit": "55625169d5ee5f495881560b7eb6c5ef2986f016",
+  "scope": "Actual normal staged guest UI on a loopback static HTTP server. Synthetic click path, guest /me stub, whitelisted public CDN only. No third-party media images or real users exercised.",
+  "browser": "156.0.8078.79",
+  "outcome": "passed",
+  "pageErrors": [],
+  "responses": [
+    {
+      "path": "/",
+      "status": 200,
+      "kind": "document"
+    },
+    {
+      "path": "/css/style.css",
+      "status": 200,
+      "kind": "stylesheet"
+    },
+    {
+      "path": "/js/main.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/js/tests.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/js/components.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/js/confetti.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/js/share.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/js/auth.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/js/history.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/js/paywall.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/js/whimsy.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/js/userCenter.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/js/authModal.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/js/api.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/js/data.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/js/payChannel.js",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/favicon.svg",
+      "status": 200,
+      "kind": "other"
+    },
+    {
+      "path": "/favicon.svg",
+      "status": 200,
+      "kind": "other"
+    }
+  ],
+  "initialCatalog": {
+    "cards": 30,
+    "targetTitle": "你是哪种宫崎骏角色？"
+  },
+  "filteredView": {
+    "browserPerformanceResourceEntries": [
+      {
+        "path": "/js/data.js",
+        "initiatorType": "script",
+        "decodedBodySize": 208597
+      }
+    ],
+    "ghibliCardsInFilteredDOM": 0
+  },
+  "ordinaryRoute": {
+    "allSynthetic": "AAAAAAAA",
+    "questionCount": 8,
+    "renderedResult": "\n        🐱 龙猫\n      ",
+    "filmReferenceInReport": true
+  }
+}

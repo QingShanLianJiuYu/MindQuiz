@@ -1,0 +1,159 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "P03-R07-2026-12-02",
+  "project": "MindQuiz",
+  "title": "存量精品化与决策前一问",
+  "reviewed_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "status": "engineering_candidate_verified",
+  "source": {
+    "branch": "codex/mindquiz-development",
+    "baseline_functional": "e30423eb4fb01301fb0715b9926c9e2c93344109",
+    "tested_functional": "55625169d5ee5f495881560b7eb6c5ef2986f016",
+    "subsequent_life_copy": "ce877f6a00beb8b58a00f0ea77cec4167589f6b3"
+  },
+  "scope": {
+    "path": "/candidate/research/decision-checklist/",
+    "opt_in": "--decision-checklist",
+    "static_comparator": "同一虚构情境的四问",
+    "distinct_choice_branches": 4,
+    "viewports": 5,
+    "actual_participant_value_verified": false,
+    "legacy_portfolio": "继承 30 项盘点，按优先级实际复核"
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "priority": "P1",
+      "problem": "决策风格和思维模式的 4,096 种合法作答结果等价。",
+      "change": "单一低风险情境提供具体核对和停止点，静态四问保留。",
+      "evidence": [
+        "docs/evidence/p03-r07/decision-audit/README.md",
+        "docs/evidence/p03-r07/checklist/content.md"
+      ]
+    },
+    {
+      "id": "F02",
+      "priority": "P2",
+      "problem": "人生电影相近选项映射不同，Q5-B 有明确词法错误。",
+      "change": "单独校对 Q5-B，Q2、Q3 的语义及计分仍待审。",
+      "evidence": [
+        "docs/evidence/p03-r07/legacy-followup/fixed-source-audit.json",
+        "docs/evidence/p03-r07/life-copy/exhaustive-life-copy.json",
+        "docs/evidence/p03-r07/life-copy/legacy-locale-browser.json"
+      ]
+    },
+    {
+      "id": "F03",
+      "priority": "P1",
+      "problem": "旧压力报告及导出扩写私人经历和心理平衡，计分与旧决策题等价。",
+      "change": "保持暂缓，专业内容、隐私与权利需分别签收。",
+      "evidence": [
+        "docs/evidence/p03-r07/stress-audit/mechanical-evidence.json",
+        "docs/evidence/p03-r07/legacy-followup/stress-synthetic-legacy-share.json"
+      ]
+    },
+    {
+      "id": "F04",
+      "priority": "P0",
+      "problem": "未签收的品牌及角色仍经过候选与旧发布包的完整旧题库交付。",
+      "change": "独立跟踪元信息和物理发布包。旧历史及权益处置另审。",
+      "evidence": [
+        "docs/evidence/p03-r07/rights/README.md",
+        "docs/evidence/mq-v2/staged-legacy-audit/README.md"
+      ]
+    }
+  ],
+  "tests": {
+    "exact_processes": 18,
+    "all_exit_zero": true,
+    "final_test_counts": {
+      "units": {
+        "tests": 207,
+        "pass": 207,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "backend": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "guest": {
+        "paths": 30,
+        "unique_ids": 30,
+        "desktop": 15,
+        "mobile": 15
+      },
+      "reliability": {
+        "rows": 11,
+        "pass": 11
+      },
+      "product": {
+        "rows": 63,
+        "pass": 63,
+        "actual_png_downloads": 38
+      },
+      "catalog": {
+        "rows": 55,
+        "pass": 55
+      },
+      "scale-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "logic-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "memory-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "interest-browser": {
+        "rows": 6,
+        "pass": 6
+      },
+      "pair-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "decision-browser": {
+        "rows": 6,
+        "pass": 6
+      },
+      "public-files": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "account": {
+        "pass": 1
+      },
+      "admin": {
+        "pass": 1
+      }
+    },
+    "feature_browser": "docs/evidence/p03-r07/checklist/decision-browser.jsonl",
+    "regression": "docs/evidence/p03-r07/checklist/final-regression.json",
+    "process_exits": "docs/evidence/p03-r07/checklist/final-exits.jsonl",
+    "checksums": "docs/evidence/p03-r07/checklist/verified-manifest.json"
+  },
+  "open": [
+    "真实用户验证交互相对价值",
+    "人生电影 Q2／Q3 重新审读",
+    "第三方来源和权利",
+    "正式发布、商业规则及隐私保留",
+    "真实设备、Safari 和完整辅助技术"
+  ],
+  "console": {
+    "state": "repository_record_only",
+    "synchronized": false
+  }
+}

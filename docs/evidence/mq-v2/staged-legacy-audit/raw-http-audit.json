@@ -1,0 +1,139 @@
+{
+  "commit": "55625169d5ee5f495881560b7eb6c5ef2986f016",
+  "stageFileCount": 17,
+  "files": [
+    "index.html",
+    "favicon.svg",
+    "css/style.css",
+    "js/api.js",
+    "js/auth.js",
+    "js/authModal.js",
+    "js/components.js",
+    "js/confetti.js",
+    "js/data.js",
+    "js/history.js",
+    "js/main.js",
+    "js/payChannel.js",
+    "js/paywall.js",
+    "js/share.js",
+    "js/tests.js",
+    "js/userCenter.js",
+    "js/whimsy.js"
+  ],
+  "resources": [
+    {
+      "path": "/",
+      "status": 200,
+      "size": 13190,
+      "contentType": "text/html; charset=utf-8",
+      "sha": "720cbe6dbee211d72159898110c01880721349b2a3587cc9b6ba8b743ae1e667"
+    },
+    {
+      "path": "/js/main.js",
+      "status": 200,
+      "size": 58456,
+      "contentType": "text/javascript; charset=utf-8",
+      "sha": "bf4a2dc3ef91a12e7782de9734ec3b6b59136b56b2e581f377dd748b63acfe70"
+    },
+    {
+      "path": "/js/data.js",
+      "status": 200,
+      "size": 208597,
+      "contentType": "text/javascript; charset=utf-8",
+      "sha": "93c277effd3bb9f5753335980f2fe7cf1655e7a1e6af94b51f1d00f517a8ca16",
+      "identicalToSource": true,
+      "visibleMarkers": [
+        "ghibli-character",
+        "宫崎骏",
+        "吉卜力",
+        "《千与千寻》",
+        "《龙猫》",
+        "《风之谷》"
+      ]
+    },
+    {
+      "path": "/js/paywall.js",
+      "status": 200,
+      "size": 18072,
+      "contentType": "text/javascript; charset=utf-8",
+      "sha": "c2020840d5808ed0958b89f3f9c44411d28c9a948a883d097115fe73179c72af"
+    },
+    {
+      "path": "/js/payChannel.js",
+      "status": 200,
+      "size": 6301,
+      "contentType": "text/javascript; charset=utf-8",
+      "sha": "7a111f6c3407fea507229a2840f31dd7ce5417b42b41e160073e4e39262d5cb2"
+    },
+    {
+      "path": "/admin.html",
+      "status": 404,
+      "size": 9,
+      "contentType": "text/plain",
+      "sha": "e3ebaa16dd9d9b9fc107c42183fb6cf9d22927e1af03dbbdfa0ccc38e4e4ac31"
+    },
+    {
+      "path": "/recharge.html",
+      "status": 404,
+      "size": 9,
+      "contentType": "text/plain",
+      "sha": "e3ebaa16dd9d9b9fc107c42183fb6cf9d22927e1af03dbbdfa0ccc38e4e4ac31"
+    },
+    {
+      "path": "/candidate/",
+      "status": 404,
+      "size": 9,
+      "contentType": "text/plain",
+      "sha": "e3ebaa16dd9d9b9fc107c42183fb6cf9d22927e1af03dbbdfa0ccc38e4e4ac31"
+    },
+    {
+      "path": "/candidate/tests/spirit-animal",
+      "status": 404,
+      "size": 9,
+      "contentType": "text/plain",
+      "sha": "e3ebaa16dd9d9b9fc107c42183fb6cf9d22927e1af03dbbdfa0ccc38e4e4ac31"
+    },
+    {
+      "path": "/js/productContent.js",
+      "status": 404,
+      "size": 9,
+      "contentType": "text/plain",
+      "sha": "e3ebaa16dd9d9b9fc107c42183fb6cf9d22927e1af03dbbdfa0ccc38e4e4ac31"
+    },
+    {
+      "path": "/css/product-candidate.css",
+      "status": 404,
+      "size": 9,
+      "contentType": "text/plain",
+      "sha": "e3ebaa16dd9d9b9fc107c42183fb6cf9d22927e1af03dbbdfa0ccc38e4e4ac31"
+    },
+    {
+      "path": "/candidate/research/decision-checklist/",
+      "status": 404,
+      "size": 9,
+      "contentType": "text/plain",
+      "sha": "e3ebaa16dd9d9b9fc107c42183fb6cf9d22927e1af03dbbdfa0ccc38e4e4ac31"
+    }
+  ],
+  "outcome": "passed",
+  "catalog": {
+    "tests": 30,
+    "questions": 199,
+    "resultDefinitions": 145,
+    "verifiedTextDependency": {
+      "id": "ghibli-character",
+      "title": "你是哪种宫崎骏角色？",
+      "questions": 8,
+      "roles": [
+        "千寻",
+        "苏菲",
+        "琪琪",
+        "龙猫",
+        "珊",
+        "波妞",
+        "哈尔",
+        "娜乌西卡"
+      ]
+    }
+  }
+}

@@ -23,6 +23,8 @@ node --experimental-default-type=module tests/ci/product-decision-checklist-brow
 
 [桌面互动输出](desktop-checklist.png) · [窄短屏互动输出](short-checklist.png) · [窄短屏静态清单](short-static.png) · [冻结浏览器原始记录](decision-browser.jsonl)
 
+2026-12-02 上海时间 01:49:19，18 个冻结进程全部退出 0。独立操作了全部 30 条旧访客路径，并核对该次运行的 54 个关键文件与冻结快照逐字节一致。 [全量](final-regression.json) · [退出码](final-exits.jsonl) · [校验记录](verified-manifest.json) · [独立旧路径](legacy-browser-active.log)
+
 ## 产品判断
 
 现有结果只证明两种形式能完成各自任务。静态清单呈现四个简短问题，互动另外提供理由、动作和停止条件，验证真实互动贡献时应另设文本等价对照，避免把内容增加误判成交互收益。先在虚构情境观察能否独立说出待核对条件、采取动作并识别停止点，再比较选错、退出和节省时间的情况。无法证明额外价值时优先保留静态清单。两个旧测试继续按既有 ID、历史和权益规则工作。 [旧题重复审计](../decision-audit/README.md) · [内容评审](content.md)

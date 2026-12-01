@@ -9,7 +9,8 @@
 - 上轮 320×600 大五研究触控重复点按已修复。保留同位置复验，不重做已经证实的修复。 [原失败和终版日志](evidence/p03-r02/README.md#50-题实跑与截图)
 - `MQD-007` 和 `MQD-011` 两项发布准备的隔离演练已通过。MQ-001 至 MQ-005 的正式发行为另一项验收，全部继续开放。 [状态与证据](QA.md#v2-接管与发布准备)
 - `MQD-008`、`MQD-009`、`MQD-023` 分别通过记忆、职业、同设备双人及继承全量。最新完整受测为 `e30423e`。 [记忆](evidence/p03-r04/final-regression.json) · [职业](evidence/p03-r05/final-regression.json) · [双人](evidence/p03-r06/final-regression.json)
-- `MQD-021` 冻结 `5562516` 及定向六项通过。开关 `--decision-checklist` 和路径 `/candidate/research/decision-checklist/` 已固定。回归结果要从精确归档收齐，真实用户比较另行执行。`MQD-025` 的人生电影和旧压力图卡取证已保存，局部校对、公共入口接线和保存身份按队列逐步执行。 [清单](evidence/p03-r07/checklist/README.md) · [存量取证](evidence/p03-r07/legacy-followup/README.md)
+- `MQD-021` 的 `5562516` 已完成 18 个冻结进程。使用 `--decision-checklist` 和 `/candidate/research/decision-checklist/`，真实用户比较另行执行。`MQD-025` 的人生电影和旧压力图卡取证已保存，`MQD-026` 的单字校对及全部 16,384 个结果已通过。 [全量](evidence/p03-r07/checklist/final-regression.json) · [存量取证](evidence/p03-r07/legacy-followup/README.md)
+- 冻结 `c5fdc5a` 当前运行 P03-R08 全量。摘要保护、入口复用、元信息、圆环显示、离线合同都有定向证据。以归档里的进程退出码为正式候选证据。并行只在临时目录验证独立公共制品。 [队列](TASK_QUEUE.json) · [发布制品现状](evidence/mq-v2/staged-legacy-audit/README.md)
 
 ```sh
 git switch codex/mindquiz-development

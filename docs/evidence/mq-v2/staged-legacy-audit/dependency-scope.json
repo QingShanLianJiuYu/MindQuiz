@@ -1,0 +1,34 @@
+{
+  "status": "verified static files and imports only",
+  "archivedCommit": "55625169d5ee5f495881560b7eb6c5ef2986f016",
+  "workingHeadAtAudit": "4048b72d7e0749ec30b20108716ccf853e6deb7c",
+  "unchangedExactDefaultStageScriptAndFiles": true,
+  "unchangedStageFileCount": 17,
+  "legacyMainStaticImports": [
+    "js/api.js",
+    "js/auth.js",
+    "js/authModal.js",
+    "js/components.js",
+    "js/confetti.js",
+    "js/data.js",
+    "js/history.js",
+    "js/paywall.js",
+    "js/share.js",
+    "js/tests.js",
+    "js/userCenter.js",
+    "js/whimsy.js"
+  ],
+  "legacyMainClosureDistributesData": true,
+  "candidatePresentationSeedStaticClosure": [
+    "js/productArt.js",
+    "js/productBrand.js",
+    "js/productContent.js",
+    "js/productShare.js",
+    "js/productSocialContent.js",
+    "js/productStorage.js",
+    "js/productTeamContent.js",
+    "js/productView.js",
+    "js/tests.js"
+  ],
+  "candidatePresentationClosureNote": "These imported modules by themselves contain neither legacy data nor commerce/auth static dependencies. That is a source-level basis for a new dedicated candidate controller/entry. The present shared entry still imports and evaluates the legacy module eagerly. Stable candidate path is /candidate/ and /candidate/tests/<id>."
+}

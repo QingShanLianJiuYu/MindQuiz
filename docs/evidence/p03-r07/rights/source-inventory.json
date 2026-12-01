@@ -1,0 +1,520 @@
+{
+  "schema": 1,
+  "frozenCommit": "55625169d5ee5f495881560b7eb6c5ef2986f016",
+  "legacyDataGitHistoryFirstCommit": "d87f526bb1fadc7b7d0bfb1f35567a5b6e2dd2da",
+  "referenceCheckedOn": "2026-12-01",
+  "inventoryScope": {
+    "legacyTestsScanned": 30,
+    "namedTitlesAndDescriptions": [
+      "mbti-simple",
+      "ghibli-character",
+      "work-animal",
+      "company-fit"
+    ],
+    "adjacent": [
+      "ei-person"
+    ],
+    "lifeMovieExplicitDistinct": "generic genre labels, covered by prior legacy followup"
+  },
+  "stagedReleaseAuthorized": false,
+  "sourceSurfaces": [
+    {
+      "file": "index.html",
+      "start": 19,
+      "end": 25,
+      "note": "Legacy metadata embeds MBTI keyword.",
+      "sha256": "d00af89dcba25b6e2dd946f4a5110e7798af1d6313a649cb1eb2d6be22ba899d"
+    },
+    {
+      "file": "scripts/serve-product-candidate.mjs",
+      "start": 69,
+      "end": 74,
+      "note": "Local candidate module allowlist includes data.js.",
+      "sha256": "3c9d3244b06391eec437a9ffae573da0a42177d073b04326fe52fc334a15b41b"
+    },
+    {
+      "file": "scripts/serve-product-candidate.mjs",
+      "start": 119,
+      "end": 133,
+      "note": "Candidate document removes canonical and OG URL but retains legacy keywords.",
+      "sha256": "c6ad93b7e2de71fdd535007be61417111e69fd76489418bf6c0e92fc501f1a79"
+    },
+    {
+      "file": "scripts/stage-public-site.mjs",
+      "start": 8,
+      "end": 14,
+      "note": "Existing public staging explicitly includes data.js.",
+      "sha256": "9e07b41c62ed2ba3de02ca00ce91bcc859fd0c22cd48bcbe1a39d9fe3a907e65"
+    },
+    {
+      "file": "js/main.js",
+      "start": 5,
+      "end": 7,
+      "note": "Shared main entry statically imports full legacy data.",
+      "sha256": "c92c4165f3b84861fed5bc7abe304583d1677bec5319a19a3e39ea2f06c147e2"
+    },
+    {
+      "file": "js/main.js",
+      "start": 359,
+      "end": 365,
+      "note": "Candidate registry and stable legacy data lookup branch separately.",
+      "sha256": "a2f6de8ce27653f22da3038f5bbbce302f64e16d4da50f26c7a450e8b3f00d4d"
+    },
+    {
+      "file": "js/main.js",
+      "start": 1416,
+      "end": 1423,
+      "note": "Held candidate route goes to recovery, not legacy attempts.",
+      "sha256": "bb1ca00322155824716a18d46227f51b95d887076a0d088635938382a0814586"
+    },
+    {
+      "file": "js/components.js",
+      "start": 122,
+      "end": 159,
+      "note": "Legacy test intro displays the description and example results.",
+      "sha256": "23640fc01f650fa031dcbfa3624e98f27d35f3fb3b20df171a20efd9b4018d1b"
+    },
+    {
+      "file": "js/components.js",
+      "start": 331,
+      "end": 359,
+      "note": "Legacy report displays match percentage, result copy and profile.",
+      "sha256": "309fe8f7e35d2074be0bdae4c02d1ee18b0a6ed1b32e845e2dbfef8327cb1318"
+    },
+    {
+      "file": "js/tests.js",
+      "start": 151,
+      "end": 169,
+      "note": "Weighted score transformations are shown as 45–98 legacy match percentages.",
+      "sha256": "d6cfb6b2ebb092e3e2f44cd95bcba8f36a4fea054ce38ea6a270e846e667a4f2"
+    },
+    {
+      "file": "js/tests.js",
+      "start": 276,
+      "end": 296,
+      "note": "Legacy profiling uses rarity and identity claims based on share of local answer weights.",
+      "sha256": "8fcd076802c4543ed7748b41cebed81c9b79ac74e9c4c563b2a212a499cebe6d"
+    },
+    {
+      "file": "js/share.js",
+      "start": 49,
+      "end": 99,
+      "note": "Legacy exported PNG has test title, result name, symbol, description.",
+      "sha256": "075a8a28a5b39b0193a682827e5186a967f5da978358dfd035537d0b52a8bd39"
+    },
+    {
+      "file": "js/main.js",
+      "start": 1073,
+      "end": 1087,
+      "note": "Legacy share button and PNG export are reachable from completed result.",
+      "sha256": "c0a0675d2a44248b7a46c19757e6f620b205c492b4675f74b8c828d59580c91e"
+    },
+    {
+      "file": "js/history.js",
+      "start": 21,
+      "end": 34,
+      "note": "Stored result fields carry existing ID/key/name/emoji/time, with no response trace or version.",
+      "sha256": "e8c3edcfac18d2207cec3b41be65286ca8a19b92b608f8bf423ff21c26312631"
+    },
+    {
+      "file": "js/productSocialContent.js",
+      "start": 48,
+      "end": 67,
+      "note": "Candidate social recovery is versioned and has bounded interpretation.",
+      "sha256": "9a3d17591126999c5a611c14ec6da0efa2521aa9ac2438a4fe2505dbfc069c00"
+    },
+    {
+      "file": "js/productShare.js",
+      "start": 30,
+      "end": 48,
+      "note": "Candidate result raster requires original spirit animal character branch.",
+      "sha256": "5c1f8085f520f9b586e84c30e67cdc89c01caa1e2b653339cc014eba2340b556"
+    }
+  ],
+  "officialReferences": {
+    "mbti-permissions": {
+      "url": "https://www.myersbriggs.org/using-type-as-a-professional/mbti-permission-trademarks/",
+      "basis": "Publisher permission for instrument adaptation/reproduction and provider brand distinction."
+    },
+    "mbti-structure": {
+      "url": "https://www.myersbriggs.org/my-mbti-personality-type/myers-briggs-overview/",
+      "basis": "Four preference pairs combine into sixteen codes. The E/I pair is one of four."
+    },
+    "ghibli-credits": {
+      "url": "https://www.ghibli.jp/copyright/",
+      "basis": "Individual work credit and rights management. Investigate title-level permissions."
+    },
+    "ghibli-usage": {
+      "url": "https://www.ghibli.jp/mail/",
+      "basis": "Public allowance for official stills limited to reasonable noncommercial purposes; scopes differ by rights and asset."
+    },
+    "ghibli-nausicaa": {
+      "url": "https://www.ghibli.jp/works/nausicaa/",
+      "basis": "Credits distinguish Topcraft production and film rights attribution."
+    },
+    "belbin-roles": {
+      "url": "https://www.belbin.com/about/belbin-team-roles",
+      "basis": "Nine defined team contributions; official Self-Perception Inventory and Observer Assessment."
+    },
+    "belbin-rights": {
+      "url": "https://www.belbin.com/about/copyright",
+      "basis": "Inventory copyright and proprietor guidance on use of name and materials."
+    },
+    "ocai-official": {
+      "url": "https://cameron.institute/ocai/",
+      "basis": "Organizational current and preferred culture; points distributed in four alternatives in six dimensions; no personal company prediction."
+    }
+  },
+  "tests": [
+    {
+      "id": "mbti-simple",
+      "kind": "branded-assessment-title",
+      "severityIfPublished": "P0",
+      "issues": [
+        "MQ-003",
+        "MQ-021",
+        "MQ-013",
+        "MQ-007"
+      ],
+      "legacy": {
+        "name": "MBTI精简人格测试",
+        "declaredQuestions": 6,
+        "numberResults": 4,
+        "results": [
+          {
+            "key": "explorer",
+            "name": "探索者"
+          },
+          {
+            "key": "guardian",
+            "name": "守护者"
+          },
+          {
+            "key": "dreamer",
+            "name": "梦想家"
+          },
+          {
+            "key": "leader",
+            "name": "领航者"
+          }
+        ],
+        "sourceRanges": [
+          {
+            "file": "js/data.js",
+            "start": 349,
+            "end": 355,
+            "sha256": "7b3bd1dcc1a3395600af96143fafdaa7f03c942379bbd2ca8c2a7e5592ca7cb5"
+          },
+          {
+            "file": "js/data.js",
+            "start": 357,
+            "end": 394,
+            "sha256": "b6c4850e2f3493a5f2b424bdc0630f627de00521087525591750f9a39368c9a0"
+          },
+          {
+            "file": "js/data.js",
+            "start": 737,
+            "end": 748,
+            "sha256": "94087d0cda19830ea2f28c0a9de5818d6dafcab45bf9dfbd7caf5087e5607e60"
+          }
+        ],
+        "rightsMetadataKeys": [],
+        "missingEvidence": [
+          "item-author-and-origin",
+          "result-author-and-origin",
+          "publisher-authorization",
+          "construct-validation"
+        ]
+      },
+      "officialReferenceIds": [
+        "mbti-permissions",
+        "mbti-structure"
+      ],
+      "rightsVerifiedForRelease": false
+    },
+    {
+      "id": "ghibli-character",
+      "kind": "named-character-and-work",
+      "severityIfPublished": "P0",
+      "issues": [
+        "MQ-021",
+        "MQ-003"
+      ],
+      "legacy": {
+        "name": "你是哪种宫崎骏角色？",
+        "declaredQuestions": 8,
+        "numberResults": 8,
+        "results": [
+          {
+            "key": "chihiro",
+            "name": "千寻"
+          },
+          {
+            "key": "sophie",
+            "name": "苏菲"
+          },
+          {
+            "key": "kiki",
+            "name": "琪琪"
+          },
+          {
+            "key": "totoro",
+            "name": "龙猫"
+          },
+          {
+            "key": "san",
+            "name": "珊"
+          },
+          {
+            "key": "ponyo",
+            "name": "波妞"
+          },
+          {
+            "key": "howl",
+            "name": "哈尔"
+          },
+          {
+            "key": "nausicaa",
+            "name": "娜乌西卡"
+          }
+        ],
+        "sourceRanges": [
+          {
+            "file": "js/data.js",
+            "start": 849,
+            "end": 860,
+            "sha256": "3f517fc104e9837e72f2016eb174f04e5f39b911e9e9b10d921c23428d86e41b"
+          },
+          {
+            "file": "js/data.js",
+            "start": 1182,
+            "end": 1190,
+            "sha256": "19956cffc36f3e56db07a817d7b67c5d349f555341d0a89890258cafaf3540a7"
+          },
+          {
+            "file": "js/data.js",
+            "start": 1194,
+            "end": 1243,
+            "sha256": "42825f135641d8922f0332f2e41929f2e7f4dc9f1f18afc5795d9d312564cfbe"
+          }
+        ],
+        "rightsMetadataKeys": [],
+        "missingEvidence": [
+          "item-author-and-origin",
+          "result-author-and-origin",
+          "title-and-character-rights-by-work",
+          "commercial-and-user-export-authorization"
+        ]
+      },
+      "officialReferenceIds": [
+        "ghibli-credits",
+        "ghibli-usage",
+        "ghibli-nausicaa"
+      ],
+      "rightsVerifiedForRelease": false
+    },
+    {
+      "id": "work-animal",
+      "kind": "named-method-attribution",
+      "severityIfPublished": "P1",
+      "issues": [
+        "MQ-021",
+        "MQ-003",
+        "MQ-007"
+      ],
+      "legacy": {
+        "name": "你的工作风格是什么动物？",
+        "declaredQuestions": 8,
+        "numberResults": 5,
+        "results": [
+          {
+            "key": "lion",
+            "name": "狮子型"
+          },
+          {
+            "key": "dolphin",
+            "name": "海豚型"
+          },
+          {
+            "key": "owl",
+            "name": "猫头鹰型"
+          },
+          {
+            "key": "fox",
+            "name": "狐狸型"
+          },
+          {
+            "key": "ant",
+            "name": "蚂蚁型"
+          }
+        ],
+        "sourceRanges": [
+          {
+            "file": "js/data.js",
+            "start": 961,
+            "end": 972,
+            "sha256": "105ac1463a4f3167864bf55cf2562e4fa908a9b8b8cafe7e4d55c1bf8015af54"
+          },
+          {
+            "file": "js/data.js",
+            "start": 1606,
+            "end": 1612,
+            "sha256": "880c31f197d2b1dd38a115e9e49b9a0e3d034793bd3944bb7731f6b6cfe2ac3a"
+          },
+          {
+            "file": "js/data.js",
+            "start": 1615,
+            "end": 1664,
+            "sha256": "30685e4ea4fa96bb76edf98dc4cb8f82541a6ce1b180711de255b9e031a3ebbf"
+          }
+        ],
+        "rightsMetadataKeys": [],
+        "missingEvidence": [
+          "item-author-and-origin",
+          "result-author-and-origin",
+          "authorized-material-or-model-relation",
+          "valid-use-as-team-placement"
+        ]
+      },
+      "officialReferenceIds": [
+        "belbin-roles",
+        "belbin-rights"
+      ],
+      "rightsVerifiedForRelease": false
+    },
+    {
+      "id": "company-fit",
+      "kind": "named-method-attribution",
+      "severityIfPublished": "P1",
+      "issues": [
+        "MQ-021",
+        "MQ-003",
+        "MQ-007"
+      ],
+      "legacy": {
+        "name": "你最适合什么样的公司？",
+        "declaredQuestions": 6,
+        "numberResults": 4,
+        "results": [
+          {
+            "key": "innovative",
+            "name": "创新型公司"
+          },
+          {
+            "key": "stable",
+            "name": "稳定型公司"
+          },
+          {
+            "key": "collaborative",
+            "name": "协作型公司"
+          },
+          {
+            "key": "autonomous",
+            "name": "自主型公司"
+          }
+        ],
+        "sourceRanges": [
+          {
+            "file": "js/data.js",
+            "start": 975,
+            "end": 986,
+            "sha256": "093e53389550b3e61d0ab38a77f32bfa9210238d38070b8ba3f1064943f54814"
+          },
+          {
+            "file": "js/data.js",
+            "start": 1667,
+            "end": 1672,
+            "sha256": "a1a3b445c443efeea5bc7571c5f7ab68a270d59bc33ec7f7bde9d50cc49e1da4"
+          },
+          {
+            "file": "js/data.js",
+            "start": 1675,
+            "end": 1712,
+            "sha256": "69e42c7ad1247f3a3b5b95cf61b520cfc772ec3aaee041c78442427e6f7de8a9"
+          }
+        ],
+        "rightsMetadataKeys": [],
+        "missingEvidence": [
+          "item-author-and-origin",
+          "result-author-and-origin",
+          "authorized-material-or-model-relation",
+          "valid-use-as-company-fit"
+        ]
+      },
+      "officialReferenceIds": [
+        "ocai-official"
+      ],
+      "rightsVerifiedForRelease": false
+    },
+    {
+      "id": "ei-person",
+      "kind": "related-label-legacy-and-distinct-candidate",
+      "severityIfPublished": "P1",
+      "issues": [
+        "MQ-003",
+        "MQ-007",
+        "MQ-021",
+        "MQ-010"
+      ],
+      "legacy": {
+        "name": "你是 E 人还是 I 人？",
+        "declaredQuestions": 5,
+        "numberResults": 2,
+        "results": [
+          {
+            "key": "extrovert",
+            "name": "E人（外向型）"
+          },
+          {
+            "key": "introvert",
+            "name": "I人（内向型）"
+          }
+        ],
+        "sourceRanges": [
+          {
+            "file": "js/data.js",
+            "start": 863,
+            "end": 874,
+            "sha256": "c4e318ca4f621aca42e5b1b9d20b1a1e50e9d2c7790d3e5e8460fc8666d554e4"
+          },
+          {
+            "file": "js/data.js",
+            "start": 1246,
+            "end": 1249,
+            "sha256": "956638900106e29d8c99eaeee6e3016ee9f11be7f05d428a703bd986a71a7b7a"
+          },
+          {
+            "file": "js/data.js",
+            "start": 1252,
+            "end": 1283,
+            "sha256": "a6aed400ce682e815abf988e7e0fa8bf85b64a5c13b8da9510378d9cf52387b1"
+          }
+        ],
+        "rightsMetadataKeys": [],
+        "missingEvidence": [
+          "item-author-and-origin",
+          "result-author-and-origin",
+          "validation-of-fixed-binary-and-time-claims"
+        ]
+      },
+      "candidate": {
+        "name": "什么样的社交方式让你恢复精力？",
+        "versions": {
+          "content": "ei-person-p03-r01-content-v1",
+          "scoring": "ei-person-p03-r01-scoring-v1",
+          "report": "ei-person-p03-r01-report-v1"
+        },
+        "existingResultKeys": [
+          "solo",
+          "familiar",
+          "open",
+          "mixed"
+        ]
+      },
+      "officialReferenceIds": [
+        "mbti-structure"
+      ],
+      "rightsVerifiedForRelease": false
+    }
+  ]
+}

@@ -605,7 +605,7 @@
         "MQD-010",
         "MQD-023"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "实际候选每个分支产生一个现实核对动作和停止条件",
         "同一情境的静态清单可独立使用，明确结构差异及真实使用研究后续门槛",
@@ -620,12 +620,14 @@
       "tested_code": "55625169d5ee5f495881560b7eb6c5ef2986f016",
       "evidence": [
         "docs/evidence/p03-r07/decision-audit/README.md",
-        "docs/evidence/p03-r07/checklist/README.md"
+        "docs/evidence/p03-r07/checklist/README.md",
+        "docs/evidence/p03-r07/checklist/final-regression.json",
+        "docs/evidence/p03-r07/checklist/final-exits.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "固定代码候选五视口通过。完整继承回归仍在运行，随后记录准确退出码。"
+      "next": "冻结版 18 项全绿；以后以文本等价的真实使用观察核对四分支的实际任务价值。"
     },
     {
       "id": "MQD-022",
@@ -760,7 +762,7 @@
         "MQD-021",
         "MQD-025"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "严格限制为 Q5-B 一字校对",
         "比较全部 16,384 个原有作答及独立权重预期",
@@ -770,12 +772,15 @@
         "js/data.js",
         "docs/ISSUES.md"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "tested_code": "ce877f6a00beb8b58a00f0ea77cec4167589f6b3",
+      "evidence": [
+        "docs/evidence/p03-r07/life-copy/exhaustive-life-copy.json",
+        "docs/evidence/p03-r07/life-copy/legacy-locale-browser.json"
+      ],
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "独立隔离验证已开始。等队列的决策候选全量门通过后应用、复验并保存精确版本。"
+      "next": "MQ-027 的第 2、3 题语义和权重保持开放，旧报告口径另审。"
     },
     {
       "id": "MQD-027",
@@ -786,7 +791,7 @@
       "depends_on": [
         "MQD-021"
       ],
-      "status": "READY",
+      "status": "RUNNING",
       "acceptance": [
         "真实三种流程对照及短屏故障恢复一致",
         "每个独立入口只下载获准的模块",
@@ -796,12 +801,15 @@
         "js/main.js",
         "tests/ci/"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "tested_code": "a1243694e2ce73158da8a6643ee5f40f4dae8c3c",
+      "evidence": [
+        "docs/evidence/p03-r08/bootstrap/README.md",
+        "docs/evidence/p03-r08/bootstrap/verified-comparison.json"
+      ],
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "与实际候选前后对照。若资源差异无法解释，维持既有显式接线。"
+      "next": "两份隔离和工作树专用检查通过，随后收齐更新后的继承回归。"
     },
     {
       "id": "MQD-028",
@@ -822,7 +830,7 @@
         "js/productStorage.js",
         "tests/ci/product-storage.test.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "4048b72d7e0749ec30b20108716ccf853e6deb7c",
       "evidence": [
         "docs/evidence/p03-r08/storage/README.md",
         "docs/evidence/p03-r08/storage/before.tap",
@@ -832,6 +840,174 @@
       "blocker": null,
       "unblock_when": null,
       "next": "隔离正反回归完成，已接入 CI，等待正常保存、历史、其它研究和产品流程的冻结全量。"
+    },
+    {
+      "id": "MQD-029",
+      "stage": "P03-R08",
+      "title": "从实际题库生成离线内容合同",
+      "user_value": "让各题型的键、版本、存储、来源和验收可独立查验",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-021"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "30 旧项、5 精品、6 研究共 41 个作用域键",
+        "五同名 slug 区分、版本和输入策略不混用",
+        "来源及夹具存在，重复键等错误及时退出"
+      ],
+      "files": [
+        "scripts/inspect-content-contracts.mjs",
+        "tests/ci/content-contracts.test.mjs"
+      ],
+      "tested_code": "c5fdc5a3a1dad511e5e3fdef5180641b196d1435",
+      "evidence": [
+        "docs/evidence/p03-r08/content-contracts/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "精确冻结已生成 41 条；待最后继承进程退出，保存统一回归。"
+    },
+    {
+      "id": "MQD-030",
+      "stage": "P05",
+      "title": "核实未签收的旧内容实际会被交付",
+      "user_value": "发布前控制文件、搜索信息及旧题权限范围",
+      "priority": "P0",
+      "depends_on": [
+        "MQD-007"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "默认 17 文件真实暂存并对照旧数据字节",
+        "普通浏览器切换筛选及完成合成旧角色报告",
+        "登记四类有明确出处的品牌或方法和权利缺口"
+      ],
+      "files": [
+        "scripts/stage-public-site.mjs",
+        "docs/ISSUES.md"
+      ],
+      "tested_code": "55625169d5ee5f495881560b7eb6c5ef2986f016",
+      "evidence": [
+        "docs/evidence/mq-v2/staged-legacy-audit/README.md",
+        "docs/evidence/mq-v2/staged-legacy-audit/raw-browser-audit.json",
+        "docs/evidence/p03-r07/rights/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "正式释放继续开放。并行在环回验证精确的单独制品。"
+    },
+    {
+      "id": "MQD-031",
+      "stage": "P03-R07",
+      "title": "移除候选页面继承的旧关键词",
+      "user_value": "候选页面搜索元信息与实际范围相符",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-021",
+        "MQD-030"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "43 条候选 HTML 及其浏览器后置 DOM 不含旧标签",
+        "所有已核资源及普通首页字节相同",
+        "不把此改动当作题库权利签收"
+      ],
+      "files": [
+        "scripts/serve-product-candidate.mjs"
+      ],
+      "tested_code": "c5fdc5a3a1dad511e5e3fdef5180641b196d1435",
+      "evidence": [
+        "docs/evidence/p03-r07/metadata/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "定向通过，更新后完整继承回归在跑。"
+    },
+    {
+      "id": "MQD-032",
+      "stage": "P03-R07",
+      "title": "限制旧模板算出的结果显示范围",
+      "user_value": "避免在旧报告短暂显示负数或超过 100%",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-001"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "实际浏览器重现旧超出最终值",
+        "55 个合法目标确定帧单调且不越界",
+        "桌面、触屏、锁定视图、历史及实际分享图合同相同"
+      ],
+      "files": [
+        "js/whimsy.js",
+        "tests/ci/legacy-match-display.test.mjs"
+      ],
+      "tested_code": "c5fdc5a3a1dad511e5e3fdef5180641b196d1435",
+      "evidence": [
+        "docs/evidence/p03-r07/animation/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "定向通过，继承回归中；真实意义和稀有度口径继续另审。"
+    },
+    {
+      "id": "MQD-033",
+      "stage": "P05",
+      "title": "验证仅精品的本地静态制品",
+      "user_value": "可精确排除未签收旧题库及管理、充值资源",
+      "priority": "P0",
+      "depends_on": [
+        "MQD-030"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "独立环回入口保留五项稳定键的实际体验",
+        "静态响应和浏览器网络均排除旧题库及管理充值",
+        "旧默认 17 文件给出字节和行为回归"
+      ],
+      "files": [
+        "scripts/stage-public-site.mjs",
+        "docs/ROADMAP.md"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/evidence/mq-v2/staged-legacy-audit/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "隔离快照验证最小技术切口，收齐研发证据再决定是否接入；正式放行仍待审批。"
+    },
+    {
+      "id": "MQD-034",
+      "stage": "P03-R09",
+      "title": "检验双视角原创故事开头的独立价值",
+      "user_value": "用一个虚构事件写三句，区别于人格归类和决策核对",
+      "priority": "P3",
+      "depends_on": [
+        "MQD-021"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "同一场景的静态与交互有明确可比内容",
+        "实际键盘、窄屏验证，完全会话内",
+        "用户价值证据不足时只留最小原型"
+      ],
+      "files": [
+        "docs/CONTENT.md",
+        "docs/ROADMAP.md"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "同文静态对照与小型互动正在临时目录试做；尚未扩大候选目录。"
     }
   ]
 }

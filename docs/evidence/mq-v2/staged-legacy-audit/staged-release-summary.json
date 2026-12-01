@@ -1,0 +1,79 @@
+{
+  "result": "verified on loopback",
+  "exactBaseline": "55625169d5ee5f495881560b7eb6c5ef2986f016",
+  "defaultStage": {
+    "files": 17,
+    "publicData": {
+      "path": "/js/data.js",
+      "status": 200,
+      "size": 208597,
+      "contentType": "text/javascript; charset=utf-8",
+      "sha": "93c277effd3bb9f5753335980f2fe7cf1655e7a1e6af94b51f1d00f517a8ca16",
+      "identicalToSource": true,
+      "visibleMarkers": [
+        "ghibli-character",
+        "宫崎骏",
+        "吉卜力",
+        "《千与千寻》",
+        "《龙猫》",
+        "《风之谷》"
+      ]
+    },
+    "catalog": {
+      "tests": 30,
+      "questions": 199,
+      "resultDefinitions": 145,
+      "verifiedTextDependency": {
+        "id": "ghibli-character",
+        "title": "你是哪种宫崎骏角色？",
+        "questions": 8,
+        "roles": [
+          "千寻",
+          "苏菲",
+          "琪琪",
+          "龙猫",
+          "珊",
+          "波妞",
+          "哈尔",
+          "娜乌西卡"
+        ]
+      }
+    },
+    "candidateDeepLinkStatus": 404
+  },
+  "browser": {
+    "initial": {
+      "cards": 30,
+      "targetTitle": "你是哪种宫崎骏角色？"
+    },
+    "filterOnly": {
+      "browserPerformanceResourceEntries": [
+        {
+          "path": "/js/data.js",
+          "initiatorType": "script",
+          "decodedBodySize": 208597
+        }
+      ],
+      "ghibliCardsInFilteredDOM": 0
+    },
+    "publicClickPath": {
+      "allSynthetic": "AAAAAAAA",
+      "questionCount": 8,
+      "renderedResult": "\n        🐱 龙猫\n      ",
+      "filmReferenceInReport": true
+    }
+  },
+  "equivalentDefaultRuntimeAtAuditCommit": "4048b72d7e0749ec30b20108716ccf853e6deb7c",
+  "nextTask": "Build and verify a separate candidate-only static profile with an explicit candidate entry and route/file allowlist; preserve the legacy staging default. Smoke test all five existing candidate paths and absence of legacy js/data.js, tracked text markers and commercial/administrative paths in the new artifact. Legacy routes and release activation depend on a separate owner decision.",
+  "conclusion": "Current default staging is a narrow file allowlist of the full legacy application and content, not a curated candidate-only content artifact. Hiding in the UI does not remove shipped bytes. Scope list and gated features in the research runner are distinct.",
+  "evidence": [
+    "stage-output.json",
+    "raw-http-audit.json",
+    "raw-browser-audit.json",
+    "dependency-scope.json",
+    "legacy-card.png",
+    "legacy-result.png",
+    "staged-release-audit.md"
+  ],
+  "limits": "No actual deployments, real account or payment requests, public service exercise, complete licensing adjudication or implementation of a candidate bundle."
+}

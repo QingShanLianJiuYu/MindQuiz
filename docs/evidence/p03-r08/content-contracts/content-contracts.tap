@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: source catalog IDs are preserved in two distinct namespaces with their real key strategies
+ok 1 - source catalog IDs are preserved in two distinct namespaces with their real key strategies
+  ---
+  duration_ms: 4.839538
+  type: 'test'
+  ...
+# Subtest: all six research gates, version axes and real input shapes stay separate
+ok 2 - all six research gates, version axes and real input shapes stay separate
+  ---
+  duration_ms: 1.478229
+  type: 'test'
+  ...
+# Subtest: duplicate IDs are rejected within a scope and within an item or bank
+ok 3 - duplicate IDs are rejected within a scope and within an item or bank
+  ---
+  duration_ms: 2.291566
+  type: 'test'
+  ...
+# Subtest: invalid keys, mode and specialized versions fail rather than fabricating contracts
+ok 4 - invalid keys, mode and specialized versions fail rather than fabricating contracts
+  ---
+  duration_ms: 2.792872
+  type: 'test'
+  ...
+# Subtest: inspecting repeatedly does not mutate the imported data or share output references
+ok 5 - inspecting repeatedly does not mutate the imported data or share output references
+  ---
+  duration_ms: 4.746747
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 99.884201

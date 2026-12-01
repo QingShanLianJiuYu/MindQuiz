@@ -1,0 +1,169 @@
+{
+  "testedCandidateHeadAtStart": "5562516",
+  "scope": "Synthetic input. Direct use of the old engine and string-renderers, no browser or production access. Candidate IDs parsed through the real registration.",
+  "hashes": {
+    "js/data.js": "93c277effd3bb9f5753335980f2fe7cf1655e7a1e6af94b51f1d00f517a8ca16",
+    "js/tests.js": "97cfec4fa090c70e48c15d1fd329651c14456ff8baf0a370da1ced76940f759a",
+    "js/components.js": "434938b587c609f4314f42ca15693f079f05b5faeb12ab4d6bdae18738cdfa5e",
+    "js/productContent.js": "0cb74d5ddac62589ec98b64005471778c3fcc713ce013fb52b9a8457fe07ce1c",
+    "js/history.js": "33cdb378d739ea2c8e0bcb360be1a9d44871c58290c31fb8e29b31c83ab27903",
+    "js/share.js": "8f5d11f7d1ebbd3cc296b6eb96efc146c63db504f13953c88aef8cf036daa23c",
+    "js/paywall.js": "c2020840d5808ed0958b89f3f9c44411d28c9a948a883d097115fe73179c72af"
+  },
+  "testId": "stress-coping",
+  "legacyQuestionIds": [
+    "work_stress",
+    "conflict",
+    "life_change",
+    "time_pressure",
+    "emotional_stress",
+    "challenge"
+  ],
+  "stableResultKeysInOrder": [
+    "problemSolving",
+    "emotionRegulation",
+    "avoidance",
+    "supportSeeking"
+  ],
+  "commonWeightsByLetter": [
+    [
+      "A",
+      3,
+      1,
+      0,
+      0
+    ],
+    [
+      "B",
+      0,
+      3,
+      1,
+      0
+    ],
+    [
+      "C",
+      0,
+      0,
+      3,
+      1
+    ],
+    [
+      "D",
+      1,
+      0,
+      0,
+      3
+    ]
+  ],
+  "distinctChoiceVectors": 4096,
+  "topTies": 1000,
+  "onePointLeads": 960,
+  "mechanicalEqualityToDecisionStyle": 4096,
+  "legacyIntroContainsIdentityDiscoveryClaim": true,
+  "examples": {
+    "AAAAAA": {
+      "scores": [
+        18,
+        6,
+        0,
+        0
+      ],
+      "key": "problemSolving",
+      "resultName": "问题解决型",
+      "matchPercent": 88,
+      "authorityIndicators": [
+        "罕见",
+        "性格的核心标签",
+        "最靠谱"
+      ]
+    },
+    "AABBCC": {
+      "scores": [
+        6,
+        8,
+        8,
+        2
+      ],
+      "key": "emotionRegulation",
+      "resultName": "情绪调节型",
+      "matchPercent": 51,
+      "authorityIndicators": [
+        "罕见",
+        "保持心理平衡",
+        "治愈者"
+      ]
+    },
+    "ABCDAB": {
+      "scores": [
+        7,
+        8,
+        5,
+        4
+      ],
+      "key": "emotionRegulation",
+      "resultName": "情绪调节型",
+      "matchPercent": 51,
+      "authorityIndicators": [
+        "罕见",
+        "保持心理平衡",
+        "治愈者"
+      ]
+    },
+    "BBBBBB": {
+      "scores": [
+        0,
+        18,
+        6,
+        0
+      ],
+      "key": "emotionRegulation",
+      "resultName": "情绪调节型",
+      "matchPercent": 88,
+      "authorityIndicators": [
+        "罕见",
+        "性格的核心标签",
+        "保持心理平衡",
+        "治愈者"
+      ]
+    },
+    "CCCCCC": {
+      "scores": [
+        0,
+        0,
+        18,
+        6
+      ],
+      "key": "avoidance",
+      "resultName": "缓冲应对型",
+      "matchPercent": 88,
+      "authorityIndicators": [
+        "罕见",
+        "性格的核心标签",
+        "冷静的观察者"
+      ]
+    },
+    "DDDDDD": {
+      "scores": [
+        6,
+        0,
+        0,
+        18
+      ],
+      "key": "supportSeeking",
+      "resultName": "寻求支持型",
+      "matchPercent": 88,
+      "authorityIndicators": [
+        "罕见",
+        "性格的核心标签",
+        "天然的"
+      ]
+    }
+  },
+  "candidateTestIds": [
+    "spirit-animal",
+    "communication-style",
+    "happiness-source",
+    "ei-person",
+    "meeting-role"
+  ]
+}
