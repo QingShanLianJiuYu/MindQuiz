@@ -50,6 +50,60 @@ node --test tests/ci/api.test.cjs
 - [PR #1](https://github.com/QingShanLianJiuYu/MindQuiz/pull/1) 已合并，合并提交 `f84bd54e4a2876d330f8304039f6ba72963e0038`。本轮未修改业务代码，未执行生产测试。
 - P00 阶段仍未整体验收：本次建立的是初步自动化回归基线，不是上线许可。账号历史迁移协议待单独处理，见 ISSUES.md；原 Moonlight 控制台接入未完成。
 
+## 2026-12-01 · P00-R04 安全加固复核
+
+- 接管时 `main` 为 `7e929d5`，PR #2 当前基线为 `bb96d99`。[原 Actions 46432753354](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/46432753354) 三项成功。独立工作树复核代码和部署文档，保留原工作区的未提交改动。
+- 更新配置、启动入口、数据库初始化和管理员种子、公开站点与代理配置、管理员页面和锁文件。管理员创建复用一条入口，保留已有管理员凭据及角色。生产默认监听环回地址，部署时配置 HTTPS 来源并启用对应的代理信任。关键值和错误在公开日志中脱敏，API 响应不缓存。
+- 保留原工作区已准备的依赖升级，统一锁文件下载地址，保持版本与校验摘要。云端原镜像请求受限，确认新版锁文件可直接 `npm ci` 并生成 Prisma 5.22 客户端。接管锁文件 `npm audit --omit=dev` 报 4 项，更新后的全量 `npm audit` 报 0 项，以当次注册表数据为准。
+- 独立评审覆盖代理/CORS、初始化兼容性、管理员数据渲染和依赖安装。部署文档据评审补齐 SQLite 父目录与账户权限。使用临时 SQLite 验证生产模式启动及环回健康接口 HTTP 200。Nginx、正式域名与 TLS、备份恢复和生产资产范围需要单独验证。
+- 云端以 Node 22.23.5 运行语法检查、91 项题库回归和 3 项隔离 API/配置用例。首次 Prisma 迁移缺少此环境需要的引擎日志设置，使用随依赖下载的 Prisma 引擎，在 `RUST_LOG=error,schema_engine=info` 下复跑通过。云端浏览器直连 CDN 失败，Node 通过已配置代理和 CA 取回资源后，Chromium 完成五条游客路径。通过 `NODE_USE_ENV_PROXY=1` 可在同类云环境复现这一网络适配。GitHub 工作流保留浏览器直接访问现有 CDN 的路径。
+- 本轮继续跟踪 MQ-001、MQ-011 和 MQ-017。公开资产的隐私检查、现有凭据处置和真实部署仍需授权环境及脱敏证据。
+- 受测变更包括后端加固 `a52a117`、管理员页面 `b21d789`、锁文件 `021858f` 和导出边界 `d1d656d`。管理员页面用合成 API 响应验证订单和审计文本显示，导出通过隔离 API 额外验证表格字段按文本保留。
+- [PR #2](https://github.com/QingShanLianJiuYu/MindQuiz/pull/2) 更新至 `d1481b3`。云端隔离 API 4/4、五条游客流程和一条管理员显示流程均通过。[Actions 46472177491](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/46472177491) 的题库、API 和浏览器作业均成功。独立复核完成，可提交仓库合并审查。
+- 实际修改文件及每个补丁见 [PR #2 文件清单](https://github.com/QingShanLianJiuYu/MindQuiz/pull/2/files)。
+
+## 2026-12-01 · P00-R05 积分与订单
+
+受测实现 `3bbe8e8`、`df5823d`、`02bd6ad`，集成复核后修正 `911d727`。现有 MQ-004 为 P0，MQ-008 和 MQ-009 为 P1。代码修改覆盖积分服务、注册奖励、签到分享、订单、管理审核、风险日志、过期清理、浏览器答题扣分与充值页面。`server/prisma/migrations/20261201090000_add_mutation_receipts/migration.sql` 新增操作回执，保留旧表与记录。
+
+- 同一 SQLite 事务提交余额、流水、签到或邀请状态，以及订单审核状态和管理员审计。写入条件显式校验可转换的状态。客户端区分新操作和重试，复用已提交操作的标识。省略标识的旧调用保留原接口，无法判别的重复请求仍按旧规则处理。
+- 比较过单靠进程锁、按订单请求内容去重和数据库事务加操作标识。采用事务保护原子性，操作标识允许两个内容相同的主动操作同时存在并区分重试。新增回执需要存储和维护，SQLite 单应用进程内串行化写入。多进程负载及长期增长需要另行测量。
+- 并发测试覆盖首次免费和复测、重复扣减、签到和分享、邀请配额、创建重放、支付方式切换、确认及审核互斥、订单过期与权限。故障注入覆盖审核审计及积分调整事务回滚与重试。独立复核后，终态订单重试展示实际状态，创建中的选档动作受控。
+- 旧基线迁移创建的临时库写入余额、流水、订单和完成记录后执行新迁移，验证这些记录保持，回执表可写。旧账异常的冲销和补记需另行审批；业务费率、奖励、真实支付和退款规则均沿用既有约束。
+- 实际文件清单见 [事务改动](https://github.com/QingShanLianJiuYu/MindQuiz/commit/3bbe8e8)、[回归用例](https://github.com/QingShanLianJiuYu/MindQuiz/commit/df5823d)、[终态提示](https://github.com/QingShanLianJiuYu/MindQuiz/commit/02bd6ad) 和 [独立评审修复](https://github.com/QingShanLianJiuYu/MindQuiz/commit/911d727)。
+
+## 2026-12-01 · P00-R06 隐私与用户数据
+
+受测实现 `a044ea2`、`8abd4f4`，集成时序修正 `911d727`。现有 MQ-005 为 P0，MQ-010 和 MQ-020 为 P1。修改登录和退出、历史存储、首页及用户中心、管理与充值页面、受保护写操作的身份校验、JWT 校验、风险日志及页面披露。
+
+- 游客与每个账号拥有独立的设备内结果历史。退出和切换账号会清理页面、关闭残留界面和延迟提示，浏览器会通知同源标签页。明确绑定身份的写操作在服务端核对归属；如会话变更则先拒绝写入，再刷新状态。原浏览和账号 API 的旧调用方式保留。
+- 旧共享历史缺少可信归属，停止自动认领，保留原数据。继续自动导入会冒领记录或影响免费与永久权益；显式选择导入需要确认归属及去重；跨设备同步增加收集、存储、备份和删除义务。先采用可逆的设备内隔离，历史迁移、权限和数据政策待确认。
+- 测试核对旧存储保留、登录 A 与 B、退出失败、过期请求、同源标签同步和写入身份不匹配。隔离 API 覆盖会话、用户和管理权限。现有已签发的兼容 JWT 仍按原有效期到期，服务端撤销和旧迁移接口的启用范围待评估。
+- 独立复核同时记录了跨标签身份通知间隔内的私有读取风险。现有账号重新核对会清理界面，受保护读取与导出的额外归属校验仍待验证。
+- 实际文件清单见 [设备内隔离](https://github.com/QingShanLianJiuYu/MindQuiz/commit/a044ea2) 和 [写入主体核对](https://github.com/QingShanLianJiuYu/MindQuiz/commit/8abd4f4)。
+
+## 2026-12-01 · P00-R07 基础阶段验收
+
+### 复现环境
+
+```sh
+node --version
+(cd server && npm ci --no-audit --no-fund && npx --no-install prisma generate)
+node --experimental-default-type=module --test tests/ci/quiz.test.mjs
+node --test tests/ci/api.test.cjs tests/ci/security.test.cjs tests/ci/csv.test.cjs tests/ci/ledger.test.cjs tests/ci/privacy.test.cjs
+```
+
+使用 Node.js 22、Playwright 1.56.1 和 Chromium 141。按 [quality.yml](../.github/workflows/quality.yml) 准备工具和公开静态目录，执行 `QA_ALL_QUIZZES=1 node --experimental-default-type=module tests/ci/browser.mjs`、`node --experimental-default-type=module tests/ci/admin-browser.mjs` 和 `node --experimental-default-type=module tests/ci/account-browser.mjs`。后一项自行启动 Express 和公开文件服务并迁移临时 SQLite。云端为 Prisma 设定 `RUST_LOG=error,schema_engine=info`，浏览器 CDN 适配使用 `NODE_USE_ENV_PROXY=1`。各 API 测试只使用隔离数据库、随机密钥、虚拟用户和模拟订单。
+
+### 已验证范围与交接
+
+- 新增仓库协作规范 [AGENTS.md](../AGENTS.md)。独立评审复核事务、回放、时序和安全边界。接管前基线与 R04 的本地和远端验证结果见以上记录。
+- `6380015` 的 Node 22 语法和题库回归通过，题库 91/91。隔离 API 与隐私回归 22/22，真实 Express 与 Chromium 联动通过，覆盖新账号、重新登录、跨标签退出、结果历史恢复及隔离、取消与确认复测扣分、订单提交时选档、模拟订单创建和余额核对。健康 API 在生产模式、临时库和全部迁移下返回 HTTP 200 和 `Cache-Control: no-store`。
+- `911d727` 的游客浏览器运行 30/30，桌面和模拟移动视口各 15 条，覆盖改答、评分、实际 PNG 下载及刷新后的历史。管理员浏览器文字渲染 1/1，使用合成 API 响应。独立评审随后发现切换下一项测试的关闭动画时序问题，`57937b5` 修复并纳入账号浏览器回归。最终候选的最新检查以 PR 上的状态为准。
+- 首次集成回归发现两处测试夹具问题。重复读取使订单请求超出服务原有限额，注册选择器命中多个控件。改用数据库核对同一状态并精确定位注册标签后复跑通过，保留了原业务断言和限频规则。
+- 使用固定种子 `0x4d515a` 的线性同余序列为每项测试生成 10,000 组均匀随机答案，累计 30 万组，所有 145 个定义结果均有样本。50,049 组最高分并列，现行引擎取声明顺序最靠前的最高分结果。这是程序行为观察，内容解释、样本人群效度和同分策略仍需评审。
+- 上线待验收范围包括内容授权和声明、隐私政策和删除保留、真实支付/退款/对账、正式 TLS 与反代、备份恢复、历史资产和凭据、真实移动设备与 Safari、性能和无障碍。按 [ISSUES.md](ISSUES.md) 逐项判断发布门槛。下一阶段可开展用户访谈、竞品、内容来源和量表分类研究，并保留当前阶段的发布约束。
+
 ## 2026-12-01 · P01-R01 研究校验
 
 实际受测主线 `7e929d526633607d5d44b3e834f3cec807f18334`。测试使用隔离数据。早期 19 项验收、30 项模拟分布与积分测试清单留作历史参照。其覆盖和版本与本轮各项实测分别记录。 [19 项报告](../qa-output/final-report.md) [30 项模拟报告](../qa-output/distribution-report.md) [积分用例](../tests/points-e2e.md)

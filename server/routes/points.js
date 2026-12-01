@@ -12,7 +12,8 @@ const rateLimit = require('express-rate-limit');
 const prisma = require('../db/prisma');
 const config = require('../config');
 const { requireAuth } = require('../middleware/auth');
-const { addPoints, getLogs } = require('../services/pointsService');
+const { addPoints, checkPointsRisk, getLogs } = require('../services/pointsService');
+const { runOperation, writeTransaction } = require('../services/writeTransaction');
 const { todayStr } = require('../utils/helpers');
 
 const router = express.Router();
@@ -32,120 +33,99 @@ router.use(pointsLimiter);
 // ========== 每日签到 ==========
 router.post('/signin', async (req, res, next) => {
   try {
-    const today = todayStr();
-    const user = await prisma.user.findUnique({ where: { id: req.user.id } });
-    if (user.lastSigninDate === today) {
-      return res.status(400).json({
-        code: 'ALREADY_SIGNED',
-        message: '今日已签到，请明天再来',
-        data: { points: user.points, todaySigned: true },
+    const userId = req.user.id;
+    const outcome = await writeTransaction(async (tx) => {
+      const today = todayStr();
+      const updated = await tx.user.updateMany({
+        where: { id: userId, OR: [{ lastSigninDate: null }, { lastSigninDate: { not: today } }] },
+        data: { lastSigninDate: today },
       });
-    }
-
-    const result = await addPoints(user.id, config.points.signinDaily, 'signin', {
-      date: today,
+      if (!updated.count) {
+        const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { points: true } });
+        return {
+          status: 400,
+          body: { code: 'ALREADY_SIGNED', message: '今日已签到，请明天再来', data: { points: user.points, todaySigned: true } },
+        };
+      }
+      const delta = config.points.signinDaily;
+      const result = await addPoints(tx, userId, delta, 'signin', { date: today });
+      return {
+        status: 200,
+        body: { code: 0, message: `签到成功 +${delta} 积分`, data: { delta, points: result.points, date: today } },
+      };
     });
 
-    await prisma.user.update({
-      where: { id: user.id },
-      data: { lastSigninDate: today },
-    });
-
-    res.json({
-      code: 0,
-      message: `签到成功 +${config.points.signinDaily} 积分`,
-      data: {
-        delta: config.points.signinDaily,
-        points: result.points,
-        date: today,
-      },
-    });
+    if (outcome.status === 200 && config.points.signinDaily > 0) checkPointsRisk(userId);
+    res.status(outcome.status).json(outcome.body);
   } catch (err) {
     next(err);
   }
 });
 
 // ========== 消耗积分做测试 ==========
-/**
- * body: { testId: string }
- * 逻辑：
- * 1. 如果 test_completions 不存在该用户+该测试 → 首次免费，记录完成时间
- * 2. 如果已完成且 unlockedPermanent=true → v1 老解锁用户，豁免
- * 3. 否则 → 扣 20 积分
- */
+// maxCharge=0 permits a free completion or a quote. A paid confirmation
+// supplies its quoted maximum and attemptId. Legacy unkeyed requests still work.
 router.post('/consume', async (req, res, next) => {
   try {
-    const { testId } = req.body || {};
+    const { testId, maxCharge, attemptId } = req.body || {};
     if (!testId || typeof testId !== 'string') {
       return res.status(400).json({ code: 400, message: 'testId 必填' });
     }
+    if (maxCharge !== undefined && (!Number.isSafeInteger(maxCharge) || maxCharge < 0)) {
+      return res.status(400).json({ code: 400, message: 'maxCharge 必须为非负整数' });
+    }
+    if (maxCharge > 0 && (typeof attemptId !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(attemptId))) {
+      return res.status(400).json({ code: 400, message: '请提供本次扣费确认的 attemptId' });
+    }
 
     const userId = req.user.id;
-    const existing = await prisma.testCompletion.findUnique({
-      where: { userId_testId: { userId, testId } },
-    });
-
-    // 情况 1：首次完成，免费 + 记录
-    if (!existing) {
-      await prisma.testCompletion.create({
-        data: { userId, testId },
-      });
-      const fresh = await prisma.user.findUnique({
-        where: { id: userId },
-        select: { points: true },
-      });
-      return res.json({
-        code: 0,
-        message: '首次体验，免费',
-        data: {
-          firstFree: true,
-          charged: 0,
-          points: fresh.points,
-        },
-      });
-    }
-
-    // 情况 2：已永久解锁
-    if (existing.unlockedPermanent) {
-      const fresh = await prisma.user.findUnique({
-        where: { id: userId },
-        select: { points: true },
-      });
-      return res.json({
-        code: 0,
-        message: '已永久解锁，免费',
-        data: {
-          unlockedPermanent: true,
-          charged: 0,
-          points: fresh.points,
-        },
-      });
-    }
-
-    // 情况 3：扣积分
-    try {
-      const result = await addPoints(userId, -config.points.perTest, 'consume', { testId });
-      return res.json({
-        code: 0,
-        message: `已消耗 ${config.points.perTest} 积分`,
-        data: {
-          charged: config.points.perTest,
-          points: result.points,
-        },
-      });
-    } catch (e) {
-      if (e.code === 'INSUFFICIENT_POINTS') {
-        return res.status(402).json({
-          code: 'INSUFFICIENT_POINTS',
-          message: '积分不足，请通过签到、邀请或充值获取积分',
-          data: {
-            required: config.points.perTest,
-            current: e.currentPoints,
-          },
-        });
+    const cost = config.points.perTest;
+    const outcome = await runOperation({
+      actorId: userId,
+      action: 'consume',
+      key: maxCharge > 0 ? attemptId : req.get('Idempotency-Key'),
+      input: { testId, maxCharge },
+    }, async (tx) => {
+      const firstCompletion = await tx.$executeRaw`
+        INSERT INTO "test_completions" ("user_id", "test_id") VALUES (${userId}, ${testId})
+        ON CONFLICT ("user_id", "test_id") DO NOTHING
+      `;
+      const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { points: true } });
+      if (firstCompletion) {
+        return {
+          status: 200,
+          body: { code: 0, message: '首次体验，免费', data: { firstFree: true, charged: 0, points: user.points } },
+        };
       }
-      throw e;
-    }
+
+      const completion = await tx.testCompletion.findUniqueOrThrow({ where: { userId_testId: { userId, testId } } });
+      if (completion.unlockedPermanent) {
+        return {
+          status: 200,
+          body: { code: 0, message: '已永久解锁，免费', data: { unlockedPermanent: true, charged: 0, points: user.points } },
+        };
+      }
+      if (user.points < cost) {
+        return {
+          status: 402,
+          body: { code: 'INSUFFICIENT_POINTS', message: '积分不足，请通过签到、邀请或充值获取积分', data: { required: cost, current: user.points } },
+        };
+      }
+      if (maxCharge !== undefined && cost > maxCharge) {
+        return {
+          status: 200,
+          cache: false,
+          body: { code: 0, data: { confirmationRequired: true, required: cost, points: user.points } },
+        };
+      }
+
+      const result = await addPoints(tx, userId, -cost, 'consume', { testId });
+      return {
+        status: 200,
+        body: { code: 0, message: `已消耗 ${cost} 积分`, data: { charged: cost, points: result.points } },
+      };
+    });
+    res.status(outcome.status).json(outcome.body);
   } catch (err) {
     next(err);
   }
@@ -155,41 +135,45 @@ router.post('/consume', async (req, res, next) => {
 router.post('/share-reward', async (req, res, next) => {
   try {
     const { testId, channel } = req.body || {};
-    const today = todayStr();
-    const user = await prisma.user.findUnique({ where: { id: req.user.id } });
-
-    const todayCount = user.lastShareDate === today ? user.dailyShareCount : 0;
-    if (todayCount >= config.points.dailyShareLimit) {
-      return res.status(400).json({
-        code: 'SHARE_LIMIT_REACHED',
-        message: `今日分享积分已领完（每日上限 ${config.points.dailyShareLimit} 次）`,
-        data: { points: user.points, todayCount },
-      });
+    if ((testId != null && (typeof testId !== 'string' || testId.length > 160)) ||
+        (channel != null && (typeof channel !== 'string' || channel.length > 50))) {
+      return res.status(400).json({ code: 400, message: '分享标识格式不正确' });
     }
-
-    const result = await addPoints(user.id, config.points.shareReward, 'share', {
-      testId: testId || null,
-      channel: channel || 'unknown',
+    const userId = req.user.id;
+    const delta = config.points.shareReward;
+    const dailyLimit = config.points.dailyShareLimit;
+    const meta = { testId: testId || null, channel: channel || 'unknown' };
+    const outcome = await runOperation({ actorId: userId, action: 'share', key: req.get('Idempotency-Key'), input: meta }, async (tx) => {
+      const today = todayStr();
+      const incremented = await tx.user.updateMany({
+        where: { id: userId, lastShareDate: today, dailyShareCount: { lt: dailyLimit } },
+        data: { dailyShareCount: { increment: 1 } },
+      });
+      const started = !incremented.count && dailyLimit > 0 && await tx.user.updateMany({
+        where: { id: userId, OR: [{ lastShareDate: null }, { lastShareDate: { not: today } }] },
+        data: { lastShareDate: today, dailyShareCount: 1 },
+      });
+      const user = await tx.user.findUniqueOrThrow({
+        where: { id: userId }, select: { points: true, lastShareDate: true, dailyShareCount: true },
+      });
+      const todayCount = user.lastShareDate === today ? user.dailyShareCount : 0;
+      if (!incremented.count && !started?.count) {
+        return {
+          status: 400,
+          body: {
+            code: 'SHARE_LIMIT_REACHED', message: `今日分享积分已领完（每日上限 ${dailyLimit} 次）`,
+            data: { points: user.points, todayCount },
+          },
+        };
+      }
+      const result = await addPoints(tx, userId, delta, 'share', meta);
+      return {
+        status: 200,
+        body: { code: 0, message: `分享成功 +${delta} 积分`, data: { delta, points: result.points, todayCount, dailyLimit } },
+      };
     });
-
-    await prisma.user.update({
-      where: { id: user.id },
-      data: {
-        dailyShareCount: todayCount + 1,
-        lastShareDate: today,
-      },
-    });
-
-    res.json({
-      code: 0,
-      message: `分享成功 +${config.points.shareReward} 积分`,
-      data: {
-        delta: config.points.shareReward,
-        points: result.points,
-        todayCount: todayCount + 1,
-        dailyLimit: config.points.dailyShareLimit,
-      },
-    });
+    if (outcome.status === 200 && !outcome.replayed && delta > 0) checkPointsRisk(userId);
+    res.status(outcome.status).json(outcome.body);
   } catch (err) {
     next(err);
   }

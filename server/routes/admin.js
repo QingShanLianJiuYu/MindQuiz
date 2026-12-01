@@ -13,7 +13,8 @@
 const express = require('express');
 const prisma = require('../db/prisma');
 const { requireAdmin } = require('../middleware/auth');
-const { addPoints } = require('../services/pointsService');
+const { addPoints, checkPointsRisk, MAX_POINTS } = require('../services/pointsService');
+const { runOperation, writeTransaction } = require('../services/writeTransaction');
 const { startOfToday } = require('../utils/helpers');
 
 const router = express.Router();
@@ -90,32 +91,40 @@ router.get('/orders', async (req, res, next) => {
   }
 });
 
+async function transitionOrder(tx, id, status) {
+  const updated = await tx.order.updateMany({
+    where: { id, status: { in: ['pending', 'claimed'] } },
+    data: { status },
+  });
+  const order = await tx.order.findUnique({
+    where: { id }, select: { userId: true, amount: true, points: true, status: true },
+  });
+  if (!order) return { status: 404, body: { code: 404, message: '订单不存在' } };
+  if (!updated.count) return { status: 400, body: { code: 400, message: `订单状态 ${order.status} 不能再审核` } };
+  return { order };
+}
+
 // ========== 订单通过 ==========
 router.post('/orders/:id/approve', async (req, res, next) => {
   try {
     const { id } = req.params;
-    const order = await prisma.order.findUnique({ where: { id } });
-    if (!order) return res.status(404).json({ code: 404, message: '订单不存在' });
-    if (!['pending', 'claimed'].includes(order.status)) {
-      return res.status(400).json({ code: 400, message: `订单状态 ${order.status} 不能通过` });
-    }
-    // 更新订单状态 + 发积分（事务由 addPoints 保障）
-    await prisma.order.update({
-      where: { id },
-      data: { status: 'approved' },
+    const outcome = await writeTransaction(async (tx) => {
+      const transition = await transitionOrder(tx, id, 'approved');
+      if (!transition.order) return transition;
+      const { userId, points, amount } = transition.order;
+      await addPoints(tx, userId, points, 'recharge', { orderId: id, amount });
+      await tx.auditLog.create({
+        data: {
+          actorId: req.user.id,
+          action: 'recharge_approved',
+          target: id,
+          detail: JSON.stringify({ userId, points }),
+        },
+      });
+      return { status: 200, body: { code: 0, message: '已通过并入账', data: { orderId: id, points } }, userId };
     });
-    await addPoints(order.userId, order.points, 'recharge', { orderId: id, amount: order.amount });
-
-    await prisma.auditLog.create({
-      data: {
-        actorId: req.user.id,
-        action: 'recharge_approved',
-        target: id,
-        detail: JSON.stringify({ userId: order.userId, points: order.points }),
-      },
-    });
-
-    res.json({ code: 0, message: '已通过并入账', data: { orderId: id, points: order.points } });
+    if (outcome.userId && outcome.body.data.points > 0) checkPointsRisk(outcome.userId);
+    res.status(outcome.status).json(outcome.body);
   } catch (err) {
     next(err);
   }
@@ -125,22 +134,19 @@ router.post('/orders/:id/approve', async (req, res, next) => {
 router.post('/orders/:id/reject', async (req, res, next) => {
   try {
     const { id } = req.params;
-    const { reason } = req.body || {};
-    const order = await prisma.order.findUnique({ where: { id } });
-    if (!order) return res.status(404).json({ code: 404, message: '订单不存在' });
-    await prisma.order.update({
-      where: { id },
-      data: { status: 'rejected' },
+    const { reason = '' } = req.body || {};
+    if (typeof reason !== 'string' || reason.length > 500) {
+      return res.status(400).json({ code: 400, message: '审核备注必须为 500 字以内的文本' });
+    }
+    const outcome = await writeTransaction(async (tx) => {
+      const transition = await transitionOrder(tx, id, 'rejected');
+      if (!transition.order) return transition;
+      await tx.auditLog.create({
+        data: { actorId: req.user.id, action: 'order_rejected', target: id, detail: JSON.stringify({ reason }) },
+      });
+      return { status: 200, body: { code: 0, message: '已拒绝' } };
     });
-    await prisma.auditLog.create({
-      data: {
-        actorId: req.user.id,
-        action: 'order_rejected',
-        target: id,
-        detail: JSON.stringify({ reason: reason || '' }),
-      },
-    });
-    res.json({ code: 0, message: '已拒绝' });
+    res.status(outcome.status).json(outcome.body);
   } catch (err) {
     next(err);
   }
@@ -181,26 +187,39 @@ router.get('/users', async (req, res, next) => {
 router.post('/users/:id/adjust-points', async (req, res, next) => {
   try {
     const userId = Number(req.params.id);
-    const { delta, reason } = req.body || {};
-    if (!Number.isInteger(delta) || delta === 0) {
-      return res.status(400).json({ code: 400, message: 'delta 必须为非零整数' });
+    const { delta, reason = '' } = req.body || {};
+    if (!Number.isInteger(userId) || userId < 1 || userId > MAX_POINTS) {
+      return res.status(400).json({ code: 400, message: '用户编号必须为有效整数' });
     }
-    const result = await addPoints(userId, delta, 'admin_adjust', {
-      reason: reason || null,
-      operator: req.user.id,
+    if (!Number.isInteger(delta) || delta === 0 || Math.abs(delta) > MAX_POINTS) {
+      return res.status(400).json({ code: 400, message: 'delta 必须为有效的非零整数' });
+    }
+    if (typeof reason !== 'string' || reason.length > 500) {
+      return res.status(400).json({ code: 400, message: '调整备注必须为 500 字以内的文本' });
+    }
+    const actorId = req.user.id;
+    const outcome = await runOperation({
+      actorId, action: 'adjust_points', key: req.get('Idempotency-Key'), input: { userId, delta, reason },
+    }, async (tx) => {
+      const result = await addPoints(tx, userId, delta, 'admin_adjust', { operator: actorId });
+      await tx.auditLog.create({
+        data: {
+          actorId, action: 'admin_adjust_points', target: String(userId), detail: JSON.stringify({ delta, reason }),
+        },
+      });
+      return { status: 200, body: { code: 0, message: '已调整', data: { userId, points: result.points } } };
     });
-    await prisma.auditLog.create({
-      data: {
-        actorId: req.user.id,
-        action: 'admin_adjust_points',
-        target: String(userId),
-        detail: JSON.stringify({ delta, reason: reason || '' }),
-      },
-    });
-    res.json({ code: 0, message: '已调整', data: { userId, points: result.points } });
+    if (outcome.status === 200 && !outcome.replayed && delta > 0) checkPointsRisk(userId);
+    res.status(outcome.status).json(outcome.body);
   } catch (err) {
     if (err.code === 'INSUFFICIENT_POINTS') {
       return res.status(400).json({ code: 400, message: '扣除金额超过用户余额' });
+    }
+    if (err.code === 'POINTS_LIMIT') {
+      return res.status(400).json({ code: 400, message: '调整后积分超出范围' });
+    }
+    if (err.code === 'USER_NOT_FOUND') {
+      return res.status(404).json({ code: 404, message: '用户不存在' });
     }
     next(err);
   }
@@ -233,6 +252,15 @@ router.get('/audit', async (req, res, next) => {
 });
 
 // ========== 导出 CSV ==========
+function csvCell(value) {
+  let text = String(value);
+  // Keep text that spreadsheets might interpret as a formula as literal text.
+  if (typeof value === 'string' && (/^[\t\r\n]/.test(text) || /^\s*[=+@\-＝＋＠－]/u.test(text))) {
+    text = "'" + text;
+  }
+  return `"${text.replaceAll('"', '""')}"`;
+}
+
 router.get('/stats/export', async (req, res, next) => {
   try {
     const users = await prisma.user.findMany({
@@ -250,7 +278,7 @@ router.get('/stats/export', async (req, res, next) => {
         u.createdAt.toISOString(),
       ]),
     ];
-    const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const csv = rows.map((row) => row.map(csvCell).join(',')).join('\n');
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
     res.setHeader('Content-Disposition', `attachment; filename="users-${Date.now()}.csv"`);
     res.send('\ufeff' + csv); // BOM，Excel 打开不乱码
@@ -258,5 +286,11 @@ router.get('/stats/export', async (req, res, next) => {
     next(err);
   }
 });
+
+function csvCell(value) {
+  let str = String(value);
+  if (typeof value === 'string' && /^[\x00-\x20]*[=+@\-\t\r\n]/.test(str)) str = "'" + str;
+  return `"${str.replace(/"/g, '""')}"`;
+}
 
 module.exports = router;

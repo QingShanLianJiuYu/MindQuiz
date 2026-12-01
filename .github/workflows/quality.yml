@@ -49,7 +49,7 @@ jobs:
         working-directory: server
         run: npx --no-install prisma generate
       - name: Test isolated local API
-        run: node --test tests/ci/api.test.cjs
+        run: node --test tests/ci/api.test.cjs tests/ci/security.test.cjs tests/ci/csv.test.cjs tests/ci/ledger.test.cjs tests/ci/privacy.test.cjs
 
   browser:
     name: Desktop and mobile guest browser smoke
@@ -75,7 +75,7 @@ jobs:
           # Expose only public UI files in a temporary test directory.
           site="$RUNNER_TEMP/mindquiz-site"
           mkdir -p "$site"
-          cp index.html favicon.svg "$site/"
+          cp index.html admin.html favicon.svg "$site/"
           cp -R js css "$site/"
           python3 -m http.server 5500 --bind 127.0.0.1 --directory "$site" >"$RUNNER_TEMP/mindquiz-http.log" 2>&1 &
           pid=$!
@@ -85,4 +85,13 @@ jobs:
             sleep 1
           done
           curl --silent --fail http://127.0.0.1:5500/ >/dev/null
-          node --experimental-default-type=module tests/ci/browser.mjs
+          QA_ALL_QUIZZES=1 node --experimental-default-type=module tests/ci/browser.mjs
+          node --experimental-default-type=module tests/ci/admin-browser.mjs
+      - name: Install locked server dependencies for account browser checks
+        working-directory: server
+        run: npm ci --no-audit --no-fund
+      - name: Generate Prisma client for account browser checks
+        working-directory: server
+        run: npx --no-install prisma generate
+      - name: Test accounts with the real API and isolated SQLite
+        run: node --experimental-default-type=module tests/ci/account-browser.mjs

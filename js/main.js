@@ -136,17 +136,19 @@ import { ConfettiAnimation } from './confetti.js';
 import { generateShareCard, downloadShareCard } from './share.js';
 import { initWhimsy, burstStardust, playSound, getEncouragement, showWhimsyToast, animateMatchPercent, triggerCombo, resetCombo } from './whimsy.js';
 import { shouldShowPaywall, consumeFreeQuota, renderPaywall, renderPaywallModal, consumePointsForTest, renderPointsConfirm, renderInsufficientPoints } from './paywall.js';
-import { initAuth, isLoggedIn, getCurrentUser, onAuthChange } from './auth.js';
+import { initAuth, isLoggedIn, getAuthRevision, onAuthChange, setLocalPoints } from './auth.js';
 import { initUserCenter } from './userCenter.js';
 import { initAuthModal } from './authModal.js';
-import { pointsApi } from './api.js';
+import { pointsApi, createOperationKey, retryNetwork } from './api.js';
 
 // ===== 全局状态 =====
 const engine = new TestEngine();
 let currentCategory = 'all';
 let currentSort = 'hot';
 let currentTestData = null;
+let currentAttempt = null;
 let isAnswering = false; // 答题状态标记
+let closeModalTimer;
 
 // ===== DOM 元素引用 =====
 const testCardsGrid = document.getElementById('test-cards-grid');
@@ -205,6 +207,7 @@ function refreshCards() {
  * 打开模态框（带过渡动画）
  */
 function openModal() {
+  clearTimeout(closeModalTimer);
   testModal.classList.remove('hidden');
   testModal.classList.add('modal-enter');
   testModal.classList.remove('modal-active', 'modal-leave');
@@ -231,12 +234,14 @@ function closeModal(force = false) {
   testModal.classList.remove('modal-active');
   testModal.classList.add('modal-leave');
 
-  setTimeout(() => {
+  clearTimeout(closeModalTimer);
+  closeModalTimer = setTimeout(() => {
     testModal.classList.add('hidden');
     testModal.classList.remove('modal-leave', 'modal-enter');
     document.body.style.overflow = '';
     engine.reset();
     currentTestData = null;
+    currentAttempt = null;
     isAnswering = false;
   }, 350);
 }
@@ -245,17 +250,7 @@ function closeModal(force = false) {
  * 强制关闭模态框（跳过确认，带动画）
  */
 function forceCloseModal() {
-  testModal.classList.remove('modal-active');
-  testModal.classList.add('modal-leave');
-
-  setTimeout(() => {
-    testModal.classList.add('hidden');
-    testModal.classList.remove('modal-leave', 'modal-enter');
-    document.body.style.overflow = '';
-    engine.reset();
-    currentTestData = null;
-    isAnswering = false;
-  }, 350);
+  closeModal(true);
 }
 
 /**
@@ -315,6 +310,7 @@ function openTestIntro(testId) {
   const test = findTestById(testId);
   if (!test) return;
   currentTestData = test;
+  currentAttempt = null;
   renderTestIntro(test, modalContent);
   openModal();
 
@@ -336,6 +332,7 @@ function openTestIntro(testId) {
 function startAnswering() {
   if (!currentTestData) return;
   isAnswering = true;
+  currentAttempt = { id: createOperationKey(), loading: false };
   playSound('success');
   engine.startTest(currentTestData);
   showCurrentQuestion();
@@ -354,8 +351,13 @@ function showCurrentQuestion() {
  * 处理选项点击
  */
 function handleOptionSelect(optionIndex) {
+  const attempt = currentAttempt;
+  const questionIndex = engine.currentIndex;
+  const revision = getAuthRevision();
+  const isCurrentQuestion = () => attempt === currentAttempt && revision === getAuthRevision() &&
+    testModal.classList.contains('modal-active');
   // 记录答案
-  engine.selectAnswer(engine.currentIndex, optionIndex);
+  engine.selectAnswer(questionIndex, optionIndex);
 
   // 高亮选中项 + 涟漪动效 + 星尘爆发
   const options = modalContent.querySelectorAll('.option-btn');
@@ -390,6 +392,7 @@ function handleOptionSelect(optionIndex) {
 
   // 延迟后跳转
   setTimeout(() => {
+    if (!isCurrentQuestion() || engine.currentIndex !== questionIndex) return;
     if (engine.currentIndex < engine.getTotalQuestions() - 1) {
       engine.currentIndex++;
 
@@ -421,6 +424,7 @@ function handleOptionSelect(optionIndex) {
  * 显示"分析中"过渡页
  */
 function showAnalyzingOverlay() {
+  const attempt = currentAttempt;
   const funnyTexts = [
     '正在窥探你的灵魂深处...',
     '正在用量子算法解读你的选择...',
@@ -442,7 +446,7 @@ function showAnalyzingOverlay() {
 
   // 延迟后显示结果
   setTimeout(() => {
-    showResult();
+    if (currentAttempt === attempt && isAnswering) showResult();
   }, 1800);
 }
 
@@ -479,6 +483,7 @@ function renderPaywallVersion(result, recommended) {
  * 渲染完整结果（含所有动效和推荐）
  */
 function renderFullResult(result, recommended) {
+  const revision = getAuthRevision();
   renderResult(result, modalContent, recommended);
 
     // ✨ 播放庆祝音效
@@ -501,6 +506,7 @@ function renderFullResult(result, recommended) {
 
     // ✨ 匹配度数字弹性滚动
     setTimeout(() => {
+      if (revision !== getAuthRevision()) return;
       const ringValue = modalContent.querySelector('.ring-value');
       if (ringValue) {
         animateMatchPercent(ringValue, result.matchPercent || 0, 1800);
@@ -539,7 +545,9 @@ function renderFullResult(result, recommended) {
       `🌟 ${result.name} —— 这就是你！`
     ];
     setTimeout(() => {
-      showWhimsyToast(celebrateMessages[Math.floor(Math.random() * celebrateMessages.length)], 3000);
+      if (revision === getAuthRevision()) {
+        showWhimsyToast(celebrateMessages[Math.floor(Math.random() * celebrateMessages.length)], 3000);
+      }
     }, 1500);
 }
 
@@ -547,6 +555,22 @@ function renderFullResult(result, recommended) {
  * 显示测试结果（新版：已登录走积分，未登录走原付费墙）
  */
 async function showResult() {
+  const attempt = currentAttempt;
+  if (!attempt || attempt.loading || !testModal.classList.contains('modal-active')) return;
+  attempt.loading = true;
+  try {
+    await finishResult(attempt);
+  } finally {
+    attempt.loading = false;
+  }
+}
+
+async function finishResult(attempt) {
+  const test = currentTestData;
+  const isCurrentAttempt = () => currentAttempt === attempt && currentTestData === test &&
+    testModal.classList.contains('modal-active');
+  await initAuth();
+  if (!isCurrentAttempt()) return;
   isAnswering = false;
   const result = engine.calculateResult();
   if (!result) return;
@@ -558,12 +582,30 @@ async function showResult() {
 
   // ===== 已登录用户：走积分系统 =====
   if (isLoggedIn() && testId) {
-    // 1. 先调用消耗接口（服务端会判断：首次免费/已解锁/正常扣费/积分不足）
-    //    为了给用户更顺畅的体验，此处不再二次确认——服务端的首次免费/已解锁逻辑会自动生效，
-    //    只在普通扣费前才提醒用户。
-    //    策略：先尝试消耗；如果返回 charged>0 则正常展示；如果 insufficient 则走不足提示；
-    //    如果是首次免费/永久解锁，也一并正常展示。
-    const res = await consumePointsForTest(testId);
+    const authRevision = getAuthRevision();
+    const stillViewing = () => isCurrentAttempt() && getAuthRevision() === authRevision;
+    let res = await consumePointsForTest(testId, { maxCharge: 0 }, `${attempt.id}-free`);
+    if (!stillViewing()) return;
+    while (res.confirmationRequired) {
+      const accepted = await new Promise(resolve => renderPointsConfirm({
+        testName: test.name,
+        points: res.points,
+        required: res.required,
+        onConfirm: () => resolve(true),
+        onCancel: () => resolve(false),
+      }));
+      if (!stillViewing()) return;
+      if (!accepted) {
+        isAnswering = true;
+        showCurrentQuestion();
+        return;
+      }
+      res = await consumePointsForTest(testId, {
+        maxCharge: res.required,
+        attemptId: `${attempt.id}-paid-${res.required}`,
+      });
+      if (!stillViewing()) return;
+    }
     if (res.ok) {
       renderFullResult(result, recommended);
       if (currentTestData) {
@@ -587,6 +629,7 @@ async function showResult() {
       // 渲染带基础信息+遮罩（复用付费墙视觉），顶部展示积分不足提示
       renderPaywallVersion(result, recommended);
       setTimeout(() => {
+        if (!stillViewing()) return;
         renderInsufficientPoints({
           required: res.required,
           current: res.current,
@@ -598,7 +641,7 @@ async function showResult() {
       }, 300);
       return;
     }
-    // 其他错误：降级为完整渲染（避免空白页）
+    // 保留服务不可用时的既有降级展示。
     console.error('[showResult] 积分消耗失败:', res.error);
     renderFullResult(result, recommended);
     if (currentTestData) {
@@ -776,11 +819,7 @@ if (modalContent) {
         break;
 
       case 'retry-test':
-        if (currentTestData) {
-          isAnswering = true;
-          engine.startTest(currentTestData);
-          showCurrentQuestion();
-        }
+        startAnswering();
         break;
 
       case 'take-another':
@@ -790,8 +829,11 @@ if (modalContent) {
           if (candidates.length > 0) {
             const next = candidates[Math.floor(Math.random() * candidates.length)];
             // 关闭当前 → 打开新测试
+            const revision = getAuthRevision();
             closeModal();
-            setTimeout(() => openTestIntro(next.id), 220);
+            setTimeout(() => {
+              if (revision === getAuthRevision()) openTestIntro(next.id);
+            }, 220);
           }
         }
         break;
@@ -812,25 +854,32 @@ if (modalContent) {
             downloadBtn.className = 'btn-primary';
             downloadBtn.style.cssText = 'margin-top: 1rem; padding: 0.6rem 1.5rem; border-radius: 0.75rem; font-size: 0.85rem; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;';
             downloadBtn.innerHTML = '<i class="fas fa-download"></i> 保存图片';
+            const sharedTestId = currentTestData.id;
             downloadBtn.addEventListener('click', async () => {
               downloadShareCard(canvas);
-              // 分享返积分（已登录才奖励；失败/已达上限仅 toast）
-              if (isLoggedIn()) {
-                try {
-                  const data = await pointsApi.shareReward({
-                    testId: currentTestData.id,
-                    channel: 'image-download',
-                  });
-                  window.dispatchEvent(new CustomEvent('points-delta', {
-                    detail: { delta: data.delta, points: data.points }
-                  }));
-                } catch (e) {
-                  if (e.code === 'SHARE_LIMIT_REACHED') {
-                    showWhimsyToast('今日分享积分已领完，明天再来', 2200);
-                  }
-                }
-              } else {
+              if (!isLoggedIn()) {
                 showWhimsyToast('登录后分享可获得积分 +5', 2200);
+                return;
+              }
+              downloadBtn.disabled = true;
+              const authRevision = getAuthRevision();
+              const stillCurrent = () => getAuthRevision() === authRevision;
+              const key = createOperationKey();
+              try {
+                const data = await retryNetwork(() => pointsApi.shareReward({
+                  testId: sharedTestId, channel: 'image-download',
+                }, key), stillCurrent);
+                if (!stillCurrent()) return;
+                setLocalPoints(data.points);
+                window.dispatchEvent(new CustomEvent('points-delta', {
+                  detail: { delta: data.delta, points: data.points }
+                }));
+              } catch (e) {
+                if (stillCurrent() && e.code === 'SHARE_LIMIT_REACHED') {
+                  showWhimsyToast('今日分享积分已领完，明天再来', 2200);
+                }
+              } finally {
+                downloadBtn.disabled = false;
               }
             });
             shareArea.appendChild(downloadBtn);
@@ -1081,6 +1130,12 @@ function initKeyboardShortcuts() {
     const modalHidden = testModal.classList.contains('hidden');
     if (modalHidden) return;
 
+    const pointsDialog = document.querySelector('.points-confirm-modal');
+    if (pointsDialog) {
+      if (e.key === 'Escape') pointsDialog.querySelector('[data-act="cancel"]').click();
+      return;
+    }
+
     // 如果有确认弹窗打开，不处理快捷键
     if (document.querySelector('.confirm-dialog')) return;
 
@@ -1121,15 +1176,32 @@ function init() {
   // 先显示骨架屏
   showSkeletonCards();
 
-  // 初始化认证状态（静默拉取当前用户 + 积分）
-  initAuth().then(() => {
-    // 登录态变更后刷新一次卡片标签（任务 7 会让卡片根据积分动态变化）
-    refreshCards();
-  });
-  // 登录/登出后自动刷新卡片
+  // 切换账号时移除上一个会话的报告和提示。
+  let authRevision = getAuthRevision();
   onAuthChange(() => {
+    const currentRevision = getAuthRevision();
+    if (authRevision !== currentRevision) {
+      document.querySelectorAll('.whimsy-toast').forEach((toast) => toast.remove());
+    }
+    if (authRevision !== currentRevision && currentTestData) {
+      clearTimeout(closeModalTimer);
+      document.querySelector('.points-confirm-modal [data-act="cancel"]')?.click();
+      document.querySelectorAll('.confirm-dialog, .points-confirm-modal, .points-insufficient-modal, .paywall-modal')
+        .forEach((dialog) => dialog.remove());
+      testModal.classList.remove('modal-active', 'modal-enter', 'modal-leave');
+      testModal.classList.add('hidden');
+      modalContent.replaceChildren();
+      document.body.style.overflow = '';
+      engine.reset();
+      currentTestData = null;
+      currentAttempt = null;
+      isAnswering = false;
+    }
+    authRevision = currentRevision;
     refreshCards();
+    refreshHistory();
   });
+  initAuth();
 
   // 短暂延迟后渲染真实卡片（模拟加载效果）
   setTimeout(() => {

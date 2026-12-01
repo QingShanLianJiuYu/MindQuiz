@@ -3,14 +3,15 @@
  */
 const jwt = require('jsonwebtoken');
 const config = require('../config');
+const algorithm = 'HS256';
 
 function sign(payload) {
-  return jwt.sign(payload, config.jwtSecret, { expiresIn: config.jwtExpiresIn });
+  return jwt.sign(payload, config.jwtSecret, { algorithm, expiresIn: config.jwtExpiresIn });
 }
 
 function verify(token) {
   try {
-    return jwt.verify(token, config.jwtSecret);
+    return jwt.verify(token, config.jwtSecret, { algorithms: [algorithm] });
   } catch (e) {
     return null;
   }
@@ -23,7 +24,7 @@ function cookieOptions() {
   const isProd = process.env.NODE_ENV === 'production';
   return {
     httpOnly: true,
-    sameSite: isProd ? 'lax' : 'lax',
+    sameSite: 'lax',
     secure: isProd,
     maxAge: 7 * 24 * 60 * 60 * 1000, // 7d
     path: '/',

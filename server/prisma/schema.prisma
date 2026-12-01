@@ -32,8 +32,24 @@ model User {
   invitationsMade  Invitation[] @relation("Inviter")
   invitationsFrom  Invitation[] @relation("Invitee")
   testCompletions  TestCompletion[]
+  mutationReceipts MutationReceipt[]
 
   @@map("users")
+}
+
+// A successful keyed mutation and its receipt commit together.
+model MutationReceipt {
+  actorId     Int      @map("actor_id")
+  action      String
+  requestKey  String   @map("request_key")
+  requestHash String   @map("request_hash")
+  response    String?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  actor User @relation(fields: [actorId], references: [id], onDelete: Cascade)
+
+  @@id([actorId, action, requestKey])
+  @@map("mutation_receipts")
 }
 
 // ========== 积分流水表 ==========

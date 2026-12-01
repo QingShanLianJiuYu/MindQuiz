@@ -18,7 +18,7 @@ async function runOnce() {
       console.log(`[orderCleanup] 已取消 ${result.count} 个超时订单`);
     }
   } catch (err) {
-    console.error('[orderCleanup] 失败:', err.message);
+    console.error('[orderCleanup] 失败:', err.code || err.name);
   }
 }
 

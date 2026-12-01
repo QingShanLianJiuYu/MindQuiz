@@ -95,6 +95,13 @@ P00 退出条件：核心路径运行通过或明确阻塞并批准处理计划�
 
 本轮仅新增审计文档和问题台账，不修改业务代码、数据库、支付规则及生产环境。
 
+## P00-R04–R07 云端接管（2026-12-01）
+接管时远端 `main` 在 `7e929d5`。历史 PR #1 已合并至 `f84bd54`。当时唯一开放的 PR #2 头提交为 `bb96d99`，原分支的三个质量作业已通过。原云端 `work` 工作区另有 10 个未提交文件。独立工作树从 PR #2 头提交建立，核对并继承已有 R05 实现和依赖修复，原工作区仍保留。
+
+当前运行基线使用 Node.js 22、Express 4、Prisma 5.22 和临时 SQLite。前端无需构建，Playwright 1.56.1 使用固定 Chromium 构建，静态站只提供测试所需文件。锁文件经干净安装验证。前后端、数据库和交互实测见 [QA.md](QA.md)，未关闭的发布风险见 [ISSUES.md](ISSUES.md)。
+
+当前按存量架构渐进修复。SQLite 新增操作回执表，仍使用现有订单和积分模型。会话和结果历史继续使用浏览器存储与现有认证接口，用户归属和保留政策等待单独决定。受测资产没有部署至生产；归档与历史资产的私下核验仍待完成。原评审控制台只支持 Moonlight 项目，接管记录保留在仓库。
+
 ## 8. P01-R01 接管记录（2026-12-01）
 
 - 远端 `main` 与工作区起始提交为 `7e929d526633607d5d44b3e834f3cec807f18334`。PR #1 已合并，PR #2 和 #3 开放，两个候选精确头的 GitHub Actions 均成功。#3 包含 #2 的头提交；最新协作规范位于 #3。 [PR #1](https://github.com/QingShanLianJiuYu/MindQuiz/pull/1) [PR #2](https://github.com/QingShanLianJiuYu/MindQuiz/pull/2) [PR #3](https://github.com/QingShanLianJiuYu/MindQuiz/pull/3) [AGENTS.md](https://github.com/QingShanLianJiuYu/MindQuiz/blob/c604da03f130c600776aa9fc9654bfa44d64014f/AGENTS.md)
@@ -108,3 +115,7 @@ P00 退出条件：核心路径运行通过或明确阻塞并批准处理计划�
 主线仍基于 `7e929d5`。PR #1 已合并；PR #2 和 #3 在接管核对时开放，双方精确头的 Actions 成功。已读取 PR #3 的最新协作规范，PR #3 包含 PR #2 的候选提交。候选记录、主线程序验证、样板和生产边界按各自证据维护。 [AGENTS.md](https://github.com/QingShanLianJiuYu/MindQuiz/blob/c604da03f130c600776aa9fc9654bfa44d64014f/AGENTS.md) [主线和样板 QA](QA.md)
 
 研发工作集中于文档和 `prototypes/p01-r02/` 静态样板。五项 P00 P0 继续开放，由发布候选接受对应审查。 [台账](ISSUES.md)
+
+## 10. P02-R01 Gate 0 候选整合（2026-12-01）
+
+从 `07f6b7cac3ae41f5d08c4c9a6eef856d973083cf` 建立 `codex/p02-r01-product`。远端 main 头为 `7e929d526633607d5d44b3e834f3cec807f18334`；PR #2 的 `d1481b3ca0f441bbcf7d4c2797540f518f923b7b` 是 PR #3 头 `c604da03f130c600776aa9fc9654bfa44d64014f` 的祖先，因此候选只整合 #3 一次。PR #3 同时继承生产配置和输出安全、依赖锁、积分与订单事务、设备内历史分区、账户切换保护及 CI。此前研究的两条远端分支与本地完整 SHA 一致；原型、文档和未决选择保留。冲突仅涉及三个记录文档，续存了 P00 历史证据与 P01 风险、设计和缺陷发现。Main 未变更。 [PR #2](https://github.com/QingShanLianJiuYu/MindQuiz/pull/2) [PR #3](https://github.com/QingShanLianJiuYu/MindQuiz/pull/3) [QA](QA.md)
