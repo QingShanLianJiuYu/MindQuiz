@@ -812,7 +812,7 @@
       "depends_on": [
         "MQD-021"
       ],
-      "status": "READY",
+      "status": "RUNNING",
       "acceptance": [
         "另一目录测试和同 slug 旧测试不能写入错误摘要",
         "量表报告不会触发保存或抛异常",
@@ -823,11 +823,15 @@
         "tests/ci/product-storage.test.mjs"
       ],
       "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "evidence": [
+        "docs/evidence/p03-r08/storage/README.md",
+        "docs/evidence/p03-r08/storage/before.tap",
+        "docs/evidence/p03-r08/storage/after.tap"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "隔离复现与定向修复均已运行。等完整候选回归后接入 CI 并复验正常保存路径。"
+      "next": "隔离正反回归完成，已接入 CI，等待正常保存、历史、其它研究和产品流程的冻结全量。"
     }
   ]
 }

@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: rejects a report for another real catalog test before saving it
+ok 1 - rejects a report for another real catalog test before saving it
+  ---
+  duration_ms: 13.821878
+  type: 'test'
+  ...
+# Subtest: rejects a research scale report without a weighted result
+ok 2 - rejects a research scale report without a weighted result
+  ---
+  duration_ms: 0.825104
+  type: 'test'
+  ...
+# Subtest: rejects the legacy definition sharing the same slug
+ok 3 - rejects the legacy definition sharing the same slug
+  ---
+  duration_ms: 24.465354
+  type: 'test'
+  ...
+# Subtest: keeps existing older summaries readable and refuses stale new output
+ok 4 - keeps existing older summaries readable and refuses stale new output
+  ---
+  duration_ms: 5.045158
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 458.153449

@@ -1,9 +1,10 @@
 const draftPrefix = 'mindquiz.p02-r01.draft.';
 const historyKey = 'mindquiz.p02-r01.history';
 const draftLifetime = 24 * 60 * 60 * 1000;
+const versionKeys = ['content', 'scoring', 'report'];
 
 function validVersion(version) {
-  return version && ['content', 'scoring', 'report'].every(key =>
+  return version && versionKeys.every(key =>
     typeof version[key] === 'string' && version[key].length > 0 && version[key].length <= 100,
   );
 }
@@ -83,7 +84,9 @@ export function readCandidateHistory() {
 }
 
 export function saveCandidateReport(test, report) {
-  if (!report.winners.length || !validVersion(report.version)) return false;
+  if (!Array.isArray(report?.winners) || !report.winners.length ||
+      report.testId !== test?.id || !validVersion(report.version) ||
+      !versionKeys.every(key => report.version[key] === test?.versions?.[key])) return false;
   const { records, readable } = readCandidateHistory();
   if (!readable) return false;
   try {
