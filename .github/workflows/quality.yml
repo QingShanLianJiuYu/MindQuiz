@@ -27,7 +27,7 @@ jobs:
           for f in js/*.js; do node --experimental-default-type=module --check "$f" || exit 1; done
           find server -name '*.js' -not -path '*/node_modules/*' -print0 | xargs -0 -r -n 1 node --check
       - name: All registered quiz regression tests
-        run: node --experimental-default-type=module --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs tests/ci/product-storage.test.mjs tests/ci/content-contracts.test.mjs tests/ci/legacy-match-display.test.mjs
+        run: node --experimental-default-type=module --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs tests/ci/product-storage.test.mjs tests/ci/content-contracts.test.mjs tests/ci/legacy-match-display.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs
       - name: Research scale scoring and key contracts
         run: node --experimental-default-type=module --test tests/ci/product-scale.test.mjs
       - name: Research logic scoring and independent answer key

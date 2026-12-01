@@ -140,10 +140,12 @@ import { initAuth, isLoggedIn, getAuthRevision, onAuthChange, setLocalPoints } f
 import { initUserCenter } from './userCenter.js';
 import { initAuthModal } from './authModal.js';
 import { pointsApi, createOperationKey, retryNetwork } from './api.js';
+import { createQuizAttemptLifecycle } from './quizAttemptLifecycle.js';
 import { createQuizModal } from './quizModal.js';
 
 // ===== 全局状态 =====
 const engine = new TestEngine();
+const attemptLifecycle = createQuizAttemptLifecycle();
 const candidateIntroPath = '/candidate/tests/';
 const scaleResearchPath = '/candidate/research/big-five/';
 const careerResearchPath = '/candidate/research/career-interests/';
@@ -172,7 +174,6 @@ let historyNotice = '';
 let currentCategory = 'all';
 let currentSort = 'hot';
 let currentTestData = null;
-let currentAttempt = null;
 
 // ===== DOM 元素引用 =====
 const testCardsGrid = document.getElementById('test-cards-grid');
@@ -233,8 +234,7 @@ function refreshCards() {
 }
 
 function cancelAttempt() {
-  clearTimeout(currentAttempt?.advanceTimer);
-  currentAttempt = null;
+  attemptLifecycle.cancel();
   engine.reset();
 }
 
@@ -243,7 +243,7 @@ function isResearchTest(test) {
 }
 
 function closeModal(force = false, returnToCatalog = true) {
-  if (currentAttempt?.phase === 'answering' && !force) {
+  if (attemptLifecycle.current?.phase === 'answering' && !force) {
     showConfirmDialog();
     return;
   }
@@ -281,7 +281,7 @@ function showConfirmDialog() {
     <div class="confirm-overlay"></div>
     <div class="confirm-box">
       <h3 id="quiz-exit-title">确定要退出吗？</h3>
-      <p>${isResearchTest(currentTestData) ? '退出会清除这次作答，下次需要重新开始。' : currentAttempt?.draftEnabled
+      <p>${isResearchTest(currentTestData) ? '退出会清除这次作答，下次需要重新开始。' : attemptLifecycle.current?.draftEnabled
         ? '已保存的本机进度可以在测试介绍页继续。'
         : '本次答题未保存，下次打开时需要重新开始。'}</p>
       <div class="confirm-actions">
@@ -343,16 +343,15 @@ function openTestIntro(testId, updateRoute = true) {
 }
 
 function startAnswering(draft = null) {
-  if (!currentTestData || ['answering', 'submitting'].includes(currentAttempt?.phase)) return;
+  if (!currentTestData || ['answering', 'submitting'].includes(attemptLifecycle.current?.phase)) return;
   const research = isResearchTest(currentTestData);
-  currentAttempt = {
+  const attempt = attemptLifecycle.start({
     id: createOperationKey(),
     phase: 'answering',
     test: currentTestData,
     authRevision: getAuthRevision(),
-    questionView: 0,
     draftEnabled: !research && Boolean(draft),
-  };
+  });
   if (!product) playSound('success');
   engine.startTest(currentTestData);
   if (product && !research) {
@@ -360,23 +359,22 @@ function startAnswering(draft = null) {
       draft.answers.forEach(({ questionIndex, optionIndex }) => engine.selectAnswer(questionIndex, optionIndex));
       engine.currentIndex = draft.index;
     } else if (!product.storage.clearCandidateDraft(currentTestData)) {
-      currentAttempt.draftNotice = '当前浏览器未允许清除旧草稿。仍可完成本次测试。';
+      attempt.draftNotice = '当前浏览器未允许清除旧草稿。仍可完成本次测试。';
     }
   }
   showCurrentQuestion();
 }
 
 function isCurrentAttempt(attempt) {
-  return attempt && currentAttempt === attempt && currentTestData === attempt.test &&
+  return attemptLifecycle.isCurrent(attempt) && currentTestData === attempt.test &&
     getAuthRevision() === attempt.authRevision && !testModal.classList.contains('hidden') &&
     !testModal.classList.contains('modal-leave');
 }
 
 function showCurrentQuestion(message = '') {
-  const attempt = currentAttempt;
+  const attempt = attemptLifecycle.current;
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
-  clearTimeout(attempt.advanceTimer);
-  attempt.questionView++;
+  attemptLifecycle.invalidateAdvance();
   const selected = engine.getSelectedOption(engine.currentIndex);
   if (product) {
     const research = isResearchTest(attempt.test) ? product.research : null;
@@ -402,7 +400,7 @@ function showCurrentQuestion(message = '') {
 }
 
 function handleOptionSelect(optionIndex) {
-  const attempt = currentAttempt;
+  const attempt = attemptLifecycle.current;
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
   const questionIndex = engine.currentIndex;
   if (product && engine.getSelectedOption(questionIndex) === optionIndex) return;
@@ -427,16 +425,14 @@ function handleOptionSelect(optionIndex) {
   }
   playSound('click');
 
-  const view = attempt.questionView;
-  clearTimeout(attempt.advanceTimer);
-  attempt.advanceTimer = setTimeout(() => {
-    if (!isCurrentAttempt(attempt) || attempt.questionView !== view || engine.currentIndex !== questionIndex) return;
+  attemptLifecycle.scheduleAdvance(attempt, 600, () => {
+    if (!isCurrentAttempt(attempt) || engine.currentIndex !== questionIndex) return;
     advanceQuestion();
-  }, 600);
+  });
 }
 
 function advanceQuestion() {
-  const attempt = currentAttempt;
+  const attempt = attemptLifecycle.current;
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
   if (engine.getSelectedOption(engine.currentIndex) === null) {
     if (product) {
@@ -448,7 +444,7 @@ function advanceQuestion() {
     }
     return;
   }
-  clearTimeout(attempt.advanceTimer);
+  attemptLifecycle.invalidateAdvance();
   if (engine.goNext()) {
     if (product) persistCandidateDraft(attempt);
     else playSound('whoosh');
@@ -459,9 +455,10 @@ function advanceQuestion() {
 }
 
 function goBack() {
-  if (!isCurrentAttempt(currentAttempt) || currentAttempt.phase !== 'answering') return;
+  const attempt = attemptLifecycle.current;
+  if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
   if (engine.goBack({ keepAnswer: Boolean(product) })) {
-    if (product) persistCandidateDraft(currentAttempt);
+    if (product) persistCandidateDraft(attempt);
     showCurrentQuestion();
   }
 }
@@ -482,7 +479,7 @@ function renderFullResult(result, recommended) {
 }
 
 function animateResult(fullReport) {
-  const attempt = currentAttempt;
+  const attempt = attemptLifecycle.current;
   const reportView = modalContent.firstElementChild;
   const stillViewing = () => isCurrentAttempt(attempt) && modalContent.firstElementChild === reportView;
   playSound('celebrate');
@@ -525,9 +522,9 @@ function publishResult(attempt, result, recommended, locked = false) {
 }
 
 async function showResult() {
-  const attempt = currentAttempt;
+  const attempt = attemptLifecycle.current;
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
-  clearTimeout(attempt.advanceTimer);
+  attemptLifecycle.invalidateAdvance();
   const research = isResearchTest(attempt.test);
   const result = research ? scoreResearchAttempt(attempt.test) : engine.calculateResult();
   if (!result) {
@@ -668,7 +665,7 @@ function showDraftNotice(message) {
 }
 
 function setCandidateDraft(enabled) {
-  const attempt = currentAttempt;
+  const attempt = attemptLifecycle.current;
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering' || isResearchTest(attempt.test)) return;
   attempt.draftEnabled = enabled;
   if (enabled) {
@@ -719,7 +716,7 @@ function renderCurrentCandidateShare(attempt, options = {}) {
 }
 
 async function handleCandidateCompleteAction(action, target) {
-  const attempt = currentAttempt;
+  const attempt = attemptLifecycle.current;
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'complete' || !attempt.report) return;
   switch (action) {
     case 'candidate-report-jump': {
@@ -959,7 +956,7 @@ if (modalContent) {
       case 'select-option': {
         const index = target.dataset.optionIndex;
         // A repeated touch may land on an option after the question redraws on a short screen.
-        const allowsRepeatedClick = product && !isResearchTest(currentAttempt?.test);
+        const allowsRepeatedClick = product && !isResearchTest(attemptLifecycle.current?.test);
         if (index !== undefined && /^\d+$/.test(index) && (allowsRepeatedClick || e.detail <= 1)) {
           handleOptionSelect(Number(index));
         }
@@ -1016,8 +1013,9 @@ if (modalContent) {
         break;
 
       case 'generate-share': {
-        const result = currentAttempt?.result;
-        if (result && currentTestData && currentAttempt.phase === 'complete') {
+        const attempt = attemptLifecycle.current;
+        const result = attempt?.result;
+        if (result && currentTestData && attempt.phase === 'complete') {
           const shareArea = document.getElementById('share-card-area');
           if (shareArea) {
             const canvas = generateShareCard(result, currentTestData.name);
@@ -1070,7 +1068,7 @@ if (modalContent) {
       }
 
       case 'unlock-test': {
-        const attempt = currentAttempt;
+        const attempt = attemptLifecycle.current;
         if (attempt?.phase === 'complete' && isCurrentAttempt(attempt)) {
           renderPaywallModal(attempt.test, () => {
             if (!isCurrentAttempt(attempt)) return;
@@ -1326,9 +1324,10 @@ function initKeyboardShortcuts() {
       if (!event.repeat) closeModal();
       return;
     }
-    if (!isCurrentAttempt(currentAttempt) || currentAttempt.phase !== 'answering') return;
-    const optionKeys = isResearchTest(currentAttempt.test)
-      ? researchKeys.slice(0, currentAttempt.test.questions[engine.currentIndex].options.length)
+    const attempt = attemptLifecycle.current;
+    if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
+    const optionKeys = isResearchTest(attempt.test)
+      ? researchKeys.slice(0, attempt.test.questions[engine.currentIndex].options.length)
       : keys;
     if (event.repeat && (event.key === 'Enter' || event.key === ' ' || optionKeys.includes(event.key) ||
         event.key === 'Backspace' || event.key === 'ArrowLeft')) {
