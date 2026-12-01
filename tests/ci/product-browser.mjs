@@ -264,7 +264,7 @@ async function verifyPng(download, filename, previewData) {
   assert.ok(width >= 320 && height >= 320, `PNG dimensions ${width}x${height}`);
   const digest = data => createHash('sha256').update(data).digest('hex');
   assert.equal(digest(bytes), digest(Buffer.from(previewData.split(',')[1], 'base64')), 'download matches preview pixels');
-  if (evidenceDir) await writeFile(join(evidenceDir, filename + '.png'), bytes);
+  if (evidenceDir && filename) await writeFile(join(evidenceDir, filename + '.png'), bytes);
   return { width, height, bytes: bytes.length };
 }
 
@@ -1001,6 +1001,76 @@ async function verifyCoverFailure(browser, site) {
   }
 }
 
+async function verifyShareReentry(page, context, site) {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: site.origin });
+  await page.addInitScript(() => {
+    // Run the real browser operations, then hold delivery to the application.
+    const copy = navigator.clipboard.writeText.bind(navigator.clipboard);
+    const encode = HTMLCanvasElement.prototype.toBlob;
+    const copies = [];
+    const encodes = [];
+    window.candidateShareQueue = { copies, encodes };
+    navigator.clipboard.writeText = text => new Promise((resolve, reject) => {
+      copy(text).then(() => copies.push(resolve), error => copies.push(() => reject(error)));
+    });
+    HTMLCanvasElement.prototype.toBlob = function (callback, ...args) {
+      encode.call(this, blob => encodes.push(() => callback(blob)), ...args);
+    };
+  });
+  const downloads = [];
+  page.on('download', download => downloads.push(download));
+  const id = 'spirit-animal';
+  await openIntro(page, site, id);
+  await action(page, 'start-test').click();
+  await answerQuestions(page, fixtures[id], roleFixtures.owl.answers, 'click');
+  await action(page, 'candidate-share').click();
+  await action(page, 'candidate-share-toggle').check();
+  await cardPreview(page, id, 'role');
+  await action(page, 'candidate-copy-link').click();
+  await page.waitForFunction(() => window.candidateShareQueue.copies.length === 1);
+  await action(page, 'candidate-download').click();
+  await page.waitForFunction(() => window.candidateShareQueue.encodes.length === 1);
+  await action(page, 'candidate-share-back').click();
+  await action(page, 'candidate-share').click();
+  assert.equal(await action(page, 'candidate-share-toggle').isChecked(), false);
+  const currentPreview = await cardPreview(page, id, 'invite');
+  const downloadButton = action(page, 'candidate-download');
+  await downloadButton.click();
+  assert.equal(await downloadButton.isEnabled(), false, 'the new view starts its own download immediately');
+  await page.waitForFunction(() => window.candidateShareQueue.encodes.length === 2);
+  const back = action(page, 'candidate-share-back');
+  await back.focus();
+  await page.evaluate(() => {
+    window.candidateShareQueue.copies[0]();
+    window.candidateShareQueue.encodes[0]();
+  });
+  assert.equal(await downloadButton.isEnabled(), false, 'old completions cannot end the new download');
+  await assertFocused(back);
+  assert.equal(await modal(page).getByText(/已复制测试介绍链接|手动复制测试链接/).count(), 0);
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), site.url + 'tests/' + id);
+  const pending = page.waitForEvent('download');
+  await page.evaluate(() => window.candidateShareQueue.encodes[1]());
+  const png = await verifyPng(await pending, null, currentPreview.png);
+  await modal(page).getByText('图片已交给浏览器下载。').waitFor();
+  assert.equal(downloads.length, 1, 'only the current invite is downloaded');
+
+  await downloadButton.click();
+  await page.waitForFunction(() => window.candidateShareQueue.encodes.length === 3);
+  await action(page, 'candidate-copy-link').click();
+  await page.waitForFunction(() => window.candidateShareQueue.copies.length === 2);
+  await page.evaluate(() => window.candidateShareQueue.copies[1]());
+  await modal(page).getByText('已复制测试介绍链接。').waitFor();
+  assert.equal(await downloadButton.isEnabled(), false, 'copy feedback leaves the current PNG pending');
+  const pendingConcurrent = page.waitForEvent('download');
+  await page.evaluate(() => window.candidateShareQueue.encodes[2]());
+  await verifyPng(await pendingConcurrent, null, currentPreview.png);
+  await modal(page).getByText('图片已交给浏览器下载。').waitFor();
+  assert.equal(await modal(page).getByText('已复制测试介绍链接。').count(), 1);
+  await assertFocused(action(page, 'candidate-copy-link'));
+  assert.equal(downloads.length, 2, 'concurrent copy and download still deliver only one more invite');
+  return { freshInvitePng: png, staleCopyAndDownloadIgnored: true, concurrentFeedbackRetained: true };
+}
+
 const site = await startProductCandidate();
 let browser;
 try {
@@ -1062,6 +1132,8 @@ try {
     page => verifyCardLayouts(page, site)));
   record('missing role portrait scope and PNG', await verifyRoleArtworkFailure(browser, site));
   record('cover asset HTTP failure', await verifyCoverFailure(browser, site));
+  record('share reentry ignores old copy and PNG', await observePage(browser, site, viewports[0],
+    (page, context) => verifyShareReentry(page, context, site)));
 } finally {
   await browser?.close();
   await site.close();

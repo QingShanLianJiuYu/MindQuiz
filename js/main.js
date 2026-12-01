@@ -703,14 +703,6 @@ function renderCurrentCandidateReport(attempt, focusSelector = '') {
   else focusModalHeading();
 }
 
-function renderCurrentCandidateShare(attempt, options = {}) {
-  attempt.screen = 'share';
-  product.view.renderCandidateShare(attempt.test, attempt.report, modalContent, {
-    includeResult: Boolean(attempt.includeResult),
-    ...options,
-  });
-}
-
 async function handleCandidateCompleteAction(action, target) {
   const attempt = attemptLifecycle.current;
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'complete' || !attempt.report) return;
@@ -741,58 +733,8 @@ async function handleCandidateCompleteAction(action, target) {
         refreshHistory();
       }
       break;
-    case 'candidate-share':
-      attempt.includeResult = false;
-      renderCurrentCandidateShare(attempt);
-      focusModalHeading();
-      break;
-    case 'candidate-share-toggle':
-      attempt.includeResult = target.checked;
-      renderCurrentCandidateShare(attempt);
-      modalContent.querySelector('[data-action="candidate-share-toggle"]')?.focus();
-      break;
-    case 'candidate-share-back':
-      renderCurrentCandidateReport(attempt, '[data-action="candidate-share"]');
-      break;
-    case 'candidate-copy-link': {
-      let copied = false;
-      try {
-        await navigator.clipboard.writeText(product.share.candidatePublicUrl(attempt.test.id));
-        copied = true;
-      } catch {
-        // Manual copying remains available in restricted browser contexts.
-      }
-      if (!isCurrentAttempt(attempt) || attempt.screen !== 'share') return;
-      renderCurrentCandidateShare(attempt, {
-        notice: copied ? '已复制测试介绍链接。' : '浏览器无法复制，可复制下面的链接。',
-        manualCopy: !copied,
-      });
-      const focus = copied ? modalContent.querySelector('[data-action="candidate-copy-link"]')
-        : modalContent.querySelector('.mq-copy-field input');
-      focus?.focus();
-      if (!copied) focus?.select();
-      break;
-    }
-    case 'candidate-download': {
-      if (attempt.downloading) return;
-      attempt.downloading = true;
-      const includeResult = attempt.includeResult;
-      const previewCanvas = modalContent.querySelector('.mq-share-preview canvas');
-      const stillSharing = () => isCurrentAttempt(attempt) && attempt.screen === 'share';
-      renderCurrentCandidateShare(attempt, { isDownloading: true });
-      const pendingView = modalContent.firstElementChild;
-      const downloaded = await product.share.downloadCandidateCard(attempt.test, attempt.report, {
-        includeResult,
-        previewCanvas,
-        shouldDownload: () => stillSharing() && modalContent.firstElementChild === pendingView,
-      });
-      attempt.downloading = false;
-      if (!stillSharing() || modalContent.firstElementChild !== pendingView) return;
-      renderCurrentCandidateShare(attempt, { notice: downloaded
-        ? '图片已交给浏览器下载。' : '这次未能生成图片，可以重试或复制测试链接。' });
-      modalContent.querySelector('[data-action="candidate-download"]')?.focus();
-      break;
-    }
+    default:
+      return product.handleShareAction(action, target, attempt);
   }
 }
 
@@ -1491,12 +1433,15 @@ if (decisionChecklistRequested) {
 } else if (candidateRequested) {
   Promise.all([
     import('./productContent.js'), import('./productView.js'),
-    import('./productShare.js'), import('./productStorage.js'),
+    import('./productShareActions.js'), import('./productStorage.js'),
     import('./productRoutes.js'), import('./productHistory.js'),
     loadCandidateResearch(),
-  ]).then(([content, view, share, storage, { createCandidateRoutes }, { mountCandidateHistory }, research]) => {
+  ]).then(([content, view, { createCandidateShareActions }, storage, { createCandidateRoutes }, { mountCandidateHistory }, research]) => {
     product = {
-      content, view, share, storage, research,
+      content, view, storage, research,
+      handleShareAction: createCandidateShareActions(modalContent, {
+        isCurrentAttempt, focusHeading: focusModalHeading, renderReport: renderCurrentCandidateReport,
+      }),
       routes: createCandidateRoutes(candidateIntroPath),
       refreshHistory: mountCandidateHistory(historyContainer, openCandidateHistoryRecord),
     };
