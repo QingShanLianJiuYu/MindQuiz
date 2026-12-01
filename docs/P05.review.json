@@ -159,7 +159,11 @@
       "chromium_forced_color_palettes": 2,
       "webkit_actual_auth": 1,
       "webkit_before_after_timing_checks": 2,
-      "inherited_full": "running",
+      "inherited_full": {
+        "exit": 0,
+        "processes": 22,
+        "evidence": "docs/evidence/mq-v2/admin-navigation/final/final-regression.json"
+      },
       "evidence": [
         "docs/evidence/mq-v2/admin-navigation/focus-onset.json",
         "docs/evidence/mq-v2/admin-navigation/forced-colors-final.json",
@@ -177,7 +181,7 @@
     "local_browser_journeys": 10,
     "legacy_default_files": 19,
     "projected_named_functions_remaining": 25,
-    "inherited_full": "queued",
+    "inherited_full": "running",
     "evidence": [
       "docs/evidence/mq-v2/candidate-report/README.md",
       "docs/evidence/mq-v2/candidate-report/results/webkit-independent.json",

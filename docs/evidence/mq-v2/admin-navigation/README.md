@@ -22,6 +22,8 @@ Chromium 强制颜色初检发现 `400a979` 可见焦点仍在，但已选项离
 
 `400a979` 的完整 22 个进程均通过。`72cb74f` 又分别完成真实合成账号的 WebKit 退出和 Chromium 深浅强制色彩复验。 [400a979 完整进程](../initial-bootstrap/final/final-regression.json) · [72cb74f WebKit](independent-native-final.json) · [72cb74f 强制颜色](forced-colors-final.json)
 
+`72cb74f` 自己的 22 个精确回归进程均退出 0。19 个默认文件与前版字节一致。明确选择管理员的 21 文件中仅 `admin.html` 变化，API 源码字节一致。 [精确全量](final/final-regression.json) · [退出记录](final/final-exits.jsonl) · [校验清单](final/verified-manifest.json) · [管理范围](final/opt-in-admin-diff.json)
+
 复现可创建空目录，将 `400a979` 解包至其中的 `source/`，安装该源码在 `source/server/` 的锁定依赖，再运行下列命令。两个脚本均仅启动短期环回服务，可用 `QA_BROWSER_DIR` 和 `MQ_CHROMIUM_EXECUTABLE` 指定已安装的浏览器工具。 [真实 API 复验脚本](admin-session-browser.mjs) · [失败与按键夹具](admin-nav-browser.mjs)
 
 ```sh

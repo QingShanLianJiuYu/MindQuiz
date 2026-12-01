@@ -1683,7 +1683,7 @@
       "depends_on": [
         "MQD-054"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "窄屏与桌面原生键盘和触控可达",
         "面板只触发一次当前读取并指出选中项",
@@ -1702,12 +1702,13 @@
         "docs/evidence/mq-v2/initial-bootstrap/final/final-regression.json",
         "docs/evidence/mq-v2/admin-navigation/focus-onset.json",
         "docs/evidence/mq-v2/admin-navigation/forced-colors-final.json",
-        "docs/evidence/mq-v2/admin-navigation/independent-native-final.json"
+        "docs/evidence/mq-v2/admin-navigation/independent-native-final.json",
+        "docs/evidence/mq-v2/admin-navigation/final/final-regression.json"
       ],
       "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "400a979 的 22 个继承进程已通过。72cb74f 的两种强制颜色和 WebKit 即时焦点已实测，版本独立精确全量运行中。"
+      "next": "两引擎的最终定向和精确 22 个进程全部通过；真实手机、Safari 与读屏继续保留。"
     },
     {
       "id": "MQD-057",
@@ -1741,7 +1742,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "精确运行源码 16 条 Chromium、独立 WebKit 两条及闭合制品定向通过。组合精确门槛排队。"
+      "next": "精确源码定向及独立制品通过，c3bb1db 的 22 个精确继承进程正在运行。闭合包另尝试由新归档复建。"
     }
   ]
 }
