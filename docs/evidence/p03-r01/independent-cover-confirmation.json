@@ -1,0 +1,74 @@
+{
+  "source": "f3c96660ae5a24c2c020dcde8a72eb62f4ba806f",
+  "browser": "156.0.8078.79",
+  "candidate": "/candidate/",
+  "checkRecords": [
+    {
+      "name": "catalog",
+      "check": "homepage and declined test IDs",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "scope-desktop-01-home.png"
+      },
+      "declined": [],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sameOriginGetRequests": 32
+    },
+    {
+      "name": "cover failure",
+      "check": "failed cover still opens detail and starts genuine test",
+      "id": "meeting-role",
+      "coverRequests": 2,
+      "injectedStatus": 503,
+      "catalogThemedFallback": true,
+      "introArtHidden": true,
+      "firstQuestionUsable": true,
+      "viewport": {
+        "width": 320,
+        "height": 600
+      },
+      "sameOriginGetRequests": 34
+    }
+  ],
+  "outcome": "pass"
+}

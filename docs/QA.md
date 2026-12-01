@@ -372,3 +372,53 @@ node --experimental-default-type=module tests/ci/product-catalog-browser.mjs
 账号初跑使该次整合脚本退出 1。15 秒报价响应观察在答完八题前启动，首轮确切延时未记录。相同提交使用原脚本重跑退出 0。另一次带计时器的诊断复跑退出 0，复测观察用时 10,159 毫秒，实际请求至 200 响应用 30 毫秒。保留首次失败以跟踪此间歇现象。建议将测试观察点靠近实际触发动作，保持余额、授权和订单断言。 [原始超时](evidence/p02-r03/regression/account-browser-first-attempt.log) · [原脚本复跑](evidence/p02-r03/regression/account-browser-rerun-1.log) · [计时观测](evidence/p02-r03/regression/account-browser-timing-events.jsonl) · [汇总及退出码](evidence/p02-r03/integrated-regression.json)
 
 回归于上海时间 20:31 完成。旧账号、后台、账务、题库和存储实现保持沿用，现有质量门新增目录测试。候选主线未作合并。已有草稿 PR 自动审批拦截仍适用，本轮交付独立远端分支和比较链接。 [评审记录](P02-R03.review.json) · [分支比较](https://github.com/QingShanLianJiuYu/MindQuiz/compare/codex/p02-r02-experience...codex/p02-r03-launch-candidate)
+
+## P03-R01 题库扩展与账号观察窗口
+
+2026-12-01（上海时区）。基线 `defc75f` 使用固定源重跑，四项阶段门为 `f47f873`，五项初版功能为 `f3c9666`，启动时序修复后的受测提交为 `6c428ab`。环境使用 Playwright 1.56.1、Chromium 156、Node 22.23.5。候选为环回访客，账户、数据库和订单为独立合成环境。 [提交祖先与回退](BASELINE.md#p03-r01--继承与候选分段)
+
+### 发现、修订和实际边界
+
+| 发现 | 修订及复核 |
+| --- | --- |
+| 旧社交测试把接近选择合成 E/I，部分题目混入酒局与公开发言 | 改用七个社交恢复安排、四种行为方向及对应当天可试做法。单项评分、真实四项目录、桌面和移动主路径通过后，开始团队项 |
+| 旧团队测试带固定项位、权重不对称，以及选项语义和能力表述问题 | 用五种实际情境及五类等分贡献，显示位均衡轮换，按所选行为生成正文。每类都能达到最高，报告提出不同的具体协作动作 |
+| 近分容易被理解成唯一结论 | 封存的独立权重文件和固定输入核对全部最高项与接近项。差 1 的唯一最高打开接近段，真正并列保留全部最高，依据逐条对照实际选择 |
+| 原候选的产品和主题映射绑定在三项，旧账号测试在开始答题前就计入网络等待时间 | 由候选内容注册驱动目录、详情、报告和相关推荐，合并主题与公共卡素材声明。账号响应观察移到末题触发前，不改业务计分、付款和账号逻辑 |
+| 新的社交邀请卡默认字体留下尾字 | 浏览器取证后对中等长度邀请标题做有限缩放。最终社交与团队邀请在小屏均完整显示；长标题仍换行。三项既有卡片尺寸不变 |
+| 新测试怎样匹配现实情境尚无真实受试者结果 | 独立任务只验证流程、信息正确性及观察材料。心理测量效度、真机、Safari、完整读屏、生产性能及长期价值均待验证 |
+
+### 账号专项 A/B
+
+R03 首次失败原件已保留。旧测试在复测答题开始前创建 15 秒响应等待，题目交互占用了响应预算。P03 使用同一冻结基线、合成账户及额外 16 秒的受控停顿，因未触发请求而让旧观察窗口超时。修复仅在测试中把监听移至实际触发的末题点击前。修复后的同样停顿、三次独立进程及额外无计时观察的运行通过，保留 15 秒与原断言。三个子运行的报价等待分别为 1,183、1,228、1,269 毫秒。其外层采集曾返回 1，原因为未观察到，三个子退出码及原日志逐一核对均为 0。最终功能提交另有原样账号调用。这个结果支持修正监听时序，精确 R03 初次超时的系统调度不可确认。 [时间线汇总](evidence/p03-r01/account/account-timing-summary.json) · [旧受控事件](evidence/p03-r01/account/account-old-controlled.jsonl) · [修复受控事件](evidence/p03-r01/account/account-fixed-controlled.jsonl)
+
+### 可复现路径与证据
+
+```sh
+node scripts/serve-product-candidate.mjs 5505
+node --experimental-default-type=module --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs
+MQ_CANDIDATE_PHASE=5 node --experimental-default-type=module tests/ci/product-browser.mjs
+MQ_CANDIDATE_PHASE=5 node --experimental-default-type=module tests/ci/product-catalog-browser.mjs
+```
+
+在对应精确 SHA 运行。四项时在 `f47f873` 使用阶段 4。阶段仅选择测试的独立预期，应用的真实目录取自提交中的明确注册。原有三个样板仍使用原 ID、题目、版本和历史契约。测试覆盖 1440×900、768×1024、390×844、320×780、320×600。样板冷启动用环回地址 `http://127.0.0.1:5505/candidate/`，媒体即使 503 仍可留在目录。当前实例的访问仅环回或获准 SSH 转发。 [截图、实际 PNG 和评分证据](evidence/p03-r01/README.md)
+
+### 390px 直达详情的首加载回归
+
+五项初版 `f3c9666` 的全套浏览器运行在社交恢复并列用例的详情初始化检查处失败。此时视口 390px，文档与 body 的滚动宽度均为 782px。把真实候选样式响应暂时挂起可独立复现。在旧版启动中，样式链接动态加入后详情即渲染。终版从候选 HTML 头部加载布局样式，主模块在样式完成后开启详情。在相同 390×844 模拟触屏条件下，挂起字号与布局样式时文档宽度保持 390px，候选与 Start 控件尚未开启。释放现有样式后读取真实 390px 宽度并点击进入第一题。新增脚本保留原无溢出断言并覆盖该加载时序。旧入口 HTML、计分与历史协议维持原样。 [首次实际失败](evidence/p03-r01/regression/f3-candidate-first-run.log) · [旧版和终版直接对照](evidence/p03-r01/mobile-style-repro-and-fix.json) · [HTTP 顺序](evidence/p03-r01/startup-art-6c428ab.jsonl)
+
+### 受测提交的完成结果
+
+| 检查 | `defc75f` 三项 | `f47f873` 四项 | `6c428ab` 五项 |
+| --- | --- | --- | --- |
+| 单元和内容 | 105/105 | 120/120 | 138/138，33 项内容扩展测试 |
+| 产品候选浏览器 | 37/37 | 49/49 | 63/63，25 条主路径，38 次实际 PNG |
+| 候选目录 | 40/40 | 50/50 | 55/55，五种尺寸各五项逐项进入和返回 |
+| 隔离后端 | 22/22 | 见基线、终版 | 22/22 |
+| 存量游客及核心可靠性 | 30/30 和 11/11 | 见基线、终版 | 30/30 和 11/11 |
+| 本地真实账号、合成管理员 | 均通过 | 账号启动时序独立复验 | 均通过 |
+| 锁定依赖、Prisma、语法及隔离启动器 | 通过 | 候选启动和素材响应通过 | 通过，启动器 4/4 组 |
+
+终版自动化各套件均返回 0，受测代码保存在独立提交。保留四项工作区试跑因跨入并行改动而出现的初始化超时，以及五项初版移动溢出的真实记录。独立五项审阅首轮把详情失败后的图片占位误设为应可见，原记录保留，修正观察条件后 24 项通过；终版受控加载进一步确认实际宽度及触控。 [各阶段日志和退出](evidence/p03-r01/integrated-regression.json) · [独立检查](evidence/p03-r01/independent-user-journeys.json) · [可保存的实际 PNG](evidence/p03-r01/download-manifest.json)
+
+最终候选只注册五项，三项回退使用 `defc75f`。首发内容权利、真实用户研究、正式免费模式、生产数据和收费继续单列。原五项 P0 开放。沿用既有 GitHub 审批边界交付独立分支及比较。 [结构化评审](P03-R01.review.json) · [分支比较](https://github.com/QingShanLianJiuYu/MindQuiz/compare/codex/p02-r03-launch-candidate...codex/p03-r01-content-expansion)

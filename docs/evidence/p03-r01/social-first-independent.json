@@ -1,0 +1,422 @@
+{
+  "source": "Gate 1 working branch snapshot, matching source-digests.sha256; used only four admitted candidates",
+  "browser": "156.0.8078.79",
+  "candidate": "/candidate/",
+  "checkRecords": [
+    {
+      "name": "catalog",
+      "check": "homepage and declined test IDs",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "scope-desktop-01-home.png"
+      },
+      "declined": [
+        {
+          "id": "meeting-role",
+          "status": 200,
+          "noStart": true
+        },
+        {
+          "id": "decision-style",
+          "status": 200,
+          "noStart": true
+        },
+        {
+          "id": "thinking-patterns",
+          "status": 200,
+          "noStart": true
+        },
+        {
+          "id": "life-movie",
+          "status": 200,
+          "noStart": true
+        },
+        {
+          "id": "stress-coping",
+          "status": 200,
+          "noStart": true
+        }
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sameOriginGetRequests": 180
+    },
+    {
+      "name": "ei-person 1440",
+      "check": "complete journey",
+      "testId": "ei-person",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "ei-person-1440-01-home.png"
+      },
+      "detail": {
+        "title": "什么样的社交方式让你恢复精力？",
+        "art": "/assets/p03-r01/social-recovery.webp",
+        "facts": "题目 7 题 时间 约 3 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "先留一点自己的时间",
+        "winners": [
+          "solo"
+        ],
+        "nearest": [
+          "familiar",
+          "open"
+        ],
+        "evidence": [
+          "自己安静待一小会儿，让刚才的声音和话题过去。",
+          "在安静处坐一会儿，把手机放到一边。",
+          "找熟悉的人散一小段路，或互发几条轻松的消息。",
+          "和一位熟悉的人互发几条随意的消息。",
+          "愿意一起坐坐，认识一下，什么时候走由自己决定。",
+          "换到一个有轻松交流的地方，可以听、做或偶尔说两句。"
+        ],
+        "selectedIds": [
+          "SR-01-A",
+          "SR-02-A",
+          "SR-03-A",
+          "SR-04-D",
+          "SR-05-D",
+          "SR-06-A",
+          "SR-07-D"
+        ],
+        "sections": [
+          "今天可以怎么试",
+          "你选过的安排",
+          "放进一个最近的情境",
+          "试过以后可以留意",
+          "什么时候换个安排"
+        ],
+        "actions": [
+          "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。"
+        ],
+        "images": []
+      },
+      "png": {
+        "sha256": "9d5e04fd795a50135ce0b66c53500b1c5f475aac97e9a8b15ecff6d99b416daf",
+        "size": 1048169,
+        "dimensions": [
+          960,
+          985
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 社交恢复，什么样的社交方式让你恢复精力？，回想最近的相处，选一种今天能试的休息安排。",
+        "copiedPath": "/candidate/tests/ei-person"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "ei-person-p03-r01-content-v1",
+          "scoring": "ei-person-p03-r01-scoring-v1",
+          "report": "ei-person-p03-r01-report-v1"
+        },
+        "recommendations": [
+          "spirit-animal",
+          "communication-style",
+          "happiness-source"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sameOriginGetRequests": 64
+    },
+    {
+      "name": "ei-person 390",
+      "check": "complete journey",
+      "testId": "ei-person",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "ei-person-390-01-home.png"
+      },
+      "detail": {
+        "title": "什么样的社交方式让你恢复精力？",
+        "art": "/assets/p03-r01/social-recovery.webp",
+        "facts": "题目 7 题 时间 约 3 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "并列结果",
+        "winners": [
+          "familiar",
+          "solo"
+        ],
+        "nearest": [],
+        "evidence": [
+          "自己安静待一小会儿，让刚才的声音和话题过去。",
+          "找个不用回应别人的地方，把半小时留给自己。",
+          "和熟悉的一两个人一起走一段轻松的路。",
+          "和一位熟悉的人互发几条随意的消息。"
+        ],
+        "selectedIds": [
+          "SR-01-A",
+          "SR-02-C",
+          "SR-03-C",
+          "SR-04-D",
+          "SR-05-C",
+          "SR-06-A",
+          "SR-07-B"
+        ],
+        "sections": [
+          "今天可以怎么试",
+          "你选过的安排",
+          "放进一个最近的情境",
+          "试过以后可以留意",
+          "什么时候换个安排",
+          "今天可以怎么试",
+          "你选过的安排",
+          "放进一个最近的情境",
+          "试过以后可以留意",
+          "什么时候换个安排"
+        ],
+        "actions": [
+          "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。",
+          "今天找一个你想联系的人，问问能否散十分钟的步，或简单互发两条消息。"
+        ],
+        "images": []
+      },
+      "png": {
+        "sha256": "9d5e04fd795a50135ce0b66c53500b1c5f475aac97e9a8b15ecff6d99b416daf",
+        "size": 1048169,
+        "dimensions": [
+          960,
+          985
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 社交恢复，什么样的社交方式让你恢复精力？，回想最近的相处，选一种今天能试的休息安排。",
+        "copiedPath": "/candidate/tests/ei-person"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "ei-person-p03-r01-content-v1",
+          "scoring": "ei-person-p03-r01-scoring-v1",
+          "report": "ei-person-p03-r01-report-v1"
+        },
+        "recommendations": [
+          "spirit-animal",
+          "communication-style",
+          "happiness-source"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sameOriginGetRequests": 93
+    },
+    {
+      "name": "opt-in draft",
+      "check": "mobile draft consent and resume",
+      "testId": "ei-person",
+      "optedIn": true,
+      "clearedWithConsentToggle": true,
+      "fields": [
+        "choices",
+        "contentVersion",
+        "expiresAt",
+        "questionId",
+        "scoringVersion"
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sameOriginGetRequests": 91
+    },
+    {
+      "name": "ei-person ABCADDB",
+      "check": "additional result",
+      "testId": "ei-person",
+      "result": {
+        "heading": "把恢复分成两段",
+        "winners": [
+          "mixed"
+        ],
+        "nearest": [],
+        "evidence": [
+          "先和熟悉的人碰个面，再把剩下的时间留给自己。",
+          "先和大家短暂碰个面，之后留一段安静的时间给自己。"
+        ],
+        "selectedIds": [
+          "SR-01-A",
+          "SR-02-B",
+          "SR-03-C",
+          "SR-04-A",
+          "SR-05-D",
+          "SR-06-D",
+          "SR-07-B"
+        ],
+        "sections": [
+          "今天可以怎么试",
+          "你选过的安排",
+          "放进一个最近的情境",
+          "试过以后可以留意",
+          "什么时候换个安排"
+        ],
+        "actions": [
+          "今天试一个两段式小休息。五分钟自己待着，另留五分钟给轻松的交流，两段顺序由你定。"
+        ],
+        "images": []
+      },
+      "viewport": {
+        "width": 320,
+        "height": 600
+      },
+      "sameOriginGetRequests": 30
+    },
+    {
+      "name": "ei-person DDABDBA",
+      "check": "additional result",
+      "testId": "ei-person",
+      "result": {
+        "heading": "轻松接触一点新鲜感",
+        "winners": [
+          "open"
+        ],
+        "nearest": [],
+        "evidence": [
+          "参加一项随时能离开的轻松活动，和不同的人做一件小事。",
+          "愿意一起坐坐，认识一下，什么时候走由自己决定。"
+        ],
+        "selectedIds": [
+          "SR-01-D",
+          "SR-02-D",
+          "SR-03-A",
+          "SR-04-B",
+          "SR-05-D",
+          "SR-06-B",
+          "SR-07-A"
+        ],
+        "sections": [
+          "今天可以怎么试",
+          "你选过的安排",
+          "放进一个最近的情境",
+          "试过以后可以留意",
+          "什么时候换个安排"
+        ],
+        "actions": [
+          "今天找一处可以随时离开的公共活动或开放交流，给自己十分钟随意听听。"
+        ],
+        "images": []
+      },
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "sameOriginGetRequests": 30
+    }
+  ],
+  "outcome": "pass",
+  "verifiedSourceEquivalence": {
+    "commit": "f47f87308ddd6977a923e55e08cc02299e18b793",
+    "publicFilesCompared": 46,
+    "mismatchedPaths": []
+  }
+}

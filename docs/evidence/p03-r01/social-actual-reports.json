@@ -1,0 +1,633 @@
+{
+  "outcome": "passed",
+  "testId": "ei-person",
+  "environment": "v22.23.5 local source, no real user answers or live services",
+  "workingTreeHead": "f47f87308ddd6977a923e55e08cc02299e18b793",
+  "workingTreeBranch": "codex/p03-r01-content-expansion",
+  "sourceHashes": {
+    "js/productContent.js": "0cb74d5ddac62589ec98b64005471778c3fcc713ce013fb52b9a8457fe07ce1c",
+    "js/tests.js": "97cfec4fa090c70e48c15d1fd329651c14456ff8baf0a370da1ced76940f759a",
+    "tests/ci/product-expansion.test.mjs": "3e985e7d3cd0633e132396b7d9f67a5ad18a42bf279a747a79ddb83652b542f9",
+    "js/productSocialContent.js": "be6caf27f63836cdc331e5cd2ad0b2c424f04c614d6718f8ef33f0ead30a3c7b"
+  },
+  "expectedFixtures": "social-vectors.json",
+  "contentMethod": "每题给所选安排的类别加 1。最高分并列时均展示。只有一个最高分且与下一档相差 1 时，同时提示接近的安排。两段式来自你实际选的先后安排。",
+  "contentLimitations": "结果只解释这些情境里的选择。不同场所、熟悉程度和当天的状态都可能改变安排。结果不用于判断人格类型、社交能力、适应水平或心理健康。",
+  "reportModelCount": 10,
+  "observed": [
+    {
+      "fixtureId": "all solo",
+      "syntheticAnswerVector": "ACBDACD",
+      "scores": {
+        "solo": 7,
+        "familiar": 0,
+        "open": 0,
+        "mixed": 0
+      },
+      "renderedContentModel": {
+        "testId": "ei-person",
+        "version": {
+          "content": "ei-person-p03-r01-content-v1",
+          "scoring": "ei-person-p03-r01-scoring-v1",
+          "report": "ei-person-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "solo",
+            "name": "先留一点自己的时间",
+            "headline": "给自己一段不用回应的时间",
+            "rationale": "安静待一会儿、暂时放下消息或独自安排散场后的时间，会给这种做法加分。",
+            "example": "结束一场多人活动后，可以先自己坐几分钟，等想好再回消息。",
+            "strength": "做过之后，留意让你舒服的是少一点声音，还是能自己决定什么时候再回应。",
+            "limitation": "当天想独处和下次愿意见面可以同时成立。没有安静空间时，只留出两分钟也可以。",
+            "action": "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。",
+            "evidence": [
+              {
+                "questionId": "SR-01",
+                "optionId": "SR-01-A",
+                "text": "自己安静待一小会儿，让刚才的声音和话题过去。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-02",
+                "optionId": "SR-02-C",
+                "text": "找个不用回应别人的地方，把半小时留给自己。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "all familiar",
+      "syntheticAnswerVector": "BADCCAB",
+      "scores": {
+        "familiar": 7,
+        "solo": 0,
+        "open": 0,
+        "mixed": 0
+      },
+      "renderedContentModel": {
+        "testId": "ei-person",
+        "version": {
+          "content": "ei-person-p03-r01-content-v1",
+          "scoring": "ei-person-p03-r01-scoring-v1",
+          "report": "ei-person-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "familiar",
+            "name": "和熟悉的人待一会儿",
+            "headline": "有熟悉的陪伴，话不用说满",
+            "rationale": "选择和熟悉的人短聊、同行或安静相处，会给这种做法加分。",
+            "example": "散场后的路上，可以和一个熟悉的人同行一段，想说话再说。",
+            "strength": "做过之后，留意让你舒服的是有熟人在场、可以沉默，还是那几句轻松的交流。",
+            "limitation": "熟悉的人未必随时有空。对方没空时，可以改天再约，也可以先选一段自己的休息。",
+            "action": "今天找一个你想联系的人，问问能否散十分钟的步，或简单互发两条消息。",
+            "evidence": [
+              {
+                "questionId": "SR-01",
+                "optionId": "SR-01-B",
+                "text": "和一位熟悉的人慢慢聊两句，聊到哪算哪。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-02",
+                "optionId": "SR-02-A",
+                "text": "找熟悉的人散一小段路，或互发几条轻松的消息。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "all open",
+      "syntheticAnswerVector": "CDABDBA",
+      "scores": {
+        "open": 7,
+        "solo": 0,
+        "familiar": 0,
+        "mixed": 0
+      },
+      "renderedContentModel": {
+        "testId": "ei-person",
+        "version": {
+          "content": "ei-person-p03-r01-content-v1",
+          "scoring": "ei-person-p03-r01-scoring-v1",
+          "report": "ei-person-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "open",
+            "name": "轻松接触一点新鲜感",
+            "headline": "换个场景，自由决定参与多少",
+            "rationale": "选择可自由进出的活动、轻松见新面孔或换到有自然交流的地方，会给这种做法加分。",
+            "example": "可以在一场感兴趣的开放活动里听几分钟，有兴趣再接话，想走时就走。",
+            "strength": "做过之后，留意让你舒服的是新话题、周围有人，还是你能自己控制停留的时间。",
+            "limitation": "别把恢复临时变成另一项必须完成的活动。太吵、太累或没兴趣时，可以提前离开。",
+            "action": "今天找一处可以随时离开的公共活动或开放交流，给自己十分钟随意听听。",
+            "evidence": [
+              {
+                "questionId": "SR-01",
+                "optionId": "SR-01-C",
+                "text": "换到一个轻松的公共地方，随意听听或和人打个招呼。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-02",
+                "optionId": "SR-02-D",
+                "text": "参加一项随时能离开的轻松活动，和不同的人做一件小事。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "all intentional mixed",
+      "syntheticAnswerVector": "DBCABDC",
+      "scores": {
+        "mixed": 7,
+        "solo": 0,
+        "familiar": 0,
+        "open": 0
+      },
+      "renderedContentModel": {
+        "testId": "ei-person",
+        "version": {
+          "content": "ei-person-p03-r01-content-v1",
+          "scoring": "ei-person-p03-r01-scoring-v1",
+          "report": "ei-person-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "mixed",
+            "name": "把恢复分成两段",
+            "headline": "在陪伴和独处之间换一次节奏",
+            "rationale": "你选的安排里，先自己缓一下再交流，或先短暂参与再安静独处，都会给这种做法加分。",
+            "example": "散场后先和同行的人说两句，再给自己留一段不赶着回应的时间。顺序也可以反过来试。",
+            "strength": "做过之后，留意哪一段让你更从容，以及在两段之间留多少空档合适。",
+            "limitation": "安排两段的额外负担太大时，可以只试一段。两段式也不要求每次用同一个顺序。",
+            "action": "今天试一个两段式小休息。五分钟自己待着，另留五分钟给轻松的交流，两段顺序由你定。",
+            "evidence": [
+              {
+                "questionId": "SR-01",
+                "optionId": "SR-01-D",
+                "text": "先自己缓几分钟，再找人说两句。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-02",
+                "optionId": "SR-02-B",
+                "text": "先和熟悉的人碰个面，再把剩下的时间留给自己。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "gap two distinct lead",
+      "syntheticAnswerVector": "ACBAAAB",
+      "scores": {
+        "solo": 4,
+        "familiar": 2,
+        "mixed": 1,
+        "open": 0
+      },
+      "renderedContentModel": {
+        "testId": "ei-person",
+        "version": {
+          "content": "ei-person-p03-r01-content-v1",
+          "scoring": "ei-person-p03-r01-scoring-v1",
+          "report": "ei-person-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "solo",
+            "name": "先留一点自己的时间",
+            "headline": "给自己一段不用回应的时间",
+            "rationale": "安静待一会儿、暂时放下消息或独自安排散场后的时间，会给这种做法加分。",
+            "example": "结束一场多人活动后，可以先自己坐几分钟，等想好再回消息。",
+            "strength": "做过之后，留意让你舒服的是少一点声音，还是能自己决定什么时候再回应。",
+            "limitation": "当天想独处和下次愿意见面可以同时成立。没有安静空间时，只留出两分钟也可以。",
+            "action": "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。",
+            "evidence": [
+              {
+                "questionId": "SR-01",
+                "optionId": "SR-01-A",
+                "text": "自己安静待一小会儿，让刚才的声音和话题过去。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-02",
+                "optionId": "SR-02-C",
+                "text": "找个不用回应别人的地方，把半小时留给自己。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "gap one one runner-up",
+      "syntheticAnswerVector": "ACBAADC",
+      "scores": {
+        "solo": 4,
+        "mixed": 3,
+        "familiar": 0,
+        "open": 0
+      },
+      "renderedContentModel": {
+        "testId": "ei-person",
+        "version": {
+          "content": "ei-person-p03-r01-content-v1",
+          "scoring": "ei-person-p03-r01-scoring-v1",
+          "report": "ei-person-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "solo",
+            "name": "先留一点自己的时间",
+            "headline": "给自己一段不用回应的时间",
+            "rationale": "安静待一会儿、暂时放下消息或独自安排散场后的时间，会给这种做法加分。",
+            "example": "结束一场多人活动后，可以先自己坐几分钟，等想好再回消息。",
+            "strength": "做过之后，留意让你舒服的是少一点声音，还是能自己决定什么时候再回应。",
+            "limitation": "当天想独处和下次愿意见面可以同时成立。没有安静空间时，只留出两分钟也可以。",
+            "action": "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。",
+            "evidence": [
+              {
+                "questionId": "SR-01",
+                "optionId": "SR-01-A",
+                "text": "自己安静待一小会儿，让刚才的声音和话题过去。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-02",
+                "optionId": "SR-02-C",
+                "text": "找个不用回应别人的地方，把半小时留给自己。",
+                "weight": 1
+              }
+            ]
+          }
+        ],
+        "near": [
+          {
+            "key": "mixed",
+            "name": "把恢复分成两段",
+            "headline": "在陪伴和独处之间换一次节奏",
+            "rationale": "你选的安排里，先自己缓一下再交流，或先短暂参与再安静独处，都会给这种做法加分。",
+            "example": "散场后先和同行的人说两句，再给自己留一段不赶着回应的时间。顺序也可以反过来试。",
+            "strength": "做过之后，留意哪一段让你更从容，以及在两段之间留多少空档合适。",
+            "limitation": "安排两段的额外负担太大时，可以只试一段。两段式也不要求每次用同一个顺序。",
+            "action": "今天试一个两段式小休息。五分钟自己待着，另留五分钟给轻松的交流，两段顺序由你定。",
+            "evidence": [
+              {
+                "questionId": "SR-04",
+                "optionId": "SR-04-A",
+                "text": "先安静几分钟，再和身边的人轻松聊两句。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-06",
+                "optionId": "SR-06-D",
+                "text": "先去旁听一小段感兴趣的交流，退出后安静待几分钟。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "mixed can lead by one",
+      "syntheticAnswerVector": "ACBABDC",
+      "scores": {
+        "mixed": 4,
+        "solo": 3,
+        "familiar": 0,
+        "open": 0
+      },
+      "renderedContentModel": {
+        "testId": "ei-person",
+        "version": {
+          "content": "ei-person-p03-r01-content-v1",
+          "scoring": "ei-person-p03-r01-scoring-v1",
+          "report": "ei-person-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "mixed",
+            "name": "把恢复分成两段",
+            "headline": "在陪伴和独处之间换一次节奏",
+            "rationale": "你选的安排里，先自己缓一下再交流，或先短暂参与再安静独处，都会给这种做法加分。",
+            "example": "散场后先和同行的人说两句，再给自己留一段不赶着回应的时间。顺序也可以反过来试。",
+            "strength": "做过之后，留意哪一段让你更从容，以及在两段之间留多少空档合适。",
+            "limitation": "安排两段的额外负担太大时，可以只试一段。两段式也不要求每次用同一个顺序。",
+            "action": "今天试一个两段式小休息。五分钟自己待着，另留五分钟给轻松的交流，两段顺序由你定。",
+            "evidence": [
+              {
+                "questionId": "SR-04",
+                "optionId": "SR-04-A",
+                "text": "先安静几分钟，再和身边的人轻松聊两句。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-05",
+                "optionId": "SR-05-B",
+                "text": "先和认识的人聊聊刚才的活动，再各自休息。",
+                "weight": 1
+              }
+            ]
+          }
+        ],
+        "near": [
+          {
+            "key": "solo",
+            "name": "先留一点自己的时间",
+            "headline": "给自己一段不用回应的时间",
+            "rationale": "安静待一会儿、暂时放下消息或独自安排散场后的时间，会给这种做法加分。",
+            "example": "结束一场多人活动后，可以先自己坐几分钟，等想好再回消息。",
+            "strength": "做过之后，留意让你舒服的是少一点声音，还是能自己决定什么时候再回应。",
+            "limitation": "当天想独处和下次愿意见面可以同时成立。没有安静空间时，只留出两分钟也可以。",
+            "action": "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。",
+            "evidence": [
+              {
+                "questionId": "SR-01",
+                "optionId": "SR-01-A",
+                "text": "自己安静待一小会儿，让刚才的声音和话题过去。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-02",
+                "optionId": "SR-02-C",
+                "text": "找个不用回应别人的地方，把半小时留给自己。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "gap one both runner-ups",
+      "syntheticAnswerVector": "AAADCCA",
+      "scores": {
+        "solo": 3,
+        "familiar": 2,
+        "open": 2,
+        "mixed": 0
+      },
+      "renderedContentModel": {
+        "testId": "ei-person",
+        "version": {
+          "content": "ei-person-p03-r01-content-v1",
+          "scoring": "ei-person-p03-r01-scoring-v1",
+          "report": "ei-person-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "solo",
+            "name": "先留一点自己的时间",
+            "headline": "给自己一段不用回应的时间",
+            "rationale": "安静待一会儿、暂时放下消息或独自安排散场后的时间，会给这种做法加分。",
+            "example": "结束一场多人活动后，可以先自己坐几分钟，等想好再回消息。",
+            "strength": "做过之后，留意让你舒服的是少一点声音，还是能自己决定什么时候再回应。",
+            "limitation": "当天想独处和下次愿意见面可以同时成立。没有安静空间时，只留出两分钟也可以。",
+            "action": "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。",
+            "evidence": [
+              {
+                "questionId": "SR-01",
+                "optionId": "SR-01-A",
+                "text": "自己安静待一小会儿，让刚才的声音和话题过去。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-04",
+                "optionId": "SR-04-D",
+                "text": "在安静处坐一会儿，把手机放到一边。",
+                "weight": 1
+              }
+            ]
+          }
+        ],
+        "near": [
+          {
+            "key": "familiar",
+            "name": "和熟悉的人待一会儿",
+            "headline": "有熟悉的陪伴，话不用说满",
+            "rationale": "选择和熟悉的人短聊、同行或安静相处，会给这种做法加分。",
+            "example": "散场后的路上，可以和一个熟悉的人同行一段，想说话再说。",
+            "strength": "做过之后，留意让你舒服的是有熟人在场、可以沉默，还是那几句轻松的交流。",
+            "limitation": "熟悉的人未必随时有空。对方没空时，可以改天再约，也可以先选一段自己的休息。",
+            "action": "今天找一个你想联系的人，问问能否散十分钟的步，或简单互发两条消息。",
+            "evidence": [
+              {
+                "questionId": "SR-02",
+                "optionId": "SR-02-A",
+                "text": "找熟悉的人散一小段路，或互发几条轻松的消息。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-05",
+                "optionId": "SR-05-C",
+                "text": "和熟悉的一两个人一起走一段轻松的路。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "open",
+            "name": "轻松接触一点新鲜感",
+            "headline": "换个场景，自由决定参与多少",
+            "rationale": "选择可自由进出的活动、轻松见新面孔或换到有自然交流的地方，会给这种做法加分。",
+            "example": "可以在一场感兴趣的开放活动里听几分钟，有兴趣再接话，想走时就走。",
+            "strength": "做过之后，留意让你舒服的是新话题、周围有人，还是你能自己控制停留的时间。",
+            "limitation": "别把恢复临时变成另一项必须完成的活动。太吵、太累或没兴趣时，可以提前离开。",
+            "action": "今天找一处可以随时离开的公共活动或开放交流，给自己十分钟随意听听。",
+            "evidence": [
+              {
+                "questionId": "SR-03",
+                "optionId": "SR-03-A",
+                "text": "愿意一起坐坐，认识一下，什么时候走由自己决定。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-07",
+                "optionId": "SR-07-A",
+                "text": "可以接触一点新事或新面孔，待多久自己做主。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "two-way tie",
+      "syntheticAnswerVector": "AADDAAA",
+      "scores": {
+        "solo": 3,
+        "familiar": 3,
+        "open": 1,
+        "mixed": 0
+      },
+      "renderedContentModel": {
+        "testId": "ei-person",
+        "version": {
+          "content": "ei-person-p03-r01-content-v1",
+          "scoring": "ei-person-p03-r01-scoring-v1",
+          "report": "ei-person-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "solo",
+            "name": "先留一点自己的时间",
+            "headline": "给自己一段不用回应的时间",
+            "rationale": "安静待一会儿、暂时放下消息或独自安排散场后的时间，会给这种做法加分。",
+            "example": "结束一场多人活动后，可以先自己坐几分钟，等想好再回消息。",
+            "strength": "做过之后，留意让你舒服的是少一点声音，还是能自己决定什么时候再回应。",
+            "limitation": "当天想独处和下次愿意见面可以同时成立。没有安静空间时，只留出两分钟也可以。",
+            "action": "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。",
+            "evidence": [
+              {
+                "questionId": "SR-01",
+                "optionId": "SR-01-A",
+                "text": "自己安静待一小会儿，让刚才的声音和话题过去。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-04",
+                "optionId": "SR-04-D",
+                "text": "在安静处坐一会儿，把手机放到一边。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "familiar",
+            "name": "和熟悉的人待一会儿",
+            "headline": "有熟悉的陪伴，话不用说满",
+            "rationale": "选择和熟悉的人短聊、同行或安静相处，会给这种做法加分。",
+            "example": "散场后的路上，可以和一个熟悉的人同行一段，想说话再说。",
+            "strength": "做过之后，留意让你舒服的是有熟人在场、可以沉默，还是那几句轻松的交流。",
+            "limitation": "熟悉的人未必随时有空。对方没空时，可以改天再约，也可以先选一段自己的休息。",
+            "action": "今天找一个你想联系的人，问问能否散十分钟的步，或简单互发两条消息。",
+            "evidence": [
+              {
+                "questionId": "SR-02",
+                "optionId": "SR-02-A",
+                "text": "找熟悉的人散一小段路，或互发几条轻松的消息。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-03",
+                "optionId": "SR-03-D",
+                "text": "这次先和熟悉的朋友单独聊一会儿。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "three-way tie",
+      "syntheticAnswerVector": "AAAACCA",
+      "scores": {
+        "solo": 2,
+        "familiar": 2,
+        "open": 2,
+        "mixed": 1
+      },
+      "renderedContentModel": {
+        "testId": "ei-person",
+        "version": {
+          "content": "ei-person-p03-r01-content-v1",
+          "scoring": "ei-person-p03-r01-scoring-v1",
+          "report": "ei-person-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "solo",
+            "name": "先留一点自己的时间",
+            "headline": "给自己一段不用回应的时间",
+            "rationale": "安静待一会儿、暂时放下消息或独自安排散场后的时间，会给这种做法加分。",
+            "example": "结束一场多人活动后，可以先自己坐几分钟，等想好再回消息。",
+            "strength": "做过之后，留意让你舒服的是少一点声音，还是能自己决定什么时候再回应。",
+            "limitation": "当天想独处和下次愿意见面可以同时成立。没有安静空间时，只留出两分钟也可以。",
+            "action": "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。",
+            "evidence": [
+              {
+                "questionId": "SR-01",
+                "optionId": "SR-01-A",
+                "text": "自己安静待一小会儿，让刚才的声音和话题过去。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-06",
+                "optionId": "SR-06-C",
+                "text": "把消息静音，做一件自己能慢慢完成的小事。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "familiar",
+            "name": "和熟悉的人待一会儿",
+            "headline": "有熟悉的陪伴，话不用说满",
+            "rationale": "选择和熟悉的人短聊、同行或安静相处，会给这种做法加分。",
+            "example": "散场后的路上，可以和一个熟悉的人同行一段，想说话再说。",
+            "strength": "做过之后，留意让你舒服的是有熟人在场、可以沉默，还是那几句轻松的交流。",
+            "limitation": "熟悉的人未必随时有空。对方没空时，可以改天再约，也可以先选一段自己的休息。",
+            "action": "今天找一个你想联系的人，问问能否散十分钟的步，或简单互发两条消息。",
+            "evidence": [
+              {
+                "questionId": "SR-02",
+                "optionId": "SR-02-A",
+                "text": "找熟悉的人散一小段路，或互发几条轻松的消息。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-05",
+                "optionId": "SR-05-C",
+                "text": "和熟悉的一两个人一起走一段轻松的路。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "open",
+            "name": "轻松接触一点新鲜感",
+            "headline": "换个场景，自由决定参与多少",
+            "rationale": "选择可自由进出的活动、轻松见新面孔或换到有自然交流的地方，会给这种做法加分。",
+            "example": "可以在一场感兴趣的开放活动里听几分钟，有兴趣再接话，想走时就走。",
+            "strength": "做过之后，留意让你舒服的是新话题、周围有人，还是你能自己控制停留的时间。",
+            "limitation": "别把恢复临时变成另一项必须完成的活动。太吵、太累或没兴趣时，可以提前离开。",
+            "action": "今天找一处可以随时离开的公共活动或开放交流，给自己十分钟随意听听。",
+            "evidence": [
+              {
+                "questionId": "SR-03",
+                "optionId": "SR-03-A",
+                "text": "愿意一起坐坐，认识一下，什么时候走由自己决定。",
+                "weight": 1
+              },
+              {
+                "questionId": "SR-07",
+                "optionId": "SR-07-A",
+                "text": "可以接触一点新事或新面孔，待多久自己做主。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

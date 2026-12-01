@@ -1,0 +1,12 @@
+[
+  {"id":"all solo","answers":"ACBDACD","scores":{"solo":7,"familiar":0,"open":0,"mixed":0},"winners":["solo"],"near":[]},
+  {"id":"all familiar","answers":"BADCCAB","scores":{"solo":0,"familiar":7,"open":0,"mixed":0},"winners":["familiar"],"near":[]},
+  {"id":"all open","answers":"CDABDBA","scores":{"solo":0,"familiar":0,"open":7,"mixed":0},"winners":["open"],"near":[]},
+  {"id":"all intentional mixed","answers":"DBCABDC","scores":{"solo":0,"familiar":0,"open":0,"mixed":7},"winners":["mixed"],"near":[]},
+  {"id":"gap two distinct lead","answers":"ACBAAAB","scores":{"solo":4,"familiar":2,"open":0,"mixed":1},"winners":["solo"],"near":[]},
+  {"id":"gap one one runner-up","answers":"ACBAADC","scores":{"solo":4,"familiar":0,"open":0,"mixed":3},"winners":["solo"],"near":["mixed"]},
+  {"id":"mixed can lead by one","answers":"ACBABDC","scores":{"solo":3,"familiar":0,"open":0,"mixed":4},"winners":["mixed"],"near":["solo"]},
+  {"id":"gap one both runner-ups","answers":"AAADCCA","scores":{"solo":3,"familiar":2,"open":2,"mixed":0},"winners":["solo"],"near":["familiar","open"]},
+  {"id":"two-way tie","answers":"AADDAAA","scores":{"solo":3,"familiar":3,"open":1,"mixed":0},"winners":["solo","familiar"],"near":[]},
+  {"id":"three-way tie","answers":"AAAACCA","scores":{"solo":2,"familiar":2,"open":2,"mixed":1},"winners":["solo","familiar","open"],"near":[]}
+]

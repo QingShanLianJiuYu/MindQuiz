@@ -1,0 +1,1269 @@
+{
+  "source": "defc75f770d2c1ce93d5ddaa080d3d89c172b64c",
+  "browser": "156.0.8078.79",
+  "candidate": "/candidate/",
+  "checkRecords": [
+    {
+      "name": "catalog",
+      "check": "homepage and declined test IDs",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "scope-desktop-01-home.png"
+      },
+      "declined": [
+        {
+          "id": "ei-person",
+          "status": 200,
+          "noStart": true
+        },
+        {
+          "id": "meeting-role",
+          "status": 200,
+          "noStart": true
+        }
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sameOriginGetRequests": 84
+    },
+    {
+      "name": "spirit-animal 1440",
+      "check": "complete journey",
+      "testId": "spirit-animal",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "spirit-animal-1440-01-home.png"
+      },
+      "detail": {
+        "title": "你的灵魂动物是什么？",
+        "art": "/assets/p02-r02/woodland.webp",
+        "facts": "题目 10 题 时间 约 3 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "狮子",
+        "winners": [
+          "lion"
+        ],
+        "evidence": [
+          "提醒附近的同伴，先把散开的人召集起来",
+          "领导者——制定方向，统筹全局"
+        ],
+        "selectedIds": [
+          "A-01-B",
+          "A-02-A",
+          "A-03-A",
+          "A-04-A",
+          "A-05-A",
+          "A-06-A",
+          "A-07-A",
+          "A-08-A",
+          "A-09-A",
+          "A-10-A"
+        ],
+        "sections": [
+          "这次的选择",
+          "在什么情境下有用",
+          "做得顺手的地方",
+          "可能的局限",
+          "带走一个角色动作"
+        ],
+        "actions": [
+          "小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」"
+        ],
+        "images": [
+          {
+            "art": "/assets/p02-r02/lion.webp",
+            "alt": "狮子的原创角色插画",
+            "natural": [
+              780,
+              520
+            ]
+          }
+        ]
+      },
+      "png": {
+        "sha256": "87e0ca8280b56d62f33d325c8ecdd179c94cf10e46651c687b306773dea1684d",
+        "size": 1095235,
+        "dimensions": [
+          960,
+          904
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 趣味故事，你的灵魂动物是什么？，走进十个故事场景，选出你想走的路线。",
+        "copiedPath": "/candidate/tests/spirit-animal"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "spirit-animal-p02-r01-content-v1",
+          "scoring": "p02-r01-weighted-highest-ties-v1",
+          "report": "spirit-animal-p02-r02-report-v1"
+        },
+        "recommendations": [
+          "communication-style",
+          "happiness-source"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sameOriginGetRequests": 61
+    },
+    {
+      "name": "spirit-animal 390",
+      "check": "complete journey",
+      "testId": "spirit-animal",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "spirit-animal-390-01-home.png"
+      },
+      "detail": {
+        "title": "你的灵魂动物是什么？",
+        "art": "/assets/p02-r02/woodland.webp",
+        "facts": "题目 10 题 时间 约 3 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "狮子",
+        "winners": [
+          "lion"
+        ],
+        "evidence": [
+          "提醒附近的同伴，先把散开的人召集起来",
+          "领导者——制定方向，统筹全局"
+        ],
+        "selectedIds": [
+          "A-01-B",
+          "A-02-A",
+          "A-03-A",
+          "A-04-A",
+          "A-05-A",
+          "A-06-A",
+          "A-07-A",
+          "A-08-A",
+          "A-09-A",
+          "A-10-A"
+        ],
+        "sections": [
+          "这次的选择",
+          "在什么情境下有用",
+          "做得顺手的地方",
+          "可能的局限",
+          "带走一个角色动作"
+        ],
+        "actions": [
+          "小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」"
+        ],
+        "images": [
+          {
+            "art": "/assets/p02-r02/lion.webp",
+            "alt": "狮子的原创角色插画",
+            "natural": [
+              780,
+              520
+            ]
+          }
+        ]
+      },
+      "png": {
+        "sha256": "87e0ca8280b56d62f33d325c8ecdd179c94cf10e46651c687b306773dea1684d",
+        "size": 1095235,
+        "dimensions": [
+          960,
+          904
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 趣味故事，你的灵魂动物是什么？，走进十个故事场景，选出你想走的路线。",
+        "copiedPath": "/candidate/tests/spirit-animal"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "spirit-animal-p02-r01-content-v1",
+          "scoring": "p02-r01-weighted-highest-ties-v1",
+          "report": "spirit-animal-p02-r02-report-v1"
+        },
+        "recommendations": [
+          "communication-style",
+          "happiness-source"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sameOriginGetRequests": 88
+    },
+    {
+      "name": "communication-style 390",
+      "check": "complete journey",
+      "testId": "communication-style",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "communication-style-390-01-home.png"
+      },
+      "detail": {
+        "title": "你的沟通风格是什么？",
+        "art": "/assets/p02-r02/conversation.webp",
+        "facts": "题目 6 题 时间 约 2 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "并列结果",
+        "winners": [
+          "amiable",
+          "direct",
+          "expressive"
+        ],
+        "evidence": [
+          "先回建议的方案和预计时间",
+          "当场感谢，并直接说明自己暂时用不上",
+          "说出自己听到后最明显的感受",
+          "说出自己哪里不认同，再用一个例子解释为什么",
+          "先问对方最担心的影响，一起想怎样调整",
+          "先回建议的方案和预计时间"
+        ],
+        "selectedIds": [
+          "C-01-A",
+          "C-02-A",
+          "C-03-A",
+          "C-04-A",
+          "C-05-A",
+          "C-06-B"
+        ],
+        "sections": [
+          "下一次怎么开口",
+          "支持这种开场的选择",
+          "放进一段真实对话",
+          "这样回应能帮上什么忙",
+          "什么时候可以换个说法",
+          "下一次怎么开口",
+          "支持这种开场的选择",
+          "放进一段真实对话",
+          "这样回应能帮上什么忙",
+          "什么时候可以换个说法",
+          "下一次怎么开口",
+          "支持这种开场的选择",
+          "放进一段真实对话",
+          "这样回应能帮上什么忙",
+          "什么时候可以换个说法"
+        ],
+        "actions": [
+          "下次群里需要定分工，可以说「我先整理出一页提纲，今晚发。你最担心哪一步？」",
+          "可以说「我有点担心时间太紧，因为人数还没确认。我们先确认谁能来吗？」",
+          "可以问「现在你想我先听一会儿，还是一起想一个下一步？」"
+        ],
+        "images": []
+      },
+      "png": {
+        "sha256": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+        "size": 977939,
+        "dimensions": [
+          960,
+          904
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 沟通反思，你的沟通风格是什么？，想一想，下次可以怎样开启一段对话。",
+        "copiedPath": "/candidate/tests/communication-style"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "communication-style-p02-r01-content-v1",
+          "scoring": "p02-r01-weighted-highest-ties-v1",
+          "report": "communication-style-p02-r02-report-v1"
+        },
+        "recommendations": [
+          "spirit-animal",
+          "happiness-source"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sameOriginGetRequests": 87
+    },
+    {
+      "name": "communication-style 1440",
+      "check": "complete journey",
+      "testId": "communication-style",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "communication-style-1440-01-home.png"
+      },
+      "detail": {
+        "title": "你的沟通风格是什么？",
+        "art": "/assets/p02-r02/conversation.webp",
+        "facts": "题目 6 题 时间 约 2 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "并列结果",
+        "winners": [
+          "amiable",
+          "direct",
+          "expressive"
+        ],
+        "evidence": [
+          "先回建议的方案和预计时间",
+          "当场感谢，并直接说明自己暂时用不上",
+          "说出自己听到后最明显的感受",
+          "说出自己哪里不认同，再用一个例子解释为什么",
+          "先问对方最担心的影响，一起想怎样调整",
+          "先回建议的方案和预计时间"
+        ],
+        "selectedIds": [
+          "C-01-A",
+          "C-02-A",
+          "C-03-A",
+          "C-04-A",
+          "C-05-A",
+          "C-06-B"
+        ],
+        "sections": [
+          "下一次怎么开口",
+          "支持这种开场的选择",
+          "放进一段真实对话",
+          "这样回应能帮上什么忙",
+          "什么时候可以换个说法",
+          "下一次怎么开口",
+          "支持这种开场的选择",
+          "放进一段真实对话",
+          "这样回应能帮上什么忙",
+          "什么时候可以换个说法",
+          "下一次怎么开口",
+          "支持这种开场的选择",
+          "放进一段真实对话",
+          "这样回应能帮上什么忙",
+          "什么时候可以换个说法"
+        ],
+        "actions": [
+          "下次群里需要定分工，可以说「我先整理出一页提纲，今晚发。你最担心哪一步？」",
+          "可以说「我有点担心时间太紧，因为人数还没确认。我们先确认谁能来吗？」",
+          "可以问「现在你想我先听一会儿，还是一起想一个下一步？」"
+        ],
+        "images": []
+      },
+      "png": {
+        "sha256": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+        "size": 977939,
+        "dimensions": [
+          960,
+          904
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 沟通反思，你的沟通风格是什么？，想一想，下次可以怎样开启一段对话。",
+        "copiedPath": "/candidate/tests/communication-style"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "communication-style-p02-r01-content-v1",
+          "scoring": "p02-r01-weighted-highest-ties-v1",
+          "report": "communication-style-p02-r02-report-v1"
+        },
+        "recommendations": [
+          "spirit-animal",
+          "happiness-source"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sameOriginGetRequests": 60
+    },
+    {
+      "name": "happiness-source 390",
+      "check": "complete journey",
+      "testId": "happiness-source",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "happiness-source-390-01-home.png"
+      },
+      "detail": {
+        "title": "你的幸福感来源于什么？",
+        "art": "/assets/p02-r02/everyday.webp",
+        "facts": "题目 6 题 时间 约 2 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "连接与陪伴",
+        "winners": [
+          "relational"
+        ],
+        "evidence": [
+          "和重要的人共度的温暖时光",
+          "约熟悉的人聊一会儿"
+        ],
+        "selectedIds": [
+          "H-01-A",
+          "H-02-A",
+          "H-03-A",
+          "H-04-A",
+          "H-05-A",
+          "H-06-A"
+        ],
+        "sections": [
+          "回看一个近期片段",
+          "让你留意到这个主题的选择",
+          "给这一周留一个小行动",
+          "做完可以留意什么",
+          "生活变化时怎样理解结果"
+        ],
+        "actions": [
+          "如果想再试一次，这周问候一个你想联系的人，发一句无需及时回复的话。"
+        ],
+        "images": []
+      },
+      "png": {
+        "sha256": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+        "size": 1067688,
+        "dimensions": [
+          960,
+          904
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 生活反思，你的幸福感来源于什么？，回看最近让自己觉得满足的一小段。",
+        "copiedPath": "/candidate/tests/happiness-source"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "happiness-source-p02-r01-content-v1",
+          "scoring": "p02-r01-weighted-highest-ties-v1",
+          "report": "happiness-source-p02-r02-report-v1"
+        },
+        "recommendations": [
+          "spirit-animal",
+          "communication-style"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sameOriginGetRequests": 87
+    },
+    {
+      "name": "happiness-source 1440",
+      "check": "complete journey",
+      "testId": "happiness-source",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "happiness-source-1440-01-home.png"
+      },
+      "detail": {
+        "title": "你的幸福感来源于什么？",
+        "art": "/assets/p02-r02/everyday.webp",
+        "facts": "题目 6 题 时间 约 2 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "连接与陪伴",
+        "winners": [
+          "relational"
+        ],
+        "evidence": [
+          "和重要的人共度的温暖时光",
+          "约熟悉的人聊一会儿"
+        ],
+        "selectedIds": [
+          "H-01-A",
+          "H-02-A",
+          "H-03-A",
+          "H-04-A",
+          "H-05-A",
+          "H-06-A"
+        ],
+        "sections": [
+          "回看一个近期片段",
+          "让你留意到这个主题的选择",
+          "给这一周留一个小行动",
+          "做完可以留意什么",
+          "生活变化时怎样理解结果"
+        ],
+        "actions": [
+          "如果想再试一次，这周问候一个你想联系的人，发一句无需及时回复的话。"
+        ],
+        "images": []
+      },
+      "png": {
+        "sha256": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+        "size": 1067688,
+        "dimensions": [
+          960,
+          904
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 生活反思，你的幸福感来源于什么？，回看最近让自己觉得满足的一小段。",
+        "copiedPath": "/candidate/tests/happiness-source"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "happiness-source-p02-r01-content-v1",
+          "scoring": "p02-r01-weighted-highest-ties-v1",
+          "report": "happiness-source-p02-r02-report-v1"
+        },
+        "recommendations": [
+          "spirit-animal",
+          "communication-style"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sameOriginGetRequests": 60
+    },
+    {
+      "name": "opt-in draft",
+      "check": "mobile draft consent and resume",
+      "testId": "happiness-source",
+      "optedIn": true,
+      "clearedWithConsentToggle": true,
+      "fields": [
+        "choices",
+        "contentVersion",
+        "expiresAt",
+        "questionId",
+        "scoringVersion"
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sameOriginGetRequests": 85
+    },
+    {
+      "name": "roles desktop",
+      "check": "reachable animal roles",
+      "roles": [
+        {
+          "heading": "熊",
+          "winners": [
+            "bear"
+          ],
+          "evidence": [
+            "提醒同伴留出一块安静的地方，等待有人来照看",
+            "找一处可以暂时休息的地方，等天色亮一点"
+          ],
+          "selectedIds": [
+            "A-01-D",
+            "A-02-D",
+            "A-03-D",
+            "A-04-D",
+            "A-05-D",
+            "A-06-D",
+            "A-07-D",
+            "A-08-D",
+            "A-09-D",
+            "A-10-D"
+          ],
+          "sections": [
+            "这次的选择",
+            "在什么情境下有用",
+            "做得顺手的地方",
+            "可能的局限",
+            "带走一个角色动作"
+          ],
+          "actions": [
+            "排满的一天里，选一件可以挪后的事，把腾出的时间留给一顿饭或一小段休息。"
+          ],
+          "images": [
+            {
+              "art": "/assets/p02-r03/bear.webp",
+              "alt": "熊的原创角色插画",
+              "natural": [
+                780,
+                520
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "蝴蝶",
+          "winners": [
+            "butterfly"
+          ],
+          "evidence": [
+            "在人群中穿梭，和不同圈子都聊上几句",
+            "尝试新的配合办法，把不同伙伴的点子凑成新方案"
+          ],
+          "selectedIds": [
+            "A-01-A",
+            "A-02-A",
+            "A-03-A",
+            "A-04-A",
+            "A-05-A",
+            "A-06-A",
+            "A-07-D",
+            "A-08-D",
+            "A-09-B",
+            "A-10-C"
+          ],
+          "sections": [
+            "这次的选择",
+            "在什么情境下有用",
+            "做得顺手的地方",
+            "可能的局限",
+            "带走一个角色动作"
+          ],
+          "actions": [
+            "给一个周末习惯只换一个元素，比如和同一位朋友改去没走过的一段路。"
+          ],
+          "images": [
+            {
+              "art": "/assets/p02-r03/butterfly.webp",
+              "alt": "蝴蝶的原创角色插画",
+              "natural": [
+                780,
+                520
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "鹿",
+          "winners": [
+            "deer"
+          ],
+          "evidence": [
+            "在不打扰它的位置守一会儿，留意它是否有变化",
+            "先安抚受害者的情绪，再想办法"
+          ],
+          "selectedIds": [
+            "A-01-A",
+            "A-02-A",
+            "A-03-A",
+            "A-04-A",
+            "A-05-D",
+            "A-06-D",
+            "A-07-C",
+            "A-08-B",
+            "A-09-C",
+            "A-10-D"
+          ],
+          "sections": [
+            "这次的选择",
+            "在什么情境下有用",
+            "做得顺手的地方",
+            "可能的局限",
+            "带走一个角色动作"
+          ],
+          "actions": [
+            "朋友倾诉到一半停下来时，可以问「你想接着说，还是先歇一会儿？」"
+          ],
+          "images": [
+            {
+              "art": "/assets/p02-r03/deer.webp",
+              "alt": "鹿的原创角色插画",
+              "natural": [
+                780,
+                520
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "海豚",
+          "winners": [
+            "dolphin"
+          ],
+          "evidence": [
+            "征求亲朋好友的意见，综合考虑",
+            "在不打扰它的位置守一会儿，留意它是否有变化"
+          ],
+          "selectedIds": [
+            "A-01-A",
+            "A-02-A",
+            "A-03-A",
+            "A-04-A",
+            "A-05-A",
+            "A-06-A",
+            "A-07-A",
+            "A-08-C",
+            "A-09-C",
+            "A-10-B"
+          ],
+          "sections": [
+            "这次的选择",
+            "在什么情境下有用",
+            "做得顺手的地方",
+            "可能的局限",
+            "带走一个角色动作"
+          ],
+          "actions": [
+            "下次同行意见不一，试着每人问一个最想保留的环节，再选一件大家能一起做的事。"
+          ],
+          "images": [
+            {
+              "art": "/assets/p02-r03/dolphin.webp",
+              "alt": "海豚的原创角色插画",
+              "natural": [
+                780,
+                520
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "鹰",
+          "winners": [
+            "eagle"
+          ],
+          "evidence": [
+            "高山之巅，俯瞰云海与大地",
+            "领导者——制定方向，统筹全局"
+          ],
+          "selectedIds": [
+            "A-01-A",
+            "A-02-A",
+            "A-03-A",
+            "A-04-A",
+            "A-05-A",
+            "A-06-B",
+            "A-07-A",
+            "A-08-B",
+            "A-09-D",
+            "A-10-C"
+          ],
+          "sections": [
+            "这次的选择",
+            "在什么情境下有用",
+            "做得顺手的地方",
+            "可能的局限",
+            "带走一个角色动作"
+          ],
+          "actions": [
+            "给两个待选计划各写一句「一周后我希望看到什么」，再给更贴近的一项写下第一步。"
+          ],
+          "images": [
+            {
+              "art": "/assets/p02-r03/eagle.webp",
+              "alt": "鹰的原创角色插画",
+              "natural": [
+                780,
+                520
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "狐狸",
+          "winners": [
+            "fox"
+          ],
+          "evidence": [
+            "把不同说法和线索整理好，再想一个处理办法",
+            "想把有点冷场的气氛聊开"
+          ],
+          "selectedIds": [
+            "A-01-A",
+            "A-02-A",
+            "A-03-A",
+            "A-04-A",
+            "A-05-D",
+            "A-06-B",
+            "A-07-B",
+            "A-08-B",
+            "A-09-B",
+            "A-10-B"
+          ],
+          "sections": [
+            "这次的选择",
+            "在什么情境下有用",
+            "做得顺手的地方",
+            "可能的局限",
+            "带走一个角色动作"
+          ],
+          "actions": [
+            "下次一个小计划卡住，问一句「除了等回复，我还能找谁确认？」只试一条备选。"
+          ],
+          "images": [
+            {
+              "art": "/assets/p02-r02/fox.webp",
+              "alt": "狐狸的原创角色插画",
+              "natural": [
+                780,
+                520
+              ]
+            }
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sameOriginGetRequests": 174
+    },
+    {
+      "name": "roles phone",
+      "check": "reachable animal roles",
+      "roles": [
+        {
+          "heading": "豹",
+          "winners": [
+            "leopard"
+          ],
+          "evidence": [
+            "执行者——高效完成分配的任务",
+            "决定一个起点，先做一件可以尽快推进的事"
+          ],
+          "selectedIds": [
+            "A-01-A",
+            "A-02-A",
+            "A-03-A",
+            "A-04-A",
+            "A-05-A",
+            "A-06-A",
+            "A-07-C",
+            "A-08-D",
+            "A-09-B",
+            "A-10-C"
+          ],
+          "sections": [
+            "这次的选择",
+            "在什么情境下有用",
+            "做得顺手的地方",
+            "可能的局限",
+            "带走一个角色动作"
+          ],
+          "actions": [
+            "挑一个卡住的小计划，花五分钟做一个可删掉的草稿，然后决定要不要继续。"
+          ],
+          "images": [
+            {
+              "art": "/assets/p02-r03/leopard.webp",
+              "alt": "豹的原创角色插画",
+              "natural": [
+                780,
+                520
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "狮子",
+          "winners": [
+            "lion"
+          ],
+          "evidence": [
+            "提醒附近的同伴，先把散开的人召集起来",
+            "领导者——制定方向，统筹全局"
+          ],
+          "selectedIds": [
+            "A-01-B",
+            "A-02-A",
+            "A-03-A",
+            "A-04-A",
+            "A-05-A",
+            "A-06-A",
+            "A-07-A",
+            "A-08-A",
+            "A-09-A",
+            "A-10-A"
+          ],
+          "sections": [
+            "这次的选择",
+            "在什么情境下有用",
+            "做得顺手的地方",
+            "可能的局限",
+            "带走一个角色动作"
+          ],
+          "actions": [
+            "小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」"
+          ],
+          "images": [
+            {
+              "art": "/assets/p02-r02/lion.webp",
+              "alt": "狮子的原创角色插画",
+              "natural": [
+                780,
+                520
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "猫头鹰",
+          "winners": [
+            "owl"
+          ],
+          "evidence": [
+            "停下来核对地图，找一处能确认位置的地标",
+            "收集大量信息，理性分析利弊后再决定"
+          ],
+          "selectedIds": [
+            "A-01-A",
+            "A-02-A",
+            "A-03-A",
+            "A-04-A",
+            "A-05-A",
+            "A-06-A",
+            "A-07-A",
+            "A-08-A",
+            "A-09-A",
+            "A-10-A"
+          ],
+          "sections": [
+            "这次的选择",
+            "在什么情境下有用",
+            "做得顺手的地方",
+            "可能的局限",
+            "带走一个角色动作"
+          ],
+          "actions": [
+            "回一条有歧义的消息前，试着问「你说的调整，指时间还是分工？」"
+          ],
+          "images": [
+            {
+              "art": "/assets/p02-r02/owl.webp",
+              "alt": "猫头鹰的原创角色插画",
+              "natural": [
+                780,
+                520
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "蛇",
+          "winners": [
+            "snake"
+          ],
+          "evidence": [
+            "读心术——洞悉他人内心的真实想法",
+            "先观察变化，再选一个合适的时机表态"
+          ],
+          "selectedIds": [
+            "A-01-A",
+            "A-02-A",
+            "A-03-A",
+            "A-04-A",
+            "A-05-A",
+            "A-06-A",
+            "A-07-A",
+            "A-08-C",
+            "A-09-D",
+            "A-10-A"
+          ],
+          "sections": [
+            "这次的选择",
+            "在什么情境下有用",
+            "做得顺手的地方",
+            "可能的局限",
+            "带走一个角色动作"
+          ],
+          "actions": [
+            "信息不足又有人催回复时，试说「我还要核对一件事，今晚给你回复」。"
+          ],
+          "images": [
+            {
+              "art": "/assets/p02-r03/snake.webp",
+              "alt": "蛇的原创角色插画",
+              "natural": [
+                780,
+                520
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "龟",
+          "winners": [
+            "turtle"
+          ],
+          "evidence": [
+            "时间暂停——让美好的瞬间永远定格",
+            "收集大量信息，理性分析利弊后再决定"
+          ],
+          "selectedIds": [
+            "A-01-A",
+            "A-02-A",
+            "A-03-A",
+            "A-04-C",
+            "A-05-A",
+            "A-06-A",
+            "A-07-C",
+            "A-08-A",
+            "A-09-D",
+            "A-10-A"
+          ],
+          "sections": [
+            "这次的选择",
+            "在什么情境下有用",
+            "做得顺手的地方",
+            "可能的局限",
+            "带走一个角色动作"
+          ],
+          "actions": [
+            "把一件费力的事切成今天能完成的一段，提前写好「做到哪里就可以停」。"
+          ],
+          "images": [
+            {
+              "art": "/assets/p02-r03/turtle.webp",
+              "alt": "龟的原创角色插画",
+              "natural": [
+                780,
+                520
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "狼",
+          "winners": [
+            "wolf"
+          ],
+          "evidence": [
+            "想把一件约好的事踏实做完",
+            "跟随内心的直觉，相信第一感觉"
+          ],
+          "selectedIds": [
+            "A-01-A",
+            "A-02-A",
+            "A-03-A",
+            "A-04-A",
+            "A-05-A",
+            "A-06-A",
+            "A-07-A",
+            "A-08-B",
+            "A-09-A",
+            "A-10-A"
+          ],
+          "sections": [
+            "这次的选择",
+            "在什么情境下有用",
+            "做得顺手的地方",
+            "可能的局限",
+            "带走一个角色动作"
+          ],
+          "actions": [
+            "下次约朋友出门，试着确认一个大家都能到的时间，并给迟到的人留一个会合点。"
+          ],
+          "images": [
+            {
+              "art": "/assets/p02-r03/wolf.webp",
+              "alt": "狼的原创角色插画",
+              "natural": [
+                780,
+                520
+              ]
+            }
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sameOriginGetRequests": 174
+    }
+  ],
+  "outcome": "pass"
+}

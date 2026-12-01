@@ -1,0 +1,4 @@
+{"label":"listener_scope","local":"127.0.0.1","result":"pass"}
+{"label":"candidate_and_data_boundary","page":"pass","headers":"pass","externalCDN":"absent","identity":"synthetic guest"}
+{"label":"private_commerce_and_http_writes","/admin.html":404,"/recharge.html":404,"/assets/wechat_pay.jpg":404,"/assets/pay.jpg":404,"/docs/QA.md":404,"/server/README.md":404,"/api/orders":404,"/api/points":404,"/api/auth/login":404,"POST /api/user/me":405,"POST /api/orders/create":405,"POST /api/auth/login":405}
+{"label":"production_mode_refused","result":"pass"}

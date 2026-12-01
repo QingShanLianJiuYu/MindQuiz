@@ -1,0 +1,36 @@
+{
+  "allFiveDirectionsScoredOnceInEachSameDisplayedPositionVector": true,
+  "checkedManualFixtures": 12,
+  "combinations": 3125,
+  "nearWidths": {
+    "1": 200,
+    "3": 1200
+  },
+  "range": [
+    0,
+    5
+  ],
+  "reportClasses": {
+    "clear": 705,
+    "near": 1400,
+    "tie": 1020
+  },
+  "sameDisplayedPositionVectors": [
+    "ACEBD",
+    "BDACE",
+    "CEBDA",
+    "DACEB",
+    "EBDAC"
+  ],
+  "tieWidths": {
+    "2": 900,
+    "5": 120
+  },
+  "uniqueLeadingCounts": {
+    "alternatives": 421,
+    "coordination": 421,
+    "framing": 421,
+    "handoff": 421,
+    "verification": 421
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "round": "P03-R01",
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "total_new_webp_bytes": 128508,
+  "images": [
+    {
+      "test_id": "ei-person",
+      "path": "assets/p03-r01/social-recovery.webp",
+      "source_original": "exec-156e27ad-2760-4df6-a6c9-dee399a1dde7.png",
+      "source": "OpenAI ImageGen，从本轮独立编写的场景简报生成，无参考图。人工检视，缩放压缩为 WebP。",
+      "brief": "暖纸上的暮色社区院落，空长椅与门后可自由选择的相处。表现暂停和陪伴两种普通可能。",
+      "width": 780,
+      "height": 520,
+      "bytes": 75322,
+      "sha256": "101fbba261a52c28a67eee642b809543438cc4ce3738282720236c4e4cd701da",
+      "version": "p03-r01-art-v1",
+      "use": "环回候选目录、独立详情和公开邀请 PNG。",
+      "rights": "内部候选允许审阅，发布之前负责人复核生成条款、归属和使用范围。"
+    },
+    {
+      "test_id": "meeting-role",
+      "path": "assets/p03-r01/team-contribution.webp",
+      "source_original": "exec-3a934032-1a1b-42ca-9f1d-af789a83709e.png",
+      "source": "OpenAI ImageGen，从本轮独立编写的场景简报生成，无参考图。人工检视，缩放压缩为 WebP。",
+      "brief": "共用工作桌、空椅、空白计划纸与日光。表现小组任务开始前的普通场所。",
+      "width": 780,
+      "height": 520,
+      "bytes": 53186,
+      "sha256": "edc7e2ea7a54237e9181cac52d4fe42d34b224d0e6c742a20e010a83d6b32435",
+      "version": "p03-r01-art-v1",
+      "use": "环回候选目录、独立详情和公开邀请 PNG。",
+      "rights": "内部候选允许审阅，发布之前负责人复核生成条款、归属和使用范围。"
+    }
+  ],
+  "original_content": [
+    {
+      "test_id": "ei-person",
+      "source_path": "js/productSocialContent.js",
+      "method": "重新定义用户任务后原创问题、选项、行文及行动。旧样本只作争议问题审查与兼容对照。",
+      "version_refs": {
+        "content": "ei-person-p03-r01-content-v1",
+        "scoring": "ei-person-p03-r01-scoring-v1",
+        "report": "ei-person-p03-r01-report-v1"
+      },
+      "source_sha256": "be6caf27f63836cdc331e5cd2ad0b2c424f04c614d6718f8ef33f0ead30a3c7b",
+      "confirmed": "内容设计独立审阅、计分测试与隔离浏览器可用性检查。",
+      "pending": "正式作品归属及发行签收、真实用户理解度、实测用时及长期场景价值。"
+    },
+    {
+      "test_id": "meeting-role",
+      "source_path": "js/productTeamContent.js",
+      "method": "重新定义用户任务后原创问题、选项、行文及行动。旧样本只作争议问题审查与兼容对照。",
+      "version_refs": {
+        "content": "meeting-role-p03-r01-content-v1",
+        "scoring": "meeting-role-p03-r01-scoring-v1",
+        "report": "meeting-role-p03-r01-report-v1"
+      },
+      "source_sha256": "561322a5918738bfcb204dc3834f9d1e936fb88709b409a36b9eb31aecdfb0ae",
+      "confirmed": "内容设计独立审阅、计分测试与隔离浏览器可用性检查。",
+      "pending": "正式作品归属及发行签收、真实用户理解度、实测用时及长期场景价值。"
+    }
+  ]
+}

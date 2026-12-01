@@ -1,0 +1,394 @@
+{
+  "timezone": "Asia/Shanghai",
+  "baseline": {
+    "source": "defc75f770d2c1ce93d5ddaa080d3d89c172b64c",
+    "mode": "defc75f770d2c1ce93d5ddaa080d3d89c172b64c",
+    "node": "v22.23.5",
+    "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "exit_status": {
+      "install": "0",
+      "quiz": "0",
+      "product-content": "0",
+      "admin": "0",
+      "backend": "0",
+      "account": "0",
+      "guest": "0"
+    },
+    "scope": {
+      "guest_backend": "browser harness simulates anonymous GET user identity",
+      "account_backend": "real local Express application, temporary SQLite, synthetic accounts and transactions",
+      "admin_backend": "synthetic API responses"
+    },
+    "units": {
+      "quiz": {
+        "tests": 92,
+        "pass": 92,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "product-content": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "backend": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "guests": {
+      "paths": 30,
+      "desktop_viewport": 15,
+      "mobile_viewport": 15,
+      "unique_ids": 30,
+      "recorded_ids": [
+        "attachment-type",
+        "breakup-recovery",
+        "career-power",
+        "color-personality",
+        "communication-style",
+        "company-fit",
+        "decision-style",
+        "dessert-personality",
+        "ei-person",
+        "emotion-energy",
+        "enneagram-simple",
+        "ghibli-character",
+        "happiness-source",
+        "inner-animal",
+        "inner-child",
+        "learning-style",
+        "life-movie",
+        "love-animal",
+        "love-color",
+        "love-ideal-type",
+        "love-weakness",
+        "mbti-simple",
+        "meeting-role",
+        "mental-age",
+        "past-life",
+        "social-role",
+        "spirit-animal",
+        "stress-coping",
+        "thinking-patterns",
+        "work-animal"
+      ],
+      "required_ids_match": true
+    },
+    "admin": {
+      "pass_observed": true
+    },
+    "account": {
+      "pass_observed": true
+    },
+    "started_at": "2026-12-01T20:54:23+08:00",
+    "finished_at": "2026-12-01T21:01:53+08:00",
+    "timezone": "Asia/Shanghai",
+    "date": "2026-12-01",
+    "reliability": {
+      "tests": 11,
+      "pass": 11,
+      "raw": "reliability.jsonl"
+    },
+    "launcher_isolation": {
+      "groups_passed": 4,
+      "raw": "../isolation-defc75f.jsonl"
+    },
+    "syntax": {
+      "status": "pass",
+      "raw": "syntax.log"
+    }
+  },
+  "before_mobile_startup_fix_inherited_only": {
+    "source": "f3c96660ae5a24c2c020dcde8a72eb62f4ba806f",
+    "mode": "f3c96660ae5a24c2c020dcde8a72eb62f4ba806f",
+    "node": "v22.23.5",
+    "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "exit_status": {
+      "install": "0",
+      "quiz": "0",
+      "product-content": "0",
+      "admin": "0",
+      "backend": "0",
+      "account": "0",
+      "guest": "0"
+    },
+    "scope": {
+      "guest_backend": "browser harness simulates anonymous GET user identity",
+      "account_backend": "real local Express application, temporary SQLite, synthetic accounts and transactions",
+      "admin_backend": "synthetic API responses"
+    },
+    "units": {
+      "quiz": {
+        "tests": 92,
+        "pass": 92,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "product-content": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "backend": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "guests": {
+      "paths": 30,
+      "desktop_viewport": 15,
+      "mobile_viewport": 15,
+      "unique_ids": 30,
+      "recorded_ids": [
+        "attachment-type",
+        "breakup-recovery",
+        "career-power",
+        "color-personality",
+        "communication-style",
+        "company-fit",
+        "decision-style",
+        "dessert-personality",
+        "ei-person",
+        "emotion-energy",
+        "enneagram-simple",
+        "ghibli-character",
+        "happiness-source",
+        "inner-animal",
+        "inner-child",
+        "learning-style",
+        "life-movie",
+        "love-animal",
+        "love-color",
+        "love-ideal-type",
+        "love-weakness",
+        "mbti-simple",
+        "meeting-role",
+        "mental-age",
+        "past-life",
+        "social-role",
+        "spirit-animal",
+        "stress-coping",
+        "thinking-patterns",
+        "work-animal"
+      ],
+      "required_ids_match": true
+    },
+    "admin": {
+      "pass_observed": true
+    },
+    "account": {
+      "pass_observed": true,
+      "corrected_harness_sha256": "66e6b93c56efc5c43a3c42b9b62abec1cf1933517f2044759be3f99e5ef03b5c",
+      "ordinary_invocation": true,
+      "raw": "account-browser.log",
+      "timing_investigation": "../account-timing-summary.json"
+    },
+    "started_at": "2026-12-01T21:06:42+08:00",
+    "finished_at": "2026-12-01T21:14:43+08:00",
+    "timezone": "Asia/Shanghai",
+    "date": "2026-12-01",
+    "reliability": {
+      "tests": 11,
+      "pass": 11,
+      "raw": "reliability.jsonl"
+    },
+    "launcher_isolation": {
+      "groups_passed": 4,
+      "raw": "../isolation-f3c9666.jsonl"
+    },
+    "syntax": {
+      "status": "pass",
+      "raw": "syntax.log"
+    },
+    "workflow_combined_units": {
+      "tests": 138,
+      "pass": 138,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "raw": "all-units.tap"
+    },
+    "new_covers": {
+      "count": 2,
+      "encoded_asset_bytes": 128508,
+      "raw": "../art-f3c9666.jsonl"
+    }
+  },
+  "corrected_final_inherited": {
+    "source": "6c428ab2e61ec5f35486de72b651da45b264a1c2",
+    "mode": "6c428ab2e61ec5f35486de72b651da45b264a1c2",
+    "node": "v22.23.5",
+    "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "exit_status": {
+      "install": "0",
+      "quiz": "0",
+      "product-content": "0",
+      "admin": "0",
+      "backend": "0",
+      "account": "0",
+      "guest": "0"
+    },
+    "scope": {
+      "guest_backend": "browser harness simulates anonymous GET user identity",
+      "account_backend": "real local Express application, temporary SQLite, synthetic accounts and transactions",
+      "admin_backend": "synthetic API responses"
+    },
+    "units": {
+      "quiz": {
+        "tests": 92,
+        "pass": 92,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "product-content": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "backend": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "guests": {
+      "paths": 30,
+      "desktop_viewport": 15,
+      "mobile_viewport": 15,
+      "unique_ids": 30,
+      "recorded_ids": [
+        "attachment-type",
+        "breakup-recovery",
+        "career-power",
+        "color-personality",
+        "communication-style",
+        "company-fit",
+        "decision-style",
+        "dessert-personality",
+        "ei-person",
+        "emotion-energy",
+        "enneagram-simple",
+        "ghibli-character",
+        "happiness-source",
+        "inner-animal",
+        "inner-child",
+        "learning-style",
+        "life-movie",
+        "love-animal",
+        "love-color",
+        "love-ideal-type",
+        "love-weakness",
+        "mbti-simple",
+        "meeting-role",
+        "mental-age",
+        "past-life",
+        "social-role",
+        "spirit-animal",
+        "stress-coping",
+        "thinking-patterns",
+        "work-animal"
+      ],
+      "required_ids_match": true
+    },
+    "admin": {
+      "pass_observed": true
+    },
+    "account": {
+      "pass_observed": true,
+      "corrected_harness_sha256": "66e6b93c56efc5c43a3c42b9b62abec1cf1933517f2044759be3f99e5ef03b5c",
+      "ordinary_invocation": true,
+      "raw": "account-browser.log",
+      "timing_investigation": "../account-timing-summary.json"
+    },
+    "started_at": "2026-12-01T21:18:47+08:00",
+    "finished_at": "2026-12-01T21:26:03+08:00",
+    "timezone": "Asia/Shanghai",
+    "date": "2026-12-01",
+    "reliability": {
+      "tests": 11,
+      "pass": 11,
+      "raw": "reliability.jsonl"
+    },
+    "launcher_isolation": {
+      "groups_passed": 4,
+      "raw": "../isolation-6c428ab.jsonl"
+    },
+    "syntax": {
+      "status": "pass",
+      "raw": "syntax.log"
+    },
+    "workflow_combined_units": {
+      "tests": 138,
+      "pass": 138,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "raw": "all-units.tap"
+    },
+    "launcher_startup_markup": {
+      "direct_intro_routes": [
+        "ei-person",
+        "meeting-role"
+      ],
+      "stylesheet_precedes_application_module": true,
+      "pre_fix_initial_stylesheet_reference": false,
+      "raw": "../startup-art-6c428ab.jsonl"
+    },
+    "new_covers": {
+      "count": 2,
+      "encoded_asset_bytes": 128508,
+      "raw": "../startup-art-6c428ab.jsonl"
+    }
+  },
+  "checked_totals": {
+    "unit": 138,
+    "isolated_backend": 22,
+    "legacy_guests": 30,
+    "legacy_reliability": 11,
+    "candidate_browser": 63,
+    "catalog_browser": 55,
+    "candidate_paths": 25,
+    "actual_downloads": 38
+  },
+  "actual_candidate_checks_per_stage": {
+    "baseline": {
+      "product": 37,
+      "catalog": 40
+    },
+    "four": {
+      "product": 49,
+      "catalog": 50
+    },
+    "final": {
+      "product": 63,
+      "catalog": 55
+    }
+  },
+  "account_observation": "account/account-timing-summary.json",
+  "delayed_stylesheet_before_after": "mobile-style-repro-and-fix.json",
+  "exit_note": "冻结基线、四项、五项终版的已完成运行均按实际退出码记录。五项初版浏览器因移动详情时序失败而中止，初始日志另存。",
+  "preserved_failure_logs": [
+    "regression/f3-candidate-first-run.log",
+    "regression/stage4-warm-shared.log",
+    "independent-first-run.json",
+    "account/p02-r03-original-account-timeout.log"
+  ]
+}

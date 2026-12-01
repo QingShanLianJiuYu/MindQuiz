@@ -1,0 +1,93 @@
+{
+  "baseline_app_revision": "defc75f770d2c1ce93d5ddaa080d3d89c172b64c",
+  "corrected_test_sha256": "66e6b93c56efc5c43a3c42b9b62abec1cf1933517f2044759be3f99e5ef03b5c",
+  "response_watch_deadline_ms": 15000,
+  "original_p02_r03_timeout": "p02-r03-original-account-timeout.log",
+  "original_p02_r03_observation": "p02-r03-original-account-timing-events.jsonl",
+  "controlled": {
+    "old": {
+      "invocation": "account-old-controlled",
+      "exit": 1,
+      "completed_at": "2026-12-01T20:56:59+08:00",
+      "watch_started_ms": 43322,
+      "watch_ms": 15003,
+      "raw": "account-old-controlled.raw.log",
+      "events": "account-old-controlled.jsonl",
+      "watch_error": "TimeoutError",
+      "quote_request_before_expiry": false,
+      "pre_trigger_pause_ms": 16000,
+      "pause_started_ms": 44588,
+      "pause_ended_ms": 60593
+    },
+    "corrected": {
+      "invocation": "account-fixed-controlled",
+      "exit": 0,
+      "completed_at": "2026-12-01T20:58:39+08:00",
+      "watch_started_ms": 78779,
+      "watch_ms": 1367,
+      "raw": "account-fixed-controlled.raw.log",
+      "events": "account-fixed-controlled.jsonl",
+      "quote_http_status": 200,
+      "watch_to_request_ms": 1286,
+      "request_to_response_ms": 80,
+      "pre_trigger_pause_ms": 16000,
+      "pause_started_ms": 53663,
+      "pause_ended_ms": 69664
+    }
+  },
+  "three_independent_account_runs": [
+    {
+      "invocation": "account-fixed-run-1",
+      "exit": 0,
+      "completed_at": "2026-12-01T20:59:12+08:00",
+      "watch_started_ms": 64641,
+      "watch_ms": 1183,
+      "raw": "account-fixed-run-1.raw.log",
+      "events": "account-fixed-run-1.jsonl",
+      "quote_http_status": 200,
+      "watch_to_request_ms": 1144,
+      "request_to_response_ms": 39
+    },
+    {
+      "invocation": "account-fixed-run-2",
+      "exit": 0,
+      "completed_at": "2026-12-01T21:00:07+08:00",
+      "watch_started_ms": 48369,
+      "watch_ms": 1228,
+      "raw": "account-fixed-run-2.raw.log",
+      "events": "account-fixed-run-2.jsonl",
+      "quote_http_status": 200,
+      "watch_to_request_ms": 1187,
+      "request_to_response_ms": 41
+    },
+    {
+      "invocation": "account-fixed-run-3",
+      "exit": 0,
+      "completed_at": "2026-12-01T21:01:03+08:00",
+      "watch_started_ms": 48030,
+      "watch_ms": 1269,
+      "raw": "account-fixed-run-3.raw.log",
+      "events": "account-fixed-run-3.jsonl",
+      "quote_http_status": 200,
+      "watch_to_request_ms": 1218,
+      "request_to_response_ms": 50
+    }
+  ],
+  "changes": "watch before final clickable option, with prior question interactions complete. No timeout change.",
+  "scope": "Each run starts separate Node process, Chromium and fresh temporary SQLite. User identity and orders are synthetic. No production data.",
+  "interpretation": "Controlled test reproduced timer expiration before request; original P02-R03 concurrent run precise delay remains unknown. Three verified passes do not prove intermittency cannot recur.",
+  "collection_wrapper": {
+    "reported_exit": 1,
+    "actual_child_exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "note": "The terminal returned a nonzero status for the collection process despite a zero result and PASS output for every individual invocation. The reason was not observed."
+  },
+  "standalone_corrected_without_timing_listener": {
+    "pass": true,
+    "process_exit": 0,
+    "raw": "account-fixed-standalone.log"
+  }
+}

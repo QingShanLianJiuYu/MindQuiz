@@ -1,0 +1,2078 @@
+{
+  "source": "Five-candidate frozen public files, digests captured before browser run",
+  "browser": "156.0.8078.79",
+  "candidate": "/candidate/",
+  "checkRecords": [
+    {
+      "name": "catalog",
+      "check": "homepage and declined test IDs",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "scope-desktop-01-home.png"
+      },
+      "declined": [
+        {
+          "id": "decision-style",
+          "status": 200,
+          "noStart": true
+        },
+        {
+          "id": "thinking-patterns",
+          "status": 200,
+          "noStart": true
+        },
+        {
+          "id": "life-movie",
+          "status": 200,
+          "noStart": true
+        },
+        {
+          "id": "stress-coping",
+          "status": 200,
+          "noStart": true
+        }
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sameOriginGetRequests": 160
+    },
+    {
+      "name": "meeting-role 1440",
+      "check": "complete journey",
+      "testId": "meeting-role",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "meeting-role-1440-01-home.png"
+      },
+      "detail": {
+        "title": "团队协作时，你愿意先做什么？",
+        "art": "/assets/p03-r01/team-contribution.webp",
+        "facts": "题目 5 题 时间 约 2 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "协调需求",
+        "winners": [
+          "coordination"
+        ],
+        "nearest": [
+          "alternatives",
+          "framing",
+          "verification"
+        ],
+        "evidence": [
+          "问参与筹备的人各自能腾出哪段时间。",
+          "记下带新手和布置场地的人各自顾虑什么。",
+          "写一条这份清单怎样算够用的判断标准。",
+          "为仍可调整的一段准备两种呈现方式。",
+          "找原始通知，核对准备写进去的时间和地点。"
+        ],
+        "selectedIds": [
+          "T-01-D",
+          "T-02-D",
+          "T-03-C",
+          "T-04-B",
+          "T-05-A"
+        ],
+        "observedOrder": [
+          "ABCDE",
+          "CDEAB",
+          "EABCD",
+          "BCDEA",
+          "DEABC"
+        ],
+        "sections": [
+          "这次你选择的贡献",
+          "下次可以实际做什么",
+          "什么时候用得上",
+          "怎样知道这个动作有用",
+          "什么时候先换一步"
+        ],
+        "actions": [
+          "问一位受影响的成员「现在还等谁确认哪件事？」记下需求、对接人和当前状态。"
+        ],
+        "images": []
+      },
+      "png": {
+        "sha256": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+        "size": 895019,
+        "dimensions": [
+          960,
+          903
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 团队协作，团队协作时，你愿意先做什么？，从五个协作情境里，挑一个下次能试的小动作。",
+        "copiedPath": "/candidate/tests/meeting-role"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "meeting-role-p03-r01-content-v1",
+          "scoring": "meeting-role-p03-r01-scoring-v1",
+          "report": "meeting-role-p03-r01-report-v1"
+        },
+        "recommendations": [
+          "spirit-animal",
+          "communication-style",
+          "happiness-source",
+          "ei-person"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sameOriginGetRequests": 68
+    },
+    {
+      "name": "meeting-role 390",
+      "check": "complete journey",
+      "testId": "meeting-role",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "meeting-role-390-01-home.png"
+      },
+      "detail": {
+        "title": "团队协作时，你愿意先做什么？",
+        "art": "/assets/p03-r01/team-contribution.webp",
+        "facts": "题目 5 题 时间 约 2 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "并列结果",
+        "winners": [
+          "alternatives",
+          "coordination",
+          "framing",
+          "handoff",
+          "verification"
+        ],
+        "nearest": [],
+        "evidence": [
+          "写一句这次碰头需要定下的问题。",
+          "写下第三种可比较的做法，比如示范一个步骤，再让大家试这个步骤。",
+          "找原始通知，核对准备写进去的时间和地点。",
+          "记下大家还在等哪一份材料，以及需要谁先提供。",
+          "和接手的人约好清单交到哪里、什么时候确认收到。"
+        ],
+        "selectedIds": [
+          "T-01-A",
+          "T-02-B",
+          "T-03-C",
+          "T-04-D",
+          "T-05-E"
+        ],
+        "observedOrder": [
+          "ABCDE",
+          "CDEAB",
+          "EABCD",
+          "BCDEA",
+          "DEABC"
+        ],
+        "sections": [
+          "这次你选择的贡献",
+          "下次可以实际做什么",
+          "什么时候用得上",
+          "怎样知道这个动作有用",
+          "什么时候先换一步",
+          "这次你选择的贡献",
+          "下次可以实际做什么",
+          "什么时候用得上",
+          "怎样知道这个动作有用",
+          "什么时候先换一步",
+          "这次你选择的贡献",
+          "下次可以实际做什么",
+          "什么时候用得上",
+          "怎样知道这个动作有用",
+          "什么时候先换一步",
+          "这次你选择的贡献",
+          "下次可以实际做什么",
+          "什么时候用得上",
+          "怎样知道这个动作有用",
+          "什么时候先换一步",
+          "这次你选择的贡献",
+          "下次可以实际做什么",
+          "什么时候用得上",
+          "怎样知道这个动作有用",
+          "什么时候先换一步"
+        ],
+        "actions": [
+          "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。",
+          "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。",
+          "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。",
+          "问一位受影响的成员「现在还等谁确认哪件事？」记下需求、对接人和当前状态。",
+          "把一项已经同意的事项记成「交付内容｜谁接收｜何时确认收到」，请接收方看一眼。"
+        ],
+        "images": []
+      },
+      "png": {
+        "sha256": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+        "size": 895019,
+        "dimensions": [
+          960,
+          903
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 团队协作，团队协作时，你愿意先做什么？，从五个协作情境里，挑一个下次能试的小动作。",
+        "copiedPath": "/candidate/tests/meeting-role"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "meeting-role-p03-r01-content-v1",
+          "scoring": "meeting-role-p03-r01-scoring-v1",
+          "report": "meeting-role-p03-r01-report-v1"
+        },
+        "recommendations": [
+          "spirit-animal",
+          "communication-style",
+          "happiness-source",
+          "ei-person"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sameOriginGetRequests": 99
+    },
+    {
+      "name": "ei-person 1440",
+      "check": "complete journey",
+      "testId": "ei-person",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "ei-person-1440-01-home.png"
+      },
+      "detail": {
+        "title": "什么样的社交方式让你恢复精力？",
+        "art": "/assets/p03-r01/social-recovery.webp",
+        "facts": "题目 7 题 时间 约 3 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "先留一点自己的时间",
+        "winners": [
+          "solo"
+        ],
+        "nearest": [
+          "familiar",
+          "open"
+        ],
+        "evidence": [
+          "自己安静待一小会儿，让刚才的声音和话题过去。",
+          "在安静处坐一会儿，把手机放到一边。",
+          "找熟悉的人散一小段路，或互发几条轻松的消息。",
+          "和一位熟悉的人互发几条随意的消息。",
+          "愿意一起坐坐，认识一下，什么时候走由自己决定。",
+          "换到一个有轻松交流的地方，可以听、做或偶尔说两句。"
+        ],
+        "selectedIds": [
+          "SR-01-A",
+          "SR-02-A",
+          "SR-03-A",
+          "SR-04-D",
+          "SR-05-D",
+          "SR-06-A",
+          "SR-07-D"
+        ],
+        "observedOrder": [
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD"
+        ],
+        "sections": [
+          "今天可以怎么试",
+          "你选过的安排",
+          "放进一个最近的情境",
+          "试过以后可以留意",
+          "什么时候换个安排"
+        ],
+        "actions": [
+          "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。"
+        ],
+        "images": []
+      },
+      "png": {
+        "sha256": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+        "size": 1043881,
+        "dimensions": [
+          960,
+          899
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 社交恢复，什么样的社交方式让你恢复精力？，回想最近的相处，选一种今天能试的休息安排。",
+        "copiedPath": "/candidate/tests/ei-person"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "ei-person-p03-r01-content-v1",
+          "scoring": "ei-person-p03-r01-scoring-v1",
+          "report": "ei-person-p03-r01-report-v1"
+        },
+        "recommendations": [
+          "spirit-animal",
+          "communication-style",
+          "happiness-source",
+          "meeting-role"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sameOriginGetRequests": 68
+    },
+    {
+      "name": "ei-person 390",
+      "check": "complete journey",
+      "testId": "ei-person",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "ei-person-390-01-home.png"
+      },
+      "detail": {
+        "title": "什么样的社交方式让你恢复精力？",
+        "art": "/assets/p03-r01/social-recovery.webp",
+        "facts": "题目 7 题 时间 约 3 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "并列结果",
+        "winners": [
+          "familiar",
+          "solo"
+        ],
+        "nearest": [],
+        "evidence": [
+          "自己安静待一小会儿，让刚才的声音和话题过去。",
+          "找个不用回应别人的地方，把半小时留给自己。",
+          "和熟悉的一两个人一起走一段轻松的路。",
+          "和一位熟悉的人互发几条随意的消息。"
+        ],
+        "selectedIds": [
+          "SR-01-A",
+          "SR-02-C",
+          "SR-03-C",
+          "SR-04-D",
+          "SR-05-C",
+          "SR-06-A",
+          "SR-07-B"
+        ],
+        "observedOrder": [
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD"
+        ],
+        "sections": [
+          "今天可以怎么试",
+          "你选过的安排",
+          "放进一个最近的情境",
+          "试过以后可以留意",
+          "什么时候换个安排",
+          "今天可以怎么试",
+          "你选过的安排",
+          "放进一个最近的情境",
+          "试过以后可以留意",
+          "什么时候换个安排"
+        ],
+        "actions": [
+          "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。",
+          "今天找一个你想联系的人，问问能否散十分钟的步，或简单互发两条消息。"
+        ],
+        "images": []
+      },
+      "png": {
+        "sha256": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+        "size": 1043881,
+        "dimensions": [
+          960,
+          899
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 社交恢复，什么样的社交方式让你恢复精力？，回想最近的相处，选一种今天能试的休息安排。",
+        "copiedPath": "/candidate/tests/ei-person"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "ei-person-p03-r01-content-v1",
+          "scoring": "ei-person-p03-r01-scoring-v1",
+          "report": "ei-person-p03-r01-report-v1"
+        },
+        "recommendations": [
+          "spirit-animal",
+          "communication-style",
+          "happiness-source",
+          "meeting-role"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sameOriginGetRequests": 99
+    },
+    {
+      "name": "spirit-animal 1440",
+      "check": "complete journey",
+      "testId": "spirit-animal",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "spirit-animal-1440-01-home.png"
+      },
+      "detail": {
+        "title": "你的灵魂动物是什么？",
+        "art": "/assets/p02-r02/woodland.webp",
+        "facts": "题目 10 题 时间 约 3 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "狮子",
+        "winners": [
+          "lion"
+        ],
+        "nearest": [],
+        "evidence": [
+          "提醒附近的同伴，先把散开的人召集起来",
+          "领导者——制定方向，统筹全局"
+        ],
+        "selectedIds": [
+          "A-01-B",
+          "A-02-A",
+          "A-03-A",
+          "A-04-A",
+          "A-05-A",
+          "A-06-A",
+          "A-07-A",
+          "A-08-A",
+          "A-09-A",
+          "A-10-A"
+        ],
+        "observedOrder": [
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD"
+        ],
+        "sections": [
+          "这次的选择",
+          "在什么情境下有用",
+          "做得顺手的地方",
+          "可能的局限",
+          "带走一个角色动作"
+        ],
+        "actions": [
+          "小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」"
+        ],
+        "images": [
+          {
+            "art": "/assets/p02-r02/lion.webp",
+            "alt": "狮子的原创角色插画",
+            "natural": [
+              780,
+              520
+            ]
+          }
+        ]
+      },
+      "png": {
+        "sha256": "87e0ca8280b56d62f33d325c8ecdd179c94cf10e46651c687b306773dea1684d",
+        "size": 1095235,
+        "dimensions": [
+          960,
+          904
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 趣味故事，你的灵魂动物是什么？，走进十个故事场景，选出你想走的路线。",
+        "copiedPath": "/candidate/tests/spirit-animal"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "spirit-animal-p02-r01-content-v1",
+          "scoring": "p02-r01-weighted-highest-ties-v1",
+          "report": "spirit-animal-p02-r02-report-v1"
+        },
+        "recommendations": [
+          "communication-style",
+          "happiness-source",
+          "ei-person",
+          "meeting-role"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sameOriginGetRequests": 69
+    },
+    {
+      "name": "spirit-animal 390",
+      "check": "complete journey",
+      "testId": "spirit-animal",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "spirit-animal-390-01-home.png"
+      },
+      "detail": {
+        "title": "你的灵魂动物是什么？",
+        "art": "/assets/p02-r02/woodland.webp",
+        "facts": "题目 10 题 时间 约 3 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "狮子",
+        "winners": [
+          "lion"
+        ],
+        "nearest": [],
+        "evidence": [
+          "提醒附近的同伴，先把散开的人召集起来",
+          "领导者——制定方向，统筹全局"
+        ],
+        "selectedIds": [
+          "A-01-B",
+          "A-02-A",
+          "A-03-A",
+          "A-04-A",
+          "A-05-A",
+          "A-06-A",
+          "A-07-A",
+          "A-08-A",
+          "A-09-A",
+          "A-10-A"
+        ],
+        "observedOrder": [
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD"
+        ],
+        "sections": [
+          "这次的选择",
+          "在什么情境下有用",
+          "做得顺手的地方",
+          "可能的局限",
+          "带走一个角色动作"
+        ],
+        "actions": [
+          "小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」"
+        ],
+        "images": [
+          {
+            "art": "/assets/p02-r02/lion.webp",
+            "alt": "狮子的原创角色插画",
+            "natural": [
+              780,
+              520
+            ]
+          }
+        ]
+      },
+      "png": {
+        "sha256": "87e0ca8280b56d62f33d325c8ecdd179c94cf10e46651c687b306773dea1684d",
+        "size": 1095235,
+        "dimensions": [
+          960,
+          904
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 趣味故事，你的灵魂动物是什么？，走进十个故事场景，选出你想走的路线。",
+        "copiedPath": "/candidate/tests/spirit-animal"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "spirit-animal-p02-r01-content-v1",
+          "scoring": "p02-r01-weighted-highest-ties-v1",
+          "report": "spirit-animal-p02-r02-report-v1"
+        },
+        "recommendations": [
+          "communication-style",
+          "happiness-source",
+          "ei-person",
+          "meeting-role"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sameOriginGetRequests": 100
+    },
+    {
+      "name": "communication-style 390",
+      "check": "complete journey",
+      "testId": "communication-style",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "communication-style-390-01-home.png"
+      },
+      "detail": {
+        "title": "你的沟通风格是什么？",
+        "art": "/assets/p02-r02/conversation.webp",
+        "facts": "题目 6 题 时间 约 2 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "并列结果",
+        "winners": [
+          "amiable",
+          "direct",
+          "expressive"
+        ],
+        "nearest": [],
+        "evidence": [
+          "先回建议的方案和预计时间",
+          "当场感谢，并直接说明自己暂时用不上",
+          "说出自己听到后最明显的感受",
+          "说出自己哪里不认同，再用一个例子解释为什么",
+          "先问对方最担心的影响，一起想怎样调整",
+          "先回建议的方案和预计时间"
+        ],
+        "selectedIds": [
+          "C-01-A",
+          "C-02-A",
+          "C-03-A",
+          "C-04-A",
+          "C-05-A",
+          "C-06-B"
+        ],
+        "observedOrder": [
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD"
+        ],
+        "sections": [
+          "下一次怎么开口",
+          "支持这种开场的选择",
+          "放进一段真实对话",
+          "这样回应能帮上什么忙",
+          "什么时候可以换个说法",
+          "下一次怎么开口",
+          "支持这种开场的选择",
+          "放进一段真实对话",
+          "这样回应能帮上什么忙",
+          "什么时候可以换个说法",
+          "下一次怎么开口",
+          "支持这种开场的选择",
+          "放进一段真实对话",
+          "这样回应能帮上什么忙",
+          "什么时候可以换个说法"
+        ],
+        "actions": [
+          "下次群里需要定分工，可以说「我先整理出一页提纲，今晚发。你最担心哪一步？」",
+          "可以说「我有点担心时间太紧，因为人数还没确认。我们先确认谁能来吗？」",
+          "可以问「现在你想我先听一会儿，还是一起想一个下一步？」"
+        ],
+        "images": []
+      },
+      "png": {
+        "sha256": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+        "size": 977939,
+        "dimensions": [
+          960,
+          904
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 沟通反思，你的沟通风格是什么？，想一想，下次可以怎样开启一段对话。",
+        "copiedPath": "/candidate/tests/communication-style"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "communication-style-p02-r01-content-v1",
+          "scoring": "p02-r01-weighted-highest-ties-v1",
+          "report": "communication-style-p02-r02-report-v1"
+        },
+        "recommendations": [
+          "spirit-animal",
+          "happiness-source",
+          "ei-person",
+          "meeting-role"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sameOriginGetRequests": 99
+    },
+    {
+      "name": "communication-style 1440",
+      "check": "complete journey",
+      "testId": "communication-style",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "communication-style-1440-01-home.png"
+      },
+      "detail": {
+        "title": "你的沟通风格是什么？",
+        "art": "/assets/p02-r02/conversation.webp",
+        "facts": "题目 6 题 时间 约 2 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "并列结果",
+        "winners": [
+          "amiable",
+          "direct",
+          "expressive"
+        ],
+        "nearest": [],
+        "evidence": [
+          "先回建议的方案和预计时间",
+          "当场感谢，并直接说明自己暂时用不上",
+          "说出自己听到后最明显的感受",
+          "说出自己哪里不认同，再用一个例子解释为什么",
+          "先问对方最担心的影响，一起想怎样调整",
+          "先回建议的方案和预计时间"
+        ],
+        "selectedIds": [
+          "C-01-A",
+          "C-02-A",
+          "C-03-A",
+          "C-04-A",
+          "C-05-A",
+          "C-06-B"
+        ],
+        "observedOrder": [
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD"
+        ],
+        "sections": [
+          "下一次怎么开口",
+          "支持这种开场的选择",
+          "放进一段真实对话",
+          "这样回应能帮上什么忙",
+          "什么时候可以换个说法",
+          "下一次怎么开口",
+          "支持这种开场的选择",
+          "放进一段真实对话",
+          "这样回应能帮上什么忙",
+          "什么时候可以换个说法",
+          "下一次怎么开口",
+          "支持这种开场的选择",
+          "放进一段真实对话",
+          "这样回应能帮上什么忙",
+          "什么时候可以换个说法"
+        ],
+        "actions": [
+          "下次群里需要定分工，可以说「我先整理出一页提纲，今晚发。你最担心哪一步？」",
+          "可以说「我有点担心时间太紧，因为人数还没确认。我们先确认谁能来吗？」",
+          "可以问「现在你想我先听一会儿，还是一起想一个下一步？」"
+        ],
+        "images": []
+      },
+      "png": {
+        "sha256": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+        "size": 977939,
+        "dimensions": [
+          960,
+          904
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 沟通反思，你的沟通风格是什么？，想一想，下次可以怎样开启一段对话。",
+        "copiedPath": "/candidate/tests/communication-style"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "communication-style-p02-r01-content-v1",
+          "scoring": "p02-r01-weighted-highest-ties-v1",
+          "report": "communication-style-p02-r02-report-v1"
+        },
+        "recommendations": [
+          "spirit-animal",
+          "happiness-source",
+          "ei-person",
+          "meeting-role"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sameOriginGetRequests": 68
+    },
+    {
+      "name": "happiness-source 1440",
+      "check": "complete journey",
+      "testId": "happiness-source",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "happiness-source-1440-01-home.png"
+      },
+      "detail": {
+        "title": "你的幸福感来源于什么？",
+        "art": "/assets/p02-r02/everyday.webp",
+        "facts": "题目 6 题 时间 约 2 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "连接与陪伴",
+        "winners": [
+          "relational"
+        ],
+        "nearest": [],
+        "evidence": [
+          "和重要的人共度的温暖时光",
+          "约熟悉的人聊一会儿"
+        ],
+        "selectedIds": [
+          "H-01-A",
+          "H-02-A",
+          "H-03-A",
+          "H-04-A",
+          "H-05-A",
+          "H-06-A"
+        ],
+        "observedOrder": [
+          "CADB",
+          "DBAC",
+          "BDCA",
+          "ACBD",
+          "DCBA",
+          "BACD"
+        ],
+        "sections": [
+          "回看一个近期片段",
+          "让你留意到这个主题的选择",
+          "给这一周留一个小行动",
+          "做完可以留意什么",
+          "生活变化时怎样理解结果"
+        ],
+        "actions": [
+          "如果想再试一次，这周问候一个你想联系的人，发一句无需及时回复的话。"
+        ],
+        "images": []
+      },
+      "png": {
+        "sha256": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+        "size": 1067688,
+        "dimensions": [
+          960,
+          904
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 生活反思，你的幸福感来源于什么？，回看最近让自己觉得满足的一小段。",
+        "copiedPath": "/candidate/tests/happiness-source"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "happiness-source-p02-r01-content-v1",
+          "scoring": "p02-r01-weighted-highest-ties-v1",
+          "report": "happiness-source-p02-r02-report-v1"
+        },
+        "recommendations": [
+          "spirit-animal",
+          "communication-style",
+          "ei-person",
+          "meeting-role"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sameOriginGetRequests": 68
+    },
+    {
+      "name": "happiness-source 390",
+      "check": "complete journey",
+      "testId": "happiness-source",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "happiness-source-390-01-home.png"
+      },
+      "detail": {
+        "title": "你的幸福感来源于什么？",
+        "art": "/assets/p02-r02/everyday.webp",
+        "facts": "题目 6 题 时间 约 2 分钟 报告 免登录 · 免费完整报告"
+      },
+      "report": {
+        "heading": "连接与陪伴",
+        "winners": [
+          "relational"
+        ],
+        "nearest": [],
+        "evidence": [
+          "和重要的人共度的温暖时光",
+          "约熟悉的人聊一会儿"
+        ],
+        "selectedIds": [
+          "H-01-A",
+          "H-02-A",
+          "H-03-A",
+          "H-04-A",
+          "H-05-A",
+          "H-06-A"
+        ],
+        "observedOrder": [
+          "CADB",
+          "DBAC",
+          "BDCA",
+          "ACBD",
+          "DCBA",
+          "BACD"
+        ],
+        "sections": [
+          "回看一个近期片段",
+          "让你留意到这个主题的选择",
+          "给这一周留一个小行动",
+          "做完可以留意什么",
+          "生活变化时怎样理解结果"
+        ],
+        "actions": [
+          "如果想再试一次，这周问候一个你想联系的人，发一句无需及时回复的话。"
+        ],
+        "images": []
+      },
+      "png": {
+        "sha256": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+        "size": 1067688,
+        "dimensions": [
+          960,
+          904
+        ],
+        "accessibilityLabel": "MindQuiz 心测 · 生活反思，你的幸福感来源于什么？，回看最近让自己觉得满足的一小段。",
+        "copiedPath": "/candidate/tests/happiness-source"
+      },
+      "local": {
+        "saved": [
+          "completedAt",
+          "testId",
+          "testName",
+          "version",
+          "winners"
+        ],
+        "version": {
+          "content": "happiness-source-p02-r01-content-v1",
+          "scoring": "p02-r01-weighted-highest-ties-v1",
+          "report": "happiness-source-p02-r02-report-v1"
+        },
+        "recommendations": [
+          "spirit-animal",
+          "communication-style",
+          "ei-person",
+          "meeting-role"
+        ],
+        "clearsAfterReload": true,
+        "retainsLegacy": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sameOriginGetRequests": 99
+    },
+    {
+      "name": "opt-in draft",
+      "check": "mobile draft consent and resume",
+      "testId": "meeting-role",
+      "optedIn": true,
+      "clearedWithConsentToggle": true,
+      "fields": [
+        "choices",
+        "contentVersion",
+        "expiresAt",
+        "questionId",
+        "scoringVersion"
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sameOriginGetRequests": 97
+    },
+    {
+      "name": "meeting-role AAAAA",
+      "check": "additional result",
+      "testId": "meeting-role",
+      "result": {
+        "heading": "明确议题",
+        "winners": [
+          "framing"
+        ],
+        "nearest": [],
+        "evidence": [
+          "写一句这次碰头需要定下的问题。",
+          "请大家先明确这场体验最想让新手学会哪一步。"
+        ],
+        "selectedIds": [
+          "T-01-A",
+          "T-02-A",
+          "T-03-A",
+          "T-04-A",
+          "T-05-A"
+        ],
+        "observedOrder": [
+          "ABCDE",
+          "CDEAB",
+          "EABCD",
+          "BCDEA",
+          "DEABC"
+        ],
+        "sections": [
+          "这次你选择的贡献",
+          "下次可以实际做什么",
+          "什么时候用得上",
+          "怎样知道这个动作有用",
+          "什么时候先换一步"
+        ],
+        "actions": [
+          "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。"
+        ],
+        "images": []
+      },
+      "viewport": {
+        "width": 320,
+        "height": 600
+      },
+      "sameOriginGetRequests": 32
+    },
+    {
+      "name": "meeting-role BBBBB",
+      "check": "additional result",
+      "testId": "meeting-role",
+      "result": {
+        "heading": "提出备选",
+        "winners": [
+          "alternatives"
+        ],
+        "nearest": [],
+        "evidence": [
+          "草拟两种摆放方式，标出它们的差别。",
+          "写下第三种可比较的做法，比如示范一个步骤，再让大家试这个步骤。"
+        ],
+        "selectedIds": [
+          "T-01-B",
+          "T-02-B",
+          "T-03-B",
+          "T-04-B",
+          "T-05-B"
+        ],
+        "observedOrder": [
+          "ABCDE",
+          "CDEAB",
+          "EABCD",
+          "BCDEA",
+          "DEABC"
+        ],
+        "sections": [
+          "这次你选择的贡献",
+          "下次可以实际做什么",
+          "什么时候用得上",
+          "怎样知道这个动作有用",
+          "什么时候先换一步"
+        ],
+        "actions": [
+          "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。"
+        ],
+        "images": []
+      },
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "sameOriginGetRequests": 32
+    },
+    {
+      "name": "meeting-role CCCCC",
+      "check": "additional result",
+      "testId": "meeting-role",
+      "result": {
+        "heading": "核实信息",
+        "winners": [
+          "verification"
+        ],
+        "nearest": [],
+        "evidence": [
+          "核对场地已经明确的使用条件。",
+          "数一下现有工具，核对两种做法各能安排几人。"
+        ],
+        "selectedIds": [
+          "T-01-C",
+          "T-02-C",
+          "T-03-C",
+          "T-04-C",
+          "T-05-C"
+        ],
+        "observedOrder": [
+          "ABCDE",
+          "CDEAB",
+          "EABCD",
+          "BCDEA",
+          "DEABC"
+        ],
+        "sections": [
+          "这次你选择的贡献",
+          "下次可以实际做什么",
+          "什么时候用得上",
+          "怎样知道这个动作有用",
+          "什么时候先换一步"
+        ],
+        "actions": [
+          "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。"
+        ],
+        "images": []
+      },
+      "viewport": {
+        "width": 320,
+        "height": 780
+      },
+      "sameOriginGetRequests": 32
+    },
+    {
+      "name": "meeting-role EEEEE",
+      "check": "additional result",
+      "testId": "meeting-role",
+      "result": {
+        "heading": "落实交接",
+        "winners": [
+          "handoff"
+        ],
+        "nearest": [],
+        "evidence": [
+          "认领一项已经说清的准备工作，约好反馈时间。",
+          "认领记录任务，约好把最终安排发给谁、何时发。"
+        ],
+        "selectedIds": [
+          "T-01-E",
+          "T-02-E",
+          "T-03-E",
+          "T-04-E",
+          "T-05-E"
+        ],
+        "observedOrder": [
+          "ABCDE",
+          "CDEAB",
+          "EABCD",
+          "BCDEA",
+          "DEABC"
+        ],
+        "sections": [
+          "这次你选择的贡献",
+          "下次可以实际做什么",
+          "什么时候用得上",
+          "怎样知道这个动作有用",
+          "什么时候先换一步"
+        ],
+        "actions": [
+          "把一项已经同意的事项记成「交付内容｜谁接收｜何时确认收到」，请接收方看一眼。"
+        ],
+        "images": []
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sameOriginGetRequests": 32
+    },
+    {
+      "name": "ei-person ABCADDB",
+      "check": "additional result",
+      "testId": "ei-person",
+      "result": {
+        "heading": "把恢复分成两段",
+        "winners": [
+          "mixed"
+        ],
+        "nearest": [],
+        "evidence": [
+          "先和熟悉的人碰个面，再把剩下的时间留给自己。",
+          "先和大家短暂碰个面，之后留一段安静的时间给自己。"
+        ],
+        "selectedIds": [
+          "SR-01-A",
+          "SR-02-B",
+          "SR-03-C",
+          "SR-04-A",
+          "SR-05-D",
+          "SR-06-D",
+          "SR-07-B"
+        ],
+        "observedOrder": [
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD"
+        ],
+        "sections": [
+          "今天可以怎么试",
+          "你选过的安排",
+          "放进一个最近的情境",
+          "试过以后可以留意",
+          "什么时候换个安排"
+        ],
+        "actions": [
+          "今天试一个两段式小休息。五分钟自己待着，另留五分钟给轻松的交流，两段顺序由你定。"
+        ],
+        "images": []
+      },
+      "viewport": {
+        "width": 320,
+        "height": 600
+      },
+      "sameOriginGetRequests": 32
+    },
+    {
+      "name": "ei-person DDABDBA",
+      "check": "additional result",
+      "testId": "ei-person",
+      "result": {
+        "heading": "轻松接触一点新鲜感",
+        "winners": [
+          "open"
+        ],
+        "nearest": [],
+        "evidence": [
+          "参加一项随时能离开的轻松活动，和不同的人做一件小事。",
+          "愿意一起坐坐，认识一下，什么时候走由自己决定。"
+        ],
+        "selectedIds": [
+          "SR-01-D",
+          "SR-02-D",
+          "SR-03-A",
+          "SR-04-B",
+          "SR-05-D",
+          "SR-06-B",
+          "SR-07-A"
+        ],
+        "observedOrder": [
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD",
+          "ABCD"
+        ],
+        "sections": [
+          "今天可以怎么试",
+          "你选过的安排",
+          "放进一个最近的情境",
+          "试过以后可以留意",
+          "什么时候换个安排"
+        ],
+        "actions": [
+          "今天找一处可以随时离开的公共活动或开放交流，给自己十分钟随意听听。"
+        ],
+        "images": []
+      },
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "sameOriginGetRequests": 32
+    },
+    {
+      "name": "catalog 1440x900",
+      "check": "real catalog and sequential test switching",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "catalog-1440x900-01-home.png"
+      },
+      "layout": {
+        "columns": 3,
+        "completeInFirstScreen": 3,
+        "labelsFit": true
+      },
+      "routes": [
+        "/candidate/tests/spirit-animal",
+        "/candidate/tests/communication-style",
+        "/candidate/tests/happiness-source",
+        "/candidate/tests/ei-person",
+        "/candidate/tests/meeting-role"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sameOriginGetRequests": 42
+    },
+    {
+      "name": "catalog 768x1024",
+      "check": "real catalog and sequential test switching",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "catalog-768x1024-01-home.png"
+      },
+      "layout": {
+        "columns": 3,
+        "completeInFirstScreen": 5,
+        "labelsFit": true
+      },
+      "routes": [
+        "/candidate/tests/spirit-animal",
+        "/candidate/tests/communication-style",
+        "/candidate/tests/happiness-source",
+        "/candidate/tests/ei-person",
+        "/candidate/tests/meeting-role"
+      ],
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "sameOriginGetRequests": 42
+    },
+    {
+      "name": "catalog 390x844",
+      "check": "real catalog and sequential test switching",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "catalog-390x844-01-home.png"
+      },
+      "layout": {
+        "columns": 1,
+        "completeInFirstScreen": 3,
+        "labelsFit": true
+      },
+      "routes": [
+        "/candidate/tests/spirit-animal",
+        "/candidate/tests/communication-style",
+        "/candidate/tests/happiness-source",
+        "/candidate/tests/ei-person",
+        "/candidate/tests/meeting-role"
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sameOriginGetRequests": 42
+    },
+    {
+      "name": "catalog 320x780",
+      "check": "real catalog and sequential test switching",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "catalog-320x780-01-home.png"
+      },
+      "layout": {
+        "columns": 1,
+        "completeInFirstScreen": 2,
+        "labelsFit": true
+      },
+      "routes": [
+        "/candidate/tests/spirit-animal",
+        "/candidate/tests/communication-style",
+        "/candidate/tests/happiness-source",
+        "/candidate/tests/ei-person",
+        "/candidate/tests/meeting-role"
+      ],
+      "viewport": {
+        "width": 320,
+        "height": 780
+      },
+      "sameOriginGetRequests": 42
+    },
+    {
+      "name": "catalog 320x600",
+      "check": "real catalog and sequential test switching",
+      "home": {
+        "cards": [
+          {
+            "id": "spirit-animal",
+            "name": "你的灵魂动物是什么？",
+            "status": "趣味故事",
+            "art": "/assets/p02-r02/woodland.webp",
+            "metadata": "10 题 · 约 3 分钟"
+          },
+          {
+            "id": "communication-style",
+            "name": "你的沟通风格是什么？",
+            "status": "沟通反思",
+            "art": "/assets/p02-r02/conversation.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "happiness-source",
+            "name": "你的幸福感来源于什么？",
+            "status": "生活反思",
+            "art": "/assets/p02-r02/everyday.webp",
+            "metadata": "6 题 · 约 2 分钟"
+          },
+          {
+            "id": "ei-person",
+            "name": "什么样的社交方式让你恢复精力？",
+            "status": "社交恢复反思",
+            "art": "/assets/p03-r01/social-recovery.webp",
+            "metadata": "7 题 · 约 3 分钟"
+          },
+          {
+            "id": "meeting-role",
+            "name": "团队协作时，你愿意先做什么？",
+            "status": "团队协作",
+            "art": "/assets/p03-r01/team-contribution.webp",
+            "metadata": "5 题 · 约 2 分钟"
+          }
+        ],
+        "favicon": "/assets/p02-r03/brand-favicon.svg",
+        "screenshot": "catalog-320x600-01-home.png"
+      },
+      "layout": {
+        "columns": 1,
+        "completeInFirstScreen": 1,
+        "labelsFit": true
+      },
+      "routes": [
+        "/candidate/tests/spirit-animal",
+        "/candidate/tests/communication-style",
+        "/candidate/tests/happiness-source",
+        "/candidate/tests/ei-person",
+        "/candidate/tests/meeting-role"
+      ],
+      "viewport": {
+        "width": 320,
+        "height": 600
+      },
+      "sameOriginGetRequests": 42
+    }
+  ],
+  "outcome": "fail",
+  "error": "locator.waitFor: Timeout 7500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#modal-content').locator('.mq-intro-art[data-art-unavailable]') to be visible\u001b[22m\n\u001b[2m    18 × locator resolved to hidden <div aria-hidden=\"true\" class=\"mq-intro-art\" data-art-unavailable=\"\"></div>\u001b[22m\n\n    at /workspace/work/p03-r01-independent/check.mjs:418:70\n    at async startBrowser (/workspace/work/p03-r01-independent/check.mjs:57:20)\n    at async record (/workspace/work/p03-r01-independent/check.mjs:431:18)\n    at async file:///workspace/work/p03-r01-independent/check.mjs:450:26"
+}

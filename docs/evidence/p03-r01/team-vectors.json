@@ -1,0 +1,14 @@
+[
+  {"id":"all framing","answers":"AAAAA","scores":{"framing":5,"alternatives":0,"verification":0,"coordination":0,"handoff":0},"winners":["framing"],"near":[]},
+  {"id":"all alternatives","answers":"BBBBB","scores":{"framing":0,"alternatives":5,"verification":0,"coordination":0,"handoff":0},"winners":["alternatives"],"near":[]},
+  {"id":"all verification","answers":"CCCCC","scores":{"framing":0,"alternatives":0,"verification":5,"coordination":0,"handoff":0},"winners":["verification"],"near":[]},
+  {"id":"all coordination","answers":"DDDDD","scores":{"framing":0,"alternatives":0,"verification":0,"coordination":5,"handoff":0},"winners":["coordination"],"near":[]},
+  {"id":"all handoff","answers":"EEEEE","scores":{"framing":0,"alternatives":0,"verification":0,"coordination":0,"handoff":5},"winners":["handoff"],"near":[]},
+  {"id":"gap two clears","answers":"AAABC","scores":{"framing":3,"alternatives":1,"verification":1,"coordination":0,"handoff":0},"winners":["framing"],"near":[]},
+  {"id":"gap one with one runner-up","answers":"AAABB","scores":{"framing":3,"alternatives":2,"verification":0,"coordination":0,"handoff":0},"winners":["framing"],"near":["alternatives"]},
+  {"id":"gap one with three runner-ups","answers":"AABCD","scores":{"framing":2,"alternatives":1,"verification":1,"coordination":1,"handoff":0},"winners":["framing"],"near":["alternatives","verification","coordination"]},
+  {"id":"handoff leads by one","answers":"EEABC","scores":{"framing":1,"alternatives":1,"verification":1,"coordination":0,"handoff":2},"winners":["handoff"],"near":["framing","alternatives","verification"]},
+  {"id":"two-way tie","answers":"AABBC","scores":{"framing":2,"alternatives":2,"verification":1,"coordination":0,"handoff":0},"winners":["framing","alternatives"],"near":[]},
+  {"id":"five-way tie","answers":"ABCDE","scores":{"framing":1,"alternatives":1,"verification":1,"coordination":1,"handoff":1},"winners":["framing","alternatives","verification","coordination","handoff"],"near":[]},
+  {"id":"all first displayed choices tie","answers":"ACEBD","scores":{"framing":1,"alternatives":1,"verification":1,"coordination":1,"handoff":1},"winners":["framing","alternatives","verification","coordination","handoff"],"near":[]}
+]

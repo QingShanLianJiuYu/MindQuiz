@@ -1,0 +1,853 @@
+{
+  "outcome": "passed",
+  "testId": "meeting-role",
+  "environment": "v22.23.5 local source, no real user answers or live services",
+  "workingTreeHead": "f47f87308ddd6977a923e55e08cc02299e18b793",
+  "workingTreeBranch": "codex/p03-r01-content-expansion",
+  "sourceHashes": {
+    "js/productContent.js": "0cb74d5ddac62589ec98b64005471778c3fcc713ce013fb52b9a8457fe07ce1c",
+    "js/tests.js": "97cfec4fa090c70e48c15d1fd329651c14456ff8baf0a370da1ced76940f759a",
+    "tests/ci/product-expansion.test.mjs": "3e985e7d3cd0633e132396b7d9f67a5ad18a42bf279a747a79ddb83652b542f9",
+    "js/productTeamContent.js": "561322a5918738bfcb204dc3834f9d1e936fb88709b409a36b9eb31aecdfb0ae"
+  },
+  "expectedFixtures": "team-vectors.json",
+  "contentMethod": "每题所选做法给对应贡献方向加 1。最高分并列时全部展示。只有一个最高方向且只多一次选择时，也展示接近的方向。",
+  "contentLimitations": "结果只描述这五个模拟情境里的优先选择。任务、资源和分工会改变做法。结果不用于判断领导力、实际工作表现、招聘资格或职业适任。",
+  "reportModelCount": 12,
+  "observed": [
+    {
+      "fixtureId": "all framing",
+      "syntheticAnswerVector": "AAAAA",
+      "scores": {
+        "framing": 5,
+        "alternatives": 0,
+        "verification": 0,
+        "coordination": 0,
+        "handoff": 0
+      },
+      "renderedContentModel": {
+        "testId": "meeting-role",
+        "version": {
+          "content": "meeting-role-p03-r01-content-v1",
+          "scoring": "meeting-role-p03-r01-scoring-v1",
+          "report": "meeting-role-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "framing",
+            "name": "明确议题",
+            "headline": "先把大家要解决的事问清楚",
+            "rationale": "把讨论目标写成一句、弄清必须定下的问题或写出达成标准，都属于这次的明确议题方向。",
+            "example": "大家同时在谈地点、时长和报名。可以先写出今天必须定下的那个决定，把其他问题另列出来。",
+            "strength": "当观点很多、讨论目的还很散，一句共同的问题能帮助大家把精力用在同一件事上。",
+            "limitation": "还在收集点子时，可以先写清这轮要收集什么，给可行的想法留出空间。",
+            "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。",
+            "evidence": [
+              {
+                "questionId": "T-01",
+                "optionId": "T-01-A",
+                "text": "写一句这次碰头需要定下的问题。",
+                "weight": 1
+              },
+              {
+                "questionId": "T-02",
+                "optionId": "T-02-A",
+                "text": "请大家先明确这场体验最想让新手学会哪一步。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "all alternatives",
+      "syntheticAnswerVector": "BBBBB",
+      "scores": {
+        "alternatives": 5,
+        "framing": 0,
+        "verification": 0,
+        "coordination": 0,
+        "handoff": 0
+      },
+      "renderedContentModel": {
+        "testId": "meeting-role",
+        "version": {
+          "content": "meeting-role-p03-r01-content-v1",
+          "scoring": "meeting-role-p03-r01-scoring-v1",
+          "report": "meeting-role-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "alternatives",
+            "name": "提出备选",
+            "headline": "给小组一条能对照的做法",
+            "rationale": "草拟两个方案、调整内容顺序或准备替换做法，都属于这次的提出备选方向。",
+            "example": "如果原安排做不完，可以把「缩小范围」和「延后一次」并排写出来，让大家比较能接受的代价。",
+            "strength": "当原方案卡住而小组还有调整空间时，几条具体备选能让讨论转向可以尝试的行动。",
+            "limitation": "快到截止时，先看还有什么能改，把备选留在小组现在就能试的范围内。",
+            "action": "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。",
+            "evidence": [
+              {
+                "questionId": "T-01",
+                "optionId": "T-01-B",
+                "text": "草拟两种摆放方式，标出它们的差别。",
+                "weight": 1
+              },
+              {
+                "questionId": "T-02",
+                "optionId": "T-02-B",
+                "text": "写下第三种可比较的做法，比如示范一个步骤，再让大家试这个步骤。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "all verification",
+      "syntheticAnswerVector": "CCCCC",
+      "scores": {
+        "verification": 5,
+        "framing": 0,
+        "alternatives": 0,
+        "coordination": 0,
+        "handoff": 0
+      },
+      "renderedContentModel": {
+        "testId": "meeting-role",
+        "version": {
+          "content": "meeting-role-p03-r01-content-v1",
+          "scoring": "meeting-role-p03-r01-scoring-v1",
+          "report": "meeting-role-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "verification",
+            "name": "核实信息",
+            "headline": "分清哪条有出处，哪条仍待查",
+            "rationale": "回看原始通知、核对工具数量和查看原书，都属于这次的核实信息方向。",
+            "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+            "strength": "某个细节会改变小组安排时，查到出处能给后续决定提供一个共同的起点。",
+            "limitation": "暂时查不到可靠来源时，把状态写成「待确认」，再约一个复查点。",
+            "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。",
+            "evidence": [
+              {
+                "questionId": "T-01",
+                "optionId": "T-01-C",
+                "text": "核对场地已经明确的使用条件。",
+                "weight": 1
+              },
+              {
+                "questionId": "T-02",
+                "optionId": "T-02-C",
+                "text": "数一下现有工具，核对两种做法各能安排几人。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "all coordination",
+      "syntheticAnswerVector": "DDDDD",
+      "scores": {
+        "coordination": 5,
+        "framing": 0,
+        "alternatives": 0,
+        "verification": 0,
+        "handoff": 0
+      },
+      "renderedContentModel": {
+        "testId": "meeting-role",
+        "version": {
+          "content": "meeting-role-p03-r01-content-v1",
+          "scoring": "meeting-role-p03-r01-scoring-v1",
+          "report": "meeting-role-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "coordination",
+            "name": "协调需求",
+            "headline": "让分头做事的人知道彼此在等什么",
+            "rationale": "询问筹备时间、留意相关伙伴的顾虑或记录材料依赖，都属于这次的协调需求方向。",
+            "example": "海报还缺场地时间，发公告的人便无法发布。可以把需要确认的时间和相关两方写在同一条记录里。",
+            "strength": "几个人的工作互相等待时，一份简短的依赖记录能帮助他们找到要一起确认的环节。",
+            "limitation": "暂时没得到回应时，可以记作「待确认」，由相关的人自己决定能承诺什么。",
+            "action": "问一位受影响的成员「现在还等谁确认哪件事？」记下需求、对接人和当前状态。",
+            "evidence": [
+              {
+                "questionId": "T-01",
+                "optionId": "T-01-D",
+                "text": "问参与筹备的人各自能腾出哪段时间。",
+                "weight": 1
+              },
+              {
+                "questionId": "T-02",
+                "optionId": "T-02-D",
+                "text": "记下带新手和布置场地的人各自顾虑什么。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "all handoff",
+      "syntheticAnswerVector": "EEEEE",
+      "scores": {
+        "handoff": 5,
+        "framing": 0,
+        "alternatives": 0,
+        "verification": 0,
+        "coordination": 0
+      },
+      "renderedContentModel": {
+        "testId": "meeting-role",
+        "version": {
+          "content": "meeting-role-p03-r01-content-v1",
+          "scoring": "meeting-role-p03-r01-scoring-v1",
+          "report": "meeting-role-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "handoff",
+            "name": "落实交接",
+            "headline": "让已经决定的事有能接住的下一步",
+            "rationale": "确认初稿接收方、约定发送时间或明确核对方式，都属于这次的落实交接方向。",
+            "example": "活动内容已经同意，接手的人却找不到初稿。可以写清初稿从哪里取，再请对方确认收到了。",
+            "strength": "方向已定、任务会换人接着做时，简单的交接约定能减少寻找材料和反复确认。",
+            "limitation": "还没决定的事项可以标成「待定」。写下负责人与日期前，先和相关的人确认。",
+            "action": "把一项已经同意的事项记成「交付内容｜谁接收｜何时确认收到」，请接收方看一眼。",
+            "evidence": [
+              {
+                "questionId": "T-01",
+                "optionId": "T-01-E",
+                "text": "认领一项已经说清的准备工作，约好反馈时间。",
+                "weight": 1
+              },
+              {
+                "questionId": "T-02",
+                "optionId": "T-02-E",
+                "text": "认领记录任务，约好把最终安排发给谁、何时发。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "gap two clears",
+      "syntheticAnswerVector": "AAABC",
+      "scores": {
+        "framing": 3,
+        "alternatives": 1,
+        "verification": 1,
+        "coordination": 0,
+        "handoff": 0
+      },
+      "renderedContentModel": {
+        "testId": "meeting-role",
+        "version": {
+          "content": "meeting-role-p03-r01-content-v1",
+          "scoring": "meeting-role-p03-r01-scoring-v1",
+          "report": "meeting-role-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "framing",
+            "name": "明确议题",
+            "headline": "先把大家要解决的事问清楚",
+            "rationale": "把讨论目标写成一句、弄清必须定下的问题或写出达成标准，都属于这次的明确议题方向。",
+            "example": "大家同时在谈地点、时长和报名。可以先写出今天必须定下的那个决定，把其他问题另列出来。",
+            "strength": "当观点很多、讨论目的还很散，一句共同的问题能帮助大家把精力用在同一件事上。",
+            "limitation": "还在收集点子时，可以先写清这轮要收集什么，给可行的想法留出空间。",
+            "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。",
+            "evidence": [
+              {
+                "questionId": "T-01",
+                "optionId": "T-01-A",
+                "text": "写一句这次碰头需要定下的问题。",
+                "weight": 1
+              },
+              {
+                "questionId": "T-02",
+                "optionId": "T-02-A",
+                "text": "请大家先明确这场体验最想让新手学会哪一步。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "gap one with one runner-up",
+      "syntheticAnswerVector": "AAABB",
+      "scores": {
+        "framing": 3,
+        "alternatives": 2,
+        "verification": 0,
+        "coordination": 0,
+        "handoff": 0
+      },
+      "renderedContentModel": {
+        "testId": "meeting-role",
+        "version": {
+          "content": "meeting-role-p03-r01-content-v1",
+          "scoring": "meeting-role-p03-r01-scoring-v1",
+          "report": "meeting-role-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "framing",
+            "name": "明确议题",
+            "headline": "先把大家要解决的事问清楚",
+            "rationale": "把讨论目标写成一句、弄清必须定下的问题或写出达成标准，都属于这次的明确议题方向。",
+            "example": "大家同时在谈地点、时长和报名。可以先写出今天必须定下的那个决定，把其他问题另列出来。",
+            "strength": "当观点很多、讨论目的还很散，一句共同的问题能帮助大家把精力用在同一件事上。",
+            "limitation": "还在收集点子时，可以先写清这轮要收集什么，给可行的想法留出空间。",
+            "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。",
+            "evidence": [
+              {
+                "questionId": "T-01",
+                "optionId": "T-01-A",
+                "text": "写一句这次碰头需要定下的问题。",
+                "weight": 1
+              },
+              {
+                "questionId": "T-02",
+                "optionId": "T-02-A",
+                "text": "请大家先明确这场体验最想让新手学会哪一步。",
+                "weight": 1
+              }
+            ]
+          }
+        ],
+        "near": [
+          {
+            "key": "alternatives",
+            "name": "提出备选",
+            "headline": "给小组一条能对照的做法",
+            "rationale": "草拟两个方案、调整内容顺序或准备替换做法，都属于这次的提出备选方向。",
+            "example": "如果原安排做不完，可以把「缩小范围」和「延后一次」并排写出来，让大家比较能接受的代价。",
+            "strength": "当原方案卡住而小组还有调整空间时，几条具体备选能让讨论转向可以尝试的行动。",
+            "limitation": "快到截止时，先看还有什么能改，把备选留在小组现在就能试的范围内。",
+            "action": "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。",
+            "evidence": [
+              {
+                "questionId": "T-04",
+                "optionId": "T-04-B",
+                "text": "为仍可调整的一段准备两种呈现方式。",
+                "weight": 1
+              },
+              {
+                "questionId": "T-05",
+                "optionId": "T-05-B",
+                "text": "列一种临时缺货时可替换的物资组合。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "gap one with three runner-ups",
+      "syntheticAnswerVector": "AABCD",
+      "scores": {
+        "framing": 2,
+        "alternatives": 1,
+        "verification": 1,
+        "coordination": 1,
+        "handoff": 0
+      },
+      "renderedContentModel": {
+        "testId": "meeting-role",
+        "version": {
+          "content": "meeting-role-p03-r01-content-v1",
+          "scoring": "meeting-role-p03-r01-scoring-v1",
+          "report": "meeting-role-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "framing",
+            "name": "明确议题",
+            "headline": "先把大家要解决的事问清楚",
+            "rationale": "把讨论目标写成一句、弄清必须定下的问题或写出达成标准，都属于这次的明确议题方向。",
+            "example": "大家同时在谈地点、时长和报名。可以先写出今天必须定下的那个决定，把其他问题另列出来。",
+            "strength": "当观点很多、讨论目的还很散，一句共同的问题能帮助大家把精力用在同一件事上。",
+            "limitation": "还在收集点子时，可以先写清这轮要收集什么，给可行的想法留出空间。",
+            "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。",
+            "evidence": [
+              {
+                "questionId": "T-01",
+                "optionId": "T-01-A",
+                "text": "写一句这次碰头需要定下的问题。",
+                "weight": 1
+              },
+              {
+                "questionId": "T-02",
+                "optionId": "T-02-A",
+                "text": "请大家先明确这场体验最想让新手学会哪一步。",
+                "weight": 1
+              }
+            ]
+          }
+        ],
+        "near": [
+          {
+            "key": "alternatives",
+            "name": "提出备选",
+            "headline": "给小组一条能对照的做法",
+            "rationale": "草拟两个方案、调整内容顺序或准备替换做法，都属于这次的提出备选方向。",
+            "example": "如果原安排做不完，可以把「缩小范围」和「延后一次」并排写出来，让大家比较能接受的代价。",
+            "strength": "当原方案卡住而小组还有调整空间时，几条具体备选能让讨论转向可以尝试的行动。",
+            "limitation": "快到截止时，先看还有什么能改，把备选留在小组现在就能试的范围内。",
+            "action": "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。",
+            "evidence": [
+              {
+                "questionId": "T-03",
+                "optionId": "T-03-B",
+                "text": "列出两种可用的内容顺序，让大家比较。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "verification",
+            "name": "核实信息",
+            "headline": "分清哪条有出处，哪条仍待查",
+            "rationale": "回看原始通知、核对工具数量和查看原书，都属于这次的核实信息方向。",
+            "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+            "strength": "某个细节会改变小组安排时，查到出处能给后续决定提供一个共同的起点。",
+            "limitation": "暂时查不到可靠来源时，把状态写成「待确认」，再约一个复查点。",
+            "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。",
+            "evidence": [
+              {
+                "questionId": "T-04",
+                "optionId": "T-04-C",
+                "text": "查原书，核对一处还没确认的引用页码。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "coordination",
+            "name": "协调需求",
+            "headline": "让分头做事的人知道彼此在等什么",
+            "rationale": "询问筹备时间、留意相关伙伴的顾虑或记录材料依赖，都属于这次的协调需求方向。",
+            "example": "海报还缺场地时间，发公告的人便无法发布。可以把需要确认的时间和相关两方写在同一条记录里。",
+            "strength": "几个人的工作互相等待时，一份简短的依赖记录能帮助他们找到要一起确认的环节。",
+            "limitation": "暂时没得到回应时，可以记作「待确认」，由相关的人自己决定能承诺什么。",
+            "action": "问一位受影响的成员「现在还等谁确认哪件事？」记下需求、对接人和当前状态。",
+            "evidence": [
+              {
+                "questionId": "T-05",
+                "optionId": "T-05-D",
+                "text": "问接手的人还有哪项准备需要别人配合。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "handoff leads by one",
+      "syntheticAnswerVector": "EEABC",
+      "scores": {
+        "handoff": 2,
+        "framing": 1,
+        "alternatives": 1,
+        "verification": 1,
+        "coordination": 0
+      },
+      "renderedContentModel": {
+        "testId": "meeting-role",
+        "version": {
+          "content": "meeting-role-p03-r01-content-v1",
+          "scoring": "meeting-role-p03-r01-scoring-v1",
+          "report": "meeting-role-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "handoff",
+            "name": "落实交接",
+            "headline": "让已经决定的事有能接住的下一步",
+            "rationale": "确认初稿接收方、约定发送时间或明确核对方式，都属于这次的落实交接方向。",
+            "example": "活动内容已经同意，接手的人却找不到初稿。可以写清初稿从哪里取，再请对方确认收到了。",
+            "strength": "方向已定、任务会换人接着做时，简单的交接约定能减少寻找材料和反复确认。",
+            "limitation": "还没决定的事项可以标成「待定」。写下负责人与日期前，先和相关的人确认。",
+            "action": "把一项已经同意的事项记成「交付内容｜谁接收｜何时确认收到」，请接收方看一眼。",
+            "evidence": [
+              {
+                "questionId": "T-01",
+                "optionId": "T-01-E",
+                "text": "认领一项已经说清的准备工作，约好反馈时间。",
+                "weight": 1
+              },
+              {
+                "questionId": "T-02",
+                "optionId": "T-02-E",
+                "text": "认领记录任务，约好把最终安排发给谁、何时发。",
+                "weight": 1
+              }
+            ]
+          }
+        ],
+        "near": [
+          {
+            "key": "framing",
+            "name": "明确议题",
+            "headline": "先把大家要解决的事问清楚",
+            "rationale": "把讨论目标写成一句、弄清必须定下的问题或写出达成标准，都属于这次的明确议题方向。",
+            "example": "大家同时在谈地点、时长和报名。可以先写出今天必须定下的那个决定，把其他问题另列出来。",
+            "strength": "当观点很多、讨论目的还很散，一句共同的问题能帮助大家把精力用在同一件事上。",
+            "limitation": "还在收集点子时，可以先写清这轮要收集什么，给可行的想法留出空间。",
+            "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。",
+            "evidence": [
+              {
+                "questionId": "T-03",
+                "optionId": "T-03-A",
+                "text": "把这页主要要回答的问题写成一句。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "alternatives",
+            "name": "提出备选",
+            "headline": "给小组一条能对照的做法",
+            "rationale": "草拟两个方案、调整内容顺序或准备替换做法，都属于这次的提出备选方向。",
+            "example": "如果原安排做不完，可以把「缩小范围」和「延后一次」并排写出来，让大家比较能接受的代价。",
+            "strength": "当原方案卡住而小组还有调整空间时，几条具体备选能让讨论转向可以尝试的行动。",
+            "limitation": "快到截止时，先看还有什么能改，把备选留在小组现在就能试的范围内。",
+            "action": "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。",
+            "evidence": [
+              {
+                "questionId": "T-04",
+                "optionId": "T-04-B",
+                "text": "为仍可调整的一段准备两种呈现方式。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "verification",
+            "name": "核实信息",
+            "headline": "分清哪条有出处，哪条仍待查",
+            "rationale": "回看原始通知、核对工具数量和查看原书，都属于这次的核实信息方向。",
+            "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+            "strength": "某个细节会改变小组安排时，查到出处能给后续决定提供一个共同的起点。",
+            "limitation": "暂时查不到可靠来源时，把状态写成「待确认」，再约一个复查点。",
+            "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。",
+            "evidence": [
+              {
+                "questionId": "T-05",
+                "optionId": "T-05-C",
+                "text": "核对清单里的现有数量和实际库存。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "two-way tie",
+      "syntheticAnswerVector": "AABBC",
+      "scores": {
+        "framing": 2,
+        "alternatives": 2,
+        "verification": 1,
+        "coordination": 0,
+        "handoff": 0
+      },
+      "renderedContentModel": {
+        "testId": "meeting-role",
+        "version": {
+          "content": "meeting-role-p03-r01-content-v1",
+          "scoring": "meeting-role-p03-r01-scoring-v1",
+          "report": "meeting-role-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "framing",
+            "name": "明确议题",
+            "headline": "先把大家要解决的事问清楚",
+            "rationale": "把讨论目标写成一句、弄清必须定下的问题或写出达成标准，都属于这次的明确议题方向。",
+            "example": "大家同时在谈地点、时长和报名。可以先写出今天必须定下的那个决定，把其他问题另列出来。",
+            "strength": "当观点很多、讨论目的还很散，一句共同的问题能帮助大家把精力用在同一件事上。",
+            "limitation": "还在收集点子时，可以先写清这轮要收集什么，给可行的想法留出空间。",
+            "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。",
+            "evidence": [
+              {
+                "questionId": "T-01",
+                "optionId": "T-01-A",
+                "text": "写一句这次碰头需要定下的问题。",
+                "weight": 1
+              },
+              {
+                "questionId": "T-02",
+                "optionId": "T-02-A",
+                "text": "请大家先明确这场体验最想让新手学会哪一步。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "alternatives",
+            "name": "提出备选",
+            "headline": "给小组一条能对照的做法",
+            "rationale": "草拟两个方案、调整内容顺序或准备替换做法，都属于这次的提出备选方向。",
+            "example": "如果原安排做不完，可以把「缩小范围」和「延后一次」并排写出来，让大家比较能接受的代价。",
+            "strength": "当原方案卡住而小组还有调整空间时，几条具体备选能让讨论转向可以尝试的行动。",
+            "limitation": "快到截止时，先看还有什么能改，把备选留在小组现在就能试的范围内。",
+            "action": "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。",
+            "evidence": [
+              {
+                "questionId": "T-03",
+                "optionId": "T-03-B",
+                "text": "列出两种可用的内容顺序，让大家比较。",
+                "weight": 1
+              },
+              {
+                "questionId": "T-04",
+                "optionId": "T-04-B",
+                "text": "为仍可调整的一段准备两种呈现方式。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "five-way tie",
+      "syntheticAnswerVector": "ABCDE",
+      "scores": {
+        "framing": 1,
+        "alternatives": 1,
+        "verification": 1,
+        "coordination": 1,
+        "handoff": 1
+      },
+      "renderedContentModel": {
+        "testId": "meeting-role",
+        "version": {
+          "content": "meeting-role-p03-r01-content-v1",
+          "scoring": "meeting-role-p03-r01-scoring-v1",
+          "report": "meeting-role-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "framing",
+            "name": "明确议题",
+            "headline": "先把大家要解决的事问清楚",
+            "rationale": "把讨论目标写成一句、弄清必须定下的问题或写出达成标准，都属于这次的明确议题方向。",
+            "example": "大家同时在谈地点、时长和报名。可以先写出今天必须定下的那个决定，把其他问题另列出来。",
+            "strength": "当观点很多、讨论目的还很散，一句共同的问题能帮助大家把精力用在同一件事上。",
+            "limitation": "还在收集点子时，可以先写清这轮要收集什么，给可行的想法留出空间。",
+            "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。",
+            "evidence": [
+              {
+                "questionId": "T-01",
+                "optionId": "T-01-A",
+                "text": "写一句这次碰头需要定下的问题。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "alternatives",
+            "name": "提出备选",
+            "headline": "给小组一条能对照的做法",
+            "rationale": "草拟两个方案、调整内容顺序或准备替换做法，都属于这次的提出备选方向。",
+            "example": "如果原安排做不完，可以把「缩小范围」和「延后一次」并排写出来，让大家比较能接受的代价。",
+            "strength": "当原方案卡住而小组还有调整空间时，几条具体备选能让讨论转向可以尝试的行动。",
+            "limitation": "快到截止时，先看还有什么能改，把备选留在小组现在就能试的范围内。",
+            "action": "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。",
+            "evidence": [
+              {
+                "questionId": "T-02",
+                "optionId": "T-02-B",
+                "text": "写下第三种可比较的做法，比如示范一个步骤，再让大家试这个步骤。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "verification",
+            "name": "核实信息",
+            "headline": "分清哪条有出处，哪条仍待查",
+            "rationale": "回看原始通知、核对工具数量和查看原书，都属于这次的核实信息方向。",
+            "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+            "strength": "某个细节会改变小组安排时，查到出处能给后续决定提供一个共同的起点。",
+            "limitation": "暂时查不到可靠来源时，把状态写成「待确认」，再约一个复查点。",
+            "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。",
+            "evidence": [
+              {
+                "questionId": "T-03",
+                "optionId": "T-03-C",
+                "text": "找原始通知，核对准备写进去的时间和地点。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "coordination",
+            "name": "协调需求",
+            "headline": "让分头做事的人知道彼此在等什么",
+            "rationale": "询问筹备时间、留意相关伙伴的顾虑或记录材料依赖，都属于这次的协调需求方向。",
+            "example": "海报还缺场地时间，发公告的人便无法发布。可以把需要确认的时间和相关两方写在同一条记录里。",
+            "strength": "几个人的工作互相等待时，一份简短的依赖记录能帮助他们找到要一起确认的环节。",
+            "limitation": "暂时没得到回应时，可以记作「待确认」，由相关的人自己决定能承诺什么。",
+            "action": "问一位受影响的成员「现在还等谁确认哪件事？」记下需求、对接人和当前状态。",
+            "evidence": [
+              {
+                "questionId": "T-04",
+                "optionId": "T-04-D",
+                "text": "记下大家还在等哪一份材料，以及需要谁先提供。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "handoff",
+            "name": "落实交接",
+            "headline": "让已经决定的事有能接住的下一步",
+            "rationale": "确认初稿接收方、约定发送时间或明确核对方式，都属于这次的落实交接方向。",
+            "example": "活动内容已经同意，接手的人却找不到初稿。可以写清初稿从哪里取，再请对方确认收到了。",
+            "strength": "方向已定、任务会换人接着做时，简单的交接约定能减少寻找材料和反复确认。",
+            "limitation": "还没决定的事项可以标成「待定」。写下负责人与日期前，先和相关的人确认。",
+            "action": "把一项已经同意的事项记成「交付内容｜谁接收｜何时确认收到」，请接收方看一眼。",
+            "evidence": [
+              {
+                "questionId": "T-05",
+                "optionId": "T-05-E",
+                "text": "和接手的人约好清单交到哪里、什么时候确认收到。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "all first displayed choices tie",
+      "syntheticAnswerVector": "ACEBD",
+      "scores": {
+        "framing": 1,
+        "alternatives": 1,
+        "verification": 1,
+        "coordination": 1,
+        "handoff": 1
+      },
+      "renderedContentModel": {
+        "testId": "meeting-role",
+        "version": {
+          "content": "meeting-role-p03-r01-content-v1",
+          "scoring": "meeting-role-p03-r01-scoring-v1",
+          "report": "meeting-role-p03-r01-report-v1"
+        },
+        "winners": [
+          {
+            "key": "framing",
+            "name": "明确议题",
+            "headline": "先把大家要解决的事问清楚",
+            "rationale": "把讨论目标写成一句、弄清必须定下的问题或写出达成标准，都属于这次的明确议题方向。",
+            "example": "大家同时在谈地点、时长和报名。可以先写出今天必须定下的那个决定，把其他问题另列出来。",
+            "strength": "当观点很多、讨论目的还很散，一句共同的问题能帮助大家把精力用在同一件事上。",
+            "limitation": "还在收集点子时，可以先写清这轮要收集什么，给可行的想法留出空间。",
+            "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。",
+            "evidence": [
+              {
+                "questionId": "T-01",
+                "optionId": "T-01-A",
+                "text": "写一句这次碰头需要定下的问题。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "alternatives",
+            "name": "提出备选",
+            "headline": "给小组一条能对照的做法",
+            "rationale": "草拟两个方案、调整内容顺序或准备替换做法，都属于这次的提出备选方向。",
+            "example": "如果原安排做不完，可以把「缩小范围」和「延后一次」并排写出来，让大家比较能接受的代价。",
+            "strength": "当原方案卡住而小组还有调整空间时，几条具体备选能让讨论转向可以尝试的行动。",
+            "limitation": "快到截止时，先看还有什么能改，把备选留在小组现在就能试的范围内。",
+            "action": "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。",
+            "evidence": [
+              {
+                "questionId": "T-04",
+                "optionId": "T-04-B",
+                "text": "为仍可调整的一段准备两种呈现方式。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "verification",
+            "name": "核实信息",
+            "headline": "分清哪条有出处，哪条仍待查",
+            "rationale": "回看原始通知、核对工具数量和查看原书，都属于这次的核实信息方向。",
+            "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+            "strength": "某个细节会改变小组安排时，查到出处能给后续决定提供一个共同的起点。",
+            "limitation": "暂时查不到可靠来源时，把状态写成「待确认」，再约一个复查点。",
+            "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。",
+            "evidence": [
+              {
+                "questionId": "T-02",
+                "optionId": "T-02-C",
+                "text": "数一下现有工具，核对两种做法各能安排几人。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "coordination",
+            "name": "协调需求",
+            "headline": "让分头做事的人知道彼此在等什么",
+            "rationale": "询问筹备时间、留意相关伙伴的顾虑或记录材料依赖，都属于这次的协调需求方向。",
+            "example": "海报还缺场地时间，发公告的人便无法发布。可以把需要确认的时间和相关两方写在同一条记录里。",
+            "strength": "几个人的工作互相等待时，一份简短的依赖记录能帮助他们找到要一起确认的环节。",
+            "limitation": "暂时没得到回应时，可以记作「待确认」，由相关的人自己决定能承诺什么。",
+            "action": "问一位受影响的成员「现在还等谁确认哪件事？」记下需求、对接人和当前状态。",
+            "evidence": [
+              {
+                "questionId": "T-05",
+                "optionId": "T-05-D",
+                "text": "问接手的人还有哪项准备需要别人配合。",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "key": "handoff",
+            "name": "落实交接",
+            "headline": "让已经决定的事有能接住的下一步",
+            "rationale": "确认初稿接收方、约定发送时间或明确核对方式，都属于这次的落实交接方向。",
+            "example": "活动内容已经同意，接手的人却找不到初稿。可以写清初稿从哪里取，再请对方确认收到了。",
+            "strength": "方向已定、任务会换人接着做时，简单的交接约定能减少寻找材料和反复确认。",
+            "limitation": "还没决定的事项可以标成「待定」。写下负责人与日期前，先和相关的人确认。",
+            "action": "把一项已经同意的事项记成「交付内容｜谁接收｜何时确认收到」，请接收方看一眼。",
+            "evidence": [
+              {
+                "questionId": "T-03",
+                "optionId": "T-03-E",
+                "text": "约定初稿交给谁复核，以及什么时候给对方。",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

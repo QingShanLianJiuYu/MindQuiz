@@ -1,0 +1,13 @@
+(node:110412) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForResponse: Timeout 15000ms exceeded while waiting for event "response"
+    at watchApi (/workspace/work/p02-r03-engineering/final-a3402cd/snapshot.KhohI5/tests/ci/account-browser.mjs:71:65)
+    at /workspace/work/p02-r03-engineering/final-a3402cd/snapshot.KhohI5/tests/ci/account-browser.mjs:160:23 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5

@@ -1,0 +1,294 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "P03-R01-2026-12-01",
+  "project": "MindQuiz",
+  "title": "精品题库扩展、内容质量与评分体系专项",
+  "reviewed_on": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "source": {
+    "baseline": "defc75f770d2c1ce93d5ddaa080d3d89c172b64c",
+    "account_fix": "34c4e4d",
+    "social_gate": "f47f87308ddd6977a923e55e08cc02299e18b793",
+    "five_pre_style_fix": "f3c96660ae5a24c2c020dcde8a72eb62f4ba806f",
+    "tested_final": "6c428ab2e61ec5f35486de72b651da45b264a1c2",
+    "repository": "QingShanLianJiuYu/MindQuiz",
+    "main": "7e929d526633607d5d44b3e834f3cec807f18334",
+    "candidate_branch": "codex/p03-r01-content-expansion",
+    "baseline_branch": "codex/p02-r03-launch-candidate",
+    "open_prs": [
+      {
+        "id": 2,
+        "head": "d1481b3ca0f441bbcf7d4c2797540f518f923b7b",
+        "state": "open",
+        "included_as_ancestor": true
+      },
+      {
+        "id": 3,
+        "head": "c604da03f130c600776aa9fc9654bfa44d64014f",
+        "state": "open",
+        "included_as_ancestor": true
+      }
+    ]
+  },
+  "environment": {
+    "browser": "Chromium 156.0.8078.79",
+    "playwright": "1.56.1",
+    "node": "22.23.5",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        780
+      ],
+      [
+        320,
+        600
+      ]
+    ],
+    "simulated_touch": true,
+    "candidate_command": "node scripts/serve-product-candidate.mjs 5505",
+    "candidate_url": "http://127.0.0.1:5505/candidate/",
+    "preview": "仅本机环回。当前云实例只有 SSH 门户。",
+    "production_used": false,
+    "data": "虚拟访客答卷、临时 SQLite、合成账户和订单。"
+  },
+  "gate_results": [
+    {
+      "id": "G0",
+      "status": "通过",
+      "detail": "冻结 R03 基线，重跑完整候选及存量；账号观察早开在受控条件下复现并修正，保留原失败。",
+      "evidence": "docs/evidence/p03-r01/integrated-regression.json"
+    },
+    {
+      "id": "G1",
+      "status": "候选通过",
+      "detail": "社交情境、四方向、近分和同分的独立验收及四项实际应用；先于团队实现。",
+      "evidence": "docs/evidence/p03-r01/social-first-independent.json"
+    },
+    {
+      "id": "G2",
+      "status": "候选通过",
+      "detail": "五题五方向等最大分和显示位轮换，独立固定输入、报告、真实浏览器及 PNG。",
+      "evidence": "docs/evidence/p03-r01/team-vectors.json"
+    },
+    {
+      "id": "G3",
+      "status": "通过",
+      "detail": "19,509 个合法向量独立核对真实总分、最高与近分。覆盖稳定 ID、改答、无效、缺漏及真实选择。",
+      "evidence": "docs/evidence/p03-r01/regression/all-units.tap"
+    },
+    {
+      "id": "G4",
+      "status": "候选通过",
+      "detail": "五项真实候选、明确目录、分离存量、真实主链到分享与摘要，保留三项回退版本。",
+      "evidence": "docs/evidence/p03-r01/product-browser.jsonl"
+    },
+    {
+      "id": "G5",
+      "status": "候选通过",
+      "detail": "五档真实目录、直达、返回、相关测试及 503 回退。对 390 直达新增慢样式回归。",
+      "evidence": "docs/evidence/p03-r01/catalog-browser.jsonl"
+    },
+    {
+      "id": "G6",
+      "status": "通过",
+      "detail": "终版 138 单元、22 API、30 存量、11 可靠性、63 候选、55 目录与账户、管理员运行结果。",
+      "evidence": "docs/evidence/p03-r01/integrated-regression.json"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "priority": "P1",
+      "area": "社交内容",
+      "found": "原版五题混合无关场景，接近输出被表述成 E/I。",
+      "verified_response": "独立恢复任务、七个日常情境、四种弱推断方向与当天安排。",
+      "evidence": "docs/evidence/p03-r01/social-vectors.json"
+    },
+    {
+      "id": "F02",
+      "priority": "P1",
+      "area": "团队内容",
+      "found": "原版项位固定、权重差距和个别语义不同。",
+      "verified_response": "改问可观察的下一步行为，五类等分，每类各出现五个显示位一次。",
+      "evidence": "docs/evidence/p03-r01/team-independent-enumeration.json"
+    },
+    {
+      "id": "F03",
+      "priority": "P1",
+      "area": "账号回归",
+      "found": "预先观察整段答题消耗网络等待期。",
+      "verified_response": "末题触发前建立响应监听，保留 15 秒、商业及隔离断言。",
+      "evidence": "docs/evidence/p03-r01/account/account-timing-summary.json"
+    },
+    {
+      "id": "F04",
+      "priority": "P1",
+      "area": "窄屏直达",
+      "found": "初版 CSS 慢达时题门提前打开，视口 390 而文档滚动 782。",
+      "verified_response": "在候选 HTML 头部加载候选布局样式、CSS 延迟时不激活，再实际点选第一题。",
+      "evidence": "docs/evidence/p03-r01/mobile-style-repro-and-fix.json"
+    },
+    {
+      "id": "F05",
+      "priority": "P2",
+      "area": "分享构图",
+      "found": "中长中文标题出现两字孤行。",
+      "verified_response": "测量邀请标题并有限缩放，普通与超长场景继续正常换行。",
+      "evidence": "docs/evidence/p03-r01/download-manifest.json"
+    },
+    {
+      "id": "F06",
+      "priority": "P2",
+      "area": "范围与数据",
+      "found": "旧映射只覆盖三项。五项目录需要实际路径而非合成压力。",
+      "verified_response": "以明确候选注册项目选择报告及关联，统一主题及邀请规则。新增始终为公共邀请和可选摘要。",
+      "evidence": "docs/evidence/p03-r01/catalog-browser.jsonl"
+    }
+  ],
+  "scoring": {
+    "method": "各题所选方向 +1。并列原样保留。唯一最高与下一档相差 1 时另列接近项。报告仅举确实选过的依据。",
+    "ei-person": {
+      "questions": 7,
+      "results": [
+        "solo",
+        "familiar",
+        "open",
+        "mixed"
+      ],
+      "combinations": 16384,
+      "clear": 4204,
+      "close": 7980,
+      "ties": 4200,
+      "evidence": "docs/evidence/p03-r01/social-independent-enumeration.json"
+    },
+    "meeting-role": {
+      "questions": 5,
+      "results": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "combinations": 3125,
+      "clear": 705,
+      "close": 1400,
+      "ties": 1020,
+      "evidence": "docs/evidence/p03-r01/team-independent-enumeration.json"
+    },
+    "limits": "组合用于程序检查，不用于人群比例、效度、职业判断或心理结论。"
+  },
+  "tests": {
+    "baseline_candidate": 37,
+    "baseline_catalog": 40,
+    "stage4": {
+      "product": 49,
+      "catalog": 50
+    },
+    "final": {
+      "unit": 138,
+      "isolated_backend": 22,
+      "legacy_guests": 30,
+      "legacy_reliability": 11,
+      "candidate_browser": 63,
+      "catalog_browser": 55,
+      "candidate_paths": 25,
+      "actual_downloads": 38
+    },
+    "candidate_by_check": {
+      "runner isolation": 1,
+      "candidate marker guard": 1,
+      "short-screen brand and favicon": 1,
+      "direct mobile intro waits for layout CSS": 1,
+      "core candidate path": 25,
+      "refresh, exit, resume, offline": 5,
+      "storage failure": 5,
+      "independent additional outcome": 11,
+      "default invitation privacy": 1,
+      "illustrated role report and PNG": 9,
+      "card privacy and export typography stress": 1,
+      "missing role portrait scope and PNG": 1,
+      "cover asset HTTP failure": 1
+    },
+    "catalog_by_check": {
+      "approved real candidate cards": 5,
+      "empty directory feedback": 5,
+      "simulated filter zero results feeds existing empty state": 5,
+      "synthetic catalog scale": 15,
+      "real card cover failure fallback": 15,
+      "real candidate directory entry and return": 5,
+      "synthetic long title and introduction": 5
+    },
+    "independent_final_loaded_before_style_fix": {
+      "sha": "f3c96660ae5a24c2c020dcde8a72eb62f4ba806f",
+      "passed": 24,
+      "full_journeys": 10,
+      "evidence": "docs/evidence/p03-r01/independent-user-journeys.json"
+    },
+    "first_failures_preserved": {
+      "account_p02": "docs/evidence/p03-r01/account/p02-r03-original-account-timeout.log",
+      "four_working_copy": "docs/evidence/p03-r01/regression/stage4-warm-shared.log",
+      "five_initial_css": "docs/evidence/p03-r01/regression/f3-candidate-first-run.log",
+      "five_independent_art_assertion": "docs/evidence/p03-r01/independent-first-run.json"
+    },
+    "raw_and_exits": "docs/evidence/p03-r01/integrated-regression.json"
+  },
+  "data_and_rights": {
+    "public_invite_only_for_new_tests": true,
+    "optional_drafts": true,
+    "history_only_top_summary": true,
+    "candidate_versions_preserved": true,
+    "old_quiz_and_history_implementation_unchanged": true,
+    "asset_ledger": "docs/evidence/p03-r01/assets.json",
+    "pending": "权利正式签收、访谈及实际用时、正式支付政策、生产部署与数据保留审核。"
+  },
+  "release": {
+    "allowed_runtime_ids": [
+      "spirit-animal",
+      "communication-style",
+      "happiness-source",
+      "ei-person",
+      "meeting-role"
+    ],
+    "rollback_to_three": "defc75f770d2c1ce93d5ddaa080d3d89c172b64c",
+    "formal_launch_approved": false,
+    "open_p0": [
+      "MQ-001",
+      "MQ-002",
+      "MQ-003",
+      "MQ-004",
+      "MQ-005"
+    ],
+    "pull_request": "既有审批拦截，使用独立分支和比较。",
+    "comparison": "https://github.com/QingShanLianJiuYu/MindQuiz/compare/codex/p02-r03-launch-candidate...codex/p03-r01-content-expansion"
+  },
+  "untested": [
+    "真实用户完成时长及复访",
+    "正式内容及素材授权",
+    "真机、Safari 与完整读屏",
+    "生产及真实支付"
+  ],
+  "next_actions": [
+    "决策风格和思维模式先做行为与权重去重。人生电影先纠正语义和结果映射。压力应对先评审风险与隐私。",
+    "按 PRODUCT.md 已有资料进行经批准的用户研究，答卷与公开邀请分开。",
+    "正式集成前重新确认目标祖先、授权、全部五项 P0 及最终部署环境。"
+  ],
+  "console_sync": {
+    "submitted": false,
+    "status": "stored_in_repository",
+    "reason": "现有控制台只有 navigation 与 newtab 项目。"
+  }
+}
