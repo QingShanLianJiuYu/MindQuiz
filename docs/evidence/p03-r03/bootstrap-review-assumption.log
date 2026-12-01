@@ -1,0 +1,18 @@
+{"check":"pre-fix logic 503","viewport":{"width":320,"height":600},"first":{"text":"候选体验未能加载。请刷新或重新启动本地服务。","alert":{"y":718,"bottom":766,"width":320},"heading":null,"retry":null,"directory":null,"landmarks":0,"documentWidth":320,"scrollWidth":320,"keyboardFocus":"BODY","focusIsRecoveryHeading":false,"ordinaryRandomControl":true,"startControl":false},"moduleResponses":[503],"pageExceptions":[]}
+{"check":"ordinary and IPIP accepted routes still start Q1","version":"before","viewport":{"width":320,"height":600},"checks":[{"route":"/candidate/tests/meeting-role","items":"5"},{"route":"/candidate/research/big-five/","items":"50"}]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: old failure is not entirely visible
+    at failureFlow (file:///workspace/work/p03-r03-fallback-independent/check.mjs:91:14)
+    at async file:///workspace/work/p03-r03-fallback-independent/check.mjs:176:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

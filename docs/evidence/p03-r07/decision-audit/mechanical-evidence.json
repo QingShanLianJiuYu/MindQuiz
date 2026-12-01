@@ -1,0 +1,325 @@
+{
+  "analysisScope": "synthetic exhaustive letters, independent arithmetic and actual old engine cross-check, no users",
+  "sources": [
+    {
+      "path": "js/data.js",
+      "sha256": "93c277effd3bb9f5753335980f2fe7cf1655e7a1e6af94b51f1d00f517a8ca16"
+    },
+    {
+      "path": "js/tests.js",
+      "sha256": "97cfec4fa090c70e48c15d1fd329651c14456ff8baf0a370da1ced76940f759a"
+    }
+  ],
+  "candidateIds": [
+    "thinking-patterns",
+    "decision-style"
+  ],
+  "normalizedKeyOrder": [
+    "analysis",
+    "intuition",
+    "values",
+    "action"
+  ],
+  "sameWeightsAtEveryAlignedRowAndLetter": 24,
+  "repeatedRowsWithinEachTest": 6,
+  "perPositionWeights": [
+    [
+      "A",
+      {
+        "analysis": 3,
+        "intuition": 1
+      }
+    ],
+    [
+      "B",
+      {
+        "intuition": 3,
+        "values": 1
+      }
+    ],
+    [
+      "C",
+      {
+        "values": 3,
+        "action": 1
+      }
+    ],
+    [
+      "D",
+      {
+        "action": 3,
+        "analysis": 1
+      }
+    ]
+  ],
+  "matchedOutputs": {
+    "rawScores": 4096,
+    "leadingKey": 4096,
+    "rankedRelativeShares": 4096,
+    "legacyDisplayedMatchPercent": 4096
+  },
+  "ties": {
+    "1": 3096,
+    "2": 1000
+  },
+  "leadingGapHistogram": {
+    "0": 1000,
+    "1": 960,
+    "2": 300,
+    "3": 80,
+    "4": 960,
+    "5": 360,
+    "6": 180,
+    "7": 24,
+    "8": 60,
+    "9": 120,
+    "10": 24,
+    "11": 24,
+    "12": 4
+  },
+  "maximumSecondaryShare": 42,
+  "legacyFirstKeyCounts": {
+    "analysis": 1274,
+    "intuition": 1124,
+    "values": 924,
+    "action": 774
+  },
+  "legacyFirstKeyWhenTiedCounts": {
+    "analysis": 500,
+    "intuition": 350,
+    "values": 150
+  },
+  "fixedExamples": {
+    "AAAAAA": {
+      "vector": "AAAAAA",
+      "scores": [
+        18,
+        6,
+        0,
+        0
+      ],
+      "allTopKeys": [
+        "analysis"
+      ],
+      "legacyFirst": "analysis",
+      "oldMatchPercent": 88,
+      "secondaryShare": 25
+    },
+    "AAABBB": {
+      "vector": "AAABBB",
+      "scores": [
+        9,
+        12,
+        3,
+        0
+      ],
+      "allTopKeys": [
+        "intuition"
+      ],
+      "legacyFirst": "intuition",
+      "oldMatchPercent": 64,
+      "secondaryShare": 38
+    },
+    "first2WayTie": {
+      "vector": "AAABBC",
+      "scores": [
+        9,
+        9,
+        5,
+        1
+      ],
+      "allTopKeys": [
+        "analysis",
+        "intuition"
+      ],
+      "legacyFirst": "analysis",
+      "oldMatchPercent": 51,
+      "secondaryShare": 38
+    },
+    "AABBCC": {
+      "vector": "AABBCC",
+      "scores": [
+        6,
+        8,
+        8,
+        2
+      ],
+      "allTopKeys": [
+        "intuition",
+        "values"
+      ],
+      "legacyFirst": "intuition",
+      "oldMatchPercent": 51,
+      "secondaryShare": 33
+    },
+    "AABBDD": {
+      "vector": "AABBDD",
+      "scores": [
+        8,
+        8,
+        2,
+        6
+      ],
+      "allTopKeys": [
+        "analysis",
+        "intuition"
+      ],
+      "legacyFirst": "analysis",
+      "oldMatchPercent": 51,
+      "secondaryShare": 33
+    },
+    "AACCDD": {
+      "vector": "AACCDD",
+      "scores": [
+        8,
+        2,
+        6,
+        8
+      ],
+      "allTopKeys": [
+        "analysis",
+        "action"
+      ],
+      "legacyFirst": "analysis",
+      "oldMatchPercent": 51,
+      "secondaryShare": 33
+    },
+    "ABABAB": {
+      "vector": "ABABAB",
+      "scores": [
+        9,
+        12,
+        3,
+        0
+      ],
+      "allTopKeys": [
+        "intuition"
+      ],
+      "legacyFirst": "intuition",
+      "oldMatchPercent": 60,
+      "secondaryShare": 38
+    },
+    "ABCDAB": {
+      "vector": "ABCDAB",
+      "scores": [
+        7,
+        8,
+        5,
+        4
+      ],
+      "allTopKeys": [
+        "intuition"
+      ],
+      "legacyFirst": "intuition",
+      "oldMatchPercent": 51,
+      "secondaryShare": 29
+    }
+  },
+  "distinctRawScoreVectors": 84,
+  "pairedResultNames": [
+    {
+      "key": "analysis",
+      "thinking": {
+        "name": "逻辑分析型",
+        "subtitle": "理性与系统",
+        "traits": [
+          "理性严谨",
+          "系统思维",
+          "注重事实",
+          "逻辑推理",
+          "分析能力强"
+        ]
+      },
+      "decision": {
+        "name": "理性分析型",
+        "subtitle": "逻辑与数据",
+        "traits": [
+          "理性严谨",
+          "数据驱动",
+          "系统思考",
+          "分析能力强",
+          "追求最优解"
+        ]
+      },
+      "identicalOrderedTraits": false
+    },
+    {
+      "key": "intuition",
+      "thinking": {
+        "name": "直觉洞察型",
+        "subtitle": "灵感与远见",
+        "traits": [
+          "直觉敏锐",
+          "富有洞察",
+          "创造力强",
+          "整体思维",
+          "远见卓识"
+        ]
+      },
+      "decision": {
+        "name": "直觉快速型",
+        "subtitle": "灵感与效率",
+        "traits": [
+          "直觉敏锐",
+          "决策快速",
+          "洞察力强",
+          "把握时机",
+          "果断有力"
+        ]
+      },
+      "identicalOrderedTraits": false
+    },
+    {
+      "key": "values",
+      "thinking": {
+        "name": "情感共鸣型",
+        "subtitle": "同理与连接",
+        "traits": [
+          "情感丰富",
+          "同理心强",
+          "注重关系",
+          "价值驱动",
+          "温暖支持"
+        ]
+      },
+      "decision": {
+        "name": "情感价值型",
+        "subtitle": "情感与关系",
+        "traits": [
+          "情感丰富",
+          "同理心强",
+          "注重关系",
+          "价值驱动",
+          "温暖支持"
+        ]
+      },
+      "identicalOrderedTraits": true
+    },
+    {
+      "key": "action",
+      "thinking": {
+        "name": "实用行动型",
+        "subtitle": "效率与结果",
+        "traits": [
+          "务实高效",
+          "执行力强",
+          "注重结果",
+          "解决问题",
+          "行动导向"
+        ]
+      },
+      "decision": {
+        "name": "实用行动型",
+        "subtitle": "效率与结果",
+        "traits": [
+          "务实高效",
+          "执行力强",
+          "注重结果",
+          "解决问题",
+          "行动导向"
+        ]
+      },
+      "identicalOrderedTraits": true
+    }
+  ]
+}

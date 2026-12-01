@@ -7,7 +7,7 @@
 - 研发线 `codex/mindquiz-development` 从远端候选 `07a1718c66cdcfe9ecd838131a0604b03060ce11` 开始。`main` 为 `7e929d5`。Git 祖先确认 PR #2 `d1481b3`、PR #3 `c604da0` 和 P03-R01 `102f802` 已包含在候选内。远端 PR #2、#3 均为 OPEN。
 - 已核对 `07a1718` 业务代码和历史功能受测 `6f9d2d5` 一致。本次独立 Git 快照复验的 12 个进程均通过，覆盖既有五项、30 条游客及大五研究。 [复验及退出码](evidence/mq-v2/takeover/07a1718-verification.json)
 - `5a0371f` 公共文件暂存已在环回静态服务器验证，首页游客五条路径通过。SQLite 使用真实迁移、合成数据和环回服务验证备份恢复，精确归档复验通过。 [本地演练及退出码](QA.md#v2-接管与发布准备)
-- 16 道原创图形与逻辑题已在真实研究路由运行，题库、答案盲审、计分及逐题报告进入冻结前实测。入口为 `/candidate/research/logic-challenge/`，启动时选 `--logic`。默认五项和大五研究入口各自回归。
+- `a0d07ca` 交付 16 道原创题的真实研究入口。`a0f7579` 修复首屏恢复，已在冻结版复验五视口、报告和资源 503。最终继承回归仍在进行。入口为 `/candidate/research/logic-challenge/`，启动时选 `--logic`。 [阶段证据](evidence/p03-r03/README.md)
 
 ## 风险、审批和下一项
 
@@ -21,6 +21,7 @@ MQ-001 至 MQ-005 均开放。技术工作集中在准确候选版本回归、�
 git status --short --branch
 git log -6 --oneline
 node scripts/serve-product-candidate.mjs 5508 --research
+node scripts/serve-product-candidate.mjs 5509 --logic
 node --experimental-default-type=module --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs tests/ci/product-scale.test.mjs
 ```
 

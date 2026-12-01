@@ -1,0 +1,87 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "P03-R03-2026-12-02",
+  "project": "MindQuiz",
+  "title": "原创图形推理与逻辑挑战",
+  "reviewed_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "status": "inherited_regression_running",
+  "source": {
+    "branch": "codex/mindquiz-development",
+    "baseline": "07a1718c66cdcfe9ecd838131a0604b03060ce11",
+    "scoring_and_content": "56a468b44ab6a3177d80174d20e905e47b00b2bf",
+    "initial": "a0d07cab18a13d72635250efcd2356f1b177f122",
+    "tested_functional": "a0f7579e3e1fecdb781dc9a2c620cafe7ad7d859"
+  },
+  "candidate": {
+    "command": "node scripts/serve-product-candidate.mjs 5509 --logic",
+    "path": "/candidate/research/logic-challenge/",
+    "questions": 16,
+    "categories": [
+      "pattern",
+      "sequence",
+      "spatial",
+      "condition"
+    ],
+    "correct_positions": "CBDB BDAC ACAD DBCA",
+    "responses": "same stable ID pairs as shared candidate; require all 16 unique and valid",
+    "report": "correctCount, total, rounded percentage, four actual categories and worked solutions",
+    "retention": "page memory; actual exit, reload, restart and back-forward validated",
+    "default_catalog_size": 5,
+    "production": false
+  },
+  "verified": [
+    "16 unique keys independently computed from answer-free content",
+    "64 actual item-option mappings and reproducible fixtures",
+    "5 complete runs (16 questions each) with results in actual DOM",
+    "ordinary bytes equal in 4 option configurations",
+    "320x600 and 390x844 first-screen recovery, keyboard/button directory/actual reload"
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "priority": "P2",
+      "problem": "初稿可由组内正确位置镜像获得线索。",
+      "change": "交换题2和11的选项布局，各位置仍为四个正确项。",
+      "evidence": "docs/evidence/p03-r03/independent-key.json"
+    },
+    {
+      "id": "F02",
+      "priority": "P1",
+      "problem": "模块503时，短屏 首屏 下方提示，焦点在BODY，遗留操作不可用。",
+      "change": "首屏专用恢复页，标题聚焦，实际目录和重试后能进入第一题。",
+      "issue": "MQ-023",
+      "evidence": "docs/evidence/p03-r03/bootstrap-before-after.json"
+    },
+    {
+      "id": "F03",
+      "priority": "P2",
+      "problem": "工作区两次脚本失败，报告外层及图形内层标题选择冲突，桌面用触屏退出。",
+      "change": "限定直接子标题，以原生键盘完成桌面退出，保留初始两个进程的实际错误。",
+      "evidence": [
+        "docs/evidence/p03-r03/first-warm-browser.log",
+        "docs/evidence/p03-r03/second-warm-browser.log"
+      ]
+    }
+  ],
+  "evidence": {
+    "content": "docs/evidence/p03-r03/item-review.json",
+    "independent": "docs/evidence/p03-r03/independent-key.json",
+    "browser": "docs/evidence/p03-r03/logic-browser.jsonl",
+    "initial_full": "docs/evidence/p03-r03/initial-regression.json",
+    "initial_exits": "docs/evidence/p03-r03/initial-exits.jsonl",
+    "screens": "docs/evidence/p03-r03/README.md"
+  },
+  "pending": [
+    "final exact inherited browsers and exits",
+    "用户实际难度、真机、Safari、完整读屏",
+    "正式权利与五项P0审批"
+  ],
+  "next": "MQD-008 P03-R04 数字顺序练习",
+  "console_sync": {
+    "submitted": false,
+    "status": "stored_in_repository",
+    "reason": "现有控制台尚无 MindQuiz 映射。"
+  }
+}

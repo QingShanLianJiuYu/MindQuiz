@@ -1,0 +1,10 @@
+{"playwright":"1.56.1","version":"26.0","revision":"2215","executable":"/home/agent/.cache/ms-playwright/webkit-2215/pw_run.sh","binaryPresent":false}
+Error: browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/webkit-2215/pw_run.sh
+╔═════════════════════════════════════════════════════════════════════════╗
+║ Looks like Playwright Test or Playwright was just installed or updated. ║
+║ Please run the following command to download new browsers:              ║
+║                                                                         ║
+║     npx playwright install                                              ║
+║                                                                         ║
+║ <3 Playwright Team                                                      ║
+╚═════════════════════════════════════════════════════════════════════════╝

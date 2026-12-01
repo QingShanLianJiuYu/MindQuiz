@@ -474,3 +474,15 @@ node --experimental-default-type=module tests/ci/product-scale-browser.mjs
 发布范围工作 `5a0371f` 用显式 17 项首页文件暂存到新目录。4 项单测及 5 条旧游客代表路径通过，首页和主模块请求 200，本次范围外的 9 个路径在暂存服务返回 404。管理员与充值按声明的文件组合各自测试，暂存工具未接入实际部署。 [实测 HTTP、命令和文件](evidence/mq-v2/public-staging/summary.json) · [暂存说明](../deploy/points-system-deploy.md#nginx-与公开文件)
 
 SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库，在线备份后恢复出备份时余额 80，源库保留备份后余额 85。实际环回健康检查和 Prisma 查询通过。精确 `5a0371f` 归档的默认缓存安装退出 254，改用工作区缓存后安装成功。首次恢复子进程的 schema engine 空错误退出 1。随后从归档根目录运行并启用 schema engine 诊断，实测退出 0，原错误未提供更具体原因。 [演练说明](evidence/mq-v2/restore/README.md) · [精确复验与原失败](evidence/mq-v2/restore/exact-5a0371f.json)
+
+## P03-R03 独立正误和故障恢复
+
+冻结实现 `a0d07ca` 完成五种视口的全部 16 题。独立内容按无键题库与原图数据推导，再核查运行题库。正误新增单测 12/12，含 64 个题项／选项映射、未完成、跨题、重放、全对、全错、分类汇总与舍入。浏览器逐题查真实选择与解析，物理键盘和模拟触控覆盖改答、缺答、连点、退出、返回及资源异常。 [原始题键](evidence/p03-r03/independent-key.json) · [截图与失败记录](evidence/p03-r03/README.md)
+
+初版资源 503 的选择器能够找到提示，但是短屏初始位置不在视口内。`a0f7579` 给专用恢复页、可见焦点、刷新和返回目录。两种手机尺寸独立实跑，320×600 标题从 y≈48 开始，两个操作均在首屏。冻结版本 7 项新增浏览器全绿，完整继承回归仍在执行。 [独立前后对照](evidence/p03-r03/bootstrap-before-after.json) · [冻结的候选浏览器](evidence/p03-r03/logic-browser.jsonl)
+
+当前 Playwright WebKit 未安装，依赖检查见七个未满足的系统包。Safari、实体手机及完整读屏按独立环境验收。 [WebKit 环境](evidence/mq-v2/compatibility/dependency-inventory.jsonl)
+
+### 并行存量审计
+
+`a0f7579` 的 `js/data.js` 和 `js/tests.js` 已核对。对决策与思维两套旧题的全部合法位置向量，独立加总及旧引擎交叉验证共 4,096 / 4,096 组一致。审计命令在实际工作区重新运行并与独立原始结果逐字节相同。候选交互及正式文案另验。 [逐题对照](evidence/p03-r07/decision-audit/README.md) · [实际结果](evidence/p03-r07/decision-audit/mechanical-evidence.json)

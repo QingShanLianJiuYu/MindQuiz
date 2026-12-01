@@ -79,7 +79,7 @@
       "depends_on": [
         "MQD-001"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "准备 12–16 道原创、明确、稳定编号的题",
         "独立推出每题唯一正确项并核对错误选项",
@@ -89,12 +89,15 @@
         "js/productLogic.js",
         "docs/evidence/p03-r03/independent-key.json"
       ],
-      "tested_code": null,
-      "evidence": [],
+      "tested_code": "56a468b",
+      "evidence": [
+        "docs/evidence/p03-r03/independent-key.json",
+        "docs/evidence/p03-r03/item-review.json"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "收齐题面与独立答案再锁定。"
+      "next": "正式内容审核和未经实测的难度另行签收。"
     },
     {
       "id": "MQD-004",
@@ -105,7 +108,7 @@
       "depends_on": [
         "MQD-001"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "完整性、重复、跨题和非法答案检查",
         "每类实答对数、整体百分比和逐题状态以独立输入核对"
@@ -114,12 +117,15 @@
         "js/productCorrectness.js",
         "tests/ci/product-correctness.test.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
+      "tested_code": "a0d07cab18a13d72635250efcd2356f1b177f122",
+      "evidence": [
+        "tests/ci/product-correctness.test.mjs",
+        "docs/evidence/p03-r03/independent-key.json"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "实现纯函数并与盲审向量对照。"
+      "next": "完整工程回归沿用现有类型与五维计分。"
     },
     {
       "id": "MQD-005",
@@ -130,7 +136,7 @@
       "depends_on": [
         "MQD-001"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "默认目录五项，研究入口须独立显式启用",
         "复用共享流程，图形与文字可读，结果只留当次"
@@ -142,12 +148,15 @@
         "css/product-logic.css",
         "scripts/serve-product-candidate.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
+      "tested_code": "a0d07cab18a13d72635250efcd2356f1b177f122",
+      "evidence": [
+        "docs/evidence/p03-r03/logic-browser.jsonl",
+        "docs/evidence/p03-r03/independent-wiring.log"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "在真实候选集成介绍、答题、报告和退出路径。"
+      "next": "冻结快照继续验证存量的浏览器、目录和量表。"
     },
     {
       "id": "MQD-006",
@@ -159,9 +168,10 @@
         "MQD-002",
         "MQD-003",
         "MQD-004",
-        "MQD-005"
+        "MQD-005",
+        "MQD-020"
       ],
-      "status": "BLOCKED",
+      "status": "RUNNING",
       "acceptance": [
         "五个视口完整答题、改答、缺答、重复及退出",
         "测试局部资源失败、隔离和既有全部质量门",
@@ -172,12 +182,14 @@
         ".github/workflows/quality.yml",
         "docs/P03-R03.review.json"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
-      "blocker": "题库、计分与研究候选正在并行实现；可先准备独立浏览器检查。",
-      "unblock_when": "冻结完整功能提交。",
-      "next": "以独立题键对照实际报告。"
+      "tested_code": "a0f7579e3e1fecdb781dc9a2c620cafe7ad7d859",
+      "evidence": [
+        "docs/evidence/p03-r03/logic-browser.jsonl"
+      ],
+      "attempts": 5,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "核收修复后的精确全量测试并与原版复验对照。"
     },
     {
       "id": "MQD-007",
@@ -267,32 +279,32 @@
     {
       "id": "MQD-010",
       "stage": "P03-R07",
-      "title": "存量决策与思维题内容去重",
+      "title": "存量决策与思维题机械重复审计",
       "user_value": "减少两个近似题目对用户的重复承诺",
       "priority": "P2",
       "depends_on": [
         "MQD-003"
       ],
-      "status": "BLOCKED",
+      "status": "VERIFIED",
       "acceptance": [
-        "对照两套题的实际条件、权重和结果产出",
-        "用一项可逆的小候选验证明确新增用途",
-        "旧稳定 ID 与历史可读"
+        "对照题目、权重和报告的实际产出",
+        "用独立加总和真实引擎枚举每种合法答卷",
+        "记录可逆替代和旧记录合同"
       ],
       "files": [
         "docs/CONTENT.md",
         "docs/ROADMAP.md",
         "js/tests.js"
       ],
-      "tested_code": null,
+      "tested_code": "a0f7579e3e1fecdb781dc9a2c620cafe7ad7d859",
       "evidence": [
-        "docs/CONTENT.md",
-        "docs/ROADMAP.md"
+        "docs/evidence/p03-r07/decision-audit/mechanical-evidence.json",
+        "docs/evidence/p03-r07/decision-audit/README.md"
       ],
-      "attempts": 0,
-      "blocker": "先收齐首项原创内容做法和审核证据。",
-      "unblock_when": "完成首项内容盲审。",
-      "next": "建立实际选题与报告的题级对照。"
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "建立单个有动作产出的极小候选，并与静态清单比对，推迟正式采纳。"
     },
     {
       "id": "MQD-011",
@@ -480,11 +492,12 @@
       ],
       "tested_code": null,
       "evidence": [
-        "docs/P03-R02.review.json"
+        "docs/evidence/mq-v2/compatibility/availability.log",
+        "docs/evidence/mq-v2/compatibility/dependency-inventory.jsonl"
       ],
-      "attempts": 0,
-      "blocker": "研究挑战未达工程门；真实终端和读屏访问也尚未确认。",
-      "unblock_when": "进入可测版本，分别取得各终端。",
+      "attempts": 1,
+      "blocker": "本机 Playwright WebKit 二进制及七个系统依赖缺失，未配置系统包工具。真机及完整读屏尚未接入。",
+      "unblock_when": "具备合适包依赖或独立 WebKit 运行环境，再分别核实 Safari、手机及读屏。",
       "next": "检查现有 WebKit 支持，按可用范围执行。"
     },
     {
@@ -539,6 +552,65 @@
       "blocker": "现有控制台仅 navigation 与 newtab。",
       "unblock_when": "控制台提供 MindQuiz 明确映射和写入权限。",
       "next": "所有轮次继续按实际证据保存仓库。"
+    },
+    {
+      "id": "MQD-020",
+      "stage": "P03-R03",
+      "title": "候选模块失败时提供首屏恢复",
+      "user_value": "短屏看到失败原因和可执行恢复入口",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-005"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "320×600 和普通手机宽度的故障提示、焦点和操作可见",
+        "实际返回五项及刷新后恢复第 1 题",
+        "无遗留旧控件"
+      ],
+      "files": [
+        "js/main.js",
+        "css/product-candidate.css",
+        "tests/ci/product-logic-browser.mjs"
+      ],
+      "tested_code": "a0f7579e3e1fecdb781dc9a2c620cafe7ad7d859",
+      "evidence": [
+        "docs/evidence/p03-r03/bootstrap-before-after.json",
+        "docs/evidence/p03-r03/logic-browser.jsonl"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "保留在继承全量门及浏览器兼容验收。"
+    },
+    {
+      "id": "MQD-021",
+      "stage": "P03-R07",
+      "title": "验证决策前一问可逆候选",
+      "user_value": "帮助人在低风险决定前找到一个会改变选项的待核对条件",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-008",
+        "MQD-010"
+      ],
+      "status": "BLOCKED",
+      "acceptance": [
+        "实际小流程产生一个现实核对动作和停止条件",
+        "与静态清单比较是否需要交互",
+        "两个旧 ID、报告历史及权益仍按原合同"
+      ],
+      "files": [
+        "docs/CONTENT.md",
+        "docs/ROADMAP.md"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/evidence/p03-r07/decision-audit/README.md"
+      ],
+      "attempts": 0,
+      "blocker": "按产品优先级先完成顺序记忆候选。",
+      "unblock_when": "记忆练习工程门通过，且决策候选保持低风险场景。",
+      "next": "制作一个独立低风险任务，验证正确性与旧路径兼容。"
     }
   ]
 }

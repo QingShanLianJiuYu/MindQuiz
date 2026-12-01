@@ -1,0 +1,18 @@
+Observed exit: 1
+{"check":"independent research modes preserve default catalog","result":"pass","catalogIds":["spirit-animal","communication-style","happiness-source","ei-person","meeting-role"],"modes":4,"identicalPublicDocuments":6}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.innerText: Error: strict mode violation: locator('#modal-content').locator('[data-logic-question="LGC-01"]').locator('summary') resolved to 2 elements:
+    1) <summary>…</summary> aka getByText('第 1 题 图形规律 答对')
+    2) <summary>图形说明</summary> aka getByRole('figure').getByText('图形说明')
+
+Call log:
+  - waiting for locator('#modal-content').locator('[data-logic-question="LGC-01"]').locator('summary')
+
+    at readReport (/workspace/MindQuiz/tests/ci/product-logic-browser.mjs:157:47)
+    at async journey (/workspace/MindQuiz/tests/ci/product-logic-browser.mjs:268:20)
+    at async file:///workspace/MindQuiz/tests/ci/product-logic-browser.mjs:360:37
+
+Node.js v22.23.5

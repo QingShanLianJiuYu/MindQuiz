@@ -1,0 +1,13 @@
+Observed exit: 1
+{"check":"independent research modes preserve default catalog","result":"pass","catalogIds":["spirit-animal","communication-style","happiness-source","ei-person","meeting-role"],"modes":4,"identicalPublicDocuments":6}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.
+    at journey (/workspace/MindQuiz/tests/ci/product-logic-browser.mjs:283:41)
+    at async file:///workspace/MindQuiz/tests/ci/product-logic-browser.mjs:361:37 {
+  name: 'Error'
+}
+
+Node.js v22.23.5
