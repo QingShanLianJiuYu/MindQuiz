@@ -100,29 +100,34 @@ try {
     assert.equal((await context.request.get(`${origin}/api/user/me`)).status(), 401);
   }
 
-  async function answerQuiz(id) {
+  async function answerUntilLastQuestion(id) {
     const quiz = allTests.find(test => test.id === id);
     assert.ok(quiz);
     await page.locator(`.test-card[data-test-id="${id}"] .start-btn`).click();
     const modal = page.locator('#modal-content');
     await modal.locator('[data-action="start-test"]').click();
-    for (const question of quiz.questions) {
+    const option = modal.locator('[data-action="select-option"][data-option-index="0"]');
+    for (const [index, question] of quiz.questions.entries()) {
       await page.waitForFunction(text => {
         const heading = document.querySelector('#modal-content h3');
         return heading?.textContent.trim() === text;
       }, question.question.trim());
-      await modal.locator('[data-action="select-option"][data-option-index="0"]').click();
+      if (index < quiz.questions.length - 1) await option.click();
     }
-    return modal;
+    return { modal, lastOption: option };
   }
 
   async function completeQuiz(id, authenticated) {
-    const consume = authenticated ? watchApi(page, '/points/consume', 'POST') : null;
-    const modal = await answerQuiz(id);
-    if (consume) {
-      const response = await consume;
+    const { modal, lastOption } = await answerUntilLastQuestion(id);
+    if (authenticated) {
+      const [response] = await Promise.all([
+        watchApi(page, '/points/consume', 'POST'),
+        lastOption.click(),
+      ]);
       assert.equal(response.status(), 200);
       assert.equal((await response.json()).data.charged, 0);
+    } else {
+      await lastOption.click();
     }
     await modal.locator('.result-emoji').waitFor();
     await modal.locator('[data-action="go-home"]').click();
@@ -157,10 +162,13 @@ try {
   await userButton(page).waitFor();
   await expectHistory(page, accountA);
 
-  const beforeQuote = watchApi(page, '/points/consume', 'POST');
-  const modal = await answerQuiz(accountA);
+  const { modal, lastOption } = await answerUntilLastQuestion(accountA);
   const confirmation = page.locator('.points-confirm-modal');
-  const firstQuote = await beforeQuote;
+  // Watch before the triggering click, after the preceding questions are complete.
+  const [firstQuote] = await Promise.all([
+    watchApi(page, '/points/consume', 'POST'),
+    lastOption.click(),
+  ]);
   assert.equal(firstQuote.status(), 200);
   assert.equal((await firstQuote.json()).data.confirmationRequired, true);
   await confirmation.locator('[data-act="cancel"]').click();
