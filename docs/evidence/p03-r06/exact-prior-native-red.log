@@ -1,0 +1,34 @@
+{"viewport":[1440,900],"overlap":[423,459],"afterTaps":1,"trace":[{"detail":1,"trusted":true,"x":423,"y":459,"action":"pair-consent"},{"detail":2,"trusted":true,"x":423,"y":459},{"detail":2,"trusted":true,"x":423,"y":459,"action":"pair-answer"}]}
+{"viewport":[768,1024],"overlap":[94,438],"afterTaps":1,"trace":[{"detail":1,"trusted":true,"x":94,"y":438,"action":"pair-consent"},{"detail":2,"trusted":true,"x":94,"y":438},{"detail":2,"trusted":true,"x":94,"y":438,"action":"pair-answer"}]}
+{"viewport":[390,844],"overlap":null,"afterTaps":null,"trace":null}
+{"viewport":[320,780],"overlap":null,"afterTaps":null,"trace":null}
+{"viewport":[320,600],"overlap":null,"afterTaps":null,"trace":null}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: a repeat consent tap must not choose a later private answer
++ actual - expected
+
++ [
++   [
++     1440,
++     900
++   ],
++   [
++     768,
++     1024
++   ]
++ ]
+- []
+
+    at file:///workspace/work/mq-v2-baseline/pair-independent/consent-double-tap.mjs:51:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [ [ 1440, 900 ], [ 768, 1024 ] ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

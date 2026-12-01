@@ -10,6 +10,7 @@
 - `a0f7579` 原创 16 题及首屏恢复完成。入口为 `/candidate/research/logic-challenge/`，启动时选 `--logic`。 [阶段证据](evidence/p03-r03/README.md) · [回归](evidence/p03-r03/final-regression.json)
 - `1f4a111` 数字顺序练习五视口及继承回归通过。用 `--memory` 访问 `/candidate/research/sequence-memory/`。 [阶段证据](evidence/p03-r04/README.md)
 - 最新完整受测功能 `3486afe`，职业活动兴趣六项浏览器通过，继承全量 16 个进程退出 0。用 `--career` 访问 `/candidate/research/career-interests/`。 [实跑](evidence/p03-r05/README.md) · [全量](evidence/p03-r05/final-regression.json)
+- `e30423e` 同机双人计划已跑五视口和独立前后对照，继承全量仍执行。用 `--pair-plan` 访问 `/candidate/research/pair-planning/`。 [阶段证据](evidence/p03-r06/README.md)
 
 ## 风险、审批和下一项
 
@@ -26,6 +27,7 @@ node scripts/serve-product-candidate.mjs 5508 --research
 node scripts/serve-product-candidate.mjs 5509 --logic
 node scripts/serve-product-candidate.mjs 5510 --memory
 node scripts/serve-product-candidate.mjs 5511 --career
+node scripts/serve-product-candidate.mjs 5512 --pair-plan
 node --experimental-default-type=module --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs tests/ci/product-scale.test.mjs
 ```
 

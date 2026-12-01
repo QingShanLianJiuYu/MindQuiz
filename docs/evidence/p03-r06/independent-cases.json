@@ -1,0 +1,1279 @@
+{
+  "outcome": "passed",
+  "codeHead": "a0a19045c6caea12439115d65e26ff6c49d97d2d",
+  "node": "v22.23.5",
+  "chromium": "156.0.8078.79",
+  "environment": "Only original MindQuiz candidate on loopback, local Chromium, synthetic actors A and B; no user data or real participants, device viewports emulated.",
+  "sourceHashes": {
+    "js/main.js": "dead47af76ec5f414780efdf879422f99a1317a1da0f6aa17169f3e803a8ab54",
+    "js/productPairPlan.js": "9843ddbe505b709681941290b383641c449d5de26667f73988f5f884f45ccef7",
+    "js/productPairPlanContent.js": "2f5ca4658d90b96d79252197a900e39eba7bd2a7f37ba6aad8a7f38c3c8f9102",
+    "js/productPairPlanController.js": "9fdc281f0f28af9bf7341f671b536d05f08ffb4b4a7f330b559ca635e3580e58",
+    "js/productPairPlanView.js": "c66056451942df223f98bb1b015de489a1b34b758fc64bf21e697e9584a7a6a9",
+    "scripts/serve-product-candidate.mjs": "55daf0b34ce017fdf302b118e2b476b2ba39c0e8bd675733872d9a825d200630"
+  },
+  "cases": [
+    {
+      "case": "matching-both-theme",
+      "viewport": [
+        320,
+        600
+      ],
+      "errors": [],
+      "traffic": [
+        {
+          "url": "http://127.0.0.1:36061/candidate/research/pair-planning/",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/style.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-candidate.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-pair-plan.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/main.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/data.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/tests.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/components.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/history.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/confetti.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/share.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/whimsy.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/paywall.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/auth.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/userCenter.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/authModal.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/api.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/payChannel.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanController.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productView.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/assets/p02-r03/brand-favicon.svg",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productArt.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productBrand.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productShare.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlan.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanContent.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanView.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-brand.css",
+          "method": "GET",
+          "post": null
+        }
+      ],
+      "handoffAfterA": {
+        "states": "handoff",
+        "radio": 0,
+        "proposedChoiceIds": 0,
+        "shared": 0,
+        "text": "MindQuiz\n心测\n退出并清除\n请把设备交给第二位\n\n接过设备后，由这一位亲自决定是否参与接下来的选择。\n\n我是第二位，继续",
+        "focus": "请把设备交给第二位"
+      },
+      "BInitial": {
+        "seat": "B",
+        "initialChecked": 0,
+        "initialMarkupChecked": 0,
+        "possibleOptionCount": 16,
+        "progress": "0/4"
+      },
+      "exactFirstApprovalDoublePoint": [
+        160,
+        319
+      ],
+      "afterOnlyA": {
+        "states": "handoff",
+        "radio": 0,
+        "proposedChoiceIds": 0,
+        "shared": 0,
+        "text": "MindQuiz\n心测\n退出并清除\n请把设备交给第二位\n\n接过设备后，由这一位亲自决定共同页可以显示什么。\n\n我是第二位，继续",
+        "focus": "MindQuiz 心测\n    退出并清除\n  \n    请把设备交给第二位\n    接过设备后，由这一位亲自决定共同页可以显示什么。\n    我是第二位，继续"
+      },
+      "firstApprovalTouchTrace": [
+        {
+          "trusted": true,
+          "detail": 1,
+          "action": "pair-take-device",
+          "x": 208,
+          "y": 235,
+          "phase": "handoff"
+        },
+        {
+          "trusted": true,
+          "detail": 1,
+          "action": "pair-ack-theme",
+          "x": 160,
+          "y": 319,
+          "phase": "confirm"
+        },
+        {
+          "trusted": true,
+          "detail": 2,
+          "x": 160,
+          "y": 314,
+          "phase": "handoff"
+        }
+      ],
+      "sharedText": "要不要各找两块直边的拼图，再一起看看能从哪段边开始？",
+      "afterExit": {
+        "states": "ended",
+        "radio": 0,
+        "proposedChoiceIds": 0,
+        "shared": 0,
+        "text": "MindQuiz\n心测\n返回测试目录\n这次练习已清除\n\n可以重新开始，或返回测试目录。\n\n重新开始",
+        "focus": "这次练习已清除"
+      },
+      "storageWrites": [],
+      "result": "passed"
+    },
+    {
+      "case": "different-despite-both-theme",
+      "viewport": [
+        768,
+        1024
+      ],
+      "errors": [],
+      "traffic": [
+        {
+          "url": "http://127.0.0.1:36061/candidate/research/pair-planning/",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/style.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-candidate.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-pair-plan.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/main.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/data.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/tests.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/components.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/history.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/confetti.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/share.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/whimsy.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/paywall.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/auth.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/userCenter.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/authModal.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/api.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/payChannel.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanController.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productView.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productBrand.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlan.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanContent.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanView.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/assets/p02-r03/brand-favicon.svg",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productArt.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productShare.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-brand.css",
+          "method": "GET",
+          "post": null
+        }
+      ],
+      "handoffAfterA": {
+        "states": "handoff",
+        "radio": 0,
+        "proposedChoiceIds": 0,
+        "shared": 0,
+        "text": "MindQuiz\n心测\n退出并清除\n请把设备交给第二位\n\n接过设备后，由这一位亲自决定是否参与接下来的选择。\n\n我是第二位，继续",
+        "focus": "请把设备交给第二位"
+      },
+      "BInitial": {
+        "seat": "B",
+        "initialChecked": 0,
+        "initialMarkupChecked": 0,
+        "possibleOptionCount": 16,
+        "progress": "0/4"
+      },
+      "afterOnlyA": {
+        "states": "handoff",
+        "radio": 0,
+        "proposedChoiceIds": 0,
+        "shared": 0,
+        "text": "MindQuiz\n心测\n退出并清除\n请把设备交给第二位\n\n接过设备后，由这一位亲自决定共同页可以显示什么。\n\n我是第二位，继续",
+        "focus": "请把设备交给第二位"
+      },
+      "sharedText": "看着手边的拼图，各提一个随时能换的小步骤。你们愿意先一起试哪一个？",
+      "afterExit": {
+        "states": "ended",
+        "radio": 0,
+        "proposedChoiceIds": 0,
+        "shared": 0,
+        "text": "MindQuiz\n心测\n返回测试目录\n这次练习已清除\n\n可以重新开始，或返回测试目录。\n\n重新开始",
+        "focus": "这次练习已清除"
+      },
+      "storageWrites": [],
+      "result": "passed"
+    },
+    {
+      "case": "same-offer-second-neutral",
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "traffic": [
+        {
+          "url": "http://127.0.0.1:36061/candidate/research/pair-planning/",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/style.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-candidate.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-pair-plan.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/main.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/data.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/tests.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/components.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/history.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/confetti.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/share.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/whimsy.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/paywall.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/auth.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/userCenter.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/authModal.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/api.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/payChannel.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanController.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productView.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/assets/p02-r03/brand-favicon.svg",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productBrand.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlan.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanContent.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanView.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productArt.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productShare.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-brand.css",
+          "method": "GET",
+          "post": null
+        }
+      ],
+      "handoffAfterA": {
+        "states": "handoff",
+        "radio": 0,
+        "proposedChoiceIds": 0,
+        "shared": 0,
+        "text": "MindQuiz\n心测\n退出并清除\n请把设备交给第二位\n\n接过设备后，由这一位亲自决定是否参与接下来的选择。\n\n我是第二位，继续",
+        "focus": "请把设备交给第二位"
+      },
+      "BInitial": {
+        "seat": "B",
+        "initialChecked": 0,
+        "initialMarkupChecked": 0,
+        "possibleOptionCount": 16,
+        "progress": "0/4"
+      },
+      "afterOnlyA": {
+        "states": "handoff",
+        "radio": 0,
+        "proposedChoiceIds": 0,
+        "shared": 0,
+        "text": "MindQuiz\n心测\n退出并清除\n请把设备交给第二位\n\n接过设备后，由这一位亲自决定共同页可以显示什么。\n\n我是第二位，继续",
+        "focus": "请把设备交给第二位"
+      },
+      "sharedText": "看着手边的拼图，各提一个随时能换的小步骤。你们愿意先一起试哪一个？",
+      "afterExit": {
+        "states": "ended",
+        "radio": 0,
+        "proposedChoiceIds": 0,
+        "shared": 0,
+        "text": "MindQuiz\n心测\n返回测试目录\n这次练习已清除\n\n可以重新开始，或返回测试目录。\n\n重新开始",
+        "focus": "这次练习已清除"
+      },
+      "storageWrites": [],
+      "result": "passed"
+    },
+    {
+      "case": "offer-withheld",
+      "viewport": [
+        320,
+        780
+      ],
+      "errors": [],
+      "traffic": [
+        {
+          "url": "http://127.0.0.1:36061/candidate/research/pair-planning/",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/style.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-candidate.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-pair-plan.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/main.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/data.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/tests.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/components.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/history.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/confetti.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/share.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/whimsy.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/paywall.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/auth.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/userCenter.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/authModal.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/api.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/payChannel.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanController.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productView.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/assets/p02-r03/brand-favicon.svg",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productBrand.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlan.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanContent.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanView.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productArt.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productShare.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-brand.css",
+          "method": "GET",
+          "post": null
+        }
+      ],
+      "handoffAfterA": {
+        "states": "handoff",
+        "radio": 0,
+        "proposedChoiceIds": 0,
+        "shared": 0,
+        "text": "MindQuiz\n心测\n退出并清除\n请把设备交给第二位\n\n接过设备后，由这一位亲自决定是否参与接下来的选择。\n\n我是第二位，继续",
+        "focus": "请把设备交给第二位"
+      },
+      "BInitial": {
+        "seat": "B",
+        "initialChecked": 0,
+        "initialMarkupChecked": 0,
+        "possibleOptionCount": 16,
+        "progress": "0/4"
+      },
+      "afterOnlyA": {
+        "states": "handoff",
+        "radio": 0,
+        "proposedChoiceIds": 0,
+        "shared": 0,
+        "text": "MindQuiz\n心测\n退出并清除\n请把设备交给第二位\n\n接过设备后，由这一位亲自决定共同页可以显示什么。\n\n我是第二位，继续",
+        "focus": "请把设备交给第二位"
+      },
+      "sharedText": "看着手边的拼图，各提一个随时能换的小步骤。你们愿意先一起试哪一个？",
+      "afterExit": {
+        "states": "ended",
+        "radio": 0,
+        "proposedChoiceIds": 0,
+        "shared": 0,
+        "text": "MindQuiz\n心测\n返回测试目录\n这次练习已清除\n\n可以重新开始，或返回测试目录。\n\n重新开始",
+        "focus": "这次练习已清除"
+      },
+      "storageWrites": [],
+      "result": "passed"
+    },
+    {
+      "case": "B-withdraws-after-A-confirmation",
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "traffic": [
+        {
+          "url": "http://127.0.0.1:36061/candidate/research/pair-planning/",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/style.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-candidate.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-pair-plan.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/main.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/data.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/tests.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/components.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/history.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/confetti.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/share.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/whimsy.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/paywall.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/auth.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/userCenter.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/authModal.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/api.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/payChannel.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanController.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productView.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productBrand.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlan.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanContent.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanView.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/assets/p02-r03/brand-favicon.svg",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productArt.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productShare.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-brand.css",
+          "method": "GET",
+          "post": null
+        }
+      ],
+      "afterWithdrawal": {
+        "states": "ended",
+        "radio": 0,
+        "proposedChoiceIds": 0,
+        "shared": 0,
+        "text": "MindQuiz\n心测\n返回测试目录\n这次练习已清除\n\n可以重新开始，或返回测试目录。\n\n重新开始",
+        "focus": "这次练习已清除"
+      },
+      "restartedA": {
+        "seat": "A",
+        "initialChecked": 0,
+        "initialMarkupChecked": 0,
+        "possibleOptionCount": 16,
+        "progress": "0/4"
+      },
+      "storageWrites": [],
+      "result": "passed"
+    },
+    {
+      "case": "timed-idle-and-backwards-clock-clear",
+      "viewport": [
+        320,
+        600
+      ],
+      "errors": [],
+      "traffic": [
+        {
+          "url": "http://127.0.0.1:36061/candidate/research/pair-planning/",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/style.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-candidate.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-pair-plan.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/main.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/data.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/tests.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/components.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/history.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/confetti.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/share.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/whimsy.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/paywall.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/auth.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/userCenter.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/authModal.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/api.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/payChannel.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanController.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productView.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/assets/p02-r03/brand-favicon.svg",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productBrand.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlan.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanContent.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanView.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productArt.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productShare.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-brand.css",
+          "method": "GET",
+          "post": null
+        }
+      ],
+      "afterIdle": {
+        "states": "ended",
+        "radio": 0,
+        "proposedChoiceIds": 0,
+        "shared": 0,
+        "text": "MindQuiz\n心测\n返回测试目录\n这次练习已清除\n\n可以重新开始，或返回测试目录。\n\n重新开始",
+        "focus": "这次练习已清除"
+      },
+      "afterBackwardsClock": {
+        "states": "ended",
+        "radio": 0,
+        "proposedChoiceIds": 0,
+        "shared": 0,
+        "text": "MindQuiz\n心测\n返回测试目录\n这次练习已清除\n\n可以重新开始，或返回测试目录。\n\n重新开始",
+        "focus": "这次练习已清除"
+      },
+      "injectedIdleAdvanceMs": 300001,
+      "injectedBackwardsMs": 10000,
+      "storageWrites": [],
+      "result": "passed"
+    },
+    {
+      "case": "background-with-partial-private-selection",
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "traffic": [
+        {
+          "url": "http://127.0.0.1:36061/candidate/research/pair-planning/",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/style.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-candidate.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-pair-plan.css",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/main.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/data.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/tests.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/components.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/history.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/confetti.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/share.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/whimsy.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/paywall.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/auth.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/userCenter.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/authModal.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/api.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/payChannel.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanController.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productView.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/assets/p02-r03/brand-favicon.svg",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productArt.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productBrand.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productShare.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlan.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanContent.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/js/productPairPlanView.js",
+          "method": "GET",
+          "post": null
+        },
+        {
+          "url": "http://127.0.0.1:36061/css/product-brand.css",
+          "method": "GET",
+          "post": null
+        }
+      ],
+      "syntheticHiddenClears": {
+        "states": "ended",
+        "radio": 0,
+        "proposedChoiceIds": 0,
+        "shared": 0,
+        "text": "MindQuiz\n心测\n返回测试目录\n这次练习已清除\n\n可以重新开始，或返回测试目录。\n\n重新开始",
+        "focus": "MindQuiz 心测\n    返回测试目录\n  这次练习已清除可以重新开始，或返回测试目录。\n        重新开始"
+      },
+      "storageWrites": [],
+      "result": "passed"
+    }
+  ]
+}

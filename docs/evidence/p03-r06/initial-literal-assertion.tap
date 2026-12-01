@@ -1,0 +1,152 @@
+TAP version 13
+# Subtest: the actual four prompts have scoped option IDs, a defer each and unique reviewed prompt IDs
+ok 1 - the actual four prompts have scoped option IDs, a defer each and unique reviewed prompt IDs
+  ---
+  duration_ms: 2.504507
+  type: 'test'
+  ...
+# Subtest: own consent and handoff gates prevent either seat from seeing or manipulating the other draft
+ok 2 - own consent and handoff gates prevent either seat from seeing or manipulating the other draft
+  ---
+  duration_ms: 1.96934
+  type: 'test'
+  ...
+# Subtest: incomplete answers, wrong-question choices, non-owned offers and a selected defer cannot become shared
+ok 3 - incomplete answers, wrong-question choices, non-owned offers and a selected defer cannot become shared
+  ---
+  duration_ms: 0.794218
+  type: 'test'
+  ...
+# Subtest: returning to edit replaces a selected option and cannot reuse its former offer
+ok 4 - returning to edit replaces a selected option and cannot reuse its former offer
+  ---
+  duration_ms: 0.972476
+  type: 'test'
+  ...
+# Subtest: replayed or wrong-seat actions cannot supply either consent or second release permission
+ok 5 - replayed or wrong-seat actions cannot supply either consent or second release permission
+  ---
+  duration_ms: 0.948941
+  type: 'test'
+  ...
+# Subtest: fixed shared projection: same offered option and two theme permissions
+not ok 6 - fixed shared projection: same offered option and two theme permissions
+  ---
+  duration_ms: 1.566682
+  type: 'test'
+  location: '/workspace/MindQuiz/tests/ci/product-pair-plan.test.mjs:201:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + '要不要先约好放一块就轮到另一人？一人试放时，另一人可以把找到的备选块放在旁边。'
+    - '要不要先约好放一块就换手？一人试放时，另一人可以把找到的备选块放在旁边。'
+                 ^
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '要不要先约好放一块就换手？一人试放时，另一人可以把找到的备选块放在旁边。'
+  actual: '要不要先约好放一块就轮到另一人？一人试放时，另一人可以把找到的备选块放在旁边。'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/MindQuiz/tests/ci/product-pair-plan.test.mjs:209:17)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: fixed shared projection: irrelevant private edits
+not ok 7 - fixed shared projection: irrelevant private edits
+  ---
+  duration_ms: 1.055642
+  type: 'test'
+  location: '/workspace/MindQuiz/tests/ci/product-pair-plan.test.mjs:201:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + '要不要先约好放一块就轮到另一人？一人试放时，另一人可以把找到的备选块放在旁边。'
+    - '要不要先约好放一块就换手？一人试放时，另一人可以把找到的备选块放在旁边。'
+                 ^
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '要不要先约好放一块就换手？一人试放时，另一人可以把找到的备选块放在旁边。'
+  actual: '要不要先约好放一块就轮到另一人？一人试放时，另一人可以把找到的备选块放在旁边。'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/MindQuiz/tests/ci/product-pair-plan.test.mjs:209:17)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: fixed shared projection: different offers despite a common unoffered answer
+ok 8 - fixed shared projection: different offers despite a common unoffered answer
+  ---
+  duration_ms: 1.623879
+  type: 'test'
+  ...
+# Subtest: fixed shared projection: one seat withholds an offer
+ok 9 - fixed shared projection: one seat withholds an offer
+  ---
+  duration_ms: 0.565333
+  type: 'test'
+  ...
+# Subtest: fixed shared projection: completed deferrals and no offers
+ok 10 - fixed shared projection: completed deferrals and no offers
+  ---
+  duration_ms: 0.686285
+  type: 'test'
+  ...
+# Subtest: fixed shared projection: first seat permits only neutral
+ok 11 - fixed shared projection: first seat permits only neutral
+  ---
+  duration_ms: 0.326783
+  type: 'test'
+  ...
+# Subtest: fixed shared projection: second seat permits only neutral
+ok 12 - fixed shared projection: second seat permits only neutral
+  ---
+  duration_ms: 0.320563
+  type: 'test'
+  ...
+# Subtest: clock boundary expires before a valid action and removes all current private state
+ok 13 - clock boundary expires before a valid action and removes all current private state
+  ---
+  duration_ms: 0.394114
+  type: 'test'
+  ...
+# Subtest: only successful activity renews the deadline; invalid and backwards clocks clear
+ok 14 - only successful activity renews the deadline; invalid and backwards clocks clear
+  ---
+  duration_ms: 0.165509
+  type: 'test'
+  ...
+# Subtest: withdrawal and interruption erase both seats and any released prompt
+ok 15 - withdrawal and interruption erase both seats and any released prompt
+  ---
+  duration_ms: 0.718393
+  type: 'test'
+  ...
+# Subtest: malformed or ambiguous definitions cannot start and later config edits cannot change an active session
+ok 16 - malformed or ambiguous definitions cannot start and later config edits cannot change an active session
+  ---
+  duration_ms: 0.577761
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 14
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 137.749381

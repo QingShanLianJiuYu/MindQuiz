@@ -1,0 +1,263 @@
+{
+  "result": "passed",
+  "scope": "Only original MindQuiz candidate on loopback, local Chromium, synthetic actors A and B; no user data or real participants, device viewports emulated.",
+  "actualBuild": {
+    "baseCommit": "a0a19045c6caea12439115d65e26ff6c49d97d2d",
+    "sourceHashes": {
+      "js/main.js": "dead47af76ec5f414780efdf879422f99a1317a1da0f6aa17169f3e803a8ab54",
+      "js/productPairPlan.js": "9843ddbe505b709681941290b383641c449d5de26667f73988f5f884f45ccef7",
+      "js/productPairPlanContent.js": "2f5ca4658d90b96d79252197a900e39eba7bd2a7f37ba6aad8a7f38c3c8f9102",
+      "js/productPairPlanController.js": "9fdc281f0f28af9bf7341f671b536d05f08ffb4b4a7f330b559ca635e3580e58",
+      "js/productPairPlanView.js": "c66056451942df223f98bb1b015de489a1b34b758fc64bf21e697e9584a7a6a9",
+      "scripts/serve-product-candidate.mjs": "55daf0b34ce017fdf302b118e2b476b2ba39c0e8bd675733872d9a825d200630"
+    },
+    "node": "v22.23.5",
+    "chromium": "156.0.8078.79"
+  },
+  "browserCases": [
+    {
+      "case": "matching-both-theme",
+      "result": "passed",
+      "viewport": [
+        320,
+        600
+      ]
+    },
+    {
+      "case": "different-despite-both-theme",
+      "result": "passed",
+      "viewport": [
+        768,
+        1024
+      ]
+    },
+    {
+      "case": "same-offer-second-neutral",
+      "result": "passed",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "case": "offer-withheld",
+      "result": "passed",
+      "viewport": [
+        320,
+        780
+      ]
+    },
+    {
+      "case": "B-withdraws-after-A-confirmation",
+      "result": "passed",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "case": "timed-idle-and-backwards-clock-clear",
+      "result": "passed",
+      "viewport": [
+        320,
+        600
+      ]
+    },
+    {
+      "case": "background-with-partial-private-selection",
+      "result": "passed",
+      "viewport": [
+        390,
+        844
+      ]
+    }
+  ],
+  "privacyChecks": {
+    "AtoBPrivateHandoff": "no question/option IDs, raw option text, radios or prompt in live DOM",
+    "BStartsIndependent": "four full synthetic case flows opened B selection with 16 static possibilities, no checked input or checked markup, and progress 0/4",
+    "OneApproval": "B handoff after A final allow has zero visible prompt",
+    "TwoApprovals": "one specific cooperative prompt for same optional proposal and dual theme permission; three neutral outcomes for mismatch, neutral-only and withheld proposal",
+    "WithdrawalAndRestart": "B withdrew after A approved, no prompt, terminal page without response data, restart blank",
+    "Expiry": "300001 ms simulated monotonic forward, 10000 ms simulated backward, both erase active data and produce same generic terminal UI",
+    "Background": "synthetic hidden event only, clear observed",
+    "trafficEvents": 196,
+    "storageWrites": 0
+  },
+  "staleTouch": {
+    "postFixTransitions": 6,
+    "tabletBefore": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "type": "consent",
+      "x": 93.59375,
+      "y": 456.875,
+      "afterFirst": {
+        "tag": "SPAN",
+        "radioOption": "DPA-01-defer",
+        "stage": "answer",
+        "checked": []
+      },
+      "afterSecond": {
+        "tag": "SPAN",
+        "radioOption": "DPA-01-defer",
+        "stage": "answer",
+        "checked": [
+          "DPA-01-defer"
+        ]
+      },
+      "tail": [
+        {
+          "eventName": "click",
+          "detail": 2,
+          "trusted": true,
+          "x": 622,
+          "y": 259,
+          "phase": "consent",
+          "target": "P"
+        },
+        {
+          "eventName": "click",
+          "detail": 1,
+          "trusted": true,
+          "x": 94,
+          "y": 457,
+          "action": "pair-consent",
+          "phase": "consent",
+          "target": "BUTTON"
+        },
+        {
+          "eventName": "click",
+          "detail": 2,
+          "trusted": true,
+          "x": 94,
+          "y": 457,
+          "action": "pair-answer",
+          "digit": "DPA-01-defer",
+          "phase": "answer",
+          "target": "SPAN"
+        },
+        {
+          "eventName": "click",
+          "detail": 2,
+          "trusted": true,
+          "x": 94,
+          "y": 457,
+          "action": "pair-answer",
+          "digit": "DPA-01-defer",
+          "phase": "answer",
+          "target": "INPUT"
+        },
+        {
+          "eventName": "change",
+          "trusted": true,
+          "action": "pair-answer",
+          "digit": "DPA-01-defer",
+          "phase": "answer",
+          "target": "INPUT"
+        }
+      ]
+    },
+    "tabletAfter": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "type": "consent",
+      "x": 93.59375,
+      "y": 456.875,
+      "afterFirst": {
+        "tag": "SPAN",
+        "radioOption": "DPA-01-defer",
+        "stage": "answer",
+        "checked": []
+      },
+      "afterSecond": {
+        "tag": "SPAN",
+        "radioOption": "DPA-01-defer",
+        "stage": "answer",
+        "checked": []
+      },
+      "intentional": {
+        "tag": "SPAN",
+        "radioOption": "DPA-01-defer",
+        "stage": "answer",
+        "checked": [
+          "DPA-01-edges"
+        ]
+      },
+      "tail": [
+        {
+          "eventName": "click",
+          "detail": 1,
+          "trusted": true,
+          "x": 71,
+          "y": 534,
+          "action": "pair-begin",
+          "phase": "intro",
+          "target": "BUTTON",
+          "defaultPrevented": false
+        },
+        {
+          "eventName": "click",
+          "detail": 1,
+          "trusted": true,
+          "x": 622,
+          "y": 259,
+          "action": "pair-take-device",
+          "phase": "handoff",
+          "target": "BUTTON",
+          "defaultPrevented": false
+        },
+        {
+          "eventName": "click",
+          "detail": 2,
+          "trusted": true,
+          "x": 622,
+          "y": 259,
+          "phase": "consent",
+          "target": "P",
+          "defaultPrevented": false
+        },
+        {
+          "eventName": "click",
+          "detail": 1,
+          "trusted": true,
+          "x": 94,
+          "y": 457,
+          "action": "pair-consent",
+          "phase": "consent",
+          "target": "BUTTON",
+          "defaultPrevented": false
+        },
+        {
+          "eventName": "click",
+          "detail": 2,
+          "trusted": true,
+          "x": 94,
+          "y": 457,
+          "action": "pair-answer",
+          "digit": "DPA-01-defer",
+          "phase": "answer",
+          "target": "SPAN",
+          "defaultPrevented": true
+        }
+      ]
+    },
+    "instrumentationNote": "One early observer checked preventDefault in a microtask before dispatch finished. Confirmed zero checked; corrected collector to record after dispatch in separate run and retained early observer files."
+  },
+  "limits": "Synthetic seats with local browser clicks. No physical mobile device, participant test or independent attendee identity verification. Visibility interruption used synthetic event. Time was simulated for expiry. Network logs stop at candidate browser scope.",
+  "rawEvidence": [
+    "pair-independent.json",
+    "stale-probe-before-fix.jsonl",
+    "stale-probe-after-fix.jsonl",
+    "stale-probe-instrumentation-early.stderr.log"
+  ],
+  "screens": [
+    "screens/320x600-safe-handoff.png",
+    "screens/matching-both-theme-prompt.png",
+    "screens/different-despite-both-theme-prompt.png",
+    "screens/320x600-ended.png"
+  ]
+}

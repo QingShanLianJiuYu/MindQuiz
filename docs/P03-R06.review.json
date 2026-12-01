@@ -1,0 +1,96 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "P03-R06-2026-12-02",
+  "project": "MindQuiz",
+  "title": "同设备双人活动安排",
+  "reviewed_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "status": "inherited_regression_running",
+  "source": {
+    "branch": "codex/mindquiz-development",
+    "baseline_functional": "3486afec94d31be516e6a651b311bee30ff85b41",
+    "content_and_state": "a1922fed5ca21acbe54c4435b06b2ba3ec6aa19b",
+    "initial": "a0a19045c6caea12439115d65e26ff6c49d97d2d",
+    "tested_functional": "e30423eb4fb01301fb0715b9926c9e2c93344109"
+  },
+  "scope": {
+    "path": "/candidate/research/pair-planning/",
+    "opt_in": "--pair-plan",
+    "questions_per_seat": 4,
+    "real_participant_validation": false,
+    "private_offers_per_seat": 1,
+    "public_prompts": 1,
+    "idle_ms": 300000,
+    "data": "本机当前页，两次展示许可，经撤回、重开、退出或过期清除"
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "priority": "P1",
+      "problem": "触控浏览器在同意的下一阶段把重复点落到原生选项标签并派发 change。",
+      "change": "捕获阶段拦截同位置跨阶段重复点击，取消原生激活。",
+      "evidence": [
+        "docs/evidence/p03-r06/exact-prior-native-red.log",
+        "docs/evidence/p03-r06/consent-after.jsonl",
+        "docs/evidence/p03-r06/exact-final-touch.jsonl",
+        "docs/evidence/p03-r06/exact-final-mouse.jsonl"
+      ]
+    },
+    {
+      "id": "F02",
+      "priority": "P1",
+      "problem": "显示单方选项、差异原因、全部选项或确认细节会超过双方许可。",
+      "change": "每人最多一项提议，交接清除其他答案。双方明确允许相同提议后公开一项，其他情况同一通用句。结束页同文案和同标识。",
+      "evidence": [
+        "docs/evidence/p03-r06/independent-review.json",
+        "docs/evidence/p03-r06/independent-truth-table.jsonl"
+      ]
+    },
+    {
+      "id": "F03",
+      "priority": "P2",
+      "problem": "早期定向断言引用草稿措辞。独立事件初次观测在捕获阶段过早读取默认拦截状态。",
+      "change": "保留原日志，固定验收指向当前内容，点击观测放到事件处理后并检查实际 checked/change。",
+      "evidence": [
+        "docs/evidence/p03-r06/initial-literal-assertion.tap",
+        "docs/evidence/p03-r06/instrumentation-initial.jsonl"
+      ]
+    }
+  ],
+  "tests": {
+    "new_units": 16,
+    "all_current_units": 207,
+    "new_pair_browser": 7,
+    "viewports": 5,
+    "exhaustive_offer_permissions": 676,
+    "authorized_common": 12,
+    "identical_neutral": 664,
+    "data_api_requests": 0,
+    "data_storage_writes": 0,
+    "evidence": [
+      "docs/evidence/p03-r06/pair-plan-browser.jsonl",
+      "docs/evidence/p03-r06/independent-review.json",
+      "docs/evidence/p03-r06/README.md"
+    ]
+  },
+  "pending": [
+    "完整继承回归",
+    "两位真实参与者、真实设备、Safari、完整读屏",
+    "正式多用户和隐私签收"
+  ],
+  "open_p0": [
+    "MQ-001",
+    "MQ-002",
+    "MQ-003",
+    "MQ-004",
+    "MQ-005"
+  ],
+  "formal_approval": false,
+  "next": "MQD-021 低风险决策前一问",
+  "console_sync": {
+    "submitted": false,
+    "status": "stored_in_repository",
+    "reason": "现有控制台尚无 MindQuiz 映射。"
+  }
+}

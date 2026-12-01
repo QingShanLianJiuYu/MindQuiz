@@ -661,7 +661,8 @@
       "user_value": "各自在短流程想清偏好，双方确认后只看到一项共同话题或可行的协商动作",
       "priority": "P2",
       "depends_on": [
-        "MQD-009"
+        "MQD-009",
+        "MQD-024"
       ],
       "status": "RUNNING",
       "acceptance": [
@@ -675,14 +676,45 @@
         "js/",
         "tests/ci/"
       ],
-      "tested_code": null,
+      "tested_code": "e30423eb4fb01301fb0715b9926c9e2c93344109",
       "evidence": [
-        "docs/ROADMAP.md"
+        "docs/evidence/p03-r06/pair-plan-browser.jsonl",
+        "docs/evidence/p03-r06/independent-review.json"
       ],
-      "attempts": 1,
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "接入两次参与、各自四题、各自提议、两个最终确认、过期与撤回。"
+      "next": "冻结版五视口和隐私通过，核收继承全量后转入决策核对候选。"
+    },
+    {
+      "id": "MQD-024",
+      "stage": "P03-R06",
+      "title": "阻止同意连触跨入原生单选题",
+      "user_value": "两位参与者不会因合法同意动作的重复点按而产生未作出的选择",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-009"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "真实同坐标在旧版意外选中",
+        "修复版捕获阶段阻断原生默认激活",
+        "有意的第二次操作、触控和鼠标输入仍有效"
+      ],
+      "files": [
+        "js/productPairPlanController.js",
+        "tests/ci/product-pair-plan-browser.mjs"
+      ],
+      "tested_code": "e30423eb4fb01301fb0715b9926c9e2c93344109",
+      "evidence": [
+        "docs/evidence/p03-r06/exact-prior-native-red.log",
+        "docs/evidence/p03-r06/exact-final-touch.jsonl",
+        "docs/evidence/p03-r06/exact-final-mouse.jsonl"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "保持默认路径和正式设备另验。"
     }
   ]
 }
