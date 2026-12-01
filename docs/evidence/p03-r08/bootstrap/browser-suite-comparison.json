@@ -1,0 +1,68 @@
+[
+  {
+    "snapshot": "baseline",
+    "feature": "memory",
+    "exit": 0,
+    "started": "2026-12-01T17:39:02.048132+00:00",
+    "finished": "2026-12-01T17:39:54.763547+00:00",
+    "count": 7,
+    "passes": 7,
+    "log": "baseline-memory.jsonl",
+    "stderr": "baseline-memory.stderr"
+  },
+  {
+    "snapshot": "baseline",
+    "feature": "pair-plan",
+    "exit": 0,
+    "started": "2026-12-01T17:39:02.058427+00:00",
+    "finished": "2026-12-01T17:39:44.304014+00:00",
+    "count": 7,
+    "passes": 7,
+    "log": "baseline-pair-plan.jsonl",
+    "stderr": "baseline-pair-plan.stderr"
+  },
+  {
+    "snapshot": "baseline",
+    "feature": "decision-checklist",
+    "exit": 0,
+    "started": "2026-12-01T17:39:02.058817+00:00",
+    "finished": "2026-12-01T17:39:23.616032+00:00",
+    "count": 6,
+    "passes": 6,
+    "log": "baseline-decision-checklist.jsonl",
+    "stderr": "baseline-decision-checklist.stderr"
+  },
+  {
+    "snapshot": "proposed",
+    "feature": "memory",
+    "exit": 0,
+    "started": "2026-12-01T17:39:23.616093+00:00",
+    "finished": "2026-12-01T17:40:13.284184+00:00",
+    "count": 7,
+    "passes": 7,
+    "log": "proposed-memory.jsonl",
+    "stderr": "proposed-memory.stderr"
+  },
+  {
+    "snapshot": "proposed",
+    "feature": "pair-plan",
+    "exit": 0,
+    "started": "2026-12-01T17:39:44.304060+00:00",
+    "finished": "2026-12-01T17:40:22.245239+00:00",
+    "count": 7,
+    "passes": 7,
+    "log": "proposed-pair-plan.jsonl",
+    "stderr": "proposed-pair-plan.stderr"
+  },
+  {
+    "snapshot": "proposed",
+    "feature": "decision-checklist",
+    "exit": 0,
+    "started": "2026-12-01T17:39:54.763604+00:00",
+    "finished": "2026-12-01T17:40:13.379264+00:00",
+    "count": 6,
+    "passes": 6,
+    "log": "proposed-decision-checklist.jsonl",
+    "stderr": "proposed-decision-checklist.stderr"
+  }
+]

@@ -1563,21 +1563,24 @@ function showCandidateLoadFailure() {
   recovery.querySelector('h1').focus();
 }
 
+function mountStandaloneCandidate(controller) {
+  Promise.all([controller, import('./productView.js')])
+    .then(([mount, { stageBar }]) => mount({ stageBar }))
+    .catch(showCandidateLoadFailure);
+}
+
 if (decisionChecklistRequested) {
-  Promise.all([
-    import('./productDecisionChecklist.js'), import('./productView.js'),
-  ]).then(([{ mountDecisionChecklist }, { stageBar }]) => mountDecisionChecklist({ stageBar }))
-    .catch(showCandidateLoadFailure);
+  mountStandaloneCandidate(
+    import('./productDecisionChecklist.js').then(({ mountDecisionChecklist }) => mountDecisionChecklist),
+  );
 } else if (pairPlanRequested) {
-  Promise.all([
-    import('./productPairPlanController.js'), import('./productView.js'),
-  ]).then(([{ mountPairPlanning }, { stageBar }]) => mountPairPlanning({ stageBar }))
-    .catch(showCandidateLoadFailure);
+  mountStandaloneCandidate(
+    import('./productPairPlanController.js').then(({ mountPairPlanning }) => mountPairPlanning),
+  );
 } else if (memoryRequested) {
-  Promise.all([
-    import('./productMemoryController.js'), import('./productView.js'),
-  ]).then(([{ mountMemoryPractice }, { stageBar }]) => mountMemoryPractice({ stageBar }))
-    .catch(showCandidateLoadFailure);
+  mountStandaloneCandidate(
+    import('./productMemoryController.js').then(({ mountMemoryPractice }) => mountMemoryPractice),
+  );
 } else if (candidateRequested) {
   Promise.all([
     import('./productContent.js'), import('./productView.js'),
