@@ -1,0 +1,2 @@
+{"case":"pr3-delayed-operation-after-revisit","before":"1","afterFirst":"2","afterBack":"1","selectedAfterBack":0,"afterStaleCallback":"2","expected":"1","events":[{"action":"select-option","at":53,"question":"1"},{"action":"select-option","at":458,"question":"1"},{"action":"go-back","at":792,"question":"2"}]}
+{"case":"pr3-incomplete-report","distinctValidAnswers":9,"visible":true,"historyRecorded":true}

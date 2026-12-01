@@ -1,0 +1,14 @@
+# Browser run started with working-tree patches on 982b3f4.
+# All 11 tested files below matched the fully committed e6197a9 byte for byte.
+# Chromium 156.0.8078.79 / Node 24.22.3 / Playwright 1.62.1
+720cbe6dbee211d72159898110c01880721349b2a3587cc9b6ba8b743ae1e667  index.html
+c02cc76511290273282f74a080c5e61d22b68a5758d6792613e5151103670a78  js/main.js
+97cfec4fa090c70e48c15d1fd329651c14456ff8baf0a370da1ced76940f759a  js/tests.js
+b01948cc5746c7db1141df77c86b44d7ad4e02b4bd9764939abd311e2cc29013  js/productContent.js
+1e39afed16aa2b66689f2eabd353b72b74c048e0fab628d952d8b8cbc6b5b5e9  js/productView.js
+0b3d87f2b96aeaa99f859d09fa26b21f304d56481bb762a79a836c2808cf2094  js/productStorage.js
+0041871255a7afefcc15576aad155715125fe23827152a079dc5905dfb73deb7  js/productShare.js
+938a9f14026851056c1943dbc1b2bdb28fec38342ab9ff7d14904c13832385d8  css/product-candidate.css
+5b870686a182f5ac9d1b3f1d3e787daddbe2f33810373b97b7b5ae5532c884e5  scripts/serve-product-candidate.mjs
+5c973a3327a48a13f36b21e76689b0545f378476ae4a94c8ebdb918de7b8bfab  tests/ci/product-browser.mjs
+6ac1cb1620190c6a2d36e84021af86f239cc918807f8c068e2e2e455c57b48e3  assets/p02-r01/clear-record.webp

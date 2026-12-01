@@ -1,0 +1,1157 @@
+{
+  "round": "P02-R01",
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "baselineCommit": "bc2344f",
+  "gate2Commit": "486ecf3",
+  "integrationCommit": "e6197a9",
+  "browser": "Chromium 156.0.8078.79 headless, Playwright 1.56.1",
+  "scope": "独立归档的环回前端与隔离游客数据。未使用实际账户、付款、外部分享或真实用户数据。",
+  "gate1": {
+    "matchingFiles": 8,
+    "spotRuns": [
+      {
+        "status": "PASS",
+        "case": "missing required answer rejects final submission after nine valid answers",
+        "actual": "test-injected empty first answer rejected; return to question 1 with no history or quota"
+      },
+      {
+        "status": "PASS",
+        "case": "last-question duplicate produces one report, one history write and one quota write",
+        "actual": {
+          "question": null,
+          "reports": 1,
+          "reportInstalls": 1,
+          "history": [
+            {
+              "testId": "spirit-animal",
+              "resultKey": "owl"
+            }
+          ],
+          "quota": 1,
+          "writes": {
+            "history": 1,
+            "quota": 1
+          }
+        }
+      },
+      {
+        "status": "PASS",
+        "case": "pending old completion cannot affect a new test after exit",
+        "actual": "old completion remained obsolete after the paused test guest response arrived"
+      }
+    ]
+  },
+  "gate2": [
+    {
+      "name": "spirit-animal: home",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-hero h1",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 15.39,
+          "borderContrast": 15.39
+        },
+        {
+          "selector": ".mq-hero p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-hero .mq-primary",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(23, 62, 176)",
+          "contrast": 8.93,
+          "borderContrast": 1
+        },
+        {
+          "selector": ".mq-test strong",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 16.1,
+          "borderContrast": 16.1
+        },
+        {
+          "selector": ".mq-metadata",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-footer p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "spirit-animal: direct intro",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-intro-main h2",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 15.39,
+          "borderContrast": 15.39
+        },
+        {
+          "selector": ".mq-intro-copy p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-aside p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-facts dt",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-primary",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(23, 62, 176)",
+          "contrast": 8.93,
+          "borderContrast": 1
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "spirit-animal: unanswered",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-question-body h2",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 15.39,
+          "borderContrast": 15.39
+        },
+        {
+          "selector": ".mq-hint",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-progress label",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-option",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 16.1,
+          "borderContrast": 2
+        },
+        {
+          "selector": ".mq-error",
+          "color": "rgb(149, 35, 60)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7.77,
+          "borderContrast": 7.77
+        },
+        {
+          "selector": ".mq-draft p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "spirit-animal: interrupt",
+      "exitText": "确定要退出吗？\n\n已保存的本机进度可以在测试介绍页继续。\n\n继续答题\n确定退出",
+      "errorPosition": {
+        "text": "请先选择一个答案。",
+        "viewportHeight": 780,
+        "errorY": 720
+      },
+      "keyboardCancelledInSameQuestion": true,
+      "resumeBehavior": "explicit resume restored Q2 and original Q1 answer",
+      "storageState": {
+        "hasDraft": true,
+        "history": 0
+      }
+    },
+    {
+      "name": "spirit-animal: report",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-category",
+          "color": "rgb(23, 62, 176)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 8.93,
+          "borderContrast": 8.93
+        },
+        {
+          "selector": ".mq-lead",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-signals strong",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 16.1,
+          "borderContrast": 16.1
+        },
+        {
+          "selector": ".mq-signals span",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-action-note dd",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(237, 244, 255)",
+          "contrast": 6.62,
+          "borderContrast": 6.62
+        },
+        {
+          "selector": ".mq-versions",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-save-hint",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "spirit-animal: share",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-lead",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-share-preview p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-share-preview strong",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 16.1,
+          "borderContrast": 16.1
+        },
+        {
+          "selector": ".mq-primary",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(23, 62, 176)",
+          "contrast": 8.93,
+          "borderContrast": 1
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "spirit-animal: report and share",
+      "expectedKey": "owl",
+      "preview": "MindQuiz 心测 · 趣味故事\n\n你的灵魂动物是什么？",
+      "personalizedToggle": 1,
+      "noAutostore": true,
+      "reversedFocus": true,
+      "uncaughtErrors": []
+    }
+  ],
+  "candidateIntegration": [
+    {
+      "name": "spirit-animal: home",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-hero h1",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 15.39,
+          "borderContrast": 15.39
+        },
+        {
+          "selector": ".mq-hero p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-hero .mq-primary",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(23, 62, 176)",
+          "contrast": 8.93,
+          "borderContrast": 1
+        },
+        {
+          "selector": ".mq-test strong",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 16.1,
+          "borderContrast": 16.1
+        },
+        {
+          "selector": ".mq-metadata",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-footer p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "spirit-animal: direct intro",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-intro-main h2",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 15.39,
+          "borderContrast": 15.39
+        },
+        {
+          "selector": ".mq-intro-copy p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-aside p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-facts dt",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-primary",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(23, 62, 176)",
+          "contrast": 8.93,
+          "borderContrast": 1
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "spirit-animal: unanswered",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-question-body h2",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 15.39,
+          "borderContrast": 15.39
+        },
+        {
+          "selector": ".mq-hint",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-progress label",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-option",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 16.1,
+          "borderContrast": 2
+        },
+        {
+          "selector": ".mq-error",
+          "color": "rgb(149, 35, 60)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7.77,
+          "borderContrast": 7.77
+        },
+        {
+          "selector": ".mq-draft p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "spirit-animal: interrupt",
+      "exitText": "确定要退出吗？\n\n已保存的本机进度可以在测试介绍页继续。\n\n继续答题\n确定退出",
+      "errorPosition": {
+        "text": "请先选择一个答案。",
+        "viewportHeight": 780,
+        "errorY": 720
+      },
+      "keyboardCancelledInSameQuestion": true,
+      "resumeBehavior": "explicit resume restored Q2 and original Q1 answer",
+      "storageState": {
+        "hasDraft": true,
+        "history": 0
+      }
+    },
+    {
+      "name": "spirit-animal: report",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-category",
+          "color": "rgb(23, 62, 176)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 8.93,
+          "borderContrast": 8.93
+        },
+        {
+          "selector": ".mq-lead",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-evidence-list strong",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 16.1,
+          "borderContrast": 16.1
+        },
+        {
+          "selector": ".mq-evidence-list span",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-action-note p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(237, 244, 255)",
+          "contrast": 6.62,
+          "borderContrast": 6.62
+        },
+        {
+          "selector": ".mq-versions",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-save-hint",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "spirit-animal: share",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-lead",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-share-preview p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-share-preview strong",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 16.1,
+          "borderContrast": 16.1
+        },
+        {
+          "selector": ".mq-primary",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(23, 62, 176)",
+          "contrast": 8.93,
+          "borderContrast": 1
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "spirit-animal: report and share",
+      "expectedKey": "owl",
+      "reportOrder": [
+        "evidence",
+        "example",
+        "strength",
+        "limitation",
+        "action"
+      ],
+      "preview": "MindQuiz 心测 · 趣味故事\n\n你的灵魂动物是什么？",
+      "personalizedToggle": 1,
+      "noAutostore": true,
+      "reversedFocus": true,
+      "uncaughtErrors": []
+    },
+    {
+      "name": "communication-style: home",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-hero h1",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 15.39,
+          "borderContrast": 15.39
+        },
+        {
+          "selector": ".mq-hero p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-hero .mq-primary",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(23, 62, 176)",
+          "contrast": 8.93,
+          "borderContrast": 1
+        },
+        {
+          "selector": ".mq-test strong",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 16.1,
+          "borderContrast": 16.1
+        },
+        {
+          "selector": ".mq-metadata",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-footer p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "communication-style: direct intro",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-intro-main h2",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 15.39,
+          "borderContrast": 15.39
+        },
+        {
+          "selector": ".mq-intro-copy p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-aside p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-facts dt",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-primary",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(23, 62, 176)",
+          "contrast": 8.93,
+          "borderContrast": 1
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "communication-style: unanswered",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-question-body h2",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 15.39,
+          "borderContrast": 15.39
+        },
+        {
+          "selector": ".mq-hint",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-progress label",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-option",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 16.1,
+          "borderContrast": 2
+        },
+        {
+          "selector": ".mq-error",
+          "color": "rgb(149, 35, 60)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7.77,
+          "borderContrast": 7.77
+        },
+        {
+          "selector": ".mq-draft p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "communication-style: interrupt",
+      "exitText": "确定要退出吗？\n\n已保存的本机进度可以在测试介绍页继续。\n\n继续答题\n确定退出",
+      "errorPosition": {
+        "text": "请先选择一个答案。",
+        "viewportHeight": 780,
+        "errorY": 679
+      },
+      "keyboardCancelledInSameQuestion": true,
+      "resumeBehavior": "explicit resume restored Q2 and original Q1 answer",
+      "storageState": {
+        "hasDraft": true,
+        "history": 0
+      }
+    },
+    {
+      "name": "communication-style: report",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-category",
+          "color": "rgb(23, 62, 176)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 8.93,
+          "borderContrast": 8.93
+        },
+        {
+          "selector": ".mq-lead",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-evidence-list strong",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 16.1,
+          "borderContrast": 16.1
+        },
+        {
+          "selector": ".mq-evidence-list span",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-action-note p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(237, 244, 255)",
+          "contrast": 6.62,
+          "borderContrast": 6.62
+        },
+        {
+          "selector": ".mq-versions",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-save-hint",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "communication-style: share",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-lead",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-share-preview p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-share-preview strong",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 16.1,
+          "borderContrast": 16.1
+        },
+        {
+          "selector": ".mq-primary",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(23, 62, 176)",
+          "contrast": 8.93,
+          "borderContrast": 1
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "communication-style: report and share",
+      "expectedKey": "direct",
+      "reportOrder": [
+        "action",
+        "evidence",
+        "example",
+        "strength",
+        "limitation"
+      ],
+      "preview": "MindQuiz 心测 · 沟通反思\n\n你的沟通风格是什么？",
+      "personalizedToggle": 0,
+      "noAutostore": true,
+      "reversedFocus": true,
+      "uncaughtErrors": []
+    },
+    {
+      "name": "happiness-source: home",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-hero h1",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 15.39,
+          "borderContrast": 15.39
+        },
+        {
+          "selector": ".mq-hero p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-hero .mq-primary",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(23, 62, 176)",
+          "contrast": 8.93,
+          "borderContrast": 1
+        },
+        {
+          "selector": ".mq-test strong",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 16.1,
+          "borderContrast": 16.1
+        },
+        {
+          "selector": ".mq-metadata",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-footer p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "happiness-source: direct intro",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-intro-main h2",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 15.39,
+          "borderContrast": 15.39
+        },
+        {
+          "selector": ".mq-intro-copy p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-aside p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-facts dt",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-primary",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(23, 62, 176)",
+          "contrast": 8.93,
+          "borderContrast": 1
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "happiness-source: unanswered",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-question-body h2",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 15.39,
+          "borderContrast": 15.39
+        },
+        {
+          "selector": ".mq-hint",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-progress label",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-option",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 16.1,
+          "borderContrast": 2
+        },
+        {
+          "selector": ".mq-error",
+          "color": "rgb(149, 35, 60)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7.77,
+          "borderContrast": 7.77
+        },
+        {
+          "selector": ".mq-draft p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "happiness-source: interrupt",
+      "exitText": "确定要退出吗？\n\n已保存的本机进度可以在测试介绍页继续。\n\n继续答题\n确定退出",
+      "errorPosition": {
+        "text": "请先选择一个答案。",
+        "viewportHeight": 780,
+        "errorY": 658
+      },
+      "keyboardCancelledInSameQuestion": true,
+      "resumeBehavior": "explicit resume restored Q2 and original Q1 answer",
+      "storageState": {
+        "hasDraft": true,
+        "history": 0
+      }
+    },
+    {
+      "name": "happiness-source: report",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-category",
+          "color": "rgb(23, 62, 176)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 8.93,
+          "borderContrast": 8.93
+        },
+        {
+          "selector": ".mq-lead",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-evidence-list strong",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 16.1,
+          "borderContrast": 16.1
+        },
+        {
+          "selector": ".mq-evidence-list span",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-action-note p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(237, 244, 255)",
+          "contrast": 6.62,
+          "borderContrast": 6.62
+        },
+        {
+          "selector": ".mq-versions",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-save-hint",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "happiness-source: share",
+      "width": 320,
+      "scrollWidth": 320,
+      "textContrast": [
+        {
+          "selector": ".mq-lead",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(247, 250, 255)",
+          "contrast": 7,
+          "borderContrast": 7
+        },
+        {
+          "selector": ".mq-share-preview p",
+          "color": "rgb(72, 87, 111)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 7.32,
+          "borderContrast": 7.32
+        },
+        {
+          "selector": ".mq-share-preview strong",
+          "color": "rgb(20, 33, 56)",
+          "background": "rgb(255, 255, 255)",
+          "contrast": 16.1,
+          "borderContrast": 16.1
+        },
+        {
+          "selector": ".mq-primary",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(23, 62, 176)",
+          "contrast": 8.93,
+          "borderContrast": 1
+        }
+      ],
+      "visibleUnsupportedClaim": false
+    },
+    {
+      "name": "happiness-source: report and share",
+      "expectedKey": "relational",
+      "reportOrder": [
+        "example",
+        "evidence",
+        "action",
+        "strength",
+        "limitation"
+      ],
+      "preview": "MindQuiz 心测 · 生活反思\n\n你的幸福感来源于什么？",
+      "personalizedToggle": 0,
+      "noAutostore": true,
+      "reversedFocus": true,
+      "uncaughtErrors": []
+    }
+  ],
+  "reviewAreas": [
+    {
+      "name": "功能与状态",
+      "scope": "运行验证",
+      "finding": "bc2344f 的缺答、末题重复和挂起回调 3/3；e6197a9 三项退出、取消、恢复及完成到分享均通过。"
+    },
+    {
+      "name": "视觉与品牌",
+      "scope": "实际截图核看",
+      "finding": "486ecf3 的窄屏保留蓝色主操作、明确进度及同风格中断弹层；终版选择状态有独立圆形标记。"
+    },
+    {
+      "name": "响应式与移动",
+      "scope": "320×780 Chromium 移动仿真",
+      "finding": "e6197a9 三项共 15 个主要页面状态无横向溢出。选项未答提示在截图中可见。"
+    },
+    {
+      "name": "题面与报告",
+      "scope": "固定向量、报告阅读、可见文本筛查",
+      "finding": "猫头鹰、沟通 direct、幸福 relational 与固定向量一致。沟通先开场动作，幸福先回看片段，均关联已选项。可见页面未匹配虚构人数、准确率、排名等筛查项。"
+    },
+    {
+      "name": "运行和异常",
+      "scope": "交互观察",
+      "finding": "三条样板路径未见未捕获 JS 异常；缺答有文字提示，取消退出回原题。未独立做性能基准或真实慢网模拟。"
+    },
+    {
+      "name": "无障碍",
+      "scope": "抽样对比度、键盘及焦点",
+      "finding": "84 处文字对比度数值最低 6.62∶1；Esc 可取消退出，分享返回能聚焦原按钮。若以未选选项外边框作为识别线索，其对比度约 2.00∶1，现有可读文字、标记和聚焦轮廓仍在。未做读屏或全量认证。"
+    },
+    {
+      "name": "隐私与数据",
+      "scope": "仅隔离游客 UI 的存储和公开卡片观察",
+      "finding": "草稿显式开启才落盘，完成后清除；历史无自动写入。沟通和幸福卡片没有结果开关。e6197a9 页脚已释明超过 24 小时的草稿在下次打开时清除。"
+    },
+    {
+      "name": "兼容与维护",
+      "scope": "冻结字节和独立回归",
+      "finding": "bc2344f 的 8 个文件与 Gate 1 报告 SHA-256 逐项一致。跨类型样板复用答题、草稿和发布组件，报告块顺序依据类型。存量全量结果由主回归另行记录。"
+    }
+  ],
+  "limits": [
+    "触屏为 Chromium 仿真，读屏、Safari 与物理设备未独立核验",
+    "没有进行生产安全、支付、许可、真实用户或性能基准验证",
+    "无夸大声明为已观察页面的文本模式筛查，和完整内容审查分别记录"
+  ]
+}

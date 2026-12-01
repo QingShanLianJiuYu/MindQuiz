@@ -1,0 +1,316 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "P02-R01-2026-12-01",
+  "project": "MindQuiz",
+  "title": "正式产品实施、核心可靠性与精品体验建设",
+  "reviewed_on": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "source": {
+    "repository": "QingShanLianJiuYu/MindQuiz",
+    "main_at_takeover": "7e929d526633607d5d44b3e834f3cec807f18334",
+    "p00_02_head": "d1481b3ca0f441bbcf7d4c2797540f518f923b7b",
+    "p00_03_head": "c604da03f130c600776aa9fc9654bfa44d64014f",
+    "p00_dependency": "PR #2 is an ancestor of PR #3",
+    "p01_r01": "75c0ff97ad60dbf9c56a4c1214b107f12fe3e203",
+    "p01_r02": "07f6b7cac3ae41f5d08c4c9a6eef856d973083cf",
+    "integration_baseline": "566f180477fe19c43ebbfe6ccee5beb4f817138e",
+    "gate1": "bc2344f",
+    "gate2": "486ecf3",
+    "cross_type": "982b3f4",
+    "tested_revision": "e6197a926bd8c0423fad3fc3f7286db6b131d0f3",
+    "candidate_branch": "codex/p02-r01-product",
+    "prior_pr_status": {
+      "1": "MERGED",
+      "2": "OPEN",
+      "3": "OPEN"
+    }
+  },
+  "environment": {
+    "production_used": false,
+    "candidate_start": "node scripts/serve-product-candidate.mjs 5501",
+    "candidate_access": "http://127.0.0.1:5501/candidate/",
+    "candidate_backend": "同源环回只读访客 fixture",
+    "isolated_backend_regression": "Express/Prisma + 临时 SQLite + 虚拟账号和合成订单",
+    "node": [
+      "22.23.5",
+      "24.22.3"
+    ],
+    "chromium": "156.0.8078.79",
+    "playwright": [
+      "1.56.1",
+      "1.62.1"
+    ],
+    "tested_viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        780
+      ]
+    ],
+    "external_preview": "无 HTTP 门户，仅环回／获准转发"
+  },
+  "gate_results": [
+    {
+      "id": "G0",
+      "status": "通过",
+      "detail": "精确 #3 集成并继承 #2，旧研究保存，隔离全量基线重跑。",
+      "evidence": [
+        "docs/BASELINE.md",
+        "docs/QA.md"
+      ]
+    },
+    {
+      "id": "G1",
+      "status": "通过",
+      "detail": "无效/缺答、重复、竞态、退出及焦点回归通过。",
+      "evidence": [
+        "docs/evidence/p02-r01/gate1-red.json",
+        "docs/evidence/p02-r01/gate1-green.json"
+      ]
+    },
+    {
+      "id": "G2",
+      "status": "通过",
+      "detail": "灵魂动物独立先完成，四档视口和 PNG，8/8。",
+      "evidence": [
+        "docs/evidence/p02-r01/gate2-browser.jsonl"
+      ]
+    },
+    {
+      "id": "G3",
+      "status": "通过",
+      "detail": "Gate2 后注册沟通风格与幸福来源，三个报告各有解释结构以及真实 PNG 和可选历史。",
+      "evidence": [
+        "docs/evidence/p02-r01/candidate-browser.jsonl",
+        "docs/evidence/p02-r01/README.md"
+      ]
+    },
+    {
+      "id": "G4",
+      "status": "通过",
+      "detail": "隔离候选 21/21 且本轮存量全套回归通过，真实终端和生产另验。",
+      "evidence": [
+        "docs/evidence/p02-r01/candidate-browser.jsonl",
+        "docs/evidence/p02-r01/integrated-regression.json",
+        "docs/evidence/p02-r01/pinned-product-browser.jsonl",
+        "docs/QA.md"
+      ]
+    },
+    {
+      "id": "G5",
+      "status": "候选交付",
+      "detail": "启动、代码、截图、PNG、可复跑证据及负责人待决策记录。",
+      "evidence": [
+        "docs/evidence/p02-r01/README.md",
+        "docs/QA.md",
+        "docs/ISSUES.md"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "P02-R01-C01",
+      "status": "通过",
+      "revision": "566f180",
+      "name": "整合基线重跑",
+      "actual": "91 单元、22 隔离后端、30 游客浏览器及管理员/登录浏览器通过。",
+      "evidence": [
+        "docs/QA.md"
+      ]
+    },
+    {
+      "id": "P02-R01-C02",
+      "status": "失败，已复现",
+      "revision": "07f6b7c 与 566f180",
+      "name": "旧版缺陷",
+      "actual": "明显双击故障在 P01 原版本复现，整合版普通双击已保护，真实浏览器仍可复现非法选项误进、同题迟到推进与漏答完成和重复历史。",
+      "evidence": [
+        "docs/evidence/p02-r01/gate1-red.json",
+        "docs/evidence/p02-r01/baseline-stale-question.jsonl",
+        "docs/evidence/p02-r01/baseline-history-writes.jsonl"
+      ]
+    },
+    {
+      "id": "P02-R01-C03",
+      "status": "通过",
+      "revision": "bc2344f 与 e6197a9",
+      "name": "共享答题完整性及单次完成",
+      "actual": "11/11。末题重复保存一份报告、一份历史及一次原额度操作。欠答时均为零。陈旧会话不会更新新界面。",
+      "evidence": [
+        "docs/evidence/p02-r01/gate1-green.json",
+        "docs/evidence/p02-r01/final-reliability.jsonl"
+      ]
+    },
+    {
+      "id": "P02-R01-C04",
+      "status": "通过",
+      "revision": "486ecf3",
+      "name": "第一样板完整体验",
+      "actual": "8/8，四视口真实下载，正常、极端、并列及改答固定分数，主动保存与续答。",
+      "evidence": [
+        "docs/evidence/p02-r01/gate2-browser.jsonl"
+      ]
+    },
+    {
+      "id": "P02-R01-C05",
+      "status": "通过",
+      "revision": "e6197a9",
+      "name": "三样板实际应用与截图",
+      "actual": "21/21 含 12 条完整主链及 12 次 PNG，封面 503 和拒写回退通过，保留 40 页截图、3 张原始下载。",
+      "evidence": [
+        "docs/evidence/p02-r01/candidate-browser.jsonl",
+        "docs/evidence/p02-r01/candidate-source.sha256.txt",
+        "docs/evidence/p02-r01/README.md"
+      ]
+    },
+    {
+      "id": "P02-R01-C06",
+      "status": "通过",
+      "revision": "e6197a9",
+      "name": "当前质量工作流涉及的全部隔离测试",
+      "actual": "103/103 单元、22/22 后端、30/30 历史游客路径、实际隔离账户浏览器、管理员显示以及 11/11 定向复验。",
+      "evidence": [
+        "docs/evidence/p02-r01/integrated-regression.json",
+        "docs/QA.md"
+      ]
+    },
+    {
+      "id": "P02-R01-C07",
+      "status": "通过",
+      "revision": "e6197a9",
+      "name": "独立窄屏、可读性、多输入和隐私证据",
+      "actual": "320px 15 个页面状态正常。84 处文字对比最小 6.62∶1。触控单用、触控与键盘或鼠标混用均实际通过。用户未选保存时无摘要。",
+      "evidence": [
+        "docs/evidence/p02-r01/independent-ui-review.json",
+        "docs/evidence/p02-r01/mixed-input-retest.jsonl"
+      ]
+    },
+    {
+      "id": "P02-R01-C08",
+      "status": "部分通过",
+      "revision": "e6197a9",
+      "name": "多终端可访问性",
+      "actual": "显示、焦点、44px 操作目标、键盘和减少动态已查。真机、Safari 与完整读屏待验。",
+      "evidence": [
+        "docs/DESIGN.md",
+        "docs/QA.md",
+        "docs/evidence/p02-r01/independent-ui-review.json"
+      ]
+    },
+    {
+      "id": "P02-R01-C09",
+      "status": "未执行",
+      "name": "正式部署、真实用户与真实支付",
+      "actual": "生产数据、真实余额和订单、上架授权、真实效度、正式用户策略待独立验收。",
+      "evidence": [
+        "docs/ISSUES.md",
+        "docs/DECISIONS.md"
+      ]
+    },
+    {
+      "id": "P02-R01-C10",
+      "status": "环境阻塞",
+      "name": "外部 HTTP 预览及 MindQuiz 控制台回填",
+      "actual": "Cloud 当期只配 SSH 门户，环回启动已实际验证。通用评审接口没有 MindQuiz 项目映射，保留仓库记录。",
+      "evidence": [
+        "docs/QA.md"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "issue": "MQ-012",
+      "severity": "P1",
+      "status": "候选修复已回归，主线待合并",
+      "reason": "按当前索引识别异步操作不能辨别同一题重新渲染。界面不验证应答，历史在呈现和完成阶段重复写入。",
+      "resolution": "固定会话、阶段、题面代号及最新版账号事件。共享引擎只为完整合法答卷给正式结果，发布路径集中执行一次完成。"
+    },
+    {
+      "issue": "MQ-016",
+      "severity": "P1",
+      "status": "部分修复",
+      "reason": "模拟参与人数、虚构样本与预览称谓没有可核对口径。",
+      "resolution": "移除参与虚数和生成编造说明。旧报告和收费报告中的统计口径仍在 MQ-003 与 MQ-016 审核。"
+    },
+    {
+      "issue": "P02-UI-01",
+      "severity": "P2",
+      "status": "候选复验通过",
+      "reason": "鼠标或键盘推进后对新题同位置的合法触控仍可能标记为双击事件。",
+      "resolution": "手动模式接收合法新题选择，重复相同选择成为无副作用操作。"
+    },
+    {
+      "issue": "P02-UI-02",
+      "severity": "P2",
+      "status": "候选复验通过",
+      "reason": "空选反馈存在于 DOM 但继续隐藏。范围说明初版不易被扫描。",
+      "resolution": "显示可读错误通知，三种报告添加可见范围标题与各自方法。"
+    },
+    {
+      "issue": "MQ-010",
+      "severity": "P1",
+      "status": "继承及候选回归通过，正式范围待批准",
+      "resolution": "访客和账户分区继承，候选历史摘要及草稿独立，无自动迁移。"
+    },
+    {
+      "issue": "MQ-021",
+      "severity": "P1",
+      "status": "资产来源已记录，正式授权待审批",
+      "resolution": "继承候选艺术、稳定 ID 和权重，保留逐资产权利审查。"
+    }
+  ],
+  "review_dimensions": [
+    "功能及状态正确性",
+    "视觉品质及品牌一致性",
+    "移动端及桌面交互",
+    "题目与报告",
+    "性能及异常",
+    "可访问性",
+    "安全隐私及数据",
+    "代码维护及兼容"
+  ],
+  "review_evidence": [
+    "docs/DECISIONS.md",
+    "docs/evidence/p02-r01/independent-ui-review.json"
+  ],
+  "open_release_gates": [
+    "MQ-001",
+    "MQ-002",
+    "MQ-003",
+    "MQ-004",
+    "MQ-005"
+  ],
+  "owner_approval_pending": [
+    "首发范围与内容权益",
+    "视觉方向及正式资产授权",
+    "正式免费/付费及旧用户权益",
+    "历史归属、数据保留与清除及部署区域",
+    "生产配置、安全、备份恢复、真机和读屏"
+  ],
+  "next_round": [
+    "审查独立候选分支的合并顺序及实际发布前置条件",
+    "复核目标用户、手机真机、Safari 和完整读屏",
+    "批准正式范围后验证授权、旧用户权益、生产数据政策与实际部署"
+  ],
+  "delivery": {
+    "pr_status": "未新增 PR。前轮创建接口返回 403，本轮不重复已知无效请求，以独立远端分支为交接。",
+    "evidence_root": "docs/evidence/p02-r01/"
+  },
+  "sync": {
+    "status": "repository_only",
+    "submitted": false,
+    "reason": "当前控制台接口无 MindQuiz 项目映射。"
+  }
+}

@@ -118,4 +118,10 @@ P00 退出条件：核心路径运行通过或明确阻塞并批准处理计划�
 
 ## 10. P02-R01 Gate 0 候选整合（2026-12-01）
 
-从 `07f6b7cac3ae41f5d08c4c9a6eef856d973083cf` 建立 `codex/p02-r01-product`。远端 main 头为 `7e929d526633607d5d44b3e834f3cec807f18334`；PR #2 的 `d1481b3ca0f441bbcf7d4c2797540f518f923b7b` 是 PR #3 头 `c604da03f130c600776aa9fc9654bfa44d64014f` 的祖先，因此候选只整合 #3 一次。PR #3 同时继承生产配置和输出安全、依赖锁、积分与订单事务、设备内历史分区、账户切换保护及 CI。此前研究的两条远端分支与本地完整 SHA 一致；原型、文档和未决选择保留。冲突仅涉及三个记录文档，续存了 P00 历史证据与 P01 风险、设计和缺陷发现。Main 未变更。 [PR #2](https://github.com/QingShanLianJiuYu/MindQuiz/pull/2) [PR #3](https://github.com/QingShanLianJiuYu/MindQuiz/pull/3) [QA](QA.md)
+起始工作区干净，`codex/p01-r02-blueprint` 在 `07f6b7cac3ae41f5d08c4c9a6eef856d973083cf`，其祖先 `75c0ff97ad60dbf9c56a4c1214b107f12fe3e203` 保存 P01-R01。远端两条 P01 分支均核对为相同完整 SHA。远端默认分支为 `main`，头 `7e929d526633607d5d44b3e834f3cec807f18334`。 [P01-R01 恢复分支](https://github.com/QingShanLianJiuYu/MindQuiz/tree/codex/p01-r01-research) [P01-R02 恢复分支](https://github.com/QingShanLianJiuYu/MindQuiz/tree/codex/p01-r02-blueprint)
+
+接管检查中，PR #1 已合并，PR #2 与 #3 仍开放。PR #2 头 `d1481b3ca0f441bbcf7d4c2797540f518f923b7b` 是 PR #3 头 `c604da03f130c600776aa9fc9654bfa44d64014f` 的祖先，两者精确头的历史 Actions 都显示成功。PR #3 的 `AGENTS.md` 已读取并继承。 [PR #1](https://github.com/QingShanLianJiuYu/MindQuiz/pull/1) [PR #2](https://github.com/QingShanLianJiuYu/MindQuiz/pull/2) [PR #3](https://github.com/QingShanLianJiuYu/MindQuiz/pull/3) [PR #2 Actions](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/46472177491) [PR #3 Actions](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/46474565821)
+
+从 P01-R02 建立独立分支 `codex/p02-r01-product`，只合并已包含 PR #2 的 PR #3。合并提交 `566f180477fe19c43ebbfe6ccee5beb4f817138e` 的两个父提交为 `07f6b7c` 和 `c604da0`。候选代码、部署、数据库迁移、CI 及测试树逐字节与 PR #3 一致，包括生产配置、管理员输出安全、依赖锁、积分与订单事务、设备内历史分区和账号切换保护。冲突仅限 BASELINE、ISSUES、QA，合并保留 P00 历史证据与 P01 风险。产品、内容、设计、研究、评审和原型与 P01-R02 对应路径一致。该次合并没有变更远端 `main` 或关闭上游 PR。 [QA](QA.md)
+
+合并基线此次实测语法、91 条题库用例、22 条隔离 API／安全／账务／隐私用例、30 条游客 Chromium 路径及真实本地账号联动，另有合成响应的管理页验证。核心答题修复独立落在 `bc2344fa27b0999d4d813bd17a736984badcca07`，历史版本与修复前后证据分别记录。五项 P0 都保持开放。 [当前实测](QA.md#2026-12-01--p02-r01-gate-0-独立候选核验) [现行问题](ISSUES.md)

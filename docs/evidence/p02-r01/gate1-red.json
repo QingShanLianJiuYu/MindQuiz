@@ -1,0 +1,346 @@
+{
+  "round": "P02-R01",
+  "gate": "Gate 1 修复前",
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "environment": [
+    "Chromium 156.0.8078.79 headless",
+    "Playwright 1.56.1",
+    "独立 Git 归档、环回静态服务",
+    "GET /api/user/me 为隔离游客 401；未发写入 API"
+  ],
+  "formerSource": "07f6b7cac3ae41f5d08c4c9a6eef856d973083cf",
+  "integratedBaseline": "566f180",
+  "findingSummary": [
+    "07f6b7c 的鼠标、重复 Enter 和 Chromium 触屏仿真双触均从第 1 题跳到第 3 题。随后仅九次合法作答也呈现完整报告并写入历史。",
+    "07f6b7c 开始答题后键盘焦点为 BODY；中途刷新并重开显示首题。",
+    "07f6b7c 前一测试点击后的计时器以约 359ms 的切换顺序使后一测试从第 1 题无答案进入第 2 题；末题双点产生 4 次历史写入与 2 次游客次数写入。",
+    "566f180 继承候选 PR #3，鼠标双点、重复 Enter、双触及旧题回调均通过对应对照。",
+    "566f180 对非法选项编号 999 仍安排前进。执行该受控输入后补九个合法答案，出现完整 lion 报告、一次游客次数写入、两次历史写入。",
+    "566f180 一次合法完成仍重复写入历史两次；游客次数为一次。历史的按测试 ID 覆盖掩盖了写入重复。"
+  ],
+  "formerObservedRuns": [
+    {
+      "case": "single-click",
+      "observedQuestion": "2",
+      "expectedQuestion": "2"
+    },
+    {
+      "case": "double-click",
+      "observedQuestion": "3",
+      "expectedQuestion": "2"
+    },
+    {
+      "case": "keyboard-focus",
+      "focusAfterStart": {
+        "tag": "BODY",
+        "insideDialog": false
+      },
+      "focusAfterTab": {
+        "tag": "BUTTON",
+        "insideDialog": true,
+        "text": ""
+      },
+      "dialogSemantics": null
+    },
+    {
+      "case": "report-after-skipped-question",
+      "answeredQuestions": 9,
+      "reportVisible": true,
+      "historyRecorded": true
+    },
+    {
+      "case": "reload-and-reopen",
+      "observedQuestion": "1",
+      "previousQuestion": "2"
+    },
+    {
+      "case": "keyboard-enter-repeat",
+      "expected": {
+        "question": "2"
+      },
+      "actual": {
+        "question": "3",
+        "heading": "你被邀请参加一个陌生人居多的大型聚会，你会？",
+        "reportVisible": false,
+        "history": [],
+        "guestQuota": 0,
+        "writes": {
+          "history": 0,
+          "guestQuota": 0
+        }
+      },
+      "pageErrors": [],
+      "apiWrites": []
+    },
+    {
+      "case": "mobile-native-touch-double-tap",
+      "expected": {
+        "question": "2"
+      },
+      "actual": {
+        "question": "3",
+        "heading": "你被邀请参加一个陌生人居多的大型聚会，你会？",
+        "reportVisible": false,
+        "history": [],
+        "guestQuota": 0,
+        "writes": {
+          "history": 0,
+          "guestQuota": 0
+        }
+      },
+      "pageErrors": [],
+      "apiWrites": []
+    },
+    {
+      "case": "stale-answer-timer-crosses-test-identity",
+      "expected": {
+        "question": "1"
+      },
+      "actual": {
+        "question": "2",
+        "heading": "会议进行到一半你发现对方数据有错，你会：",
+        "reportVisible": false,
+        "history": [],
+        "guestQuota": 0,
+        "writes": {
+          "history": 0,
+          "guestQuota": 0
+        }
+      },
+      "oldQuestion": "1",
+      "elapsedFromOldAnswerToNewStartMs": 359,
+      "pageErrors": [],
+      "apiWrites": []
+    },
+    {
+      "case": "foreign-option-index-accepted-by-ui",
+      "expected": {
+        "question": "1",
+        "noHistory": true
+      },
+      "actual": {
+        "question": "2",
+        "heading": "你发现一只受伤的小动物躺在路边，你的第一反应是？",
+        "reportVisible": false,
+        "history": [],
+        "guestQuota": 0,
+        "writes": {
+          "history": 0,
+          "guestQuota": 0
+        }
+      },
+      "pageErrors": [],
+      "apiWrites": []
+    },
+    {
+      "case": "last-question-double-click-double-completion",
+      "expected": {
+        "reportVisible": true,
+        "historyWrites": 1,
+        "guestQuotaWrites": 1
+      },
+      "actual": {
+        "question": null,
+        "heading": null,
+        "reportVisible": true,
+        "history": [
+          {
+            "testId": "spirit-animal",
+            "resultKey": "owl"
+          }
+        ],
+        "guestQuota": 2,
+        "writes": {
+          "history": 4,
+          "guestQuota": 2
+        }
+      },
+      "pageErrors": [],
+      "apiWrites": []
+    },
+    {
+      "case": "direct-engine-answer-validity-distinct-from-report-gate",
+      "expected": {
+        "isComplete": false,
+        "recordedAnswers": 0,
+        "engineProducedResult": false
+      },
+      "actual": {
+        "isComplete": false,
+        "recordedAnswers": 0,
+        "engineProducedResult": true
+      },
+      "pageErrors": [],
+      "apiWrites": []
+    }
+  ],
+  "integratedBaselineObservedRuns": [
+    {
+      "case": "first-question-mouse-double-click",
+      "expected": {
+        "question": "2"
+      },
+      "actual": {
+        "question": "2",
+        "heading": "你发现一只受伤的小动物躺在路边，你的第一反应是？",
+        "reportVisible": false,
+        "history": [],
+        "guestQuota": 0,
+        "writes": {
+          "history": 0,
+          "guestQuota": 0
+        }
+      },
+      "pageErrors": [],
+      "apiWrites": []
+    },
+    {
+      "case": "official-completion-after-invalid-first-option",
+      "expected": {
+        "reportVisible": false,
+        "historyWrites": 0,
+        "guestQuotaWrites": 0
+      },
+      "actual": {
+        "question": null,
+        "heading": null,
+        "reportVisible": true,
+        "history": [
+          {
+            "testId": "spirit-animal",
+            "resultKey": "lion"
+          }
+        ],
+        "guestQuota": 1,
+        "writes": {
+          "history": 2,
+          "guestQuota": 1
+        }
+      },
+      "validAnswerCount": 9,
+      "pageErrors": [],
+      "apiWrites": []
+    },
+    {
+      "case": "keyboard-enter-repeat",
+      "expected": {
+        "question": "2"
+      },
+      "actual": {
+        "question": "2",
+        "heading": "你发现一只受伤的小动物躺在路边，你的第一反应是？",
+        "reportVisible": false,
+        "history": [],
+        "guestQuota": 0,
+        "writes": {
+          "history": 0,
+          "guestQuota": 0
+        }
+      },
+      "pageErrors": [],
+      "apiWrites": []
+    },
+    {
+      "case": "mobile-native-touch-double-tap",
+      "expected": {
+        "question": "2"
+      },
+      "actual": {
+        "question": "2",
+        "heading": "你发现一只受伤的小动物躺在路边，你的第一反应是？",
+        "reportVisible": false,
+        "history": [],
+        "guestQuota": 0,
+        "writes": {
+          "history": 0,
+          "guestQuota": 0
+        }
+      },
+      "pageErrors": [],
+      "apiWrites": []
+    },
+    {
+      "case": "stale-answer-timer-crosses-test-identity",
+      "expected": {
+        "question": "1"
+      },
+      "actual": {
+        "question": "1",
+        "heading": "领导在群里@你“这件事怎么处理？”，你的第一反应是？",
+        "reportVisible": false,
+        "history": [],
+        "guestQuota": 0,
+        "writes": {
+          "history": 0,
+          "guestQuota": 0
+        }
+      },
+      "oldQuestion": "1",
+      "elapsedFromOldAnswerToNewStartMs": 360,
+      "pageErrors": [],
+      "apiWrites": []
+    },
+    {
+      "case": "foreign-option-index-accepted-by-ui",
+      "expected": {
+        "question": "1",
+        "noHistory": true
+      },
+      "actual": {
+        "question": "2",
+        "heading": "你发现一只受伤的小动物躺在路边，你的第一反应是？",
+        "reportVisible": false,
+        "history": [],
+        "guestQuota": 0,
+        "writes": {
+          "history": 0,
+          "guestQuota": 0
+        }
+      },
+      "pageErrors": [],
+      "apiWrites": []
+    },
+    {
+      "case": "last-question-double-click-double-completion",
+      "expected": {
+        "reportVisible": true,
+        "historyWrites": 1,
+        "guestQuotaWrites": 1
+      },
+      "actual": {
+        "question": null,
+        "heading": null,
+        "reportVisible": true,
+        "history": [
+          {
+            "testId": "spirit-animal",
+            "resultKey": "owl"
+          }
+        ],
+        "guestQuota": 1,
+        "writes": {
+          "history": 2,
+          "guestQuota": 1
+        }
+      },
+      "pageErrors": [],
+      "apiWrites": []
+    },
+    {
+      "case": "direct-engine-answer-validity-distinct-from-report-gate",
+      "expected": {
+        "isComplete": false,
+        "recordedAnswers": 0,
+        "engineProducedResult": false
+      },
+      "actual": {
+        "isComplete": false,
+        "recordedAnswers": 0,
+        "engineProducedResult": true
+      },
+      "pageErrors": [],
+      "apiWrites": []
+    }
+  ]
+}

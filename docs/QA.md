@@ -184,3 +184,90 @@ JS
 | 未验证或保留 | 用户动机、行为指标、可用性偏好，移动真机、Safari、读屏完整体验，外部竞品现场交互、生产后端、既有权益、真实支付、专业效度、授权发布和部署均未验收 | [用户验收计划](PRODUCT.md) · [P0 列表](ISSUES.md) |
 
 本轮样板故障注入包括拒写／拒删本机存储、剪贴板拒绝、编码器错误，以及加载完成后断网。过期测试使用注入记录，验证下次读取清理，不表示物理定时擦除。开发日志和监视均不采集真实答卷。独立评审以内部交叉验证记录，不替代目标用户到场。
+
+## 2026-12-01 · P02-R01 Gate 0 独立候选核验
+
+从 P01-R02 `07f6b7c` 以独立合并提交 `566f180477fe19c43ebbfe6ccee5beb4f817138e` 继承 PR #3 头 `c604da0`。它已包含 PR #2 头 `d1481b3`。接管时主线为 `7e929d5`，PR #2 和 #3 开放。以下均为本轮在 `566f180` 的冻结源码重跑，不沿用历史 CI 的结果判断当前候选。 [完整分支证据](BASELINE.md#10-p02-r01-gate-0-候选整合2026-12-01)
+
+| 实际运行 | 结果 |
+|---|---|
+| 用 Node.js 22.23.5、npm 11.19.1 锁定安装并生成 Prisma 5.22 客户端 | 第一次因默认缓存目录不能创建失败。换独立快照及工作区缓存重试，锁定安装 124 个包并成功生成。前端与后端 JavaScript 语法检查通过。 |
+| 仓库题库与计分回归 | 91/91，覆盖全部 30 项的注册数据、确定性、改答及重置。 |
+| 隔离 API／安全／CSV／账务／隐私 | 22/22，含实际 Express、临时 SQLite 迁移、配置限制、认证、受保护输出、并发、重放、事务回滚和设备内历史隔离。 |
+| 既有游客浏览器 | 30/30，30 个不同测试 ID。桌面与手机模拟视口覆盖答题、改答、结果一致、真实下载且验 PNG 文件签名、返回和刷新后历史。游客接口明确模拟 401。 |
+| 既有账号及管理浏览器 | 两套均通过。真实本地 Express 与 SQLite 的签入、访客、账户切换、跨标签、复测确认和模拟订单通过。管理页以合成 API 响应核验订单、审计及错误文本。 |
+
+复现时从目标提交用 `git archive` 导出独立源码，用临时数据库、虚拟账号、随机密钥和仅环回的公开资产服务。GitHub Actions 的默认浏览器为固定 Chromium 版本，本轮使用 Playwright 1.56.1 与云实例的系统 Chromium 156。访客与账号路径通过现有适配器转发允许的公共 CDN 资源，已验证的操作和断言不变。无需生产密钥、生产数据库或真实收款。
+
+```sh
+# 在已导出的隔离源码目录执行
+(cd server && npm ci --cache "$SCRATCH_NPM_CACHE" --no-audit --no-fund && npx --no-install prisma generate)
+node --experimental-default-type=module --test tests/ci/quiz.test.mjs
+node --test tests/ci/api.test.cjs tests/ci/security.test.cjs tests/ci/csv.test.cjs tests/ci/ledger.test.cjs tests/ci/privacy.test.cjs
+# 按 quality.yml 准备浏览器和环回公开站点，设置 QA_BROWSER_DIR 和 QA_SITE_ORIGIN
+QA_ALL_QUIZZES=1 node --experimental-default-type=module tests/ci/browser.mjs
+node --experimental-default-type=module tests/ci/admin-browser.mjs
+node --experimental-default-type=module tests/ci/account-browser.mjs
+```
+
+## 2026-12-01 · P02-R01 Gate 1 核心答题可靠性
+
+| 版本 | 实际复现与判断 |
+|---|---|
+| 修复前 07f6b7c | 在独立静态副本，灵魂动物首题鼠标双击、Enter 连续激活与手机触屏仿真双触会进入第 3 题。9 题就能看到完整报告和历史。键盘开测焦点落到 BODY，刷新重开回首题。快速退出并切题可被旧计时器推进，末题双点可重复写历史和游客次数。 |
+| 整合基线 566f180 | PR #3 已包含点击与过期会话的保护，普通双击、重复 Enter、双触和跨测试旧回调对照通过。用隔离用例注入非法选项后仍可推进，仅提交 9 个合法答案便生成完整报告，重复写 2 次历史并记 1 次游客额度。同一合法末题重复激活也能重复写历史。 |
+| 修复 bc2344f | 单次会话绑定当前题、计时器和账号版本，非法选项无推进作用。提交前逐题校验，本次状态只发布一次结果并执行一次原有完成行为，过期异步回调失效。焦点随开始答题、推进和取消退出更新。存量流程刷新后明确重新答题，未完成时不写历史或扣减，候选样板续答另验。 |
+
+修复前记录区分原历史分支、整合分支已有保护和仍待修复的失败。修复后 11/11 浏览器用例通过，覆盖首题／中间题双击、重复 Enter 和数字键、手机双触、非法索引、强制缺答、末题重复提交、回退改答、未完成刷新、退出快切和旧完成回调。缺答用例用隔离注入复现，确认回到缺失题且无报告、历史、游客额度或写入请求；完整末题重复只安装一次报告并分别写入一次历史及游客额度。 [修复前记录](evidence/p02-r01/gate1-red.json) [绿色回归](evidence/p02-r01/gate1-green.json)
+
+修复后冻结快照的 60 个源文件与 `bc2344fa27b0999d4d813bd17a736984badcca07` 对应代码、静态资源和测试逐字节一致。题库与计分 92/92，隔离 API 家族 22/22，30/30 条既有游客浏览器路径均通过，覆盖 30 个不同测试 ID。管理页与真实本地账号浏览器也通过。真机、Safari、完整读屏、生产环境、真实支付、内容版权和正式首发另行验收。
+
+```sh
+# 保持仅公开资产的环回服务，无需生产后端
+QA_SITE_ORIGIN=http://127.0.0.1:5500 node --experimental-default-type=module tests/ci/reliability-browser.mjs
+```
+
+## 2026-12-01 · P02-R01 真实样板和故障复验
+
+样板代码位于现有前端与共享引擎。独立入口在启动时注入候选标记，通过环回主机、路由和标记联合识别。在该入口使用只读访客 fixture，无账户、交易或生产数据访问。继承的账户及交易回归另用实际 Express 和隔离 SQLite。
+
+### 启动与访问
+
+在仓库根目录执行：
+
+```bash
+node scripts/serve-product-candidate.mjs 5501
+```
+
+从实际运行这条命令的环境打开 `http://127.0.0.1:5501/candidate/`。可直达 `/candidate/tests/spirit-animal`、`/candidate/tests/communication-style` 和 `/candidate/tests/happiness-source`。启动器只监听 IPv4 环回，在本次实验的 `/api/health` 已返回 `isolated-guest-fixture`。当前 Cloud 环境只有 SSH 门户，没有供外部访问的 HTTP 预览。以上为同机或获准的 SSH 转发用地址。
+
+### 重跑
+
+按 [质量工作流](../.github/workflows/quality.yml) 安装锁定后端及 Playwright 1.56.1。设置 `QA_BROWSER_DIR` 到该 Playwright 的安装根。下面的 Chromium 运行由 Playwright 启动隔离服务，截图输出目录可选。Node 22 可在调用 `node` 时显式加 `--experimental-default-type=module`。
+
+```bash
+node --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs
+MQ_CANDIDATE_PHASE=3 MQ_CANDIDATE_EVIDENCE_DIR=/tmp/mindquiz-p02-evidence node tests/ci/product-browser.mjs
+```
+
+现有后端和账户检查使用工作流的隔离 SQLite 配置。已有游客、管理员、可靠性浏览器测试读取仅公开的静态路径，具体命令见上节。测试中的存储、网络拒绝、资源 503 和剪贴板／图片编码异常属于明确注入，运行于实际 Chromium。
+
+### 样板实测
+
+| 检查 | 结果与版本 | 可核对证据 |
+|---|---|---|
+| Gate 2 灵魂动物 | **8/8 通过**，功能提交 `486ecf3`。完成桌面 1440×900、平板 768×1024、手机视口 390×844 及窄屏 320×780。四条完整路径覆盖不同固定向量、实际 PNG 和历史写入、读取、清除。额外验证续答、退出、离线答题、存储失败、隔离服务访问范围及启动模式 | [Gate 2 日志](evidence/p02-r01/gate2-browser.jsonl) |
+| Gate 3 三类复用与 Gate 4 候选体验 | **21/21 通过**，功能提交 `e6197a9`。三项 × 四视口完整路径 12 条，三项跨中断及存储边界各测两条，另有启动边界/模式两条及封面失败一条。真实导出 12 张 PNG。缺答禁止生成，改答保留，失效/撤销草稿安全回起点。资源失败保持报告并给复制或重试路径 | [浏览器记录](evidence/p02-r01/candidate-browser.jsonl) · [11 个源文件一致性](evidence/p02-r01/candidate-source.sha256.txt) |
+| 评分和内容 | **103/103 通过**，其中 92 项原题库/完整性和 11 项候选内容。九组固定分值在独立计算后写入测试。验证三组多重并列、正常和极端答案、88 个选项权重不漂移、真实支持选择及非法/不完整输入 | [候选固定用例](../tests/ci/product-content.test.mjs) · [内容及权利](CONTENT.md) |
+| 独立浏览器与视觉复核 | 逐个在 320 仿真查 15 页面状态和 84 处抽样文字对比度，最小 6.62∶1。额外确认触控、触控加鼠标、触控加键盘三条混合输入实跑，均完整作答。观察旧版未选项外框约 2∶1，标记及文字仍有更强的非色彩提示 | [独立八项复核](evidence/p02-r01/independent-ui-review.json) · [混合输入回归](evidence/p02-r01/mixed-input-retest.jsonl) |
+| 原型与实际画面 | 重新运行暖页、清晰记录和角色图鉴三套历史原型。真实应用采用 B 的蓝色归档式布局。实际查看三种报告、手机历史、PNG 的轮廓及文案。保留 40 张真实应用截图与 3 张原始下载图片供复核 | [截图及原始 PNG](evidence/p02-r01/README.md) · [重新打开原型记录](evidence/p02-r01/prototype-recheck.jsonl) |
+
+样板浏览器全量日志使用 Chromium 156、Node 24.22.3、Playwright 1.62.1。独立 320px 复核使用 Playwright 1.56.1。以 Node 22.23.5、Playwright 1.56.1 和系统 Chromium 156 复跑工作流新增样板脚本，21/21 通过。 [固定版本运行](evidence/p02-r01/pinned-product-browser.jsonl)所有截图来自仿真视口。首轮发现空选提示文本还处于隐藏状态，修复后可见并能再次选择。沟通报告初验的通用局限措辞断言不匹配，实际已有范围说明。本轮加了可扫描的「使用范围」标题，并保留各报告精确的范围断言。混合设备第二次真实点击被旧计数规则拒绝的问题通过候选选项幂等更新修复。 [首轮报告检查](evidence/p02-r01/candidate-first-report-check.json)
+
+对真实移动设备、Safari、完整读屏、正式授权、真实用户、生产性能、日志与访问控制、真实订单和支付政策，仍按各自发布验收。五项 P0 保持开放。
+
+### 最终候选与存量综合回归
+
+精确归档 `e6197a9` 重新锁定安装，在 Node 22.23.5、Chromium 156 和 Playwright 1.56.1 下实跑。**103/103** 题库与内容单元，**22/22** 临时 SQLite 后端用例，**30/30** 个不同存量测试的游客浏览器路径，合成管理员界面和实际隔离账号浏览器通过。账号回归覆盖访客/登录和账号、标签切换隔离、复测确认与合成订单。相同版本额外重跑定向可靠性 **11/11** 和工作流固定版本的候选浏览器 **21/21**。工作流继承已存回归，并加上定向可靠性和三个样板测试。当前精确结果来自本轮隔离运行。 [存量证明及退出码](evidence/p02-r01/integrated-regression.json) · [最终定向可靠性](evidence/p02-r01/final-reliability.jsonl) · [固定 Playwright 版本样板](evidence/p02-r01/pinned-product-browser.jsonl)
+
+Gate 5 准备了独立远端候选分支。PR #2 和 #3 的既有状态与产品候选分别记录。前轮新建接口返回 403，按不重复已知无效请求的约定，以独立远端分支保留待审实现。 [结构化评审](P02-R01.review.json)

@@ -1,0 +1,122 @@
+{
+  "round": "P02-R01",
+  "gate": "Gate 1 回归",
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "source": "以 566f180 为基线的 Gate 1 修复后公开前端隔离快照，具体文件字节见 SHA-256",
+  "runtime": [
+    "Node v24.22.3",
+    "Playwright 1.56.1",
+    "Chromium 156.0.8078.79 headless",
+    "1440×900 桌面与 390×844 触屏仿真"
+  ],
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0
+  },
+  "command": "NODE_USE_ENV_PROXY=1 QA_CHROMIUM_EXECUTABLE=/usr/bin/chromium QA_BROWSER_DIR=/workspace/scratch/mindquiz-dev/tools QA_SITE_ORIGIN=http://127.0.0.1:8782 node tests/ci/reliability-browser.mjs",
+  "server": "独立 http.server 只绑定环回，装载公开静态资源，初始访客 GET /api/user/me 由浏览器路由模拟 401",
+  "sha256": {
+    "index.html": "720cbe6dbee211d72159898110c01880721349b2a3587cc9b6ba8b743ae1e667",
+    "css/style.css": "61883efcf939dd5937b8a131d8f425c95a0b05e64203f52c75bf4142e80b27a0",
+    "js/main.js": "c4fc93d32e772ff18d2cce1e2570ce35359e73e06624478db5d683c3276e8f8c",
+    "js/tests.js": "97cfec4fa090c70e48c15d1fd329651c14456ff8baf0a370da1ced76940f759a",
+    "js/components.js": "434938b587c609f4314f42ca15693f079f05b5faeb12ab4d6bdae18738cdfa5e",
+    "js/history.js": "33cdb378d739ea2c8e0bcb360be1a9d44871c58290c31fb8e29b31c83ab27903",
+    "js/paywall.js": "c2020840d5808ed0958b89f3f9c44411d28c9a948a883d097115fe73179c72af",
+    "tests/ci/reliability-browser.mjs": "96360f5d10d35cbf26e90b268c271d43d4c09019704cb2ad58132044100f1ed1"
+  },
+  "scopeLimits": [
+    "故障注入用于缺失答案和延迟游客响应",
+    "触屏为 Chromium 仿真",
+    "本次浏览器样本不验证真实付款、账号或服务端交易幂等"
+  ],
+  "observed": [
+    {
+      "status": "PASS",
+      "case": "keyboard focus and exit cancellation follow question stage",
+      "actual": "question heading focuses on start, cancelled exit and advance"
+    },
+    {
+      "status": "PASS",
+      "case": "double click on first and middle questions advances once each",
+      "actual": "questions 1 and 3 each moved one position despite a double click"
+    },
+    {
+      "status": "PASS",
+      "case": "repeated key activation advances once",
+      "actual": "repeated Enter and digit key moved one question each"
+    },
+    {
+      "status": "PASS",
+      "case": "simulated mobile touch double tap advances once",
+      "actual": "both taps were made at the same visible option position"
+    },
+    {
+      "status": "PASS",
+      "case": "invalid indices and no selection cannot advance or complete",
+      "actual": "illegal selection had no effect; invalid engine indexes generated no result"
+    },
+    {
+      "status": "PASS",
+      "case": "missing required answer rejects final submission after nine valid answers",
+      "actual": "test-injected empty first answer rejected; return to question 1 with no history or quota"
+    },
+    {
+      "status": "PASS",
+      "case": "last-question duplicate produces one report, one history write and one quota write",
+      "actual": {
+        "question": null,
+        "reports": 1,
+        "reportInstalls": 1,
+        "history": [
+          {
+            "testId": "spirit-animal",
+            "resultKey": "owl"
+          }
+        ],
+        "quota": 1,
+        "writes": {
+          "history": 1,
+          "quota": 1
+        }
+      }
+    },
+    {
+      "status": "PASS",
+      "case": "back edits the answer before one correct completion",
+      "actual": {
+        "question": null,
+        "reports": 1,
+        "reportInstalls": 1,
+        "history": [
+          {
+            "testId": "spirit-animal",
+            "resultKey": "lion"
+          }
+        ],
+        "quota": 1,
+        "writes": {
+          "history": 1,
+          "quota": 1
+        }
+      }
+    },
+    {
+      "status": "PASS",
+      "case": "refresh abandons unfinished attempt and reopens with no answer",
+      "actual": "unfinished attempt wrote no history; new attempt opens on question 1"
+    },
+    {
+      "status": "PASS",
+      "case": "pending old answer and close timers do not move a new test",
+      "actual": "new quiz remained on question 1 after both old timer windows elapsed"
+    },
+    {
+      "status": "PASS",
+      "case": "pending old completion cannot affect a new test after exit",
+      "actual": "old completion remained obsolete after the paused test guest response arrived"
+    }
+  ]
+}

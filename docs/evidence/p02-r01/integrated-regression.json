@@ -1,0 +1,152 @@
+{
+  "revision": "e6197a926bd8c0423fad3fc3f7286db6b131d0f3",
+  "source": "独立 git archive 快照，后端锁定安装和 Prisma 生成",
+  "node": "v22.23.5",
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "playwright": "1.56.1",
+  "actual_exits": {
+    "install": 0,
+    "quiz": 0,
+    "product-content": 0,
+    "admin": 0,
+    "backend": 0,
+    "account": 0,
+    "guest": 0
+  },
+  "test_totals": {
+    "quiz": 92,
+    "candidateContent": 11,
+    "backend": 22,
+    "guestBrowser": 30
+  },
+  "guest_browser_paths": [
+    {
+      "mode": "desktop",
+      "id": "spirit-animal"
+    },
+    {
+      "mode": "mobile",
+      "id": "mbti-simple"
+    },
+    {
+      "mode": "desktop",
+      "id": "love-animal"
+    },
+    {
+      "mode": "mobile",
+      "id": "career-power"
+    },
+    {
+      "mode": "mobile",
+      "id": "emotion-energy"
+    },
+    {
+      "mode": "desktop",
+      "id": "color-personality"
+    },
+    {
+      "mode": "mobile",
+      "id": "dessert-personality"
+    },
+    {
+      "mode": "desktop",
+      "id": "social-role"
+    },
+    {
+      "mode": "mobile",
+      "id": "mental-age"
+    },
+    {
+      "mode": "desktop",
+      "id": "attachment-type"
+    },
+    {
+      "mode": "mobile",
+      "id": "past-life"
+    },
+    {
+      "mode": "desktop",
+      "id": "enneagram-simple"
+    },
+    {
+      "mode": "mobile",
+      "id": "ghibli-character"
+    },
+    {
+      "mode": "desktop",
+      "id": "ei-person"
+    },
+    {
+      "mode": "mobile",
+      "id": "love-ideal-type"
+    },
+    {
+      "mode": "desktop",
+      "id": "thinking-patterns"
+    },
+    {
+      "mode": "mobile",
+      "id": "decision-style"
+    },
+    {
+      "mode": "desktop",
+      "id": "learning-style"
+    },
+    {
+      "mode": "mobile",
+      "id": "stress-coping"
+    },
+    {
+      "mode": "desktop",
+      "id": "inner-animal"
+    },
+    {
+      "mode": "mobile",
+      "id": "work-animal"
+    },
+    {
+      "mode": "desktop",
+      "id": "company-fit"
+    },
+    {
+      "mode": "mobile",
+      "id": "meeting-role"
+    },
+    {
+      "mode": "desktop",
+      "id": "love-weakness"
+    },
+    {
+      "mode": "mobile",
+      "id": "love-color"
+    },
+    {
+      "mode": "desktop",
+      "id": "life-movie"
+    },
+    {
+      "mode": "mobile",
+      "id": "breakup-recovery"
+    },
+    {
+      "mode": "desktop",
+      "id": "communication-style"
+    },
+    {
+      "mode": "mobile",
+      "id": "happiness-source"
+    },
+    {
+      "mode": "desktop",
+      "id": "inner-child"
+    }
+  ],
+  "account_browser": "通过。实际隔离 API，分区、复测确认和合成订单",
+  "administrator_browser": "通过。模拟资料的安全文本呈现",
+  "limitations": [
+    "本机和临时 SQLite",
+    "用户、订单与记录皆为合成",
+    "旧游客身份接口使用测试响应",
+    "仿真视口"
+  ]
+}
