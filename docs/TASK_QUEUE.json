@@ -273,15 +273,17 @@
         "docs/CONTENT.md",
         "docs/ROADMAP.md"
       ],
-      "tested_code": null,
+      "tested_code": "3486afec94d31be516e6a651b311bee30ff85b41",
       "evidence": [
         "docs/evidence/p03-r05/ONET-preflight.md",
-        "docs/evidence/p03-r05/onet-evidence.json"
+        "docs/evidence/p03-r05/onet-evidence.json",
+        "docs/evidence/p03-r05/independent-language-verified.json",
+        "docs/evidence/p03-r05/interest-browser.jsonl"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "接入原创活动题并实测六组分、有效范围、原版兼容与数据隔离。"
+      "next": "核收同一功能提交的完整继承回归。"
     },
     {
       "id": "MQD-010",
@@ -648,6 +650,36 @@
       "blocker": null,
       "unblock_when": null,
       "next": "在正式移动浏览器范围单独复验，保留程序回归。"
+    },
+    {
+      "id": "MQD-023",
+      "stage": "P03-R06",
+      "title": "同机双人共同活动安排",
+      "user_value": "各自在短流程想清偏好，双方确认后只看到一项共同话题或可行的协商动作",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-009"
+      ],
+      "status": "BLOCKED",
+      "acceptance": [
+        "两次主动同意、分别作答、暂存清除与二次确认",
+        "没有双方确认时隐藏共享提示",
+        "撤回、过期、退出和重复操作确实失效",
+        "交集和中立方式各有可验收输出"
+      ],
+      "files": [
+        "docs/ROADMAP.md",
+        "js/",
+        "tests/ci/"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/ROADMAP.md"
+      ],
+      "attempts": 0,
+      "blocker": "职业兴趣最终工程门尚未完成。",
+      "unblock_when": "MQD-009 完整回归通过。",
+      "next": "以双方轮流使用同机为边界，开发最小独立交互。"
     }
   ]
 }

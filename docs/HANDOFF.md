@@ -8,7 +8,7 @@
 - 接管时工作区干净。各功能提交和测试退出均应记录精确版本。未完成的文件以 `git status --short` 为准。
 - 上轮 320×600 大五研究触控重复点按已修复。保留同位置复验，不重做已经证实的修复。 [原失败和终版日志](evidence/p03-r02/README.md#50-题实跑与截图)
 - `MQD-007` 和 `MQD-011` 两项发布准备的隔离演练已通过。MQ-001 至 MQ-005 的正式发行为另一项验收，全部继续开放。 [状态与证据](QA.md#v2-接管与发布准备)
-- `MQD-008` 数字顺序练习 `1f4a111` 已通过新浏览器与继承全量，15 个进程退出 0。`MQD-009` 职业活动兴趣已经开始实际接入，使用独立原创活动题和共享多维计分。先核对题库及报告，再冻结实跑。 [记忆回归](evidence/p03-r04/final-regression.json) · [职业来源](evidence/p03-r05/ONET-preflight.md)
+- `MQD-008` 数字顺序练习 `1f4a111` 已通过新浏览器与继承全量，15 个进程退出 0。`MQD-009` 冻结候选 `3486afe` 已通过职业兴趣浏览器 6/6，继承回归收尾。接下来 `MQD-023` 做同设备双人活动安排。 [记忆回归](evidence/p03-r04/final-regression.json) · [职业实跑](evidence/p03-r05/README.md)
 
 ```sh
 git switch codex/mindquiz-development

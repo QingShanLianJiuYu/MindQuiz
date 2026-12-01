@@ -9,6 +9,7 @@
 - `5a0371f` 公共文件暂存已在环回静态服务器验证，首页游客五条路径通过。SQLite 使用真实迁移、合成数据和环回服务验证备份恢复，精确归档复验通过。 [本地演练及退出码](QA.md#v2-接管与发布准备)
 - `a0f7579` 原创 16 题及首屏恢复完成。入口为 `/candidate/research/logic-challenge/`，启动时选 `--logic`。 [阶段证据](evidence/p03-r03/README.md) · [回归](evidence/p03-r03/final-regression.json)
 - 最新完整受测功能提交 `1f4a111`，数字顺序练习五种视口、触控修复和独立开关已通过，15 个全量进程退出 0。入口为 `/candidate/research/sequence-memory/`，启动时选 `--memory`。 [阶段证据](evidence/p03-r04/README.md) · [回归](evidence/p03-r04/final-regression.json)
+- `3486afe` 职业活动兴趣冻结版的六个浏览器检查已通过。用 `--career` 访问 `/candidate/research/career-interests/`。全量继承回归收尾。 [实跑](evidence/p03-r05/README.md)
 
 ## 风险、审批和下一项
 
@@ -24,6 +25,7 @@ git log -6 --oneline
 node scripts/serve-product-candidate.mjs 5508 --research
 node scripts/serve-product-candidate.mjs 5509 --logic
 node scripts/serve-product-candidate.mjs 5510 --memory
+node scripts/serve-product-candidate.mjs 5511 --career
 node --experimental-default-type=module --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs tests/ci/product-scale.test.mjs
 ```
 

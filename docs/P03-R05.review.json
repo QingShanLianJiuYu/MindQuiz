@@ -1,0 +1,101 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "P03-R05-2026-12-02",
+  "project": "MindQuiz",
+  "title": "原创职业活动兴趣与多维量表复用",
+  "reviewed_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "status": "inherited_regression_running",
+  "source": {
+    "branch": "codex/mindquiz-development",
+    "baseline_functional": "1f4a111f0f8019699897e0bf467bb235dd2fc8b9",
+    "bank_and_units": "4d017fbf7e9c346f527813332752593f21a23947",
+    "tested_functional": "3486afec94d31be516e6a651b311bee30ff85b41"
+  },
+  "versions": {
+    "path": "/candidate/research/career-interests/",
+    "opt_in": "--career",
+    "items": 18,
+    "dimensions": 6,
+    "items_per_dimension": 3,
+    "range_each": [
+      3,
+      15
+    ],
+    "theoretical_midpoint": 9,
+    "candidate_catalog": 5,
+    "scope": "当组活动喜好及可试行动，固定方向顺序，页面内存"
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "priority": "P1",
+      "observation": "O*NET 官方工具原样许可、改编许可和职业数据库许可分开。尚无核实官方中文版本。",
+      "change": "范围取独立原创活动，在正式条件下另审改编；避免复制题本或套用美国职业映射。",
+      "evidence": [
+        "docs/evidence/p03-r05/ONET-preflight.md",
+        "docs/evidence/p03-r05/onet-evidence.json"
+      ]
+    },
+    {
+      "id": "F02",
+      "priority": "P1",
+      "observation": "盲评最初两项推动和助人的边界需要清楚，响应端点和熟练度也影响理解。",
+      "change": "具体到为达成交换协议和主动邀请。调整中性与对称端点，熟练度放在一旁。18/18 题独立理解一致。",
+      "evidence": "docs/evidence/p03-r05/independent-language-verified.json"
+    },
+    {
+      "id": "F03",
+      "priority": "P2",
+      "observation": "已有五维文本若写死 IPIP 说明，第二个量表会显示错误标题和来源。",
+      "change": "复用现有评分和内容驱动的量表展示，保持大五默认渲染及样式和两套题库各自开关。",
+      "evidence": [
+        "docs/evidence/p03-r05/ipip-renderer-exact-parity.jsonl",
+        "docs/evidence/p03-r05/independent-renderer-browser.jsonl"
+      ]
+    }
+  ],
+  "tests": {
+    "new_independent_units": 11,
+    "mapped_responses": 90,
+    "fixed_mixed": [
+      4,
+      6,
+      8,
+      11,
+      13,
+      15
+    ],
+    "full_viewports": 5,
+    "new_browser_checks": 6,
+    "actual_browser_submissions": 90,
+    "api_requests": 0,
+    "storage_mutations": 0,
+    "legacy_renderer_exact_cases": 7,
+    "evidence": [
+      "docs/evidence/p03-r05/interest-browser.jsonl",
+      "docs/evidence/p03-r05/runner-matrix.jsonl",
+      "docs/evidence/p03-r05/README.md"
+    ]
+  },
+  "pending": [
+    "完整继承回归",
+    "理解、真实用时、适用性、真机、Safari 和完整读屏",
+    "正式内容和技术发行审批"
+  ],
+  "open_p0": [
+    "MQ-001",
+    "MQ-002",
+    "MQ-003",
+    "MQ-004",
+    "MQ-005"
+  ],
+  "approved_release": false,
+  "next": "MQD-023 P03-R06 同设备轮流使用的共同活动准备",
+  "console_sync": {
+    "submitted": false,
+    "status": "stored_in_repository",
+    "reason": "现有控制台尚无 MindQuiz 映射。"
+  }
+}
