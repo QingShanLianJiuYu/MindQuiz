@@ -1,0 +1,179 @@
+diff --git a/js/main.js b/js/main.js
+--- a/js/main.js
++++ b/js/main.js
+@@ -259,10 +259,7 @@
+     }
+     resetCombo();
+   });
+-  if (product && returnToCatalog && location.pathname !== '/candidate/') {
+-    history.replaceState(null, '', '/candidate/');
+-    if (clearingResearch) refreshHistory();
+-  }
++  if (product && returnToCatalog && product.routes.replaceWithCatalog() && clearingResearch) refreshHistory();
+ }
+
+ function forceCloseModal() {
+@@ -319,9 +316,9 @@
+  * 打开测试介绍页
+  */
+ function openTestIntro(testId, updateRoute = true) {
+-  if (candidateRequested && !product) return;
++  if (candidateRequested && !product) return false;
+   const test = findTestById(testId);
+-  if (!test) return;
++  if (!test) return false;
+   cancelAttempt();
+   currentTestData = test;
+   if (product) {
+@@ -333,13 +330,13 @@
+     } else {
+       const { draft, notice } = product.storage.readCandidateDraft(test);
+       product.view.renderCandidateIntro(test, modalContent, { canResume: Boolean(draft), notice });
+-      const route = candidateIntroPath + testId;
+-      if (updateRoute && location.pathname !== route) history.pushState(null, '', route);
++      if (updateRoute) product.routes.pushIntro(testId);
+     }
+   } else {
+     renderTestIntro(test, modalContent);
+   }
+   openModal();
++  return true;
+ }
+
+ function startAnswering(draft = null) {
+@@ -1344,6 +1341,13 @@
+   });
+ }
+
++function showMissingCandidateIntro() {
++  cancelAttempt();
++  currentTestData = null;
++  modalContent.innerHTML = '<div class="mq-shell mq-stage"><h2 data-quiz-heading>没有找到这个测试</h2><p>请返回目录选择已开放的体验。</p><button class="mq-button" data-action="close-modal">返回目录</button></div>';
++  openModal();
++}
++
+ // ===== 页面初始化 =====
+ function init() {
+   if (product) {
+@@ -1351,34 +1355,21 @@
+     refreshCards();
+     if (!researchPath) refreshHistory();
+     initKeyboardShortcuts();
+-    const followRoute = () => {
+-      if (product.research && location.pathname === product.research.path) {
+-        openTestIntro(product.research.test.id, false);
+-        return;
+-      }
+-      const id = location.pathname.startsWith(candidateIntroPath)
+-        ? location.pathname.slice(candidateIntroPath.length) : '';
+-      if (id && findTestById(id)) openTestIntro(id, false);
+-      else if (id) {
+-        cancelAttempt();
+-        currentTestData = null;
+-        modalContent.innerHTML = '<div class="mq-shell mq-stage"><h2 data-quiz-heading>没有找到这个测试</h2><p>请返回目录选择已开放的体验。</p><button class="mq-button" data-action="close-modal">返回目录</button></div>';
+-        openModal();
+-      } else if (!testModal.classList.contains('hidden')) {
+-        closeModal(true, false);
+-      }
+-    };
+-    window.addEventListener('popstate', followRoute);
+-    if (product.research) {
+-      window.addEventListener('pagehide', () => {
+-        if (!isResearchTest(currentTestData)) return;
+-        closeModal(true, false);
+-      });
+-      window.addEventListener('pageshow', event => {
+-        if (event.persisted && location.pathname === product.research.path) followRoute();
+-      });
+-    }
+-    followRoute();
++    const research = product.research;
++    product.routes.mount({
++      openIntro: openTestIntro,
++      showMissing: showMissingCandidateIntro,
++      showCatalog() {
++        if (!testModal.classList.contains('hidden')) closeModal(true, false);
++      },
++      research: research && {
++        path: research.path,
++        testId: research.test.id,
++        onHide() {
++          if (isResearchTest(currentTestData)) closeModal(true, false);
++        },
++      },
++    });
+     return;
+   }
+
+@@ -1523,10 +1514,10 @@
+ } else if (candidateRequested) {
+   Promise.all([
+     import('./productContent.js'), import('./productView.js'),
+-    import('./productShare.js'), import('./productStorage.js'),
++    import('./productShare.js'), import('./productStorage.js'), import('./productRoutes.js'),
+     loadCandidateResearch(),
+-  ]).then(([content, view, share, storage, research]) => {
+-    product = { content, view, share, storage, research };
++  ]).then(([content, view, share, storage, { createCandidateRoutes }, research]) => {
++    product = { content, view, share, storage, routes: createCandidateRoutes(candidateIntroPath), research };
+     init();
+   }).catch(showCandidateLoadFailure);
+ } else {
+diff --git a/js/productRoutes.js b/js/productRoutes.js
+new file mode 100644
+--- /dev/null
++++ b/js/productRoutes.js
+@@ -0,0 +1,41 @@
++const catalogPath = '/candidate/';
++
++export function createCandidateRoutes(introPath) {
++  function mount({ openIntro, showMissing, showCatalog, research }) {
++    function followRoute() {
++      const path = location.pathname;
++      if (path === research?.path) {
++        openIntro(research.testId, false);
++        return;
++      }
++      const id = path.startsWith(introPath) ? path.slice(introPath.length) : '';
++      if (id) {
++        if (!openIntro(id, false)) showMissing();
++      } else {
++        showCatalog();
++      }
++    }
++
++    window.addEventListener('popstate', followRoute);
++    if (research) {
++      window.addEventListener('pagehide', research.onHide);
++      window.addEventListener('pageshow', event => {
++        if (event.persisted && location.pathname === research.path) followRoute();
++      });
++    }
++    followRoute();
++  }
++
++  function pushIntro(testId) {
++    const path = introPath + testId;
++    if (location.pathname !== path) history.pushState(null, '', path);
++  }
++
++  function replaceWithCatalog() {
++    if (location.pathname === catalogPath) return false;
++    history.replaceState(null, '', catalogPath);
++    return true;
++  }
++
++  return { mount, pushIntro, replaceWithCatalog };
++}
+diff --git a/scripts/serve-product-candidate.mjs b/scripts/serve-product-candidate.mjs
+--- a/scripts/serve-product-candidate.mjs
++++ b/scripts/serve-product-candidate.mjs
+@@ -69,7 +69,7 @@
+   ...[
+     'api', 'auth', 'authModal', 'components', 'confetti', 'data', 'history',
+     'main', 'payChannel', 'paywall', 'productArt', 'productBrand', 'productContent',
+-    'productShare', 'productSocialContent', 'productStorage', 'productTeamContent', 'productView',
++    'productRoutes', 'productShare', 'productSocialContent', 'productStorage', 'productTeamContent', 'productView',
+     'quizAttemptLifecycle', 'quizModal', 'share', 'tests', 'userCenter', 'whimsy',
+   ].map(module => `/js/${module}.js`),
+ ]);

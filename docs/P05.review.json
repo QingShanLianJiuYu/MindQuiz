@@ -55,5 +55,18 @@
       "processes": 21,
       "evidence": "docs/evidence/mq-v2/attempt-slice/final/final-regression.json"
     }
+  },
+  "route_followup": {
+    "code": "0ee77fa63ffa1c72d8b9ba72c57309a17ecc2bc3",
+    "description": "共用候选路由与未初始化会话隔离",
+    "local_candidate_files": 35,
+    "static_javascript_files": 13,
+    "legacy_default_files": 19,
+    "integrated_targeted_checks": 6,
+    "inherited_full": "running",
+    "evidence": [
+      "docs/evidence/mq-v2/candidate-route/README.md",
+      "docs/evidence/mq-v2/auth-isolation/README.md"
+    ]
   }
 }

@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: history is scoped to the current browser session
+    # Subtest: preserves old entries and separates guest, A and B without importing
+    ok 1 - preserves old entries and separates guest, A and B without importing
+      ---
+      duration_ms: 23.642912
+      type: 'test'
+      ...
+    # Subtest: keeps the confirmed session on failed logout and ignores a late account response
+    ok 2 - keeps the confirmed session on failed logout and ignores a late account response
+      ---
+      duration_ms: 1.678261
+      type: 'test'
+      ...
+    # Subtest: hides the previous account during another tab’s session change
+    ok 3 - hides the previous account during another tab’s session change
+      ---
+      duration_ms: 1.121431
+      type: 'test'
+      ...
+    # Subtest: revalidates account on write mismatch before presenting new account data
+    ok 4 - revalidates account on write mismatch before presenting new account data
+      ---
+      duration_ms: 1.570397
+      type: 'test'
+      ...
+    # Subtest: uses an anonymous storage event if BroadcastChannel is unavailable
+    ok 5 - uses an anonymous storage event if BroadcastChannel is unavailable
+      ---
+      duration_ms: 2.187017
+      type: 'test'
+      ...
+    1..5
+ok 1 - history is scoped to the current browser session
+  ---
+  duration_ms: 38.733449
+  type: 'test'
+  ...
+1..1
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 103.653515

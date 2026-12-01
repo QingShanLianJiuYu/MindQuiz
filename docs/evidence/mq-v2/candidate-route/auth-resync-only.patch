@@ -1,0 +1,11 @@
+diff --git a/js/auth.js b/js/auth.js
+--- a/js/auth.js
++++ b/js/auth.js
+@@ -44,6 +44,7 @@
+     externalChangePending = true;
+     return;
+   }
++  if (!initPromise && !inited) return;
+
+   // The browser cookie is shared between tabs. Hide the old account while the
+   // server confirms the current one, and ignore responses from before this change.

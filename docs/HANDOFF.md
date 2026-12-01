@@ -15,6 +15,7 @@
 - `6ecf3bd` 报告定向通过，完整 20/21 的唯一失败为此前旧目录焦点。`cce38ef` 两处去掉百分比和全原分，两精确归档五条通过。 [原退出](evidence/p03-r07/full-report/inherited-initial/exits.jsonl) · [报告原分](evidence/p03-r07/raw-points/README.md)
 - `fbb5324` 是最近完整受测功能。21 个进程退出 0，223 单元及 13 可靠性通过。WebKit 的两处旧目录焦点亦通过。旧 30 项 1,943,817 组合逐组验证分数和旧结果。 [精确全量](evidence/mq-v2/attempt-slice/final/final-regression.json) · [焦点](evidence/mq-v2/catalog-focus/README.md) · [全组合](evidence/p03-r07/exhaustive-compatibility/README.md)
 - `fbb5324` 的 34 文件独立制品已通过 70 HTTP、10 个精品流程和 2 条独立时序。默认旧版 19 文件另验。后续只在隔离条件验证共享候选路由，保持当前本地产品门控和发行审核。 [制品](evidence/mq-v2/candidate-closure-attempt/README.md)
+- `0ee77fa` 已接入共享路由与 `659f25d` 账户隔离。其组合 22 个进程正在实际运行，普通短屏 503 恢复等精确六条已通过。35 文件独立制品和 19 文件旧版分别验证。下一项是共享精品本机历史，继续仅在隔离快照核对。 [账户](evidence/mq-v2/auth-isolation/README.md) · [路由](evidence/mq-v2/candidate-route/README.md) · [队列](TASK_QUEUE.json)
 
 ```sh
 git switch codex/mindquiz-development

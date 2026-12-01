@@ -1,0 +1,25 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   {
++     method: 'GET',
++     path: '/api/user/me'
++   }
++ ]
+- []
+
+    at file:///workspace/MindQuiz/tests/ci/product-auth-isolation-browser.mjs:67:14 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ { method: 'GET', path: '/api/user/me' } ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

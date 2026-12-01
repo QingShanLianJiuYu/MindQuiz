@@ -18,12 +18,14 @@
 - `6ecf3bd` 的旧锁定及完整报告定向通过。精确全量 20/21，唯一失败为定向复现的旧目录焦点时机，保留原始失败。 [完整报告](evidence/p03-r07/full-report/README.md) · [旧焦点](evidence/mq-v2/catalog-focus/README.md)
 - `cce38ef` 移除旧百分比显示，完整报告列出原分。两套精确归档五条视觉操作复验已通过。 [原分复核](evidence/p03-r07/raw-points/README.md)
 - 最近完整受测功能 `fbb5324`，21 进程均退出 0，含 223 单元、13 可靠性、实际账号及隔离管理员。游客重绘焦点另经 WebKit 复验，旧 30 套全部 1,943,817 个合成答卷的分数及结果兼容。 [精确继承](evidence/mq-v2/attempt-slice/final/final-regression.json) · [焦点](evidence/mq-v2/catalog-focus/README.md) · [全组合](evidence/p03-r07/exhaustive-compatibility/README.md)
+- 定向 `659f25d` 使未启动账户的研究页在四种同步信号后保持零 API，保留已启动账户的恢复。候选路由共用试验以此为前置。 [独立前后验收](evidence/mq-v2/auth-isolation/README.md)
+- `0ee77fa` 共享路由与账户隔离定向通过。组合 22 个进程运行中。35 文件独立制品通过 HTTP、实际答题和焦点，未选的旧资源在物理范围之外。旧默认仍为 19 文件。 [路由复验](evidence/mq-v2/candidate-route/README.md)
 
 ## 风险、审批和下一项
 
 MQ-001 至 MQ-005 均开放。技术工作集中在准确候选版本回归、隔离保护、内容和报告口径；正式部署及资产处置、内容权利及测评、支付与权益、数据处理政策各按批准范围签收。PR 创建沿用既有拦截，当前云环境只配置 SSH 门户。 [问题台账](ISSUES.md) · [候选门槛](ROADMAP.md)
 
-已核实旧 30 项的选项位置和重复权重。默认老站独立暂存 19 文件，仍下载完整旧库。34 文件精品制品复用作答和模态模块，已过环回封闭验证。下一步验证可维护的真实候选路由边界。P03-R09 的原创静态写作和互动对照待观察真实增量价值。 [存量复核](evidence/p03-r07/position-audit/README.md) · [34 文件制品](evidence/mq-v2/candidate-closure-attempt/README.md) · [写作原型](evidence/p03-r09/discovery/README.md) · [队列](TASK_QUEUE.json) · [恢复](HANDOFF.md)
+已核实旧 30 项的选项位置和重复权重。默认老站暂存仍交付完整旧库。独立精品制品逐步改用真实共享模块，目前验证本机历史的最小共用范围。P03-R09 原创静态写作和互动对照待观察真实增量价值。 [存量复核](evidence/p03-r07/position-audit/README.md) · [35 文件制品](evidence/mq-v2/candidate-route/README.md) · [写作原型](evidence/p03-r09/discovery/README.md) · [队列](TASK_QUEUE.json) · [恢复](HANDOFF.md)
 
 ## 命令
 

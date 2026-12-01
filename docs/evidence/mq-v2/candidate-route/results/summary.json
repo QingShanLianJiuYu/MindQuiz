@@ -1,0 +1,71 @@
+{
+  "baseRef": "fbb5324ef8e7eace05c71e7b00b28f74b49c7170",
+  "sourceFiles": {
+    "routeModule": "a48c3e0ebb92258caf2daa28fe5792ead9b8f1abddb61220db54cc51cabe8fb0",
+    "mainProposal": "e72c24f1c5bb79cda311de31cea96e2bf714e5e89fd32eef11051fe1cd747c7e"
+  },
+  "patchHashes": {
+    "auth-resync-only.patch": "cc36dc9ef8cb41072ed4c5454943a20b093874834e400504ddc2111af15b1ec7",
+    "route-lifecycle.patch": "c9478a8faf0c7cb7807db5f56e5b43fd06811e233459e74d03d3d78c24e12d80",
+    "artifact-route-reuse.patch": "26c5c2bad81e6a8d75bb737959f00438271ce5d9318626b938618dcfaadbc154"
+  },
+  "candidateFilenames": {
+    "baselineFiles": 34,
+    "proposedFiles": 35,
+    "sharedStaticJs": 13,
+    "unchangedPriorBytesFiles": 33,
+    "bytesDelta": 1010,
+    "fileBytesDelta": {
+      "js/candidate-entry.js": -187,
+      "js/productRoutes.js": 1197
+    }
+  },
+  "legacyDefaultFiles": 19,
+  "legacyRouteLeafIncluded": false,
+  "legacyStageUnitChecks": 4,
+  "guardedRouteCasesEach": 15,
+  "isolatedRouteCases": 3,
+  "standaloneResearchSeparate": 3,
+  "sharedResearchBackForwardChecked": 3,
+  "guardedResearchZeroApiAndStorageWrites": true,
+  "guardedUnknownDirectHttp": 200,
+  "isolatedUnknownDirectHttp": 404,
+  "isolatedIndependentHTTP": {
+    "302": 2,
+    "200": 12,
+    "404": 52,
+    "405": 4
+  },
+  "isolatedIndependentBrowserJourneys": 10,
+  "isolatedIndependentBrowserRequests": 288,
+  "inactiveAuthEvents": {
+    "pageshow": {
+      "before": 1,
+      "after": 0
+    },
+    "broadcast": {
+      "before": 1,
+      "after": 0
+    },
+    "storage": {
+      "before": 1,
+      "after": 0
+    },
+    "account-mismatch": {
+      "before": 1,
+      "after": 0
+    }
+  },
+  "nativeBackCachedDocument": false,
+  "oldAuthPrivacyPassed": 6,
+  "realLocalAccountPassed": true,
+  "activeWorktreeModified": false,
+  "isolatedFocusAndRacePassed": 2,
+  "stagedLegacyActualGuestCases": {
+    "pass": 5,
+    "files": 19,
+    "routeLeafRequests": 0
+  },
+  "candidateDeterministicRebuild": true,
+  "candidateRouteSourceDriftRejected": true
+}

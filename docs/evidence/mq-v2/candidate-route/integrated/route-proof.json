@@ -1,0 +1,132 @@
+{
+  "sourceRef": "0ee77fa63ffa1c72d8b9ba72c57309a17ecc2bc3",
+  "legacyParent": "659f25d47146ebf0f11550502c6c0e0b7d54e6f0",
+  "routeScope": [
+    "js/main.js",
+    "js/productRoutes.js",
+    "scripts/serve-product-candidate.mjs"
+  ],
+  "inheritedAuthGuardSha256": "fe914373d6b352f9f6e7a9692a9a48302898e129589923cc3eead9baefe80dd5",
+  "candidatesAndLegacyStagingPublished": false,
+  "scope": "local Chromium synthetic failure/guest and loopback resources only",
+  "equalDefaultLegacyFileLists": true,
+  "records": [
+    {
+      "check": "ordinary touch HTTP failure + real reload",
+      "viewport": [
+        320,
+        600
+      ],
+      "firstScreenHeading": {
+        "left": 18,
+        "top": 48,
+        "right": 302,
+        "bottom": 76.3125,
+        "focus": true,
+        "height": 600,
+        "width": 320
+      },
+      "firstScreenButton": {
+        "left": 18,
+        "top": 161.09375,
+        "right": 113.5,
+        "bottom": 205.09375,
+        "focus": false,
+        "height": 600,
+        "width": 320
+      },
+      "navigationType": "reload",
+      "ids": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "wire": [
+        {
+          "path": "/candidate/",
+          "method": "GET",
+          "status": 200,
+          "source": "exact upstream runner"
+        },
+        {
+          "path": "/js/productRoutes.js",
+          "method": "GET",
+          "status": 503,
+          "source": "local HTTP fault response"
+        },
+        {
+          "path": "/candidate/",
+          "method": "GET",
+          "status": 200,
+          "source": "exact upstream runner"
+        },
+        {
+          "path": "/js/productRoutes.js",
+          "method": "GET",
+          "status": 200,
+          "source": "exact upstream runner"
+        }
+      ]
+    },
+    {
+      "check": "guarded direct slug uses candidate data",
+      "path": "/candidate/tests/ei-person",
+      "question": "刚结束一场待了挺久的多人活动。接下来的十来分钟，你想怎么过？",
+      "optionIds": [
+        "SR-01-A",
+        "SR-01-B",
+        "SR-01-C",
+        "SR-01-D"
+      ],
+      "introFocused": true,
+      "routeModuleHttpStatus": 200
+    },
+    {
+      "check": "missing slug and same-document catalogue navigation",
+      "invalidPath": "/candidate/tests/not-an-open-test",
+      "missingFocused": true,
+      "openPushesDeepUrl": true,
+      "closeAndBackReturnCatalog": true
+    },
+    {
+      "check": "explicit standalone controller stays separate",
+      "path": "/candidate/research/decision-checklist/",
+      "selectedToChecklist": true,
+      "syntheticRestoreResets": true,
+      "routeModuleRequests": 0,
+      "apiRequests": 0,
+      "modules": [
+        "/js/productDecisionChecklist.js",
+        "/js/productView.js",
+        "/js/productBrand.js",
+        "/js/productDecisionChecklistContent.js",
+        "/js/productArt.js",
+        "/js/productShare.js"
+      ]
+    },
+    {
+      "check": "legacy static distribution remains independent",
+      "revision": "659f25d47146ebf0f11550502c6c0e0b7d54e6f0",
+      "files": 19,
+      "legacyCards": 30,
+      "defaultAccountProfileFixtureRequested": true,
+      "routeModuleRequested": false,
+      "routeModuleHttpStatus": 404,
+      "candidateDeepHttpStatus": 404,
+      "adminAndRechargeHttpStatus": 404
+    },
+    {
+      "check": "legacy static distribution remains independent",
+      "revision": "0ee77fa63ffa1c72d8b9ba72c57309a17ecc2bc3",
+      "files": 19,
+      "legacyCards": 30,
+      "defaultAccountProfileFixtureRequested": true,
+      "routeModuleRequested": false,
+      "routeModuleHttpStatus": 404,
+      "candidateDeepHttpStatus": 404,
+      "adminAndRechargeHttpStatus": 404
+    }
+  ]
+}

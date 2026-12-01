@@ -528,3 +528,5 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 `cce38ef` 两精确浏览器归档五条通过，有十二个原分、锁定范围及旧实际下载字节对照。`fbb5324` 02:53:14 完成全部 21 个进程，223 单元、4 发布文件、22 API、30 旧游客、13 可靠性、63 精品、55 目录、六个研究及合计 38 份实际精品 PNG 与基准字节一致。独立 30 套合计 1,943,817 个合法完整作答的旧引擎合约完全一致，唯一改变的通用说明逐组对应真实最高项。 [精确全量](evidence/mq-v2/attempt-slice/final/final-regression.json) · [原分](evidence/p03-r07/raw-points/README.md) · [全组合](evidence/p03-r07/exhaustive-compatibility/README.md)
 
 34 文件精品制品的第二次复用同时提供真实作答和模态模块。70 HTTP、10 条完整路径、独立焦点和竞态两条及旧暂存四项通过，276 次浏览器请求均为同源 GET。默认旧版 19 文件，两制品 JS 只共享计分、作答和模态模块。 [复验及源码证明](evidence/mq-v2/candidate-closure-attempt/README.md)
+
+`0ee77fa` 新增实跑五条账户作用域，以及精确六条入路由、错误恢复和旧公开范围。测试区分现实导航重新加载与人为持久化信号。环回精品制品更新为 35 文件，独立 HTTP 与浏览器 70／10 可复现。新版全量 22 个进程正在运行。 [账户作用域](evidence/mq-v2/auth-isolation/README.md) · [路由与真 503](evidence/mq-v2/candidate-route/README.md)

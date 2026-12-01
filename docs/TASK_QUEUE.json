@@ -1397,7 +1397,8 @@
       "user_value": "精品详情和历史导航可共用真实入口逻辑，保持研究独立与退出清除",
       "priority": "P1",
       "depends_on": [
-        "MQD-046"
+        "MQD-046",
+        "MQD-049"
       ],
       "status": "RUNNING",
       "acceptance": [
@@ -1409,14 +1410,15 @@
         "js/main.js",
         "scripts/serve-product-candidate.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "0ee77fa63ffa1c72d8b9ba72c57309a17ecc2bc3",
       "evidence": [
-        "docs/evidence/mq-v2/candidate-closure-attempt/README.md"
+        "docs/evidence/mq-v2/candidate-route/README.md",
+        "docs/evidence/mq-v2/candidate-route/results/proposal-routes.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "临时副本比较动态候选入口与静态制品的路径接线。"
+      "next": "守卫、六研究和 35 文件制品的定向通过，组合 22 个继承测试正在运行。"
     },
     {
       "id": "MQD-048",
@@ -1448,6 +1450,63 @@
       "blocker": null,
       "unblock_when": null,
       "next": "所有 1,943,817 组备份结果同值。内容适用性与真实发布仍按现有审核。"
+    },
+    {
+      "id": "MQD-049",
+      "stage": "P05",
+      "title": "避免未启动账户的研究页面触发自动同步",
+      "user_value": "独立研究在导航恢复及同源事件时也保持会话内体验",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-038"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "四种受控信号实际复现及修复后零请求",
+        "已初始化和初始化期间的旧账户行为一致",
+        "区分自然回退、持久化事件和旧隐私回归"
+      ],
+      "files": [
+        "js/auth.js",
+        "tests/ci/product-auth-isolation-browser.mjs"
+      ],
+      "tested_code": "659f25d47146ebf0f11550502c6c0e0b7d54e6f0",
+      "evidence": [
+        "docs/evidence/mq-v2/auth-isolation/README.md",
+        "docs/evidence/mq-v2/auth-isolation/after.jsonl"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "定向五条与独立真实账号通过，组合归档正在运行。"
+    },
+    {
+      "id": "MQD-050",
+      "stage": "P05",
+      "title": "检验下一处可共用的精品本机历史流程",
+      "user_value": "保护主动保存的行为，减少独立制品复制现有控制器",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-047"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "同一真正功能用于守卫与独立候选",
+        "实际保存、重开、清除和拒写",
+        "不扩大存储范围和旧文件发布范围"
+      ],
+      "files": [
+        "js/main.js",
+        "js/productStorage.js"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/evidence/mq-v2/candidate-route/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "以已完成路由复用为基线，在临时副本验证下一处最小实际抽取。"
     }
   ]
 }
