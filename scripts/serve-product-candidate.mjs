@@ -69,7 +69,7 @@ const publicFiles = new Set([
   ...[
     'api', 'auth', 'authModal', 'components', 'confetti', 'data', 'history',
     'main', 'payChannel', 'paywall', 'productArt', 'productBrand', 'productCandidateBoot', 'productContent', 'productHistory',
-    'productRoutes', 'productShare', 'productShareActions', 'productSocialContent', 'productStorage', 'productTeamContent', 'productView',
+    'productReportPresentation', 'productRoutes', 'productShare', 'productShareActions', 'productSocialContent', 'productStorage', 'productTeamContent', 'productView',
     'quizAttemptLifecycle', 'quizModal', 'share', 'tests', 'userCenter', 'whimsy',
   ].map(module => `/js/${module}.js`),
 ]);

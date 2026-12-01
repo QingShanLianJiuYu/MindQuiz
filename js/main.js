@@ -686,50 +686,25 @@ function publishCandidateReport(attempt, result) {
   attempt.report = report;
   attempt.reportNotice = product.storage.clearCandidateDraft(attempt.test) ? ''
     : '浏览器未允许移除本机草稿。可在重开时再次清除。';
-  renderCurrentCandidateReport(attempt);
-}
-
-function renderCurrentCandidateReport(attempt, focusSelector = '') {
-  attempt.screen = 'report';
-  attempt.includeResult = false;
-  const relatedTests = product.content.listCandidateTests().filter(test => test.id !== attempt.test.id);
-  product.view.renderCandidateResult(attempt.test, attempt.report, modalContent, {
-    saved: Boolean(attempt.saved),
-    notice: attempt.reportNotice,
-    relatedTests,
-  });
-  const target = focusSelector && modalContent.querySelector(focusSelector);
-  if (target) target.focus();
-  else focusModalHeading();
+  product.reportPresentation.show(attempt);
 }
 
 async function handleCandidateCompleteAction(action, target) {
   const attempt = attemptLifecycle.current;
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'complete' || !attempt.report) return;
   switch (action) {
-    case 'candidate-report-jump': {
-      if (attempt.screen !== 'report') return;
-      const entries = modalContent.querySelectorAll('[data-result-key]');
-      const entry = Array.from(entries).find(item => item.dataset.resultKey === target.dataset.winnerKey);
-      const heading = entry?.querySelector('[data-result-heading]');
-      if (heading) {
-        heading.focus({ preventScroll: true });
-        heading.scrollIntoView({ block: 'start' });
-      }
+    case 'candidate-report-jump':
+      product.reportPresentation.jumpToWinner(attempt, target.dataset.winnerKey);
       break;
-    }
     case 'candidate-report-top':
-      if (attempt.screen === 'report') {
-        focusModalHeading();
-        modalContent.scrollTop = 0;
-      }
+      product.reportPresentation.goToTop(attempt);
       break;
     case 'candidate-save':
       if (!attempt.saved) {
         attempt.saved = product.storage.saveCandidateReport(attempt.test, attempt.report);
         attempt.reportNotice = attempt.saved ? '已保存结果摘要到本机历史。' :
           '当前浏览器无法保存，仍可阅读和分享本次报告。';
-        renderCurrentCandidateReport(attempt, '.mq-report-tools [role="status"]');
+        product.reportPresentation.show(attempt, '.mq-report-tools [role="status"]');
         refreshHistory();
       }
       break;
@@ -1434,13 +1409,15 @@ if (decisionChecklistRequested) {
   Promise.all([
     import('./productContent.js'), import('./productView.js'),
     import('./productShareActions.js'), import('./productStorage.js'),
-    import('./productRoutes.js'), import('./productHistory.js'),
+    import('./productRoutes.js'), import('./productHistory.js'), import('./productReportPresentation.js'),
     loadCandidateResearch(),
-  ]).then(([content, view, { createCandidateShareActions }, storage, { createCandidateRoutes }, { mountCandidateHistory }, research]) => {
+  ]).then(([content, view, { createCandidateShareActions }, storage, { createCandidateRoutes },
+    { mountCandidateHistory }, { createCandidateReportPresentation }, research]) => {
+    const reportPresentation = createCandidateReportPresentation(modalContent, focusModalHeading);
     product = {
-      content, view, storage, research,
+      content, view, storage, research, reportPresentation,
       handleShareAction: createCandidateShareActions(modalContent, {
-        isCurrentAttempt, focusHeading: focusModalHeading, renderReport: renderCurrentCandidateReport,
+        isCurrentAttempt, focusHeading: focusModalHeading, renderReport: reportPresentation.show,
       }),
       routes: createCandidateRoutes(candidateIntroPath),
       refreshHistory: mountCandidateHistory(historyContainer, openCandidateHistoryRecord),
