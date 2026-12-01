@@ -549,6 +549,12 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 
 `194bb26` 在真实 Chromium 通过 26 条对照和六条独立启动检查，包含静态 `/js/data.js` 503、焦点、隐藏旧入口、触控刷新和第一个决策。旧版挂起关键 CSS 时两视口没有首次绘制，新局部首屏在相同条件可见。独立 WebKit 五条指向同一运行源码，旧静态包四项白名单及全部 19 文件的字节一致另验。 [失败与恢复](evidence/mq-v2/initial-bootstrap/README.md)
 
+含相同启动源码的 `400a979` 于上海时间 03:46:42 完成 22 个进程，全部退出 0。新增启动为六条，六项研究、五条账户作用域、64 条精品、55 目录、38 份旧精品 PNG 和独立账号等继承范围继续通过。 [真实回归](evidence/mq-v2/initial-bootstrap/final/final-regression.json) · [退出码](evidence/mq-v2/initial-bootstrap/final/final-exits.jsonl) · [校验清单](evidence/mq-v2/initial-bootstrap/final/verified-manifest.json)
+
 ## P04-R04 管理导航和退出
 
-`400a979` 从精确归档验证三种宽度的原生按键和触控，合成拒绝后可重试并且没有双发退出。真实本机 SQLite 和 Chromium 在 320px、1280px 登录管理员、读取订单列表、调用实际退出并返回成功。当前浏览器的会话和管理权限随之被拒绝，普通账号为 403。组合全量正在运行。 [窄屏、权限与真实退出](evidence/mq-v2/admin-navigation/README.md)
+`400a979` 从精确归档验证三种宽度的原生按键和触控，合成拒绝后可重试并且没有双发退出。真实本机 SQLite 和 Chromium 在 320px、1280px 登录管理员、读取订单列表、调用实际退出并返回成功。当前浏览器的会话和管理权限随之被拒绝，普通账号为 403。组合 22 个进程已通过。 [窄屏、权限与真实退出](evidence/mq-v2/admin-navigation/README.md)
+
+`6efc834` 的精确管理端文件在 Chromium 两种强制色彩下保持已选面板的 3px 系统色标记和独立键盘焦点。初始测试显示 `400a979` 的渐变和阴影被强制替换，以致离开焦点无法区分。 [两种色彩及精确文件](evidence/mq-v2/admin-navigation/forced-colors.json)
+
+Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权限复验。`72cb74f` 把真实按键后首次取样的焦点轮廓从 0px 提高到 2px，持续采样和稳定截图均通过。同一版本 Chromium 两种强制色彩复验通过，精确组合运行中。 [实际操作与取样](evidence/mq-v2/admin-navigation/README.md)

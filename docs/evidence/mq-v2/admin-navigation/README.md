@@ -16,6 +16,12 @@
 
 另从 `400a979` 归档和 `--admin` 的 21 文件制品实测。SQLite 真实迁移，生成两个合成角色，没有触发订单或积分写入。320px 和 1280px 下，管理员登录返回 200，键盘触发一次实际订单列表读取。再用 Space 退出，一次真实请求返回 200，焦点回到登录表单，Tab 到首个输入框。该浏览器后续会话与管理请求均为 401，合成普通账号独立校验为 403。令牌及凭据不进入输出。此次验证只覆盖当前浏览器退出及现有接口授权。 [真实 SQLite 和浏览器](real-api-browser.jsonl)
 
+Chromium 强制颜色初检发现 `400a979` 可见焦点仍在，但已选项离开焦点后失去视觉标记。`6efc834` 只改已选项的小标记。真实本机审计面板中，320px 的浅色、深色环境均有 3px 系统文字色标记，无焦点的已选项与未选项可视觉区分，退出按钮仍有独立焦点边界。 [精确文件与两种色彩](forced-colors.json) · [浅色](active-marker-light-320.png) · [深色](active-marker-dark-320.png)
+
+独立 Linux WebKit 26.0 在 320×600 实际完成合成管理员登录、审计读取、真实触控退出和后续 401。按键后焦点较慢出现的问题已分开测量。`6efc834` 的旧通用过渡使焦点轮廓在 0ms 为 0px，51ms 约 0.27px，300ms 达到 2px。`72cb74f` 将过渡限定到原有视觉效果，同样场景在第一次取样即为 2px，之后保持。稳定状态截图一致。仅 Linux WebKit 模拟窄屏，仍需真实 Safari、设备及读屏。 [独立操作](independent-native.json) · [精确前后取样](focus-onset.json) · [WebKit 实际显示](webkit-focus-320.png)
+
+`400a979` 的完整 22 个进程均通过。`72cb74f` 又分别完成真实合成账号的 WebKit 退出和 Chromium 深浅强制色彩复验。 [400a979 完整进程](../initial-bootstrap/final/final-regression.json) · [72cb74f WebKit](independent-native-final.json) · [72cb74f 强制颜色](forced-colors-final.json)
+
 复现可创建空目录，将 `400a979` 解包至其中的 `source/`，安装该源码在 `source/server/` 的锁定依赖，再运行下列命令。两个脚本均仅启动短期环回服务，可用 `QA_BROWSER_DIR` 和 `MQ_CHROMIUM_EXECUTABLE` 指定已安装的浏览器工具。 [真实 API 复验脚本](admin-session-browser.mjs) · [失败与按键夹具](admin-nav-browser.mjs)
 
 ```sh

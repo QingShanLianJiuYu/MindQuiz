@@ -1,0 +1,122 @@
+{
+  "commits": {
+    "baseline": "e8964f72582ab596fac1dc8e3e3b567d1cf400fc",
+    "integrated": "400a979eb97c6a08e66eb030122e8e4e825847c2",
+    "forcedColorsMarker": "6efc83402581297a81a41db786c130270012030a"
+  },
+  "fileHashes": {
+    "admin.html": {
+      "marker": "7c17425f9389f1efe6e5944473d35ad5cf90889bf4f18096846886e5f20cbe9f",
+      "outline": "36b75116a00e314ba7a3aa0993413a7e22a7fe7629ae49a8841e5a133a802d76"
+    },
+    "js/admin.js": {
+      "marker": "521d32d2020936d35d88021c61d04a59258deeae9afece428b825300961dd352",
+      "outline": "521d32d2020936d35d88021c61d04a59258deeae9afece428b825300961dd352"
+    },
+    "js/auth.js": {
+      "marker": "fe914373d6b352f9f6e7a9692a9a48302898e129589923cc3eead9baefe80dd5",
+      "outline": "fe914373d6b352f9f6e7a9692a9a48302898e129589923cc3eead9baefe80dd5"
+    },
+    "js/api.js": {
+      "marker": "2e1c0557618e15a10fc2cc07b56a4538ccea5d8c8361e440991b3d2efc9bf325",
+      "outline": "2e1c0557618e15a10fc2cc07b56a4538ccea5d8c8361e440991b3d2efc9bf325"
+    }
+  },
+  "results": [
+    {
+      "case": "actual native Audit keyboard focus timing",
+      "variant": "marker",
+      "version": "26.0",
+      "configuration": {
+        "reducedMotion": true,
+        "forcedColors": false
+      },
+      "tabOrder": [
+        "stats",
+        "orders",
+        "users",
+        "alerts",
+        "audit"
+      ],
+      "samples": [
+        {
+          "requested": 0,
+          "elapsed": 0,
+          "focusVisible": true,
+          "outlineWidth": "0px",
+          "outlineColor": "rgba(255, 255, 255, 0.7)",
+          "transitionProperties": "all"
+        },
+        {
+          "requested": 50,
+          "elapsed": 51,
+          "focusVisible": true,
+          "outlineWidth": "0.270144px",
+          "outlineColor": "rgba(255, 255, 255, 0.74)",
+          "transitionProperties": "all"
+        },
+        {
+          "requested": 300,
+          "elapsed": 300,
+          "focusVisible": true,
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(255, 255, 255)",
+          "transitionProperties": "all"
+        }
+      ],
+      "auditVerified": true,
+      "viewport": [
+        320,
+        600
+      ]
+    },
+    {
+      "case": "actual native Audit keyboard focus timing",
+      "variant": "outline",
+      "version": "26.0",
+      "configuration": {
+        "reducedMotion": true,
+        "forcedColors": false
+      },
+      "tabOrder": [
+        "stats",
+        "orders",
+        "users",
+        "alerts",
+        "audit"
+      ],
+      "samples": [
+        {
+          "requested": 0,
+          "elapsed": 0,
+          "focusVisible": true,
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(255, 255, 255)",
+          "transitionProperties": "background-color, color, transform, box-shadow"
+        },
+        {
+          "requested": 50,
+          "elapsed": 51,
+          "focusVisible": true,
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(255, 255, 255)",
+          "transitionProperties": "background-color, color, transform, box-shadow"
+        },
+        {
+          "requested": 300,
+          "elapsed": 301,
+          "focusVisible": true,
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(255, 255, 255)",
+          "transitionProperties": "background-color, color, transform, box-shadow"
+        }
+      ],
+      "auditVerified": true,
+      "viewport": [
+        320,
+        600
+      ]
+    }
+  ],
+  "scope": "Actual local Express+SQLite with a synthetic admin and audit row; external CSS/icons were empty local browser fixtures; no production accounts or foreign services."
+}

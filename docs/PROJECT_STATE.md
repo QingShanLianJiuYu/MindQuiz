@@ -1,6 +1,6 @@
 # MindQuiz 持续研发状态
 
-更新于 2026-12-02（上海时区）。分享异步修订已完成精确全量。候选首屏恢复与管理端导航已通过定向，组合版本正在跑全量。
+更新于 2026-12-02（上海时区）。首屏恢复与管理导航已完成组合全量。最终的管理端强制色彩及即时焦点已通过定向，正在跑独立组合全量。
 
 ## 当前检查点
 
@@ -21,10 +21,12 @@
 - 定向 `659f25d` 使未启动账户的研究页在四种同步信号后保持零 API，保留已启动账户的恢复。候选路由共用试验以此为前置。 [独立前后验收](evidence/mq-v2/auth-isolation/README.md)
 - `0ee77fa` 的 22 个进程均退出 0。35 文件独立制品通过 HTTP、实际答题和焦点，未选的旧资源在物理范围之外。旧默认仍为 19 文件。 [路由复验](evidence/mq-v2/candidate-route/README.md) · [全量](evidence/mq-v2/candidate-route/final/final-regression.json)
 - `1b55a5d` 的 22 个进程均退出 0。主动保存、结果重开、清除、存储拒绝和研究作用域已另外定向通过。36 文件独立制品通过 70 条 HTTP 和十条完整旅程。 [本机历史](evidence/mq-v2/candidate-history/README.md) · [全量](evidence/mq-v2/candidate-history/final/final-regression.json)
-- `a1cfb5e` 是最近完成精确全量的功能提交。22 个进程全过，精品 64 条，两次新增实际 PNG、38 份既有 PNG 字节一致。独立跨引擎 16 条和 37 文件本地制品另验。 [独立复现与修订](evidence/mq-v2/share-visit/README.md) · [精确全量](evidence/mq-v2/share-visit/final/final-regression.json)
+- `a1cfb5e` 的 22 个进程全过，精品 64 条，两次新增实际 PNG、38 份既有 PNG 字节一致。独立跨引擎 16 条和 37 文件本地制品另验。 [独立复现与修订](evidence/mq-v2/share-visit/README.md) · [精确全量](evidence/mq-v2/share-visit/final/final-regression.json)
 - `7858a43` 修正管理端台账标签。实际合成登录、八个 API 聚合值及统计权限通过。`e8964f7` 追加文字对比修订，独立窄屏及上海时区窗口验证通过。 [实际运营口径](evidence/mq-v2/ops-metrics/README.md)
 - `194bb26` 增加仅环回候选的首屏等待和恢复。Chromium、独立 WebKit 及既有下游恢复通过，默认旧制品仍为相同 19 文件。 [首屏基线与修订](evidence/mq-v2/initial-bootstrap/README.md)
-- `400a979` 共含首屏恢复、管理端对比和管理导航退出。隔离真实 API 已验窄屏和桌面登录、导航、当前浏览器退出及普通账号拒绝，组合全量正在运行。 [管理端证据](evidence/mq-v2/admin-navigation/README.md)
+- `400a979` 是最近完整受测功能，22 个进程退出 0，含新增启动恢复及 64 条精品。隔离真实 API 已验窄屏和桌面管理导航、退出及普通账号拒绝。 [管理端证据](evidence/mq-v2/admin-navigation/README.md) · [完整精确回归](evidence/mq-v2/initial-bootstrap/final/final-regression.json)
+- `6efc834` 恢复管理端已选项的强制颜色标记，独立 Chromium 的浅色及深色均通过。 [高对比证据](evidence/mq-v2/admin-navigation/forced-colors.json)
+- `72cb74f` 令 Linux WebKit 键盘焦点即时出现，独立前后采样通过。Chromium 两种强制色彩及 WebKit 实际账号已在同一版本通过，精确组合运行中。 [焦点即显](evidence/mq-v2/admin-navigation/focus-onset.json) · [强制颜色](evidence/mq-v2/admin-navigation/forced-colors-final.json)
 
 ## 风险、审批和下一项
 

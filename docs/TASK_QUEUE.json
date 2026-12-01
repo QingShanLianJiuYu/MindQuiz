@@ -1650,7 +1650,7 @@
         "MQD-038",
         "MQD-047"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "真实脚本或关键 CSS 失败和延迟时提供原生恢复",
         "候选样式到位后才打开直接介绍",
@@ -1661,17 +1661,18 @@
         "scripts/serve-product-candidate.mjs",
         "tests/ci/product-standalone-bootstrap-browser.mjs"
       ],
-      "tested_code": "194bb2620cd901e163eab63feb085af8c8b8f382",
+      "tested_code": "400a979eb97c6a08e66eb030122e8e4e825847c2",
       "evidence": [
         "docs/evidence/mq-v2/initial-bootstrap/README.md",
         "docs/evidence/mq-v2/initial-bootstrap/chromium-observations.json",
         "docs/evidence/mq-v2/initial-bootstrap/webkit.json",
-        "docs/evidence/mq-v2/initial-bootstrap/inherited-bootstrap.jsonl"
+        "docs/evidence/mq-v2/initial-bootstrap/inherited-bootstrap.jsonl",
+        "docs/evidence/mq-v2/initial-bootstrap/final/final-regression.json"
       ],
       "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "启动 Chromium、WebKit、默认 19 文件及精确六个启动检查均通过，组合功能 400a979 的精确全量正在运行。"
+      "next": "独立浏览器、默认 19 文件和精确 22 个进程全部通过；正式发行仍按 P0。"
     },
     {
       "id": "MQD-056",
@@ -1693,16 +1694,49 @@
         "admin.html",
         "js/admin.js"
       ],
-      "tested_code": "400a979eb97c6a08e66eb030122e8e4e825847c2",
+      "tested_code": "72cb74f0df385bf463461520d927e8eb4f19891f",
       "evidence": [
         "docs/evidence/mq-v2/admin-navigation/README.md",
         "docs/evidence/mq-v2/admin-navigation/integrated-400a979.jsonl",
-        "docs/evidence/mq-v2/admin-navigation/real-api-browser.jsonl"
+        "docs/evidence/mq-v2/admin-navigation/real-api-browser.jsonl",
+        "docs/evidence/mq-v2/initial-bootstrap/final/final-regression.json",
+        "docs/evidence/mq-v2/admin-navigation/focus-onset.json",
+        "docs/evidence/mq-v2/admin-navigation/forced-colors-final.json",
+        "docs/evidence/mq-v2/admin-navigation/independent-native-final.json"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "Chromium 三视口、两权限门和实际 SQLite 已通过。独立高对比与组合全量进行中。"
+      "next": "400a979 的 22 个继承进程已通过。72cb74f 的两种强制颜色和 WebKit 即时焦点已实测，版本独立精确全量运行中。"
+    },
+    {
+      "id": "MQD-057",
+      "stage": "P05",
+      "title": "验证独立精品包的报告呈现能否复用真实模块",
+      "user_value": "降低独立入口复制报告代码的维护差异，保持报告焦点及完整计分分离",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-050",
+        "MQD-052"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "只抽取完整报告呈现及组内跳转",
+        "真实普通和并列报告在桌面和短屏可操作",
+        "分享返回、保存反馈及历史边界一致",
+        "旧默认文件和独立闭包保留"
+      ],
+      "files": [
+        "js/main.js"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/evidence/mq-v2/share-visit/isolated/summary.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "从真实 37 文件制品和现有报告调用开始，在临时副本验证最小抽取。"
     }
   ]
 }

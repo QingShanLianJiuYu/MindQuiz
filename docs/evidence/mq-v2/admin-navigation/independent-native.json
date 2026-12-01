@@ -1,0 +1,342 @@
+{
+  "commits": {
+    "baseline": "e8964f72582ab596fac1dc8e3e3b567d1cf400fc",
+    "integrated": "400a979eb97c6a08e66eb030122e8e4e825847c2",
+    "forcedColorsMarker": "6efc83402581297a81a41db786c130270012030a"
+  },
+  "fileHashes": {
+    "admin.html": {
+      "proposed": "7192bc8ec7e7c913f82d71202fb8790fb58b1496a8c4b74504438d2fbc2c0992",
+      "marker": "7c17425f9389f1efe6e5944473d35ad5cf90889bf4f18096846886e5f20cbe9f"
+    },
+    "js/admin.js": {
+      "proposed": "521d32d2020936d35d88021c61d04a59258deeae9afece428b825300961dd352",
+      "marker": "521d32d2020936d35d88021c61d04a59258deeae9afece428b825300961dd352"
+    },
+    "js/auth.js": {
+      "proposed": "fe914373d6b352f9f6e7a9692a9a48302898e129589923cc3eead9baefe80dd5",
+      "marker": "fe914373d6b352f9f6e7a9692a9a48302898e129589923cc3eead9baefe80dd5"
+    },
+    "js/api.js": {
+      "proposed": "2e1c0557618e15a10fc2cc07b56a4538ccea5d8c8361e440991b3d2efc9bf325",
+      "marker": "2e1c0557618e15a10fc2cc07b56a4538ccea5d8c8361e440991b3d2efc9bf325"
+    }
+  },
+  "results": [
+    {
+      "case": "e8964f forced colors narrow baseline",
+      "version": "156.0.8078.79",
+      "legacyLogoutHidden": true,
+      "noNativeNavigationTabStops": true,
+      "tabs": [
+        {
+          "id": "",
+          "name": "管理后台\nFunQuiz Admin\n数据概览\n订单审核"
+        },
+        {
+          "id": "",
+          "name": "导出用户 CSV"
+        },
+        {
+          "id": "",
+          "name": "管理后台\nFunQuiz Admin\n数据概览\n订单审核"
+        },
+        {
+          "id": "",
+          "name": "管理后台\nFunQuiz Admin\n数据概览\n订单审核"
+        },
+        {
+          "id": "",
+          "name": "导出用户 CSV"
+        },
+        {
+          "id": "",
+          "name": "管理后台\nFunQuiz Admin\n数据概览\n订单审核"
+        },
+        {
+          "id": "",
+          "name": "管理后台\nFunQuiz Admin\n数据概览\n订单审核"
+        },
+        {
+          "id": "",
+          "name": "导出用户 CSV"
+        }
+      ]
+    },
+    {
+      "case": "integrated narrow role gate, one panel, controlled logout",
+      "engine": "chromium",
+      "version": "156.0.8078.79",
+      "forcedColors": true,
+      "realServer": true,
+      "unauthenticatedRequests": [
+        {
+          "path": "/api/user/me",
+          "method": "GET",
+          "status": 401
+        }
+      ],
+      "nativeTabOrder": [
+        "stats",
+        "orders",
+        "users",
+        "alerts",
+        "audit",
+        "logout"
+      ],
+      "focusOutline": {
+        "focusVisible": true,
+        "style": "solid",
+        "width": "2px",
+        "color": "rgba(5, 0, 73, 0.8)"
+      },
+      "outlineAtKeyDown": {
+        "focusVisible": true,
+        "style": "solid",
+        "width": "3px",
+        "color": "rgba(5, 0, 73, 0.8)"
+      },
+      "focusFrames": [
+        {
+          "requested": 0,
+          "elapsed": 0.1,
+          "focusVisible": true,
+          "outlineWidth": "3px",
+          "outlineColor": "rgba(5, 0, 73, 0.8)"
+        },
+        {
+          "requested": 50,
+          "elapsed": 50.4,
+          "focusVisible": true,
+          "outlineWidth": "2px",
+          "outlineColor": "rgba(5, 0, 73, 0.8)"
+        },
+        {
+          "requested": 300,
+          "elapsed": 300.6,
+          "focusVisible": true,
+          "outlineWidth": "2px",
+          "outlineColor": "rgba(5, 0, 73, 0.8)"
+        }
+      ],
+      "currentSelectionVisual": {
+        "current": {
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(255, 255, 255, 0.055)",
+          "backgroundImage": "none",
+          "boxShadow": "none",
+          "outlineStyle": "none",
+          "borderTopWidth": "0px",
+          "fontWeight": "400",
+          "textDecorationLine": "none",
+          "mark": {
+            "backgroundColor": "rgba(255, 255, 255, 0)",
+            "backgroundImage": "none",
+            "borderLeft": "0px none rgb(0, 0, 0)",
+            "borderRight": "0px none rgb(0, 0, 0)",
+            "width": "3px",
+            "content": "\"\""
+          }
+        },
+        "inactive": {
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgba(255, 255, 255, 0.125)",
+          "backgroundImage": "none",
+          "boxShadow": "none",
+          "outlineStyle": "none",
+          "borderTopWidth": "0px",
+          "fontWeight": "400",
+          "textDecorationLine": "none",
+          "mark": {
+            "backgroundColor": "rgba(255, 255, 255, 0)",
+            "backgroundImage": "none",
+            "borderLeft": "0px none rgb(0, 0, 0)",
+            "borderRight": "0px none rgb(0, 0, 0)",
+            "width": "auto",
+            "content": "none"
+          }
+        }
+      },
+      "documentWidths": {
+        "viewport": 320,
+        "client": 320,
+        "scroll": 320
+      },
+      "logoutHit": {
+        "x": 211.1875,
+        "y": 106.390625,
+        "width": 92.8125,
+        "height": 44,
+        "withinViewport": true
+      },
+      "logoutHitAfterAudit": {
+        "x": 211.1875,
+        "y": 106.390625,
+        "width": 92.8125,
+        "height": 44,
+        "withinViewport": true
+      },
+      "auditRequests": [
+        {
+          "path": "/api/admin/audit",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "auditRowObserved": true,
+      "logoutTreatment": "one real POST while hold, release actual response",
+      "logoutTraffic": [
+        {
+          "path": "/api/auth/logout",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/user/me",
+          "method": "GET",
+          "status": 401
+        }
+      ],
+      "cookieCleared": true,
+      "loginFormFocusedAfter": true
+    },
+    {
+      "case": "integrated narrow role gate, one panel, controlled logout",
+      "engine": "webkit",
+      "version": "26.0",
+      "forcedColors": false,
+      "realServer": true,
+      "unauthenticatedRequests": [
+        {
+          "path": "/api/user/me",
+          "method": "GET",
+          "status": 401
+        }
+      ],
+      "nativeTabOrder": [
+        "stats",
+        "orders",
+        "users",
+        "alerts",
+        "audit",
+        "logout"
+      ],
+      "focusOutline": {
+        "focusVisible": true,
+        "style": "solid",
+        "width": "1.341958px",
+        "color": "rgba(255, 255, 255, 0.9)"
+      },
+      "outlineAtKeyDown": {
+        "focusVisible": true,
+        "style": "solid",
+        "width": "0px",
+        "color": "rgba(255, 255, 255, 0.7)"
+      },
+      "focusFrames": [
+        {
+          "requested": 0,
+          "elapsed": 1,
+          "focusVisible": true,
+          "outlineWidth": "0px",
+          "outlineColor": "rgba(255, 255, 255, 0.7)"
+        },
+        {
+          "requested": 50,
+          "elapsed": 51,
+          "focusVisible": true,
+          "outlineWidth": "0.299782px",
+          "outlineColor": "rgba(255, 255, 255, 0.745)"
+        },
+        {
+          "requested": 300,
+          "elapsed": 302,
+          "focusVisible": true,
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(255, 255, 255)"
+        }
+      ],
+      "currentSelectionVisual": {
+        "current": {
+          "color": "rgba(255, 255, 255, 0.898)",
+          "backgroundColor": "rgba(255, 255, 255, 0.118)",
+          "backgroundImage": "none",
+          "boxShadow": "rgba(0, 0, 0, 0.098) 0px 2.612096px 7.836289px 0px inset",
+          "outlineStyle": "none",
+          "borderTopWidth": "0px",
+          "fontWeight": "400",
+          "textDecorationLine": "none",
+          "mark": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(rgb(240, 171, 252), rgb(251, 207, 232))",
+            "borderLeft": "0px none rgba(255, 255, 255, 0.898)",
+            "borderRight": "0px none rgba(255, 255, 255, 0.898)",
+            "width": "3px",
+            "content": "\"\""
+          }
+        },
+        "inactive": {
+          "color": "rgba(255, 255, 255, 0.882)",
+          "backgroundColor": "rgba(255, 255, 255, 0.11)",
+          "backgroundImage": "none",
+          "boxShadow": "rgba(0, 0, 0, 0.09) 0px 2.4192px 7.2576px 0px inset",
+          "outlineStyle": "none",
+          "borderTopWidth": "0px",
+          "fontWeight": "400",
+          "textDecorationLine": "none",
+          "mark": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "borderLeft": "0px none rgba(255, 255, 255, 0.882)",
+            "borderRight": "0px none rgba(255, 255, 255, 0.882)",
+            "width": "auto",
+            "content": "none"
+          }
+        }
+      },
+      "documentWidths": {
+        "viewport": 320,
+        "client": 320,
+        "scroll": 320
+      },
+      "logoutHit": {
+        "x": 211.1875,
+        "y": 106.390625,
+        "width": 92.796875,
+        "height": 44,
+        "withinViewport": true
+      },
+      "logoutHitAfterAudit": {
+        "x": 211.1875,
+        "y": 106.390625,
+        "width": 92.796875,
+        "height": 44,
+        "withinViewport": true
+      },
+      "auditRequests": [
+        {
+          "path": "/api/admin/audit",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "auditRowObserved": true,
+      "logoutTreatment": "one real POST while hold, release actual response",
+      "logoutTraffic": [
+        {
+          "path": "/api/auth/logout",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/user/me",
+          "method": "GET",
+          "status": 401
+        }
+      ],
+      "cookieCleared": true,
+      "loginFormFocusedAfter": true
+    }
+  ],
+  "scope": "Actual local Express+SQLite with a synthetic admin and audit row; external CSS/icons were empty local browser fixtures; no production accounts or foreign services."
+}

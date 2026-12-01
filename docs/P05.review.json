@@ -125,8 +125,10 @@
     "legacy_default_files_byte_identical": 19,
     "scope": "loopback_candidate_only",
     "inherited_full": {
-      "status": "running",
-      "code": "400a979eb97c6a08e66eb030122e8e4e825847c2"
+      "exit": 0,
+      "processes": 22,
+      "code": "400a979eb97c6a08e66eb030122e8e4e825847c2",
+      "evidence": "docs/evidence/mq-v2/initial-bootstrap/final/final-regression.json"
     },
     "evidence": [
       "docs/evidence/mq-v2/initial-bootstrap/README.md",
@@ -141,11 +143,28 @@
     "default_legacy_stage_files": 19,
     "controlled_browser_checks": 5,
     "real_sqlite_api_checks": 3,
-    "inherited_full": "running",
+    "inherited_full": {
+      "exit": 0,
+      "processes": 22,
+      "code": "400a979eb97c6a08e66eb030122e8e4e825847c2",
+      "evidence": "docs/evidence/mq-v2/initial-bootstrap/final/final-regression.json"
+    },
     "evidence": [
       "docs/evidence/mq-v2/admin-navigation/README.md",
       "docs/evidence/mq-v2/admin-navigation/integrated-400a979.jsonl",
       "docs/evidence/mq-v2/admin-navigation/real-api-browser.jsonl"
-    ]
+    ],
+    "a11y": {
+      "code": "72cb74f0df385bf463461520d927e8eb4f19891f",
+      "chromium_forced_color_palettes": 2,
+      "webkit_actual_auth": 1,
+      "webkit_before_after_timing_checks": 2,
+      "inherited_full": "running",
+      "evidence": [
+        "docs/evidence/mq-v2/admin-navigation/focus-onset.json",
+        "docs/evidence/mq-v2/admin-navigation/forced-colors-final.json",
+        "docs/evidence/mq-v2/admin-navigation/independent-native-final.json"
+      ]
+    }
   }
 }
