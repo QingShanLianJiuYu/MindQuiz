@@ -1,0 +1,303 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "P01-R02-2026-12-01",
+  "project": "MindQuiz",
+  "title": "产品战略、核心体验与首发蓝图专项",
+  "reviewed_on": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "source": {
+    "repository": "QingShanLianJiuYu/MindQuiz",
+    "main": "7e929d526633607d5d44b3e834f3cec807f18334",
+    "inherited": "75c0ff97ad60dbf9c56a4c1214b107f12fe3e203",
+    "inherited_branch": "codex/p01-r01-research",
+    "inherited_remote_verified": true,
+    "working_branch": "codex/p01-r02-blueprint",
+    "candidate_prs": [
+      {
+        "number": 1,
+        "state_at_takeover": "MERGED"
+      },
+      {
+        "number": 2,
+        "state_at_takeover": "OPEN",
+        "head": "d1481b3ca0f441bbcf7d4c2797540f518f923b7b",
+        "check": "success",
+        "check_run": 46472177491
+      },
+      {
+        "number": 3,
+        "state_at_takeover": "OPEN",
+        "head": "c604da03f130c600776aa9fc9654bfa44d64014f",
+        "check": "success",
+        "check_run": 46474565821
+      }
+    ],
+    "prototype_blobs": {
+      "index.html": "1d4828c0f07e90780f27d31450149223d5f9245c",
+      "styles.css": "43c305f338e8d5be35f09bf74cc2d3596a657e70",
+      "app.js": "2b619dc1916b56b18588484743c324ecc86403ec",
+      "questions.js": "6cd6e2a4ffcff7c603b5fc3f00e84fd6f53201b1",
+      "reports.js": "ba9fffca283fb3551f27658523bad621c5a24b10",
+      "scoring.js": "3d64928f93bc16cf748f1777a6abecc11e5a57af",
+      "storage.js": "af6fff0035c11db1d8a0a5731d1fe883d623405a",
+      "verify.mjs": "b0d51d80b3ffd0c7611ba664fed7d0f6e267d413"
+    }
+  },
+  "scope": {
+    "prototype": "prototypes/p01-r02/",
+    "modified_production_code": false,
+    "modified_live_bank_or_user_entitlements": false,
+    "independent_review": "团队内部交叉评审，实施者、独立复核者及各证据范围见 QA。没有真实用户访谈或外部独立审计。",
+    "docs": [
+      "docs/PRODUCT.md",
+      "docs/CONTENT.md",
+      "docs/DESIGN.md",
+      "docs/ROADMAP.md",
+      "docs/DECISIONS.md",
+      "docs/ISSUES.md",
+      "docs/QA.md",
+      "docs/RESEARCH.md",
+      "docs/BASELINE.md"
+    ]
+  },
+  "checks": [
+    {
+      "id": "P01-R02-C01",
+      "status": "通过",
+      "type": "remote_readback",
+      "actual": "首次无 R01 远端分支，独立恢复后以 git ls-remote 核对完整 SHA 一致。",
+      "evidence": [
+        "docs/BASELINE.md"
+      ]
+    },
+    {
+      "id": "P01-R02-C02",
+      "status": "通过",
+      "type": "local_execution",
+      "command": "node --test tests/ci/quiz.test.mjs",
+      "actual": "Node v24.22.3，91/91。",
+      "evidence": [
+        "docs/QA.md"
+      ]
+    },
+    {
+      "id": "P01-R02-C03",
+      "status": "失败",
+      "type": "legacy_browser_actual",
+      "actual": "题目 1 双击从 1 至 3；答 9 题仍有完整报告和写入历史。键盘开测焦点落至 BODY。",
+      "evidence": [
+        "prototypes/p01-r02/evidence/legacy-ui.jsonl",
+        "docs/ISSUES.md"
+      ]
+    },
+    {
+      "id": "P01-R02-C04",
+      "status": "通过",
+      "type": "prototype_browser_actual",
+      "command": "PLAYWRIGHT_PACKAGE=/path/to/playwright MINDQUIZ_EVIDENCE_DIR=/tmp/mindquiz-p01-r02 node prototypes/p01-r02/verify.mjs",
+      "actual": "1440×900、390×844，A/B/C 三套各跑三个固定样板，共 18/18，30 截图及 6 个 PNG 验证。",
+      "evidence": [
+        "prototypes/p01-r02/evidence/core-paths.json",
+        "prototypes/p01-r02/evidence/download-checks.json",
+        "prototypes/p01-r02/README.md"
+      ]
+    },
+    {
+      "id": "P01-R02-C05",
+      "status": "通过",
+      "type": "independent_browser_actual_and_fault_injection",
+      "actual": "40/40 含 18 主链、22 边界。用实际浏览器检查后退、继续、清理、并列、再测、剪贴板、PNG 与公开地址；拒写、拒删、编码异常以注入模拟。",
+      "evidence": [
+        "prototypes/p01-r02/evidence/edge-checks.json"
+      ]
+    },
+    {
+      "id": "P01-R02-C06",
+      "status": "通过",
+      "type": "independent_browser_actual",
+      "actual": "三个方向×三个视口 9/9，初始跳转、键盘、焦点、无横向溢出、图片解码。移动为视口。",
+      "evidence": [
+        "prototypes/p01-r02/evidence/compare-checks.jsonl"
+      ]
+    },
+    {
+      "id": "P01-R02-C07",
+      "status": "通过",
+      "type": "independent_fixed_fixtures",
+      "actual": "冻结 22 题／88 选项及权重，与源逐项相同。11 组固定计分向量、3 组复跑模型测试，通过样板回归。",
+      "evidence": [
+        "docs/CONTENT.md",
+        "prototypes/p01-r02/evidence/review-checks.jsonl",
+        "docs/QA.md"
+      ]
+    },
+    {
+      "id": "P01-R02-C08",
+      "status": "通过",
+      "type": "review_of_public_evidence",
+      "actual": "复核 15 竞品与五轮旧评审，修订恢复和商业推论。保留来源及 D0。",
+      "evidence": [
+        "docs/RESEARCH.md",
+        "docs/DECISIONS.md"
+      ]
+    },
+    {
+      "id": "P01-R02-C09",
+      "status": "未验证",
+      "type": "not_run",
+      "actual": "目标用户任务观察、A/B/C 偏好、真实完成／分享／复访及 AI 同任务对照。",
+      "evidence": [
+        "docs/PRODUCT.md"
+      ]
+    },
+    {
+      "id": "P01-R02-C10",
+      "status": "未验证",
+      "type": "not_run",
+      "actual": "移动真机、Safari、完整读屏试验、发布候选、生产账户／隐私／商业权益和真实支付。五项 P0 继续开放。",
+      "evidence": [
+        "docs/QA.md",
+        "docs/ISSUES.md"
+      ]
+    },
+    {
+      "id": "P01-R02-C11",
+      "status": "阻塞",
+      "type": "inherited_environment",
+      "actual": "R01 竞品 15 个样本均 D0，延用外部网络限制与未实测标签。R02 做反向证据审查，不重复现场尝试。",
+      "evidence": [
+        "docs/RESEARCH.md"
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "id": "P01-R02-R01",
+      "focus": "用户价值与需求真实性",
+      "defect": "动机与频率依据来自公开线索，两个群组不证明同入口价值",
+      "alternative_rejected": "六类用户同优先级或剔除弃答者计算",
+      "revision": "两类核心任务、直达详情、真实任务对照及分母",
+      "gate": "招募后用近期任务、开始／完成／阅读与跟访验证"
+    },
+    {
+      "id": "P01-R02-R02",
+      "focus": "定位及差异化",
+      "defect": "中文、免费、可解释作为单一卖点均有替代，AI 也能生成建议",
+      "alternative_rejected": "八类同时上线、专业量表或流量娱乐作为当前首发",
+      "revision": "C 分阶段，E 具体沟通任务为备选",
+      "gate": "同任务与用户惯用产品或 AI 比较，验证可执行行动与解释透明度"
+    },
+    {
+      "id": "P01-R02-R03",
+      "focus": "内容质量与原创",
+      "defect": "旧引擎并列取首项，多个样板权重存在稳定位置效应",
+      "alternative_rejected": "选择唯一伪精确类型、至多显示两项或原样批量发布",
+      "revision": "冻结稳定 ID、展示全体并列、分类型报告及授权清单",
+      "gate": "逐项权利证据、第二审、语义和 22 道固定题可复现"
+    },
+    {
+      "id": "P01-R02-R04",
+      "focus": "视觉、交互与可访问性",
+      "defect": "旧版双击跳题与丢焦点；初样首 Tab 及重复提交出现问题",
+      "alternative_rejected": "选择后自动推进、仅换色比较或使用不等功能",
+      "revision": "三个等功能方向、手动推进、一页一个焦点、选择独立分享",
+      "gate": "已有浏览器复验，移动真机、读屏与用户感知待验证"
+    },
+    {
+      "id": "P01-R02-R05",
+      "focus": "技术可行性与维护",
+      "defect": "未来多种评分和账户功能不能从三个样板推定必要",
+      "alternative_rejected": "首发改栈、重写引擎或先建插件框架",
+      "revision": "渐进沿用原生前端、Express、Prisma、SQLite，第二真实题型验证模块化",
+      "gate": "版本、旧史、并发、生产回归及回滚按实际方案确认"
+    },
+    {
+      "id": "P01-R02-R06",
+      "focus": "安全、隐私、版权和商业",
+      "defect": "游客额度与登录后自动尝试扣积分有存量行为，免登录不能等同匿名",
+      "alternative_rejected": "仅藏 UI 直接开放免费或把遮罩包装成增值",
+      "revision": "免费基础报告候选、保护历史权益、私有数据最小与逐资产权利",
+      "gate": "旧权益矩阵，入口/API、删除与权限、五项 P0 逐项签收"
+    },
+    {
+      "id": "P01-R02-R07",
+      "focus": "首发范围与长期运营",
+      "defect": "三个样板是验证形式，30 项回归没有内容发布授权",
+      "alternative_rejected": "库存凑数或将下载等同留存",
+      "revision": "5–8 逐项通过候选，达标三项回退，按四周运营投入再扩展",
+      "gate": "独特用户任务、权利、可重演、真实设备和持续维护"
+    }
+  ],
+  "issue_updates": [
+    {
+      "id": "MQ-007",
+      "status": "处理中",
+      "operation": "append_evidence",
+      "detail": "稳定 ID 与全体并列规则在隔离样板复验。生产计分待批准。"
+    },
+    {
+      "id": "MQ-012",
+      "status": "处理中",
+      "operation": "append_reproduction",
+      "detail": "存量双击跳题与不完整报告已复现。样板逻辑通过，生产缺陷仍开放。"
+    },
+    {
+      "id": "MQ-021",
+      "status": "待处理",
+      "operation": "append_acceptance",
+      "detail": "逐项处置计划及新图和报告登记。正式权利待审。"
+    },
+    {
+      "id": "MQ-022",
+      "status": "待验证",
+      "operation": "append_limit",
+      "detail": "十五个竞品复核完成，实际访问仍 D0。"
+    }
+  ],
+  "open_release_gate_issue_ids": [
+    "MQ-001",
+    "MQ-002",
+    "MQ-003",
+    "MQ-004",
+    "MQ-005"
+  ],
+  "owner_decisions": [
+    {
+      "id": "P01-R02-D01",
+      "decision": "C 分阶段、E 备选与人群",
+      "status": "候选"
+    },
+    {
+      "id": "P01-R02-D02",
+      "decision": "5–8 首发、达标三项回退",
+      "status": "候选"
+    },
+    {
+      "id": "P01-R02-D03",
+      "decision": "优先送审 B 清晰记录",
+      "status": "候选"
+    },
+    {
+      "id": "P01-R02-D04",
+      "decision": "渐进技术路线／模块化触发",
+      "status": "候选"
+    },
+    {
+      "id": "P01-R02-D05",
+      "decision": "免费基础报告与原权益运营",
+      "status": "候选"
+    },
+    {
+      "id": "P01-R02-D06",
+      "decision": "草稿、主动分享、私密治理与发布",
+      "status": "候选"
+    }
+  ],
+  "sync": {
+    "status": "repository_only",
+    "submitted": false,
+    "reason": "当前可用评审接口限定 navigation 与 newtab。MindQuiz 使用可恢复仓库记录。"
+  },
+  "completion": "研究、设计和隔离样板已完成。生产验收、现场用户与外部竞品体验未完成。责任人审批、用户研究和五项 P0 隔离。"
+}

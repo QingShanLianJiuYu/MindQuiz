@@ -1,0 +1,271 @@
+{
+  "round": "P01-R02",
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "scope": "隔离原型的真实 Chromium 页面与合成答卷；三套方案共用题版和评分。生产和用户行为未验证",
+  "source": "75c0ff9 工作树中的 P01-R02 prototypes/p01-r02，重复提交守卫与报告标题调整后的原型",
+  "environment": {
+    "browser": "Chromium 156.0.8078.79 headless",
+    "runner": "Playwright 1.56.1",
+    "server": "独立环回静态服务",
+    "viewportCSSPixels": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        780
+      ]
+    ]
+  },
+  "summary": {
+    "totalExecuted": 40,
+    "passed": 40,
+    "failed": 0,
+    "fullFlowRuns": 18,
+    "separateEdgeRuns": 22
+  },
+  "independentChecks": {
+    "fullFlow": "首页入场→详情→全部题目→报告→分享预览；每次检查两条继续探索与可复制的公开详情链接",
+    "normalExpectedHeadlines": {
+      "spirit-animal": "猫头鹰",
+      "communication-style": "先讲重点",
+      "happiness-source": "连接与陪伴"
+    },
+    "repeatAndTie": "A-B2 固定答卷，点击同一提交按钮两次，结果为同等的猫头鹰和蛇，无浏览器运行异常",
+    "expiryAndCorruption": "正常草稿恢复经过明确的继续按钮；分别注入过期、错误题版、损坏 JSON 并在读取时清除",
+    "privacyAndFailure": "拒绝本机写入、拒绝清除、拒绝剪贴板与 PNG 编码异常为浏览器故障注入；无状态接收侧实际打开公共详情",
+    "keyboard": "实际键盘 Space、ArrowDown 和 Enter 验证原生单选与下一题标题焦点"
+  },
+  "unverified": [
+    "实际移动设备及读屏手测，不同浏览器与操作系统",
+    "真实系统分享回执、站外发布、生产账户、持久历史、支付与服务端数据权限",
+    "生产发布候选内容质量、权利、真实用户理解和对外实际时长",
+    "320 像素检查使用模拟窄屏，不涉及触屏设备可用性证明"
+  ],
+  "results": [
+    {
+      "label": "T03 unknown test route",
+      "status": "PASS",
+      "actual": "clear independent error and home recovery, no start control"
+    },
+    {
+      "label": "T05 cannot advance with no option",
+      "status": "PASS",
+      "actual": "next blocked until answer, explicit guidance present"
+    },
+    {
+      "label": "T14 opt-in share resets and private reflection avoids it",
+      "status": "PASS",
+      "actual": "spirit-animal starts opt-out on reopening; happiness fixture has no derived-result sharing toggle"
+    },
+    {
+      "label": "T15 live Chromium clipboard",
+      "status": "PASS",
+      "actual": "clipboard independently read matching public detail URL"
+    },
+    {
+      "label": "T09 repeated submit and tied results",
+      "status": "PASS",
+      "actual": "two equal winners, no second completion or client error"
+    },
+    {
+      "label": "T11 independent repeated test",
+      "status": "PASS",
+      "actual": {
+        "first": "猫头鹰",
+        "second": "狐狸"
+      }
+    },
+    {
+      "label": "T08 completion clear denial",
+      "status": "PASS",
+      "actual": "completion shown, actual local data remains; removal error clearly highlighted"
+    },
+    {
+      "label": "T07 loaded flow remains usable offline",
+      "status": "PASS",
+      "actual": "code and questions already loaded; full local work continues without network"
+    },
+    {
+      "label": "T04/T09/T12 a/spirit-animal/390",
+      "status": "PASS",
+      "actual": "猫头鹰"
+    },
+    {
+      "label": "T04/T09/T12 a/communication-style/390",
+      "status": "PASS",
+      "actual": "先讲重点"
+    },
+    {
+      "label": "T04/T09/T12 a/happiness-source/390",
+      "status": "PASS",
+      "actual": "连接与陪伴"
+    },
+    {
+      "label": "T04/T09/T12 b/spirit-animal/390",
+      "status": "PASS",
+      "actual": "猫头鹰"
+    },
+    {
+      "label": "T04/T09/T12 b/communication-style/390",
+      "status": "PASS",
+      "actual": "先讲重点"
+    },
+    {
+      "label": "T04/T09/T12 b/happiness-source/390",
+      "status": "PASS",
+      "actual": "连接与陪伴"
+    },
+    {
+      "label": "T04/T09/T12 c/spirit-animal/390",
+      "status": "PASS",
+      "actual": "猫头鹰"
+    },
+    {
+      "label": "T04/T09/T12 c/communication-style/390",
+      "status": "PASS",
+      "actual": "先讲重点"
+    },
+    {
+      "label": "T04/T09/T12 c/happiness-source/390",
+      "status": "PASS",
+      "actual": "连接与陪伴"
+    },
+    {
+      "label": "T04/T09/T12 a/spirit-animal/1440",
+      "status": "PASS",
+      "actual": "猫头鹰"
+    },
+    {
+      "label": "T04/T09/T12 a/communication-style/1440",
+      "status": "PASS",
+      "actual": "先讲重点"
+    },
+    {
+      "label": "T04/T09/T12 a/happiness-source/1440",
+      "status": "PASS",
+      "actual": "连接与陪伴"
+    },
+    {
+      "label": "T04/T09/T12 b/spirit-animal/1440",
+      "status": "PASS",
+      "actual": "猫头鹰"
+    },
+    {
+      "label": "T04/T09/T12 b/communication-style/1440",
+      "status": "PASS",
+      "actual": "先讲重点"
+    },
+    {
+      "label": "T04/T09/T12 b/happiness-source/1440",
+      "status": "PASS",
+      "actual": "连接与陪伴"
+    },
+    {
+      "label": "T04/T09/T12 c/spirit-animal/1440",
+      "status": "PASS",
+      "actual": "猫头鹰"
+    },
+    {
+      "label": "T04/T09/T12 c/communication-style/1440",
+      "status": "PASS",
+      "actual": "先讲重点"
+    },
+    {
+      "label": "T04/T09/T12 c/happiness-source/1440",
+      "status": "PASS",
+      "actual": "连接与陪伴"
+    },
+    {
+      "label": "T06 back and revise",
+      "status": "PASS",
+      "actual": "modified Q1, preserved Q2"
+    },
+    {
+      "label": "T07 no-opt-in reload",
+      "status": "PASS",
+      "actual": "no storage; F04 shows unavailable draft and restart"
+    },
+    {
+      "label": "T08 opt-in reload and explicit clear",
+      "status": "PASS",
+      "actual": {
+        "source": "simulated device storage, real UI",
+        "version": "p01-r02-review-1",
+        "approxExpiryHours": 23.99999861111111
+      }
+    },
+    {
+      "label": "T08 expired",
+      "status": "PASS",
+      "actual": {
+        "invalidStoredValuePurged": true
+      }
+    },
+    {
+      "label": "T08 version mismatch",
+      "status": "PASS",
+      "actual": {
+        "invalidStoredValuePurged": true
+      }
+    },
+    {
+      "label": "T08 malformed JSON",
+      "status": "PASS",
+      "actual": {
+        "invalidStoredValuePurged": true
+      }
+    },
+    {
+      "label": "T07/T08 denied localStorage",
+      "status": "PASS",
+      "actual": "clear truthful warning and in-memory progression"
+    },
+    {
+      "label": "T10 report reload drops session state",
+      "status": "PASS",
+      "actual": "F04 with lost-result notice"
+    },
+    {
+      "label": "T14/T15 manual share fallback and incognito receiver",
+      "status": "PASS",
+      "actual": "actual clean public detail opens for fresh guest, clipboard refusal injected"
+    },
+    {
+      "label": "T16 PNG actual then encoder failure",
+      "status": "PASS",
+      "actual": {
+        "length": 893409,
+        "width": 1080,
+        "height": 900,
+        "simulatedFailure": true
+      }
+    },
+    {
+      "label": "T18 keyboard selection and focus after next",
+      "status": "PASS",
+      "actual": "native keyboard radio group and focus verified in Chromium"
+    },
+    {
+      "label": "T17 narrow viewport a",
+      "status": "PASS",
+      "actual": "320 CSS px document has no horizontal overflow in quiz, report and share"
+    },
+    {
+      "label": "T17 narrow viewport b",
+      "status": "PASS",
+      "actual": "320 CSS px document has no horizontal overflow in quiz, report and share"
+    },
+    {
+      "label": "T17 narrow viewport c",
+      "status": "PASS",
+      "actual": "320 CSS px document has no horizontal overflow in quiz, report and share"
+    }
+  ]
+}

@@ -113,3 +113,20 @@ for (const quiz of allTests) {
 console.log({ totalPaths, totalTies, totalUniqueResults });
 JS
 ```
+
+## 2026-12-01 · P01-R02 样板验证与存量缺陷
+
+起始提交 `75c0ff97ad60dbf9c56a4c1214b107f12fe3e203`，含 R01 九份记录。R02 的生产前端、引擎、数据库及收费相关文件与 R01 相同。以下以 R02 隔离原型和主线等价公开副本分别记录。
+
+| 检查 | 实际操作与结果 | 证据和范围 |
+|---|---|---|
+| 接管和可恢复提交 | `git ls-remote` 首次无 R01 远端分支；独立推送后读回 `75c0ff97ad60dbf9c56a4c1214b107f12fe3e203`。主线与 P00 候选照旧分开 | [R01 恢复分支](https://github.com/QingShanLianJiuYu/MindQuiz/tree/codex/p01-r01-research) · [接管](BASELINE.md) |
+| 存量题库 | Node 24.22.3，`node --test tests/ci/quiz.test.mjs` 91/91。三个样板核对 22 题、88 项选项及权重、20 份解释；11 组固定计分向量通过 | [规格与固定用例](CONTENT.md) · [原型计分固定复核](../prototypes/p01-r02/evidence/review-checks.jsonl) |
+| 复现存量缺陷 | Chromium 156，桌面 1440×900 与游客身份 401 模拟。原实现双击灵魂动物首题直接到第 3 题。第 2 题未答，9 题仍生成报告且写本机历史。Enter 开测焦点落到 BODY，下一次 Tab 到无可读文案的关闭按钮。到第 2 题刷新后重新开测回第 1 题 | [脱敏浏览器输出](../prototypes/p01-r02/evidence/legacy-ui.jsonl) · [MQ-012](ISSUES.md) |
+| 样板共同主路径 | 通过 Playwright 1.56.1 调用 Chromium 156，静态服务器绑定环回。A/B/C × 3 测试 × 1440×900 或 390×844，18/18。首页、详情、答题、报告、预览、两个其他入口、导出。固定输入输出可复现。同一比较用例保存 30 张截图；6 次下载均验 PNG 签名 | [脚本与截图](../prototypes/p01-r02/README.md) · [主链记录](../prototypes/p01-r02/evidence/core-paths.json) |
+| 样板独立回归 | 第二个验证者再跑 18 条主链和 22 条状态用例，共 40/40。实际动作涵盖取消和改答、重新开始、过期和清除、分享字段同意隔离、报告刷新、独立收件人、并列和重复提交。浏览器权限拒绝及 PNG 编码异常通过故障注入验证回退路径 | [逐项用例](../prototypes/p01-r02/evidence/edge-checks.json) |
+| 键盘、移动与画面 | 其他验证者在 1440×900、390×844 和 320×760 检查每套方向，9/9。图像加载、首页／答题无横向溢出、初始 Tab 跳转入口、Tab/方向键单选、Enter 开始和推进、安全焦点移动通过。人工查看三套桌面和移动截图并修复换行和类别暗示 | [视口与键盘记录](../prototypes/p01-r02/evidence/compare-checks.jsonl) · [设计修订](DESIGN.md) |
+| 原型初版失败及修复 | 首版方向切换选择器会把整个页面当作按钮；首次 Tab 跳过跳转链接；多测试曾共享卡片授权；同 tick 二次提交会在状态删除后接触旧处理。已收窄选择器、修正初载焦点、限制预览授权、忽略已完成会话触发，分别复测通过 | [内部交叉评审](DECISIONS.md) · [复测](../prototypes/p01-r02/evidence/review-checks.jsonl) |
+| 未验证或保留 | 用户动机、行为指标、可用性偏好，移动真机、Safari、读屏完整体验，外部竞品现场交互、生产后端、既有权益、真实支付、专业效度、授权发布和部署均未验收 | [用户验收计划](PRODUCT.md) · [P0 列表](ISSUES.md) |
+
+本轮样板故障注入包括拒写／拒删本机存储、剪贴板拒绝、编码器错误，以及加载完成后断网。过期测试使用注入记录，验证下次读取清理，不表示物理定时擦除。开发日志和监视均不采集真实答卷。独立评审以内部交叉验证记录，不替代目标用户到场。

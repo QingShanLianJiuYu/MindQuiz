@@ -100,3 +100,11 @@ P00 退出条件：核心路径运行通过或明确阻塞并批准处理计划�
 - 远端 `main` 与工作区起始提交为 `7e929d526633607d5d44b3e834f3cec807f18334`。PR #1 已合并，PR #2 和 #3 开放，两个候选精确头的 GitHub Actions 均成功。#3 包含 #2 的头提交；最新协作规范位于 #3。 [PR #1](https://github.com/QingShanLianJiuYu/MindQuiz/pull/1) [PR #2](https://github.com/QingShanLianJiuYu/MindQuiz/pull/2) [PR #3](https://github.com/QingShanLianJiuYu/MindQuiz/pull/3) [AGENTS.md](https://github.com/QingShanLianJiuYu/MindQuiz/blob/c604da03f130c600776aa9fc9654bfa44d64014f/AGENTS.md)
 - 原生前端、Express 和 SQLite 基线保留。三者题库和核心计分等内容资产一致；实际注册 30 项、199 题、145 个定义结果。首发白名单、旧版结果和改版均待评审。[逐项盘点](CONTENT.md#7-存量-30-项测试逐项盘点)
 - P00 发布安全、完整工程、可信内容、商业与支付、隐私五项 P0 继续开放。对当前证据、历史报告、双分支差异及回填记录的解释见 [QA.md](QA.md)、[ISSUES.md](ISSUES.md) 和 [DECISIONS.md](DECISIONS.md)。
+
+## 9. P01-R02 接管与恢复（2026-12-01）
+
+起始 checkout `codex/p01-r01-research` 的 `75c0ff97ad60dbf9c56a4c1214b107f12fe3e203` 包含 R01 九项记录，初始工作区干净。首次远端查询只找到 `main` 与 P00 分支。已将 R01 保存为独立远端分支并读回同一完整 SHA。R02 从该恢复提交单独发展。 [恢复分支](https://github.com/QingShanLianJiuYu/MindQuiz/tree/codex/p01-r01-research)
+
+主线仍基于 `7e929d5`。PR #1 已合并；PR #2 和 #3 在接管核对时开放，双方精确头的 Actions 成功。已读取 PR #3 的最新协作规范，PR #3 包含 PR #2 的候选提交。候选记录、主线程序验证、样板和生产边界按各自证据维护。 [AGENTS.md](https://github.com/QingShanLianJiuYu/MindQuiz/blob/c604da03f130c600776aa9fc9654bfa44d64014f/AGENTS.md) [主线和样板 QA](QA.md)
+
+研发工作集中于文档和 `prototypes/p01-r02/` 静态样板。五项 P00 P0 继续开放，由发布候选接受对应审查。 [台账](ISSUES.md)
