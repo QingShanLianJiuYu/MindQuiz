@@ -232,7 +232,7 @@
       "depends_on": [
         "MQD-006"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "先完成一个清晰且跨输入方式的练习",
         "前后台切换、重新开始、资源失败和当次评分可重演",
@@ -245,13 +245,14 @@
       ],
       "tested_code": "1f4a111f0f8019699897e0bf467bb235dd2fc8b9",
       "evidence": [
-        "docs/evidence/p03-r04/memory-browser.jsonl",
-        "docs/evidence/p03-r04/content.md"
+        "docs/evidence/p03-r04/final-regression.json",
+        "docs/evidence/p03-r04/final-exits.jsonl",
+        "docs/evidence/p03-r04/memory-browser.jsonl"
       ],
       "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "候选五视口已通过，核收冻结提交的继承全量。"
+      "next": "已进入 P03-R05，另保留真实手机与前后台验证。"
     },
     {
       "id": "MQD-009",
@@ -262,7 +263,7 @@
       "depends_on": [
         "MQD-008"
       ],
-      "status": "BLOCKED",
+      "status": "RUNNING",
       "acceptance": [
         "官方来源和许可可核对",
         "题键、人群及中文适配差异登记",
@@ -277,10 +278,10 @@
         "docs/evidence/p03-r05/ONET-preflight.md",
         "docs/evidence/p03-r05/onet-evidence.json"
       ],
-      "attempts": 0,
-      "blocker": "在确立记忆候选后切换至下一产品任务。",
-      "unblock_when": "MQD-008 达到工程验收或因具体条件受阻。",
-      "next": "使用六维框架和独立原创活动题，复用量表计分；正式改编须另核权及验证。"
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "接入原创活动题并实测六组分、有效范围、原版兼容与数据隔离。"
     },
     {
       "id": "MQD-010",

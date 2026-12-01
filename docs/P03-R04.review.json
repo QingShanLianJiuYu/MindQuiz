@@ -6,7 +6,7 @@
   "title": "不限时数字顺序练习",
   "reviewed_on": "2026-12-02",
   "timezone": "Asia/Shanghai",
-  "status": "inherited_regression_running",
+  "status": "engineering_candidate_verified",
   "source": {
     "baseline_functional": "a0f7579e3e1fecdb781dc9a2c620cafe7ad7d859",
     "candidate_branch": "codex/mindquiz-development",
@@ -66,13 +66,74 @@
       "docs/evidence/p03-r04/memory-browser.jsonl",
       "docs/evidence/p03-r04/runner-matrix.jsonl",
       "docs/evidence/p03-r04/independent/independent-review-summary.json"
-    ]
+    ],
+    "final_exact_regression": "docs/evidence/p03-r04/final-regression.json",
+    "final_exits": "docs/evidence/p03-r04/final-exits.jsonl",
+    "final_test_counts": {
+      "units": {
+        "tests": 180,
+        "pass": 180,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "backend": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "guest": {
+        "paths": 30,
+        "unique_ids": 30,
+        "desktop": 15,
+        "mobile": 15
+      },
+      "reliability": {
+        "rows": 11,
+        "pass": 11
+      },
+      "product": {
+        "rows": 63,
+        "pass": 63,
+        "actual_png_downloads": 38
+      },
+      "catalog": {
+        "rows": 55,
+        "pass": 55
+      },
+      "scale-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "logic-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "memory-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "public-files": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "account": {
+        "pass": 1
+      },
+      "admin": {
+        "pass": 1
+      }
+    }
   },
   "pending": [
-    "继承精确回归收尾",
     "真实前后台切换、真机、Safari、完整读屏和正式部署"
   ],
-  "next": "MQD-009 从正式来源和授权核对转向独立原创职业活动兴趣候选",
+  "next": "MQD-009 职业活动兴趣已实际接入研发。",
   "final_release": false,
   "open_p0": [
     "MQ-001",
