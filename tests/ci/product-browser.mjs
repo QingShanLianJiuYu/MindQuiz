@@ -352,6 +352,29 @@ async function openIntro(page, site, id, viaCatalog = false) {
   await assertLayout(page, 'intro');
 }
 
+async function verifyCandidateStylesBeforeIntro(page, site, id) {
+  let releaseStyles;
+  const held = new Promise(resolve => { releaseStyles = resolve; });
+  await page.route('**/css/product-candidate.css', async route => {
+    await held;
+    await route.continue();
+  });
+  try {
+    await Promise.all([
+      page.waitForRequest('**/css/product-candidate.css'),
+      page.goto(site.url + 'tests/' + id, { waitUntil: 'commit' }),
+    ]);
+    await page.waitForFunction(() => document.readyState !== 'loading', null, { polling: 25 });
+    assert.equal(await page.locator('body.mq-product').count(), 0, 'candidate controls wait for layout CSS');
+    assert.equal(await action(page, 'start-test').count(), 0, 'intro is not rendered without layout CSS');
+  } finally {
+    releaseStyles();
+  }
+  await action(page, 'start-test').waitFor();
+  await assertLayout(page, 'intro after withheld stylesheet');
+  return { id, deferredUntilStyles: true, viewport: [390, 844] };
+}
+
 async function tabTo(page, locator) {
   for (let step = 0; step < 12; step++) {
     if (await locator.evaluate(node => node === document.activeElement)) return;
@@ -1001,6 +1024,8 @@ try {
   record('candidate marker guard', queryGuard);
   record('short-screen brand and favicon', await observePage(browser, site, viewports.at(-1),
     page => verifyShortScreenBrand(page, site)));
+  record('direct mobile intro waits for layout CSS', await observePage(browser, site, viewports[1],
+    page => verifyCandidateStylesBeforeIntro(page, site, testIds.includes('ei-person') ? 'ei-person' : testIds[0])));
   const invitationHashes = new Set();
   for (const id of testIds) {
     const hashesForTest = new Set();

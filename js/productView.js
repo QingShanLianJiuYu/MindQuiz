@@ -2,7 +2,6 @@
 import { candidateCharacterArt, candidateTopic } from './productArt.js';
 import { candidateWordmark, installCandidateBrand } from './productBrand.js';
 import { candidateCardFields, candidatePublicUrl, renderCandidateCardPreview } from './productShare.js';
-const styleSheet = new URL('../css/product-candidate.css', import.meta.url).href;
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
 function text(value) {
@@ -41,10 +40,6 @@ export function activateCandidateView() {
   const history = document.getElementById('history-section');
   const footer = document.querySelector('footer');
   document.title = 'MindQuiz 心测';
-  const styles = document.createElement('link');
-  styles.rel = 'stylesheet';
-  styles.href = styleSheet;
-  document.head.append(styles);
   document.body.classList.add('mq-product');
   installCandidateBrand(document);
   const skip = document.createElement('a');

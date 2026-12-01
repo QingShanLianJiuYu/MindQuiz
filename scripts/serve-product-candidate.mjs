@@ -74,7 +74,9 @@ function candidateDocument(index) {
     .replace(/((?:src|href)=["'])(js\/|css\/)/g, '$1/$2')
     .replace('href="favicon.svg"', 'href="/assets/p02-r03/brand-favicon.svg"')
     .replace(paidOriginLinks, '')
-    .replace('<head>', `<head>\n  ${marker}\n  <meta name="api-base" content="/">`);
+    .replace('<head>', `<head>\n  ${marker}\n  <meta name="api-base" content="/">`)
+    // Let the document load layout styles before the deferred application opens an intro.
+    .replace('</head>', '  <link rel="stylesheet" href="/css/product-candidate.css">\n</head>');
 }
 
 function reply(response, status, type, body, method) {
