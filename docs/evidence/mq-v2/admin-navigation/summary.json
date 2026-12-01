@@ -1,0 +1,82 @@
+{
+  "source": "e8964f72582ab596fac1dc8e3e3b567d1cf400fc",
+  "patchSha256": "eb1c0a619810f28f8d8a7a73d835f69c8bf136360bc1dcc8e8dbe6cf41d80019",
+  "changed": [
+    "admin.html",
+    "js/admin.js"
+  ],
+  "sourceHashes": {
+    "admin.html": {
+      "baseline": "c4335f3d626eaf063ff8217459084b3a09f3c6e36f3b9f7fc61563651cc7fdff",
+      "proposed": "811af8765fe0c6f3316d285576dc9081a38f7b5e55c8beffa81a570a80624ff3"
+    },
+    "js/admin.js": {
+      "baseline": "c74bb198d252e820a3121505b4386d1f5902fe6b9e786c09bf8ce0ae7e49fdcf",
+      "proposed": "521d32d2020936d35d88021c61d04a59258deeae9afece428b825300961dd352"
+    }
+  },
+  "baseline": {
+    "viewports": [
+      {
+        "width": 1280,
+        "height": 900
+      },
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 320,
+        "height": 780
+      }
+    ],
+    "sidebarControlsReachableByTab": 0,
+    "logoutVisible": [
+      true,
+      false,
+      false
+    ]
+  },
+  "proposal": {
+    "viewports": [
+      {
+        "width": 1280,
+        "height": 900
+      },
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 320,
+        "height": 780
+      }
+    ],
+    "keyboardTargetsPerViewport": 6,
+    "singlePanelGetForEachActivation": true,
+    "singlePendingLogoutRequest": true,
+    "failedLogoutRefocusRetry": true,
+    "postLogoutLoginFormFocus": true,
+    "desktopBackLinkPreserved": true,
+    "narrowTwoRows44px": true,
+    "clientAccessGateCases": 2,
+    "existingAdminBrowserRegression": 1
+  },
+  "scope": {
+    "backendPatched": false,
+    "authApiModulesByteIdentical": true,
+    "adminTabDataOperationsByteIdentical": true,
+    "allPostRequestsSyntheticLogout": true,
+    "CDNResponsesBlankInFocusedRuns": true,
+    "activeWorktreeModified": false
+  },
+  "integrated": {
+    "source": "400a979",
+    "casesPassed": 5,
+    "matchesScratchObservations": true,
+    "proof": {
+      "admin.html": "7192bc8ec7e7c913f82d71202fb8790fb58b1496a8c4b74504438d2fbc2c0992",
+      "js/admin.js": "521d32d2020936d35d88021c61d04a59258deeae9afece428b825300961dd352"
+    }
+  }
+}

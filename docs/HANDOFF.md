@@ -17,9 +17,10 @@
 - `fbb5324` 的 34 文件独立制品已通过 70 HTTP、10 个精品流程和 2 条独立时序。默认旧版 19 文件另验。后续只在隔离条件验证共享候选路由，保持当前本地产品门控和发行审核。 [制品](evidence/mq-v2/candidate-closure-attempt/README.md)
 - `0ee77fa` 的 22 个进程全部退出 0。35 文件独立制品和 19 文件旧版分别验证，实跑短屏 503 恢复和四种未初始化会话事件。 [账户](evidence/mq-v2/auth-isolation/README.md) · [路由](evidence/mq-v2/candidate-route/README.md) · [精确全量](evidence/mq-v2/candidate-route/final/final-regression.json)
 - `1b55a5d` 是最近完成全量的功能提交。22 个进程、精确四条历史和一条研究边界已通过。独立制品更新为 36 文件。 [本机历史](evidence/mq-v2/candidate-history/README.md) · [精确全量](evidence/mq-v2/candidate-history/final/final-regression.json)
-- `a1cfb5e` 的 Chromium 与 Linux WebKit 独立 16 条通过。永久 Chromium 点检覆盖返回重开、同页复制和下载、旧任务先完成。继续收集此提交的精确全量结果。 [分享夹具](evidence/mq-v2/share-visit/README.md) · [队列](TASK_QUEUE.json)
+- `a1cfb5e` 的 Chromium 与 Linux WebKit 独立 16 条及精确 22 个继承进程通过。包括 64 条精品和原 38 份 PNG。 [分享夹具](evidence/mq-v2/share-visit/README.md) · [精确全量](evidence/mq-v2/share-visit/final/final-regression.json)
 - `7858a43` 管理端只变更汇总标签。`e8964f7` 提高新增说明对比，精确文件两种窄屏、服务器上海日和合成台账复验通过。后续运营指标缺少漏斗分母，保持待研究。 [运营指标复验](evidence/mq-v2/ops-metrics/README.md)
-- `194bb26` 已合入候选首屏恢复及永久断言。Chromium 及独立 WebKit 通过，随后冻结组合全量。旧静态站、真实 Safari 和设备验收继续单独对照。 [首屏证据](evidence/mq-v2/initial-bootstrap/README.md)
+- `194bb26` 已合入候选首屏恢复及永久断言。Chromium 及独立 WebKit 通过。旧静态站、真实 Safari 和设备验收继续单独对照。 [首屏证据](evidence/mq-v2/initial-bootstrap/README.md)
+- 正在跑 `400a979` 组合全量，包含管理端对比、移动键盘导航和退出。真实 SQLite 和当前浏览器退出已定向通过。 [管理端](evidence/mq-v2/admin-navigation/README.md) · [队列](TASK_QUEUE.json)
 - P03-R07 独立决策对照已固定为同文和同字段，键盘、触控、无脚本实际复验通过。该原型供之后受批的真实观察使用。 [同文对照](evidence/p03-r07/checklist/equivalent-control/README.md)
 
 ```sh

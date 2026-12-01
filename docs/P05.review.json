@@ -103,7 +103,11 @@
     "guarded_and_isolated_checks": 14,
     "local_http": 70,
     "local_browser_journeys": 10,
-    "inherited_full": "running",
+    "inherited_full": {
+      "exit": 0,
+      "processes": 22,
+      "evidence": "docs/evidence/mq-v2/share-visit/final/final-regression.json"
+    },
     "evidence": [
       "docs/evidence/mq-v2/share-visit/README.md",
       "docs/evidence/mq-v2/share-visit/baseline.json",
@@ -120,12 +124,28 @@
     "registered_path_and_headers": 38,
     "legacy_default_files_byte_identical": 19,
     "scope": "loopback_candidate_only",
-    "inherited_full": "queued",
+    "inherited_full": {
+      "status": "running",
+      "code": "400a979eb97c6a08e66eb030122e8e4e825847c2"
+    },
     "evidence": [
       "docs/evidence/mq-v2/initial-bootstrap/README.md",
       "docs/evidence/mq-v2/initial-bootstrap/chromium-observations.json",
       "docs/evidence/mq-v2/initial-bootstrap/webkit.json",
       "docs/evidence/mq-v2/initial-bootstrap/inherited-bootstrap.jsonl"
+    ]
+  },
+  "admin_followup": {
+    "code": "400a979eb97c6a08e66eb030122e8e4e825847c2",
+    "conditional_admin_stage_files": 21,
+    "default_legacy_stage_files": 19,
+    "controlled_browser_checks": 5,
+    "real_sqlite_api_checks": 3,
+    "inherited_full": "running",
+    "evidence": [
+      "docs/evidence/mq-v2/admin-navigation/README.md",
+      "docs/evidence/mq-v2/admin-navigation/integrated-400a979.jsonl",
+      "docs/evidence/mq-v2/admin-navigation/real-api-browser.jsonl"
     ]
   }
 }

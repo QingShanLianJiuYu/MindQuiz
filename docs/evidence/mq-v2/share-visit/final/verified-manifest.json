@@ -1,0 +1,370 @@
+{
+  "functional_commit": "a1cfb5e9bdbf57d76a2b970a3620ad06a733a582",
+  "verified_utc": "2026-12-01T19:37:04.315291+00:00",
+  "started_utc": "2026-12-01T19:27:34.468454+00:00",
+  "finished_utc": "2026-12-01T19:36:56.974280+00:00",
+  "raw_suite_logs": {
+    "syntax": {
+      "path": "syntax.log",
+      "bytes": 8592,
+      "sha256": "b6db72dfe94c44a69735e22902740aba852af317c045e421863b658c769bca13"
+    },
+    "auth-isolation-browser": {
+      "path": "auth-isolation-browser.jsonl",
+      "bytes": 667,
+      "sha256": "56ac8ad6daeeb5dff52f2a25eefe843073cc2de70a839220b7f9fc62e79ae506"
+    },
+    "units": {
+      "path": "units.log",
+      "bytes": 46009,
+      "sha256": "5c557cc36f6cf922af242a41c420abfc1bb20f0a2140a315662243f8c8c901f1"
+    },
+    "public-files": {
+      "path": "public-files.log",
+      "bytes": 1264,
+      "sha256": "b0cf3fda91f2b7569baa8648199d7583b91e60ec2d8ad1c073271a28a3992742"
+    },
+    "content-registry": {
+      "path": "content-registry.json",
+      "bytes": 64846,
+      "sha256": "07b50e4b97e4000f2f5dce3686ed98d183d3b52866f223ab8707cc97873ee4ed"
+    },
+    "install": {
+      "path": "install.log",
+      "bytes": 708,
+      "sha256": "84dde70e5986eb31ad6caea189e3898bdeb2a24e5f341b31c2e7018bf578e8e5"
+    },
+    "prisma": {
+      "path": "prisma.log",
+      "bytes": 520,
+      "sha256": "edd6d0d18316a2539664702017728da8eca950b489bcab79d508188caead7d88"
+    },
+    "backend": {
+      "path": "backend.log",
+      "bytes": 6173,
+      "sha256": "5fd966c47981fb672880749ca150dd59606a91003def8b4d6dfb4b826c1238ee"
+    },
+    "focus-browser": {
+      "path": "focus-browser.jsonl",
+      "bytes": 572,
+      "sha256": "bdcf2a63039b79c0040f1a58f9804aa0c16dece70142600d0bfe0b1993f733db"
+    },
+    "bootstrap-browser": {
+      "path": "bootstrap-browser.jsonl",
+      "bytes": 587,
+      "sha256": "4f88abb1f51dac3289300e4dbdd582aa35f0d0e298150290dd15c466f2620eb4"
+    },
+    "decision-browser": {
+      "path": "decision-browser.jsonl",
+      "bytes": 1299,
+      "sha256": "6149e27a13d39737a187904747357293e7ca252714563519828f82e15c55c577"
+    },
+    "pair-browser": {
+      "path": "pair-browser.jsonl",
+      "bytes": 1511,
+      "sha256": "499f294445962a44c02d0e32b0e512ff75d1522d551a4261021f33becd13a16f"
+    },
+    "account": {
+      "path": "account.log",
+      "bytes": 287,
+      "sha256": "b09a6dd0dfb6c4a531d187907d7918d9ffd543e0d1364d8f04d52d2f8bb2d12d"
+    },
+    "interest-browser": {
+      "path": "interest-browser.jsonl",
+      "bytes": 1065,
+      "sha256": "497187dda5d454626250316bbea1009361abc4604010f8ca642ce48340cc94a1"
+    },
+    "memory-browser": {
+      "path": "memory-browser.jsonl",
+      "bytes": 1338,
+      "sha256": "cd4b9e6eaf2e633d0ddb20c400275c7ef3d2679bb94d41431e534b9e332802ec"
+    },
+    "logic-browser": {
+      "path": "logic-browser.jsonl",
+      "bytes": 2275,
+      "sha256": "e8c2e48009a9095e1be0d2b0f08a4cf435ed977ff8d0cbc5b82f06312e4a4cf1"
+    },
+    "product": {
+      "path": "product.jsonl",
+      "bytes": 18156,
+      "sha256": "e9901a70fa0c6c4c4b835603e55ef84f40da1f818fb153e4ac4272af7beedce1"
+    },
+    "catalog": {
+      "path": "catalog.jsonl",
+      "bytes": 17077,
+      "sha256": "be4bce246280151dc6cb017198fd53008d1c69e914b682b0fc5c9beae5653ada"
+    },
+    "guest": {
+      "path": "guest.log",
+      "bytes": 1581,
+      "sha256": "2e6c69cf63e655c3ffc360d22ac369b3709b130295e70b7b11c88a69c95426ed"
+    },
+    "scale-browser": {
+      "path": "scale-browser.jsonl",
+      "bytes": 2970,
+      "sha256": "f44e8f697623e8a5454f25942c4ce2bfa1caea692fd85a409b05fa008b6ea6b8"
+    },
+    "reliability": {
+      "path": "reliability.jsonl",
+      "bytes": 2495,
+      "sha256": "efeaa7ca230f4f2b08d38f57c86d4dc4eb60fc8edb368050804959c2582b1ce8"
+    },
+    "admin": {
+      "path": "admin.log",
+      "bytes": 264,
+      "sha256": "de78a2119dcb47cd2b2987d21f9ece60c27695b60a159b539708de3d36bae145"
+    }
+  },
+  "raw_process_exits": {
+    "path": "exits.jsonl",
+    "bytes": 9057,
+    "sha256": "f1f9c0c0dcbd5fcecdbeb4ed54896b53d4f8fefff65acd46545c6337989d32e1"
+  },
+  "actual_counts": {
+    "units": {
+      "tests": 223,
+      "pass": 223,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "backend": {
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "guest": {
+      "paths": 30,
+      "unique_ids": 30,
+      "desktop": 15,
+      "mobile": 15
+    },
+    "reliability": {
+      "rows": 13,
+      "pass": 13
+    },
+    "product": {
+      "rows": 64,
+      "pass": 64,
+      "actual_png_downloads": 38
+    },
+    "catalog": {
+      "rows": 55,
+      "pass": 55
+    },
+    "scale-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "logic-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "memory-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "interest-browser": {
+      "rows": 6,
+      "pass": 6
+    },
+    "pair-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "decision-browser": {
+      "rows": 6,
+      "pass": 6
+    },
+    "bootstrap-browser": {
+      "rows": 5,
+      "pass": 5
+    },
+    "focus-browser": {
+      "rows": 4,
+      "pass": 4
+    },
+    "auth-isolation-browser": {
+      "rows": 5,
+      "pass": 5
+    },
+    "public-files": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "content-registry": {
+      "entries": 41,
+      "legacy": 30,
+      "catalog": 5,
+      "research": 6
+    },
+    "account": {
+      "pass": 1
+    },
+    "admin": {
+      "pass": 1
+    }
+  },
+  "png_byte_parity": {
+    "baseline": "fc8a0c77bcac479fbb460986348a371664ec676a",
+    "count": 38,
+    "sha256s_by_name": {
+      "communication-style-desktop-card.png": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+      "communication-style-narrow-card.png": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+      "communication-style-phone-card.png": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+      "communication-style-short-card.png": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+      "communication-style-tablet-card.png": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+      "ei-person-desktop-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "ei-person-narrow-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "ei-person-near-two-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "ei-person-phone-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "ei-person-short-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "ei-person-tablet-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "happiness-source-desktop-card.png": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+      "happiness-source-narrow-card.png": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+      "happiness-source-phone-card.png": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+      "happiness-source-short-card.png": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+      "happiness-source-tablet-card.png": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+      "meeting-role-desktop-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "meeting-role-narrow-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "meeting-role-phone-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "meeting-role-short-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "meeting-role-tablet-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "meeting-role-three-near-directions-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "spirit-animal-desktop-card.png": "ae8d55ab5de599be494744cb394ec9664e4baa356d5191b2cd236707b7991058",
+      "spirit-animal-narrow-card.png": "fc400a97e35d5c20c8420c5d25139bc52be8f1da940b6701a46951208b76db2a",
+      "spirit-animal-phone-card.png": "244af495e9a872f73403b0326a8b82ff5561eb773214b0780cfe8410e7061de8",
+      "spirit-animal-role-butterfly-card.png": "f799a621a35fab86977fdc6cef121f4d1f9a1172aea92707d1e2e147172d93a9",
+      "spirit-animal-role-deer-card.png": "ab78c175f59633db10c8d755d85f6898ab173a5b5df9f0de55358ed1e59beea1",
+      "spirit-animal-role-dolphin-card.png": "e9ac8147a2bfdb863d6d0da4cafbacd9128a71330633a3669940a4047fa57a70",
+      "spirit-animal-role-eagle-card.png": "03f6bf781360544bd4b83a44ac4b3e4441797f069b0a488cc32234ff1bcc222f",
+      "spirit-animal-role-fox-card.png": "9e1bcea5bc5bd21ff99a70cc851fb6a21c1b70108608d72dcc5643f9213dfb97",
+      "spirit-animal-role-fox-invite-card.png": "87e0ca8280b56d62f33d325c8ecdd179c94cf10e46651c687b306773dea1684d",
+      "spirit-animal-role-leopard-card.png": "49ad471bde6b95f23b6be2344f8c998b0ce6f5115300983c1bbebb68f60ecd97",
+      "spirit-animal-role-snake-card.png": "48759eea862dce79d3d901b3785c5e848340765950851884b4db4e898812f23b",
+      "spirit-animal-role-turtle-card.png": "c15617a6662659d86d9b8a3fbc1868a6a616f4bde4e26e42139b9aefcc0ec2cf",
+      "spirit-animal-role-wolf-card.png": "a0d77c1ac50b4620c35d4a1a03aae56f8d2ce35203c07c6010f7d58a39f34636",
+      "spirit-animal-short-card.png": "244af495e9a872f73403b0326a8b82ff5561eb773214b0780cfe8410e7061de8",
+      "spirit-animal-tablet-card.png": "b0e1bdc756383bfb616fd57570eb3e8ebb49fd48a66f0775043e16959f4bc7e2",
+      "spirit-animal-wolf-failed-art-card.png": "fd6a8056c5696e58f77506ea3780e3766c38dc86517084c63c5e995e2cc63d1f"
+    }
+  },
+  "locked_preview": {
+    "question": null,
+    "heading": "\u89e3\u9501\u5b8c\u6574\u6d4b\u8bd5\u62a5\u544a",
+    "reports": 1,
+    "reportInstalls": 1,
+    "history": [
+      {
+        "testId": "spirit-animal",
+        "resultKey": "owl"
+      }
+    ],
+    "quota": 2,
+    "writes": {
+      "history": 1,
+      "quota": 0
+    },
+    "inventedPreview": false
+  },
+  "auth_isolation": {
+    "raw_log": {
+      "path": "auth-isolation-browser.jsonl",
+      "bytes": 667,
+      "sha256": "56ac8ad6daeeb5dff52f2a25eefe843073cc2de70a839220b7f9fc62e79ae506"
+    },
+    "checks": [
+      {
+        "check": "account signal respects session initialization",
+        "signal": "pageshow",
+        "initialized": false,
+        "profileReads": 0,
+        "result": "pass"
+      },
+      {
+        "check": "account signal respects session initialization",
+        "signal": "broadcast",
+        "initialized": false,
+        "profileReads": 0,
+        "result": "pass"
+      },
+      {
+        "check": "account signal respects session initialization",
+        "signal": "storage",
+        "initialized": false,
+        "profileReads": 0,
+        "result": "pass"
+      },
+      {
+        "check": "account signal respects session initialization",
+        "signal": "account-mismatch",
+        "initialized": false,
+        "profileReads": 0,
+        "result": "pass"
+      },
+      {
+        "check": "account signal respects session initialization",
+        "signal": "pageshow",
+        "initialized": true,
+        "profileReads": 2,
+        "result": "pass"
+      }
+    ]
+  },
+  "default_route_staging": {
+    "file_diff": {
+      "path": "default-stage-audit/diff.json",
+      "bytes": 2052,
+      "sha256": "9889691ceec23bd767fab082202afa8c1a8c7667157235cba93bcf34b8d780fc"
+    },
+    "browser_log": {
+      "path": "default-stage-audit/browser.jsonl",
+      "bytes": 295,
+      "sha256": "0440c76553e688ecd75bcb99fc45bcc5f49549a598727a8fe575b8ddda1ca01d"
+    },
+    "checks": {
+      "result": "pass",
+      "stagedFiles": 19,
+      "legacyCards": 30,
+      "question": 1,
+      "requestedCandidateModules": 0,
+      "restricted": {
+        "/js/productRoutes.js": 404,
+        "/js/productHistory.js": 404,
+        "/js/productShareActions.js": 404,
+        "/candidate/": 404,
+        "/candidate/research/big-five/": 404
+      },
+      "api": [
+        "GET /api/user/me"
+      ],
+      "pageErrors": []
+    },
+    "admin_opt_in": {
+      "path": "default-stage-audit/admin-diff.json",
+      "bytes": 345,
+      "sha256": "3ebe5e1996a486b79a30baeffae5acb99cc6bbc7b0f707dcb4608836bb09db2e"
+    }
+  },
+  "share_reentry": {
+    "check": "share reentry ignores old copy and PNG",
+    "result": "pass",
+    "freshInvitePng": {
+      "width": 960,
+      "height": 904,
+      "bytes": 1095235
+    },
+    "staleCopyAndDownloadIgnored": true,
+    "concurrentFeedbackRetained": true,
+    "targeted_log": {
+      "path": "share-reentry-targeted/browser.jsonl",
+      "bytes": 196,
+      "sha256": "7ed6a2e3e0b5ee93c341d6b7bfe02e7f0c8ed43f5b87113d32c596180bb64f54"
+    }
+  }
+}

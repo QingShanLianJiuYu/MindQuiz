@@ -1,6 +1,6 @@
 # MindQuiz 持续研发状态
 
-更新于 2026-12-02（上海时区）。P05 本机历史已完成精确全量。分享异步修订与台账标签已通过定向，组合版本正在跑精确全量。
+更新于 2026-12-02（上海时区）。分享异步修订已完成精确全量。候选首屏恢复与管理端导航已通过定向，组合版本正在跑全量。
 
 ## 当前检查点
 
@@ -20,10 +20,11 @@
 - `fbb5324` 的 21 进程均退出 0，含 223 单元、13 可靠性、实际账号及隔离管理员。游客重绘焦点另经 WebKit 复验，旧 30 套全部 1,943,817 个合成答卷的分数及结果兼容。 [精确继承](evidence/mq-v2/attempt-slice/final/final-regression.json) · [焦点](evidence/mq-v2/catalog-focus/README.md) · [全组合](evidence/p03-r07/exhaustive-compatibility/README.md)
 - 定向 `659f25d` 使未启动账户的研究页在四种同步信号后保持零 API，保留已启动账户的恢复。候选路由共用试验以此为前置。 [独立前后验收](evidence/mq-v2/auth-isolation/README.md)
 - `0ee77fa` 的 22 个进程均退出 0。35 文件独立制品通过 HTTP、实际答题和焦点，未选的旧资源在物理范围之外。旧默认仍为 19 文件。 [路由复验](evidence/mq-v2/candidate-route/README.md) · [全量](evidence/mq-v2/candidate-route/final/final-regression.json)
-- `1b55a5d` 是最近完整受测功能，22 个进程均退出 0。主动保存、结果重开、清除、存储拒绝和研究作用域已另外定向通过。36 文件独立制品通过 70 条 HTTP 和十条完整旅程。 [本机历史](evidence/mq-v2/candidate-history/README.md) · [全量](evidence/mq-v2/candidate-history/final/final-regression.json)
-- `a1cfb5e` 共享分享动作并修复重开及并发时序。Chromium 与 WebKit 独立 16 条通过，37 文件本地制品通过 70 条 HTTP 和十次完整旅程。永久 Chromium 回归已加，精确全量运行中。 [独立复现与修订](evidence/mq-v2/share-visit/README.md)
+- `1b55a5d` 的 22 个进程均退出 0。主动保存、结果重开、清除、存储拒绝和研究作用域已另外定向通过。36 文件独立制品通过 70 条 HTTP 和十条完整旅程。 [本机历史](evidence/mq-v2/candidate-history/README.md) · [全量](evidence/mq-v2/candidate-history/final/final-regression.json)
+- `a1cfb5e` 是最近完成精确全量的功能提交。22 个进程全过，精品 64 条，两次新增实际 PNG、38 份既有 PNG 字节一致。独立跨引擎 16 条和 37 文件本地制品另验。 [独立复现与修订](evidence/mq-v2/share-visit/README.md) · [精确全量](evidence/mq-v2/share-visit/final/final-regression.json)
 - `7858a43` 修正管理端台账标签。实际合成登录、八个 API 聚合值及统计权限通过。`e8964f7` 追加文字对比修订，独立窄屏及上海时区窗口验证通过。 [实际运营口径](evidence/mq-v2/ops-metrics/README.md)
-- `194bb26` 增加仅环回候选的首屏等待和恢复。Chromium、独立 WebKit 及既有下游恢复通过，默认旧制品仍为相同 19 文件。组合全量待冻结运行。 [首屏基线与修订](evidence/mq-v2/initial-bootstrap/README.md)
+- `194bb26` 增加仅环回候选的首屏等待和恢复。Chromium、独立 WebKit 及既有下游恢复通过，默认旧制品仍为相同 19 文件。 [首屏基线与修订](evidence/mq-v2/initial-bootstrap/README.md)
+- `400a979` 共含首屏恢复、管理端对比和管理导航退出。隔离真实 API 已验窄屏和桌面登录、导航、当前浏览器退出及普通账号拒绝，组合全量正在运行。 [管理端证据](evidence/mq-v2/admin-navigation/README.md)
 
 ## 风险、审批和下一项
 

@@ -537,7 +537,7 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 
 `1b55a5d` 于上海时间 03:21:43 完成 22 个精确进程，全部退出 0。223 单元、4 发布文件、22 API、30 旧游客、13 可靠性、63 精品、38 次实际 PNG、55 目录、六项研究、五条账户作用域、实际隔离账号和合成管理员通过。精确四条历史路径和一条研究边界通过，三条独立交互验证重新进入后点击次数、拒绝清除和历史范围。36 文件独立制品完成 70 条 HTTP 和十条完整旅程，旧默认 19 文件另验。 [本机历史与归档](evidence/mq-v2/candidate-history/README.md) · [全量](evidence/mq-v2/candidate-history/final/final-regression.json) · [退出](evidence/mq-v2/candidate-history/final/final-exits.jsonl)
 
-分享补充夹具在同一 `1b55a5d` 上用原生剪贴板、PNG 编码和可控完成时序复现三项。`a1cfb5e` 修订由 Chromium 和 WebKit 独立通过 16 条，守卫与独立制品各通过七条。37 文件制品复用代码并完成 70 条 HTTP 和十次完整旅程。永久 Chromium 额外验证两个真实邀请 PNG 与预览相同。精确全量运行中。 [基线、独立与制品证据](evidence/mq-v2/share-visit/README.md)
+分享补充夹具在同一 `1b55a5d` 上用原生剪贴板、PNG 编码和可控完成时序复现三项。`a1cfb5e` 修订由 Chromium 和 WebKit 独立通过 16 条，守卫与独立制品各通过七条。37 文件制品完成 70 条 HTTP 和十次完整旅程。精确版本于上海时间 03:36:56 完成全部 22 个进程，都退出 0。精品 64 条，38 个既有 PNG 与此前精确版逐字节一致，追加用例另验证两个真实邀请 PNG 与预览相同。 [基线、独立与制品证据](evidence/mq-v2/share-visit/README.md) · [精确全量](evidence/mq-v2/share-visit/final/final-regression.json)
 
 ## P04-R05 台账显示和运维口径
 
@@ -548,3 +548,7 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 ## P04-R06 候选首次静态依赖
 
 `194bb26` 在真实 Chromium 通过 26 条对照和六条独立启动检查，包含静态 `/js/data.js` 503、焦点、隐藏旧入口、触控刷新和第一个决策。旧版挂起关键 CSS 时两视口没有首次绘制，新局部首屏在相同条件可见。独立 WebKit 五条指向同一运行源码，旧静态包四项白名单及全部 19 文件的字节一致另验。 [失败与恢复](evidence/mq-v2/initial-bootstrap/README.md)
+
+## P04-R04 管理导航和退出
+
+`400a979` 从精确归档验证三种宽度的原生按键和触控，合成拒绝后可重试并且没有双发退出。真实本机 SQLite 和 Chromium 在 320px、1280px 登录管理员、读取订单列表、调用实际退出并返回成功。当前浏览器的会话和管理权限随之被拒绝，普通账号为 403。组合全量正在运行。 [窄屏、权限与真实退出](evidence/mq-v2/admin-navigation/README.md)

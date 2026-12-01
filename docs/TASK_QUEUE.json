@@ -1551,7 +1551,7 @@
       "depends_on": [
         "MQD-047"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "旧复制在重开分享后不变更提示和焦点",
         "旧角色 PNG 不导出且不阻挡重开的默认邀请",
@@ -1571,12 +1571,13 @@
         "docs/evidence/mq-v2/share-visit/baseline.json",
         "docs/evidence/mq-v2/share-visit/fixed/overlap-corrected.jsonl",
         "docs/evidence/mq-v2/share-visit/fixed/permanent-browser.jsonl",
-        "docs/evidence/mq-v2/share-visit/isolated/summary.json"
+        "docs/evidence/mq-v2/share-visit/isolated/summary.json",
+        "docs/evidence/mq-v2/share-visit/final/final-regression.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "Chromium 与 WebKit 独立 16 条、两运行环境各七条及追加 Chromium 用例通过。精确 22 个进程运行中。"
+      "next": "精确 22 个进程全部退出 0。独立两引擎与两种候选范围一并保留。"
     },
     {
       "id": "MQD-053",
@@ -1670,7 +1671,38 @@
       "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "初始依赖、两引擎和默认制品已定向通过，等待精确组合全量。"
+      "next": "启动 Chromium、WebKit、默认 19 文件及精确六个启动检查均通过，组合功能 400a979 的精确全量正在运行。"
+    },
+    {
+      "id": "MQD-056",
+      "stage": "P04-R04",
+      "title": "恢复管理端的键盘导航和窄屏退出",
+      "user_value": "管理者无需鼠标可访问各面板，并能在共享设备结束当前浏览器会话",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-054"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "窄屏与桌面原生键盘和触控可达",
+        "面板只触发一次当前读取并指出选中项",
+        "退出并发、错误重试及焦点恢复",
+        "真实隔离账号及权限复验"
+      ],
+      "files": [
+        "admin.html",
+        "js/admin.js"
+      ],
+      "tested_code": "400a979eb97c6a08e66eb030122e8e4e825847c2",
+      "evidence": [
+        "docs/evidence/mq-v2/admin-navigation/README.md",
+        "docs/evidence/mq-v2/admin-navigation/integrated-400a979.jsonl",
+        "docs/evidence/mq-v2/admin-navigation/real-api-browser.jsonl"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "Chromium 三视口、两权限门和实际 SQLite 已通过。独立高对比与组合全量进行中。"
     }
   ]
 }
