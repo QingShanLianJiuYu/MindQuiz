@@ -8,6 +8,24 @@ import { startProductCandidate } from '../../scripts/serve-product-candidate.mjs
 
 // Fixed numerical expectations were worked out from CONTENT.md's frozen
 // option-weight tables, independently of the tested scoring implementation.
+function scoredCase(answers, scores, keys, nearKeys = []) {
+  return { answers, scores, keys: [...keys].sort(), nearKeys: [...nearKeys].sort(),
+    topScore: Math.max(...Object.values(scores)) };
+}
+
+// Independently counted from the frozen SR option-to-direction matrix.
+const socialCases = {
+  solo: scoredCase('ACBDACD', { solo: 7, familiar: 0, open: 0, mixed: 0 }, ['solo']),
+  familiar: scoredCase('BADCCAB', { solo: 0, familiar: 7, open: 0, mixed: 0 }, ['familiar']),
+  open: scoredCase('CDABDBA', { solo: 0, familiar: 0, open: 7, mixed: 0 }, ['open']),
+  mixed: scoredCase('DBCABDC', { solo: 0, familiar: 0, open: 0, mixed: 7 }, ['mixed']),
+  nearOne: scoredCase('ACBAADC', { solo: 4, familiar: 0, open: 0, mixed: 3 }, ['solo'], ['mixed']),
+  nearTwo: scoredCase('AAADCCA', { solo: 3, familiar: 2, open: 2, mixed: 0 }, ['solo'], ['familiar', 'open']),
+  clearGapTwo: scoredCase('ACBAAAB', { solo: 4, familiar: 2, open: 0, mixed: 1 }, ['solo']),
+  mixedByOne: scoredCase('ACBABDC', { solo: 3, familiar: 0, open: 0, mixed: 4 }, ['mixed'], ['solo']),
+  exactTie: scoredCase('AADDAAA', { solo: 3, familiar: 3, open: 1, mixed: 0 }, ['solo', 'familiar']),
+  tripleTie: scoredCase('AAAACCA', { solo: 2, familiar: 2, open: 2, mixed: 1 }, ['solo', 'familiar', 'open']),
+};
 const fixtures = {
   'spirit-animal': {
     prefix: 'A',
@@ -30,21 +48,39 @@ const fixtures = {
     tie: { answers: 'AAABBB', keys: ['achievement', 'relational'], topScore: 9 },
     modified: { answers: 'BAAAAA', keys: ['relational'], topScore: 15 },
   },
+  'ei-person': {
+    prefix: 'SR',
+    ordinary: socialCases.solo,
+    extreme: socialCases.open,
+    tie: socialCases.exactTie,
+    short: socialCases.mixed,
+    modified: socialCases.familiar,
+    otherOutcomes: {
+      'near-one': socialCases.nearOne,
+      'near-two': socialCases.nearTwo,
+      'clear-gap-two': socialCases.clearGapTwo,
+      'mixed-by-one': socialCases.mixedByOne,
+      'three-way-tie': socialCases.tripleTie,
+    },
+  },
 };
 const reportStructures = {
   'spirit-animal': ['evidence', 'example', 'strength', 'limitation', 'action'],
   'communication-style': ['action', 'evidence', 'example', 'strength', 'limitation'],
   'happiness-source': ['example', 'evidence', 'action', 'strength', 'limitation'],
+  'ei-person': ['action', 'evidence', 'example', 'strength', 'limitation'],
 };
 const reportLimits = {
   'spirit-animal': /没有概率、人格能力或排名含义/,
   'communication-style': /不用于评价沟通能力、关系质量或工作表现/,
   'happiness-source': /不衡量幸福程度，也不用于健康诊断/,
+  'ei-person': /不用于判断人格类型、社交能力、适应水平或心理健康/,
 };
 const shareThemes = {
   'spirit-animal': 'animal',
   'communication-style': 'communication',
   'happiness-source': 'reflection',
+  'ei-person': 'social-recovery',
 };
 const animalNames = {
   wolf: '狼', eagle: '鹰', bear: '熊', fox: '狐狸', owl: '猫头鹰', dolphin: '海豚',
@@ -72,8 +108,15 @@ const themeArtworkPaths = {
   'spirit-animal': '/assets/p02-r02/woodland.webp',
   'communication-style': '/assets/p02-r02/conversation.webp',
   'happiness-source': '/assets/p02-r02/everyday.webp',
+  'ei-person': '/assets/p03-r01/social-recovery.webp',
 };
-const candidateArtworkFiles = [...Object.values(themeArtworkPaths), ...Object.values(roleArtworkPaths)];
+const phase = process.env.MQ_CANDIDATE_PHASE ?? '5';
+const releaseSize = { '2': 1, '3': 3, '4': 4, '5': 5 }[phase];
+assert.ok(releaseSize, 'MQ_CANDIDATE_PHASE must be 2, 3, 4 or 5');
+const testIds = ['spirit-animal', 'communication-style', 'happiness-source', 'ei-person', 'meeting-role']
+  .slice(0, releaseSize);
+const candidateArtworkFiles = [...Object.values(roleArtworkPaths),
+  ...testIds.flatMap(id => Object.hasOwn(themeArtworkPaths, id) ? [themeArtworkPaths[id]] : [])];
 const candidateFavicon = '/assets/p02-r03/brand-favicon.svg';
 const viewports = [
   { name: 'desktop', width: 1440, height: 900, touch: false },
@@ -83,9 +126,6 @@ const viewports = [
   { name: 'short', width: 320, height: 600, touch: true },
 ];
 
-const phase = process.env.MQ_CANDIDATE_PHASE ?? '3';
-assert.ok(['2', '3'].includes(phase), 'MQ_CANDIDATE_PHASE must be 2 or 3');
-const testIds = phase === '2' ? ['spirit-animal'] : Object.keys(fixtures);
 const evidenceDir = process.env.MQ_CANDIDATE_EVIDENCE_DIR
   ? resolve(process.env.MQ_CANDIDATE_EVIDENCE_DIR)
   : null;
@@ -333,10 +373,18 @@ async function assertResult(page, site, id, expected, { assertArtwork = true } =
       if (!engine.selectAnswer(index, answer)) throw new Error('Fixture did not find the stable option');
       return test.questions[index].options[answer].text;
     });
-    return { topScore: Math.max(...Object.values(engine.scores)), selectedOptions };
+    return { scores: engine.scores, topScore: Math.max(...Object.values(engine.scores)), selectedOptions };
   }, { origin: site.origin, testId: id, letters: expected.answers });
   assert.equal(observed.topScore, expected.topScore, 'engine score equals independent numerical fixture');
-  for (const entry of await keys.all()) {
+  if (expected.scores) assert.deepEqual(observed.scores, expected.scores, 'every axis equals its independent score');
+  const near = modal(page).locator('[data-near-key]');
+  assert.deepEqual((await near.evaluateAll(nodes => nodes.map(node => node.dataset.nearKey))).sort(), expected.nearKeys ?? [],
+    'near directions appear separately from exact winners');
+  if (expected.nearKeys?.length) {
+    await modal(page).getByRole('heading', { name: '还有接近的方向', exact: true }).waitFor();
+    assert.equal(await modal(page).locator('.mq-winner-list').count(), 0, 'near is distinct from a tied lead');
+  }
+  for (const entry of [...await keys.all(), ...await near.all()]) {
     const evidence = await entry.locator('.mq-evidence-list li strong').allTextContents();
     assert.ok(evidence.length > 0, 'result explains its actual evidence');
     assert.ok(evidence.every(text => observed.selectedOptions.includes(text)), 'evidence only cites selected answers');
@@ -485,7 +533,7 @@ async function verifyShare(page, site, id, filename, expected, {
   return { ...png, variant, artwork: preview.assets, invitationHash: createHash('sha256').update(invitation.png).digest('hex') };
 }
 
-async function verifyHistory(page, site, filename) {
+async function verifyHistory(page, site, filename, id, expected) {
   const entries = page.locator('#history-container [data-action="candidate-history"]');
   const stored = () => page.evaluate(() => localStorage.getItem('mindquiz.p02-r01.history'));
   const legacyRecord = '[{"testId":"spirit-animal","resultKey":"owl","resultName":"既有记录"}]';
@@ -502,7 +550,17 @@ async function verifyHistory(page, site, filename) {
   assert.equal(await entries.count(), 1);
   const storedResult = await stored();
   assert.match(storedResult, /"version"/);
-  assert.doesNotMatch(storedResult, /"answers"|"optionIds"|[ACH]-\d{2}-[ABCD]/, 'stored completion has no raw answer identifiers');
+  assert.doesNotMatch(storedResult, /"answers"|"optionIds"|(?:A|C|H|SR|TC)-\d{2}-[ABCD]/,
+    'stored completion has no raw answer identifiers');
+  const [summary] = JSON.parse(storedResult);
+  assert.deepEqual(Object.keys(summary).sort(), ['completedAt', 'testId', 'testName', 'version', 'winners']);
+  assert.equal(summary.testId, id);
+  assert.deepEqual(summary.winners.map(winner => winner.key).sort(), expected.keys, 'only the exact winner summaries are saved');
+  if (id === 'ei-person') {
+    for (const version of ['content', 'scoring', 'report']) {
+      assert.equal(summary.version[version], `ei-person-p03-r01-${version}-v1`);
+    }
+  }
   await page.goto(site.url + '#history-section');
   await entries.first().waitFor();
   assert.equal(await entries.count(), 1, 'explicit save survives refresh without duplicates');
@@ -532,11 +590,12 @@ async function exercisePath(page, site, viewport, id, fixture) {
     phone: fixture.tie,
     tablet: fixture.extreme,
     narrow: fixture.ordinary,
-    short: fixture.tie,
+    short: fixture.short ?? fixture.tie,
   })[viewport.name];
   await page.goto(site.url);
   await visiblePage(page, id);
-  assert.equal(await page.locator('.test-card[data-test-id]').count(), testIds.length);
+  assert.deepEqual(await page.locator('.test-card[data-test-id]').evaluateAll(
+    cards => cards.map(card => card.dataset.testId)), testIds);
   await assertLayout(page, 'home');
   if (id === testIds[0]) await capture(page, 'catalog-' + viewport.name);
   await openIntro(page, site, id, true);
@@ -579,8 +638,36 @@ async function exercisePath(page, site, viewport, id, fixture) {
   await capture(page, filename + '-report');
   if (expected.keys.length > 1) await verifyTieNavigation(page, expected.keys);
   const png = await verifyShare(page, site, id, filename, expected, { testFailure: desktop });
-  await verifyHistory(page, site, filename);
+  await verifyHistory(page, site, filename, id, expected);
   return { id, viewport: [viewport.width, viewport.height], winners: expected.keys, independentScore: expected.topScore, png };
+}
+
+async function verifyAdditionalOutcome(page, site, id, name, expected) {
+  await openIntro(page, site, id);
+  await action(page, 'start-test').tap();
+  await answerQuestions(page, fixtures[id], expected.answers, 'touch');
+  await assertResult(page, site, id, expected);
+  if (expected.keys.length > 1) await verifyTieNavigation(page, expected.keys);
+  const label = `${id}-${name}`;
+  await capture(page, label + '-report');
+  if (expected.nearKeys?.length) {
+    await modal(page).locator('.mq-near-results').scrollIntoViewIfNeeded();
+    await capture(page, label + '-near');
+  }
+  const recommendations = modal(page).locator('.mq-related [data-action="open-recommend"]');
+  assert.deepEqual(await recommendations.evaluateAll(nodes => nodes.map(node => node.dataset.testId)),
+    testIds.filter(testId => testId !== id), 'all other approved real candidates are recommended');
+  if (name === 'near-two') {
+    const png = await verifyShare(page, site, id, label, expected);
+    await verifyHistory(page, site, label, id, expected);
+    return { id, name, scores: expected.scores, winners: expected.keys, near: expected.nearKeys, png };
+  }
+  await recommendations.first().tap();
+  await action(page, 'start-test').waitFor();
+  assert.equal(new URL(page.url()).pathname, '/candidate/tests/' + testIds.find(testId => testId !== id));
+  assert.equal(await page.evaluate(() => localStorage.getItem('mindquiz.p02-r01.history')), null,
+    'continue exploration leaves the current unselected history empty');
+  return { id, name, scores: expected.scores, winners: expected.keys, near: expected.nearKeys, relatedOpened: true };
 }
 
 async function verifyInterruptedSessions(page, context, site, id, fixture) {
@@ -679,12 +766,12 @@ async function verifyIllustratedRole(page, site, key) {
 
 async function verifyCardLayouts(page, site) {
   await page.goto(site.url);
-  return page.evaluate(async names => {
+  return page.evaluate(async ({ names, scopedIds }) => {
     const { candidateCardFields, renderCandidateCardPreview } = await import('/js/productShare.js');
     const { getCandidateTest } = await import('/js/productContent.js');
     const spirit = getCandidateTest('spirit-animal');
     const forbiddenReport = new Proxy({}, { get() { throw new Error('private report accessed'); } });
-    for (const id of ['spirit-animal', 'communication-style', 'happiness-source']) {
+    for (const id of scopedIds) {
       const fields = candidateCardFields(getCandidateTest(id), forbiddenReport, id !== 'spirit-animal');
       if (fields.variant !== 'invite' || fields.items.length !== 0 || !fields.imageUrl) {
         throw new Error('Invite contains private report model fields');
@@ -725,7 +812,7 @@ async function verifyCardLayouts(page, site) {
     } finally {
       CanvasRenderingContext2D.prototype.fillText = original;
     }
-  }, animalNames);
+  }, { names: animalNames, scopedIds: testIds });
 }
 
 async function verifyShortScreenBrand(page, site) {
@@ -875,6 +962,10 @@ try {
       (page, context) => verifyInterruptedSessions(page, context, site, id, fixtures[id]), { intentionalOffline: true }));
     record('storage failure', await observePage(browser, site, viewports[0],
       page => checkUnavailableStorage(page, site, id, fixtures[id])));
+    for (const [name, expected] of Object.entries(fixtures[id].otherOutcomes ?? {})) {
+      record('independent additional outcome', await observePage(browser, site, viewports[1],
+        page => verifyAdditionalOutcome(page, site, id, name, expected)));
+    }
   }
   assert.equal(invitationHashes.size, testIds.length, 'each test uses visually distinct invitation output');
   record('default invitation privacy', { tests: testIds.length, goal: 'same pixels across distinct results, different pixels across themes' });

@@ -1,5 +1,6 @@
-// Candidate content inherits option IDs and weights from the P01-R02 frozen quiz specification.
-// It is isolated from the legacy catalog. See docs/CONTENT.md for source and release scope.
+// Candidate content is isolated from the legacy catalog. The first three definitions
+// preserve their frozen P01-R02 option IDs and weights. See docs/CONTENT.md for provenance.
+import { createSocialRecovery } from './productSocialContent.js';
 
 function question(id, title, options) {
   return {
@@ -393,6 +394,7 @@ const candidateTests = {
   'spirit-animal': spiritAnimal,
   'communication-style': communicationStyle,
   'happiness-source': happinessSource,
+  'ei-person': createSocialRecovery(question),
 };
 
 export function getCandidateTest(id) {
@@ -425,11 +427,18 @@ export function buildCandidateReport(test, result, answers) {
   }
   const resultKeys = Object.keys(test.results);
   if (scoreByKey.size !== resultKeys.length) return null;
+  if (test.nearScoreGap !== undefined) {
+    for (const key of resultKeys) {
+      let total = 0;
+      for (const option of choices.values()) total += option.scores[key] ?? 0;
+      if (scoreByKey.get(key) !== total) return null;
+    }
+  }
   const max = Math.max(...scoreByKey.values());
   if (max <= 0) return null;
 
   const winnerKeys = resultKeys.filter(key => scoreByKey.get(key) === max);
-  const winners = winnerKeys.map(key => {
+  function entry(key) {
     const evidence = [];
     test.questions.forEach((question, questionIndex) => {
       const option = choices.get(questionIndex);
@@ -438,9 +447,17 @@ export function buildCandidateReport(test, result, answers) {
     });
     evidence.sort((a, b) => b.weight - a.weight);
     return { key, ...test.results[key], evidence: evidence.slice(0, 2) };
-  });
-
+  }
+  const winners = winnerKeys.map(entry);
   if (winners.some(winner => winner.evidence.length === 0)) return null;
 
-  return { testId: test.id, version: { ...test.versions }, winners };
+  const report = { testId: test.id, version: { ...test.versions }, winners };
+  if (test.nearScoreGap && winners.length === 1) {
+    const near = resultKeys.filter(key =>
+      scoreByKey.get(key) > 0 && scoreByKey.get(key) < max &&
+      max - scoreByKey.get(key) <= test.nearScoreGap,
+    ).map(entry);
+    if (near.length) report.near = near;
+  }
+  return report;
 }

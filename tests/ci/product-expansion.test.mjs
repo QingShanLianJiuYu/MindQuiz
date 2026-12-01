@@ -1,0 +1,235 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { allTests } from '../../js/data.js';
+import { buildCandidateReport, getCandidateTest } from '../../js/productContent.js';
+import { TestEngine } from '../../js/tests.js';
+
+// Independent reference transcribed from the reviewed CONTENT.md matrices.
+// Each character in a row maps a stable option letter to one point on a
+// result key. Read the rows in A/B/C/D order, irrespective of display order.
+const social = {
+  id: 'ei-person',
+  prefix: 'SR',
+  keys: { S: 'solo', F: 'familiar', O: 'open', M: 'mixed' },
+  rows: ['SFOM', 'FMSO', 'OSMF', 'MOFS', 'SMFO', 'FOSM', 'OFMS'],
+  display: ['ABCD', 'ABCD', 'ABCD', 'ABCD', 'ABCD', 'ABCD', 'ABCD'],
+  // Expected point totals follow the explicit key order above.
+  vectors: [
+    { id: 'solo extreme', choices: 'ACBDACD', points: [7, 0, 0, 0], winners: ['solo'] },
+    { id: 'familiar extreme', choices: 'BADCCAB', points: [0, 7, 0, 0], winners: ['familiar'] },
+    { id: 'open extreme', choices: 'CDABDBA', points: [0, 0, 7, 0], winners: ['open'] },
+    { id: 'intentional two-step extreme', choices: 'DBCABDC', points: [0, 0, 0, 7], winners: ['mixed'] },
+    { id: 'gap two', choices: 'ACBAAAB', points: [4, 2, 0, 1], winners: ['solo'] },
+    { id: 'gap one with one runner-up', choices: 'ACBAADC', points: [4, 0, 0, 3], winners: ['solo'], near: ['mixed'] },
+    { id: 'intentional two-step leads by one', choices: 'ACBABDC', points: [3, 0, 0, 4], winners: ['mixed'], near: ['solo'] },
+    { id: 'gap one with two runner-ups', choices: 'AAADCCA', points: [3, 2, 2, 0], winners: ['solo'], near: ['familiar', 'open'] },
+    { id: 'two-way tie', choices: 'AADDAAA', points: [3, 3, 1, 0], winners: ['solo', 'familiar'] },
+    { id: 'three-way tie', choices: 'AAAACCA', points: [2, 2, 2, 1], winners: ['solo', 'familiar', 'open'] },
+  ],
+  change: {
+    from: 'AAADCCA', questionIndex: 2, to: 'AADDCCA', points: [3, 3, 1, 0], winners: ['solo', 'familiar'],
+  },
+  legacy: { questionCount: 5, name: '你是 E 人还是 I 人？' },
+  enumeration: {
+    combinations: 16384,
+    clear: 4204,
+    nearWidths: { 1: 5460, 2: 2520 },
+    tieWidths: { 2: 1680, 3: 2520 },
+    singleLeader: { solo: 3046, familiar: 3046, open: 3046, mixed: 3046 },
+  },
+};
+
+const contracts = [social];
+const letters = 'ABCDE';
+
+function questionId(contract, index) {
+  return `${contract.prefix}-${String(index + 1).padStart(2, '0')}`;
+}
+
+function expectedKey(contract, questionIndex, letter) {
+  return contract.keys[contract.rows[questionIndex][letters.indexOf(letter)]];
+}
+
+function optionIndex(quiz, questionIndex, letter) {
+  const question = quiz.questions[questionIndex];
+  const index = question.options.findIndex(({ id }) => id === `${question.id}-${letter}`);
+  assert.ok(index >= 0, `${question.id}-${letter} exists`);
+  return index;
+}
+
+function attempt(quiz, choices, reverse = false) {
+  const engine = new TestEngine();
+  engine.startTest(quiz);
+  const indexes = Array.from(Array.from(choices).keys());
+  if (reverse) indexes.reverse();
+  for (const index of indexes) {
+    assert.equal(engine.selectAnswer(index, optionIndex(quiz, index, choices[index])), true);
+  }
+  return engine;
+}
+
+function calculate(quiz, engine) {
+  const score = engine.calculateResult();
+  return {
+    score,
+    scores: score && Object.fromEntries(score.allScores.map(({ key, score: points }) => [key, points])),
+    report: buildCandidateReport(quiz, score, engine.answers),
+  };
+}
+
+function assertOutcome(contract, quiz, engine, fixture) {
+  const actual = calculate(quiz, engine);
+  const keys = Object.values(contract.keys);
+  assert.deepEqual(actual.scores, Object.fromEntries(keys.map((key, index) => [key, fixture.points[index]])));
+  assert.deepEqual(actual.report.winners.map(({ key }) => key), fixture.winners);
+  assert.deepEqual((actual.report.near ?? []).map(({ key }) => key), fixture.near ?? []);
+  assert.deepEqual(actual.report.version, quiz.versions);
+  for (const key of ['matchPercent', 'percentile', 'profile', 'allScores']) {
+    assert.equal(Object.hasOwn(actual.report, key), false);
+  }
+  for (const direction of [...actual.report.winners, ...(actual.report.near ?? [])]) {
+    const actualChoiceEvidence = [];
+    Array.from(fixture.choices).forEach((letter, index) => {
+      if (expectedKey(contract, index, letter) !== direction.key) return;
+      const option = quiz.questions[index].options[optionIndex(quiz, index, letter)];
+      actualChoiceEvidence.push({
+        questionId: questionId(contract, index), optionId: option.id, text: option.text, weight: 1,
+      });
+    });
+    assert.ok(actualChoiceEvidence.length > 0);
+    assert.deepEqual(direction.evidence, actualChoiceEvidence.slice(0, 2));
+  }
+  return actual.report;
+}
+
+function forEachVector(rows, fn, choices = '') {
+  if (choices.length === rows.length) {
+    fn(choices);
+    return;
+  }
+  for (const letter of letters.slice(0, rows[choices.length].length)) {
+    forEachVector(rows, fn, choices + letter);
+  }
+}
+
+function count(counts, key) {
+  counts[key] = (counts[key] ?? 0) + 1;
+}
+
+for (const contract of contracts) {
+  const keys = Object.values(contract.keys);
+
+  test(`${contract.id}: independent matrix, display order, versions and separate legacy identity`, () => {
+    const quiz = getCandidateTest(contract.id);
+    const legacy = allTests.find(({ id }) => id === contract.id);
+    assert.notEqual(quiz, legacy);
+    assert.equal(legacy.questionCount, contract.legacy.questionCount);
+    assert.equal(legacy.name, contract.legacy.name);
+    assert.equal(quiz.questionCount, contract.rows.length);
+    assert.deepEqual(Object.keys(quiz.results), keys);
+    assert.deepEqual(quiz.versions, {
+      content: `${contract.id}-p03-r01-content-v1`,
+      scoring: `${contract.id}-p03-r01-scoring-v1`,
+      report: `${contract.id}-p03-r01-report-v1`,
+    });
+    quiz.questions.forEach((question, index) => {
+      assert.equal(question.id, questionId(contract, index));
+      assert.equal(question.options.map(({ letter }) => letter).join(''), contract.display[index]);
+      for (const option of question.options) {
+        assert.equal(option.id, `${question.id}-${option.letter}`);
+        assert.deepEqual(option.scores, { [expectedKey(contract, index, option.letter)]: 1 });
+      }
+    });
+    for (const section of ['name', 'headline', 'rationale', 'example', 'strength', 'limitation', 'action']) {
+      const content = keys.map(key => quiz.results[key][section]);
+      assert.ok(content.every(value => typeof value === 'string' && value.trim()), section);
+      assert.equal(new Set(content).size, keys.length, section);
+    }
+  });
+
+  for (const fixture of contract.vectors) {
+    test(`${contract.id}: fixed score and literal evidence for ${fixture.id}`, () => {
+      const quiz = getCandidateTest(contract.id);
+      assertOutcome(contract, quiz, attempt(quiz, fixture.choices), fixture);
+    });
+  }
+
+  test(`${contract.id}: option presentation and answer arrival order preserve semantics`, () => {
+    const quiz = getCandidateTest(contract.id);
+    const reordered = {
+      ...quiz,
+      questions: quiz.questions.map(question => ({ ...question, options: [...question.options].reverse() })),
+    };
+    for (const fixture of contract.vectors) {
+      const original = assertOutcome(contract, quiz, attempt(quiz, fixture.choices), fixture);
+      const reversed = assertOutcome(contract, reordered, attempt(reordered, fixture.choices, true), fixture);
+      assert.deepEqual(reversed, original);
+    }
+  });
+
+  test(`${contract.id}: incomplete or malformed attempts never produce a report`, () => {
+    const quiz = getCandidateTest(contract.id);
+    const { choices } = contract.vectors[0];
+    const finalIndex = choices.length - 1;
+    const engine = attempt(quiz, choices.slice(0, -1));
+    assert.equal(engine.isComplete(), false);
+    assert.equal(engine.firstUnansweredIndex(), finalIndex);
+    for (const [question, option] of [[-1, 0], [choices.length, 0], [finalIndex, -1], [finalIndex, 99],
+      [finalIndex, '0'], [String(finalIndex), 0], [finalIndex, 1.5]]) {
+      assert.equal(engine.selectAnswer(question, option), false);
+    }
+    assert.equal(engine.calculateResult(), null);
+    const { score, report } = calculate(quiz, attempt(quiz, choices));
+    assert.ok(report);
+    const partial = engine.answers;
+    for (const answers of [partial, [...partial, partial[0]], [...partial, null],
+      [...partial, { questionIndex: finalIndex, optionIndex: 99 }],
+      [...partial, { questionIndex: finalIndex, optionIndex: '0' }]]) {
+      assert.equal(buildCandidateReport(quiz, score, answers), null);
+    }
+    const complete = attempt(quiz, choices);
+    const mismatched = { ...score, allScores: score.allScores.map((entry, index) =>
+      index === 0 ? { ...entry, score: entry.score - 1 } : entry) };
+    assert.equal(buildCandidateReport(quiz, mismatched, complete.answers), null);
+  });
+
+  test(`${contract.id}: go back, revise and repeat selection without accumulating points`, () => {
+    const quiz = getCandidateTest(contract.id);
+    const { from, questionIndex, to, points, winners, near } = contract.change;
+    const engine = new TestEngine();
+    engine.startTest(quiz);
+    for (const [index, letter] of Array.from(from).entries()) {
+      assert.equal(engine.selectAnswer(index, optionIndex(quiz, index, letter)), true);
+      if (index < from.length - 1) assert.equal(engine.goNext(), true);
+    }
+    while (engine.currentIndex > questionIndex) assert.equal(engine.goBack({ keepAnswer: true }), true);
+    const revisedChoice = optionIndex(quiz, questionIndex, to[questionIndex]);
+    assert.equal(engine.selectAnswer(questionIndex, revisedChoice), true);
+    assert.equal(engine.selectAnswer(questionIndex, revisedChoice), true);
+    assert.equal(engine.answers.length, from.length);
+    assertOutcome(contract, quiz, engine, { choices: to, points, winners, near });
+  });
+
+  test(`${contract.id}: exhaustive independent classification of every legal stable-ID vector`, context => {
+    const quiz = getCandidateTest(contract.id);
+    const totals = { combinations: 0, clear: 0, nearWidths: {}, tieWidths: {}, singleLeader: {} };
+    forEachVector(contract.rows, choices => {
+      const points = Object.fromEntries(keys.map(key => [key, 0]));
+      for (const [index, letter] of Array.from(choices).entries()) points[expectedKey(contract, index, letter)]++;
+      const top = Math.max(...Object.values(points));
+      const winners = keys.filter(key => points[key] === top);
+      const near = winners.length === 1 ? keys.filter(key => points[key] === top - 1) : [];
+      const actual = calculate(quiz, attempt(quiz, choices));
+      assert.deepEqual(actual.scores, points, choices);
+      assert.deepEqual(actual.report.winners.map(({ key }) => key), winners, choices);
+      assert.deepEqual((actual.report.near ?? []).map(({ key }) => key), near, choices);
+      totals.combinations++;
+      if (winners.length === 1) count(totals.singleLeader, winners[0]);
+      if (winners.length > 1) count(totals.tieWidths, winners.length);
+      else if (near.length) count(totals.nearWidths, near.length);
+      else totals.clear++;
+    });
+    assert.deepEqual(totals, contract.enumeration);
+    context.diagnostic(`${contract.id} scoring enumeration ${JSON.stringify(totals)}`);
+  });
+}

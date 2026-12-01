@@ -2,21 +2,6 @@
 import { candidateCharacterArt, candidateTopic } from './productArt.js';
 import { candidateBrand } from './productBrand.js';
 
-const themes = {
-  'spirit-animal': {
-    name: 'animal', accent: '#873c29', tone: '#f2e1d6',
-    invitation: '走进十个故事场景，选出你想走的路线。',
-  },
-  'communication-style': {
-    name: 'communication', accent: '#275c67', tone: '#e1ece7',
-    invitation: '想一想，下次可以怎样开启一段对话。',
-  },
-  'happiness-source': {
-    name: 'reflection', accent: '#516227', tone: '#ede8cf',
-    invitation: '回看最近让自己觉得满足的一小段。',
-  },
-};
-
 const roleMarks = {
   lion: { symbol: 'M50 8l9 9 13-2 3 12 12 6-4 13 6 12-10 9-2 13-13 3-10 10-11-8-13-1-3-13-11-8 5-13-4-13 12-6 3-13 13 2zM37 47h3m20 0h3m-22 14q9 9 18 0', accent: '#873c29', tone: '#f2e1d6' },
   fox: { symbol: 'M14 23l28 13h16l28-13-8 34-28 22-28-22-8-34zM34 51l7 5m25-5-7 5M46 67l4 4 4-4', accent: '#88482d', tone: '#f7e5d2' },
@@ -43,7 +28,6 @@ export function candidatePublicUrl(testId) {
 }
 
 export function candidateCardFields(test, report, includeResult = false) {
-  const theme = themes[test.id];
   const topic = candidateTopic(test.id);
   let items = [];
   if (includeResult === true && test.id === 'spirit-animal' && test.reportKind === 'character' &&
@@ -57,13 +41,13 @@ export function candidateCardFields(test, report, includeResult = false) {
   }
   const variant = items.length > 1 ? 'tie' : items.length === 1 ? 'role' : 'invite';
   return {
-    theme: theme.name,
+    theme: topic.theme,
     variant,
     label: `${candidateBrand.name} ${candidateBrand.zhName} · ${topic.label}`,
     title: variant === 'tie' ? '并列故事角色' : items[0]?.name ?? test.name,
-    footer: items.length ? test.name : theme.invitation,
-    accent: theme.accent,
-    tone: theme.tone,
+    footer: items.length ? test.name : topic.invitation,
+    accent: topic.accent,
+    tone: topic.tone,
     imageUrl: items.length ? null : topic.cover,
     items,
   };

@@ -20,6 +20,7 @@ body.mq-product {
 .mq-product [data-topic='spirit-animal'] { --mq-accent: #873c29; --mq-wash: #f2e1d6; }
 .mq-product [data-topic='communication-style'] { --mq-accent: #275c67; --mq-wash: #e1ece7; }
 .mq-product [data-topic='happiness-source'] { --mq-accent: #516227; --mq-wash: #ede8cf; }
+.mq-product [data-topic='ei-person'] { --mq-accent: #5d4670; --mq-wash: #eee5f2; }
 
 .mq-product [hidden],
 .mq-product #test-modal.hidden,
@@ -411,6 +412,15 @@ body.mq-product {
 .mq-product .mq-evidence-list li + li { margin-top: 5px; }
 .mq-product .mq-evidence-list span { display: block; color: var(--mq-muted); font-size: .82rem; }
 .mq-product .mq-action-note { border-left: 3px solid var(--mq-accent); padding: 10px 13px; background: var(--mq-wash); }
+.mq-product .mq-near-results {
+  margin-top: 16px;
+  padding: clamp(16px, 3vw, 27px);
+  border: 1px solid var(--mq-line);
+  border-radius: var(--mq-radius);
+  background: var(--mq-surface);
+}
+.mq-product .mq-near-results article { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--mq-line); }
+.mq-product .mq-near-results p { margin-top: 5px; }
 .mq-product .mq-versions { margin-top: 14px; font-size: .84rem; color: var(--mq-muted); }
 .mq-product .mq-versions summary { cursor: pointer; min-height: 44px; padding-block: 10px; text-underline-offset: 3px; }
 .mq-product .mq-versions p { font-size: .84rem; }

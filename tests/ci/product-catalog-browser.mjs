@@ -14,7 +14,11 @@ const evidenceDir = process.env.MQ_CATALOG_EVIDENCE_DIR
   : null;
 if (evidenceDir) await mkdir(evidenceDir, { recursive: true });
 
-const approved = ['spirit-animal', 'communication-style', 'happiness-source'];
+const original = ['spirit-animal', 'communication-style', 'happiness-source'];
+const extended = [...original, 'ei-person', 'meeting-role'];
+const stage = process.env.MQ_CANDIDATE_PHASE ?? '5';
+assert.ok(['3', '4', '5'].includes(stage), 'MQ_CANDIDATE_PHASE must be 3, 4 or 5');
+const approved = extended.slice(0, Number(stage));
 const viewportCases = [
   { name: 'desktop', width: 1440, height: 900, touch: false },
   { name: 'tablet', width: 768, height: 1024, touch: true },
@@ -40,7 +44,7 @@ function makeFixtures(count) {
     const noArtwork = i % 5 === 3;
     return {
       key,
-      id: noArtwork ? key : approved[i % approved.length],
+      id: noArtwork ? key : original[i % original.length],
       name: i === 3
         ? '合成条目 04｜在接到一项突然变动的团队任务之前整理彼此掌握的信息与各自的角色'
         : '合成条目 ' + String(i + 1).padStart(2, '0') + '｜目录尺寸校验',
@@ -61,7 +65,7 @@ function makeFixtures(count) {
 
 async function openCatalog(page, site) {
   await page.goto(site.url);
-  await page.locator('body.mq-product #test-cards-grid .mq-test').nth(2).waitFor();
+  await page.locator('body.mq-product #test-cards-grid .mq-test').nth(approved.length - 1).waitFor();
   assert.deepEqual(await cards(page).evaluateAll(nodes => nodes.map(node => node.dataset.testId)), approved);
   return cards(page).evaluateAll(nodes => nodes.map(node => {
     const img = node.querySelector('.mq-card-art img');
@@ -192,11 +196,13 @@ async function runStableCatalog(page, site, viewport) {
   const assets = await openCatalog(page, site);
   await settleArtwork(directory(page));
   const nativeLayout = await describeLayout(page);
-  assertLayout(nativeLayout, 3);
+  assertLayout(nativeLayout, approved.length);
   assert.ok(assets.every(Boolean), 'approved catalog covers resolve before variants');
-  assert.ok(nativeLayout.list.every(card => card.art), 'all three live covers loaded');
-  await capture(page, 'catalog-03-' + viewport.name);
-  record('three approved candidate cards', viewport, summarize(nativeLayout));
+  assert.ok(nativeLayout.list.every(card => card.art), 'all live covers loaded');
+  const prefix = approved.length === original.length ? 'catalog' : 'real-catalog';
+  await capture(page, `${prefix}-${String(approved.length).padStart(2, '0')}-${viewport.name}`);
+  record(stage === '3' ? 'three approved candidate cards' : 'approved real candidate cards', viewport,
+    { ids: approved, ...summarize(nativeLayout) });
 
   await renderFixture(page, [], '空目录');
   const empty = await visibleEmpty(page);
@@ -218,7 +224,7 @@ async function runStableCatalog(page, site, viewport) {
 }
 
 async function runScales(page, site, viewport, assets) {
-  for (const [index, asset] of assets.entries()) {
+  for (const [index, asset] of assets.slice(0, original.length).entries()) {
     const { width, height, color } = sizes[index];
     await page.route(asset, route => route.fulfill({
       status: 200,
@@ -265,26 +271,57 @@ async function runScales(page, site, viewport, assets) {
   }
 }
 
-async function runBrokenImage(page, site, viewport, asset) {
+async function runBrokenImage(page, site, viewport, asset, index, titlePattern) {
   let requests = 0;
   await page.route(asset, route => {
     requests++;
     return route.fulfill({ status: 503, contentType: 'text/plain', body: 'Intentional catalog fixture' });
   });
   await openCatalog(page, site);
-  const affected = cards(page).nth(1);
+  const affected = cards(page).nth(index);
   await affected.locator('[data-art-unavailable]').waitFor();
   await settleArtwork(directory(page));
   assert.ok(requests > 0, 'a real request received the injected error');
   assert.equal(await affected.locator('img').count(), 0, 'no broken image in the card');
-  assert.match(await affected.innerText(), /沟通/);
+  assert.match(await affected.innerText(), titlePattern);
   const layout = await describeLayout(page);
-  assertLayout(layout, 3);
+  assertLayout(layout, approved.length);
   assert.equal(layout.list.filter(card => !card.art).length, 1);
-  assert.equal(layout.list[1].hasArtSlot, true, 'failed cover preserves the themed fallback tile');
+  assert.equal(layout.list[index].hasArtSlot, true, 'failed cover preserves the themed fallback tile');
   if (evidenceDir) await affected.scrollIntoViewIfNeeded();
-  await capture(page, 'catalog-cover-failure-' + viewport.name);
-  record('real card cover failure fallback', viewport, { requests, ...summarize(layout) });
+  const suffix = index === 1 ? '' : approved[index] + '-';
+  await capture(page, 'catalog-cover-failure-' + suffix + viewport.name);
+  record('real card cover failure fallback', viewport, { id: approved[index], requests, ...summarize(layout) });
+}
+
+async function runRealDirectoryJourneys(page, site, viewport) {
+  await openCatalog(page, site);
+  const modal = page.locator('#modal-content');
+  const checked = [];
+  for (const id of approved) {
+    const card = cards(page).and(page.locator(`[data-test-id="${id}"]`));
+    const title = await card.locator('.mq-test-text strong').innerText();
+    const metadata = await card.locator('.mq-metadata').innerText();
+    const numbers = metadata.match(/\d+\s*题|\d+\s*分钟/g);
+    assert.equal(numbers?.length, 2, 'home card states actual question count and estimated time');
+    if (viewport.touch) await card.tap();
+    else await card.click();
+    await modal.locator('[data-action="start-test"]').waitFor();
+    assert.equal(new URL(page.url()).pathname, `/candidate/tests/${id}`);
+    assert.equal(await modal.locator('[data-quiz-heading]').innerText(), title);
+    const facts = await modal.locator('.mq-facts').innerText();
+    for (const item of numbers) assert.ok(facts.replace(/\s+/g, '').includes(item.replace(/\s+/g, '')), 'intro and tile agree on expectations');
+    await settleArtwork(modal);
+    assert.ok(await modal.locator('.mq-intro-art img').evaluate(img => img.naturalWidth > 0));
+    assert.equal(await modal.evaluate(node => node.scrollWidth > node.clientWidth + 1), false);
+    if (!original.includes(id)) await capture(page, `real-catalog-intro-${id}-${viewport.name}`);
+    await modal.locator('[data-action="close-modal"]').click();
+    await page.locator('#test-modal').waitFor({ state: 'hidden' });
+    assert.equal(new URL(page.url()).pathname, '/candidate/');
+    checked.push({ id, title, hit: metadata });
+  }
+  assert.deepEqual(checked.map(({ id }) => id), approved);
+  record('real candidate directory entry and return', viewport, { checked });
 }
 
 async function runLongIntro(page, site, viewport) {
@@ -342,7 +379,14 @@ try {
       native.on('pageerror', error => uncaught.push(error.message));
       const assets = await runStableCatalog(native, site, viewport);
       await runScales(await makePage(), site, viewport, assets);
-      await runBrokenImage(await makePage(), site, viewport, assets[1]);
+      await runBrokenImage(await makePage(), site, viewport, assets[1], 1, /沟通/);
+      if (approved.length > original.length) {
+        await runRealDirectoryJourneys(await makePage(), site, viewport);
+        const newTitles = [/社交/, /协作/];
+        for (let index = original.length; index < approved.length; index++) {
+          await runBrokenImage(await makePage(), site, viewport, assets[index], index, newTitles[index - original.length]);
+        }
+      }
       await runLongIntro(await makePage(), site, viewport);
       assert.deepEqual(uncaught, [], 'no uncaught runtime errors');
     } finally {

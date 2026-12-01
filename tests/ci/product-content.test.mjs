@@ -4,6 +4,8 @@ import { allTests } from '../../js/data.js';
 import { buildCandidateReport, getCandidateTest, listCandidateTests } from '../../js/productContent.js';
 import { TestEngine } from '../../js/tests.js';
 
+const inheritedIds = ['spirit-animal', 'communication-style', 'happiness-source'];
+
 // Fixed expected totals were calculated by hand from the P01-R02 weight tables.
 // Letters are stable option ID suffixes, independent of display order.
 const vectors = [
@@ -106,11 +108,12 @@ for (const vector of vectors) {
 }
 
 test('candidate content has stable option IDs and inherits legacy weights without replacing the legacy catalog', () => {
-  assert.deepEqual(listCandidateTests().map(({ id }) => id), ['spirit-animal', 'communication-style', 'happiness-source']);
+  assert.deepEqual(listCandidateTests().map(({ id }) => id), [...inheritedIds, 'ei-person']);
   assert.equal(getCandidateTest('constructor'), null);
   assert.equal(getCandidateTest('not-a-candidate'), null);
 
-  for (const candidate of listCandidateTests()) {
+  for (const id of inheritedIds) {
+    const candidate = getCandidateTest(id);
     const legacy = allTests.find(quiz => quiz.id === candidate.id);
     assert.notEqual(candidate, legacy);
     assert.equal(candidate.questionCount, legacy.questions.length);
@@ -142,7 +145,8 @@ test('new advice has its own report version and preserves completed-record names
     'communication-style': ['先讲重点', '先核对信息', '先说感受与意图', '先听清彼此需求'],
     'happiness-source': ['连接与陪伴', '推进与完成', '探索与选择', '安静与舒缓'],
   };
-  for (const quiz of listCandidateTests()) {
+  for (const id of inheritedIds) {
+    const quiz = getCandidateTest(id);
     assert.deepEqual(quiz.versions, {
       content: `${quiz.id}-p02-r01-content-v1`,
       scoring: 'p02-r01-weighted-highest-ties-v1',

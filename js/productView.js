@@ -64,7 +64,7 @@ export function activateCandidateView() {
   banner.closest('section').className = 'mq-hero-section';
   banner.innerHTML = `<div>
     <h1>慢一点，认识自己。</h1>
-    <p>用几分钟探索故事里的自己、日常沟通，或最近让你满足的小事。做完就能看到依据和一个小建议。</p>
+    <p>用几分钟探索故事里的自己，或想一想日常里的沟通、休息和选择。做完就能看到依据和一个小建议。</p>
   </div>`;
 
   const directory = tests.firstElementChild;
@@ -198,6 +198,17 @@ const reportFormats = {
       ['limitation', '生活变化时怎样理解结果'],
     ],
   },
+  'social-recovery': {
+    summary: '从这几次选择里看看，今天可以留出怎样的休息。',
+    heading: '给今天留一个恢复安排',
+    sections: [
+      ['action', '今天可以怎么试'],
+      ['evidence', '你选过的安排'],
+      ['example', '放进一个最近的情境'],
+      ['strength', '试过以后可以留意'],
+      ['limitation', '什么时候换个安排'],
+    ],
+  },
 };
 
 function reportEvidence(questions, evidence) {
@@ -231,8 +242,21 @@ function reportEntry(test, winner, format, tied) {
   </article>`;
 }
 
+function reportNear(test, near) {
+  if (!near.length) return '';
+  return `<section class="mq-near-results">
+    <h3>还有接近的方向</h3>
+    <p>以下方向与最高分相差 ${test.nearScoreGap} 分。可以结合当时的情境比较。</p>
+    ${near.map(result => `<article data-near-key="${text(result.key)}">
+      <h4>${text(result.name)}</h4>
+      <p>${text(result.action)}</p>
+      ${reportEvidence(test.questions, result.evidence)}
+    </article>`).join('')}
+  </section>`;
+}
+
 export function renderCandidateResult(test, report, container, { saved = false, notice: message = '', relatedTests = [] } = {}) {
-  const { winners } = report;
+  const { winners, near = [] } = report;
   const tied = winners.length > 1;
   const format = reportFormats[test.reportKind];
   const heroArt = !tied && test.reportKind === 'character' ? reportArtwork(winners[0]) : '';
@@ -245,15 +269,17 @@ export function renderCandidateResult(test, report, container, { saved = false, 
         <p class="mq-category">${text(test.claimStatus)}结果</p>
         <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${tied ? '并列结果' : text(winners[0].name)}</h2>
         <p class="mq-lead">${text(tied ? '这些结果在本次选择中的分数相同。可选择一个结果查看依据。' : (winners[0].rationale || format.summary))}</p>
+        ${near.length ? '<p class="mq-hint">还有相差 1 分的选法，依据与建议见下方。</p>' : ''}
         ${tied ? `<ul class="mq-winner-list" aria-label="本次并列结果">${winners.map(winner => `<li><button type="button" data-action="candidate-report-jump" data-winner-key="${text(winner.key)}">${text(winner.name)}</button></li>`).join('')}</ul>` : ''}
       </div>
       ${heroArt}
     </header>
     <div class="mq-report-grid">
       <div class="mq-report-entries">${winners.map(winner => reportEntry(test, winner, format, tied)).join('')}
+        ${reportNear(test, near)}
         <div class="mq-report-tools">
           <div class="mq-actions"><button type="button" class="mq-button" data-action="candidate-share">预览分享</button><button type="button" class="mq-button" data-action="candidate-save"${saved ? ' disabled' : ''}>${saved ? '已保存摘要' : '保存结果摘要'}</button></div>
-          <p class="mq-save-hint">本机历史只保留结果名称、完成时间和版本。</p>
+          <p class="mq-save-hint">${near.length ? '本机历史只保留最高分结果的名称、完成时间和版本。' : '本机历史只保留结果名称、完成时间和版本。'}</p>
           ${notice(message)}
         </div>
       </div>

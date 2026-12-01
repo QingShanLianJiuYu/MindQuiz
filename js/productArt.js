@@ -1,7 +1,20 @@
-const covers = {
-  'spirit-animal': { label: '趣味故事', file: 'woodland' },
-  'communication-style': { label: '沟通反思', file: 'conversation' },
-  'happiness-source': { label: '生活反思', file: 'everyday' },
+const topics = {
+  'spirit-animal': {
+    label: '趣味故事', file: 'woodland', theme: 'animal',
+    accent: '#873c29', tone: '#f2e1d6', invitation: '走进十个故事场景，选出你想走的路线。',
+  },
+  'communication-style': {
+    label: '沟通反思', file: 'conversation', theme: 'communication',
+    accent: '#275c67', tone: '#e1ece7', invitation: '想一想，下次可以怎样开启一段对话。',
+  },
+  'happiness-source': {
+    label: '生活反思', file: 'everyday', theme: 'reflection',
+    accent: '#516227', tone: '#ede8cf', invitation: '回看最近让自己觉得满足的一小段。',
+  },
+  'ei-person': {
+    label: '社交恢复', file: 'social-recovery', series: 'p03-r01', theme: 'social-recovery',
+    accent: '#5d4670', tone: '#eee5f2', invitation: '回想最近的相处，选一种今天能试的休息安排。',
+  },
 };
 
 const existingPortraits = new Set(['lion', 'fox', 'owl']);
@@ -14,9 +27,9 @@ function artUrl(file, series = 'p02-r02') {
 }
 
 export function candidateTopic(testId) {
-  if (!Object.hasOwn(covers, testId)) return null;
-  const { label, file } = covers[testId];
-  return { label, cover: artUrl(file) };
+  if (!Object.hasOwn(topics, testId)) return null;
+  const { file, series, ...topic } = topics[testId];
+  return { ...topic, cover: artUrl(file, series) };
 }
 
 export function candidateCharacterArt(key) {
