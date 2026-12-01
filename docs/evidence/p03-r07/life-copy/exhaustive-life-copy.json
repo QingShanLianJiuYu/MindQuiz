@@ -1,0 +1,106 @@
+{
+  "outcome": "passed",
+  "beforeCommit": "55625169d5ee5f495881560b7eb6c5ef2986f016",
+  "node": "v22.23.5",
+  "changedOnly": {
+    "file": "js/data.js",
+    "testId": "life-movie",
+    "questionNumber": 5,
+    "questionType": "difficulty_response",
+    "option": "B",
+    "optionIndex": 1,
+    "oldText": "分析原因，制定方案，一步一步定位问题其根源",
+    "newText": "分析原因，制定方案，一步一步定位问题的根源"
+  },
+  "scope": "Four options across seven real legacy items. Each synthetic full attempt checked against independent hand-transcribed weights and evaluated both before and after by legacy engine; full result objects are compared. No repo writes.",
+  "totalCombinations": 16384,
+  "sameFullResultObjects": 16384,
+  "manualOracleMatches": 16384,
+  "tieCounts": {
+    "1": 14038,
+    "2": 2011,
+    "3": 323,
+    "4": 12
+  },
+  "winnerCounts": {
+    "adventure": 5113,
+    "romance": 4029,
+    "family": 1940,
+    "mystery": 3602,
+    "fantasy": 1700
+  },
+  "fields": [
+    [
+      "AR",
+      "RF",
+      "FM",
+      "MX"
+    ],
+    [
+      "RA",
+      "MR",
+      "AF",
+      "FR"
+    ],
+    [
+      "FR",
+      "AM",
+      "XM",
+      "RM"
+    ],
+    [
+      "MX",
+      "XA",
+      "RF",
+      "AR"
+    ],
+    [
+      "AR",
+      "MX",
+      "XR",
+      "FR"
+    ],
+    [
+      "RF",
+      "XA",
+      "AM",
+      "MX"
+    ],
+    [
+      "XA",
+      "MR",
+      "AM",
+      "FR"
+    ]
+  ],
+  "sources": {
+    "index.html": {
+      "before": "720cbe6dbee211d72159898110c01880721349b2a3587cc9b6ba8b743ae1e667",
+      "after": "720cbe6dbee211d72159898110c01880721349b2a3587cc9b6ba8b743ae1e667"
+    },
+    "js/data.js": {
+      "before": "93c277effd3bb9f5753335980f2fe7cf1655e7a1e6af94b51f1d00f517a8ca16",
+      "after": "17e656b0b41cc9d2a1e4b02bd1e45689971eb0de853b86626b54753fac2be78e"
+    },
+    "js/tests.js": {
+      "before": "97cfec4fa090c70e48c15d1fd329651c14456ff8baf0a370da1ced76940f759a",
+      "after": "97cfec4fa090c70e48c15d1fd329651c14456ff8baf0a370da1ced76940f759a"
+    },
+    "js/history.js": {
+      "before": "33cdb378d739ea2c8e0bcb360be1a9d44871c58290c31fb8e29b31c83ab27903",
+      "after": "33cdb378d739ea2c8e0bcb360be1a9d44871c58290c31fb8e29b31c83ab27903"
+    },
+    "js/components.js": {
+      "before": "434938b587c609f4314f42ca15693f079f05b5faeb12ab4d6bdae18738cdfa5e",
+      "after": "434938b587c609f4314f42ca15693f079f05b5faeb12ab4d6bdae18738cdfa5e"
+    },
+    "js/main.js": {
+      "before": "bf4a2dc3ef91a12e7782de9734ec3b6b59136b56b2e581f377dd748b63acfe70",
+      "after": "bf4a2dc3ef91a12e7782de9734ec3b6b59136b56b2e581f377dd748b63acfe70"
+    },
+    "js/share.js": {
+      "before": "8f5d11f7d1ebbd3cc296b6eb96efc146c63db504f13953c88aef8cf036daa23c",
+      "after": "8f5d11f7d1ebbd3cc296b6eb96efc146c63db504f13953c88aef8cf036daa23c"
+    }
+  }
+}

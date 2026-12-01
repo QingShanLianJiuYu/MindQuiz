@@ -1913,7 +1913,7 @@ const lifeMovieQuestions = [
   ]},
   { question: '面对困难时，你的应对方式是？', type: 'difficulty_response', options: [
     { letter: 'A', text: '直面挑战，勇敢突破', scores: { adventure: 3, romance: 1 } },
-    { letter: 'B', text: '分析原因，制定方案，一步一步定位问题其根源', scores: { mystery: 3, fantasy: 1 } },
+    { letter: 'B', text: '分析原因，制定方案，一步一步定位问题的根源', scores: { mystery: 3, fantasy: 1 } },
     { letter: 'C', text: '幻想一个平行宇宙的自己会怎么处理，再仔细考虑', scores: { fantasy: 3, romance: 1 } },
     { letter: 'D', text: '找亲近的人吐露补充能量，避免独自走过难关', scores: { family: 3, romance: 1 } }
   ]},
