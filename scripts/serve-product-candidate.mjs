@@ -68,7 +68,7 @@ const publicFiles = new Set([
   '/assets/p03-r01/team-contribution.webp',
   ...[
     'api', 'auth', 'authModal', 'components', 'confetti', 'data', 'history',
-    'main', 'payChannel', 'paywall', 'productArt', 'productBrand', 'productContent', 'productHistory',
+    'main', 'payChannel', 'paywall', 'productArt', 'productBrand', 'productCandidateBoot', 'productContent', 'productHistory',
     'productRoutes', 'productShare', 'productShareActions', 'productSocialContent', 'productStorage', 'productTeamContent', 'productView',
     'quizAttemptLifecycle', 'quizModal', 'share', 'tests', 'userCenter', 'whimsy',
   ].map(module => `/js/${module}.js`),
@@ -116,13 +116,35 @@ async function readPublicFile(root, relativePath, encoding) {
   return readFile(file, encoding);
 }
 
-function candidateDocument(index, featureMarker, featureStyles) {
+function candidateDocument(index, pathname, featureMarker, featureStyles) {
   const localApiScript = /<!-- API 基础地址[^\n]*-->\s*<script>[\s\S]*?<\/script>/;
   const legacyCdn = /[ \t]*<(?:link|script)\b[^>]*(?:https:\/\/cdnjs\.cloudflare\.com|https:\/\/cdn\.tailwindcss\.com)[^>]*>(?:<\/script>)?\r?\n?/g;
   const paidOriginLinks = /<link\b[^>]*rel="canonical"[^>]*>\s*|<meta\b[^>]*property="og:url"[^>]*>\s*/g;
   const legacyKeywords = /^[ \t]*<meta\s+name\s*=\s*(["'])keywords\1[^>\r\n]*>[ \t]*\r?\n/gim;
   const extraMarker = featureMarker ? `\n  ${featureMarker}` : '';
-  const extraStyles = featureStyles ? `  <link rel="stylesheet" href="${featureStyles}">\n` : '';
+  const criticalStyles = ['/css/style.css', '/css/product-candidate.css', ...(featureStyles ? [featureStyles] : [])];
+  const preloadStyles = criticalStyles.map(href => `  <link rel="preload" as="style" href="${href}" data-mq-boot-style>\n`).join('');
+  const pending = 'html:has(head meta[name="mindquiz-product-candidate"][content="isolated-guest-v1"]) body[data-mq-boot]:not(.mq-product)';
+  const bootStyle = `<style>
+${pending} { margin: 0; background: #f7f2e8; color: #1b2934; font: 16px/1.65 system-ui, sans-serif; }
+${pending} > :not(#mq-candidate-boot) { display: none !important; }
+${pending} > #mq-candidate-boot { display: block; }
+#mq-candidate-boot { display: none; box-sizing: border-box; max-width: 42rem; margin: auto; padding: 40px 20px; }
+#mq-candidate-boot h1 { font-size: clamp(1.5rem, 5vw, 2.2rem); overflow-wrap: anywhere; }
+#mq-candidate-boot p { margin: 12px 0; }
+#mq-candidate-boot a { display: inline-flex; min-height: 44px; align-items: center; margin-inline-end: 16px; color: #243d48; text-decoration: underline; }
+#mq-candidate-boot a:focus-visible { outline: 3px solid #164564; outline-offset: 3px; }
+</style>`;
+  const reloadHref = pathname.replace(/["&<>]/g, character => ({
+    '"': '&quot;', '&': '&amp;', '<': '&lt;', '>': '&gt;',
+  })[character]);
+  const boot = `<main id="mq-candidate-boot" aria-labelledby="mq-boot-heading">
+    <h1 id="mq-boot-heading" tabindex="-1">MindQuiz 心测候选体验</h1>
+    <p id="mq-boot-status" role="status">正在准备测试，请稍候。</p>
+    <noscript><style>#mq-boot-status { display: none; }</style><p>此体验需要 JavaScript，启用后可以刷新继续。</p></noscript>
+    <a href="${reloadHref}">刷新页面</a>
+    ${pathname === '/candidate/' ? '' : '<a href="/candidate/">返回测试目录</a>'}
+  </main>`;
   return index
     .replace(localApiScript, '')
     .replace(legacyCdn, '')
@@ -131,8 +153,10 @@ function candidateDocument(index, featureMarker, featureStyles) {
     .replace(paidOriginLinks, '')
     .replace(legacyKeywords, '')
     .replace('<head>', `<head>\n  ${marker}${extraMarker}\n  <meta name="api-base" content="/">`)
-    // Let the document load layout styles before the deferred application opens an intro.
-    .replace('</head>', `  <link rel="stylesheet" href="/css/product-candidate.css">\n${extraStyles}</head>`);
+    .replace('  <link rel="stylesheet" href="/css/style.css">\n', '')
+    .replace('</head>', `${bootStyle}\n${preloadStyles}</head>`)
+    .replace(/<body([^>]*)>/, `<body$1 data-mq-boot>\n${boot}`)
+    .replace('<script type="module" src="/js/main.js"></script>', '<script type="module" src="/js/productCandidateBoot.js"></script>');
 }
 
 function reply(response, status, type, body, method) {
@@ -218,7 +242,7 @@ export async function startProductCandidate({
     if (feature || candidatePage.test(pathname)) {
       const index = await readPublicFile(staticRoot, 'index.html', 'utf8');
       if (index === null) return plain(404, 'Not found');
-      return send(200, 'text/html; charset=utf-8', candidateDocument(index, feature?.marker, feature?.styles));
+      return send(200, 'text/html; charset=utf-8', candidateDocument(index, pathname, feature?.marker, feature?.styles));
     }
     if (!allowedFiles.has(pathname)) return plain(404, 'Not found');
     const body = await readPublicFile(staticRoot, '.' + pathname);

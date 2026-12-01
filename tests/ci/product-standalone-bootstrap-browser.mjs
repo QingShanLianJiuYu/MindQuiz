@@ -81,6 +81,29 @@ try {
   });
 
   await isolatedPage(browser, decisionOnly, async (page, requests) => {
+    const dependency = '/js/data.js';
+    let attempts = 0;
+    await page.route(decisionOnly.origin + dependency, route => {
+      if (++attempts === 1) return route.fulfill({ status: 503, body: 'unavailable fixture' });
+      return route.continue();
+    });
+    assert.equal((await page.goto(decisionOnly.decisionChecklistUrl)).status(), 200);
+    const recovery = page.locator('#mq-candidate-boot');
+    const heading = recovery.getByRole('heading', { name: '候选体验未能加载' });
+    await heading.waitFor();
+    assert.ok(await heading.evaluate(node => node === document.activeElement && node.getBoundingClientRect().top < innerHeight));
+    assert.equal(await page.locator('#start-random-test').isVisible(), false);
+    assert.equal(await recovery.getByRole('link', { name: '返回测试目录' }).getAttribute('href'), '/candidate/');
+    await recovery.getByRole('link', { name: '刷新页面' }).tap();
+    await page.locator('[data-decision-stage="choose"]').waitFor();
+    await page.locator('[data-decision-option="DCU-01-time"]').tap();
+    await page.locator('[data-decision-stage="checklist"]').waitFor();
+    assert.equal(await recovery.count(), 0);
+    assert.equal(requests.filter(path => path === dependency).length, 2);
+    pass('initial static dependency failure hides legacy and supports a real reload', { dependency });
+  }, true);
+
+  await isolatedPage(browser, decisionOnly, async (page, requests) => {
     const failurePath = '/js/productDecisionChecklistContent.js';
     const failureUrl = decisionOnly.origin + failurePath;
     await page.route(failureUrl, route => route.fulfill({ status: 503, body: 'unavailable fixture' }));
