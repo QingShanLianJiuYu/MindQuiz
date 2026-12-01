@@ -10,6 +10,9 @@ const marker = '<meta name="mindquiz-product-candidate" content="isolated-guest-
 const researchMarker = '<meta name="mindquiz-product-research" content="big-five-v1">';
 const researchPage = '/candidate/research/big-five/';
 const researchStyles = '/css/product-scale.css';
+const logicMarker = '<meta name="mindquiz-product-research" content="logic-challenge-v1">';
+const logicPage = '/candidate/research/logic-challenge/';
+const logicStyles = '/css/product-logic.css';
 const contentSecurityPolicy = [
   "default-src 'self'",
   "script-src 'self'",
@@ -67,6 +70,12 @@ const researchFiles = new Set([
   researchStyles,
   '/assets/p03-r02/big-five.webp',
 ]);
+const logicFiles = new Set([
+  '/js/productLogic.js',
+  '/js/productCorrectness.js',
+  '/js/productLogicView.js',
+  logicStyles,
+]);
 
 async function readPublicFile(root, relativePath, encoding) {
   const file = resolve(root, relativePath);
@@ -75,12 +84,12 @@ async function readPublicFile(root, relativePath, encoding) {
   return readFile(file, encoding);
 }
 
-function candidateDocument(index, research) {
+function candidateDocument(index, featureMarker, featureStyles) {
   const localApiScript = /<!-- API 基础地址[^\n]*-->\s*<script>[\s\S]*?<\/script>/;
   const legacyCdn = /[ \t]*<(?:link|script)\b[^>]*(?:https:\/\/cdnjs\.cloudflare\.com|https:\/\/cdn\.tailwindcss\.com)[^>]*>(?:<\/script>)?\r?\n?/g;
   const paidOriginLinks = /<link\b[^>]*rel="canonical"[^>]*>\s*|<meta\b[^>]*property="og:url"[^>]*>\s*/g;
-  const extraMarker = research ? `\n  ${researchMarker}` : '';
-  const extraStyles = research ? `  <link rel="stylesheet" href="${researchStyles}">\n` : '';
+  const extraMarker = featureMarker ? `\n  ${featureMarker}` : '';
+  const extraStyles = featureStyles ? `  <link rel="stylesheet" href="${featureStyles}">\n` : '';
   return index
     .replace(localApiScript, '')
     .replace(legacyCdn, '')
@@ -104,7 +113,7 @@ function reply(response, status, type, body, method) {
   response.end(method === 'HEAD' ? undefined : body);
 }
 
-export async function startProductCandidate({ port = 0, root = productRoot, enableResearch = false } = {}) {
+export async function startProductCandidate({ port = 0, root = productRoot, enableResearch = false, enableLogic = false } = {}) {
   if (process.env.NODE_ENV === 'production') {
     throw new Error('The product candidate runner is only for local development');
   }
@@ -113,6 +122,9 @@ export async function startProductCandidate({ port = 0, root = productRoot, enab
   }
   if (typeof enableResearch !== 'boolean') {
     throw new TypeError('Candidate research flag must be boolean');
+  }
+  if (typeof enableLogic !== 'boolean') {
+    throw new TypeError('Candidate logic flag must be boolean');
   }
   const staticRoot = await realpath(root);
   const serve = async (request, response) => {
@@ -136,12 +148,16 @@ export async function startProductCandidate({ port = 0, root = productRoot, enab
     if (pathname === '/api/health') return json(200, { ok: true, mode: 'isolated-guest-fixture' });
     if (pathname === '/api/user/me') return json(200, { code: 0, data: null });
     const research = enableResearch && pathname === researchPage;
-    if (research || candidatePage.test(pathname)) {
+    const logic = enableLogic && pathname === logicPage;
+    if (research || logic || candidatePage.test(pathname)) {
       const index = await readPublicFile(staticRoot, 'index.html', 'utf8');
       if (index === null) return plain(404, 'Not found');
-      return send(200, 'text/html; charset=utf-8', candidateDocument(index, research));
+      const featureMarker = research ? researchMarker : logic ? logicMarker : '';
+      const featureStyles = research ? researchStyles : logic ? logicStyles : '';
+      return send(200, 'text/html; charset=utf-8', candidateDocument(index, featureMarker, featureStyles));
     }
-    if (!publicFiles.has(pathname) && !(enableResearch && researchFiles.has(pathname))) return plain(404, 'Not found');
+    if (!publicFiles.has(pathname) && !(enableResearch && researchFiles.has(pathname)) &&
+        !(enableLogic && logicFiles.has(pathname))) return plain(404, 'Not found');
     const body = await readPublicFile(staticRoot, '.' + pathname);
     if (body === null) return plain(404, 'Not found');
     return send(200, publicTypes.get(extname(pathname)), body);
@@ -159,21 +175,24 @@ export async function startProductCandidate({ port = 0, root = productRoot, enab
     origin,
     url: origin + '/candidate/',
     researchUrl: enableResearch ? origin + researchPage : null,
+    logicUrl: enableLogic ? origin + logicPage : null,
     close: () => new Promise((done, failed) => server.close(error => error ? failed(error) : done())),
   };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const args = process.argv.slice(2);
-  const enableResearch = args.at(-1) === '--research';
-  if (enableResearch) args.pop();
-  const [port = '0', ...extraArguments] = args;
-  if (extraArguments.length || !/^\d+$/.test(port)) {
-    throw new Error('Usage: node scripts/serve-product-candidate.mjs [port] [--research]');
+  const [port = '0', ...flags] = args[0]?.startsWith('--') ? ['0', ...args] : args;
+  if (!/^\d+$/.test(port) || flags.some(flag => flag !== '--research' && flag !== '--logic') ||
+      new Set(flags).size !== flags.length) {
+    throw new Error('Usage: node scripts/serve-product-candidate.mjs [port] [--research] [--logic]');
   }
-  const site = await startProductCandidate({ port: Number(port), enableResearch });
+  const site = await startProductCandidate({
+    port: Number(port), enableResearch: flags.includes('--research'), enableLogic: flags.includes('--logic'),
+  });
   console.log(`MindQuiz candidate · ${site.url} · isolated guest fixture`);
   if (site.researchUrl) console.log(`MindQuiz Big Five research candidate · ${site.researchUrl}`);
+  if (site.logicUrl) console.log(`MindQuiz logic challenge research candidate · ${site.logicUrl}`);
   const stop = () => site.close().catch(() => { process.exitCode = 1; });
   process.once('SIGINT', stop);
   process.once('SIGTERM', stop);

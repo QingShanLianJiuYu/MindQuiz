@@ -1,0 +1,216 @@
+/* The logic challenge borrows the brand paper and uses one ink for its puzzle diagrams. */
+#modal-content[data-logic-research] {
+  --mq-accent: #51476c;
+  --mq-wash: #ece5ed;
+  --mq-logic-rule: #bdafc0;
+}
+
+#modal-content[data-logic-research] .mq-logic-stage { max-width: 60rem; }
+#modal-content[data-logic-research] .mq-logic-stage h2 {
+  margin-block: 3px 9px;
+  font-size: clamp(1.75rem, 4.2vw, 3.4rem);
+  text-wrap: pretty;
+}
+
+#modal-content[data-logic-research] .mq-logic-intro,
+#modal-content[data-logic-research] .mq-logic-result-head { border-block-end: 1px solid var(--mq-line); padding-block-end: 20px; }
+#modal-content[data-logic-research] .mq-logic-intro .mq-lead,
+#modal-content[data-logic-research] .mq-logic-result-head .mq-lead { max-width: 43em; }
+#modal-content[data-logic-research] .mq-logic-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 20px;
+  margin-block-start: 14px;
+  padding: 0;
+  list-style: none;
+  color: var(--mq-ink);
+  font-weight: 650;
+}
+
+#modal-content[data-logic-research] .mq-logic-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px clamp(20px, 5vw, 58px);
+  margin-block-start: 20px;
+}
+
+#modal-content[data-logic-research] .mq-logic-intro-grid > :last-child {
+  border-inline-start: 2px solid var(--mq-logic-rule);
+  padding-inline-start: 14px;
+}
+
+#modal-content[data-logic-research] .mq-logic-intro-grid p,
+#modal-content[data-logic-research] .mq-logic-review > p { margin-block-start: 5px; }
+#modal-content[data-logic-research] .mq-logic-intro-grid h3:not(:first-child) { margin-block-start: 13px; }
+
+#modal-content[data-logic-research] .mq-question-body h2 {
+  max-width: 38em;
+  font-family: inherit;
+  font-size: clamp(1.14rem, 2.5vw, 1.8rem);
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+#modal-content[data-logic-research] .mq-logic-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  color: var(--mq-accent);
+}
+
+#modal-content[data-logic-research] .mq-logic-cell { fill: var(--mq-surface); stroke: var(--mq-logic-rule); }
+#modal-content[data-logic-research] .mq-logic-symbol { stroke-width: 2.5; }
+#modal-content[data-logic-research] .mq-logic-question-mark { font-family: inherit; }
+#modal-content[data-logic-research] .mq-logic-figure { margin-block: 0 7px; }
+#modal-content[data-logic-research] .mq-logic-description summary,
+#modal-content[data-logic-research] .mq-logic-report-footer summary {
+  min-height: 44px;
+  max-width: max-content;
+  padding-block: 8px;
+  color: var(--mq-accent);
+  font-weight: 650;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+#modal-content[data-logic-research] .mq-logic-description p {
+  max-width: 48em;
+  margin-block: 0 10px;
+  padding-inline-start: 9px;
+  border-inline-start: 2px solid var(--mq-logic-rule);
+  font-size: .9rem;
+}
+
+#modal-content[data-logic-research] .mq-logic-visual-compact {
+  display: inline-block;
+  max-width: min(100%, 8rem);
+  margin-inline-end: 7px;
+  vertical-align: middle;
+}
+
+#modal-content[data-logic-research] .mq-logic-visual-compact .mq-logic-svg { max-height: 2.55rem; width: auto; }
+#modal-content[data-logic-research] .mq-logic-option-content {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+#modal-content[data-logic-research] .mq-logic-option-content .mq-logic-visual-compact {
+  flex: none;
+  margin-inline-end: 0;
+}
+
+#modal-content[data-logic-research] .mq-logic-result-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px 24px;
+}
+
+#modal-content[data-logic-research] .mq-logic-raw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(19px, 3vw, 35px);
+  border-inline-start: 2px solid var(--mq-logic-rule);
+  padding-inline-start: 14px;
+}
+
+#modal-content[data-logic-research] .mq-logic-raw dt { font-size: .85rem; color: var(--mq-muted); }
+#modal-content[data-logic-research] .mq-logic-raw dd { font-variant-numeric: tabular-nums; }
+#modal-content[data-logic-research] .mq-logic-raw dd strong { font-size: clamp(1.46rem, 3vw, 2.15rem); line-height: 1.2; color: var(--mq-ink); }
+
+#modal-content[data-logic-research] :is(.mq-logic-categories, .mq-logic-review, .mq-logic-practice, .mq-logic-report-footer) {
+  margin-block-start: clamp(22px, 4vw, 42px);
+}
+
+#modal-content[data-logic-research] .mq-logic-categories ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 6px 15px;
+  margin-block-start: 7px;
+  padding: 0;
+  list-style: none;
+}
+
+#modal-content[data-logic-research] .mq-logic-categories li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 12px;
+  padding: 7px 0;
+  border-block-start: 1px solid var(--mq-line);
+}
+
+#modal-content[data-logic-research] .mq-logic-categories strong { color: var(--mq-ink); font-variant-numeric: tabular-nums; }
+#modal-content[data-logic-research] .mq-logic-review-list { margin-block-start: 11px; border-block-end: 1px solid var(--mq-line); }
+#modal-content[data-logic-research] .mq-logic-review-item { border-block-start: 1px solid var(--mq-line); }
+#modal-content[data-logic-research] .mq-logic-review-item > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 8px;
+  align-items: center;
+  gap: 10px;
+  min-height: 49px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+#modal-content[data-logic-research] .mq-logic-review-item > summary::-webkit-details-marker { display: none; }
+#modal-content[data-logic-research] .mq-logic-review-item[open] > summary { background: var(--mq-wash); }
+#modal-content[data-logic-research] .mq-logic-review-title { font-weight: 680; }
+#modal-content[data-logic-research] .mq-logic-review-title small { margin-inline-start: 6px; font-weight: 540; }
+#modal-content[data-logic-research] .mq-logic-review-status { color: var(--mq-accent); font-size: .85rem; font-weight: 650; }
+#modal-content[data-logic-research] .mq-logic-chevron {
+  width: 6px;
+  height: 6px;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+#modal-content[data-logic-research] .mq-logic-review-item[open] .mq-logic-chevron { transform: rotate(225deg); }
+#modal-content[data-logic-research] .mq-logic-review-body { padding: clamp(12px, 3vw, 24px); background: var(--mq-surface); }
+#modal-content[data-logic-research] .mq-logic-question-text { margin-block-end: 10px; color: var(--mq-ink); font-weight: 640; }
+#modal-content[data-logic-research] .mq-logic-answer-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+  margin-block: 12px;
+}
+
+#modal-content[data-logic-research] .mq-logic-answer-pair > div { border-inline-start: 2px solid var(--mq-logic-rule); padding-inline-start: 10px; }
+#modal-content[data-logic-research] .mq-logic-answer-pair dt { color: var(--mq-muted); font-size: .86rem; }
+#modal-content[data-logic-research] .mq-logic-answer-pair dd { color: var(--mq-ink); font-weight: 640; }
+#modal-content[data-logic-research] .mq-logic-review-body h4 { margin-block: 12px 3px; }
+#modal-content[data-logic-research] .mq-logic-distractors { list-style: disc; padding-inline-start: 1.2em; }
+#modal-content[data-logic-research] .mq-logic-distractors li + li { margin-block-start: 5px; }
+#modal-content[data-logic-research] .mq-logic-distractors strong { color: var(--mq-ink); }
+
+#modal-content[data-logic-research] .mq-logic-practice ul {
+  list-style: none;
+  margin-block-start: 7px;
+  padding: 0;
+}
+
+#modal-content[data-logic-research] .mq-logic-practice li { padding: 8px 0; border-block-start: 1px solid var(--mq-line); }
+#modal-content[data-logic-research] .mq-logic-practice strong { color: var(--mq-ink); }
+#modal-content[data-logic-research] .mq-logic-report-footer { border-block-start: 1px solid var(--mq-line); padding-block-start: 12px; }
+#modal-content[data-logic-research] .mq-logic-report-footer dl > div { display: flex; flex-wrap: wrap; gap: 0 10px; }
+
+@media (max-width: 680px) {
+  #modal-content[data-logic-research] :is(.mq-logic-intro-grid, .mq-logic-result-head) { grid-template-columns: minmax(0, 1fr); }
+  #modal-content[data-logic-research] .mq-logic-answer-pair { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+
+@media (max-width: 550px) and (max-height: 660px) {
+  #modal-content[data-logic-research] .mq-question-grid { padding-block-start: 17px; gap: 12px; }
+  #modal-content[data-logic-research] .mq-progress { padding-block: 8px; }
+  #modal-content[data-logic-research] .mq-question-body { padding-block-start: 9px; }
+  #modal-content[data-logic-research] .mq-question-body .mq-hint { margin-block: 5px 9px; }
+  #modal-content[data-logic-research] .mq-options { gap: 6px; }
+  #modal-content[data-logic-research] .mq-option { min-height: 48px; padding-block: 6px; }
+  #modal-content[data-logic-research] .mq-quiz-actions { margin-block-start: 10px; }
+}

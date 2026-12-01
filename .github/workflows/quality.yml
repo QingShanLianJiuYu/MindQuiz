@@ -30,6 +30,10 @@ jobs:
         run: node --experimental-default-type=module --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs
       - name: Research scale scoring and key contracts
         run: node --experimental-default-type=module --test tests/ci/product-scale.test.mjs
+      - name: Research logic scoring and independent answer key
+        run: node --experimental-default-type=module --test tests/ci/product-correctness.test.mjs
+      - name: Verify the public static staging boundary
+        run: node --test tests/ci/public-files.test.mjs
 
   api:
     name: Isolated SQLite API smoke
@@ -104,7 +108,7 @@ jobs:
         run: node --experimental-default-type=module tests/ci/account-browser.mjs
 
   research-browser:
-    name: Opted-in research scale browser
+    name: Opted-in research browser
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -114,10 +118,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Test the research scale and memory-only session
+      - name: Install pinned research browser dependency
         run: |
           export QA_BROWSER_DIR="$RUNNER_TEMP/mindquiz-research-browser"
           mkdir -p "$QA_BROWSER_DIR"
           npm install --prefix "$QA_BROWSER_DIR" --no-audit --no-fund --no-package-lock playwright@1.56.1
           "$QA_BROWSER_DIR/node_modules/.bin/playwright" install --with-deps chromium
-          node --experimental-default-type=module tests/ci/product-scale-browser.mjs
+          echo "QA_BROWSER_DIR=$QA_BROWSER_DIR" >> "$GITHUB_ENV"
+      - name: Test the research scale and memory-only session
+        run: node --experimental-default-type=module tests/ci/product-scale-browser.mjs
+      - name: Test the interactive logic challenge and report
+        run: node --experimental-default-type=module tests/ci/product-logic-browser.mjs

@@ -126,11 +126,12 @@ export function renderCandidateIntro(test, container, { canResume = false, notic
 }
 
 export function renderCandidateQuestion(test, index, selectedOption, container, {
-  answeredCount = 0, error = '', draftEnabled = false, showDraftControl = false, notice: message = ''
+  answeredCount = 0, error = '', draftEnabled = false, showDraftControl = false, notice: message = '', renderVisual,
 } = {}) {
   const question = test.questions[index];
   const total = test.questions.length;
   const label = index + 1 === total ? '查看结果' : '下一题';
+  const visual = question.visual && renderVisual ? renderVisual(question.visual) : '';
   useTopic(container, test.id);
   container.innerHTML = `${stageBar('close-modal', '退出答题')}
   <div class="mq-shell mq-stage mq-question-grid">
@@ -142,11 +143,16 @@ export function renderCandidateQuestion(test, index, selectedOption, container, 
     </aside>
     <div class="mq-question-body">
       <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${text(question.question)}</h2>
-      <p id="candidate-question-hint" class="mq-hint">${text(test.responsePrompt ?? '选中一项后继续。你可以返回修改。')}</p>
+      <p id="candidate-question-hint" class="mq-hint">${text(test.responsePrompt ?? '选中一项后继续。你可以返回修改。')}</p>${visual ? `\n      ${visual}` : ''}
       <div class="mq-options" role="group" aria-labelledby="test-modal-title" aria-describedby="candidate-question-hint">
-        ${question.options.map((option, optionIndex) => `<button type="button" class="option-btn mq-option${selectedOption === optionIndex ? ' selected' : ''}" data-action="select-option" data-option-index="${optionIndex}" data-option-id="${text(option.id)}" aria-pressed="${selectedOption === optionIndex}">
-          <span class="mq-option-marker" aria-hidden="true"></span><span>${text(option.text)}</span>
-        </button>`).join('')}
+        ${question.options.map((option, optionIndex) => {
+          const choiceVisual = option.visual && renderVisual ? renderVisual(option.visual, { compact: true }) : '';
+          const choiceText = `<span>${text(option.text)}</span>`;
+          const choiceContent = choiceVisual ? `<span class="mq-logic-option-content">${choiceVisual}${choiceText}</span>` : choiceText;
+          return `<button type="button" class="option-btn mq-option${selectedOption === optionIndex ? ' selected' : ''}${choiceVisual ? ' mq-logic-option--visual' : ''}" data-action="select-option" data-option-index="${optionIndex}" data-option-id="${text(option.id)}" aria-pressed="${selectedOption === optionIndex}">
+          <span class="mq-option-marker" aria-hidden="true"></span>${choiceContent}
+        </button>`;
+        }).join('')}
       </div>
       <p id="candidate-question-error" class="mq-error" role="alert"${error ? '' : ' hidden'}>${text(error)}</p>
       <div class="mq-actions mq-quiz-actions">

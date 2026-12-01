@@ -144,13 +144,17 @@ import { pointsApi, createOperationKey, retryNetwork } from './api.js';
 // ===== 全局状态 =====
 const engine = new TestEngine();
 const candidateIntroPath = '/candidate/tests/';
-const candidateResearchPath = '/candidate/research/big-five/';
+const scaleResearchPath = '/candidate/research/big-five/';
+const logicResearchPath = '/candidate/research/logic-challenge/';
 const candidateHost = location.hostname === '127.0.0.1' &&
   document.querySelector('meta[name="mindquiz-product-candidate"]')?.content === 'isolated-guest-v1';
-const researchRequested = candidateHost && location.pathname === candidateResearchPath &&
-  document.querySelector('meta[name="mindquiz-product-research"]')?.content === 'big-five-v1';
+const researchMarker = document.querySelector('meta[name="mindquiz-product-research"]')?.content;
+const researchPath = candidateHost && (
+  (location.pathname === scaleResearchPath && researchMarker === 'big-five-v1') ||
+  (location.pathname === logicResearchPath && researchMarker === 'logic-challenge-v1')
+) ? location.pathname : null;
 const candidateRequested = candidateHost &&
-  (location.pathname === '/candidate/' || location.pathname.startsWith(candidateIntroPath) || researchRequested);
+  (location.pathname === '/candidate/' || location.pathname.startsWith(candidateIntroPath) || researchPath !== null);
 let product;
 let historyNotice = '';
 let currentCategory = 'all';
@@ -278,7 +282,7 @@ function closeModal(force = false, returnToCatalog = true) {
   if (clearingResearch) {
     document.querySelector('.confirm-dialog')?.remove();
     modalContent.replaceChildren();
-    modalContent.removeAttribute('data-scale-research');
+    modalContent.removeAttribute(product.research.attribute);
   }
   resetCombo();
   testModal.classList.remove('modal-active', 'modal-enter');
@@ -342,8 +346,9 @@ function showConfirmDialog() {
  * 根据测试ID查找测试数据
  */
 function findTestById(testId) {
-  if (product?.research && location.pathname === candidateResearchPath && testId === product.research.test.id) {
-    return product.research.test;
+  const research = product?.research;
+  if (research && location.pathname === research.path && testId === research.test.id) {
+    return research.test;
   }
   return product ? product.content.getCandidateTest(testId)
     : allTests.find(test => test.id === testId);
@@ -359,10 +364,11 @@ function openTestIntro(testId, updateRoute = true) {
   cancelAttempt();
   currentTestData = test;
   if (product) {
-    const research = isResearchTest(test);
-    modalContent.toggleAttribute('data-scale-research', research);
-    if (research) {
-      product.research.view.renderScaleIntro(test, modalContent, { stageBar: product.view.stageBar });
+    const research = product.research;
+    const openingResearch = isResearchTest(test);
+    if (research) modalContent.toggleAttribute(research.attribute, openingResearch);
+    if (openingResearch) {
+      research.renderIntro(test, modalContent, { stageBar: product.view.stageBar });
     } else {
       const { draft, notice } = product.storage.readCandidateDraft(test);
       product.view.renderCandidateIntro(test, modalContent, { canResume: Boolean(draft), notice });
@@ -412,12 +418,14 @@ function showCurrentQuestion(message = '') {
   attempt.questionView++;
   const selected = engine.getSelectedOption(engine.currentIndex);
   if (product) {
+    const research = isResearchTest(attempt.test) ? product.research : null;
     product.view.renderCandidateQuestion(currentTestData, engine.currentIndex, selected, modalContent, {
       answeredCount: engine.answers.length,
       error: message,
       draftEnabled: attempt.draftEnabled,
-      showDraftControl: !isResearchTest(attempt.test),
+      showDraftControl: !research,
       notice: attempt.draftNotice,
+      renderVisual: research?.renderVisual,
     });
   } else {
     renderQuestion(currentTestData, engine.currentIndex, selected, modalContent);
@@ -576,7 +584,7 @@ async function showResult() {
   if (research) {
     attempt.phase = 'complete';
     engine.reset();
-    product.research.view.renderScaleReport(attempt.test, result, modalContent, { stageBar: product.view.stageBar });
+    product.research.renderReport(attempt.test, result, modalContent, { stageBar: product.view.stageBar });
     focusModalHeading();
     return;
   }
@@ -606,7 +614,7 @@ function scoreResearchAttempt(test) {
     questionId: test.questions[questionIndex].id,
     optionId: test.questions[questionIndex].options[optionIndex].id,
   }));
-  return product.research.scoreScale(test, responses);
+  return product.research.score(test, responses);
 }
 
 async function finishResult(attempt, result) {
@@ -974,6 +982,8 @@ if (modalContent) {
   modalContent.addEventListener('click', (e) => {
     const target = e.target.closest('[data-action]');
     if (!target || !modalContent.contains(target)) return;
+    // The second tap can land on an entirely different control after a logic stage redraws.
+    if (e.detail > 1 && isResearchTest(currentTestData) && product.research.path === logicResearchPath) return;
 
     const action = target.dataset.action;
     if (product && action.startsWith('candidate-') && action !== 'candidate-draft') {
@@ -1331,13 +1341,14 @@ function initBackToTop() {
 // ===== 键盘快捷键 =====
 function initKeyboardShortcuts() {
   const keys = ['1', '2', '3', '4'];
-  const scaleKeys = [...keys, '5'];
+  const researchKeys = [...keys, '5'];
   document.addEventListener('keydown', (event) => {
     if (testModal.classList.contains('hidden') || testModal.classList.contains('modal-leave')) return;
     const dialog = document.querySelector('.points-confirm-modal, .points-insufficient-modal, .paywall-modal, .confirm-dialog');
     if (event.key === 'Tab' && (!dialog || dialog.classList.contains('confirm-dialog'))) {
       const scope = dialog ?? modalContent;
-      const focusable = [...scope.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled)')]
+      const controls = 'button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled)';
+      const focusable = [...scope.querySelectorAll(scope.hasAttribute('data-logic-research') ? controls + ',details > summary' : controls)]
         .filter(element => element.getClientRects().length);
       const first = focusable[0];
       const last = focusable.at(-1);
@@ -1359,7 +1370,9 @@ function initKeyboardShortcuts() {
       return;
     }
     if (!isCurrentAttempt(currentAttempt) || currentAttempt.phase !== 'answering') return;
-    const optionKeys = isResearchTest(currentAttempt.test) ? scaleKeys : keys;
+    const optionKeys = isResearchTest(currentAttempt.test)
+      ? researchKeys.slice(0, currentAttempt.test.questions[engine.currentIndex].options.length)
+      : keys;
     if (event.repeat && (event.key === 'Enter' || event.key === ' ' || optionKeys.includes(event.key) ||
         event.key === 'Backspace' || event.key === 'ArrowLeft')) {
       event.preventDefault();
@@ -1380,10 +1393,10 @@ function init() {
   if (product) {
     product.view.activateCandidateView();
     refreshCards();
-    if (!researchRequested) refreshHistory();
+    if (!researchPath) refreshHistory();
     initKeyboardShortcuts();
     const followRoute = () => {
-      if (product.research && location.pathname === candidateResearchPath) {
+      if (product.research && location.pathname === product.research.path) {
         openTestIntro(product.research.test.id, false);
         return;
       }
@@ -1406,7 +1419,7 @@ function init() {
         closeModal(true, false);
       });
       window.addEventListener('pageshow', event => {
-        if (event.persisted && location.pathname === candidateResearchPath) followRoute();
+        if (event.persisted && location.pathname === product.research.path) followRoute();
       });
     }
     followRoute();
@@ -1494,13 +1507,32 @@ function init() {
   initKeyboardShortcuts();
 }
 
+function loadCandidateResearch() {
+  if (researchPath === scaleResearchPath) {
+    return Promise.all([
+      import('./productBigFive.js'), import('./productScale.js'), import('./productScaleView.js'),
+    ]).then(([{ bigFiveTest }, { scoreScale }, { renderScaleIntro, renderScaleReport }]) => ({
+      path: scaleResearchPath, attribute: 'data-scale-research', test: bigFiveTest,
+      score: scoreScale, renderIntro: renderScaleIntro, renderReport: renderScaleReport,
+    }));
+  }
+  if (researchPath === logicResearchPath) {
+    return Promise.all([
+      import('./productLogic.js'), import('./productCorrectness.js'), import('./productLogicView.js'),
+    ]).then(([{ logicTest }, { scoreCorrectness }, { renderLogicIntro, renderLogicReport, renderLogicVisual }]) => ({
+      path: logicResearchPath, attribute: 'data-logic-research', test: logicTest,
+      score: scoreCorrectness, renderIntro: renderLogicIntro, renderReport: renderLogicReport,
+      renderVisual: renderLogicVisual,
+    }));
+  }
+  return null;
+}
+
 if (candidateRequested) {
   Promise.all([
     import('./productContent.js'), import('./productView.js'),
     import('./productShare.js'), import('./productStorage.js'),
-    researchRequested ? Promise.all([
-      import('./productBigFive.js'), import('./productScale.js'), import('./productScaleView.js'),
-    ]).then(([{ bigFiveTest }, { scoreScale }, view]) => ({ test: bigFiveTest, scoreScale, view })) : null,
+    loadCandidateResearch(),
   ]).then(([content, view, share, storage, research]) => {
     product = { content, view, share, storage, research };
     init();
