@@ -1,0 +1,248 @@
+{
+  "functional_commit": "b6bb64e7fa42d4e4448b6a67d81d30169d97cc93",
+  "verified_utc": "2026-12-01T18:27:28.582479+00:00",
+  "started_utc": "2026-12-01T18:16:26.146989+00:00",
+  "finished_utc": "2026-12-01T18:27:11.639183+00:00",
+  "raw_suite_logs": {
+    "install": {
+      "path": "install.log",
+      "bytes": 707,
+      "sha256": "0bc2a165ec678abf160a46b4b8991b30922c334a0b53278848bf0072659d2486"
+    },
+    "syntax": {
+      "path": "syntax.log",
+      "bytes": 7876,
+      "sha256": "fadfb40b2bced4e2eb859afd95352e9c1f928ca53340a177d0498a12ff07d726"
+    },
+    "units": {
+      "path": "units.log",
+      "bytes": 44607,
+      "sha256": "8f1886ad5124596dd44f1cb9669c47aedca13e4e0ace8fbd3d36e6799501434e"
+    },
+    "prisma": {
+      "path": "prisma.log",
+      "bytes": 507,
+      "sha256": "ae155e10c9eb1a0be80062ba31113a3ece6d6f7d6d1862b6cc8b5a540a1ce119"
+    },
+    "public-files": {
+      "path": "public-files.log",
+      "bytes": 1259,
+      "sha256": "7cb0272e4cd6c39ae73bb65f1b3592fd204cddc9767e2669ae392a2fa4483a72"
+    },
+    "content-registry": {
+      "path": "content-registry.json",
+      "bytes": 64846,
+      "sha256": "07b50e4b97e4000f2f5dce3686ed98d183d3b52866f223ab8707cc97873ee4ed"
+    },
+    "focus-browser": {
+      "path": "focus-browser.jsonl",
+      "bytes": 572,
+      "sha256": "bdcf2a63039b79c0040f1a58f9804aa0c16dece70142600d0bfe0b1993f733db"
+    },
+    "backend": {
+      "path": "backend.log",
+      "bytes": 6174,
+      "sha256": "5af4ff6761e209ad22e9f7cbfa06256c41fa43e9d78189dfb5f997d54105d301"
+    },
+    "bootstrap-browser": {
+      "path": "bootstrap-browser.jsonl",
+      "bytes": 587,
+      "sha256": "4f88abb1f51dac3289300e4dbdd582aa35f0d0e298150290dd15c466f2620eb4"
+    },
+    "decision-browser": {
+      "path": "decision-browser.jsonl",
+      "bytes": 1299,
+      "sha256": "60dae1ba321bb13313ed7c6071a08071881fcd8778910d4bb3f6481bcf5d4c56"
+    },
+    "pair-browser": {
+      "path": "pair-browser.jsonl",
+      "bytes": 1511,
+      "sha256": "55493c0338cc89d6b33ecd61c1eb696d3f22a043891546a8b8e1a61227fb119b"
+    },
+    "account": {
+      "path": "account.log",
+      "bytes": 287,
+      "sha256": "adf755e6050ecf69ed22634c1dedcf0f9d45c31242035834f97cfd44596c4052"
+    },
+    "interest-browser": {
+      "path": "interest-browser.jsonl",
+      "bytes": 1064,
+      "sha256": "7422adf1dde377e278df68b4b54c8b2d7289b9f16d5a9c7337dea12da5208ea7"
+    },
+    "memory-browser": {
+      "path": "memory-browser.jsonl",
+      "bytes": 1338,
+      "sha256": "8949309502de1ccb66f9eb9851a5a9db022271c3c9e36f63405d2f245e523a39"
+    },
+    "logic-browser": {
+      "path": "logic-browser.jsonl",
+      "bytes": 2274,
+      "sha256": "b86b67cbffd71f738b0225d807b51d57f7f8f14e19d02fbd23ab6d0378723d7f"
+    },
+    "guest": {
+      "path": "guest.log",
+      "bytes": 1581,
+      "sha256": "deee202aeb3ce1be13f2915871a6b428e71b2073a722a8249185384aee760158"
+    },
+    "product": {
+      "path": "product.jsonl",
+      "bytes": 17960,
+      "sha256": "7ad573681bfc017faf5dca18874e501b985c4b36f301b9a7c337fc7b4a66f1f3"
+    },
+    "reliability": {
+      "path": "reliability.jsonl",
+      "bytes": 1987,
+      "sha256": "2e3d8b858918536542c481a4d305df56de29ba46ad7c2a2f4e9dbd9eb573d06b"
+    },
+    "admin": {
+      "path": "admin.log",
+      "bytes": 264,
+      "sha256": "8bc60bb7d485b1d3a257a1504746d2292c5cc031da92720618143efdcc60933b"
+    },
+    "catalog": {
+      "path": "catalog.jsonl",
+      "bytes": 17077,
+      "sha256": "be4bce246280151dc6cb017198fd53008d1c69e914b682b0fc5c9beae5653ada"
+    },
+    "scale-browser": {
+      "path": "scale-browser.jsonl",
+      "bytes": 2970,
+      "sha256": "aa4341d388517fe28a888a23ba965fcd66e5ea1324b379b8f4c3413fdf36914f"
+    }
+  },
+  "raw_process_exits": {
+    "path": "exits.jsonl",
+    "bytes": 8649,
+    "sha256": "a2e0aebb35c47e1f5a15be73939095cfd3e0ad2ff8b34397e6c6cb043c348148"
+  },
+  "actual_counts": {
+    "units": {
+      "tests": 217,
+      "pass": 217,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "backend": {
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "guest": {
+      "paths": 30,
+      "unique_ids": 30,
+      "desktop": 15,
+      "mobile": 15
+    },
+    "reliability": {
+      "rows": 11,
+      "pass": 11
+    },
+    "product": {
+      "rows": 63,
+      "pass": 63,
+      "actual_png_downloads": 38
+    },
+    "catalog": {
+      "rows": 55,
+      "pass": 55
+    },
+    "scale-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "logic-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "memory-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "interest-browser": {
+      "rows": 6,
+      "pass": 6
+    },
+    "pair-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "decision-browser": {
+      "rows": 6,
+      "pass": 6
+    },
+    "bootstrap-browser": {
+      "rows": 5,
+      "pass": 5
+    },
+    "focus-browser": {
+      "rows": 4,
+      "pass": 4
+    },
+    "public-files": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "content-registry": {
+      "entries": 41,
+      "legacy": 30,
+      "catalog": 5,
+      "research": 6
+    },
+    "account": {
+      "pass": 1
+    },
+    "admin": {
+      "pass": 1
+    }
+  },
+  "png_byte_parity": {
+    "baseline": "fc8a0c77bcac479fbb460986348a371664ec676a",
+    "count": 38,
+    "sha256s_by_name": {
+      "communication-style-desktop-card.png": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+      "communication-style-narrow-card.png": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+      "communication-style-phone-card.png": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+      "communication-style-short-card.png": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+      "communication-style-tablet-card.png": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+      "ei-person-desktop-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "ei-person-narrow-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "ei-person-near-two-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "ei-person-phone-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "ei-person-short-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "ei-person-tablet-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "happiness-source-desktop-card.png": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+      "happiness-source-narrow-card.png": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+      "happiness-source-phone-card.png": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+      "happiness-source-short-card.png": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+      "happiness-source-tablet-card.png": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+      "meeting-role-desktop-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "meeting-role-narrow-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "meeting-role-phone-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "meeting-role-short-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "meeting-role-tablet-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "meeting-role-three-near-directions-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "spirit-animal-desktop-card.png": "ae8d55ab5de599be494744cb394ec9664e4baa356d5191b2cd236707b7991058",
+      "spirit-animal-narrow-card.png": "fc400a97e35d5c20c8420c5d25139bc52be8f1da940b6701a46951208b76db2a",
+      "spirit-animal-phone-card.png": "244af495e9a872f73403b0326a8b82ff5561eb773214b0780cfe8410e7061de8",
+      "spirit-animal-role-butterfly-card.png": "f799a621a35fab86977fdc6cef121f4d1f9a1172aea92707d1e2e147172d93a9",
+      "spirit-animal-role-deer-card.png": "ab78c175f59633db10c8d755d85f6898ab173a5b5df9f0de55358ed1e59beea1",
+      "spirit-animal-role-dolphin-card.png": "e9ac8147a2bfdb863d6d0da4cafbacd9128a71330633a3669940a4047fa57a70",
+      "spirit-animal-role-eagle-card.png": "03f6bf781360544bd4b83a44ac4b3e4441797f069b0a488cc32234ff1bcc222f",
+      "spirit-animal-role-fox-card.png": "9e1bcea5bc5bd21ff99a70cc851fb6a21c1b70108608d72dcc5643f9213dfb97",
+      "spirit-animal-role-fox-invite-card.png": "87e0ca8280b56d62f33d325c8ecdd179c94cf10e46651c687b306773dea1684d",
+      "spirit-animal-role-leopard-card.png": "49ad471bde6b95f23b6be2344f8c998b0ce6f5115300983c1bbebb68f60ecd97",
+      "spirit-animal-role-snake-card.png": "48759eea862dce79d3d901b3785c5e848340765950851884b4db4e898812f23b",
+      "spirit-animal-role-turtle-card.png": "c15617a6662659d86d9b8a3fbc1868a6a616f4bde4e26e42139b9aefcc0ec2cf",
+      "spirit-animal-role-wolf-card.png": "a0d77c1ac50b4620c35d4a1a03aae56f8d2ce35203c07c6010f7d58a39f34636",
+      "spirit-animal-short-card.png": "244af495e9a872f73403b0326a8b82ff5561eb773214b0780cfe8410e7061de8",
+      "spirit-animal-tablet-card.png": "b0e1bdc756383bfb616fd57570eb3e8ebb49fd48a66f0775043e16959f4bc7e2",
+      "spirit-animal-wolf-failed-art-card.png": "fd6a8056c5696e58f77506ea3780e3766c38dc86517084c63c5e995e2cc63d1f"
+    }
+  }
+}

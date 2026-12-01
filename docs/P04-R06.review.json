@@ -1,0 +1,35 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "project": "MindQuiz",
+  "reviewed_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "console": {
+    "state": "repository_record_only",
+    "synchronized": false
+  },
+  "run_id": "P04-R06-2026-12-02",
+  "title": "键盘焦点与 WebKit 代表流程",
+  "status": "engineering_candidate_verified",
+  "source": {
+    "tested_functional": "fc8a0c77bcac479fbb460986348a371664ec676a",
+    "pair_followup": "602489d15127e38ce00400e3b47afb3d0daef26b"
+  },
+  "tests": {
+    "exact_processes": 21,
+    "chromium_focus": 4,
+    "webkit_representative": 16,
+    "webkit_focus": 6,
+    "webkit_pair_edges": 8
+  },
+  "evidence": [
+    "docs/evidence/mq-v2/research-focus/final/final-regression.json",
+    "docs/evidence/mq-v2/compatibility/webkit/verified-summary.json",
+    "docs/evidence/mq-v2/compatibility/webkit/touch-edges-verified.json"
+  ],
+  "open": [
+    "实际 Safari",
+    "实体设备",
+    "完整读屏"
+  ]
+}

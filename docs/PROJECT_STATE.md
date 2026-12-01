@@ -13,8 +13,9 @@
 - `e30423e` 同机双人计划五视口、独立同点触控及全量 17 个进程退出 0。用 `--pair-plan` 访问 `/candidate/research/pair-planning/`。 [阶段证据](evidence/p03-r06/README.md) · [全量](evidence/p03-r06/final-regression.json)
 - `5562516` 决策前一问五视口及 18 个继承进程全部通过。用 `--decision-checklist` 访问 `/candidate/research/decision-checklist/`。 [定向证据](evidence/p03-r07/checklist/README.md) · [全量](evidence/p03-r07/checklist/final-regression.json)
 - `c5fdc5a` 的摘要身份及版本、独立入口复用、离线合同和两个存量显示修订通过全部 20 个进程。 [内容合同](evidence/p03-r08/content-contracts/README.md) · [全量](evidence/p03-r08/final/final-regression.json)
-- 最近完整受测功能 `fc8a0c7` 的 21 项均通过。隔离 WebKit 完成 16 条代表性流程和六条焦点。Safari、真实设备及完整读屏仍在独立验收范围。 [键盘回归](evidence/mq-v2/research-focus/README.md) · [WebKit](evidence/mq-v2/compatibility/webkit/README.md)
-- `602489d` 跨引擎连触通过实际 WebKit 八条、Chromium 七条。`b6bb64e` 共用模态职责定向通过，继承回归运行中。`eee0304` 旧锁定页去掉虚构数字及预览，独立浏览器五种对照和实际访客回归通过。 [连触](evidence/p03-r06/webkit-consent/README.md) · [模态职责](evidence/mq-v2/modal-slice/README.md) · [锁定预览](evidence/p03-r07/locked-preview/README.md)
+- `fc8a0c7` 的 21 项均通过。隔离 WebKit 完成 16 条代表性流程和六条焦点。Safari、真实设备及完整读屏仍在独立验收范围。 [键盘回归](evidence/mq-v2/research-focus/README.md) · [WebKit](evidence/mq-v2/compatibility/webkit/README.md)
+- 最近完整受测功能 `b6bb64e`，21 项退出 0，38 份实际精品 PNG 同原版。包括 `602489d` 的跨引擎连触和共用模态职责。新临时制品复用真实模块，33 文件和 10 条流程另有证据。 [连触](evidence/p03-r06/webkit-consent/README.md) · [模态回归](evidence/mq-v2/modal-slice/final/final-regression.json) · [制品验证](evidence/mq-v2/candidate-closure-modal/README.md)
+- `6ecf3bd` 含旧锁定页真实性修复及完整报告的本次原分说明，两种内容均已通过定向浏览器，精确继承回归继续运行。 [锁定预览](evidence/p03-r07/locked-preview/README.md) · [完整报告](evidence/p03-r07/full-report/README.md)
 
 ## 风险、审批和下一项
 

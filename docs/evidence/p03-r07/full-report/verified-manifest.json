@@ -1,0 +1,160 @@
+{
+  "stage": "P03-R07",
+  "baseline": "b6bb64e7fa42d4e4448b6a67d81d30169d97cc93",
+  "archivedFrontendFilesChecked": 53,
+  "changes": {
+    "js/components.js": {
+      "beforeSha256": "434938b587c609f4314f42ca15693f079f05b5faeb12ab4d6bdae18738cdfa5e",
+      "afterSha256": "8f09b8218127b429c9b50ac28850d42adda62b793aa9dd32b2fd317cea0ccc5b"
+    },
+    "js/tests.js": {
+      "beforeSha256": "97cfec4fa090c70e48c15d1fd329651c14456ff8baf0a370da1ced76940f759a",
+      "afterSha256": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b"
+    }
+  },
+  "patchSha256": "9a5a623991ea6749bbef269ecd3ddbd541e1be1bee74022a46e5003fd2b8ca61",
+  "chromium": "156.0.8078.79",
+  "actualExpectedRedExit": 1,
+  "actualGreenExit": 0,
+  "cases": [
+    {
+      "case": "three-way-tie",
+      "unchangedFields": [
+        "title",
+        "indicator",
+        "description",
+        "dimensions",
+        "traits",
+        "handlers",
+        "quota",
+        "history",
+        "previewPngSha256",
+        "paymentDialogs",
+        "writes",
+        "errors"
+      ],
+      "beforeClaims": [
+        "专属解读",
+        "罕见",
+        "高度灵活"
+      ],
+      "leaderLabels": [
+        "直接型沟通风格",
+        "表达型沟通风格",
+        "温和型沟通风格"
+      ],
+      "pngSha256": "7d36b3320e4806b0e616c75d6d9d291ebe2f4afacab156f45321f6392b75304a"
+    },
+    {
+      "case": "unique-large",
+      "unchangedFields": [
+        "title",
+        "indicator",
+        "description",
+        "dimensions",
+        "traits",
+        "handlers",
+        "quota",
+        "history",
+        "previewPngSha256",
+        "paymentDialogs",
+        "writes",
+        "errors"
+      ],
+      "beforeClaims": [
+        "专属解读",
+        "罕见",
+        "高纯度",
+        "性格的核心标签"
+      ],
+      "leaderLabels": [
+        "情绪调节型"
+      ],
+      "pngSha256": "599f1a120e2cb86ab7d393a9b68b6817b991ac285d86e9504fa40c224ba17fdb"
+    },
+    {
+      "case": "two-way-tie",
+      "unchangedFields": [
+        "title",
+        "indicator",
+        "description",
+        "dimensions",
+        "traits",
+        "handlers",
+        "quota",
+        "history",
+        "previewPngSha256",
+        "paymentDialogs",
+        "writes",
+        "errors"
+      ],
+      "beforeClaims": [
+        "专属解读",
+        "罕见",
+        "高度灵活"
+      ],
+      "leaderLabels": [
+        "情绪调节型",
+        "缓冲应对型"
+      ],
+      "pngSha256": "599f1a120e2cb86ab7d393a9b68b6817b991ac285d86e9504fa40c224ba17fdb"
+    },
+    {
+      "case": "one-point-lead",
+      "unchangedFields": [
+        "title",
+        "indicator",
+        "description",
+        "dimensions",
+        "traits",
+        "handlers",
+        "quota",
+        "history",
+        "previewPngSha256",
+        "paymentDialogs",
+        "writes",
+        "errors"
+      ],
+      "beforeClaims": [
+        "专属解读",
+        "罕见",
+        "高度灵活"
+      ],
+      "leaderLabels": [
+        "情绪调节型"
+      ],
+      "pngSha256": "599f1a120e2cb86ab7d393a9b68b6817b991ac285d86e9504fa40c224ba17fdb"
+    },
+    {
+      "case": "six-way-tie",
+      "unchangedFields": [
+        "title",
+        "indicator",
+        "description",
+        "dimensions",
+        "traits",
+        "handlers",
+        "quota",
+        "history",
+        "previewPngSha256",
+        "paymentDialogs",
+        "writes",
+        "errors"
+      ],
+      "beforeClaims": [
+        "专属解读",
+        "罕见",
+        "高度灵活"
+      ],
+      "leaderLabels": [
+        "狐狸",
+        "海豚",
+        "鹿",
+        "龟",
+        "狮子",
+        "蛇"
+      ],
+      "pngSha256": "babbffba2c7ac62319f2a76208e64a932bdb358ce64db49504766aecee562138"
+    }
+  ]
+}

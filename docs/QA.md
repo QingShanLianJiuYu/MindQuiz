@@ -519,4 +519,8 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 
 独立的 32 文件制品在环回通过 70 条 HTTP、10 次五项实际流程、62 条适配继承回归。旧数据、管理、支付和研究资源都在该制品范围外。源代码形状锁定的投影用于验证可行性，迁移会逐步移出共用职责。现有默认制品及生产边界另行验收。 [实验和复现](evidence/mq-v2/candidate-closure/README.md) · [导入边界](evidence/mq-v2/candidate-architecture/README.md)
 
-独立 WebKit 触控复验发现 P03-R06 同点重复会替用户选择单选项。`602489d` 的 WebKit 精确八条及 Chromium 七条通过。后续 `b6bb64e` 抽出共用模态框，新增旧发布白名单的一处文件，隔离副本已通过产品及原 PNG 字节比较，更新后的完整继承回归正在运行。 [连触](evidence/p03-r06/webkit-consent/README.md) · [模态职责](evidence/mq-v2/modal-slice/README.md)
+独立 WebKit 触控复验发现 P03-R06 同点重复会替用户选择单选项。`602489d` 的 WebKit 精确八条及 Chromium 七条通过。`b6bb64e` 抽出共用模态框，新增旧发布白名单的一处文件。02:27:11 完成 21 个冻结进程，全部退出 0，38 次精品 PNG 与此前候选逐字节一致。 [连触](evidence/p03-r06/webkit-consent/README.md) · [模态职责](evidence/mq-v2/modal-slice/README.md) · [完整继承](evidence/mq-v2/modal-slice/final/final-regression.json)
+
+复用真实模态模块的 33 文件制品再次在环回通过 70 HTTP、10 次实际五项流程和两种宽度的焦点、关窗时序。旧默认制品为独立 18 文件。两套的静态 JS 只共享答题引擎与模态模块。 [复跑和源哈希](evidence/mq-v2/candidate-closure-modal/README.md)
+
+`6ecf3bd` 含旧锁定页和旧完整报告两项说明修订。锁定页五种 Chromium 对照及实际访客回归通过。完整报告定向两项和真实五种答卷通过，覆盖 6 项并列、旧权重与历史及预览 PNG 字节。精确继承正在运行。 [锁定预览](evidence/p03-r07/locked-preview/README.md) · [本次原分](evidence/p03-r07/full-report/README.md)

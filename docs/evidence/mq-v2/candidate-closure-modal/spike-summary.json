@@ -1,0 +1,47 @@
+{
+  "source": "b6bb64e7fa42d4e4448b6a67d81d30169d97cc93",
+  "closureModules": 11,
+  "artifactFiles": 33,
+  "httpChecks": 70,
+  "httpResponses": {
+    "302": 2,
+    "200": 12,
+    "404": 52,
+    "405": 4
+  },
+  "browserJourneys": 10,
+  "browserGets": 264,
+  "browserFailures": [],
+  "targetedModalTiming": [
+    {
+      "test": "packaged focus, 350ms close and stale close",
+      "result": "pass",
+      "viewport": [
+        1280,
+        800
+      ],
+      "focusReturned": true,
+      "retainedNewIntro": true
+    },
+    {
+      "test": "packaged focus, 350ms close and stale close",
+      "result": "pass",
+      "viewport": [
+        320,
+        600
+      ],
+      "focusReturned": true,
+      "retainedNewIntro": true
+    }
+  ],
+  "legacyDefaultFiles": 18,
+  "sharedJs": [
+    "js/quizModal.js",
+    "js/tests.js"
+  ],
+  "originalPrototypeIntact": true,
+  "unchangedPriorFiles": 31,
+  "newPayloadDeltaBytes": 783,
+  "modalSha256": "cb8e012d09018ae1a11947a862d71605160292c1874d6e3da6c67bddfc772caf",
+  "manifestSha256": "43aad512219ccbcd1b7e595ed00ba767d25a01d8872952a302a0bc4a1a6e96fc"
+}

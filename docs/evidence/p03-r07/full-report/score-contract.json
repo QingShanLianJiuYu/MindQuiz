@@ -1,0 +1,60 @@
+{
+  "parityFields": [
+    "key",
+    "score",
+    "matchPercent",
+    "allScores",
+    "subType",
+    "description",
+    "traits",
+    "emoji",
+    "name",
+    "symbol"
+  ],
+  "fixedPositionVectors": 121,
+  "untouchedSource": {
+    "data.js": "17e656b0b41cc9d2a1e4b02bd1e45689971eb0de853b86626b54753fac2be78e",
+    "main.js": "1088fa271bea05dd07c8e29c9c12ea00fd3e2316ba2b48b8c345ee0c2228e22f",
+    "quizModal.js": "cb8e012d09018ae1a11947a862d71605160292c1874d6e3da6c67bddfc772caf",
+    "history.js": "33cdb378d739ea2c8e0bcb360be1a9d44871c58290c31fb8e29b31c83ab27903",
+    "paywall.js": "c2020840d5808ed0958b89f3f9c44411d28c9a948a883d097115fe73179c72af",
+    "share.js": "8f5d11f7d1ebbd3cc296b6eb96efc146c63db504f13953c88aef8cf036daa23c"
+  },
+  "observations": [
+    {
+      "case": "unique-large",
+      "id": "stress-coping",
+      "letters": "BBBBBB",
+      "beforeProfile": "你的答案以压倒性的75%指向「情绪调节型」，这在所有测试者中属于非常罕见的高纯度结果。情绪调节型的特质已经成为你性格的核心标签，你对自己有着清晰而坚定的认知。",
+      "afterProfile": "各项得分按本次所选答案的预设权重相加。「情绪调节型」得 18 分，为本次最高。"
+    },
+    {
+      "case": "one-point-lead",
+      "id": "stress-coping",
+      "letters": "ABCDAB",
+      "beforeProfile": "你的结果呈现出罕见的均衡分布——没有任何一个类型完全主导你的性格。这说明你是一个高度灵活的人，能够在不同情境中自然切换模式。虽然我们为你匹配了「情绪调节型」，但你其实拥有每种类型的精华。",
+      "afterProfile": "各项得分按本次所选答案的预设权重相加。「情绪调节型」得 8 分，为本次最高。"
+    },
+    {
+      "case": "two-way-tie",
+      "id": "stress-coping",
+      "letters": "AABBCC",
+      "beforeProfile": "你的结果呈现出罕见的均衡分布——没有任何一个类型完全主导你的性格。这说明你是一个高度灵活的人，能够在不同情境中自然切换模式。虽然我们为你匹配了「情绪调节型」，但你其实拥有每种类型的精华。",
+      "afterProfile": "各项得分按本次所选答案的预设权重相加。「情绪调节型」、「缓冲应对型」均得 8 分，并列本次最高。上方标题按题库顺序显示其中一项。"
+    },
+    {
+      "case": "three-way-tie",
+      "id": "communication-style",
+      "letters": "AAAAAB",
+      "beforeProfile": "你的结果呈现出罕见的均衡分布——没有任何一个类型完全主导你的性格。这说明你是一个高度灵活的人，能够在不同情境中自然切换模式。虽然我们为你匹配了「直接型沟通风格」，但你其实拥有每种类型的精华。",
+      "afterProfile": "各项得分按本次所选答案的预设权重相加。「直接型沟通风格」、「表达型沟通风格」、「温和型沟通风格」均得 7 分，并列本次最高。上方标题按题库顺序显示其中一项。"
+    },
+    {
+      "case": "six-way-tie",
+      "id": "spirit-animal",
+      "letters": "DABAABAABB",
+      "beforeProfile": "你的结果呈现出罕见的均衡分布——没有任何一个类型完全主导你的性格。这说明你是一个高度灵活的人，能够在不同情境中自然切换模式。虽然我们为你匹配了「狐狸」，但你其实拥有每种类型的精华。",
+      "afterProfile": "各项得分按本次所选答案的预设权重相加。「狐狸」、「海豚」、「鹿」、「龟」、「狮子」、「蛇」均得 7 分，并列本次最高。上方标题按题库顺序显示其中一项。"
+    }
+  ]
+}

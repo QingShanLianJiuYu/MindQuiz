@@ -1,0 +1,40 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "project": "MindQuiz",
+  "reviewed_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "console": {
+    "state": "repository_record_only",
+    "synchronized": false
+  },
+  "run_id": "P05-2026-12-02",
+  "title": "研发制品范围及共享模态职责",
+  "status": "local_rehearsal_verified",
+  "source": {
+    "tested_functional": "b6bb64e7fa42d4e4448b6a67d81d30169d97cc93",
+    "first_static_spike": "ce877f6a00beb8b58a00f0ea77cec4167589f6b3"
+  },
+  "tests": {
+    "exact_processes": 21,
+    "legacy_artifact_files": 18,
+    "candidate_spike_files": 33,
+    "candidate_http": 70,
+    "candidate_browser": 10,
+    "candidate_timing_cases": 2,
+    "same_product_png_bytes": 38
+  },
+  "evidence": [
+    "docs/evidence/mq-v2/staged-legacy-audit/README.md",
+    "docs/evidence/mq-v2/modal-slice/final/final-regression.json",
+    "docs/evidence/mq-v2/modal-slice/final/staging-delta.json",
+    "docs/evidence/mq-v2/candidate-closure-modal/README.md",
+    "docs/evidence/mq-v2/restore/"
+  ],
+  "open": [
+    "逐项内容权利签收",
+    "正式安全、范围、生产环境和回滚",
+    "实际用户权益与隐私策略",
+    "共享尝试流程的第二小步，及真正独立发布入口"
+  ]
+}

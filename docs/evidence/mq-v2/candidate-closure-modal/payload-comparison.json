@@ -1,0 +1,33 @@
+{
+  "before": {
+    "revision": "ce877f6a00beb8b58a00f0ea77cec4167589f6b3",
+    "files": 32,
+    "js": 10,
+    "bytes": 1548053,
+    "entryBytes": 23309,
+    "mainSha256": "6001f1efe70b236317df51090383f08b6b9d6bcd8fa958084f2f3d8aef313476"
+  },
+  "now": {
+    "revision": "b6bb64e7fa42d4e4448b6a67d81d30169d97cc93",
+    "files": 33,
+    "js": 11,
+    "bytes": 1548836,
+    "entryBytes": 21877,
+    "mainSha256": "1088fa271bea05dd07c8e29c9c12ea00fd3e2316ba2b48b8c345ee0c2228e22f"
+  },
+  "sourceModalSha256": "cb8e012d09018ae1a11947a862d71605160292c1874d6e3da6c67bddfc772caf",
+  "unchangedPriorFiles": 31,
+  "exactSourceFiles": 30,
+  "added": [
+    "js/quizModal.js"
+  ],
+  "removed": [],
+  "changed": [
+    "js/candidate-entry.js"
+  ],
+  "legacyDefaultFiles": 18,
+  "sharedJs": [
+    "js/quizModal.js",
+    "js/tests.js"
+  ]
+}

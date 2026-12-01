@@ -1,0 +1,44 @@
+TAP version 13
+# Subtest: homepage artifact includes static module dependencies and only its declared public files
+ok 1 - homepage artifact includes static module dependencies and only its declared public files
+  ---
+  duration_ms: 58.365919
+  type: 'test'
+  ...
+# Subtest: administrator and recharge static files require separate explicit inclusion
+not ok 2 - administrator and recharge static files require separate explicit inclusion
+  ---
+  duration_ms: 5.545724
+  type: 'test'
+  location: '/workspace/work/p05-candidate-closure/evidence-subset-b6bb64e/source/tests/ci/public-files.test.mjs:39:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, realpath '/workspace/work/p05-candidate-closure/evidence-subset-b6bb64e/source/admin.html'"
+  code: 'ENOENT'
+  stack: |-
+    async realpath (node:internal/fs/promises:1179:10)
+    async stagePublicSite (file:///workspace/work/p05-candidate-closure/evidence-subset-b6bb64e/source/scripts/stage-public-site.mjs:32:9)
+    async TestContext.<anonymous> (file:///workspace/work/p05-candidate-closure/evidence-subset-b6bb64e/source/tests/ci/public-files.test.mjs:41:17)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: existing output remains intact
+ok 3 - existing output remains intact
+  ---
+  duration_ms: 13.555083
+  type: 'test'
+  ...
+# Subtest: source links are rejected before any output is created
+ok 4 - source links are rejected before any output is created
+  ---
+  duration_ms: 3.441139
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 205.013978
