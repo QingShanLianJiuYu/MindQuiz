@@ -1,0 +1,56 @@
+{
+  "baseRef": "400a979eb97c6a08e66eb030122e8e4e825847c2",
+  "candidateReportPresentationSha256": "ad027dc1270c84a4d4d9cbe8a84b13738acd907b3ce71a47b619d9a18f45bd84",
+  "proposedMainSha256": "28d154c9b118e7addd47c9b62fea07caede9305b7ab7e62abbdc6400ac984caa",
+  "patchSha256": {
+    "report-presentation.patch": "5845ab53ba68feac10a1abde0fbdc1339784b4749ce1a1a1167e7d0bc2ba541d",
+    "artifact-report-presentation.patch": "9f90fdf9276372abf97b619dd44aebc37138c4146f593ba3b7fba6c00ae38e72"
+  },
+  "package": {
+    "beforeFiles": 37,
+    "afterFiles": 38,
+    "jsClosure": 16,
+    "unchangedPriorFiles": 36,
+    "byteDelta": 581,
+    "changedBytes": {
+      "js/candidate-entry.js": -756,
+      "js/productReportPresentation.js": 1337
+    },
+    "legacyShellModified": false,
+    "isolatedShellModified": false
+  },
+  "legacyDefault": {
+    "files": 19,
+    "priorFilesByteIdentical": 18,
+    "publicStageTests": 4
+  },
+  "browsers": {
+    "equalCasesPerMode": {
+      "guarded-baseline": 4,
+      "guarded-proposal": 4,
+      "closed-baseline": 4,
+      "closed-proposal": 4
+    },
+    "testedViewports": [
+      {
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "width": 320,
+        "height": 600
+      }
+    ],
+    "noAutoStorageOrApi": true,
+    "explicitSaveWritesPerCase": 1
+  },
+  "independentPackageVerification": {
+    "http": 70,
+    "browserSettlements": 10,
+    "observedBrowserRequests": 324,
+    "checkedTextFiles": 21,
+    "pinned": "400a979eb97c6a08e66eb030122e8e4e825847c2"
+  },
+  "callbacksAddedAtBoundary": 0,
+  "focusCallbacksReused": 1
+}

@@ -1,0 +1,86 @@
+diff --git a/build.mjs b/build.mjs
+--- a/build.mjs
++++ b/build.mjs
+@@ -11,9 +11,9 @@
+ const source = join(home, 'source');
+ const artifact = join(home, 'artifact');
+ const sha = value => createHash('sha256').update(value).digest('hex');
+-const pinned = '1b55a5dbbd2480826417d80f39887b079dbd6c01';
++const pinned = '400a979eb97c6a08e66eb030122e8e4e825847c2';
+ const js = await readFile(join(source, 'js/main.js'), 'utf8');
+-assert.equal(sha(js), 'a199fabe808f14ac22279cd22bb23e0d655ce8aae7183685ae6000ac168b6f3c');
++assert.equal(sha(js), '28d154c9b118e7addd47c9b62fea07caede9305b7ab7e62abbdc6400ac984caa');
+ const modalSha256 = '81bd8321570bf39eb01ef2dc6d92b35449f6fea379a0139e1823954200d3bc64';
+ const attemptSha256 = '1234c6092d4d1a49d4aed14d30859da2038ca2d93d3547bfbb62c833e2abaafe';
+ assert.equal(sha(await readFile(join(source, 'js/quizModal.js'))), modalSha256, 'quizModal.js source drift');
+@@ -26,6 +26,8 @@
+ assert.equal(sha(await readFile(join(source, 'js/productShareActions.js'))), shareActionsSha256, 'productShareActions.js source drift');
+ const shareViewSha256 = 'b5841b5d9267dd49f9c6c298efd14120477504de3daacf185ecca0384cfa3154';
+ assert.equal(sha(await readFile(join(source, 'js/productView.js'))), shareViewSha256, 'productView.js source drift');
++const reportPresentationSha256 = 'ad027dc1270c84a4d4d9cbe8a84b13738acd907b3ce71a47b619d9a18f45bd84';
++assert.equal(sha(await readFile(join(source, 'js/productReportPresentation.js'))), reportPresentationSha256, 'productReportPresentation.js source drift');
+ const moduleTree = text => parse(text, { ecmaVersion: 'latest', sourceType: 'module' });
+ const program = moduleTree(js);
+ const nodeText = node => js.slice(node.start, node.end);
+@@ -59,6 +61,7 @@
+   "import { createCandidateShareActions } from './productShareActions.js';",
+   "import * as storage from './productStorage.js';",
+   "import { createCandidateRoutes } from './productRoutes.js';",
++  "import { createCandidateReportPresentation } from './productReportPresentation.js';",
+   "import { mountCandidateHistory } from './productHistory.js';",
+   ...program.body.filter(node => node.type === 'VariableDeclaration')
+     .filter(node => ['engine', 'attemptLifecycle', 'candidateIntroPath', 'currentTestData',
+@@ -66,9 +69,10 @@
+       'historyContainer'].includes(node.declarations[0].id.name)).map(nodeText),
+   nodeText(take(program.body, node => node.type === 'VariableDeclaration' &&
+     nodeText(node) === 'const { open: openModal, focusHeading: focusModalHeading } = quizModal;', 'shared modal method bindings')),
+-  'const product = { content, view, storage, routes: createCandidateRoutes(candidateIntroPath),\n' +
++  'const reportPresentation = createCandidateReportPresentation(modalContent, focusModalHeading);',
++  'const product = { content, view, storage, reportPresentation, routes: createCandidateRoutes(candidateIntroPath),\n' +
+     '  handleShareAction: createCandidateShareActions(modalContent, {\n' +
+-    '    isCurrentAttempt, focusHeading: focusModalHeading, renderReport: renderCurrentCandidateReport,\n' +
++    '    isCurrentAttempt, focusHeading: focusModalHeading, renderReport: reportPresentation.show,\n' +
+     '  }),\n' +
+     '  refreshHistory: mountCandidateHistory(historyContainer, openCandidateHistoryRecord) };',
+   'function refreshCards() { product.view.renderCandidateCatalog(product.content.listCandidateTests(), testCardsGrid); }',
+@@ -125,7 +129,7 @@
+     ['await finishResult(attempt, result);', 'publishCandidateReport(attempt, result);'],
+   ]),
+   ...['persistCandidateDraft', 'showDraftNotice', 'setCandidateDraft', 'publishCandidateReport',
+-    'renderCurrentCandidateReport', 'handleCandidateCompleteAction'].map(name =>
++    'handleCandidateCompleteAction'].map(name =>
+       transformed(name, name === 'setCandidateDraft' ? [[' || isResearchTest(attempt.test)']] : [])),
+   transformed('openCandidateHistoryRecord'),
+   onlyBranch('refreshHistory'),
+@@ -169,10 +173,13 @@
+   '    const research = product.research;\n'),
+   /      research: research && \{[\s\S]*?\n      \},\n/));
+ generated.push(transformed('showCandidateLoadFailure'), 'try { init(); } catch (error) { console.error(error); showCandidateLoadFailure(); }');
+-const entry = '// Scratch share action proposal based on exact ' + pinned + ' js/main.js\n' + generated.join('\n\n') + '\n';
++const entry = '// Scratch report presentation proposal based on exact ' + pinned + ' js/main.js\n' + generated.join('\n\n') + '\n';
+ moduleTree(entry);
+ assert.doesNotMatch(entry, /\b(?:requestAnimationFrame|setTimeout|clearTimeout|closeModalTimer|modalReturnFocus|modalView|currentAttempt|questionView|questionRevision|advanceTimer|scheduleAdvance)\b|function (?:openModal|focusModalHeading)\b/);
+ assert.match(entry, /quizModal\.close\(/);
++assert.match(entry, /renderReport: reportPresentation\.show/);
++assert.match(entry, /product\.reportPresentation\.jumpToWinner/);
++assert.doesNotMatch(entry, /renderCurrentCandidateReport|renderCandidateResult|data-result-heading/);
+ assert.match(entry, /product\.handleShareAction\(action, target, attempt\)/);
+ assert.doesNotMatch(entry, /renderCurrentCandidateShare|downloadCandidateCard|navigator\.clipboard|attempt\.downloading|case 'candidate-(?:share|download|copy-link)/);
+ assert.match(entry, /mountCandidateHistory\(historyContainer, openCandidateHistoryRecord\)/);
+@@ -214,7 +221,7 @@
+ }
+ await walk('js/candidate-entry.js', entry);
+ const exactClosure = ['candidate-entry', 'productArt', 'productBrand', 'productContent', 'productShare', 'productShareActions', 'productSocialContent',
+-  'productHistory', 'productRoutes', 'productStorage', 'productTeamContent', 'productView', 'quizAttemptLifecycle', 'quizModal', 'tests'].map(name => 'js/' + name + '.js').sort();
++  'productHistory', 'productReportPresentation', 'productRoutes', 'productStorage', 'productTeamContent', 'productView', 'quizAttemptLifecycle', 'quizModal', 'tests'].map(name => 'js/' + name + '.js').sort();
+ assert.deepEqual([...closure.keys()].sort(), exactClosure);
+ await mkdir(artifact);
+ await mkdir(join(artifact, 'js'));
+@@ -234,6 +241,6 @@
+   assert.doesNotMatch(content.toString('utf8'), forbidden, path);
+   files[path] = { bytes: content.length, sha256: sha(content), exactSourceBytes: !['index.html', 'css/candidate-shell.css', 'js/candidate-entry.js'].includes(path) };
+ }
+-const summary = { pinned, mainSha256: sha(js), modalSha256, attemptSha256, routesSha256, historySha256, shareActionsSha256, shareViewSha256, proposal: 'worktree patch on source revision', closure: Object.fromEntries(closure), files: Object.fromEntries(Object.entries(files).sort()), totalFiles: Object.keys(files).length };
++const summary = { pinned, mainSha256: sha(js), modalSha256, attemptSha256, routesSha256, historySha256, shareActionsSha256, shareViewSha256, reportPresentationSha256, proposal: 'worktree patch on source revision', closure: Object.fromEntries(closure), files: Object.fromEntries(Object.entries(files).sort()), totalFiles: Object.keys(files).length };
+ await writeFile(join(home, 'artifact-manifest.json'), JSON.stringify(summary, null, 2) + '\n', { flag: 'wx' });
+ console.log(JSON.stringify({ pinned, artifact, totalFiles: summary.totalFiles, entryBytes: Buffer.byteLength(entry), jsClosure: exactClosure.length }));

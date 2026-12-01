@@ -27,6 +27,7 @@
 - `400a979` 是最近完整受测功能，22 个进程退出 0，含新增启动恢复及 64 条精品。隔离真实 API 已验窄屏和桌面管理导航、退出及普通账号拒绝。 [管理端证据](evidence/mq-v2/admin-navigation/README.md) · [完整精确回归](evidence/mq-v2/initial-bootstrap/final/final-regression.json)
 - `6efc834` 恢复管理端已选项的强制颜色标记，独立 Chromium 的浅色及深色均通过。 [高对比证据](evidence/mq-v2/admin-navigation/forced-colors.json)
 - `72cb74f` 令 Linux WebKit 键盘焦点即时出现，独立前后采样通过。Chromium 两种强制色彩及 WebKit 实际账号已在同一版本通过，精确组合运行中。 [焦点即显](evidence/mq-v2/admin-navigation/focus-onset.json) · [强制颜色](evidence/mq-v2/admin-navigation/forced-colors-final.json)
+- `c3bb1db` 共用精品报告的呈现和并列跳转，Chromium 四种运行环境各四条，独立 WebKit 两条，并增至 38 文件本地独立制品。后续完整精确回归排队。 [报告及入口边界](evidence/mq-v2/candidate-report/README.md)
 
 ## 风险、审批和下一项
 

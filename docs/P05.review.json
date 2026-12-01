@@ -166,5 +166,23 @@
         "docs/evidence/mq-v2/admin-navigation/independent-native-final.json"
       ]
     }
+  },
+  "report_followup": {
+    "code": "c3bb1dbdd4ff2a70805f05cdfbddd0511bdd1ba7",
+    "chromium_browser_cases": 16,
+    "webkit_independent": 2,
+    "independent_candidate_files": 38,
+    "static_javascript_files": 16,
+    "local_http": 70,
+    "local_browser_journeys": 10,
+    "legacy_default_files": 19,
+    "projected_named_functions_remaining": 25,
+    "inherited_full": "queued",
+    "evidence": [
+      "docs/evidence/mq-v2/candidate-report/README.md",
+      "docs/evidence/mq-v2/candidate-report/results/webkit-independent.json",
+      "docs/evidence/mq-v2/candidate-report/results/summary.json",
+      "docs/evidence/mq-v2/candidate-report/native-entry/proof.json"
+    ]
   }
 }

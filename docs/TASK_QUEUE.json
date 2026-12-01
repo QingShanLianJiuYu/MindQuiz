@@ -1727,16 +1727,21 @@
         "旧默认文件和独立闭包保留"
       ],
       "files": [
-        "js/main.js"
+        "js/main.js",
+        "js/productReportPresentation.js",
+        "scripts/serve-product-candidate.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "c3bb1dbdd4ff2a70805f05cdfbddd0511bdd1ba7",
       "evidence": [
-        "docs/evidence/mq-v2/share-visit/isolated/summary.json"
+        "docs/evidence/mq-v2/candidate-report/README.md",
+        "docs/evidence/mq-v2/candidate-report/results/webkit-independent.json",
+        "docs/evidence/mq-v2/candidate-report/results/summary.json",
+        "docs/evidence/mq-v2/candidate-report/native-entry/proof.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "从真实 37 文件制品和现有报告调用开始，在临时副本验证最小抽取。"
+      "next": "精确运行源码 16 条 Chromium、独立 WebKit 两条及闭合制品定向通过。组合精确门槛排队。"
     }
   ]
 }

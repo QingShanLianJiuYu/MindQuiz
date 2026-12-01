@@ -21,7 +21,7 @@
 - `7858a43` 管理端只变更汇总标签。`e8964f7` 提高新增说明对比，精确文件两种窄屏、服务器上海日和合成台账复验通过。后续运营指标缺少漏斗分母，保持待研究。 [运营指标复验](evidence/mq-v2/ops-metrics/README.md)
 - `194bb26` 已合入候选首屏恢复及永久断言。Chromium 及独立 WebKit 通过。旧静态站、真实 Safari 和设备验收继续单独对照。 [首屏证据](evidence/mq-v2/initial-bootstrap/README.md)
 - `400a979` 组合 22 个进程已通过，包含管理端对比、移动键盘导航和退出。真实 SQLite 和当前浏览器退出已定向通过。 [管理端](evidence/mq-v2/admin-navigation/README.md) · [精确回归](evidence/mq-v2/initial-bootstrap/final/final-regression.json)
-- `72cb74f` 强制颜色和即时焦点独立通过，组合全量运行中。报告呈现的最小共用正在临时副本评估。 [管理端复验](evidence/mq-v2/admin-navigation/README.md) · [队列](TASK_QUEUE.json)
+- `72cb74f` 强制颜色和即时焦点独立通过，组合全量运行中。`c3bb1db` 共用报告呈现及并列跳转，在 Chromium、独立 WebKit 和 38 文件制品通过，后续跑其精确全量。原生独立入口仍有 25 个命名函数和三个事件块的投影，后续按测得边界审设计。 [管理端复验](evidence/mq-v2/admin-navigation/README.md) · [报告及入口](evidence/mq-v2/candidate-report/README.md) · [队列](TASK_QUEUE.json)
 - P03-R07 独立决策对照已固定为同文和同字段，键盘、触控、无脚本实际复验通过。该原型供之后受批的真实观察使用。 [同文对照](evidence/p03-r07/checklist/equivalent-control/README.md)
 
 ```sh

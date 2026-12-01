@@ -1,0 +1,276 @@
+{
+  "base": "400a979eb97c6a08e66eb030122e8e4e825847c2",
+  "patchSha": "5845ab53ba68feac10a1abde0fbdc1339784b4749ce1a1a1167e7d0bc2ba541d",
+  "sourceHashes": {
+    "js/main.js": "28d154c9b118e7addd47c9b62fea07caede9305b7ab7e62abbdc6400ac984caa",
+    "js/productReportPresentation.js": "ad027dc1270c84a4d4d9cbe8a84b13738acd907b3ce71a47b619d9a18f45bd84",
+    "js/productShareActions.js": "146d522e0eff263d2f650327ff865c871b219eeaa628a41e3d63bffbdfa312d5",
+    "js/productStorage.js": "05bb4da0217bdc9ec43fa7922e0bcae16620f22ba7083f04f6758743ad034963",
+    "js/productView.js": "b5841b5d9267dd49f9c6c298efd14120477504de3daacf185ecca0384cfa3154",
+    "scripts/serve-product-candidate.mjs": "04458cd18f5db92ab2409bf46ce2bb3ad0729ed7693f372dec590a3cae0fa20c",
+    "scripts/stage-public-site.mjs": "de82bb38e478865c8fd709de181fd9afc9d54362cc92bd2ee7bcafea4995f682"
+  },
+  "browser": "26.0",
+  "viewport": [
+    320,
+    600
+  ],
+  "fixedAnswers": "AAAAAAAACB",
+  "results": [
+    {
+      "label": "baseline",
+      "enterTabs": 6,
+      "articleIds": [
+        "owl",
+        "dolphin",
+        "lion"
+      ],
+      "jumpIds": [
+        "owl",
+        "dolphin",
+        "lion"
+      ],
+      "jumps": [
+        {
+          "id": "owl",
+          "tabs": 1,
+          "backTabs": 1,
+          "after": {
+            "focus": true,
+            "focusVisible": true,
+            "id": "",
+            "winner": "owl",
+            "top": 14,
+            "bottom": 42,
+            "visibleVertically": true,
+            "heading": "猫头鹰",
+            "scroll": 334
+          },
+          "returned": {
+            "focus": true,
+            "focusVisible": true,
+            "id": "test-modal-title",
+            "winner": null,
+            "top": 132,
+            "bottom": 166,
+            "visibleVertically": true,
+            "heading": "并列结果",
+            "scroll": 0
+          }
+        },
+        {
+          "id": "dolphin",
+          "tabs": 2,
+          "backTabs": 1,
+          "after": {
+            "focus": true,
+            "focusVisible": true,
+            "id": "",
+            "winner": "dolphin",
+            "top": 13.65625,
+            "bottom": 41.65625,
+            "visibleVertically": true,
+            "heading": "海豚",
+            "scroll": 1472
+          },
+          "returned": {
+            "focus": true,
+            "focusVisible": true,
+            "id": "test-modal-title",
+            "winner": null,
+            "top": 132,
+            "bottom": 166,
+            "visibleVertically": true,
+            "heading": "并列结果",
+            "scroll": 0
+          }
+        },
+        {
+          "id": "lion",
+          "tabs": 3,
+          "backTabs": 1,
+          "after": {
+            "focus": true,
+            "focusVisible": true,
+            "id": "",
+            "winner": "lion",
+            "top": 14.3125,
+            "bottom": 42.3125,
+            "visibleVertically": true,
+            "heading": "狮子",
+            "scroll": 2583
+          },
+          "returned": {
+            "focus": true,
+            "focusVisible": true,
+            "id": "test-modal-title",
+            "winner": null,
+            "top": 132,
+            "bottom": 166,
+            "visibleVertically": true,
+            "heading": "并列结果",
+            "scroll": 0
+          }
+        }
+      ],
+      "publicInviteHadNoWinnerText": true,
+      "privateOptInShowedAllThree": true,
+      "shareBackFocus": "candidate-share",
+      "saveFocus": "status",
+      "storageBeforeOptIn": "empty",
+      "storageAfterSaveFields": [
+        "completedAt",
+        "testId",
+        "testName",
+        "version",
+        "winners"
+      ],
+      "storedWinnerFields": [
+        "key",
+        "name"
+      ],
+      "storedWinnerIds": [
+        "owl",
+        "dolphin",
+        "lion"
+      ],
+      "clipboardPath": "/candidate/tests/spirit-animal",
+      "priorPublicClipboardCompletionIgnoredAfterClose": true,
+      "closeBodyEmpty": true,
+      "catalogCardRefocused": true,
+      "nextIntroStayedCurrent": true,
+      "moduleStatuses": []
+    },
+    {
+      "label": "proposed",
+      "enterTabs": 6,
+      "articleIds": [
+        "owl",
+        "dolphin",
+        "lion"
+      ],
+      "jumpIds": [
+        "owl",
+        "dolphin",
+        "lion"
+      ],
+      "jumps": [
+        {
+          "id": "owl",
+          "tabs": 1,
+          "backTabs": 1,
+          "after": {
+            "focus": true,
+            "focusVisible": true,
+            "id": "",
+            "winner": "owl",
+            "top": 14,
+            "bottom": 42,
+            "visibleVertically": true,
+            "heading": "猫头鹰",
+            "scroll": 334
+          },
+          "returned": {
+            "focus": true,
+            "focusVisible": true,
+            "id": "test-modal-title",
+            "winner": null,
+            "top": 132,
+            "bottom": 166,
+            "visibleVertically": true,
+            "heading": "并列结果",
+            "scroll": 0
+          }
+        },
+        {
+          "id": "dolphin",
+          "tabs": 2,
+          "backTabs": 1,
+          "after": {
+            "focus": true,
+            "focusVisible": true,
+            "id": "",
+            "winner": "dolphin",
+            "top": 13.65625,
+            "bottom": 41.65625,
+            "visibleVertically": true,
+            "heading": "海豚",
+            "scroll": 1472
+          },
+          "returned": {
+            "focus": true,
+            "focusVisible": true,
+            "id": "test-modal-title",
+            "winner": null,
+            "top": 132,
+            "bottom": 166,
+            "visibleVertically": true,
+            "heading": "并列结果",
+            "scroll": 0
+          }
+        },
+        {
+          "id": "lion",
+          "tabs": 3,
+          "backTabs": 1,
+          "after": {
+            "focus": true,
+            "focusVisible": true,
+            "id": "",
+            "winner": "lion",
+            "top": 14.3125,
+            "bottom": 42.3125,
+            "visibleVertically": true,
+            "heading": "狮子",
+            "scroll": 2583
+          },
+          "returned": {
+            "focus": true,
+            "focusVisible": true,
+            "id": "test-modal-title",
+            "winner": null,
+            "top": 132,
+            "bottom": 166,
+            "visibleVertically": true,
+            "heading": "并列结果",
+            "scroll": 0
+          }
+        }
+      ],
+      "publicInviteHadNoWinnerText": true,
+      "privateOptInShowedAllThree": true,
+      "shareBackFocus": "candidate-share",
+      "saveFocus": "status",
+      "storageBeforeOptIn": "empty",
+      "storageAfterSaveFields": [
+        "completedAt",
+        "testId",
+        "testName",
+        "version",
+        "winners"
+      ],
+      "storedWinnerFields": [
+        "key",
+        "name"
+      ],
+      "storedWinnerIds": [
+        "owl",
+        "dolphin",
+        "lion"
+      ],
+      "clipboardPath": "/candidate/tests/spirit-animal",
+      "priorPublicClipboardCompletionIgnoredAfterClose": true,
+      "closeBodyEmpty": true,
+      "catalogCardRefocused": true,
+      "nextIntroStayedCurrent": true,
+      "moduleStatuses": [
+        {
+          "path": "/js/productReportPresentation.js",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "scope": "Actual WebKit keyboard and touch in loopback candidate. Native clipboard invoked and callback held, no account, backend, external requests or true device.",
+  "integrated": "c3bb1dbdd4ff2a70805f05cdfbddd0511bdd1ba7"
+}

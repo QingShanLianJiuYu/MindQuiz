@@ -1,0 +1,899 @@
+{
+  "commit": "400a979eb97c6a08e66eb030122e8e4e825847c2",
+  "sourceMainSha256": "a199fabe808f14ac22279cd22bb23e0d655ce8aae7183685ae6000ac168b6f3c",
+  "currentProjectionSha256": "42802a4bbef493cc01f4c4e74f49c573c72d429d2019031955b4bd0d13d036a4",
+  "projectionBytes": 18499,
+  "packageFiles": 37,
+  "sourceExactMatchCount": 34,
+  "generatedFiles": [
+    "css/candidate-shell.css",
+    "index.html",
+    "js/candidate-entry.js"
+  ],
+  "functionTotals": {
+    "named": 26,
+    "sameTokens": 10,
+    "adapted": 16,
+    "projectedBytes": 14813,
+    "nestedCallbacks": 10
+  },
+  "functionRows": [
+    {
+      "name": "refreshCards",
+      "source": [
+        224,
+        233
+      ],
+      "projected": [
+        48,
+        48
+      ],
+      "sameTokens": false,
+      "sourceBytes": 285,
+      "projectedBytes": 117,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "findTestById",
+      "source": [
+        305,
+        312
+      ],
+      "projected": [
+        50,
+        50
+      ],
+      "sameTokens": false,
+      "sourceBytes": 298,
+      "projectedBytes": 82,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "cancelAttempt",
+      "source": [
+        235,
+        238
+      ],
+      "projected": [
+        52,
+        55
+      ],
+      "sameTokens": true,
+      "sourceBytes": 75,
+      "projectedBytes": 75,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "forceCloseModal",
+      "source": [
+        264,
+        266
+      ],
+      "projected": [
+        57,
+        59
+      ],
+      "sameTokens": true,
+      "sourceBytes": 50,
+      "projectedBytes": 50,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "closeModal",
+      "source": [
+        244,
+        262
+      ],
+      "projected": [
+        61,
+        72
+      ],
+      "sameTokens": false,
+      "sourceBytes": 636,
+      "projectedBytes": 312,
+      "generatedNestedCallbacks": 1
+    },
+    {
+      "name": "showConfirmDialog",
+      "source": [
+        268,
+        300
+      ],
+      "projected": [
+        74,
+        106
+      ],
+      "sameTokens": false,
+      "sourceBytes": 1511,
+      "projectedBytes": 1415,
+      "generatedNestedCallbacks": 1
+    },
+    {
+      "name": "openTestIntro",
+      "source": [
+        317,
+        339
+      ],
+      "projected": [
+        108,
+        118
+      ],
+      "sameTokens": false,
+      "sourceBytes": 854,
+      "projectedBytes": 424,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "startAnswering",
+      "source": [
+        341,
+        362
+      ],
+      "projected": [
+        120,
+        137
+      ],
+      "sameTokens": false,
+      "sourceBytes": 897,
+      "projectedBytes": 701,
+      "generatedNestedCallbacks": 1
+    },
+    {
+      "name": "isCurrentAttempt",
+      "source": [
+        364,
+        368
+      ],
+      "projected": [
+        139,
+        143
+      ],
+      "sameTokens": false,
+      "sourceBytes": 265,
+      "projectedBytes": 219,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "showCurrentQuestion",
+      "source": [
+        370,
+        396
+      ],
+      "projected": [
+        145,
+        160
+      ],
+      "sameTokens": false,
+      "sourceBytes": 1058,
+      "projectedBytes": 588,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "handleOptionSelect",
+      "source": [
+        398,
+        428
+      ],
+      "projected": [
+        162,
+        185
+      ],
+      "sameTokens": false,
+      "sourceBytes": 1355,
+      "projectedBytes": 1125,
+      "generatedNestedCallbacks": 1
+    },
+    {
+      "name": "advanceQuestion",
+      "source": [
+        430,
+        451
+      ],
+      "projected": [
+        187,
+        207
+      ],
+      "sameTokens": false,
+      "sourceBytes": 660,
+      "projectedBytes": 604,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "goBack",
+      "source": [
+        453,
+        460
+      ],
+      "projected": [
+        209,
+        216
+      ],
+      "sameTokens": false,
+      "sourceBytes": 277,
+      "projectedBytes": 252,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "showResult",
+      "source": [
+        520,
+        558
+      ],
+      "projected": [
+        218,
+        246
+      ],
+      "sameTokens": false,
+      "sourceBytes": 1459,
+      "projectedBytes": 1130,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "persistCandidateDraft",
+      "source": [
+        641,
+        649
+      ],
+      "projected": [
+        248,
+        256
+      ],
+      "sameTokens": true,
+      "sourceBytes": 484,
+      "projectedBytes": 484,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "showDraftNotice",
+      "source": [
+        651,
+        661
+      ],
+      "projected": [
+        258,
+        268
+      ],
+      "sameTokens": true,
+      "sourceBytes": 433,
+      "projectedBytes": 433,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "setCandidateDraft",
+      "source": [
+        663,
+        676
+      ],
+      "projected": [
+        270,
+        283
+      ],
+      "sameTokens": false,
+      "sourceBytes": 653,
+      "projectedBytes": 621,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "publishCandidateReport",
+      "source": [
+        678,
+        690
+      ],
+      "projected": [
+        285,
+        297
+      ],
+      "sameTokens": true,
+      "sourceBytes": 566,
+      "projectedBytes": 566,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "renderCurrentCandidateReport",
+      "source": [
+        692,
+        704
+      ],
+      "projected": [
+        299,
+        311
+      ],
+      "sameTokens": true,
+      "sourceBytes": 548,
+      "projectedBytes": 548,
+      "generatedNestedCallbacks": 1
+    },
+    {
+      "name": "handleCandidateCompleteAction",
+      "source": [
+        706,
+        739
+      ],
+      "projected": [
+        313,
+        346
+      ],
+      "sameTokens": true,
+      "sourceBytes": 1391,
+      "projectedBytes": 1391,
+      "generatedNestedCallbacks": 1
+    },
+    {
+      "name": "openCandidateHistoryRecord",
+      "source": [
+        755,
+        760
+      ],
+      "projected": [
+        348,
+        353
+      ],
+      "sameTokens": true,
+      "sourceBytes": 197,
+      "projectedBytes": 197,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "refreshHistory",
+      "source": [
+        765,
+        776
+      ],
+      "projected": [
+        355,
+        358
+      ],
+      "sameTokens": false,
+      "sourceBytes": 351,
+      "projectedBytes": 73,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "initKeyboardShortcuts",
+      "source": [
+        1212,
+        1261
+      ],
+      "projected": [
+        440,
+        485
+      ],
+      "sameTokens": false,
+      "sourceBytes": 2361,
+      "projectedBytes": 1871,
+      "generatedNestedCallbacks": 2
+    },
+    {
+      "name": "showMissingCandidateIntro",
+      "source": [
+        1263,
+        1268
+      ],
+      "projected": [
+        487,
+        492
+      ],
+      "sameTokens": true,
+      "sourceBytes": 341,
+      "projectedBytes": 341,
+      "generatedNestedCallbacks": 0
+    },
+    {
+      "name": "init",
+      "source": [
+        1271,
+        1370
+      ],
+      "projected": [
+        494,
+        507
+      ],
+      "sameTokens": false,
+      "sourceBytes": 2983,
+      "projectedBytes": 368,
+      "generatedNestedCallbacks": 1
+    },
+    {
+      "name": "showCandidateLoadFailure",
+      "source": [
+        1396,
+        1413
+      ],
+      "projected": [
+        509,
+        526
+      ],
+      "sameTokens": true,
+      "sourceBytes": 826,
+      "projectedBytes": 826,
+      "generatedNestedCallbacks": 1
+    }
+  ],
+  "events": [
+    {
+      "binding": "modalOverlay",
+      "source": [
+        843,
+        847
+      ],
+      "projected": [
+        360,
+        364
+      ],
+      "callbacks": 1,
+      "identicalTokens": true
+    },
+    {
+      "binding": "testCardsGrid",
+      "source": [
+        850,
+        870
+      ],
+      "projected": [
+        366,
+        377
+      ],
+      "callbacks": 1,
+      "identicalTokens": false
+    },
+    {
+      "binding": "modalContent",
+      "source": [
+        873,
+        1027
+      ],
+      "projected": [
+        379,
+        438
+      ],
+      "callbacks": 1,
+      "identicalTokens": false
+    }
+  ],
+  "importsByRoot": {
+    "legacyStatic": {
+      "js/api.js": [],
+      "js/auth.js": [
+        "js/api.js"
+      ],
+      "js/authModal.js": [
+        "js/auth.js"
+      ],
+      "js/components.js": [
+        "js/auth.js",
+        "js/data.js",
+        "js/history.js",
+        "js/paywall.js",
+        "js/whimsy.js"
+      ],
+      "js/confetti.js": [],
+      "js/data.js": [],
+      "js/history.js": [
+        "js/auth.js"
+      ],
+      "js/main.js": [
+        "js/api.js",
+        "js/auth.js",
+        "js/authModal.js",
+        "js/components.js",
+        "js/confetti.js",
+        "js/data.js",
+        "js/history.js",
+        "js/paywall.js",
+        "js/quizAttemptLifecycle.js",
+        "js/quizModal.js",
+        "js/share.js",
+        "js/tests.js",
+        "js/userCenter.js",
+        "js/whimsy.js"
+      ],
+      "js/payChannel.js": [],
+      "js/paywall.js": [
+        "js/api.js",
+        "js/auth.js",
+        "js/payChannel.js"
+      ],
+      "js/quizAttemptLifecycle.js": [],
+      "js/quizModal.js": [],
+      "js/share.js": [],
+      "js/tests.js": [],
+      "js/userCenter.js": [
+        "js/api.js",
+        "js/auth.js"
+      ],
+      "js/whimsy.js": []
+    },
+    "guardedAllBranches": {
+      "js/api.js": [],
+      "js/auth.js": [
+        "js/api.js"
+      ],
+      "js/authModal.js": [
+        "js/auth.js"
+      ],
+      "js/components.js": [
+        "js/auth.js",
+        "js/data.js",
+        "js/history.js",
+        "js/paywall.js",
+        "js/whimsy.js"
+      ],
+      "js/confetti.js": [],
+      "js/data.js": [],
+      "js/history.js": [
+        "js/auth.js"
+      ],
+      "js/main.js": [
+        "js/api.js",
+        "js/auth.js",
+        "js/authModal.js",
+        "js/components.js",
+        "js/confetti.js",
+        "js/data.js",
+        "js/history.js",
+        "js/paywall.js",
+        "js/productBigFive.js",
+        "js/productCareerInterests.js",
+        "js/productContent.js",
+        "js/productCorrectness.js",
+        "js/productDecisionChecklist.js",
+        "js/productHistory.js",
+        "js/productLogic.js",
+        "js/productLogicView.js",
+        "js/productMemoryController.js",
+        "js/productPairPlanController.js",
+        "js/productRoutes.js",
+        "js/productScale.js",
+        "js/productScaleView.js",
+        "js/productShareActions.js",
+        "js/productStorage.js",
+        "js/productView.js",
+        "js/quizAttemptLifecycle.js",
+        "js/quizModal.js",
+        "js/share.js",
+        "js/tests.js",
+        "js/userCenter.js",
+        "js/whimsy.js"
+      ],
+      "js/payChannel.js": [],
+      "js/paywall.js": [
+        "js/api.js",
+        "js/auth.js",
+        "js/payChannel.js"
+      ],
+      "js/productArt.js": [],
+      "js/productBigFive.js": [
+        "js/productBigFiveItems.js"
+      ],
+      "js/productBigFiveItems.js": [],
+      "js/productBrand.js": [],
+      "js/productCandidateBoot.js": [
+        "js/main.js"
+      ],
+      "js/productCareerInterests.js": [],
+      "js/productContent.js": [
+        "js/productSocialContent.js",
+        "js/productTeamContent.js"
+      ],
+      "js/productCorrectness.js": [],
+      "js/productDecisionChecklist.js": [
+        "js/productBrand.js",
+        "js/productDecisionChecklistContent.js"
+      ],
+      "js/productDecisionChecklistContent.js": [],
+      "js/productHistory.js": [
+        "js/productStorage.js",
+        "js/productView.js"
+      ],
+      "js/productLogic.js": [],
+      "js/productLogicView.js": [],
+      "js/productMemory.js": [],
+      "js/productMemoryContent.js": [],
+      "js/productMemoryController.js": [
+        "js/productBrand.js",
+        "js/productMemory.js",
+        "js/productMemoryContent.js",
+        "js/productMemoryView.js"
+      ],
+      "js/productMemoryView.js": [],
+      "js/productPairPlan.js": [],
+      "js/productPairPlanContent.js": [],
+      "js/productPairPlanController.js": [
+        "js/productBrand.js",
+        "js/productPairPlan.js",
+        "js/productPairPlanContent.js",
+        "js/productPairPlanView.js"
+      ],
+      "js/productPairPlanView.js": [],
+      "js/productRoutes.js": [],
+      "js/productScale.js": [],
+      "js/productScaleView.js": [],
+      "js/productShare.js": [
+        "js/productArt.js",
+        "js/productBrand.js"
+      ],
+      "js/productShareActions.js": [
+        "js/productShare.js",
+        "js/productView.js"
+      ],
+      "js/productSocialContent.js": [],
+      "js/productStorage.js": [],
+      "js/productTeamContent.js": [],
+      "js/productView.js": [
+        "js/productArt.js",
+        "js/productBrand.js",
+        "js/productShare.js"
+      ],
+      "js/quizAttemptLifecycle.js": [],
+      "js/quizModal.js": [],
+      "js/share.js": [],
+      "js/tests.js": [],
+      "js/userCenter.js": [
+        "js/api.js",
+        "js/auth.js"
+      ],
+      "js/whimsy.js": []
+    },
+    "guardedOrdinary": {
+      "js/productCandidateBoot.js": [
+        "js/main.js"
+      ],
+      "js/api.js": [],
+      "js/auth.js": [
+        "js/api.js"
+      ],
+      "js/authModal.js": [
+        "js/auth.js"
+      ],
+      "js/components.js": [
+        "js/auth.js",
+        "js/data.js",
+        "js/history.js",
+        "js/paywall.js",
+        "js/whimsy.js"
+      ],
+      "js/confetti.js": [],
+      "js/data.js": [],
+      "js/history.js": [
+        "js/auth.js"
+      ],
+      "js/main.js": [
+        "js/api.js",
+        "js/auth.js",
+        "js/authModal.js",
+        "js/components.js",
+        "js/confetti.js",
+        "js/data.js",
+        "js/history.js",
+        "js/paywall.js",
+        "js/quizAttemptLifecycle.js",
+        "js/quizModal.js",
+        "js/share.js",
+        "js/tests.js",
+        "js/userCenter.js",
+        "js/whimsy.js"
+      ],
+      "js/payChannel.js": [],
+      "js/paywall.js": [
+        "js/api.js",
+        "js/auth.js",
+        "js/payChannel.js"
+      ],
+      "js/quizAttemptLifecycle.js": [],
+      "js/quizModal.js": [],
+      "js/share.js": [],
+      "js/tests.js": [],
+      "js/userCenter.js": [
+        "js/api.js",
+        "js/auth.js"
+      ],
+      "js/whimsy.js": [],
+      "js/productContent.js": [
+        "js/productSocialContent.js",
+        "js/productTeamContent.js"
+      ],
+      "js/productSocialContent.js": [],
+      "js/productTeamContent.js": [],
+      "js/productArt.js": [],
+      "js/productBrand.js": [],
+      "js/productShare.js": [
+        "js/productArt.js",
+        "js/productBrand.js"
+      ],
+      "js/productView.js": [
+        "js/productArt.js",
+        "js/productBrand.js",
+        "js/productShare.js"
+      ],
+      "js/productShareActions.js": [
+        "js/productShare.js",
+        "js/productView.js"
+      ],
+      "js/productStorage.js": [],
+      "js/productRoutes.js": [],
+      "js/productHistory.js": [
+        "js/productStorage.js",
+        "js/productView.js"
+      ]
+    },
+    "isolatedStatic": {
+      "js/candidate-entry.js": [
+        "js/productContent.js",
+        "js/productHistory.js",
+        "js/productRoutes.js",
+        "js/productShareActions.js",
+        "js/productStorage.js",
+        "js/productView.js",
+        "js/quizAttemptLifecycle.js",
+        "js/quizModal.js",
+        "js/tests.js"
+      ],
+      "js/productArt.js": [],
+      "js/productBrand.js": [],
+      "js/productContent.js": [
+        "js/productSocialContent.js",
+        "js/productTeamContent.js"
+      ],
+      "js/productHistory.js": [
+        "js/productStorage.js",
+        "js/productView.js"
+      ],
+      "js/productRoutes.js": [],
+      "js/productShare.js": [
+        "js/productArt.js",
+        "js/productBrand.js"
+      ],
+      "js/productShareActions.js": [
+        "js/productShare.js",
+        "js/productView.js"
+      ],
+      "js/productSocialContent.js": [],
+      "js/productStorage.js": [],
+      "js/productTeamContent.js": [],
+      "js/productView.js": [
+        "js/productArt.js",
+        "js/productBrand.js",
+        "js/productShare.js"
+      ],
+      "js/quizAttemptLifecycle.js": [],
+      "js/quizModal.js": [],
+      "js/tests.js": []
+    }
+  },
+  "defaultFiles": [
+    "index.html",
+    "favicon.svg",
+    "css/style.css",
+    "js/api.js",
+    "js/auth.js",
+    "js/authModal.js",
+    "js/components.js",
+    "js/confetti.js",
+    "js/data.js",
+    "js/history.js",
+    "js/main.js",
+    "js/payChannel.js",
+    "js/paywall.js",
+    "js/quizAttemptLifecycle.js",
+    "js/quizModal.js",
+    "js/share.js",
+    "js/tests.js",
+    "js/userCenter.js",
+    "js/whimsy.js"
+  ],
+  "exactMatches": [
+    "assets/p02-r02/conversation.webp",
+    "assets/p02-r02/everyday.webp",
+    "assets/p02-r02/fox.webp",
+    "assets/p02-r02/lion.webp",
+    "assets/p02-r02/owl.webp",
+    "assets/p02-r02/woodland.webp",
+    "assets/p02-r03/bear.webp",
+    "assets/p02-r03/brand-favicon.svg",
+    "assets/p02-r03/butterfly.webp",
+    "assets/p02-r03/deer.webp",
+    "assets/p02-r03/dolphin.webp",
+    "assets/p02-r03/eagle.webp",
+    "assets/p02-r03/leopard.webp",
+    "assets/p02-r03/snake.webp",
+    "assets/p02-r03/turtle.webp",
+    "assets/p02-r03/wolf.webp",
+    "assets/p03-r01/social-recovery.webp",
+    "assets/p03-r01/team-contribution.webp",
+    "css/product-brand.css",
+    "css/product-candidate.css",
+    "js/productArt.js",
+    "js/productBrand.js",
+    "js/productContent.js",
+    "js/productHistory.js",
+    "js/productRoutes.js",
+    "js/productShare.js",
+    "js/productShareActions.js",
+    "js/productSocialContent.js",
+    "js/productStorage.js",
+    "js/productTeamContent.js",
+    "js/productView.js",
+    "js/quizAttemptLifecycle.js",
+    "js/quizModal.js",
+    "js/tests.js"
+  ],
+  "focusCallbacks": {
+    "createCandidateShareActions": [
+      "isCurrentAttempt",
+      "focusHeading",
+      "renderReport"
+    ],
+    "mountCandidateHistory": [
+      "openCandidateHistoryRecord"
+    ],
+    "mountOrdinaryRoutes": [
+      "openIntro",
+      "showMissing",
+      "showCatalog"
+    ],
+    "quizModalClose": [
+      "prepare"
+    ]
+  },
+  "reportPresentation": {
+    "candidateRenderSource": [
+      692,
+      704
+    ],
+    "writes": [
+      "screen",
+      "includeResult"
+    ],
+    "cases": [
+      {
+        "action": "candidate-report-jump",
+        "source": [
+          710,
+          720
+        ],
+        "bytes": 476
+      },
+      {
+        "action": "candidate-report-top",
+        "source": [
+          721,
+          726
+        ],
+        "bytes": 155
+      },
+      {
+        "action": "candidate-save",
+        "source": [
+          727,
+          735
+        ],
+        "bytes": 442
+      },
+      {
+        "action": "default",
+        "source": [
+          736,
+          737
+        ],
+        "bytes": 73
+      }
+    ],
+    "directRenderCallLines": [
+      689,
+      732
+    ],
+    "shareReturnCallbackRefs": [
+      1443
+    ],
+    "draftNoticeSource": [
+      651,
+      661
+    ],
+    "draftNoticeBytes": 433,
+    "preservedPrivacyOperations": [
+      "explicit history save",
+      "draft storage validated and disabled for research",
+      "legacy auth/points/quota guarded separately"
+    ]
+  }
+}

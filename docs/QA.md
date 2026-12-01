@@ -558,3 +558,7 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 `6efc834` 的精确管理端文件在 Chromium 两种强制色彩下保持已选面板的 3px 系统色标记和独立键盘焦点。初始测试显示 `400a979` 的渐变和阴影被强制替换，以致离开焦点无法区分。 [两种色彩及精确文件](evidence/mq-v2/admin-navigation/forced-colors.json)
 
 Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权限复验。`72cb74f` 把真实按键后首次取样的焦点轮廓从 0px 提高到 2px，持续采样和稳定截图均通过。同一版本 Chromium 两种强制色彩复验通过，精确组合运行中。 [实际操作与取样](evidence/mq-v2/admin-navigation/README.md)
+
+## P05 精品报告呈现
+
+`c3bb1db` 在两个视口和四种守卫／独立运行方式对照单结果、三项并列、分享返回及主动保存，16 条通过。独立 WebKit 两条另验三项键盘跳转以及关闭后不受旧剪贴板回调影响。38 文件本地制品通过 70 条 HTTP 和十条完整旅程。旧默认仍为 19，首轮静态白名单四项通过。 [报告及制品](evidence/mq-v2/candidate-report/README.md)
