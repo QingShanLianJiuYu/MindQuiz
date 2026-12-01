@@ -10,7 +10,7 @@ const homeFiles = [
   'index.html', 'favicon.svg', 'css/style.css',
   'js/api.js', 'js/auth.js', 'js/authModal.js', 'js/components.js', 'js/confetti.js',
   'js/data.js', 'js/history.js', 'js/main.js', 'js/payChannel.js', 'js/paywall.js',
-  'js/share.js', 'js/tests.js', 'js/userCenter.js', 'js/whimsy.js',
+  'js/quizModal.js', 'js/share.js', 'js/tests.js', 'js/userCenter.js', 'js/whimsy.js',
 ];
 
 export async function stagePublicSite(destination, { admin = false, recharge = false, source = repository } = {}) {

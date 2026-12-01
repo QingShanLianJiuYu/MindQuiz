@@ -140,6 +140,7 @@ import { initAuth, isLoggedIn, getAuthRevision, onAuthChange, setLocalPoints } f
 import { initUserCenter } from './userCenter.js';
 import { initAuthModal } from './authModal.js';
 import { pointsApi, createOperationKey, retryNetwork } from './api.js';
+import { createQuizModal } from './quizModal.js';
 
 // ===== 全局状态 =====
 const engine = new TestEngine();
@@ -172,15 +173,14 @@ let currentCategory = 'all';
 let currentSort = 'hot';
 let currentTestData = null;
 let currentAttempt = null;
-let closeModalTimer;
-let modalView = 0;
-let modalReturnFocus;
 
 // ===== DOM 元素引用 =====
 const testCardsGrid = document.getElementById('test-cards-grid');
 const testModal = document.getElementById('test-modal');
 const modalOverlay = document.getElementById('modal-overlay');
 const modalContent = document.getElementById('modal-content');
+const quizModal = createQuizModal(testModal, modalContent);
+const { open: openModal, focusHeading: focusModalHeading } = quizModal;
 const sortSelect = document.getElementById('sort-select');
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const mobileMenu = document.getElementById('mobile-menu');
@@ -232,44 +232,6 @@ function refreshCards() {
   }
 }
 
-/**
- * 打开模态框（带过渡动画）
- */
-function openModal() {
-  clearTimeout(closeModalTimer);
-  if (testModal.classList.contains('hidden') || testModal.classList.contains('modal-leave')) {
-    if (!testModal.contains(document.activeElement)) modalReturnFocus = document.activeElement;
-  }
-  const view = ++modalView;
-  testModal.classList.remove('hidden', 'modal-active', 'modal-leave');
-  testModal.classList.add('modal-enter');
-  document.body.style.overflow = 'hidden';
-  focusModalHeading();
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      if (view !== modalView) return;
-      testModal.classList.remove('modal-enter');
-      testModal.classList.add('modal-active');
-    });
-  });
-}
-
-function focusModalHeading() {
-  const heading = modalContent.querySelector('[data-quiz-heading]') ??
-    modalContent.querySelector('h1, h2, h3');
-  modalContent.scrollTop = 0;
-  if (heading) {
-    heading.id = 'test-modal-title';
-    heading.tabIndex = -1;
-    testModal.setAttribute('aria-labelledby', heading.id);
-    heading.focus({ preventScroll: true });
-  } else {
-    testModal.removeAttribute('aria-labelledby');
-    testModal.focus({ preventScroll: true });
-  }
-}
-
 function cancelAttempt() {
   clearTimeout(currentAttempt?.advanceTimer);
   currentAttempt = null;
@@ -287,28 +249,16 @@ function closeModal(force = false, returnToCatalog = true) {
   }
 
   const clearingResearch = isResearchTest(currentTestData);
-  const view = ++modalView;
-  cancelAttempt();
-  currentTestData = null;
-  if (clearingResearch) {
-    document.querySelector('.confirm-dialog')?.remove();
-    modalContent.replaceChildren();
-    modalContent.removeAttribute(product.research.attribute);
-  }
-  resetCombo();
-  testModal.classList.remove('modal-active', 'modal-enter');
-  testModal.classList.add('modal-leave');
-
-  clearTimeout(closeModalTimer);
-  closeModalTimer = setTimeout(() => {
-    if (view !== modalView) return;
-    testModal.classList.add('hidden');
-    testModal.classList.remove('modal-leave');
-    document.body.style.overflow = '';
-    modalContent.replaceChildren();
-    modalReturnFocus?.focus({ preventScroll: true });
-    modalReturnFocus = null;
-  }, 350);
+  quizModal.close(() => {
+    cancelAttempt();
+    currentTestData = null;
+    if (clearingResearch) {
+      document.querySelector('.confirm-dialog')?.remove();
+      modalContent.replaceChildren();
+      modalContent.removeAttribute(product.research.attribute);
+    }
+    resetCombo();
+  });
   if (product && returnToCatalog && location.pathname !== '/candidate/') {
     history.replaceState(null, '', '/candidate/');
     if (clearingResearch) refreshHistory();
@@ -1058,9 +1008,9 @@ if (modalContent) {
             // 关闭当前 → 打开新测试
             const revision = getAuthRevision();
             closeModal();
-            const view = modalView;
+            const view = quizModal.revision;
             setTimeout(() => {
-              if (revision === getAuthRevision() && view === modalView) openTestIntro(next.id);
+              if (revision === getAuthRevision() && view === quizModal.revision) openTestIntro(next.id);
             }, 220);
           }
         }
@@ -1449,15 +1399,11 @@ function init() {
       document.querySelectorAll('.whimsy-toast').forEach((toast) => toast.remove());
     }
     if (authRevision !== currentRevision && currentTestData) {
-      clearTimeout(closeModalTimer);
-      document.querySelector('.points-confirm-modal [data-act="cancel"]')?.click();
-      document.querySelectorAll('.confirm-dialog, .points-confirm-modal, .points-insufficient-modal, .paywall-modal')
-        .forEach((dialog) => dialog.remove());
-      testModal.classList.remove('modal-active', 'modal-enter', 'modal-leave');
-      testModal.classList.add('hidden');
-      modalContent.replaceChildren();
-      document.body.style.overflow = '';
-      ++modalView;
+      quizModal.hideImmediately(() => {
+        document.querySelector('.points-confirm-modal [data-act="cancel"]')?.click();
+        document.querySelectorAll('.confirm-dialog, .points-confirm-modal, .points-insufficient-modal, .paywall-modal')
+          .forEach((dialog) => dialog.remove());
+      });
       cancelAttempt();
       currentTestData = null;
     }

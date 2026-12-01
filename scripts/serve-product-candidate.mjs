@@ -70,7 +70,7 @@ const publicFiles = new Set([
     'api', 'auth', 'authModal', 'components', 'confetti', 'data', 'history',
     'main', 'payChannel', 'paywall', 'productArt', 'productBrand', 'productContent',
     'productShare', 'productSocialContent', 'productStorage', 'productTeamContent', 'productView',
-    'share', 'tests', 'userCenter', 'whimsy',
+    'quizModal', 'share', 'tests', 'userCenter', 'whimsy',
   ].map(module => `/js/${module}.js`),
 ]);
 const researchFiles = new Set([
