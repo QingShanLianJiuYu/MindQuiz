@@ -1720,7 +1720,7 @@
         "MQD-050",
         "MQD-052"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "只抽取完整报告呈现及组内跳转",
         "真实普通和并列报告在桌面和短屏可操作",
@@ -1737,12 +1737,13 @@
         "docs/evidence/mq-v2/candidate-report/README.md",
         "docs/evidence/mq-v2/candidate-report/results/webkit-independent.json",
         "docs/evidence/mq-v2/candidate-report/results/summary.json",
-        "docs/evidence/mq-v2/candidate-report/native-entry/proof.json"
+        "docs/evidence/mq-v2/candidate-report/native-entry/proof.json",
+        "docs/evidence/mq-v2/candidate-report/final/final-regression.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "精确源码定向及独立制品通过，c3bb1db 的 22 个精确继承进程正在运行。闭合包另尝试由新归档复建。"
+      "next": "精确 22 个进程全过。独立制品已复建。涉及原生入口的下一步需先确认交付范围及开题、题步、事件绑定责任。"
     },
     {
       "id": "MQD-058",
@@ -1797,12 +1798,13 @@
       "tested_code": "1991daf502a93a1401e8ed3375582880baa9036c",
       "evidence": [
         "docs/evidence/mq-v2/ci-public-stage/artifact-scope.json",
-        "docs/evidence/mq-v2/ci-public-stage/extracted-browser-step.sh"
+        "docs/evidence/mq-v2/ci-public-stage/extracted-browser-step.sh",
+        "docs/evidence/mq-v2/ci-public-stage/exact-admin-smoke.log"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "实际暂存和 HTTP 已验证。完整 30 游客、13 可靠性及管理回归正在白名单运行。"
+      "next": "实际暂存、独立管理冒烟已验证，白名单工作流的游客及可靠性仍在运行。"
     }
   ]
 }

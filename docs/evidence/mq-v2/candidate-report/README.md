@@ -15,6 +15,7 @@
 - 从原守卫、修订守卫、原独立和修订独立分别执行四条路径，每种含两个视口。通过单一角色、三项并列、逐个跳转、回到顶部、返回分享和主动保存焦点。各次有一次显式摘要保存，过程没有自动历史写入或 API 请求。修订入口只读取一次共用模块。 [原守卫](results/guarded-baseline.jsonl) · [修订守卫](results/guarded-proposal.jsonl) · [原独立](results/closed-baseline.jsonl) · [修订独立](results/closed-proposal.jsonl)
 - 38 文件本地制品通过 70 条 HTTP、十条完整旅程，浏览器实际发出 324 次同源请求。旧白名单四项通过。独立制品仍限环回工程验收。 [独立验收](results/artifact-verify.jsonl) · [默认老站](results/legacy-public-files.tap) · [临时制品构建器补丁](artifact-report-presentation.patch)
 - `c3bb1db` 与独立评审运行源码七文件哈希相符。Linux WebKit 26 在 320×600 分别验证原版和修订后的三个并列角色，六次用键盘聚焦目标标题。分享返回、关闭后的旧异步回调、手动摘要、介绍 URL 和默认邀请的实际隐私边界保持一致。候选模块一条实际请求，研究和外部接口未参与。 [独立 WebKit 实跑](results/webkit-independent.json) · [保存焦点](results/webkit-save-focus-320.png) · [精确集成](results/integrated-source-match.log)
+- 同一 `c3bb1db` 的精确 22 个进程全部退出 0，含 64 条精品流程和 38 个既有 PNG 的字节对照。实际默认 19 文件暂存里新报告模块 404，普通旧站首题可答。 [精确全量](final/final-regression.json) · [退出码](final/final-exits.jsonl) · [默认暂存](final/default-stage-browser.jsonl)
 
 共用后投影仍有 25 个命名函数和三个事件块。守卫恢复模块目前依赖原主入口和自己的 HTML。用它替换独立入口会重新带进旧题库及账号，且失去现有独立壳的启动形状。原生候选入口是否值得推进，要以有实际用户价值的独立交付范围为前提，再明确开题、题步、事件绑定及兼容责任。单独迁移很短的草稿提示对这一约束帮助有限。 [依赖及投影实测](native-entry/README.md)
 

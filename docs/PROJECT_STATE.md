@@ -1,6 +1,6 @@
 # MindQuiz 持续研发状态
 
-更新于 2026-12-02（上海时区）。首屏恢复、管理导航和高对比已完成组合全量。精品报告共用已完成定向，正在跑精确全量。
+更新于 2026-12-02（上海时区）。精品报告共用及此前修订已完成精确全量。旧站工作流正在实际公开白名单上复验。
 
 ## 当前检查点
 
@@ -26,10 +26,10 @@
 - `194bb26` 增加仅环回候选的首屏等待和恢复。Chromium、独立 WebKit 及既有下游恢复通过，默认旧制品仍为相同 19 文件。 [首屏基线与修订](evidence/mq-v2/initial-bootstrap/README.md)
 - `400a979` 的 22 个进程退出 0，含新增启动恢复及 64 条精品。隔离真实 API 已验窄屏和桌面管理导航、退出及普通账号拒绝。 [管理端证据](evidence/mq-v2/admin-navigation/README.md) · [完整精确回归](evidence/mq-v2/initial-bootstrap/final/final-regression.json)
 - `6efc834` 恢复管理端已选项的强制颜色标记，独立 Chromium 的浅色及深色均通过。 [高对比证据](evidence/mq-v2/admin-navigation/forced-colors.json)
-- `72cb74f` 是最近完整受测功能，22 个进程均退出 0。Linux WebKit 键盘焦点即时出现，Chromium 两种强制色彩及 WebKit 实际账号在同一版本通过。 [焦点即显](evidence/mq-v2/admin-navigation/focus-onset.json) · [精确全量](evidence/mq-v2/admin-navigation/final/final-regression.json)
-- `c3bb1db` 共用精品报告的呈现和并列跳转，Chromium 四种运行环境各四条，独立 WebKit 两条，并增至 38 文件本地独立制品。精确全量正在运行。 [报告及入口边界](evidence/mq-v2/candidate-report/README.md)
+- `72cb74f` 的 22 个进程均退出 0。Linux WebKit 键盘焦点即时出现，Chromium 两种强制色彩及 WebKit 实际账号在同一版本通过。 [焦点即显](evidence/mq-v2/admin-navigation/focus-onset.json) · [精确全量](evidence/mq-v2/admin-navigation/final/final-regression.json)
+- `c3bb1db` 是最近完整受测业务代码，22 个进程均退出 0。报告呈现和并列跳转共用，Chromium 四种运行环境各四条，独立 WebKit 两条。 [报告及入口边界](evidence/mq-v2/candidate-report/README.md) · [精确全量](evidence/mq-v2/candidate-report/final/final-regression.json)
 - 38 文件独立制品已从远端干净克隆和另一归档重新取回并验证。恢复入口以 Git 固定引用应用六个已有构建补丁。 [复建及证据](evidence/mq-v2/candidate-report/README.md#从干净克隆复建)
-- `1991daf` 的旧站浏览器 CI 改用实际公开暂存加管理端选择，60 个整目录文件缩至 21 个。实际 HTTP 范围已核实，完整旧站用例正在该制品运行。 [CI 制品和证据](evidence/mq-v2/ci-public-stage/README.md)
+- `1991daf` 的旧站浏览器 CI 改用实际公开暂存加管理端选择，60 个整目录文件缩至 21 个。实际 HTTP 与独立管理确认通过，其余旧站用例正在同一制品运行。 [CI 制品和证据](evidence/mq-v2/ci-public-stage/README.md)
 
 ## 风险、审批和下一项
 

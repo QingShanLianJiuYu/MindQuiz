@@ -181,7 +181,11 @@
     "local_browser_journeys": 10,
     "legacy_default_files": 19,
     "projected_named_functions_remaining": 25,
-    "inherited_full": "running",
+    "inherited_full": {
+      "exit": 0,
+      "processes": 22,
+      "evidence": "docs/evidence/mq-v2/candidate-report/final/final-regression.json"
+    },
     "evidence": [
       "docs/evidence/mq-v2/candidate-report/README.md",
       "docs/evidence/mq-v2/candidate-report/results/webkit-independent.json",
@@ -201,5 +205,18 @@
         "docs/evidence/mq-v2/candidate-report/reproduction/archive-script-replay.stdout"
       ]
     }
+  },
+  "ci_public_stage": {
+    "code": "1991daf502a93a1401e8ed3375582880baa9036c",
+    "default_files": 19,
+    "explicit_admin_files": 21,
+    "legacy_broad_files": 60,
+    "runtime": "c3bb1dbdd4ff2a70805f05cdfbddd0511bdd1ba7",
+    "browser_workflow": "running",
+    "evidence": [
+      "docs/evidence/mq-v2/ci-public-stage/artifact-scope.json",
+      "docs/evidence/mq-v2/ci-public-stage/extracted-browser-step.sh",
+      "docs/evidence/mq-v2/ci-public-stage/exact-admin-smoke.log"
+    ]
   }
 }
