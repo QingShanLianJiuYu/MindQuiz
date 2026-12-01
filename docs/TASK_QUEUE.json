@@ -1,0 +1,539 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/mindquiz-development",
+  "status_values": [
+    "READY",
+    "RUNNING",
+    "FAILED",
+    "BLOCKED",
+    "NEEDS_APPROVAL",
+    "VERIFIED",
+    "DEFERRED"
+  ],
+  "ordering_note": "先评估 P0。依赖满足时首个产品阶段为 P03-R03。为真实风险开任务，不为数量拆分。",
+  "tasks": [
+    {
+      "id": "MQD-001",
+      "stage": "V2",
+      "title": "接管真实基线并建立仓库检查点",
+      "user_value": "下次会话可恢复开发和版本判断",
+      "priority": "P0",
+      "depends_on": [],
+      "status": "VERIFIED",
+      "acceptance": [
+        "核对远端 main、最新候选及 PR #2／#3 祖先",
+        "统一状态、队列、恢复说明可互相定位"
+      ],
+      "files": [
+        "AGENTS.md",
+        "docs/PROJECT_STATE.md",
+        "docs/TASK_QUEUE.json",
+        "docs/HANDOFF.md"
+      ],
+      "tested_code": "07a1718c66cdcfe9ecd838131a0604b03060ce11",
+      "evidence": [
+        "docs/PROJECT_STATE.md",
+        "docs/HANDOFF.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "复跑固定基线并启动首项挑战。"
+    },
+    {
+      "id": "MQD-002",
+      "stage": "V2",
+      "title": "复跑 P03-R02 固定基线",
+      "user_value": "为新能力提供存量回归对照",
+      "priority": "P0",
+      "depends_on": [
+        "MQD-001"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "复跑锁依赖、全部单测、API、存量/产品/目录/量表浏览器、账号与管理员",
+        "保留退出码、覆盖面和 SHA"
+      ],
+      "files": [
+        ".github/workflows/quality.yml",
+        "docs/QA.md"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "按实际子进程核收脱敏证据。"
+    },
+    {
+      "id": "MQD-003",
+      "stage": "P03-R03",
+      "title": "原创逻辑题库与盲审",
+      "user_value": "给用户可解和可理解的图形、序列、空间与条件题",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-001"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "准备 12–16 道原创、明确、稳定编号的题",
+        "独立推出每题唯一正确项并核对错误选项",
+        "文字与图形条件等价或公开限制"
+      ],
+      "files": [
+        "js/productLogic.js",
+        "docs/evidence/p03-r03/independent-key.json"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "收齐题面与独立答案再锁定。"
+    },
+    {
+      "id": "MQD-004",
+      "stage": "P03-R03",
+      "title": "独立正误评分",
+      "user_value": "全卷得分、分类和逐题反馈可信并可复算",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-001"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "完整性、重复、跨题和非法答案检查",
+        "每类实答对数、整体百分比和逐题状态以独立输入核对"
+      ],
+      "files": [
+        "js/productCorrectness.js",
+        "tests/ci/product-correctness.test.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "实现纯函数并与盲审向量对照。"
+    },
+    {
+      "id": "MQD-005",
+      "stage": "P03-R03",
+      "title": "共享答题、挑战界面和隔离入口",
+      "user_value": "用户能作答、改答、查看解析与安全退出",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-001"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "默认目录五项，研究入口须独立显式启用",
+        "复用共享流程，图形与文字可读，结果只留当次"
+      ],
+      "files": [
+        "js/main.js",
+        "js/productView.js",
+        "js/productLogicView.js",
+        "css/product-logic.css",
+        "scripts/serve-product-candidate.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "在真实候选集成介绍、答题、报告和退出路径。"
+    },
+    {
+      "id": "MQD-006",
+      "stage": "P03-R03",
+      "title": "五视口实测与精确回归",
+      "user_value": "证明第三种评分模式和存量兼容可交付",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-002",
+        "MQD-003",
+        "MQD-004",
+        "MQD-005"
+      ],
+      "status": "BLOCKED",
+      "acceptance": [
+        "五个视口完整答题、改答、缺答、重复及退出",
+        "测试局部资源失败、隔离和既有全部质量门",
+        "复核结论归档到精确 SHA"
+      ],
+      "files": [
+        "tests/ci/product-logic-browser.mjs",
+        ".github/workflows/quality.yml",
+        "docs/P03-R03.review.json"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": "题库、计分与研究候选正在并行实现；可先准备独立浏览器检查。",
+      "unblock_when": "冻结完整功能提交。",
+      "next": "以独立题键对照实际报告。"
+    },
+    {
+      "id": "MQD-007",
+      "stage": "P05",
+      "title": "候选发布文件范围演练",
+      "user_value": "确认可公开发布内容和仓库历史资产各有明确边界",
+      "priority": "P0",
+      "depends_on": [
+        "MQD-001"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "核对现有部署文件范围措施与实际候选文件",
+        "必要时补最小离线打包或可执行白名单校验",
+        "本地演练不改变现有部署"
+      ],
+      "files": [
+        "deploy/",
+        "docs/ISSUES.md",
+        "docs/QA.md"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/ISSUES.md"
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "检查现有 Nginx 路径与打包脚本，找出缺证部分。"
+    },
+    {
+      "id": "MQD-008",
+      "stage": "P03-R04",
+      "title": "一个无计时记忆练习候选",
+      "user_value": "提供一次能练习并理解的顺序记忆任务",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-006"
+      ],
+      "status": "BLOCKED",
+      "acceptance": [
+        "先完成一个清晰且跨输入方式的练习",
+        "前后台切换、重新开始、资源失败和当次评分可重演",
+        "保留默认目录及隐私边界"
+      ],
+      "files": [
+        "docs/ROADMAP.md",
+        "js/",
+        "tests/ci/"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/ROADMAP.md"
+      ],
+      "attempts": 0,
+      "blocker": "P03-R03 最终工程门尚未完成。",
+      "unblock_when": "逻辑挑战报告记录与完整质量门已验证。",
+      "next": "比较手动观察与计时显示，推进小型无计时流程。"
+    },
+    {
+      "id": "MQD-009",
+      "stage": "P03-R05",
+      "title": "职业兴趣开放来源及适配",
+      "user_value": "兴趣探索结果有可靠且合法的来源",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-008"
+      ],
+      "status": "BLOCKED",
+      "acceptance": [
+        "官方来源和许可可核对",
+        "题键、人群及中文适配差异登记",
+        "按当次兴趣解释，职业资料另行核权"
+      ],
+      "files": [
+        "docs/CONTENT.md",
+        "docs/ROADMAP.md"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": "在确立记忆候选后切换至下一产品任务。",
+      "unblock_when": "MQD-008 达到工程验收或因具体条件受阻。",
+      "next": "核查 O*NET Interest Profiler 版本、授权和 RIASEC 解释。"
+    },
+    {
+      "id": "MQD-010",
+      "stage": "P03-R07",
+      "title": "存量决策与思维题内容去重",
+      "user_value": "减少两个近似题目对用户的重复承诺",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-003"
+      ],
+      "status": "BLOCKED",
+      "acceptance": [
+        "对照两套题的实际条件、权重和结果产出",
+        "用一项可逆的小候选验证明确新增用途",
+        "旧稳定 ID 与历史可读"
+      ],
+      "files": [
+        "docs/CONTENT.md",
+        "docs/ROADMAP.md",
+        "js/tests.js"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/CONTENT.md",
+        "docs/ROADMAP.md"
+      ],
+      "attempts": 0,
+      "blocker": "先收齐首项原创内容做法和审核证据。",
+      "unblock_when": "完成首项内容盲审。",
+      "next": "建立实际选题与报告的题级对照。"
+    },
+    {
+      "id": "MQD-011",
+      "stage": "P05",
+      "title": "隔离 SQLite 备份与恢复演练",
+      "user_value": "提高发布回滚和数据恢复的可验证性",
+      "priority": "P0",
+      "depends_on": [
+        "MQD-001"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "用临时库、合成已有记录和本地恢复命令",
+        "核对恢复前后 schema、余额、订单和历史",
+        "记录失败或异常边界及删除临时夹具"
+      ],
+      "files": [
+        "deploy/",
+        "server/prisma/",
+        "docs/ISSUES.md"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/ISSUES.md"
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "定位现有备份说明并确认本地 SQLite 工具。"
+    },
+    {
+      "id": "MQD-012",
+      "stage": "P05",
+      "title": "发布安全和历史资产签收",
+      "user_value": "明确真正对外可用的范围与正式环境保护",
+      "priority": "P0",
+      "depends_on": [
+        "MQD-007",
+        "MQD-011"
+      ],
+      "status": "NEEDS_APPROVAL",
+      "acceptance": [
+        "仅在获准环境确认 TLS、域名反代及资产与凭据处置"
+      ],
+      "files": [
+        "deploy/",
+        "docs/ISSUES.md"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/ISSUES.md"
+      ],
+      "attempts": 0,
+      "blocker": "正式环境与历史资产处置需安全及部署负责人签收。",
+      "unblock_when": "批准正式拓扑、数据范围和安全处置。",
+      "next": "沿用本地技术演练并保留差异。"
+    },
+    {
+      "id": "MQD-013",
+      "stage": "P05",
+      "title": "正式候选工程放行",
+      "user_value": "验证准确发布版本而不是历史候选",
+      "priority": "P0",
+      "depends_on": [
+        "MQD-006",
+        "MQD-007",
+        "MQD-011"
+      ],
+      "status": "NEEDS_APPROVAL",
+      "acceptance": [
+        "明确正式候选 SHA、运行主线质量门和设备验收",
+        "核对可审查的集成及回退路线"
+      ],
+      "files": [
+        "docs/QA.md",
+        "docs/ISSUES.md"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/ISSUES.md"
+      ],
+      "attempts": 0,
+      "blocker": "正式集成和发行版本尚未批准，真机仍待。",
+      "unblock_when": "正式范围、版本与目标设备获批。",
+      "next": "保留独立候选回归，待签收时选取精确提交。"
+    },
+    {
+      "id": "MQD-014",
+      "stage": "P05",
+      "title": "内容可信度及发行权签收",
+      "user_value": "对外主张与使用权可核对",
+      "priority": "P0",
+      "depends_on": [
+        "MQD-003"
+      ],
+      "status": "NEEDS_APPROVAL",
+      "acceptance": [
+        "逐项签收首发题库、图形、图标、字体及报告主张",
+        "简体人格适用性另交专业复核"
+      ],
+      "files": [
+        "docs/CONTENT.md",
+        "docs/ISSUES.md"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/ISSUES.md",
+        "docs/P03-R02.review.json"
+      ],
+      "attempts": 0,
+      "blocker": "正式资产权及专业验证需负责人签收。",
+      "unblock_when": "批准首发内容集合及权利、口径证据。",
+      "next": "完善候选来源与逐题说明，继续签收追踪。"
+    },
+    {
+      "id": "MQD-015",
+      "stage": "P05",
+      "title": "收费及既有权益正式决定",
+      "user_value": "保护余额、历史订单及已购权益",
+      "priority": "P0",
+      "depends_on": [
+        "MQD-013"
+      ],
+      "status": "NEEDS_APPROVAL",
+      "acceptance": [
+        "批准收费范围并按批准规则完成支付、退款、对账和旧权益验证"
+      ],
+      "files": [
+        "docs/ISSUES.md",
+        "docs/ROADMAP.md"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/ISSUES.md"
+      ],
+      "attempts": 0,
+      "blocker": "真实支付、退款和权益变更须商业负责人授权。",
+      "unblock_when": "批准明确的收费、退款及存量权益方案。",
+      "next": "继续隔离合成账户验证。"
+    },
+    {
+      "id": "MQD-016",
+      "stage": "P05",
+      "title": "隐私保留政策及新版数据处理",
+      "user_value": "保护游客、账户和共享设备中的私密信息",
+      "priority": "P0",
+      "depends_on": [
+        "MQD-013"
+      ],
+      "status": "NEEDS_APPROVAL",
+      "acceptance": [
+        "签收数据用途、范围、归属、删除、保留和日志政策"
+      ],
+      "files": [
+        "docs/ISSUES.md",
+        "docs/PRODUCT.md"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/ISSUES.md"
+      ],
+      "attempts": 0,
+      "blocker": "正式隐私及保留期限待负责人批准。",
+      "unblock_when": "处理依据、保留计划和用户告知获批。",
+      "next": "保持研究不持久化，持续做隔离验证。"
+    },
+    {
+      "id": "MQD-017",
+      "stage": "P04-R06",
+      "title": "WebKit、设备和完整读屏验证",
+      "user_value": "覆盖 Chromium 模拟无法发现的交互缺陷",
+      "priority": "P3",
+      "depends_on": [
+        "MQD-006"
+      ],
+      "status": "BLOCKED",
+      "acceptance": [
+        "分别记录 WebKit、真实 Safari、实际手机和读屏结果",
+        "每类证据注明环境、过程和缺陷"
+      ],
+      "files": [
+        "docs/QA.md",
+        "docs/ISSUES.md"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/P03-R02.review.json"
+      ],
+      "attempts": 0,
+      "blocker": "研究挑战未达工程门；真实终端和读屏访问也尚未确认。",
+      "unblock_when": "进入可测版本，分别取得各终端。",
+      "next": "检查现有 WebKit 支持，按可用范围执行。"
+    },
+    {
+      "id": "MQD-018",
+      "stage": "P04-R01",
+      "title": "目录发现条件观察",
+      "user_value": "只有实际找题问题出现时才扩充发现功能",
+      "priority": "P3",
+      "depends_on": [
+        "MQD-006"
+      ],
+      "status": "DEFERRED",
+      "acceptance": [
+        "有代表性用户任务的找题时间、错误及导航问题证据",
+        "按真实数目对照标签或搜索的影响"
+      ],
+      "files": [
+        "docs/PRODUCT.md",
+        "docs/ROADMAP.md"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/ROADMAP.md"
+      ],
+      "attempts": 0,
+      "blocker": "五项首发候选仍为现行目录，缺真人找题证据。",
+      "unblock_when": "获准真实观察或候选目录具有新的可测查找难点。",
+      "next": "取当前目录测试和既有参与者方案作基线。"
+    },
+    {
+      "id": "MQD-019",
+      "stage": "V2",
+      "title": "MindQuiz 评审控制台映射",
+      "user_value": "将仓库证据如实回填到项目",
+      "priority": "P4",
+      "depends_on": [
+        "MQD-001"
+      ],
+      "status": "BLOCKED",
+      "acceptance": [
+        "实际存在 MindQuiz 项目及入库权限",
+        "提交后读回结构化评审"
+      ],
+      "files": [
+        "docs/P03-R02.review.json"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/P03-R02.review.json"
+      ],
+      "attempts": 0,
+      "blocker": "现有控制台仅 navigation 与 newtab。",
+      "unblock_when": "控制台提供 MindQuiz 明确映射和写入权限。",
+      "next": "所有轮次继续按实际证据保存仓库。"
+    }
+  ]
+}

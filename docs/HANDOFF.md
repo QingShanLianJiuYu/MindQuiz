@@ -1,0 +1,19 @@
+# MindQuiz 研发恢复
+
+使用 `codex/mindquiz-development`。接管固定基线 `07a1718`，上一轮运行代码 `6f9d2d5`。收到中断后的第一步是检查 Git 分支、工作区和队列中 `RUNNING` 项。项目状态文件与 QA 记录决定最后实际验证的范围。 [状态](PROJECT_STATE.md) · [队列](TASK_QUEUE.json) · [回归记录](QA.md)
+
+## 当前工作
+
+- `MQD-002` 复跑接管基线，`MQD-003` 至 `MQD-006` 开发 P03-R03 原创不计时图形与逻辑挑战并接入隔离候选。
+- 接管时工作区干净。各功能提交和测试退出均应记录精确版本。未完成的文件以 `git status --short` 为准。
+- 上轮 320×600 大五研究触控重复点按已修复。保留同位置复验，不重做已经证实的修复。 [原失败和终版日志](evidence/p03-r02/README.md#50-题实跑与截图)
+- 下一项独立工作 `MQD-007` 审计实际发布文件范围；完成逻辑阶段全量回归后转 `MQD-008` 的记忆练习。正式发行与候选工程分开验收，MQ-001 至 MQ-005 继续开放。
+
+```sh
+git switch codex/mindquiz-development
+git status --short --branch
+node scripts/serve-product-candidate.mjs 5508 --research
+node --experimental-default-type=module tests/ci/product-scale-browser.mjs
+```
+
+浏览器使用现行 Playwright 配置，依赖位置可用 `QA_BROWSER_DIR`。环境、Git 访问和预览问题使用云环境运行规范。新增界面可按前端设计与设计检查规范复核，仍以项目质量门和清晰的源证据为准。 [工程协作规范](../AGENTS.md) · [现行质量门](../.github/workflows/quality.yml)
