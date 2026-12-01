@@ -2,16 +2,34 @@
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const privacy = '答卷、进度和报告只留在当前页面会话，在本机计算。退出、刷新或重新开始会清除本次内容。此研究入口不提供保存、分享或导出，也不会上传作答。';
 
+const bigFivePresentation = {
+  responseGuide: '每题选一项，判断描述与你一般情况的符合程度。所有题目都需作答，你可以返回修改。',
+  introNote: '本候选从官方英文独立翻译为简体中文，待认知访谈和试测。',
+  reportTitle: '这次的大五人格作答',
+  reportLead: '五个维度分别记分。请结合具体情境阅读这次的自我描述。',
+  scoreHeading: '五个维度的原始分',
+  scoreGuide: '每维 10 题。图条从 10 到 50 分，30 分是理论中点。',
+  readingHeading: '分别读这五个方向',
+  readingGuide: '中点只来自计分范围，用于帮助阅读这次作答。分值没有人群排名或优劣含义。',
+  reportNote: '这版简体中文仍待认知访谈和试测，目前没有适用于目标用户的常模。',
+};
+
 function text(value) {
   return String(value ?? '').replace(/[&<>"']/g, character => entities[character]);
 }
 
 function sourceInfo({ source }, versions) {
-  return `<p lang="en" class="mq-scale-source-name">${text(source.name)}</p>
-    <p class="mq-scale-source-links"><a class="mq-link" href="${text(source.questionnaireUrl)}" target="_blank" rel="noopener noreferrer">IPIP 量表来源</a>
-    <a class="mq-link" href="${text(source.scoringKeyUrl)}" target="_blank" rel="noopener noreferrer">IPIP 计分键</a>
-    <a class="mq-link" href="${text(source.permissionUrl)}" target="_blank" rel="noopener noreferrer">IPIP 使用权限</a>
-    <a class="mq-link" href="${text(source.traditionalChineseUrl)}" target="_blank" rel="noopener noreferrer">IPIP 繁中对照</a></p>
+  const links = source.links ?? [
+    { label: 'IPIP 量表来源', url: source.questionnaireUrl },
+    { label: 'IPIP 计分键', url: source.scoringKeyUrl },
+    { label: 'IPIP 使用权限', url: source.permissionUrl },
+    { label: 'IPIP 繁中对照', url: source.traditionalChineseUrl },
+  ];
+  const sourceLinks = links.map(({ label, url }) =>
+    `<a class="mq-link" href="${text(url)}" target="_blank" rel="noopener noreferrer">${text(label)}</a>`,
+  ).join('\n    ');
+  return `<p lang="${text(source.lang ?? 'en')}" class="mq-scale-source-name">${text(source.name)}</p>
+    <p class="mq-scale-source-links">${sourceLinks}</p>
     <dl class="mq-scale-versions">
       <div><dt>来源版本</dt><dd>${text(source.version)}</dd></div>
       <div><dt>题库版本</dt><dd>${text(versions.content)}</dd></div>
@@ -21,6 +39,7 @@ function sourceInfo({ source }, versions) {
 }
 
 export function renderScaleIntro(test, container, { stageBar, notice = '' }) {
+  const presentation = test.presentation ?? bigFivePresentation;
   container.innerHTML = `${stageBar('close-modal', '返回测试目录')}
   <div class="mq-shell mq-stage mq-scale-stage">
     <header class="mq-scale-intro-head">
@@ -28,15 +47,15 @@ export function renderScaleIntro(test, container, { stageBar, notice = '' }) {
       <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${text(test.name)}</h2>
       <p class="mq-lead">${text(test.summary)}</p>
       <dl class="mq-scale-facts">
-        <div><dt>题量</dt><dd>${test.questions.length} 题</dd></div>
-        <div><dt>预计用时</dt><dd>约 ${text(test.duration)} 分钟</dd></div>
+        <div><dt>题量</dt><dd>${test.questions.length} 题</dd></div>${Number.isFinite(test.duration) && test.duration > 0 ? `
+        <div><dt>预计用时</dt><dd>约 ${text(test.duration)} 分钟</dd></div>` : ''}
         <div><dt>参与方式</dt><dd>免登录 · 仅当前会话</dd></div>
       </dl>
     </header>
     <div class="mq-scale-intro-grid">
       <section class="mq-scale-panel" aria-labelledby="mq-scale-how-title">
         <h3 id="mq-scale-how-title">怎样作答</h3>
-        <p>每题选一项，判断描述与你一般情况的符合程度。所有题目都需作答，你可以返回修改。</p>
+        <p>${text(presentation.responseGuide)}</p>
         <p>${text(test.audience)}</p>
         <h3>做完会看到什么</h3>
         <p>${text(test.purpose)}</p>
@@ -47,7 +66,7 @@ export function renderScaleIntro(test, container, { stageBar, notice = '' }) {
         <h3 id="mq-scale-method-title">方法与使用范围</h3>
         <p>${text(test.method)}</p>
         <p>${text(test.limitations)}</p>
-        <p>本候选从官方英文独立翻译为简体中文，待认知访谈和试测。</p>
+        <p>${text(presentation.introNote)}</p>
         ${test.cover ? `<figure class="mq-scale-cover"><img src="${text(test.cover)}" alt="" width="780" height="520" decoding="async"></figure>` : ''}
       </section>
     </div>
@@ -78,18 +97,19 @@ function readDimension(dimension) {
 }
 
 export function renderScaleReport(test, report, container, { stageBar }) {
+  const presentation = test.presentation ?? bigFivePresentation;
   const results = new Map(report.dimensions.map(result => [result.id, result]));
   const dimensions = test.dimensions.map(dimension => ({ ...dimension, ...results.get(dimension.id) }));
   container.innerHTML = `${stageBar('close-modal', '退出并清除')}
   <div class="mq-shell mq-stage mq-scale-stage">
     <header class="mq-scale-intro-head">
       <p class="mq-category">中文研究候选</p>
-      <h2 id="test-modal-title" data-quiz-heading tabindex="-1">这次的大五人格作答</h2>
-      <p class="mq-lead">五个维度分别记分。请结合具体情境阅读这次的自我描述。</p>
+      <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${text(presentation.reportTitle)}</h2>
+      <p class="mq-lead">${text(presentation.reportLead)}</p>
     </header>
     <section class="mq-scale-panel mq-scale-results" aria-labelledby="mq-scale-scores-title">
-      <h3 id="mq-scale-scores-title">五个维度的原始分</h3>
-      <p>每维 10 题。图条从 10 到 50 分，30 分是理论中点。</p>
+      <h3 id="mq-scale-scores-title">${text(presentation.scoreHeading)}</h3>
+      <p>${text(presentation.scoreGuide)}</p>
       <ul class="mq-scale-scores">${dimensions.map(({ id, name, score, min, max }) => `
         <li class="mq-scale-score-row" data-scale-dimension="${text(id)}">
           <h4>${text(name)}</h4>
@@ -98,15 +118,15 @@ export function renderScaleReport(test, report, container, { stageBar }) {
       </ul>
     </section>
     <section class="mq-scale-reading" aria-labelledby="mq-scale-reading-title">
-      <h3 id="mq-scale-reading-title">分别读这五个方向</h3>
-      <p>中点只来自计分范围，用于帮助阅读这次作答。分值没有人群排名或优劣含义。</p>
+      <h3 id="mq-scale-reading-title">${text(presentation.readingHeading)}</h3>
+      <p>${text(presentation.readingGuide)}</p>
       <div class="mq-scale-reading-grid">${dimensions.map(readDimension).join('')}</div>
     </section>
     <section class="mq-scale-panel mq-scale-source" aria-labelledby="mq-scale-source-title">
       <h3 id="mq-scale-source-title">来源、版本与使用范围</h3>
       <p>${text(test.method)}</p>
       <p>${text(test.limitations)}</p>
-      <p>这版简体中文仍待认知访谈和试测，目前没有适用于目标用户的常模。</p>
+      <p>${text(presentation.reportNote)}</p>
       ${sourceInfo(test, report.version)}
       <h3>本次作答的隐私</h3>
       <p>${privacy}</p>

@@ -34,6 +34,8 @@ jobs:
         run: node --experimental-default-type=module --test tests/ci/product-correctness.test.mjs
       - name: Research sequence recall state and per-position scoring
         run: node --experimental-default-type=module --test tests/ci/product-memory.test.mjs
+      - name: Career interest scoring, fixed vectors and scale bank isolation
+        run: node --experimental-default-type=module --test tests/ci/product-interest.test.mjs
       - name: Verify the public static staging boundary
         run: node --test tests/ci/public-files.test.mjs
 
@@ -133,3 +135,5 @@ jobs:
         run: node --experimental-default-type=module tests/ci/product-logic-browser.mjs
       - name: Test the memory practice, visibility, and local-only session
         run: node --experimental-default-type=module tests/ci/product-memory-browser.mjs
+      - name: Test career interests and shared scale boundaries
+        run: node --experimental-default-type=module tests/ci/product-interest-browser.mjs

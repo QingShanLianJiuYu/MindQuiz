@@ -145,6 +145,7 @@ import { pointsApi, createOperationKey, retryNetwork } from './api.js';
 const engine = new TestEngine();
 const candidateIntroPath = '/candidate/tests/';
 const scaleResearchPath = '/candidate/research/big-five/';
+const careerResearchPath = '/candidate/research/career-interests/';
 const logicResearchPath = '/candidate/research/logic-challenge/';
 const memoryResearchPath = '/candidate/research/sequence-memory/';
 const candidateHost = location.hostname === '127.0.0.1' &&
@@ -153,6 +154,7 @@ const researchMarker = document.querySelector('meta[name="mindquiz-product-resea
 const memoryRequested = candidateHost && location.pathname === memoryResearchPath && researchMarker === 'sequence-memory-v1';
 const researchPath = candidateHost && (
   (location.pathname === scaleResearchPath && researchMarker === 'big-five-v1') ||
+  (location.pathname === careerResearchPath && researchMarker === 'career-interests-v1') ||
   (location.pathname === logicResearchPath && researchMarker === 'logic-challenge-v1')
 ) ? location.pathname : null;
 const candidateRequested = candidateHost &&
@@ -1350,7 +1352,9 @@ function initKeyboardShortcuts() {
     if (event.key === 'Tab' && (!dialog || dialog.classList.contains('confirm-dialog'))) {
       const scope = dialog ?? modalContent;
       const controls = 'button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled)';
-      const focusable = [...scope.querySelectorAll(scope.hasAttribute('data-logic-research') ? controls + ',details > summary' : controls)]
+      const hasResearchDetails = scope.hasAttribute('data-logic-research') ||
+        (scope.hasAttribute('data-scale-research') && product?.research?.path === careerResearchPath);
+      const focusable = [...scope.querySelectorAll(hasResearchDetails ? controls + ',details > summary' : controls)]
         .filter(element => element.getClientRects().length);
       const first = focusable[0];
       const last = focusable.at(-1);
@@ -1510,11 +1514,14 @@ function init() {
 }
 
 function loadCandidateResearch() {
-  if (researchPath === scaleResearchPath) {
+  if (researchPath === scaleResearchPath || researchPath === careerResearchPath) {
+    const bank = researchPath === careerResearchPath
+      ? import('./productCareerInterests.js').then(({ interestTest }) => interestTest)
+      : import('./productBigFive.js').then(({ bigFiveTest }) => bigFiveTest);
     return Promise.all([
-      import('./productBigFive.js'), import('./productScale.js'), import('./productScaleView.js'),
-    ]).then(([{ bigFiveTest }, { scoreScale }, { renderScaleIntro, renderScaleReport }]) => ({
-      path: scaleResearchPath, attribute: 'data-scale-research', test: bigFiveTest,
+      bank, import('./productScale.js'), import('./productScaleView.js'),
+    ]).then(([test, { scoreScale }, { renderScaleIntro, renderScaleReport }]) => ({
+      path: researchPath, attribute: 'data-scale-research', test,
       score: scoreScale, renderIntro: renderScaleIntro, renderReport: renderScaleReport,
     }));
   }
