@@ -1,0 +1,27 @@
+{"check":"short-touch click trace","field":{"trace":[{"type":"touch","detail":1,"x":260,"y":534,"action":"next-question","at":1074},{"type":"touch","detail":2,"x":260,"y":534,"action":"select-option","option":"BF50-02-5","at":1130}],"hit":"select-option","answered":2,"selected":["BF50-02-5"]}}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    max: 50,
++   value: 2
+-   value: 1
+  }
+
+    at questionState (file:///workspace/work/p03-r02-browser/current/short-touch-click-trace.mjs:118:10)
+    at async exitAndReopen (file:///workspace/work/p03-r02-browser/current/short-touch-click-trace.mjs:216:3)
+    at async runJourney (file:///workspace/work/p03-r02-browser/current/short-touch-click-trace.mjs:352:42)
+    at async file:///workspace/work/p03-r02-browser/current/short-touch-click-trace.mjs:484:97 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: { value: 2, max: 50 },
+  expected: { value: 1, max: 50 },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

@@ -1,0 +1,361 @@
+{
+  "outcome": "passed",
+  "environment": "v22.23.5, local deterministic unit testing; synthetic responses only",
+  "workingTreeHead": "102f8024ace650b36d4cb7840d02aa1617047cc7",
+  "branch": "codex/p03-r02-ipip-scale",
+  "sourceHashes": {
+    "js/productBigFiveItems.js": "987dacb17e54d054dae978d7e9166fab6795ef410af2909b84c8589f000bc030",
+    "js/productBigFive.js": "14ed4f3b715b259d81f898983a32834e58b5046d3efec945c6c12d94b23e0e80",
+    "js/productScale.js": "0fdc804fd739149e748292d0d20fa7198573f4d5156922880cc1a05aed3054db",
+    "tests/ci/product-scale.test.mjs": "b3ed45d6bc4710ba588da9c2b338065e1d564094018effd8b244718561818ea0"
+  },
+  "officialReferences": [
+    "https://ipip.ori.org/newBigFive5broadKey.htm",
+    "https://ipip.ori.org/New_IPIP-50-item-scale.htm",
+    "https://ipip.ori.org/newScoringInstructions.htm"
+  ],
+  "fixedRawVectors": [
+    {
+      "id": "uniform raw 1",
+      "syntheticResponses": "11111111111111111111111111111111111111111111111111",
+      "expected": [
+        30,
+        26,
+        26,
+        42,
+        22
+      ],
+      "candidateResult": {
+        "kind": "scale",
+        "testId": "big-five",
+        "version": {
+          "content": "big-five-ipip50-zh-hans-research-v1",
+          "scoring": "ipip-bffm50-keyed-1-5-v1",
+          "report": "big-five-p03-r02-raw-report-v1"
+        },
+        "dimensions": [
+          {
+            "id": "extraversion",
+            "score": 30,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "agreeableness",
+            "score": 26,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "conscientiousness",
+            "score": 26,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "emotionalStability",
+            "score": 42,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "intellectImagination",
+            "score": 22,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "uniform raw 3",
+      "syntheticResponses": "33333333333333333333333333333333333333333333333333",
+      "expected": [
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "candidateResult": {
+        "kind": "scale",
+        "testId": "big-five",
+        "version": {
+          "content": "big-five-ipip50-zh-hans-research-v1",
+          "scoring": "ipip-bffm50-keyed-1-5-v1",
+          "report": "big-five-p03-r02-raw-report-v1"
+        },
+        "dimensions": [
+          {
+            "id": "extraversion",
+            "score": 30,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "agreeableness",
+            "score": 30,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "conscientiousness",
+            "score": 30,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "emotionalStability",
+            "score": 30,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "intellectImagination",
+            "score": 30,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "uniform raw 5",
+      "syntheticResponses": "55555555555555555555555555555555555555555555555555",
+      "expected": [
+        30,
+        34,
+        34,
+        18,
+        38
+      ],
+      "candidateResult": {
+        "kind": "scale",
+        "testId": "big-five",
+        "version": {
+          "content": "big-five-ipip50-zh-hans-research-v1",
+          "scoring": "ipip-bffm50-keyed-1-5-v1",
+          "report": "big-five-p03-r02-raw-report-v1"
+        },
+        "dimensions": [
+          {
+            "id": "extraversion",
+            "score": 30,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "agreeableness",
+            "score": 34,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "conscientiousness",
+            "score": 34,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "emotionalStability",
+            "score": 18,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "intellectImagination",
+            "score": 38,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "true scoring minimum",
+      "syntheticResponses": "15151515151515151515151515155515151515511115151151",
+      "expected": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "candidateResult": {
+        "kind": "scale",
+        "testId": "big-five",
+        "version": {
+          "content": "big-five-ipip50-zh-hans-research-v1",
+          "scoring": "ipip-bffm50-keyed-1-5-v1",
+          "report": "big-five-p03-r02-raw-report-v1"
+        },
+        "dimensions": [
+          {
+            "id": "extraversion",
+            "score": 10,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "agreeableness",
+            "score": 10,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "conscientiousness",
+            "score": 10,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "emotionalStability",
+            "score": 10,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "intellectImagination",
+            "score": 10,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "true scoring maximum",
+      "syntheticResponses": "51515151515151515151515151511151515151155551515515",
+      "expected": [
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "candidateResult": {
+        "kind": "scale",
+        "testId": "big-five",
+        "version": {
+          "content": "big-five-ipip50-zh-hans-research-v1",
+          "scoring": "ipip-bffm50-keyed-1-5-v1",
+          "report": "big-five-p03-r02-raw-report-v1"
+        },
+        "dimensions": [
+          {
+            "id": "extraversion",
+            "score": 50,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "agreeableness",
+            "score": 50,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "conscientiousness",
+            "score": 50,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "emotionalStability",
+            "score": 50,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "intellectImagination",
+            "score": 50,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "independently totalled mixed response",
+      "syntheticResponses": "15254511122454232325135254555121213434325235334114",
+      "expected": [
+        22,
+        28,
+        29,
+        25,
+        33
+      ],
+      "candidateResult": {
+        "kind": "scale",
+        "testId": "big-five",
+        "version": {
+          "content": "big-five-ipip50-zh-hans-research-v1",
+          "scoring": "ipip-bffm50-keyed-1-5-v1",
+          "report": "big-five-p03-r02-raw-report-v1"
+        },
+        "dimensions": [
+          {
+            "id": "extraversion",
+            "score": 22,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "agreeableness",
+            "score": 28,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "conscientiousness",
+            "score": 29,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "emotionalStability",
+            "score": 25,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          },
+          {
+            "id": "intellectImagination",
+            "score": 33,
+            "min": 10,
+            "max": 50,
+            "itemCount": 10
+          }
+        ]
+      }
+    }
+  ]
+}

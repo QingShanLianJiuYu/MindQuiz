@@ -441,3 +441,35 @@ IPIP 后续试点先冻结正式的英文版本和键值。若既有简中译本
 固定向量按 A–E 计数。五条单类重复向量分别可得唯一 5 分；`AABBC`＝2/2/1/0/0，显示明确议题与提出备选；`ABCDE`＝1/1/1/1/1，五项均显示；`AABCD`＝2/1/1/1/0，唯一最高与三项接近；`AAABC`＝3/1/1/0/0，唯一最高且无接近。将 `AABCD` 首题改为 E 后得到 `EABCD` 五路并列，原有首题分数被撤销。独立枚举 3,125 个合法组合，其中唯一最高 2,105（差 1 的 1,400），两路并列 900，五路并列 120。每个方向 421 个组合可成为唯一最高。固定只选同一屏幕位置也会落到五路并列。组合是用于发现计分缺陷的程序输入，无法估计真实人群偏好。 [手算固定向量](evidence/p03-r01/team-vectors.json) [独立枚举](evidence/p03-r01/team-independent-enumeration.json)
 
 题目、映射与报告由本轮围绕任务原创撰写。无商业测评、外部题库或常模背书。候选封面为 `assets/p03-r01/team-contribution.webp`，与原稿、制作来源、使用范围及发布签收分开登记。权限当前限于已批准的隔离候选验证。公开分享只显示该测试邀请。历史只在主动操作后保存最高结果、完成时间与版本；草稿沿用主动选择，原始答卷和近分证据不进入导出或历史。候选准入核对每个方向可达、并列和近分可理解、实际证据对应、重排稳定、非法与缺答拒绝、改答后的结果、隔离详情直达、桌面及手机全程、实际 PNG 与摘要读写。正式权利、实际用时和真实用户能否进一步采取协作行动仍待评审。 [资产台账](evidence/p03-r01/assets.json) [共享存储契约](../js/productStorage.js)
+
+## P03-R02 IPIP 五维研究候选的来源与中文初译
+
+### Gate 1 · 量表版本、来源与使用范围
+
+选用 **50-item IPIP representation of the Goldberg (1992) markers for the Big-Five factor structure**。它是 IPIP 对 Goldberg 词汇法因子标记的 50 题表示。2026-12-01 核对官方带编号的英文样卷、分组键的五个 10 题段落及短量表对照表。编号样卷与分组评分键的 50 个英文题句、所属因子和评分方向完全匹配。稳定 ID `BF50-01` 至 `BF50-50` 沿用样卷编号，每五题依次呈现一个因子的题。执行环境直接请求 HTTPS 时代理 403，通过搜索连接器访问同一官方站点链接并核对原文。源标识 `ipip-goldberg-1992-bfm-50`。 [官方编号样卷](https://ipip.ori.org/New_IPIP-50-item-scale.htm) [官方分组键](https://ipip.ori.org/newBigFive5broadKey.htm) [官方对照表](https://ipip.ori.org/newBigFive5broadTable.htm) [引用规则](https://ipip.ori.org/newCitation.htm)
+
+| 官方因子与候选显示名 | 正向／反向题数 | 高原始分的方向 |
+|---|---:|---|
+| I Surgency or Extraversion · 外向性 | 5／5 | 较多认同主动交流和参加社交的自我描述。 |
+| II Agreeableness · 宜人性 | 6／4 | 较多认同关注和体谅他人的自我描述。 |
+| III Conscientiousness · 尽责性 | 6／4 | 较多认同准备、条理及留意细节的自我描述。 |
+| IV Emotional Stability · 情绪稳定性 | 2／8 | 按稳定性方向换算后，较多认同平稳的自我描述。担心、容易受扰和情绪起伏等反向题先换向。 |
+| V Intellect or Imagination · 智性／想象力 | 7／3 | 较多认同抽象理解、用词和想象的自我描述。语言和教育经历可能影响这些题的回答。 |
+
+共 50 题、26 正向和 24 反向。选择 50 题兼顾验证完整五维与参与负担。Mini-IPIP 减少题量并采用自己的题集和评分键。100 题词汇版与 IPIP-NEO 等方案有额外题量或构念、报告代价。本轮保留官方 50 题及原方向。因子 IV 用情绪稳定性有向分数，避免改名后误读为神经质。因子 V 按词汇版名称与题义解释，限定在自我描述范围，不作为 IQ、实际认知能力或 NEO 开放性分数。 [多构念版本目录](https://ipip.ori.org/newMultipleconstructs.htm)
+
+IPIP 官方将其原题、量表与清单置于公有领域，允许复制、使用、改写和翻译，包括商业和非商业用途。中文译文、第三方报告、品牌和研究数据各自核查权利，本轮将照录的英文原题与独立中文初译逐项登记。正式发行仍需核实中文版适用性与项目审批。 [IPIP 许可](https://ipip.ori.org/newPermission.htm) [逐题源键、初译及权利记录](evidence/p03-r02/ipip50-items.json) [权利问题 MQ-021](ISSUES.md)
+
+官方对照表给出的短量表 α 为 .79–.87。IPIP 的信效度说明将这些统计联系到 Eugene–Springfield 社区样本。Zheng 等（2008）用经译回译的 100 题普通话版在线施测，在中国两个招募样本中另分析其中的 50 题，摘要提示短版宜人性信度例外。参与者、译本、施测题量与本轮候选均不同。官方译文名录收录 Sih-Ci Jhu 的 50 题繁中对照，介绍了台湾样本及译审流程，并说明项目方未统一验证登记的译文准确性。目录另收录普通话的 100 题标记和 120 题 NEO，对本轮 50 题简中候选只作背景。已核查材料中未找到可同时冻结原文、确认复用权及把证据应用到本产品目标用户的完整简中题本。 [IPIP 信效度说明](https://ipip.ori.org/ReliabilityValidity.htm) [中国样本研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC2851096/) [译本名录](https://ipip.ori.org/newItemTranslations.htm) [繁中对照](https://ipip.ori.org/ChineseAB5CFactorMarkers.htm)
+
+IPIP 常模说明提醒采用适用人群的当地参照，指出部分公开数据的方向和评分方法容易混淆。当前没有经核验的 MindQuiz 目标人群常模。报告只给可复算的五个原始分和各自理论范围，不给人口百分位、好坏排名、总体人格类型或适任结论。临床判断、招募筛选与资格评定不在使用范围。 [IPIP 常模与数据说明](https://ipip.ori.org/newNorms.htm) [个人结果解释](https://ipip.ori.org/InterpretingIndividualIPIPScaleScores.htm)
+
+### Gate 2 · 逐题初译、施测与复核
+
+逐题保留官方编号及英文原句，按英文独立初译。繁中版本用于了解既有研究和地域适配，没有作为转简或再编排输入。台账包含每题来源版本、英文、简中初稿、维度、评分方向、语义取舍、复核重点及权利状态。重点待核 BF50-01 的聚会习语、BF50-17 与 BF50-42 的体谅和情绪感知、BF50-24 与 BF50-29 的受扰和不快、BF50-34 与 BF50-39 的变化与起伏、BF50-27「心软」、BF50-48 的工作语境，以及 BF50-19/49 的非临床情绪措辞。BF50-41 英文含否定结构但官方键为正向。保持句义与方向的纸面核对已做。独立双语和实际答题认知复核待开展。 [50 题台账](evidence/p03-r02/ipip50-items.json) [候选题库](../js/productBigFiveItems.js)
+
+施测说明保留按当前通常的真实情况评价一句话描述自己的贴合程度，回避按理想状态作答。候选省略官方样卷所举的同龄、同性别人群比较，不收集身份、年龄或性别。响应从很不符合到很符合共五级，第 3 项是介于两者之间的有效选择。界面语言、比较提示和逐题展示列为候选施测差异。原始研究的信度、结构和解释不能直接迁移到这些变化。 [官方施测样卷及响应锚点](https://ipip.ori.org/New_IPIP-50-item-scale.htm) [候选配置](../js/productBigFive.js)
+
+每道有效响应是 1–5 的整数，正向取 `x`，反向取 `6 − x`。五个维度各自按 10 题加总，理论范围各为 10–50，中点是 30。所有题完成且属于对应版本才生成报告。理论中点不对应任何人群的平均值。英文来源、候选中文版本 `big-five-ipip50-zh-hans-research-v1`、计分版本 `ipip-bffm50-keyed-1-5-v1` 和报告版本 `big-five-p03-r02-raw-report-v1` 分别保存。 [官方计分说明](https://ipip.ori.org/newScoringInstructions.htm) [逐题权重核对](evidence/p03-r02/ipip50-items.json)
+
+目标用途是具备简体中文阅读能力的成年访客在受控研究入口内解读这次自述。正式发行前安排独立双语与测量专业人员复核，依据题目风险做认知访谈，冻结试测版本、目标人群、样本计划、信度与结构分析方法及异常规则。需要人群比较时另立同用途常模项目。目前没有访谈、试测、专业签收或目标人群常模，工程分值和隐私验证不改变这些状态。 [测试翻译与改编指南](https://members.intestcom.org/files/guideline_test_adaptation_2ed.pdf) [测试标准](https://www.testingstandards.net/open-access-files.html) [发布阻断项](ISSUES.md)

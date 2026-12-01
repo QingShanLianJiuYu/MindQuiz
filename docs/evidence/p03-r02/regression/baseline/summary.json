@@ -1,0 +1,116 @@
+{
+  "source": "102f8024ace650b36d4cb7840d02aa1617047cc7",
+  "mode": "102f8024ace650b36d4cb7840d02aa1617047cc7",
+  "node": "v22.23.5",
+  "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "exit_status": {
+    "install": "0",
+    "quiz": "0",
+    "product-content": "0",
+    "admin": "0",
+    "backend": "0",
+    "account": "0",
+    "guest": "0"
+  },
+  "scope": {
+    "guest_backend": "browser harness simulates anonymous GET user identity",
+    "account_backend": "real local Express application, temporary SQLite, synthetic accounts and transactions",
+    "admin_backend": "synthetic API responses"
+  },
+  "units": {
+    "quiz": {
+      "tests": 92,
+      "pass": 92,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "product-content": {
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "backend": {
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "guests": {
+    "paths": 30,
+    "desktop_viewport": 15,
+    "mobile_viewport": 15,
+    "unique_ids": 30,
+    "recorded_ids": [
+      "attachment-type",
+      "breakup-recovery",
+      "career-power",
+      "color-personality",
+      "communication-style",
+      "company-fit",
+      "decision-style",
+      "dessert-personality",
+      "ei-person",
+      "emotion-energy",
+      "enneagram-simple",
+      "ghibli-character",
+      "happiness-source",
+      "inner-animal",
+      "inner-child",
+      "learning-style",
+      "life-movie",
+      "love-animal",
+      "love-color",
+      "love-ideal-type",
+      "love-weakness",
+      "mbti-simple",
+      "meeting-role",
+      "mental-age",
+      "past-life",
+      "social-role",
+      "spirit-animal",
+      "stress-coping",
+      "thinking-patterns",
+      "work-animal"
+    ],
+    "required_ids_match": true
+  },
+  "admin": {
+    "pass_observed": true
+  },
+  "account": {
+    "pass_observed": true,
+    "harness_sha256": "66e6b93c56efc5c43a3c42b9b62abec1cf1933517f2044759be3f99e5ef03b5c",
+    "ordinary_invocation": true,
+    "raw": "account-browser.log"
+  },
+  "started_at": "2026-12-01T21:34:11+08:00",
+  "finished_at": "2026-12-01T21:41:23+08:00",
+  "timezone": "Asia/Shanghai",
+  "date": "2026-12-01",
+  "reliability": {
+    "tests": 11,
+    "pass": 11,
+    "raw": "reliability.jsonl"
+  },
+  "launcher_isolation": {
+    "groups_passed": 4,
+    "raw": "../isolation-102f802.jsonl"
+  },
+  "syntax": {
+    "status": "pass",
+    "raw": "syntax.log"
+  },
+  "workflow_combined_units": {
+    "tests": 138,
+    "pass": 138,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "raw": "all-units.tap"
+  }
+}

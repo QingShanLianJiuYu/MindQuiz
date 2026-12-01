@@ -1,0 +1,15 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.innerText: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#modal-content').locator('[data-scale-dimension]').and(locator('#modal-content').locator('[data-scale-dimension="extraversion"]')).locator('dt')[22m
+
+    at readReport (/workspace/MindQuiz/tests/ci/product-scale-browser.mjs:237:43)
+    at async runJourney (/workspace/MindQuiz/tests/ci/product-scale-browser.mjs:346:20)
+    at async file:///workspace/MindQuiz/tests/ci/product-scale-browser.mjs:440:55 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

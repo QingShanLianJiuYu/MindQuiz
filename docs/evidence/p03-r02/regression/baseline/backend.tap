@@ -1,0 +1,159 @@
+(node:164379) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:164400) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: production configuration rejects absent and placeholder signing secrets
+ok 1 - production configuration rejects absent and placeholder signing secrets
+  ---
+  duration_ms: 396.21845
+  type: 'test'
+  ...
+# Subtest: isolated API: health, auth, authorization, points, mock orders
+ok 2 - isolated API: health, auth, authorization, points, mock orders
+  ---
+  duration_ms: 4230.412987
+  type: 'test'
+  ...
+# (node:164401) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: admin CSV exports punctuation and leading plus as literal text
+ok 3 - admin CSV exports punctuation and leading plus as literal text
+  ---
+  duration_ms: 1366.691
+  type: 'test'
+  ...
+# (node:164402) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: isolated ledger and order transactions
+    # Subtest: parallel signin awards a single daily credit
+    ok 1 - parallel signin awards a single daily credit
+      ---
+      duration_ms: 84.915157
+      type: 'test'
+      ...
+    # Subtest: parallel sharing recognizes replay before applying the daily cap
+    ok 2 - parallel sharing recognizes replay before applying the daily cap
+      ---
+      duration_ms: 364.250481
+      type: 'test'
+      ...
+    # Subtest: free and paid report retries preserve the receipt and charge once
+    ok 3 - free and paid report retries preserve the receipt and charge once
+      ---
+      duration_ms: 272.279483
+      type: 'test'
+      ...
+    # Subtest: duplicate debit and independent debit contenders cannot overdraw
+    ok 4 - duplicate debit and independent debit contenders cannot overdraw
+      ---
+      duration_ms: 249.992253
+      type: 'test'
+      ...
+    # Subtest: order creation replay, ownership, pay method switch and terminal approval
+    ok 5 - order creation replay, ownership, pay method switch and terminal approval
+      ---
+      duration_ms: 388.870589
+      type: 'test'
+      ...
+    # Subtest: approval and rejection contenders agree with the final audit and credit
+    ok 6 - approval and rejection contenders agree with the final audit and credit
+      ---
+      duration_ms: 210.105641
+      type: 'test'
+      ...
+# [api] 请求处理失败
+# [api] 请求处理失败
+    # Subtest: audit write failure rolls back the order, balance, ledger and keyed adjustment
+    ok 7 - audit write failure rolls back the order, balance, ledger and keyed adjustment
+      ---
+      duration_ms: 413.858456
+      type: 'test'
+      ...
+# [orderCleanup] 已取消 1 个超时订单
+    # Subtest: cleanup cancels only aged pending orders and cancellation is terminal
+    ok 8 - cleanup cancels only aged pending orders and cancellation is terminal
+      ---
+      duration_ms: 177.776912
+      type: 'test'
+      ...
+    # Subtest: concurrent registrations respect the invitation credit cap and uniqueness
+    ok 9 - concurrent registrations respect the invitation credit cap and uniqueness
+      ---
+      duration_ms: 684.938208
+      type: 'test'
+      ...
+    # Subtest: concurrent registrations keep the configured device limit
+    ok 10 - concurrent registrations keep the configured device limit
+      ---
+      duration_ms: 394.328764
+      type: 'test'
+      ...
+    # Subtest: running ledger balances reconcile with the account balance
+    ok 11 - running ledger balances reconcile with the account balance
+      ---
+      duration_ms: 25.439812
+      type: 'test'
+      ...
+    1..11
+ok 4 - isolated ledger and order transactions
+  ---
+  duration_ms: 5613.519581
+  type: 'test'
+  ...
+# (node:164710) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: history is scoped to the current browser session
+    # Subtest: preserves old entries and separates guest, A and B without importing
+    ok 1 - preserves old entries and separates guest, A and B without importing
+      ---
+      duration_ms: 9.923685
+      type: 'test'
+      ...
+    # Subtest: keeps the confirmed session on failed logout and ignores a late account response
+    ok 2 - keeps the confirmed session on failed logout and ignores a late account response
+      ---
+      duration_ms: 23.356043
+      type: 'test'
+      ...
+    # Subtest: hides the previous account during another tab’s session change
+    ok 3 - hides the previous account during another tab’s session change
+      ---
+      duration_ms: 4.249639
+      type: 'test'
+      ...
+    # Subtest: revalidates account on write mismatch before presenting new account data
+    ok 4 - revalidates account on write mismatch before presenting new account data
+      ---
+      duration_ms: 2.24801
+      type: 'test'
+      ...
+    # Subtest: uses an anonymous storage event if BroadcastChannel is unavailable
+    ok 5 - uses an anonymous storage event if BroadcastChannel is unavailable
+      ---
+      duration_ms: 2.962658
+      type: 'test'
+      ...
+    1..5
+ok 5 - history is scoped to the current browser session
+  ---
+  duration_ms: 65.951348
+  type: 'test'
+  ...
+# (node:164790) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: production configuration, seed entry points and API boundary use isolated settings
+ok 6 - production configuration, seed entry points and API boundary use isolated settings
+  ---
+  duration_ms: 2842.501601
+  type: 'test'
+  ...
+1..6
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5728.232283

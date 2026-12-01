@@ -1,0 +1,30 @@
+{"check":"complete research browser journey","result":"pass","viewport":[1440,900],"input":"keyboard","answersSubmitted":50,"labels":["很不符合","较不符合","介于两者之间","较符合","很符合"],"scores":[30,30,30,30,30],"requests":70,"apiPaths":[],"storageWrites":0,"consoleMessages":0,"invalidOptionAndEdit":false,"incompleteFinal":false,"reportReload":false,"reportBackForward":false,"exitRestartAndReload":false,"noPrivateActions":true}
+{"check":"complete research browser journey","result":"pass","viewport":[768,1024],"input":"touch","answersSubmitted":50,"labels":["很不符合","较不符合","介于两者之间","较符合","很符合"],"scores":[10,10,10,10,10],"requests":134,"apiPaths":[],"storageWrites":0,"consoleMessages":0,"invalidOptionAndEdit":false,"incompleteFinal":false,"reportReload":false,"reportBackForward":true,"exitRestartAndReload":false,"noPrivateActions":true}
+{"check":"complete research browser journey","result":"pass","viewport":[390,844],"input":"touch","answersSubmitted":50,"labels":["很不符合","较不符合","介于两者之间","较符合","很符合"],"scores":[50,50,50,50,50],"requests":71,"apiPaths":[],"storageWrites":0,"consoleMessages":0,"invalidOptionAndEdit":true,"incompleteFinal":false,"reportReload":false,"reportBackForward":false,"exitRestartAndReload":false,"noPrivateActions":true}
+{"check":"complete research browser journey","result":"pass","viewport":[320,780],"input":"touch","answersSubmitted":50,"labels":["很不符合","较不符合","介于两者之间","较符合","很符合"],"scores":[20,17,24,21,22],"requests":108,"apiPaths":[],"storageWrites":0,"consoleMessages":0,"invalidOptionAndEdit":false,"incompleteFinal":true,"reportReload":true,"reportBackForward":false,"exitRestartAndReload":false,"noPrivateActions":true}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    max: 50,
++   value: 2
+-   value: 1
+  }
+
+    at questionState (file:///workspace/work/p03-r02-final-exact/source/tests/ci/product-scale-browser.mjs:118:10)
+    at async exitAndReopen (file:///workspace/work/p03-r02-final-exact/source/tests/ci/product-scale-browser.mjs:203:3)
+    at async runJourney (file:///workspace/work/p03-r02-final-exact/source/tests/ci/product-scale-browser.mjs:334:42)
+    at async file:///workspace/work/p03-r02-final-exact/source/tests/ci/product-scale-browser.mjs:462:55 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: { value: 2, max: 50 },
+  expected: { value: 1, max: 50 },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

@@ -137,3 +137,9 @@ P00 退出条件：核心路径运行通过或明确阻塞并批准处理计划�
 从远端 `codex/p02-r03-launch-candidate` 的 `defc75f` 开始。它与上一轮功能受测 `a3402cd` 的应用、脚本、测试和依赖完全一致。远端 main 仍为 `7e929d5`。PR #2 `d1481b3` 为 PR #3 `c604da0` 祖先，两者已包含在候选历史中，继续沿用 P02-R03 集成路线。
 
 本轮分段保留账号回归工具 `34c4e4d`、四项阶段门 `f47f873`、五项初版 `f3c9666` 和五项终版 `6c428ab`。四项归档已通过社交恢复的单项评分及实际候选操作后才实施团队协作。需回退到三项时，可切回本轮原始候选 `defc75f`。正式集成由维护者在届时目标分支复核祖先、差异及发布门。 [本轮 QA](QA.md#p03-r01-题库扩展与账号观察窗口) · [相对上一轮的差异](https://github.com/QingShanLianJiuYu/MindQuiz/compare/codex/p02-r03-launch-candidate...codex/p03-r01-content-expansion)
+
+## P03-R02 · 继承与研究入口
+
+本轮从远端 `codex/p03-r01-content-expansion` 的交付提交 `102f802` 起步。其应用、构建、测试、脚本与上一轮实际功能提交 `6c428ab` 一致。远端 main 为 `7e929d5`，开放的 PR #2 `d1481b3` 是 PR #3 `c604da0` 的祖先，两者均存在于本轮候选的历史。未重复合并。
+
+默认候选仍是继承的五项，旧目录的 30 项和账户入口依原合同。新增研究只由环回候选启动器显式开启，以路径及标记进入。需停用研究时，用默认启动命令恢复五项候选。正式集成前重新核对届时的祖先、发布和用户数据门。 [本轮 QA](QA.md#p03-r02-五维量表研究与回归) · [分支比较](https://github.com/QingShanLianJiuYu/MindQuiz/compare/codex/p03-r01-content-expansion...codex/p03-r02-ipip-scale)

@@ -1,0 +1,458 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "P03-R02-2026-12-01",
+  "project": "MindQuiz",
+  "title": "大五人格开放量表与多维度评分引擎专项",
+  "reviewed_on": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "source": {
+    "repository": "QingShanLianJiuYu/MindQuiz",
+    "main": "7e929d526633607d5d44b3e834f3cec807f18334",
+    "baseline_branch": "codex/p03-r01-content-expansion",
+    "baseline": "102f8024ace650b36d4cb7840d02aa1617047cc7",
+    "baseline_functional": "6c428ab2e61ec5f35486de72b651da45b264a1c2",
+    "candidate_branch": "codex/p03-r02-ipip-scale",
+    "scoring": "41073b5588a8dda93ec3ab6a879b1c558c19aee6",
+    "initial_research": "6ebb2b65cd8ee8010854a49e9b11d03f3d81e548",
+    "tested_final": "6f9d2d5513d2f388102e347f3c02fcfc740481c5",
+    "open_prs": [
+      {
+        "id": 2,
+        "head": "d1481b3ca0f441bbcf7d4c2797540f518f923b7b",
+        "state": "open",
+        "included_as_ancestor": true,
+        "observed_check": "success",
+        "run_id": 46472177491
+      },
+      {
+        "id": 3,
+        "head": "c604da03f130c600776aa9fc9654bfa44d64014f",
+        "state": "open",
+        "included_as_ancestor": true,
+        "observed_check": "success",
+        "run_id": 46474565821
+      }
+    ],
+    "ancestry_evidence": "docs/evidence/p03-r02/regression/inherited-ancestry.txt",
+    "paths_with_behavior_changes": [
+      "js/main.js",
+      "js/productView.js",
+      "js/productScale.js",
+      "js/productScaleView.js",
+      "js/productBigFive.js",
+      "js/productBigFiveItems.js",
+      "css/product-scale.css",
+      "assets/p03-r02/big-five.webp",
+      "scripts/serve-product-candidate.mjs"
+    ]
+  },
+  "environment": {
+    "node": "22.23.5",
+    "browser": "Chromium 156.0.8078.79",
+    "playwright": "1.56.1",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        780
+      ],
+      [
+        320,
+        600
+      ]
+    ],
+    "simulated_touch": true,
+    "candidate_command": "node scripts/serve-product-candidate.mjs 5508 --research",
+    "candidate_url": "http://127.0.0.1:5508/candidate/research/big-five/",
+    "commands": [
+      "node --experimental-default-type=module --test tests/ci/product-scale.test.mjs",
+      "node --experimental-default-type=module tests/ci/product-scale-browser.mjs",
+      "MQ_CANDIDATE_PHASE=5 node --experimental-default-type=module tests/ci/product-browser.mjs",
+      "MQ_CANDIDATE_PHASE=5 node --experimental-default-type=module tests/ci/product-catalog-browser.mjs"
+    ],
+    "preview": "仅环回，当前云实例公开门户只有 SSH。",
+    "production_used": false,
+    "data": "合成答卷、合成账户及订单、临时 SQLite，旧访客测试使用合成访客身份。"
+  },
+  "gate_results": [
+    {
+      "id": "G0",
+      "area": "现有引擎与继承基线",
+      "status": "工程候选通过",
+      "detail": "冻结 102f802，在真实隔离应用复验。原 winners 合同保留，新增共享会话下的独立量表计分与报告。",
+      "evidence": [
+        "docs/evidence/p03-r02/integrated-regression.json",
+        "docs/DECISIONS.md"
+      ]
+    },
+    {
+      "id": "G1",
+      "area": "开放来源与权利",
+      "status": "工程候选通过",
+      "detail": "选用 Goldberg (1992) 标记的 IPIP 50 题词汇因子量表。官方编号样卷与官方分组键一致，题项为公有领域。英文、翻译、封面及正式发行分别记录。",
+      "evidence": [
+        "docs/CONTENT.md",
+        "docs/evidence/p03-r02/scoring/official-joined-key.json",
+        "docs/evidence/p03-r02/artwork.json"
+      ]
+    },
+    {
+      "id": "G2",
+      "area": "中文初译与逐题可追溯",
+      "status": "工程候选通过",
+      "detail": "完整保留原 50 题及题号、因子、方向。独立简体初译与五级响应，标记语义和文化风险。正式双语评审和认知访谈待完成。",
+      "evidence": [
+        "docs/evidence/p03-r02/ipip50-items.json",
+        "js/productBigFiveItems.js"
+      ]
+    },
+    {
+      "id": "G3",
+      "area": "多维度评分与兼容",
+      "status": "工程候选通过",
+      "detail": "五维分别按每维十题累加。真实结果独立类型、维度和版本，拒绝未完成、重复及非法输入。原类型计分、报告及历史契约继续运行。",
+      "evidence": [
+        "js/productScale.js",
+        "js/productBigFive.js",
+        "docs/evidence/p03-r02/integrated-regression.json"
+      ]
+    },
+    {
+      "id": "G4",
+      "area": "独立计分核对",
+      "status": "工程候选通过",
+      "detail": "固定手算、逐题 250 个映射、边界与固定种子 256 组。计分、方向、改答和无效路径均用独立预期。",
+      "evidence": [
+        "docs/evidence/p03-r02/scoring/independent-review.md",
+        "docs/evidence/p03-r02/scoring/fixed-mixed.json",
+        "docs/evidence/p03-r02/regression/final/workflow-scale-units.tap"
+      ]
+    },
+    {
+      "id": "G5",
+      "area": "真实 50 题答题体验",
+      "status": "工程候选通过",
+      "detail": "五种视口各完整提交 50 题。实测改答、暂停退出、缺答、异常输入及键盘焦点。冻结初版触控误选在终版同动作下通过。",
+      "evidence": [
+        "docs/evidence/p03-r02/scale-browser.jsonl",
+        "docs/evidence/p03-r02/regression/research-real-touch-before-fix.log",
+        "docs/evidence/p03-r02/regression/research-real-touch-after-fix.log"
+      ]
+    },
+    {
+      "id": "G6",
+      "area": "五维报告与解释",
+      "status": "工程候选通过",
+      "detail": "显示每维原始分、理论范围、方向、定义、反思问题、限制和隐私。采用文字数值与横条。情绪稳定性高分指向稳定。",
+      "evidence": [
+        "docs/evidence/p03-r02/screens/desktop-report.webp",
+        "docs/evidence/p03-r02/screens/short-touch-report-stability.webp",
+        "docs/DESIGN.md"
+      ]
+    },
+    {
+      "id": "G7",
+      "area": "真实数据边界",
+      "status": "工程候选通过",
+      "detail": "研究仅在当前页面处理。网络无 API、请求内容或查询字段，存储和 Cookie 快照不变。退出、重开、刷新或前进后退不会取回私人报告。研究没有分享链接、下载、草稿或历史动作。",
+      "evidence": [
+        "docs/evidence/p03-r02/scale-browser.jsonl",
+        "docs/evidence/p03-r02/regression/research-real-touch-after-fix.log",
+        "docs/evidence/p03-r02/runner/real-default-comparison.jsonl"
+      ]
+    },
+    {
+      "id": "G8",
+      "area": "全量工程回归",
+      "status": "工程候选通过",
+      "detail": "最终功能固定快照全部流程通过。涵盖 155 单元、22 API、30 旧游客、11 可靠性、63 五项产品浏览器、55 目录和 7 研究浏览器，以及真实本机合成账号和模拟管理员。",
+      "evidence": [
+        "docs/evidence/p03-r02/integrated-regression.json",
+        "docs/evidence/p03-r02/product-browser.jsonl",
+        "docs/evidence/p03-r02/catalog-browser.jsonl"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "priority": "P1",
+      "area": "量表来源及权利",
+      "found": "IPIP 站有多个相似版本。按名称套用可能混入其他题项与方向，直接 HTTPS 在本环境返回 403。",
+      "verified_response": "用官方搜索连接器读取同一站点的样卷、分组键、权限、译本和常模页，逐句按英文题面联结。保留编号版本，放弃混用或缩短。",
+      "evidence": "docs/evidence/p03-r02/scoring/official-joined-key.json"
+    },
+    {
+      "id": "F02",
+      "priority": "P1",
+      "area": "简体语义适配",
+      "found": "窄义词、习惯用语、担心与情绪措辞、抽象词组和教育背景影响是逐题问题。繁体抄转不足以证明同义。",
+      "verified_response": "逐题独立初译，保存待回译与认知访谈缘由。记录省略同龄／同性别比较的施测差异。中文内容保留研究候选，暂不声称等值。",
+      "evidence": "docs/evidence/p03-r02/ipip50-items.json"
+    },
+    {
+      "id": "F03",
+      "priority": "P1",
+      "area": "多维计分与键向",
+      "found": "原类型最高分数据会将五个独立方向误读为相互竞争。稳定性的八个反向题容易把第四维解释翻转。",
+      "verified_response": "独立按维有序计分，保留稳定方向。完整重算时不累计旧答案。250 个映射、手算、边界和固定种子对照实测通过。",
+      "evidence": "docs/evidence/p03-r02/scoring/independent-review.md"
+    },
+    {
+      "id": "F04",
+      "priority": "P1",
+      "area": "报告解释",
+      "found": "雷达面积、展示排名和人群百分比需要额外依据，也会让窄屏标签难读。",
+      "verified_response": "使用固定理论范围与横向条图，附原始数值、各自解释及问题。理论中点说明不当作群体均值。逐维核对文本与元素真实值。",
+      "evidence": "docs/evidence/p03-r02/screens/phone-report.webp"
+    },
+    {
+      "id": "F05",
+      "priority": "P1",
+      "area": "50 题交互",
+      "found": "320×600 初版第二个真实触点移到下一题第五项，已答数升为 2。初期还见到两个验证探针自身的问题。",
+      "verified_response": "保留缺答独立触点，保留真实快速连点原始失败。研究选项套用重复点击保护。终版同点已答数保持 1，后续独立触控可用，五视口各跑完整 50 题。",
+      "evidence": "docs/evidence/p03-r02/regression/research-real-touch-after-fix.log"
+    },
+    {
+      "id": "F06",
+      "priority": "P1",
+      "area": "隐私与分享",
+      "found": "五维自述加入老的草稿或摘要，会把更敏感信息写入现有历史空间。",
+      "verified_response": "拒绝复用研究历史、PNG 和分享入口。研究答卷与报告内存存续，覆盖实际清除。实跑捕获请求、浏览器存储事件、Cookie、URL与下载。",
+      "evidence": "docs/evidence/p03-r02/scale-browser.jsonl"
+    },
+    {
+      "id": "F07",
+      "priority": "P1",
+      "area": "维护与存量兼容",
+      "found": "将多维嵌进 winners 或全面重写的改动面扩大到题库、报告、历史及账户。",
+      "verified_response": "共享会话，独立量表计分、渲染和静态门控。默认五项字节一致，30 项旧路径和旧账号实跑。",
+      "evidence": "docs/evidence/p03-r02/runner/real-default-comparison.jsonl"
+    },
+    {
+      "id": "F08",
+      "priority": "P1",
+      "area": "全量工程与版本边界",
+      "found": "工程用例覆盖未提供真实发布、真实样本、真机或测量证据。",
+      "verified_response": "保留各次失败及退出码，最终按精确功能源码重跑各套件。分开标记工程通过和正式发布待批。",
+      "evidence": "docs/evidence/p03-r02/integrated-regression.json"
+    }
+  ],
+  "scoring": {
+    "label": "50-item IPIP representation of the Goldberg (1992) markers for the Big-Five factor structure",
+    "scale_id": "ipip-goldberg-1992-bfm-50",
+    "test_id": "big-five",
+    "mode": "scale",
+    "official_numbered": "https://ipip.ori.org/New_IPIP-50-item-scale.htm",
+    "official_grouped_key": "https://ipip.ori.org/newBigFive5broadKey.htm",
+    "official_permission": "https://ipip.ori.org/newPermission.htm",
+    "official_scoring": "https://ipip.ori.org/newScoringInstructions.htm",
+    "versions": {
+      "content": "big-five-ipip50-zh-hans-research-v1",
+      "scoring": "ipip-bffm50-keyed-1-5-v1",
+      "report": "big-five-p03-r02-raw-report-v1"
+    },
+    "items": 50,
+    "positive_items": 26,
+    "reverse_items": 24,
+    "item_response_values": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "positive": "v",
+    "reverse": "6 - v",
+    "raw_dimension_range": [
+      10,
+      50
+    ],
+    "theoretical_midpoint": 30,
+    "dimensions": [
+      {
+        "id": "extraversion",
+        "title": "外向性",
+        "items": 10,
+        "positive": 5,
+        "reverse": 5
+      },
+      {
+        "id": "agreeableness",
+        "title": "宜人性",
+        "items": 10,
+        "positive": 6,
+        "reverse": 4
+      },
+      {
+        "id": "conscientiousness",
+        "title": "尽责性",
+        "items": 10,
+        "positive": 6,
+        "reverse": 4
+      },
+      {
+        "id": "emotionalStability",
+        "title": "情绪稳定性",
+        "items": 10,
+        "positive": 2,
+        "reverse": 8
+      },
+      {
+        "id": "intellectImagination",
+        "title": "智性／想象力",
+        "items": 10,
+        "positive": 7,
+        "reverse": 3
+      }
+    ],
+    "fixed_expected": {
+      "all_neutral": [
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "keyed_min": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "keyed_max": [
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "manual_mixed": [
+        22,
+        28,
+        29,
+        25,
+        33
+      ],
+      "browser_mixed": [
+        20,
+        17,
+        24,
+        21,
+        22
+      ]
+    },
+    "response_mappings_verified": 250,
+    "seeded_vectors_verified": 256,
+    "approved_target_norms": false,
+    "item_review_ledger": "docs/evidence/p03-r02/ipip50-items.json",
+    "independent_expected": "docs/evidence/p03-r02/scoring/fixed-mixed.json"
+  },
+  "tests": {
+    "baseline": {
+      "unit": 138,
+      "isolated_backend": 22,
+      "legacy_guests": 30,
+      "legacy_reliability": 11,
+      "candidate_browser": 63,
+      "catalog_browser": 55
+    },
+    "final": {
+      "unit": 155,
+      "scale_unit": 17,
+      "isolated_backend": 22,
+      "legacy_guests": 30,
+      "legacy_reliability": 11,
+      "candidate_browser": 63,
+      "catalog_browser": 55,
+      "candidate_paths": 25,
+      "animal_results": 12,
+      "candidate_png_downloads": 38,
+      "scale_browser": 7,
+      "scale_full_journeys": 5,
+      "scale_answers_submitted": 250,
+      "local_account": "pass",
+      "synthetic_admin": "pass"
+    },
+    "scale_privacy": {
+      "same_origin_static_gets": 530,
+      "api_requests": 0,
+      "storage_mutation_calls": 0,
+      "console_messages": 0,
+      "private_downloads": 0,
+      "evidence": "docs/evidence/p03-r02/scale-browser.jsonl"
+    },
+    "first_failures_preserved": {
+      "command_path": "docs/evidence/p03-r02/regression/initial-command-path.log",
+      "obsolete_selector": "docs/evidence/p03-r02/regression/browser-worktree.log",
+      "missing_answer_tap_overlap_in_probe": "docs/evidence/p03-r02/regression/browser-retest.log",
+      "genuine_relocated_double_tap": "docs/evidence/p03-r02/regression/pre-fix-exact-scale-browser.log",
+      "independent_double_tap_reproduction": "docs/evidence/p03-r02/regression/research-real-touch-before-fix.log"
+    },
+    "raw_and_exits": "docs/evidence/p03-r02/integrated-regression.json",
+    "screens": "docs/evidence/p03-r02/README.md"
+  },
+  "data_and_rights": {
+    "ipip_original_items": "IPIP 英文原题为公有领域，附官方来源。",
+    "translation": "独立的简体中文研究适配初译。双语与测量专业复核、认知访谈、试测和适用性待确认。",
+    "cover": "原创简报生成，项目内研究候选。正式资产及使用权待签收。",
+    "data_lifetime": "当前研究页，会话内存。产生报告后释放原始答卷，离开、刷新、重开清除报告。",
+    "research_optional_drafts": false,
+    "related_to_account": false,
+    "research_share_or_export": false,
+    "research_upload": false
+  },
+  "release": {
+    "engineering_candidate_status": "passed",
+    "formal_assessment_release_approved": false,
+    "allowed_default_candidate_ids": [
+      "spirit-animal",
+      "communication-style",
+      "happiness-source",
+      "ei-person",
+      "meeting-role"
+    ],
+    "research_entry_opt_in": true,
+    "release_rollback_baseline": "102f8024ace650b36d4cb7840d02aa1617047cc7",
+    "open_p0": [
+      "MQ-001",
+      "MQ-002",
+      "MQ-003",
+      "MQ-004",
+      "MQ-005"
+    ],
+    "pull_request": "沿用既有 PR 自动审批拦截，提交远端独立分支及比较链接，未申请合并。",
+    "comparison": "https://github.com/QingShanLianJiuYu/MindQuiz/compare/codex/p03-r01-content-expansion...codex/p03-r02-ipip-scale"
+  },
+  "untested": [
+    "中文测量适用性、双语正式复核、真实受试者认知访谈和试测",
+    "正式信度、结构效度、跨群体等值及目标常模",
+    "真实手机、Safari 及完整读屏",
+    "生产性能、正式上线与支付、真实数据",
+    "封面和正式发行授权签收"
+  ],
+  "next_actions": [
+    "独立双语与测量复核，冻结适配条件后，以获准的认知访谈和小规模试测检验语义、题序、理解与用时。",
+    "真实设备、Safari 和读屏专项核验。",
+    "正式集成前复核祖先、部署范围、隐私、用户权益、内容与封面权利及五项 P0。候选不自动成为第六项。"
+  ],
+  "console_sync": {
+    "submitted": false,
+    "status": "stored_in_repository",
+    "reason": "当前评审控制台只支持 navigation 与 newtab 项目。"
+  }
+}

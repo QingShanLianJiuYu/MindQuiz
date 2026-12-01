@@ -1,0 +1,304 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "source_snapshots": {
+    "baseline": {
+      "source": "102f8024ace650b36d4cb7840d02aa1617047cc7",
+      "started_inherited_at": "2026-12-01T21:34:11+08:00",
+      "finished_inherited_at": "2026-12-01T21:41:23+08:00",
+      "inherited": {
+        "units": 138,
+        "backend": 22,
+        "guests": 30,
+        "reliability": 11,
+        "ordinary_account": "pass",
+        "synthetic_admin": "pass",
+        "launcher": {
+          "groups_passed": 4,
+          "raw": "../isolation-102f802.jsonl"
+        },
+        "raw": {
+          "all-units.tap": "regression/baseline/all-units.tap",
+          "backend.tap": "regression/baseline/backend.tap",
+          "guest-browser.log": "regression/baseline/guest-browser.log",
+          "reliability.jsonl": "regression/baseline/reliability.jsonl",
+          "account-browser.log": "regression/baseline/account-browser.log",
+          "admin-browser.log": "regression/baseline/admin-browser.log",
+          "server-install.log": "regression/baseline/server-install.log",
+          "syntax.log": "regression/baseline/syntax.log",
+          "exits.tsv": "regression/baseline/exits.tsv",
+          "launcher_isolation": "regression/isolation-102f802.jsonl",
+          "summary": "regression/baseline/summary.json"
+        },
+        "processes": {
+          "install": 0,
+          "quiz": 0,
+          "product-content": 0,
+          "admin": 0,
+          "backend": 0,
+          "account": 0,
+          "guest": 0
+        }
+      },
+      "product": {
+        "passed": 63,
+        "exit": 0,
+        "checks": {
+          "runner isolation": 1,
+          "candidate marker guard": 1,
+          "short-screen brand and favicon": 1,
+          "direct mobile intro waits for layout CSS": 1,
+          "core candidate path": 25,
+          "refresh, exit, resume, offline": 5,
+          "storage failure": 5,
+          "independent additional outcome": 11,
+          "default invitation privacy": 1,
+          "illustrated role report and PNG": 9,
+          "card privacy and export typography stress": 1,
+          "missing role portrait scope and PNG": 1,
+          "cover asset HTTP failure": 1
+        },
+        "raw": "baseline-product-browser.jsonl"
+      },
+      "catalog": {
+        "passed": 55,
+        "exit": 0,
+        "checks": {
+          "approved real candidate cards": 5,
+          "empty directory feedback": 5,
+          "simulated filter zero results feeds existing empty state": 5,
+          "synthetic catalog scale": 15,
+          "real card cover failure fallback": 15,
+          "real candidate directory entry and return": 5,
+          "synthetic long title and introduction": 5
+        },
+        "raw": "baseline-catalog-browser.jsonl"
+      }
+    },
+    "research_initial": {
+      "source": "6ebb2b65cd8ee8010854a49e9b11d03f3d81e548",
+      "started_inherited_at": "2026-12-01T21:47:59+08:00",
+      "finished_inherited_at": "2026-12-01T21:56:47+08:00",
+      "inherited": {
+        "units": 155,
+        "backend": 22,
+        "guests": 30,
+        "reliability": 11,
+        "ordinary_account": "pass",
+        "synthetic_admin": "pass",
+        "launcher": {
+          "groups_passed": 4,
+          "raw": "../isolation-6ebb2b6.jsonl",
+          "research_resource_modes": {
+            "tests": 2,
+            "pass": 2,
+            "raw": "../isolation-research-opt-in-6ebb2b6.jsonl"
+          }
+        },
+        "raw": {
+          "exits.tsv": "regression/pre-fix/exits.tsv",
+          "launcher_isolation": "regression/isolation-6ebb2b6.jsonl",
+          "research_launcher_isolation": "regression/isolation-research-opt-in-6ebb2b6.jsonl",
+          "summary": "regression/pre-fix/summary.json"
+        },
+        "processes": {
+          "install": 0,
+          "quiz": 0,
+          "product-content": 0,
+          "admin": 0,
+          "backend": 0,
+          "account": 0,
+          "guest": 0
+        }
+      },
+      "product": {
+        "passed": 63,
+        "exit": 0,
+        "checks": {
+          "runner isolation": 1,
+          "candidate marker guard": 1,
+          "short-screen brand and favicon": 1,
+          "direct mobile intro waits for layout CSS": 1,
+          "core candidate path": 25,
+          "refresh, exit, resume, offline": 5,
+          "storage failure": 5,
+          "independent additional outcome": 11,
+          "default invitation privacy": 1,
+          "illustrated role report and PNG": 9,
+          "card privacy and export typography stress": 1,
+          "missing role portrait scope and PNG": 1,
+          "cover asset HTTP failure": 1
+        },
+        "raw": "regression/pre-fix-product-browser.jsonl"
+      },
+      "catalog": {
+        "passed": 55,
+        "exit": 0,
+        "checks": {
+          "approved real candidate cards": 5,
+          "empty directory feedback": 5,
+          "simulated filter zero results feeds existing empty state": 5,
+          "synthetic catalog scale": 15,
+          "real card cover failure fallback": 15,
+          "real candidate directory entry and return": 5,
+          "synthetic long title and introduction": 5
+        },
+        "raw": "regression/pre-fix-catalog-browser.jsonl"
+      },
+      "scale": {
+        "completed_before_failure": 4,
+        "exit": 1,
+        "failure": "320×600 的快速第二次触控误选了下一道题，实答数从 1 变为 2。",
+        "raw": "regression/pre-fix-exact-scale-browser.log"
+      }
+    },
+    "final": {
+      "source": "6f9d2d5513d2f388102e347f3c02fcfc740481c5",
+      "started_inherited_at": "2026-12-01T21:50:39+08:00",
+      "finished_inherited_at": "2026-12-01T21:59:02+08:00",
+      "inherited": {
+        "units": 155,
+        "backend": 22,
+        "guests": 30,
+        "reliability": 11,
+        "ordinary_account": "pass",
+        "synthetic_admin": "pass",
+        "launcher": {
+          "groups_passed": 4,
+          "raw": "../isolation-6f9d2d5.jsonl",
+          "research_resource_modes": {
+            "tests": 2,
+            "pass": 2,
+            "raw": "../isolation-research-opt-in-6f9d2d5.jsonl"
+          }
+        },
+        "raw": {
+          "all-units.tap": "regression/final/all-units.tap",
+          "backend.tap": "regression/final/backend.tap",
+          "guest-browser.log": "regression/final/guest-browser.log",
+          "reliability.jsonl": "regression/final/reliability.jsonl",
+          "account-browser.log": "regression/final/account-browser.log",
+          "admin-browser.log": "regression/final/admin-browser.log",
+          "server-install.log": "regression/final/server-install.log",
+          "syntax.log": "regression/final/syntax.log",
+          "exits.tsv": "regression/final/exits.tsv",
+          "workflow-legacy-units.tap": "regression/final/workflow-legacy-units.tap",
+          "workflow-scale-units.tap": "regression/final/workflow-scale-units.tap",
+          "launcher_isolation": "regression/isolation-6f9d2d5.jsonl",
+          "research_launcher_isolation": "regression/isolation-research-opt-in-6f9d2d5.jsonl",
+          "summary": "regression/final/summary.json"
+        },
+        "processes": {
+          "install": 0,
+          "quiz": 0,
+          "product-content": 0,
+          "admin": 0,
+          "backend": 0,
+          "account": 0,
+          "guest": 0
+        }
+      },
+      "product": {
+        "passed": 63,
+        "exit": 0,
+        "checks": {
+          "runner isolation": 1,
+          "candidate marker guard": 1,
+          "short-screen brand and favicon": 1,
+          "direct mobile intro waits for layout CSS": 1,
+          "core candidate path": 25,
+          "refresh, exit, resume, offline": 5,
+          "storage failure": 5,
+          "independent additional outcome": 11,
+          "default invitation privacy": 1,
+          "illustrated role report and PNG": 9,
+          "card privacy and export typography stress": 1,
+          "missing role portrait scope and PNG": 1,
+          "cover asset HTTP failure": 1
+        },
+        "raw": "product-browser.jsonl",
+        "download_count": 38,
+        "download_manifest": "inherited-png-manifest.json",
+        "animal_result_count": 12
+      },
+      "catalog": {
+        "passed": 55,
+        "exit": 0,
+        "checks": {
+          "approved real candidate cards": 5,
+          "empty directory feedback": 5,
+          "simulated filter zero results feeds existing empty state": 5,
+          "synthetic catalog scale": 15,
+          "real card cover failure fallback": 15,
+          "real candidate directory entry and return": 5,
+          "synthetic long title and introduction": 5
+        },
+        "raw": "catalog-browser.jsonl"
+      },
+      "scale": {
+        "passed": 7,
+        "exit": 0,
+        "complete_journeys": 5,
+        "answers_submitted": 250,
+        "raw": "scale-browser.jsonl"
+      }
+    }
+  },
+  "environment": {
+    "node": "22.23.5",
+    "playwright": "1.56.1",
+    "chromium": "156.0.8078.79",
+    "target": "本机隔离候选。没有生产账号、真实支付或答卷。"
+  },
+  "commands": {
+    "legacy_and_candidate": "参见根目录 .github/workflows/quality.yml 的单元、API 和浏览器步骤。五项浏览器使用 MQ_CANDIDATE_PHASE=5。",
+    "scale_unit": "node --experimental-default-type=module --test tests/ci/product-scale.test.mjs",
+    "scale_browser": "node --experimental-default-type=module tests/ci/product-scale-browser.mjs",
+    "account_data": "本机真实 Express 与临时 SQLite，使用合成账号及订单。",
+    "admin_data": "后端响应为合成夹具。"
+  },
+  "failures_preserved": [
+    {
+      "exit": 1,
+      "description": "首条命令输入了不存在的脚本路径。按正确文件继续。",
+      "raw": "regression/initial-command-path.log",
+      "source": "6ebb2b65cd8ee8010854a49e9b11d03f3d81e548"
+    },
+    {
+      "exit": 1,
+      "description": "工作区首轮报告断言仍等待已换掉的 dt 节点。调整为实际报告语义。",
+      "raw": "regression/browser-worktree.log"
+    },
+    {
+      "exit": 1,
+      "description": "工作区缺答探针在 49ms 内同位置被 Chromium 当成第二次点击。以独立触点验证缺答，并另设真正连点。",
+      "raw": "regression/browser-retest.log"
+    },
+    {
+      "exit": 1,
+      "description": "真实短屏跨题误选，与主研究脚本同源。",
+      "raw": "regression/research-real-touch-before-fix.log",
+      "source": "6ebb2b65cd8ee8010854a49e9b11d03f3d81e548"
+    },
+    {
+      "completed_before_failure": 4,
+      "exit": 1,
+      "failure": "320×600 的快速第二次触控误选了下一道题，实答数从 1 变为 2。",
+      "raw": "regression/pre-fix-exact-scale-browser.log"
+    }
+  ],
+  "scoped_retake": {
+    "source": "6f9d2d5513d2f388102e347f3c02fcfc740481c5",
+    "checks_passed": 3,
+    "exit": 0,
+    "raw": "regression/research-real-touch-after-fix.log",
+    "source_integrity": "regression/research-archive-source-digests.json",
+    "short_screen_report_reading": {
+      "exit": 0,
+      "raw": "regression/short-touch-report-reading.log",
+      "screenshot": "screens/short-touch-report-stability.webp",
+      "note": "320×600 完整 50 题后，定位实际报告的第 4 个解释段并滚动至视口中央。校验情绪稳定性标题、稳定方向文字及全部解释段落均落在视口。"
+    }
+  },
+  "quality_workflow_note": "本地按实际快照验证，未用本地结果代替远端 GitHub Actions 结论。"
+}

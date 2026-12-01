@@ -1,0 +1,17 @@
+node:internal/modules/run_main:53
+      throw err;
+      ^
+
+Error: ENOENT: no such file or directory, lstat '/workspace/work/p03-r02-final-exact/source/tests/ci/product-product-browser.mjs'
+    at Object.realpathSync (node:fs:2801:29)
+    at toRealPath (node:internal/modules/helpers:61:13)
+    at resolveMainPath (node:internal/modules/run_main:47:18)
+    at Object.executeUserEntryPoint (node:internal/modules/run_main:163:20)
+    at node:internal/main/run_main_module:27:40 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'lstat',
+  path: '/workspace/work/p03-r02-final-exact/source/tests/ci/product-product-browser.mjs'
+}
+
+Node.js v22.23.5

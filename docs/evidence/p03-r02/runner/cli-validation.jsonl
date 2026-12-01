@@ -1,0 +1,7 @@
+{"args": ["0"], "research_http": 404, "listed_only_on_enable": false}
+{"args": ["0", "--research"], "research_http": 200, "listed_only_on_enable": true}
+{"args": ["--research"], "research_http": 200, "listed_only_on_enable": true}
+{"args": ["0", "--unknown"], "process_exit": 1}
+{"args": ["--research", "0"], "process_exit": 1}
+{"args": ["0", "--research", "--research"], "process_exit": 1}
+{"mode": "production", "process_exit": 1}
