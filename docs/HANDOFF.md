@@ -10,8 +10,9 @@
 - `MQD-007` 和 `MQD-011` 两项发布准备的隔离演练已通过。MQ-001 至 MQ-005 的正式发行为另一项验收，全部继续开放。 [状态与证据](QA.md#v2-接管与发布准备)
 - `MQD-008`、`MQD-009`、`MQD-023` 分别通过记忆、职业、同设备双人及继承全量。最新完整受测为 `e30423e`。 [记忆](evidence/p03-r04/final-regression.json) · [职业](evidence/p03-r05/final-regression.json) · [双人](evidence/p03-r06/final-regression.json)
 - `MQD-021` 的 `5562516` 已完成 18 个冻结进程。使用 `--decision-checklist` 和 `/candidate/research/decision-checklist/`，真实用户比较另行执行。`MQD-025` 的人生电影和旧压力图卡取证已保存，`MQD-026` 的单字校对及全部 16,384 个结果已通过。 [全量](evidence/p03-r07/checklist/final-regression.json) · [存量取证](evidence/p03-r07/legacy-followup/README.md)
-- P03-R08 的 `c5fdc5a` 已通过 20 个冻结进程。`fc8a0c7` 已通过四条焦点定向，完整 21 个进程另行收齐。 [R08 全量](evidence/p03-r08/final/final-regression.json) · [焦点](evidence/mq-v2/research-focus/README.md)
-- 独立制品的 70 项 HTTP、10 次实际流程及 62 项适配继承记录已保存。当前推进一个共用控制器职责抽取及 WebKit 代表性流程，未开始生产发布。 [制品复现](evidence/mq-v2/candidate-closure/README.md) · [迁移范围](evidence/mq-v2/candidate-architecture/README.md) · [队列](TASK_QUEUE.json)
+- P03-R08 的 `c5fdc5a` 已通过 20 项。最近完整冻结 `fc8a0c7` 的 21 项也已完成。另有 WebKit 代表性流程 16 条及焦点六条。 [R08 全量](evidence/p03-r08/final/final-regression.json) · [焦点全量](evidence/mq-v2/research-focus/final/final-regression.json) · [WebKit](evidence/mq-v2/compatibility/webkit/README.md)
+- `602489d` 的实际双席位 WebKit 连触修复已验证，`b6bb64e` 抽取共用模态职责，完整继承回归中。独立制品的 70 项 HTTP、10 次实跑、62 项适配继承证据已保存，正在用同一份模态模块复验。 [连触](evidence/p03-r06/webkit-consent/README.md) · [模态职责](evidence/mq-v2/modal-slice/README.md) · [制品复现](evidence/mq-v2/candidate-closure/README.md)
+- `eee0304` 移除旧锁定报告虚构排名、预览及对应样式。实际访客反向复现与修订已保存。完整旧画像通用文案另做隔离评审。 [预览证据](evidence/p03-r07/locked-preview/README.md) · [队列](TASK_QUEUE.json)
 
 ```sh
 git switch codex/mindquiz-development

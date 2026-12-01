@@ -1,0 +1,632 @@
+{
+  "sourceRef": "fc8a0c77bcac479fbb460986348a371664ec676a",
+  "patchSha256": "06ca7f89526ff0830ffddba458527625324adb2ebc633df29ab9c21c4c5d1838",
+  "baselineMainSha256": "6e1b397330197f2f7003ed73a1634cdad0f4a18bdfff6166a718229a0d4dc2f0",
+  "patchedMainSha256": "1088fa271bea05dd07c8e29c9c12ea00fd3e2316ba2b48b8c345ee0c2228e22f",
+  "modalModuleSha256": "cb8e012d09018ae1a11947a862d71605160292c1874d6e3da6c67bddfc772caf",
+  "scope": "isolated Chromium real DOM with manual scheduler and synthetic overlays/accounts. Extracts exact baseline/patch modal functions and real main callbacks without importing full app.",
+  "pairedScenarios": 8,
+  "observations": [
+    {
+      "name": "normal-close-focus",
+      "points": [
+        {
+          "step": "opened",
+          "classes": [
+            "modal-enter"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "First",
+          "children": 3,
+          "trial": "first",
+          "attemptPhase": "complete",
+          "revision": 1,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "first frame",
+          "classes": [
+            "modal-enter"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "First",
+          "children": 3,
+          "trial": "first",
+          "attemptPhase": "complete",
+          "revision": 1,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "second frame",
+          "classes": [
+            "modal-active"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "First",
+          "children": 3,
+          "trial": "first",
+          "attemptPhase": "complete",
+          "revision": 1,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "active content changed",
+          "classes": [
+            "modal-enter"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "Second",
+          "children": 3,
+          "trial": "first",
+          "attemptPhase": "complete",
+          "revision": 2,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "closing",
+          "classes": [
+            "modal-leave"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "Second",
+          "children": 3,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 3,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "closed",
+          "classes": [
+            "hidden"
+          ],
+          "overflow": "",
+          "activeId": "trigger-one",
+          "label": "test-modal-title",
+          "text": null,
+          "children": 0,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 3,
+          "dialogs": 0,
+          "researchAttribute": false
+        }
+      ],
+      "trace": [
+        "focus:trigger-one",
+        "focus:test-modal-title",
+        "raf:1",
+        "raf:1",
+        "focus:test-modal-title",
+        "raf:1",
+        "raf:1",
+        "engine.reset",
+        "resetCombo",
+        "timer:350:1",
+        "timer-run:350:false",
+        "focus:trigger-one"
+      ]
+    },
+    {
+      "name": "close-reopen-with-stale-close-and-raf",
+      "points": [
+        {
+          "step": "leaving",
+          "classes": [
+            "modal-leave"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "First",
+          "children": 3,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 2,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "re-enter",
+          "classes": [
+            "modal-enter"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "Second",
+          "children": 3,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 3,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "stale close attempted",
+          "classes": [
+            "modal-enter"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "Second",
+          "children": 3,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 3,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "stale frame attempted",
+          "classes": [
+            "modal-enter"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "Second",
+          "children": 3,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 3,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "new frames complete",
+          "classes": [
+            "modal-active"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "Second",
+          "children": 3,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 3,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "closed to latest origin",
+          "classes": [
+            "hidden"
+          ],
+          "overflow": "",
+          "activeId": "trigger-two",
+          "label": "test-modal-title",
+          "text": null,
+          "children": 0,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 4,
+          "dialogs": 0,
+          "researchAttribute": false
+        }
+      ],
+      "trace": [
+        "focus:trigger-one",
+        "focus:test-modal-title",
+        "raf:1",
+        "raf:1",
+        "engine.reset",
+        "resetCombo",
+        "timer:350:1",
+        "focus:trigger-two",
+        "timer-cancel:1",
+        "focus:test-modal-title",
+        "raf:2",
+        "timer-run:350:true",
+        "raf:1",
+        "engine.reset",
+        "resetCombo",
+        "timer:350:2",
+        "timer-run:350:false",
+        "focus:trigger-two"
+      ]
+    },
+    {
+      "name": "auth-immediate-overlay-cancel-before-microtask-and-raf",
+      "points": [
+        {
+          "step": "hidden immediately",
+          "classes": [
+            "hidden"
+          ],
+          "overflow": "",
+          "activeId": "BODY",
+          "label": "test-modal-title",
+          "text": null,
+          "children": 0,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 2,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "stale frame attempted",
+          "classes": [
+            "hidden"
+          ],
+          "overflow": "",
+          "activeId": "BODY",
+          "label": "test-modal-title",
+          "text": null,
+          "children": 0,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 2,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "after microtask",
+          "classes": [
+            "hidden"
+          ],
+          "overflow": "",
+          "activeId": "BODY",
+          "label": "test-modal-title",
+          "text": null,
+          "children": 0,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 2,
+          "dialogs": 0,
+          "researchAttribute": false
+        }
+      ],
+      "trace": [
+        "focus:trigger-one",
+        "focus:test-modal-title",
+        "raf:1",
+        "raf:1",
+        "cancel-snapshot:{\"classes\":[\"modal-enter\"],\"overflow\":\"hidden\",\"activeId\":\"test-modal-title\",\"label\":\"test-modal-title\",\"text\":\"Existing session\",\"children\":3,\"trial\":\"first\",\"attemptPhase\":\"complete\",\"revision\":1,\"dialogs\":4,\"researchAttribute\":false}",
+        "engine.reset",
+        "refreshCards",
+        "refreshHistory",
+        "cancel-microtask:{\"classes\":[\"hidden\"],\"overflow\":\"\",\"activeId\":\"BODY\",\"label\":\"test-modal-title\",\"text\":null,\"children\":0,\"trial\":null,\"attemptPhase\":null,\"revision\":2,\"dialogs\":0,\"researchAttribute\":false}"
+      ]
+    },
+    {
+      "name": "keyboard-focus-fallbacks",
+      "points": [
+        {
+          "step": "fallback heading",
+          "classes": [
+            "modal-enter"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "Fallback",
+          "children": 1,
+          "trial": "first",
+          "attemptPhase": "complete",
+          "revision": 1,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "missing heading",
+          "classes": [
+            "modal-enter"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal",
+          "label": null,
+          "text": null,
+          "children": 1,
+          "trial": "first",
+          "attemptPhase": "complete",
+          "revision": 1,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "closed",
+          "classes": [
+            "hidden"
+          ],
+          "overflow": "",
+          "activeId": "trigger-one",
+          "label": null,
+          "text": null,
+          "children": 0,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 2,
+          "dialogs": 0,
+          "researchAttribute": false
+        }
+      ],
+      "trace": [
+        "focus:trigger-one",
+        "focus:test-modal-title",
+        "raf:1",
+        "focus:test-modal",
+        "engine.reset",
+        "resetCombo",
+        "timer:350:1",
+        "timer-run:350:false",
+        "focus:trigger-one"
+      ]
+    },
+    {
+      "name": "answer-confirm-and-immediate-research-cleanup",
+      "points": [
+        {
+          "step": "confirmation requested without closing",
+          "classes": [
+            "modal-active"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "Research",
+          "children": 3,
+          "trial": "first",
+          "attemptPhase": "answering",
+          "revision": 1,
+          "dialogs": 1,
+          "researchAttribute": true
+        },
+        {
+          "step": "research cleared before delayed hiding",
+          "classes": [
+            "modal-leave"
+          ],
+          "overflow": "hidden",
+          "activeId": "BODY",
+          "label": "test-modal-title",
+          "text": null,
+          "children": 0,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 2,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "closed",
+          "classes": [
+            "hidden"
+          ],
+          "overflow": "",
+          "activeId": "trigger-one",
+          "label": "test-modal-title",
+          "text": null,
+          "children": 0,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 2,
+          "dialogs": 0,
+          "researchAttribute": false
+        }
+      ],
+      "trace": [
+        "focus:trigger-one",
+        "focus:test-modal-title",
+        "raf:1",
+        "raf:1",
+        "confirm",
+        "engine.reset",
+        "resetCombo",
+        "timer:350:1",
+        "timer-run:350:false",
+        "focus:trigger-one"
+      ]
+    },
+    {
+      "name": "recommendation-reopens-before-350ms-close",
+      "points": [
+        {
+          "step": "recommendation pending",
+          "classes": [
+            "modal-leave"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "First",
+          "children": 3,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 2,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "new quiz",
+          "classes": [
+            "modal-enter"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "second",
+          "children": 3,
+          "trial": "second",
+          "attemptPhase": null,
+          "revision": 3,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "late old close",
+          "classes": [
+            "modal-enter"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "second",
+          "children": 3,
+          "trial": "second",
+          "attemptPhase": null,
+          "revision": 3,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "new quiz active",
+          "classes": [
+            "modal-active"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "second",
+          "children": 3,
+          "trial": "second",
+          "attemptPhase": null,
+          "revision": 3,
+          "dialogs": 0,
+          "researchAttribute": false
+        }
+      ],
+      "trace": [
+        "focus:trigger-one",
+        "focus:test-modal-title",
+        "raf:1",
+        "raf:1",
+        "engine.reset",
+        "resetCombo",
+        "timer:350:1",
+        "timer:220:2",
+        "timer-run:220:false",
+        "intro:second",
+        "timer-cancel:1",
+        "focus:test-modal-title",
+        "raf:1",
+        "timer-run:350:true",
+        "raf:1"
+      ]
+    },
+    {
+      "name": "recommendation-cannot-replace-newer-view",
+      "points": [
+        {
+          "step": "manually reopened",
+          "classes": [
+            "modal-enter"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "first",
+          "children": 3,
+          "trial": "first",
+          "attemptPhase": null,
+          "revision": 3,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "manual view retained",
+          "classes": [
+            "modal-active"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "first",
+          "children": 3,
+          "trial": "first",
+          "attemptPhase": null,
+          "revision": 3,
+          "dialogs": 0,
+          "researchAttribute": false
+        }
+      ],
+      "trace": [
+        "focus:trigger-one",
+        "focus:test-modal-title",
+        "raf:1",
+        "raf:1",
+        "engine.reset",
+        "resetCombo",
+        "timer:350:1",
+        "timer:220:2",
+        "intro:first",
+        "timer-cancel:1",
+        "focus:test-modal-title",
+        "raf:1",
+        "timer-run:220:false",
+        "timer-run:350:true",
+        "raf:1"
+      ]
+    },
+    {
+      "name": "recommendation-aborts-after-auth-change-with-no-current-test",
+      "points": [
+        {
+          "step": "auth changed during recommendation",
+          "classes": [
+            "modal-leave"
+          ],
+          "overflow": "hidden",
+          "activeId": "test-modal-title",
+          "label": "test-modal-title",
+          "text": "First",
+          "children": 3,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 2,
+          "dialogs": 0,
+          "researchAttribute": false
+        },
+        {
+          "step": "panel closes without recommendation",
+          "classes": [
+            "hidden"
+          ],
+          "overflow": "",
+          "activeId": "trigger-one",
+          "label": "test-modal-title",
+          "text": null,
+          "children": 0,
+          "trial": null,
+          "attemptPhase": null,
+          "revision": 2,
+          "dialogs": 0,
+          "researchAttribute": false
+        }
+      ],
+      "trace": [
+        "focus:trigger-one",
+        "focus:test-modal-title",
+        "raf:1",
+        "raf:1",
+        "engine.reset",
+        "resetCombo",
+        "timer:350:1",
+        "timer:220:2",
+        "refreshCards",
+        "refreshHistory",
+        "timer-run:220:false",
+        "timer-run:350:false",
+        "focus:trigger-one"
+      ]
+    }
+  ]
+}

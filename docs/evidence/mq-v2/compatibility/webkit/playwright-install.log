@@ -1,0 +1,31 @@
+Downloading Webkit 26.0 (playwright build v2215)[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2215/webkit-debian-13.zip[22m
+|                                                                                |   0% of 88.1 MiB
+|■■■■■■■■                                                                        |  10% of 88.1 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 88.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 88.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 88.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 88.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 88.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 88.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 88.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 88.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 88.1 MiB
+Webkit 26.0 (playwright build v2215) downloaded to /workspace/work/c5-webkit/browsers/webkit-2215
+Playwright Host validation warning:
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Missing libraries:                                   ║
+║     libgtk-4.so.1                                    ║
+║     libgraphene-1.0.so.0                             ║
+║     libwoff2dec.so.1.0.2                             ║
+║     libharfbuzz-icu.so.0                             ║
+║     libhyphen.so.0                                   ║
+║     libmanette-0.2.so.0                              ║
+║     libGLESv2.so.2                                   ║
+╚══════════════════════════════════════════════════════╝
+    at validateDependenciesLinux (/workspace/scratch/mindquiz-dev/tools/node_modules/playwright-core/lib/server/registry/dependencies.js:269:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Registry._validateHostRequirements (/workspace/scratch/mindquiz-dev/tools/node_modules/playwright-core/lib/server/registry/index.js:961:14)
+    at async Registry._validateHostRequirementsForExecutableIfNeeded (/workspace/scratch/mindquiz-dev/tools/node_modules/playwright-core/lib/server/registry/index.js:1083:7)
+    at async Registry.validateHostRequirementsForExecutablesIfNeeded (/workspace/scratch/mindquiz-dev/tools/node_modules/playwright-core/lib/server/registry/index.js:1072:7)
+    at async i.<anonymous> (/workspace/scratch/mindquiz-dev/tools/node_modules/playwright-core/lib/cli/program.js:217:7)

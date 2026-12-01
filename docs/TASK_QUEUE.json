@@ -492,7 +492,7 @@
       "depends_on": [
         "MQD-006"
       ],
-      "status": "RUNNING",
+      "status": "BLOCKED",
       "acceptance": [
         "分别记录 WebKit、真实 Safari、实际手机和读屏结果",
         "每类证据注明环境、过程和缺陷"
@@ -501,15 +501,16 @@
         "docs/QA.md",
         "docs/ISSUES.md"
       ],
-      "tested_code": null,
+      "tested_code": "fc8a0c77bcac479fbb460986348a371664ec676a",
       "evidence": [
         "docs/evidence/mq-v2/compatibility/availability.log",
-        "docs/evidence/mq-v2/compatibility/dependency-inventory.jsonl"
+        "docs/evidence/mq-v2/compatibility/dependency-inventory.jsonl",
+        "docs/evidence/mq-v2/compatibility/webkit/verified-summary.json"
       ],
       "attempts": 2,
-      "blocker": "真实 Safari、实体手机与完整读屏仍缺；WebKit 已在临时目录启动并进行代表流程取证。",
-      "unblock_when": "具备合适包依赖或独立 WebKit 运行环境，再分别核实 Safari、手机及读屏。",
-      "next": "完成隔离 WebKit 的真实键盘和触控模拟，明确不能替代的设备证据。"
+      "blocker": "当前 Cloud 环境为 Debian Linux。真实 Safari、实体 iOS/Android 设备及完整读屏试验未接入。",
+      "unblock_when": "具备实体设备或实际 Safari 及完整读屏操作的授权环境后分别验证。",
+      "next": "隔离 WebKit 与其局限已独立记录。保留实际设备及读屏验收。"
     },
     {
       "id": "MQD-018",
@@ -1058,7 +1059,7 @@
       "depends_on": [
         "MQD-027"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "冻结旧版实测泄漏",
         "两量表、两视口验证正反循环、出处链接与退出",
@@ -1071,12 +1072,14 @@
       "tested_code": "fc8a0c77bcac479fbb460986348a371664ec676a",
       "evidence": [
         "docs/evidence/mq-v2/research-focus/README.md",
-        "docs/evidence/mq-v2/research-focus/exact-focus.jsonl"
+        "docs/evidence/mq-v2/research-focus/exact-focus.jsonl",
+        "docs/evidence/mq-v2/research-focus/final/final-regression.json",
+        "docs/evidence/mq-v2/compatibility/webkit/focus-webkit.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "冻结 4 条焦点已经退出 0，等待全量与 WebKit 独立结果。"
+      "next": "冻结 21 项及 WebKit 六条通过。保留 Safari、真实设备和完整读屏独立门槛。"
     },
     {
       "id": "MQD-037",
@@ -1097,14 +1100,130 @@
         "js/main.js",
         "scripts/stage-public-site.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "b6bb64e7fa42d4e4448b6a67d81d30169d97cc93",
       "evidence": [
-        "docs/evidence/mq-v2/candidate-architecture/README.md"
+        "docs/evidence/mq-v2/candidate-architecture/README.md",
+        "docs/evidence/mq-v2/modal-slice/README.md",
+        "docs/evidence/mq-v2/modal-slice/edge-traces.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "在隔离副本先移植最小模态职责，保持账务、账号、研究门控和存储生效范围。"
+      "next": "抽取已提交。局部浏览器、独立调度和 PNG 对照均通过，精确继承回归中。"
+    },
+    {
+      "id": "MQD-038",
+      "stage": "P04-R06",
+      "title": "在隔离 WebKit 运行代表性产品路径",
+      "user_value": "发现不同浏览器对键盘和真实触摸事件的差异",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-027"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "仅临时目录准备浏览器与官方库",
+        "16 条真实代表性路径及六条焦点通过",
+        "记录 WebKit、Safari、真实设备的差别"
+      ],
+      "files": [
+        "docs/QA.md"
+      ],
+      "tested_code": "fc8a0c77bcac479fbb460986348a371664ec676a",
+      "evidence": [
+        "docs/evidence/mq-v2/compatibility/webkit/README.md",
+        "docs/evidence/mq-v2/compatibility/webkit/verified-summary.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "复现了 WebKit 不同的点击计数，后续兼容回归保留实际触控。"
+    },
+    {
+      "id": "MQD-039",
+      "stage": "P03-R06",
+      "title": "阻止 WebKit 快速同点接替双人同意",
+      "user_value": "用户主动同意不会替他选择任何回答",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-024",
+        "MQD-038"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "原快点真实激活两个不同原生标签",
+        "精确 WebKit 八条与 Chromium 七条真实验证",
+        "主动不同位置、延迟同位置与键盘继续有效"
+      ],
+      "files": [
+        "js/productPairPlanController.js",
+        "tests/ci/product-pair-plan-browser.mjs"
+      ],
+      "tested_code": "602489d15127e38ce00400e3b47afb3d0daef26b",
+      "evidence": [
+        "docs/evidence/p03-r06/webkit-consent/README.md",
+        "docs/evidence/mq-v2/compatibility/webkit/touch-edges-verified.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "精确 WebKit 和新 Chromium 定向都通过，继承全量在后续单独提交。"
+    },
+    {
+      "id": "MQD-040",
+      "stage": "P03-R07",
+      "title": "替换旧锁定预览的随机人群排名和占位数字",
+      "user_value": "减少错误的排名和内容期望，维持旧权限与收费合同",
+      "priority": "P0",
+      "depends_on": [
+        "MQD-025"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "真实旧锁定视图复现虚构排名和预览",
+        "清理显示后价格、已购、额度与账户规则保持",
+        "使用合成数据复验且零真实交易"
+      ],
+      "files": [
+        "js/paywall.js",
+        "css/style.css"
+      ],
+      "tested_code": "eee0304f28e90b00add68b9e1232a14d4ad45d75",
+      "evidence": [
+        "docs/evidence/p03-r07/locked-preview/README.md",
+        "docs/evidence/p03-r07/locked-preview/reliability-after.jsonl",
+        "docs/evidence/p03-r07/locked-preview/verified-manifest.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "五种隔离状态和新旧实际访客对照通过，等精确继承全量。"
+    },
+    {
+      "id": "MQD-041",
+      "stage": "P03-R07",
+      "title": "用本次得分事实替换旧完整报告通用画像",
+      "user_value": "结果说明反映真实计分与并列，避免从分差推断身份和人群稀有度",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-025"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "以实际分值和全部并列最高名为依据",
+        "旧键、计分、算法、已购访问、PNG 沿用既有合同",
+        "固定、并列、各种分值关系与真实旧报告可访问树复验"
+      ],
+      "files": [
+        "js/tests.js",
+        "js/components.js"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "隔离旧报告的实际程序输出与页面转义，逐项核实保持的合同。"
     }
   ]
 }

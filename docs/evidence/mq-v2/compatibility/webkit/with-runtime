@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+webkit_scratch="$(dirname "$(readlink -f "$0")")"
+export PLAYWRIGHT_BROWSERS_PATH="$webkit_scratch/browsers"
+export LD_LIBRARY_PATH="$webkit_scratch/lib-root/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export GST_PLUGIN_PATH="$webkit_scratch/lib-root/usr/lib/x86_64-linux-gnu/gstreamer-1.0${GST_PLUGIN_PATH:+:$GST_PLUGIN_PATH}"
+export GST_REGISTRY="$webkit_scratch/gst-registry.bin"
+export XDG_RUNTIME_DIR="$webkit_scratch/runtime"
+export XDG_CACHE_HOME="$webkit_scratch/xdg-cache"
+export XDG_CONFIG_HOME="$webkit_scratch/xdg-config"
+exec "$@"

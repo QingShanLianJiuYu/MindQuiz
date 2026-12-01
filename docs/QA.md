@@ -515,6 +515,8 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 
 ## P04-R06 量表焦点与 P05 制品实验
 
-独立键盘审查复现关闭来源详情后的焦点泄漏。`fc8a0c7` 精确浏览器修复已验证四条实际流程，强制色和 CSS 缩放口径单独记录。该提交的继承全量和 WebKit 代表性取证进行中。 [焦点](evidence/mq-v2/research-focus/README.md) · [冻结四条](evidence/mq-v2/research-focus/exact-focus.jsonl)
+独立键盘审查复现关闭来源详情后的焦点泄漏。`fc8a0c7` 在 02:15:48 完成 21 个冻结进程，全部退出 0，含四条真实 Chromium。临时 Debian 运行的 WebKit 26.0 通过 16 条代表性路径和六条量表焦点。Safari、实体移动设备及完整读屏仍待验证。 [焦点](evidence/mq-v2/research-focus/README.md) · [全量](evidence/mq-v2/research-focus/final/final-regression.json) · [WebKit 取证](evidence/mq-v2/compatibility/webkit/README.md)
 
 独立的 32 文件制品在环回通过 70 条 HTTP、10 次五项实际流程、62 条适配继承回归。旧数据、管理、支付和研究资源都在该制品范围外。源代码形状锁定的投影用于验证可行性，迁移会逐步移出共用职责。现有默认制品及生产边界另行验收。 [实验和复现](evidence/mq-v2/candidate-closure/README.md) · [导入边界](evidence/mq-v2/candidate-architecture/README.md)
+
+独立 WebKit 触控复验发现 P03-R06 同点重复会替用户选择单选项。`602489d` 的 WebKit 精确八条及 Chromium 七条通过。后续 `b6bb64e` 抽出共用模态框，新增旧发布白名单的一处文件，隔离副本已通过产品及原 PNG 字节比较，更新后的完整继承回归正在运行。 [连触](evidence/p03-r06/webkit-consent/README.md) · [模态职责](evidence/mq-v2/modal-slice/README.md)

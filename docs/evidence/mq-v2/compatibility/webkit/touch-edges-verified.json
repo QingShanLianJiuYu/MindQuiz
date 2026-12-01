@@ -1,0 +1,76 @@
+{
+  "engine": "WebKit",
+  "version": "26.0",
+  "revision": "2215",
+  "linux": true,
+  "before": {
+    "sha": "c5fdc5a3a1dad511e5e3fdef5180641b196d1435",
+    "failures": 3
+  },
+  "after": {
+    "sha": "602489d15127e38ce00400e3b47afb3d0daef26b",
+    "passes": 8,
+    "failures": 0
+  },
+  "rapidOverlap": [
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "blockedOption": "DPA-01-defer",
+      "blockedAfterMs": 130,
+      "distinctAcceptedAfterMs": 71,
+      "selected": [
+        "DPA-01-edges"
+      ]
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "blockedOption": "DPA-01-pattern",
+      "blockedAfterMs": 155,
+      "distinctAcceptedAfterMs": 87,
+      "selected": [
+        "DPA-01-edges"
+      ]
+    }
+  ],
+  "samePointAfterDelayMs": 489,
+  "keyboard": [
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 320,
+      "height": 600
+    }
+  ],
+  "memoryRepeats": [
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "values": [
+        "1",
+        "11",
+        "111"
+      ]
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 600
+      },
+      "values": [
+        "1",
+        "11",
+        "111"
+      ]
+    }
+  ]
+}

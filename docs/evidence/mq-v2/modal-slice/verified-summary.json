@@ -1,0 +1,56 @@
+{
+  "source": "fc8a0c77bcac479fbb460986348a371664ec676a",
+  "scopedPatch": "../modal-slice.patch",
+  "browserPassCounts": {
+    "staged-legacy": 5,
+    "staged-reliability": 11,
+    "product": 63,
+    "catalog": 55,
+    "research-focus": 4,
+    "account": 1,
+    "focused-modal": 2
+  },
+  "browserProcessExits": [
+    {
+      "suite": "staged-legacy",
+      "exit": 0,
+      "started": "2026-12-01T18:07:29.233307+00:00",
+      "ended": "2026-12-01T18:09:19.827477+00:00"
+    },
+    {
+      "suite": "staged-reliability",
+      "exit": 0,
+      "started": "2026-12-01T18:07:29.234110+00:00",
+      "ended": "2026-12-01T18:10:10.172636+00:00"
+    },
+    {
+      "suite": "product",
+      "exit": 0,
+      "started": "2026-12-01T18:07:29.239280+00:00",
+      "ended": "2026-12-01T18:14:56.973263+00:00"
+    },
+    {
+      "suite": "catalog",
+      "exit": 0,
+      "started": "2026-12-01T18:07:29.240255+00:00",
+      "ended": "2026-12-01T18:09:22.920278+00:00"
+    },
+    {
+      "suite": "research-focus",
+      "exit": 0,
+      "started": "2026-12-01T18:07:29.240994+00:00",
+      "ended": "2026-12-01T18:07:54.860386+00:00"
+    }
+  ],
+  "defaultStagingTests": 4,
+  "focusedTimerBoundaryMs": 350,
+  "downloadArtifacts": {
+    "baseFiles": 38,
+    "candidateFiles": 38,
+    "both": 38,
+    "byteEqual": 38,
+    "changed": {},
+    "missing": [],
+    "new": []
+  }
+}

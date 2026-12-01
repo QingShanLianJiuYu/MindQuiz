@@ -1,0 +1,152 @@
+{
+  "stage": "P03-R07",
+  "baseline": "fc8a0c77bcac479fbb460986348a371664ec676a",
+  "checkedFrontendSourceFiles": 52,
+  "modifiedArchivedFiles": {
+    "css/style.css": {
+      "beforeSha256": "61883efcf939dd5937b8a131d8f425c95a0b05e64203f52c75bf4142e80b27a0",
+      "afterSha256": "7734c774bdbfccb4eb6ce0663d22d2790c60cecd60294b7791e5fd1f1e424324"
+    },
+    "js/paywall.js": {
+      "beforeSha256": "c2020840d5808ed0958b89f3f9c44411d28c9a948a883d097115fe73179c72af",
+      "afterSha256": "7f08599b68273aa180aa4abae46145b20f3f2f4489781f8b64a29b0ad1695ae8"
+    }
+  },
+  "patchSha256": "3915eaa0bd90362c034b4293d062c19c62c7e5875d8c9a42d7cc35b9bb8f0860",
+  "chromium": "156.0.8078.79",
+  "expectedRedExit": 1,
+  "greenExit": 0,
+  "cases": [
+    {
+      "case": "signed-in-direct-renderer",
+      "baselineStatus": "expected-fabricated-content-failure",
+      "candidateStatus": "pass",
+      "legacyIndicator": "51%",
+      "originalUntrustedPopulationLine": "你的匹配度超过了 60% 的测试者",
+      "originalBlurredPercentages": [
+        "78%",
+        "65%",
+        "52%",
+        "41%"
+      ],
+      "equalOutputFields": [
+        "result",
+        "ring",
+        "cards",
+        "buttons",
+        "permanentNote",
+        "actionIds",
+        "fullReport",
+        "paymentDialogs",
+        "quota",
+        "unlocked",
+        "history",
+        "writes",
+        "errors"
+      ]
+    },
+    {
+      "case": "guest-last-free",
+      "baselineStatus": "pass",
+      "candidateStatus": "pass",
+      "legacyIndicator": "51%",
+      "originalUntrustedPopulationLine": null,
+      "originalBlurredPercentages": [],
+      "equalOutputFields": [
+        "result",
+        "ring",
+        "cards",
+        "buttons",
+        "permanentNote",
+        "actionIds",
+        "fullReport",
+        "paymentDialogs",
+        "quota",
+        "unlocked",
+        "history",
+        "writes",
+        "errors"
+      ]
+    },
+    {
+      "case": "guest-prior-unlock",
+      "baselineStatus": "pass",
+      "candidateStatus": "pass",
+      "legacyIndicator": "51%",
+      "originalUntrustedPopulationLine": null,
+      "originalBlurredPercentages": [],
+      "equalOutputFields": [
+        "result",
+        "ring",
+        "cards",
+        "buttons",
+        "permanentNote",
+        "actionIds",
+        "fullReport",
+        "paymentDialogs",
+        "quota",
+        "unlocked",
+        "history",
+        "writes",
+        "errors"
+      ]
+    },
+    {
+      "case": "guest-exhausted-short",
+      "baselineStatus": "expected-fabricated-content-failure",
+      "candidateStatus": "pass",
+      "legacyIndicator": "51%",
+      "originalUntrustedPopulationLine": "你的匹配度超过了 60% 的测试者",
+      "originalBlurredPercentages": [
+        "78%",
+        "65%",
+        "52%",
+        "41%"
+      ],
+      "equalOutputFields": [
+        "result",
+        "ring",
+        "cards",
+        "buttons",
+        "permanentNote",
+        "actionIds",
+        "fullReport",
+        "paymentDialogs",
+        "quota",
+        "unlocked",
+        "history",
+        "writes",
+        "errors"
+      ]
+    },
+    {
+      "case": "guest-exhausted-desktop",
+      "baselineStatus": "expected-fabricated-content-failure",
+      "candidateStatus": "pass",
+      "legacyIndicator": "51%",
+      "originalUntrustedPopulationLine": "你的匹配度超过了 60% 的测试者",
+      "originalBlurredPercentages": [
+        "78%",
+        "65%",
+        "52%",
+        "41%"
+      ],
+      "equalOutputFields": [
+        "result",
+        "ring",
+        "cards",
+        "buttons",
+        "permanentNote",
+        "actionIds",
+        "fullReport",
+        "paymentDialogs",
+        "quota",
+        "unlocked",
+        "history",
+        "writes",
+        "errors"
+      ]
+    }
+  ],
+  "boundary": "Loopback archives with synthetic user/me and localStorage quota. Fonts/CDN scripts were stubbed. No checkout, payment dialogue, write request or production access. Signed-in check directly invokes the real renderer after mock read-only login."
+}

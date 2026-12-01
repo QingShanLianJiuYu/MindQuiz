@@ -1,0 +1,204 @@
+{
+  "functional_commit": "fc8a0c77bcac479fbb460986348a371664ec676a",
+  "verified_utc": "2026-12-01T18:15:53.551094+00:00",
+  "started_utc": "2026-12-01T18:03:48.191046+00:00",
+  "finished_utc": "2026-12-01T18:15:48.116135+00:00",
+  "raw_suite_logs": {
+    "syntax": {
+      "path": "syntax.log",
+      "bytes": 7697,
+      "sha256": "e5a50a4cd52590c0ad46616fcb6d7fcea094e9df30c5b41600649bf63dc15eb0"
+    },
+    "install": {
+      "path": "install.log",
+      "bytes": 707,
+      "sha256": "6c41be1a1b88bcfee83a65c573192f64a094a4dce27cb5d61e8e61bc23c67f22"
+    },
+    "units": {
+      "path": "units.log",
+      "bytes": 44621,
+      "sha256": "db980bcea4d9e0b7924f5f924f3c3d5e690c3158c6c5b98c6a852d7da750017b"
+    },
+    "public-files": {
+      "path": "public-files.log",
+      "bytes": 1258,
+      "sha256": "6191e5b372be89e15cb35cf68e05e35c8ec7a813234aad2ba05dc89720647612"
+    },
+    "content-registry": {
+      "path": "content-registry.json",
+      "bytes": 64846,
+      "sha256": "07b50e4b97e4000f2f5dce3686ed98d183d3b52866f223ab8707cc97873ee4ed"
+    },
+    "prisma": {
+      "path": "prisma.log",
+      "bytes": 512,
+      "sha256": "677fb1d2b8c9e13d8b481885e38aa3a28540a01e771cc97ad61cd7cd908c6a6e"
+    },
+    "focus-browser": {
+      "path": "focus-browser.jsonl",
+      "bytes": 572,
+      "sha256": "bdcf2a63039b79c0040f1a58f9804aa0c16dece70142600d0bfe0b1993f733db"
+    },
+    "backend": {
+      "path": "backend.log",
+      "bytes": 6171,
+      "sha256": "08021872dfa69723364bae6ea179d1a8dfbbc489b015e882d9e2a2cbc4fc3dc5"
+    },
+    "bootstrap-browser": {
+      "path": "bootstrap-browser.jsonl",
+      "bytes": 587,
+      "sha256": "4f88abb1f51dac3289300e4dbdd582aa35f0d0e298150290dd15c466f2620eb4"
+    },
+    "decision-browser": {
+      "path": "decision-browser.jsonl",
+      "bytes": 1299,
+      "sha256": "d7007f7a8c89a2d683b5fb2e3e23c00580e812cf3fe1daa199cdc2b80dcd3d07"
+    },
+    "pair-browser": {
+      "path": "pair-browser.jsonl",
+      "bytes": 1511,
+      "sha256": "69a3c9b8d8bbc4369cc19c812537e93b87e698373c0573b7f72b4a97ba208fd8"
+    },
+    "account": {
+      "path": "account.log",
+      "bytes": 287,
+      "sha256": "f9cf1457674bfa9b53a571cbdd5c14980a8dbc51b90eef3b06154de9930c87de"
+    },
+    "interest-browser": {
+      "path": "interest-browser.jsonl",
+      "bytes": 1064,
+      "sha256": "306df98884b4f7cfc25c4ff4a86ba141f7a654912ad88b1850d671915c9cf3d2"
+    },
+    "memory-browser": {
+      "path": "memory-browser.jsonl",
+      "bytes": 1338,
+      "sha256": "bdd3f52f685a6270805607ad103240e46d2d143348bc0fcfb6fa647a588e093d"
+    },
+    "logic-browser": {
+      "path": "logic-browser.jsonl",
+      "bytes": 2274,
+      "sha256": "4a0ee9ae6c3bd3e0b849983e6d1aab48e4c6dee1c5a4dbab44d217e107c7fd37"
+    },
+    "guest": {
+      "path": "guest.log",
+      "bytes": 1581,
+      "sha256": "28a8dcd5f4127ceb4f948b9eba14a945bdda95f788288a5a930892a923c48d6f"
+    },
+    "reliability": {
+      "path": "reliability.jsonl",
+      "bytes": 1987,
+      "sha256": "2e3d8b858918536542c481a4d305df56de29ba46ad7c2a2f4e9dbd9eb573d06b"
+    },
+    "admin": {
+      "path": "admin.log",
+      "bytes": 264,
+      "sha256": "624c50b787ab9a411a24f065a16733d11866272c72b7901be65a781073aa15b2"
+    },
+    "product": {
+      "path": "product.jsonl",
+      "bytes": 17960,
+      "sha256": "7ad573681bfc017faf5dca18874e501b985c4b36f301b9a7c337fc7b4a66f1f3"
+    },
+    "catalog": {
+      "path": "catalog.jsonl",
+      "bytes": 17077,
+      "sha256": "be4bce246280151dc6cb017198fd53008d1c69e914b682b0fc5c9beae5653ada"
+    },
+    "scale-browser": {
+      "path": "scale-browser.jsonl",
+      "bytes": 2970,
+      "sha256": "c6c8e54986c34c35407d2fbd103acf1740997f838c6a6dd118b23ddde0bdf2fc"
+    }
+  },
+  "raw_process_exits": {
+    "path": "exits.jsonl",
+    "bytes": 8649,
+    "sha256": "d428287d34c0fcda9f5578551209e4aa57bd71a28686d6de475deaad1adb1d03"
+  },
+  "actual_counts": {
+    "units": {
+      "tests": 217,
+      "pass": 217,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "backend": {
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "guest": {
+      "paths": 30,
+      "unique_ids": 30,
+      "desktop": 15,
+      "mobile": 15
+    },
+    "reliability": {
+      "rows": 11,
+      "pass": 11
+    },
+    "product": {
+      "rows": 63,
+      "pass": 63,
+      "actual_png_downloads": 38
+    },
+    "catalog": {
+      "rows": 55,
+      "pass": 55
+    },
+    "scale-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "logic-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "memory-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "interest-browser": {
+      "rows": 6,
+      "pass": 6
+    },
+    "pair-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "decision-browser": {
+      "rows": 6,
+      "pass": 6
+    },
+    "bootstrap-browser": {
+      "rows": 5,
+      "pass": 5
+    },
+    "focus-browser": {
+      "rows": 4,
+      "pass": 4
+    },
+    "public-files": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "content-registry": {
+      "entries": 41,
+      "legacy": 30,
+      "catalog": 5,
+      "research": 6
+    },
+    "account": {
+      "pass": 1
+    },
+    "admin": {
+      "pass": 1
+    }
+  }
+}
