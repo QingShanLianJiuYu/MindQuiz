@@ -1,6 +1,6 @@
 # MindQuiz 持续研发状态
 
-更新于 2026-12-02（上海时区）。精品报告共用及此前修订已完成精确全量。旧站工作流正在实际公开白名单上复验。
+更新于 2026-12-02（上海时区）。精品报告共用及此前修订已完成精确全量。旧站工作流在实际公开白名单上的浏览器断言均有通过记录。
 
 ## 当前检查点
 
@@ -29,11 +29,13 @@
 - `72cb74f` 的 22 个进程均退出 0。Linux WebKit 键盘焦点即时出现，Chromium 两种强制色彩及 WebKit 实际账号在同一版本通过。 [焦点即显](evidence/mq-v2/admin-navigation/focus-onset.json) · [精确全量](evidence/mq-v2/admin-navigation/final/final-regression.json)
 - `c3bb1db` 是最近完整受测业务代码，22 个进程均退出 0。报告呈现和并列跳转共用，Chromium 四种运行环境各四条，独立 WebKit 两条。 [报告及入口边界](evidence/mq-v2/candidate-report/README.md) · [精确全量](evidence/mq-v2/candidate-report/final/final-regression.json)
 - 38 文件独立制品已从远端干净克隆和另一归档重新取回并验证。恢复入口以 Git 固定引用应用六个已有构建补丁。 [复建及证据](evidence/mq-v2/candidate-report/README.md#从干净克隆复建)
-- `1991daf` 的旧站浏览器 CI 改用实际公开暂存加管理端选择，60 个整目录文件缩至 21 个。实际 HTTP 与独立管理确认通过，其余旧站用例正在同一制品运行。 [CI 制品和证据](evidence/mq-v2/ci-public-stage/README.md)
+- `1991daf` 的旧站浏览器 CI 改用实际公开暂存加管理端选择，60 个整目录文件缩至 21 个。HTTP、30 旧游客、13 可靠性和管理端全部记录通过。环境切换后外层退出码未能恢复。 [CI 制品和证据](evidence/mq-v2/ci-public-stage/README.md)
 
 ## 风险、审批和下一项
 
 MQ-001 至 MQ-005 均开放。技术工作集中在准确候选版本回归、隔离保护、内容和报告口径；正式部署及资产处置、内容权利及测评、支付与权益、数据处理政策各按批准范围签收。PR 创建沿用既有拦截，当前云环境只配置 SSH 门户。 [问题台账](ISSUES.md) · [候选门槛](ROADMAP.md)
+
+当前队列 59 项，51 项已验证，五项待签收、两项受外部条件阻塞、一项真实使用观察暂缓。继续推进所需的发布范围、实体设备与辅助技术、真实参与者条件及原生独立入口设计已在相应证据说明。结构化评审保留在仓库。 [任务与依赖](TASK_QUEUE.json) · [入口设计边界](evidence/mq-v2/candidate-report/native-entry/README.md)
 
 已核实旧 30 项的选项位置和重复权重。默认老站暂存仍交付完整旧库。P03-R07 决策清单的两种呈现已使用完全相同的四项内容做浏览器对照，P03-R09 原创写作仍待观察真实使用价值。 [存量复核](evidence/p03-r07/position-audit/README.md) · [决策同文对照](evidence/p03-r07/checklist/equivalent-control/README.md) · [写作原型](evidence/p03-r09/discovery/README.md) · [队列](TASK_QUEUE.json) · [恢复](HANDOFF.md)
 

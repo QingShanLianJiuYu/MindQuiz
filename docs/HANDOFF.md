@@ -23,7 +23,9 @@
 - `400a979` 组合 22 个进程已通过，包含管理端对比、移动键盘导航和退出。真实 SQLite 和当前浏览器退出已定向通过。 [管理端](evidence/mq-v2/admin-navigation/README.md) · [精确回归](evidence/mq-v2/initial-bootstrap/final/final-regression.json)
 - `72cb74f` 强制颜色、即时焦点和精确全量 22 个进程均通过。`c3bb1db` 共用报告呈现及并列跳转，精确 22 个进程、独立 WebKit 和 38 文件制品均通过。原生独立入口仍有 25 个命名函数和三个事件块的投影，后续按测得边界审设计。 [管理端回归](evidence/mq-v2/admin-navigation/final/final-regression.json) · [报告精确全量](evidence/mq-v2/candidate-report/final/final-regression.json) · [队列](TASK_QUEUE.json)
 - 用报告证据目录的 `reproduce.sh` 从 Git 重建 38 文件候选。旧阶段的恢复脚本与自己的固定输入绑定。新脚本两次实际通过。 [恢复步骤](evidence/mq-v2/candidate-report/README.md#从干净克隆复建)
-- `1991daf` 改工作流旧站浏览器的暂存范围，保留原三项命令。继续收集同一 `c3bb1db` 业务源码的 21 文件实跑 30 游客、13 可靠性和管理读取结果。 [CI 制品与命令](evidence/mq-v2/ci-public-stage/README.md)
+- `1991daf` 改工作流旧站浏览器的暂存范围，保留原三项命令。`c3bb1db` 业务源码的 21 文件实跑记录 30 游客、13 可靠性和管理端通过。原终端无法读取外层退出码，完整日志留存。 [CI 制品与命令](evidence/mq-v2/ci-public-stage/README.md)
+
+当前被验证的研发代码为 `c3bb1db`，工作流另有 `1991daf`。恢复时检查发布范围、实际设备、真实参与者与原生入口是否有新增条件，避免用同一夹具重做已有验证。正式签收与后台工作状态以实际工具和仓库记录为准。 [项目状态](PROJECT_STATE.md) · [议题](ISSUES.md)
 - P03-R07 独立决策对照已固定为同文和同字段，键盘、触控、无脚本实际复验通过。该原型供之后受批的真实观察使用。 [同文对照](evidence/p03-r07/checklist/equivalent-control/README.md)
 
 ```sh

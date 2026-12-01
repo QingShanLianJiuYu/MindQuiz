@@ -212,7 +212,14 @@
     "explicit_admin_files": 21,
     "legacy_broad_files": 60,
     "runtime": "c3bb1dbdd4ff2a70805f05cdfbddd0511bdd1ba7",
-    "browser_workflow": "running",
+    "browser_workflow": {
+      "observed_check_result": "pass",
+      "guest": 30,
+      "reliability": 13,
+      "admin": 1,
+      "outer_shell_exit": null,
+      "evidence": "docs/evidence/mq-v2/ci-public-stage/result.json"
+    },
     "evidence": [
       "docs/evidence/mq-v2/ci-public-stage/artifact-scope.json",
       "docs/evidence/mq-v2/ci-public-stage/extracted-browser-step.sh",
