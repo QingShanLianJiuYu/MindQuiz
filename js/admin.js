@@ -107,6 +107,7 @@ async function renderStats() {
     const data = await adminApi.stats();
     panel.innerHTML = `
       <div class="admin-title">数据概览</div>
+      <p class="stat-sub" style="margin: 0 0 1rem;">今日按服务器本地日期零点起算。</p>
       <div class="stat-grid">
         <div class="stat-card">
           <div class="stat-label">累计用户</div>
@@ -114,9 +115,9 @@ async function renderStats() {
           <div class="stat-sub">今日 +${escapeHtml(data.todayUsers)}</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">累计测试次数</div>
+          <div class="stat-label">累计测试扣积分笔数</div>
           <div class="stat-value">${escapeHtml(data.totalTests)}</div>
-          <div class="stat-sub">今日 +${escapeHtml(data.todayTests)}</div>
+          <div class="stat-sub">今日 ${escapeHtml(data.todayTests)} 笔</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">累计消耗积分</div>
@@ -124,9 +125,9 @@ async function renderStats() {
           <div class="stat-sub">今日 ${escapeHtml(data.todayConsumedPoints)}</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">累计充值金额</div>
+          <div class="stat-label">累计已通过订单金额</div>
           <div class="stat-value">¥${escapeHtml(data.totalRechargedAmount / 100)}</div>
-          <div class="stat-sub">今日 ¥${escapeHtml(data.todayRechargedAmount / 100)}</div>
+          <div class="stat-sub">今日创建且已通过 ¥${escapeHtml(data.todayRechargedAmount / 100)}</div>
         </div>
       </div>
       <a href="${escapeHtml(adminApi.exportCsvUrl())}" class="btn btn-adjust" style="display:inline-block;text-decoration:none;">
