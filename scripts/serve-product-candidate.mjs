@@ -48,10 +48,11 @@ const publicFiles = new Set([
   '/assets/p02-r03/turtle.webp',
   '/assets/p02-r03/snake.webp',
   '/assets/p03-r01/social-recovery.webp',
+  '/assets/p03-r01/team-contribution.webp',
   ...[
     'api', 'auth', 'authModal', 'components', 'confetti', 'data', 'history',
     'main', 'payChannel', 'paywall', 'productArt', 'productBrand', 'productContent',
-    'productShare', 'productSocialContent', 'productStorage', 'productView',
+    'productShare', 'productSocialContent', 'productStorage', 'productTeamContent', 'productView',
     'share', 'tests', 'userCenter', 'whimsy',
   ].map(module => `/js/${module}.js`),
 ]);

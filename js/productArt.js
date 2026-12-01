@@ -15,6 +15,10 @@ const topics = {
     label: '社交恢复', file: 'social-recovery', series: 'p03-r01', theme: 'social-recovery',
     accent: '#5d4670', tone: '#eee5f2', invitation: '回想最近的相处，选一种今天能试的休息安排。',
   },
+  'meeting-role': {
+    label: '团队协作', file: 'team-contribution', series: 'p03-r01', theme: 'team-contribution',
+    accent: '#324f70', tone: '#e3edf5', invitation: '从五个协作情境里，挑一个下次能试的小动作。',
+  },
 };
 
 const existingPortraits = new Set(['lion', 'fox', 'owl']);

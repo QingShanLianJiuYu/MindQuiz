@@ -88,10 +88,10 @@ jobs:
           QA_ALL_QUIZZES=1 node --experimental-default-type=module tests/ci/browser.mjs
           node --experimental-default-type=module tests/ci/reliability-browser.mjs
           node --experimental-default-type=module tests/ci/admin-browser.mjs
-      - name: Test the four-content isolated product candidate
-        run: MQ_CANDIDATE_PHASE=4 node --experimental-default-type=module tests/ci/product-browser.mjs
+      - name: Test the five-content isolated product candidate
+        run: MQ_CANDIDATE_PHASE=5 node --experimental-default-type=module tests/ci/product-browser.mjs
       - name: Test candidate catalog layouts with isolated fixtures
-        run: MQ_CANDIDATE_PHASE=4 node --experimental-default-type=module tests/ci/product-catalog-browser.mjs
+        run: MQ_CANDIDATE_PHASE=5 node --experimental-default-type=module tests/ci/product-catalog-browser.mjs
       - name: Install locked server dependencies for account browser checks
         working-directory: server
         run: npm ci --no-audit --no-fund

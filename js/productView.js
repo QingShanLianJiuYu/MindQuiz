@@ -209,6 +209,17 @@ const reportFormats = {
       ['limitation', '什么时候换个安排'],
     ],
   },
+  'team-contribution': {
+    summary: '从这几个团队情境里看看，下一次你愿意先补上哪一步。',
+    heading: '把这一步放进团队任务',
+    sections: [
+      ['evidence', '这次你选择的贡献'],
+      ['action', '下次可以实际做什么'],
+      ['example', '什么时候用得上'],
+      ['strength', '怎样知道这个动作有用'],
+      ['limitation', '什么时候先换一步'],
+    ],
+  },
 };
 
 function reportEvidence(questions, evidence) {

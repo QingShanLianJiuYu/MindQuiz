@@ -6,7 +6,7 @@ import { TestEngine } from '../../js/tests.js';
 
 // Independent reference transcribed from the reviewed CONTENT.md matrices.
 // Each character in a row maps a stable option letter to one point on a
-// result key. Read the rows in A/B/C/D order, irrespective of display order.
+// result key. Read the rows in stable letter order, irrespective of display order.
 const social = {
   id: 'ei-person',
   prefix: 'SR',
@@ -29,7 +29,14 @@ const social = {
   change: {
     from: 'AAADCCA', questionIndex: 2, to: 'AADDCCA', points: [3, 3, 1, 0], winners: ['solo', 'familiar'],
   },
-  legacy: { questionCount: 5, name: '你是 E 人还是 I 人？' },
+  legacy: {
+    questionCount: 5,
+    name: '你是 E 人还是 I 人？',
+    choices: 'ADBDA',
+    scores: { extrovert: 8, introvert: 7 },
+    winner: 'extrovert',
+    winnerName: 'E人（外向型）',
+  },
   enumeration: {
     combinations: 16384,
     clear: 4204,
@@ -39,7 +46,52 @@ const social = {
   },
 };
 
-const contracts = [social];
+const team = {
+  id: 'meeting-role',
+  prefix: 'T',
+  keys: { A: 'framing', B: 'alternatives', C: 'verification', D: 'coordination', E: 'handoff' },
+  rows: ['ABCDE', 'ABCDE', 'ABCDE', 'ABCDE', 'ABCDE'],
+  display: ['ABCDE', 'CDEAB', 'EABCD', 'BCDEA', 'DEABC'],
+  vectors: [
+    { id: 'framing extreme', choices: 'AAAAA', points: [5, 0, 0, 0, 0], winners: ['framing'] },
+    { id: 'alternatives extreme', choices: 'BBBBB', points: [0, 5, 0, 0, 0], winners: ['alternatives'] },
+    { id: 'verification extreme', choices: 'CCCCC', points: [0, 0, 5, 0, 0], winners: ['verification'] },
+    { id: 'coordination extreme', choices: 'DDDDD', points: [0, 0, 0, 5, 0], winners: ['coordination'] },
+    { id: 'handoff extreme', choices: 'EEEEE', points: [0, 0, 0, 0, 5], winners: ['handoff'] },
+    { id: 'gap two', choices: 'AAABC', points: [3, 1, 1, 0, 0], winners: ['framing'] },
+    { id: 'gap one with one runner-up', choices: 'AAABB', points: [3, 2, 0, 0, 0], winners: ['framing'], near: ['alternatives'] },
+    { id: 'gap one with three runner-ups', choices: 'AABCD', points: [2, 1, 1, 1, 0], winners: ['framing'],
+      near: ['alternatives', 'verification', 'coordination'] },
+    { id: 'handoff leads by one', choices: 'EEABC', points: [1, 1, 1, 0, 2], winners: ['handoff'],
+      near: ['framing', 'alternatives', 'verification'] },
+    { id: 'two-way tie', choices: 'AABBC', points: [2, 2, 1, 0, 0], winners: ['framing', 'alternatives'] },
+    { id: 'five-way tie', choices: 'ABCDE', points: [1, 1, 1, 1, 1],
+      winners: ['framing', 'alternatives', 'verification', 'coordination', 'handoff'] },
+    { id: 'first displayed option on every question', choices: 'ACEBD', points: [1, 1, 1, 1, 1],
+      winners: ['framing', 'alternatives', 'verification', 'coordination', 'handoff'] },
+  ],
+  change: {
+    from: 'AABCD', questionIndex: 0, to: 'EABCD', points: [1, 1, 1, 1, 1],
+    winners: ['framing', 'alternatives', 'verification', 'coordination', 'handoff'],
+  },
+  legacy: {
+    questionCount: 6,
+    name: '你是会议中的什么角色？',
+    choices: 'AAAAAA',
+    scores: { facilitator: 16, innovator: 1, analyst: 0, coordinator: 1, executor: 6 },
+    winner: 'facilitator',
+    winnerName: '主持人型',
+  },
+  enumeration: {
+    combinations: 3125,
+    clear: 705,
+    nearWidths: { 1: 200, 3: 1200 },
+    tieWidths: { 2: 900, 5: 120 },
+    singleLeader: { framing: 421, alternatives: 421, verification: 421, coordination: 421, handoff: 421 },
+  },
+};
+
+const contracts = [social, team];
 const letters = 'ABCDE';
 
 function questionId(contract, index) {
@@ -60,9 +112,9 @@ function optionIndex(quiz, questionIndex, letter) {
 function attempt(quiz, choices, reverse = false) {
   const engine = new TestEngine();
   engine.startTest(quiz);
-  const indexes = Array.from(Array.from(choices).keys());
-  if (reverse) indexes.reverse();
-  for (const index of indexes) {
+  const selectionIndexes = [...choices].map((_, index) => index);
+  if (reverse) selectionIndexes.reverse();
+  for (const index of selectionIndexes) {
     assert.equal(engine.selectAnswer(index, optionIndex(quiz, index, choices[index])), true);
   }
   return engine;
@@ -122,9 +174,20 @@ for (const contract of contracts) {
   test(`${contract.id}: independent matrix, display order, versions and separate legacy identity`, () => {
     const quiz = getCandidateTest(contract.id);
     const legacy = allTests.find(({ id }) => id === contract.id);
+    assert.ok(quiz && legacy);
     assert.notEqual(quiz, legacy);
     assert.equal(legacy.questionCount, contract.legacy.questionCount);
     assert.equal(legacy.name, contract.legacy.name);
+    const legacyEngine = new TestEngine();
+    legacyEngine.startTest(legacy);
+    for (const [index, letter] of [...contract.legacy.choices].entries()) {
+      const selected = legacy.questions[index].options.findIndex(option => option.letter === letter);
+      assert.equal(legacyEngine.selectAnswer(index, selected), true);
+    }
+    const legacyResult = legacyEngine.calculateResult();
+    assert.deepEqual(Object.fromEntries(legacyResult.allScores.map(({ key, score }) => [key, score])), contract.legacy.scores);
+    assert.equal(legacyResult.key, contract.legacy.winner);
+    assert.equal(legacyResult.name, contract.legacy.winnerName);
     assert.equal(quiz.questionCount, contract.rows.length);
     assert.deepEqual(Object.keys(quiz.results), keys);
     assert.deepEqual(quiz.versions, {
@@ -233,3 +296,15 @@ for (const contract of contracts) {
     context.diagnostic(`${contract.id} scoring enumeration ${JSON.stringify(totals)}`);
   });
 }
+
+test('meeting-role: repeatedly choosing any one display position cannot privilege one contribution', () => {
+  const quiz = getCandidateTest(team.id);
+  const winners = Object.values(team.keys);
+  const fixedPositionVectors = ['ACEBD', 'BDACE', 'CEBDA', 'DACEB', 'EBDAC'];
+  for (const [slot, choices] of fixedPositionVectors.entries()) {
+    const engine = new TestEngine();
+    engine.startTest(quiz);
+    for (const index of quiz.questions.keys()) assert.equal(engine.selectAnswer(index, slot), true);
+    assertOutcome(team, quiz, engine, { choices, points: [1, 1, 1, 1, 1], winners });
+  }
+});

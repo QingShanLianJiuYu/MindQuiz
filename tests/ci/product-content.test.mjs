@@ -108,7 +108,7 @@ for (const vector of vectors) {
 }
 
 test('candidate content has stable option IDs and inherits legacy weights without replacing the legacy catalog', () => {
-  assert.deepEqual(listCandidateTests().map(({ id }) => id), [...inheritedIds, 'ei-person']);
+  assert.deepEqual(listCandidateTests().map(({ id }) => id), [...inheritedIds, 'ei-person', 'meeting-role']);
   assert.equal(getCandidateTest('constructor'), null);
   assert.equal(getCandidateTest('not-a-candidate'), null);
 

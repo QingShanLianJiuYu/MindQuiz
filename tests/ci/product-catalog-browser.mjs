@@ -314,7 +314,11 @@ async function runRealDirectoryJourneys(page, site, viewport) {
     await settleArtwork(modal);
     assert.ok(await modal.locator('.mq-intro-art img').evaluate(img => img.naturalWidth > 0));
     assert.equal(await modal.evaluate(node => node.scrollWidth > node.clientWidth + 1), false);
-    if (!original.includes(id)) await capture(page, `real-catalog-intro-${id}-${viewport.name}`);
+    if (!original.includes(id)) {
+      // Chromium retains a transient native tap highlight after changing views.
+      if (evidenceDir && viewport.touch) await page.waitForTimeout(400);
+      await capture(page, `real-catalog-intro-${id}-${viewport.name}`);
+    }
     await modal.locator('[data-action="close-modal"]').click();
     await page.locator('#test-modal').waitFor({ state: 'hidden' });
     assert.equal(new URL(page.url()).pathname, '/candidate/');
@@ -382,7 +386,7 @@ try {
       await runBrokenImage(await makePage(), site, viewport, assets[1], 1, /沟通/);
       if (approved.length > original.length) {
         await runRealDirectoryJourneys(await makePage(), site, viewport);
-        const newTitles = [/社交/, /协作/];
+        const newTitles = [/社交/, /团队协作/];
         for (let index = original.length; index < approved.length; index++) {
           await runBrokenImage(await makePage(), site, viewport, assets[index], index, newTitles[index - original.length]);
         }

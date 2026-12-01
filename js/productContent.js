@@ -1,6 +1,7 @@
 // Candidate content is isolated from the legacy catalog. The first three definitions
 // preserve their frozen P01-R02 option IDs and weights. See docs/CONTENT.md for provenance.
 import { createSocialRecovery } from './productSocialContent.js';
+import { createTeamContribution } from './productTeamContent.js';
 
 function question(id, title, options) {
   return {
@@ -395,6 +396,7 @@ const candidateTests = {
   'communication-style': communicationStyle,
   'happiness-source': happinessSource,
   'ei-person': createSocialRecovery(question),
+  'meeting-role': createTeamContribution(question),
 };
 
 export function getCandidateTest(id) {

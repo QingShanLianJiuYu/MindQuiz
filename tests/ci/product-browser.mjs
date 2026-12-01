@@ -26,6 +26,23 @@ const socialCases = {
   exactTie: scoredCase('AADDAAA', { solo: 3, familiar: 3, open: 1, mixed: 0 }, ['solo', 'familiar']),
   tripleTie: scoredCase('AAAACCA', { solo: 2, familiar: 2, open: 2, mixed: 1 }, ['solo', 'familiar', 'open']),
 };
+// Independently counted from the frozen T option-to-contribution matrix.
+const teamCases = {
+  framing: scoredCase('AAAAA', { framing: 5, alternatives: 0, verification: 0, coordination: 0, handoff: 0 }, ['framing']),
+  alternatives: scoredCase('BBBBB', { framing: 0, alternatives: 5, verification: 0, coordination: 0, handoff: 0 }, ['alternatives']),
+  verification: scoredCase('CCCCC', { framing: 0, alternatives: 0, verification: 5, coordination: 0, handoff: 0 }, ['verification']),
+  coordination: scoredCase('DDDDD', { framing: 0, alternatives: 0, verification: 0, coordination: 5, handoff: 0 }, ['coordination']),
+  handoff: scoredCase('EEEEE', { framing: 0, alternatives: 0, verification: 0, coordination: 0, handoff: 5 }, ['handoff']),
+  clearGapTwo: scoredCase('AAABC', { framing: 3, alternatives: 1, verification: 1, coordination: 0, handoff: 0 }, ['framing']),
+  nearOne: scoredCase('AAABB', { framing: 3, alternatives: 2, verification: 0, coordination: 0, handoff: 0 }, ['framing'], ['alternatives']),
+  nearThree: scoredCase('AABCD', { framing: 2, alternatives: 1, verification: 1, coordination: 1, handoff: 0 },
+    ['framing'], ['alternatives', 'verification', 'coordination']),
+  handoffByOne: scoredCase('EEABC', { framing: 1, alternatives: 1, verification: 1, coordination: 0, handoff: 2 },
+    ['handoff'], ['framing', 'alternatives', 'verification']),
+  exactTie: scoredCase('AABBC', { framing: 2, alternatives: 2, verification: 1, coordination: 0, handoff: 0 }, ['framing', 'alternatives']),
+  firstOptionsTie: scoredCase('ACEBD', { framing: 1, alternatives: 1, verification: 1, coordination: 1, handoff: 1 },
+    ['framing', 'alternatives', 'verification', 'coordination', 'handoff']),
+};
 const fixtures = {
   'spirit-animal': {
     prefix: 'A',
@@ -55,6 +72,7 @@ const fixtures = {
     tie: socialCases.exactTie,
     short: socialCases.mixed,
     modified: socialCases.familiar,
+    shareAndSaveOutcome: 'near-two',
     otherOutcomes: {
       'near-one': socialCases.nearOne,
       'near-two': socialCases.nearTwo,
@@ -63,24 +81,45 @@ const fixtures = {
       'three-way-tie': socialCases.tripleTie,
     },
   },
+  'meeting-role': {
+    prefix: 'T',
+    displayOrder: ['ABCDE', 'CDEAB', 'EABCD', 'BCDEA', 'DEABC'],
+    ordinary: teamCases.framing,
+    extreme: teamCases.verification,
+    tie: teamCases.exactTie,
+    short: teamCases.coordination,
+    modified: teamCases.handoff,
+    shareAndSaveOutcome: 'three-near-directions',
+    otherOutcomes: {
+      'alternatives': teamCases.alternatives,
+      'one-near-direction': teamCases.nearOne,
+      'three-near-directions': teamCases.nearThree,
+      'clear-gap-two': teamCases.clearGapTwo,
+      'handoff-by-one': teamCases.handoffByOne,
+      'five-way-tie-first-options': teamCases.firstOptionsTie,
+    },
+  },
 };
 const reportStructures = {
   'spirit-animal': ['evidence', 'example', 'strength', 'limitation', 'action'],
   'communication-style': ['action', 'evidence', 'example', 'strength', 'limitation'],
   'happiness-source': ['example', 'evidence', 'action', 'strength', 'limitation'],
   'ei-person': ['action', 'evidence', 'example', 'strength', 'limitation'],
+  'meeting-role': ['evidence', 'action', 'example', 'strength', 'limitation'],
 };
 const reportLimits = {
   'spirit-animal': /没有概率、人格能力或排名含义/,
   'communication-style': /不用于评价沟通能力、关系质量或工作表现/,
   'happiness-source': /不衡量幸福程度，也不用于健康诊断/,
   'ei-person': /不用于判断人格类型、社交能力、适应水平或心理健康/,
+  'meeting-role': /不用于判断领导力、实际工作表现、招聘资格或职业适任/,
 };
 const shareThemes = {
   'spirit-animal': 'animal',
   'communication-style': 'communication',
   'happiness-source': 'reflection',
   'ei-person': 'social-recovery',
+  'meeting-role': 'team-contribution',
 };
 const animalNames = {
   wolf: '狼', eagle: '鹰', bear: '熊', fox: '狐狸', owl: '猫头鹰', dolphin: '海豚',
@@ -109,14 +148,14 @@ const themeArtworkPaths = {
   'communication-style': '/assets/p02-r02/conversation.webp',
   'happiness-source': '/assets/p02-r02/everyday.webp',
   'ei-person': '/assets/p03-r01/social-recovery.webp',
+  'meeting-role': '/assets/p03-r01/team-contribution.webp',
 };
 const phase = process.env.MQ_CANDIDATE_PHASE ?? '5';
 const releaseSize = { '2': 1, '3': 3, '4': 4, '5': 5 }[phase];
 assert.ok(releaseSize, 'MQ_CANDIDATE_PHASE must be 2, 3, 4 or 5');
 const testIds = ['spirit-animal', 'communication-style', 'happiness-source', 'ei-person', 'meeting-role']
   .slice(0, releaseSize);
-const candidateArtworkFiles = [...Object.values(roleArtworkPaths),
-  ...testIds.flatMap(id => Object.hasOwn(themeArtworkPaths, id) ? [themeArtworkPaths[id]] : [])];
+const candidateArtworkFiles = [...Object.values(roleArtworkPaths), ...testIds.map(id => themeArtworkPaths[id])];
 const candidateFavicon = '/assets/p02-r03/brand-favicon.svg';
 const viewports = [
   { name: 'desktop', width: 1440, height: 900, touch: false },
@@ -187,7 +226,7 @@ async function verifyBoundary(site) {
     distinctArtwork.add(createHash('sha256').update(bytes).digest('hex'));
   }
   assert.equal(distinctArtwork.size, candidateArtworkFiles.length, 'every allowlisted illustration has distinct bytes');
-  for (const path of ['/assets/p02-r02/unlisted.webp', '/assets/p02-r03/unlisted.webp']) {
+  for (const path of ['/assets/p02-r02/unlisted.webp', '/assets/p02-r03/unlisted.webp', '/assets/p03-r01/unlisted.webp']) {
     assert.equal((await fetch(site.origin + path)).status, 404);
   }
 
@@ -341,6 +380,12 @@ async function choose(page, fixture, index, letter, method = 'click') {
 
 async function answerQuestions(page, fixture, answers, method) {
   for (const [index, letter] of [...answers].entries()) {
+    if (fixture.displayOrder) {
+      await currentQuestion(page, index);
+      const displayed = await modal(page).locator('button[data-option-id]').evaluateAll(options =>
+        options.map(button => button.dataset.optionId.at(-1)).join(''));
+      assert.equal(displayed, fixture.displayOrder[index], 'display order rotates by question without changing stable answer IDs');
+    }
     await choose(page, fixture, index, letter, method);
     const proceed = action(page, 'next-question');
     if (method === 'double') await proceed.dblclick();
@@ -369,9 +414,11 @@ async function assertResult(page, site, id, expected, { assertArtwork = true } =
     const test = getCandidateTest(testId);
     engine.startTest(test);
     const selectedOptions = [...letters].map((letter, index) => {
-      const answer = test.questions[index].options.findIndex(option => option.id.endsWith('-' + letter));
+      const question = test.questions[index];
+      const answer = question.options.findIndex(option => option.id.endsWith('-' + letter));
       if (!engine.selectAnswer(index, answer)) throw new Error('Fixture did not find the stable option');
-      return test.questions[index].options[answer].text;
+      const { text, scores } = question.options[answer];
+      return { question: question.question, text, scores };
     });
     return { scores: engine.scores, topScore: Math.max(...Object.values(engine.scores)), selectedOptions };
   }, { origin: site.origin, testId: id, letters: expected.answers });
@@ -385,9 +432,15 @@ async function assertResult(page, site, id, expected, { assertArtwork = true } =
     assert.equal(await modal(page).locator('.mq-winner-list').count(), 0, 'near is distinct from a tied lead');
   }
   for (const entry of [...await keys.all(), ...await near.all()]) {
-    const evidence = await entry.locator('.mq-evidence-list li strong').allTextContents();
+    const direction = (await entry.getAttribute('data-result-key')) ?? (await entry.getAttribute('data-near-key'));
+    const evidence = await entry.locator('.mq-evidence-list li').evaluateAll(items => items.map(item => ({
+      text: item.querySelector('strong')?.textContent,
+      question: item.querySelector('span')?.textContent,
+    })));
     assert.ok(evidence.length > 0, 'result explains its actual evidence');
-    assert.ok(evidence.every(text => observed.selectedOptions.includes(text)), 'evidence only cites selected answers');
+    assert.ok(evidence.every(piece => observed.selectedOptions.some(choice =>
+      choice.text === piece.text && choice.question === piece.question && (!expected.scores || choice.scores[direction] > 0))),
+    'evidence names the actual selected answer and question contributing to the displayed direction');
   }
   const report = await modal(page).innerText();
   const method = modal(page).locator('.mq-report-grid aside');
@@ -527,6 +580,10 @@ async function verifyShare(page, site, id, filename, expected, {
     preview = await cardPreview(page, id, variant);
   }
   const png = await downloadPreview(page, filename + '-card', preview);
+  if (id === 'ei-person' || id === 'meeting-role') {
+    assert.equal(png.width, 960);
+    assert.ok(png.height <= 904, 'new invitation title fits on one line without enlarging its PNG');
+  }
   await action(page, 'candidate-share-back').click();
   await action(page, 'candidate-save').waitFor();
   assert.ok(await action(page, 'candidate-share').evaluate(button => button === document.activeElement));
@@ -550,15 +607,15 @@ async function verifyHistory(page, site, filename, id, expected) {
   assert.equal(await entries.count(), 1);
   const storedResult = await stored();
   assert.match(storedResult, /"version"/);
-  assert.doesNotMatch(storedResult, /"answers"|"optionIds"|(?:A|C|H|SR|TC)-\d{2}-[ABCD]/,
+  assert.doesNotMatch(storedResult, /"answers"|"optionIds"|(?:A|C|H|SR|T)-\d{2}-[A-E]/,
     'stored completion has no raw answer identifiers');
   const [summary] = JSON.parse(storedResult);
   assert.deepEqual(Object.keys(summary).sort(), ['completedAt', 'testId', 'testName', 'version', 'winners']);
   assert.equal(summary.testId, id);
   assert.deepEqual(summary.winners.map(winner => winner.key).sort(), expected.keys, 'only the exact winner summaries are saved');
-  if (id === 'ei-person') {
+  if (id === 'ei-person' || id === 'meeting-role') {
     for (const version of ['content', 'scoring', 'report']) {
-      assert.equal(summary.version[version], `ei-person-p03-r01-${version}-v1`);
+      assert.equal(summary.version[version], `${id}-p03-r01-${version}-v1`);
     }
   }
   await page.goto(site.url + '#history-section');
@@ -605,8 +662,10 @@ async function exercisePath(page, site, viewport, id, fixture) {
   await assertFocused(modal(page).locator('[data-quiz-heading]'));
   await assertLayout(page, 'question');
   if (viewport.touch) {
-    const target = await option(page, fixture, 0, 'A').boundingBox();
-    assert.ok(target.width >= 44 && target.height >= 44, 'primary answer touch target is at least 44×44 CSS px');
+    const targets = await modal(page).locator('button[data-option-id]').evaluateAll(buttons =>
+      buttons.map(button => ({ width: button.offsetWidth, height: button.offsetHeight })));
+    assert.ok(targets.length >= 4 && targets.every(target => target.width >= 44 && target.height >= 44),
+      'every answer tap target is at least 44×44 CSS px');
   }
   await capture(page, filename + '-answer');
 
@@ -657,7 +716,7 @@ async function verifyAdditionalOutcome(page, site, id, name, expected) {
   const recommendations = modal(page).locator('.mq-related [data-action="open-recommend"]');
   assert.deepEqual(await recommendations.evaluateAll(nodes => nodes.map(node => node.dataset.testId)),
     testIds.filter(testId => testId !== id), 'all other approved real candidates are recommended');
-  if (name === 'near-two') {
+  if (name === fixtures[id].shareAndSaveOutcome) {
     const png = await verifyShare(page, site, id, label, expected);
     await verifyHistory(page, site, label, id, expected);
     return { id, name, scores: expected.scores, winners: expected.keys, near: expected.nearKeys, png };

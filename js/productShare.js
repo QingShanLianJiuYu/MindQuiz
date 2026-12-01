@@ -185,7 +185,14 @@ export async function renderCandidateCardPreview(fields) {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('无法开始生成图片');
-  const titleSize = fields.variant === 'role' ? 90 : 61;
+  const maxTitleSize = fields.variant === 'role' ? 90 : 61;
+  ctx.font = font(740, maxTitleSize);
+  const titleWidth = ctx.measureText(fields.title).width;
+  const fittedSize = Math.floor(maxTitleSize * (textWidth - 2) / Math.max(1, titleWidth));
+  // Keep moderately long invitation titles together without shrinking long titles into fine print.
+  const titleSize = fields.variant === 'invite' && fittedSize >= 49
+    ? Math.min(maxTitleSize, fittedSize)
+    : maxTitleSize;
   const titleStep = titleSize + 20;
   const titleTop = 143;
   ctx.font = font(740, titleSize);
