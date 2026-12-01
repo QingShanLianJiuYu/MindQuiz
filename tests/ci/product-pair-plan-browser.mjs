@@ -70,13 +70,14 @@ async function samePointTwice(page, node) {
   await page.touchscreen.tap(x, y);
 }
 
-async function fillSeat(page, { keyboard, answers, offer, name, firstSeat, rapid }) {
+async function fillSeat(page, { keyboard, answers, offer, name, firstSeat, rapid, rapidConsent }) {
   await phase(page, 'handoff');
   const continueButton = control(page, 'take-device');
   if (rapid) await samePointTwice(page, continueButton);
   else await activate(page, continueButton, keyboard);
   await phase(page, 'consent');
-  await activate(page, control(page, 'consent'), keyboard);
+  if (rapidConsent) await samePointTwice(page, control(page, 'consent'));
+  else await activate(page, control(page, 'consent'), keyboard);
   await phase(page, 'answer');
   assert.equal(await root(page).locator('input:checked').count(), 0);
   assert.equal(await control(page, 'prepare-offer').isDisabled(), true);
@@ -146,7 +147,8 @@ async function runPair(browser, site, profile) {
     await phase(page, 'intro');
     await picture(page, `${name}-intro`);
     await activate(page, control(page, 'begin'), keyboard);
-    await fillSeat(page, { keyboard, answers: first, offer: first[0], name, firstSeat: true, rapid: name === 'short' });
+    await fillSeat(page, { keyboard, answers: first, offer: first[0], name, firstSeat: true,
+      rapid: name === 'short', rapidConsent: name === 'tablet' });
     const bChoices = mode === 'different' ? second : keyboard ? first : [first[0], ...second.slice(1)];
     await fillSeat(page, { keyboard, answers: bChoices, offer: mode === 'withhold' ? null : bChoices[0], name });
     await activate(page, control(page, 'take-device'), keyboard);

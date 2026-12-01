@@ -66,14 +66,22 @@ export function mountPairPlanning({ stageBar }) {
 
   root.addEventListener('click', event => {
     const button = event.target.closest('button[data-action^="pair-"]');
-    if (!button || document.hidden) return;
-    const type = button.dataset.action.slice(5);
+    const answer = event.target.closest('.mq-pair-option');
+    if (!button && !answer) return;
     const phase = session?.phase ?? 'intro';
     const { clientX: x, clientY: y, detail } = event;
-    if (detail > 1 && lastPointer && lastPointer.phase !== phase &&
-        Math.hypot(x - lastPointer.x, y - lastPointer.y) <= 6) return;
-    lastPointer = detail > 0 ? { x, y, phase } : undefined;
+    const relocated = detail > 1 && lastPointer && lastPointer.phase !== phase &&
+      Math.hypot(x - lastPointer.x, y - lastPointer.y) <= 6;
+    if (relocated || document.hidden) {
+      // Cancel the label's native activation before a spurious radio change can fire.
+      event.preventDefault();
+      return;
+    }
+    if (detail > 0) lastPointer = { x, y, phase };
+    else if (button) lastPointer = undefined;
+    if (!button) return;
 
+    const type = button.dataset.action.slice(5);
     if (type === 'home') {
       reset();
       location.assign('/candidate/');
@@ -86,7 +94,7 @@ export function mountPairPlanning({ stageBar }) {
     } else {
       dispatch(type);
     }
-  });
+  }, { capture: true });
 
   root.addEventListener('keydown', event => {
     if (event.repeat && [' ', 'Enter'].includes(event.key)) event.preventDefault();
