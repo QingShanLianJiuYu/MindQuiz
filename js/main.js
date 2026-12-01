@@ -259,10 +259,7 @@ function closeModal(force = false, returnToCatalog = true) {
     }
     resetCombo();
   });
-  if (product && returnToCatalog && location.pathname !== '/candidate/') {
-    history.replaceState(null, '', '/candidate/');
-    if (clearingResearch) refreshHistory();
-  }
+  if (product && returnToCatalog && product.routes.replaceWithCatalog() && clearingResearch) refreshHistory();
 }
 
 function forceCloseModal() {
@@ -319,9 +316,9 @@ function findTestById(testId) {
  * 打开测试介绍页
  */
 function openTestIntro(testId, updateRoute = true) {
-  if (candidateRequested && !product) return;
+  if (candidateRequested && !product) return false;
   const test = findTestById(testId);
-  if (!test) return;
+  if (!test) return false;
   cancelAttempt();
   currentTestData = test;
   if (product) {
@@ -333,13 +330,13 @@ function openTestIntro(testId, updateRoute = true) {
     } else {
       const { draft, notice } = product.storage.readCandidateDraft(test);
       product.view.renderCandidateIntro(test, modalContent, { canResume: Boolean(draft), notice });
-      const route = candidateIntroPath + testId;
-      if (updateRoute && location.pathname !== route) history.pushState(null, '', route);
+      if (updateRoute) product.routes.pushIntro(testId);
     }
   } else {
     renderTestIntro(test, modalContent);
   }
   openModal();
+  return true;
 }
 
 function startAnswering(draft = null) {
@@ -1344,6 +1341,13 @@ function initKeyboardShortcuts() {
   });
 }
 
+function showMissingCandidateIntro() {
+  cancelAttempt();
+  currentTestData = null;
+  modalContent.innerHTML = '<div class="mq-shell mq-stage"><h2 data-quiz-heading>没有找到这个测试</h2><p>请返回目录选择已开放的体验。</p><button class="mq-button" data-action="close-modal">返回目录</button></div>';
+  openModal();
+}
+
 // ===== 页面初始化 =====
 function init() {
   if (product) {
@@ -1351,34 +1355,21 @@ function init() {
     refreshCards();
     if (!researchPath) refreshHistory();
     initKeyboardShortcuts();
-    const followRoute = () => {
-      if (product.research && location.pathname === product.research.path) {
-        openTestIntro(product.research.test.id, false);
-        return;
-      }
-      const id = location.pathname.startsWith(candidateIntroPath)
-        ? location.pathname.slice(candidateIntroPath.length) : '';
-      if (id && findTestById(id)) openTestIntro(id, false);
-      else if (id) {
-        cancelAttempt();
-        currentTestData = null;
-        modalContent.innerHTML = '<div class="mq-shell mq-stage"><h2 data-quiz-heading>没有找到这个测试</h2><p>请返回目录选择已开放的体验。</p><button class="mq-button" data-action="close-modal">返回目录</button></div>';
-        openModal();
-      } else if (!testModal.classList.contains('hidden')) {
-        closeModal(true, false);
-      }
-    };
-    window.addEventListener('popstate', followRoute);
-    if (product.research) {
-      window.addEventListener('pagehide', () => {
-        if (!isResearchTest(currentTestData)) return;
-        closeModal(true, false);
-      });
-      window.addEventListener('pageshow', event => {
-        if (event.persisted && location.pathname === product.research.path) followRoute();
-      });
-    }
-    followRoute();
+    const research = product.research;
+    product.routes.mount({
+      openIntro: openTestIntro,
+      showMissing: showMissingCandidateIntro,
+      showCatalog() {
+        if (!testModal.classList.contains('hidden')) closeModal(true, false);
+      },
+      research: research && {
+        path: research.path,
+        testId: research.test.id,
+        onHide() {
+          if (isResearchTest(currentTestData)) closeModal(true, false);
+        },
+      },
+    });
     return;
   }
 
@@ -1523,10 +1514,10 @@ if (decisionChecklistRequested) {
 } else if (candidateRequested) {
   Promise.all([
     import('./productContent.js'), import('./productView.js'),
-    import('./productShare.js'), import('./productStorage.js'),
+    import('./productShare.js'), import('./productStorage.js'), import('./productRoutes.js'),
     loadCandidateResearch(),
-  ]).then(([content, view, share, storage, research]) => {
-    product = { content, view, share, storage, research };
+  ]).then(([content, view, share, storage, { createCandidateRoutes }, research]) => {
+    product = { content, view, share, storage, routes: createCandidateRoutes(candidateIntroPath), research };
     init();
   }).catch(showCandidateLoadFailure);
 } else {
