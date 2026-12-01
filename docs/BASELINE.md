@@ -94,3 +94,9 @@
 P00 退出条件：核心路径运行通过或明确阻塞并批准处理计划；安全阻断项完成风险处置；30 项测试有可核对的覆盖清单；旧需求冲突明确列入决策台账。未满足不得宣布基线验收完成。
 
 本轮仅新增审计文档和问题台账，不修改业务代码、数据库、支付规则及生产环境。
+
+## 8. P01-R01 接管记录（2026-12-01）
+
+- 远端 `main` 与工作区起始提交为 `7e929d526633607d5d44b3e834f3cec807f18334`。PR #1 已合并，PR #2 和 #3 开放，两个候选精确头的 GitHub Actions 均成功。#3 包含 #2 的头提交；最新协作规范位于 #3。 [PR #1](https://github.com/QingShanLianJiuYu/MindQuiz/pull/1) [PR #2](https://github.com/QingShanLianJiuYu/MindQuiz/pull/2) [PR #3](https://github.com/QingShanLianJiuYu/MindQuiz/pull/3) [AGENTS.md](https://github.com/QingShanLianJiuYu/MindQuiz/blob/c604da03f130c600776aa9fc9654bfa44d64014f/AGENTS.md)
+- 原生前端、Express 和 SQLite 基线保留。三者题库和核心计分等内容资产一致；实际注册 30 项、199 题、145 个定义结果。首发白名单、旧版结果和改版均待评审。[逐项盘点](CONTENT.md#7-存量-30-项测试逐项盘点)
+- P00 发布安全、完整工程、可信内容、商业与支付、隐私五项 P0 继续开放。对当前证据、历史报告、双分支差异及回填记录的解释见 [QA.md](QA.md)、[ISSUES.md](ISSUES.md) 和 [DECISIONS.md](DECISIONS.md)。

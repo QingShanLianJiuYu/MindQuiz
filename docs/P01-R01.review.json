@@ -1,0 +1,574 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "P01-R01-2026-12-01",
+  "project": "MindQuiz",
+  "title": "P01-R01 全球竞品研究与内容融合专项",
+  "reviewed_on": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "source": {
+    "repository": "QingShanLianJiuYu/MindQuiz",
+    "branch": "main",
+    "commit": "7e929d526633607d5d44b3e834f3cec807f18334",
+    "checkout_at_start": "work",
+    "checkout_clean_at_start": true,
+    "production_url": null,
+    "test_environment": "Codex Cloud 隔离工作区，公开前端副本、临时 SQLite、虚拟账号和合成订单。Chromium 使用桌面与手机视口。",
+    "inherited_documents": [
+      "docs/BASELINE.md",
+      "docs/ISSUES.md",
+      "docs/QA.md",
+      "tests/points-e2e.md",
+      "qa-output/final-report.md",
+      "js/data.js",
+      "js/tests.js",
+      ".github/workflows/quality.yml",
+      "qa-output/smoke-test-report.md",
+      "qa-output/distribution-report.md"
+    ],
+    "agents_md": {
+      "main": "未找到",
+      "pr_2": "未找到",
+      "pr_3": "已读取候选头 AGENTS.md",
+      "evidence": "https://github.com/QingShanLianJiuYu/MindQuiz/blob/c604da03f130c600776aa9fc9654bfa44d64014f/AGENTS.md"
+    },
+    "pull_requests": [
+      {
+        "number": 1,
+        "state": "MERGED",
+        "base": "main",
+        "head": "qa/p00-r02",
+        "head_commit": "026233c0d18bcdbe821d85708cf63303a406d2fb",
+        "merge_commit": "f84bd54e4a2876d330f8304039f6ba72963e0038",
+        "check_conclusion": "success",
+        "check_url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/46417572927",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/pull/1"
+      },
+      {
+        "number": 2,
+        "state": "OPEN",
+        "base": "main",
+        "head": "security/p00-r04",
+        "head_commit": "d1481b3ca0f441bbcf7d4c2797540f518f923b7b",
+        "check_conclusion": "success",
+        "check_url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/46472177491",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/pull/2"
+      },
+      {
+        "number": 3,
+        "state": "OPEN",
+        "base": "main",
+        "head": "codex/p00-stabilization",
+        "head_commit": "c604da03f130c600776aa9fc9654bfa44d64014f",
+        "contains_pr_2_head": true,
+        "check_conclusion": "success",
+        "check_url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/46474565821",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/pull/3"
+      }
+    ],
+    "research_branch": "codex/p01-r01-research"
+  },
+  "scope": {
+    "documentation": [
+      "docs/RESEARCH.md",
+      "docs/PRODUCT.md",
+      "docs/CONTENT.md",
+      "docs/ROADMAP.md",
+      "docs/DECISIONS.md",
+      "docs/ISSUES.md",
+      "docs/QA.md",
+      "docs/BASELINE.md",
+      "docs/P01-R01.review.json"
+    ],
+    "code_changed": false,
+    "question_bank_changed": false,
+    "user_entitlements_changed": false,
+    "production_modified": false,
+    "competitor_real_user_data_submitted": false,
+    "competitor_payments_submitted": false,
+    "cloud_network_settings_changed": false,
+    "payments_enabled_by_this_round": false
+  },
+  "evidence_types": {
+    "local_execution": "准确记录所测版本、命令、替换的外围依赖及输入边界，结果适用于已测断言。",
+    "remote_check": "GitHub PR 或 Actions 的当期状态和历史证据，仍适用于相应提交。",
+    "official_page": "公开网页文字、路由、表单或样例，以可读范围为限。",
+    "provider_claim": "运营方对功能、许可、测量或隐私行为的陈述，实际行为需独立检验。",
+    "external_feedback": "明确归属域名或产品的公开第三方反馈，不据此推定总体频率。",
+    "inference": "基于上述证据的待审方案、成本估算与假设。",
+    "blocked": "明确分列被阻断的访问动作和未测试的后续链路。"
+  },
+  "checks": [
+    {
+      "id": "P01-R01-C01",
+      "name": "主线与历史 PR 对齐",
+      "result": "通过",
+      "evidence_type": "remote_check",
+      "command": "git ls-remote --symref origin HEAD 'refs/heads/*' 'refs/pull/*/head'; git rev-parse HEAD",
+      "actual": "远端 main 与研究基线一致，GitHub 公共 PR 页面和 Actions 页面核对三条 PR 状态与受测修订。",
+      "evidence": [
+        "docs/QA.md",
+        "https://github.com/QingShanLianJiuYu/MindQuiz/pulls"
+      ]
+    },
+    {
+      "id": "P01-R01-C02",
+      "name": "原始 Node 参数的可移植性",
+      "result": "失败",
+      "evidence_type": "local_execution",
+      "command": "node --experimental-default-type=module --test tests/ci/quiz.test.mjs",
+      "actual": "系统 Node v24.22.3 拒绝旧模块参数。随后使用 Node 22 兼容命令，以及去掉参数的 Node 24 命令重跑。",
+      "evidence": [
+        "docs/QA.md"
+      ]
+    },
+    {
+      "id": "P01-R01-C03",
+      "name": "30 项题库及计分回归",
+      "result": "通过",
+      "evidence_type": "local_execution",
+      "command": "Node v22.23.5: node --experimental-default-type=module --test tests/ci/quiz.test.mjs; Node v24.22.3: node --test tests/ci/quiz.test.mjs",
+      "actual": "两种命令均 91/91 通过。覆盖数据结构、ID、确定性、计算与改答。题库实际解析得到 30 项、199 题、145 个定义结果。",
+      "evidence": [
+        "docs/QA.md",
+        "tests/ci/quiz.test.mjs"
+      ]
+    },
+    {
+      "id": "P01-R01-C04",
+      "name": "隔离 SQLite API",
+      "result": "通过",
+      "evidence_type": "local_execution",
+      "command": "node --test tests/ci/api.test.cjs（配置现有开发环境 Prisma 引擎及 RUST_LOG=error,schema_engine=info）",
+      "actual": "首次冷建库报错，经开发环境适配后 1/1 综合用例通过；临时 SQLite、随机测试密钥、虚拟用户及合成订单。",
+      "evidence": [
+        "docs/QA.md",
+        "tests/ci/api.test.cjs"
+      ],
+      "limitations": [
+        "生产环境、安全审计、真实交易及数据恢复未验证"
+      ]
+    },
+    {
+      "id": "P01-R01-C05",
+      "name": "未经网络适配的本地 Chromium 回归",
+      "result": "失败",
+      "evidence_type": "local_execution",
+      "command": "在 127.0.0.1:5500 仅运行公开前端副本，使用 QA_BROWSER_DIR 定位 Playwright 1.56.1，执行 tests/ci/browser.mjs。",
+      "actual": "外链样式在隔离 Chromium 不可达，模态关闭后的样式断言等待超时。",
+      "evidence": [
+        "docs/QA.md"
+      ]
+    },
+    {
+      "id": "P01-R01-C06",
+      "name": "适配后的 5 项游客浏览器回归",
+      "result": "通过",
+      "evidence_type": "local_execution",
+      "command": "tests/ci/browser.mjs 的临时运行副本引用系统 Chromium 156 和允许外链样式的临时代理，利用 QA_BROWSER_DIR 加载 Playwright 1.56.1。",
+      "actual": "保留主线页面、题库、断言及访客模拟，5/5 通过。桌面 1440×900 为 spirit-animal、love-animal；手机 390×844 为 mbti-simple、career-power、emotion-energy。主路径含回退改答、结果、实际 PNG 下载、刷新后历史。",
+      "evidence": [
+        "docs/QA.md",
+        "tests/ci/browser.mjs"
+      ],
+      "limitations": [
+        "手机为 Chromium 模拟视口",
+        "游客身份接口模拟 401",
+        "其他 25 项主线完整浏览器路径、登录态与中断草稿未运行",
+        "候选 PR 的 30 项历史结果由相应提交单独持有"
+      ]
+    },
+    {
+      "id": "P01-R01-C07",
+      "name": "四项首位原始分并列穷举",
+      "result": "通过",
+      "evidence_type": "local_execution",
+      "command": "以当前 TestEngine.startTest、selectAnswer、calculateResult 建立临时脚本 review_scoring_probe.mjs，node 执行；对每项枚举每题每个选项，统计最终最高总分并列。",
+      "actual": "验证存在首位并列且采用声明顺序确定单一结果；路径计数只涉及题库和权重。",
+      "cases": [
+        {
+          "id": "career-power",
+          "paths": 1024,
+          "ties": 144,
+          "example_zero_based": [
+            0,
+            0,
+            2,
+            2,
+            2
+          ],
+          "tied": [
+            "strategist",
+            "creator"
+          ],
+          "selected": "strategist",
+          "legacy_match_percent": 55
+        },
+        {
+          "id": "emotion-energy",
+          "paths": 1024,
+          "ties": 149,
+          "example_zero_based": [
+            0,
+            0,
+            1,
+            2,
+            3
+          ],
+          "tied": [
+            "sunshine",
+            "ocean"
+          ],
+          "selected": "sunshine",
+          "legacy_match_percent": 49
+        },
+        {
+          "id": "mbti-simple",
+          "paths": 4096,
+          "ties": 595,
+          "example_zero_based": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "tied": [
+            "explorer",
+            "guardian"
+          ],
+          "selected": "explorer",
+          "legacy_match_percent": 53
+        },
+        {
+          "id": "attachment-type",
+          "paths": 65536,
+          "ties": 7152,
+          "example_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          "tied": [
+            "secure",
+            "anxious"
+          ],
+          "selected": "secure",
+          "legacy_match_percent": 51
+        }
+      ],
+      "evidence": [
+        "docs/DECISIONS.md",
+        "js/tests.js#L220"
+      ]
+    },
+    {
+      "id": "P01-R01-C08",
+      "name": "竞品直访连接",
+      "result": "失败",
+      "evidence_type": "blocked",
+      "command": "Cloud Chrome CUA 导航指定竞品；使用 curl -sS --max-time 20 -o /dev/null -w '%{http_code}' 对研究目标抽查；另使用搜索读取公开资料。",
+      "actual": "指定五站 Cloud Chrome 初次导航返回 net::ERR_TUNNEL_CONNECTION_FAILED，十个补充平台的终端请求遇到 CONNECT 403，托管出站策略生效。访问许可请求提示确认未完成，复核设置保持原状。继续使用可验证公开页面、样例及反馈。",
+      "evidence": [
+        "docs/RESEARCH.md"
+      ]
+    },
+    {
+      "id": "P01-R01-C09",
+      "name": "竞品完整答题与受限流程",
+      "result": "未测试",
+      "evidence_type": "blocked",
+      "actual": "登录、支付、完整结果状态、刷新恢复、分享回执、移动真机、实际数据处理存在访问或权限限制；各站覆盖以研究矩阵为准。公开静态表单和样例已单列。",
+      "evidence": [
+        "docs/RESEARCH.md"
+      ]
+    },
+    {
+      "id": "P01-R01-C10",
+      "name": "生产安全、隐私、权益和科学效度",
+      "result": "未测试",
+      "evidence_type": "blocked",
+      "actual": "需要独立发布环境、数据与代理验证、受控回归、权利凭据、适配证据及产品决定。五项 P0 继续开放。",
+      "evidence": [
+        "docs/ISSUES.md",
+        "docs/ROADMAP.md",
+        "docs/CONTENT.md"
+      ]
+    },
+    {
+      "id": "P01-R01-C11",
+      "name": "MindQuiz 用户需求、留存和增值意愿",
+      "result": "未测试",
+      "evidence_type": "inference",
+      "actual": "当前为候选方案及评审，尚无 MindQuiz 目标用户访谈、实际行为或付费试点。",
+      "evidence": [
+        "docs/DECISIONS.md",
+        "docs/PRODUCT.md"
+      ]
+    },
+    {
+      "id": "P01-R01-C12",
+      "name": "现有 30 项全量选项权重穷举",
+      "result": "通过",
+      "evidence_type": "local_execution",
+      "command": "Node 24.22.3 在仓库根目录通过 node --input-type=module 运行 QA.md 的复现命令",
+      "actual": "1,943,817 组合法完整作答，370,013 组首位并列，全部 145 个结果有唯一最高分路径，30 项逐一记录。组数衡量输入空间，而非真实用户频率或效度。",
+      "evidence": [
+        "docs/QA.md",
+        "docs/CONTENT.md",
+        "js/data.js"
+      ]
+    }
+  ],
+  "issue_updates": [
+    {
+      "id": "MQ-003",
+      "operation": "append_evidence",
+      "severity": "P0",
+      "prior_status": "待处理",
+      "candidate_status": "待处理",
+      "finding": "规则匹配度、通用报告罕见度、付费墙随机百分位和占位维度需要清理。",
+      "acceptance": "候选上线测试与图卡、元数据、分享内容、付费墙均通过统计表述、用途和数据依据复核。",
+      "evidence": [
+        "js/tests.js#L137",
+        "js/tests.js#L271",
+        "js/paywall.js#L251"
+      ]
+    },
+    {
+      "id": "MQ-007",
+      "operation": "append_evidence",
+      "severity": "P1",
+      "prior_status": "处理中",
+      "candidate_status": "处理中",
+      "finding": "四项穷举确认首位同分按对象键先后选择；组合权重差异及旧结果兼容需评审。",
+      "acceptance": "为同分和近似结果定义解释，建立同版本固定答案夹具，读取旧版结果且不重算。",
+      "evidence": [
+        "P01-R01-C07",
+        "docs/DECISIONS.md",
+        "P01-R01-C12"
+      ]
+    },
+    {
+      "id": "MQ-012",
+      "operation": "append_evidence",
+      "severity": "P1",
+      "prior_status": "处理中",
+      "candidate_status": "处理中",
+      "finding": "本轮适配后五个游客路径通过，已完成历史与答到一半刷新恢复单列。",
+      "acceptance": "首发范围逐项检测中断、存储不可用、刷新、断网、返回改答及可访问性；验证清除与恢复。",
+      "evidence": [
+        "P01-R01-C05",
+        "P01-R01-C06",
+        "docs/QA.md"
+      ]
+    },
+    {
+      "id": "MQ-016",
+      "operation": "append_evidence",
+      "severity": "P1",
+      "prior_status": "待验证",
+      "candidate_status": "待验证",
+      "finding": "参与人数由目录静态热度乘 80–120% 随机系数生成，已静态确认。",
+      "acceptance": "候选首发中出现的热度和统计具有可追溯统计来源，或不提供；题数、预计时长及其依据经核对。",
+      "evidence": [
+        "js/components.js#L129",
+        "js/data.js"
+      ]
+    },
+    {
+      "id": "MQ-018",
+      "operation": "append_evidence",
+      "severity": "P2",
+      "prior_status": "待验证",
+      "candidate_status": "待验证",
+      "finding": "统一扩充、模块化及独立引擎已对比，模块化是待审批建议。",
+      "acceptance": "获批后用两个真实场景实现最小原型并复核旧 30 项、迁移兼容、成本与回退。",
+      "evidence": [
+        "docs/PRODUCT.md",
+        "docs/DECISIONS.md"
+      ]
+    },
+    {
+      "id": "MQ-021",
+      "operation": "register_local",
+      "severity": "P1",
+      "candidate_status": "待处理",
+      "finding": "存量涉及外部角色，30 项题目、报告、视觉和翻译需要逐项来源与权利证据。",
+      "acceptance": "每项首发资产关联合格凭据；证据缺失的候选暂缓，历史资产照旧保留。",
+      "evidence": [
+        "docs/CONTENT.md",
+        "docs/DECISIONS.md"
+      ],
+      "prior_status": null
+    },
+    {
+      "id": "MQ-022",
+      "operation": "register_local",
+      "severity": "P2",
+      "candidate_status": "待验证",
+      "finding": "外站实际答题、移动、恢复、分享与登录等证据受网络和权限约束。",
+      "acceptance": "在有访问权限时按目标先补对关键产品建议有影响的匿名公测状态，记录设备、路径、时间、证据和限制；单列区分业务缺陷。",
+      "evidence": [
+        "P01-R01-C08",
+        "P01-R01-C09",
+        "docs/RESEARCH.md"
+      ],
+      "prior_status": null
+    }
+  ],
+  "review_rounds": [
+    {
+      "round_id": "P01-R01-R01",
+      "theme": "用户真实需求与产品价值",
+      "evidence": [
+        "docs/RESEARCH.md",
+        "js/paywall.js#L14"
+      ],
+      "defect": "全目录同权暴露，价值预期模糊，游客消耗免费额度后才遇到付费墙。",
+      "eliminated": [
+        "首发全目录同等推介",
+        "答完才披露基础结果收费"
+      ],
+      "revision": "少量经过审阅的原创娱乐和行为反思，用途、时间、基本结果和保存方式事前清楚。",
+      "gate": "建议通过每组 6 位成年中文用户的任务观察，每组至少 5/6 能独立选题、准确描述结果用途；诊断或身份误读返工。"
+    },
+    {
+      "round_id": "P01-R01-R02",
+      "theme": "内容质量、原创性与差异化",
+      "evidence": [
+        "docs/CONTENT.md",
+        "P01-R01-C07",
+        "https://ipip.ori.org/newPermission.htm"
+      ],
+      "defect": "主题重叠，报告及页面呈现无常模精度、人气及罕见度，授权尚未逐项核验。",
+      "eliminated": [
+        "仅换皮的重复题目",
+        "虚构人气、准确率和百分位",
+        "将 IPIP 许可当作中文效度证明"
+      ],
+      "revision": "用途、权利和评分先审，按情境与实际动作说明，原创图像与内容单独治理。",
+      "gate": "全部首发题库与报告有权利凭据、可达和边界样例与第二人复核；中文量表完成本地证据方可进入。"
+    },
+    {
+      "round_id": "P01-R01-R03",
+      "theme": "技术可行性与开发成本",
+      "evidence": [
+        "P01-R01-C03",
+        "P01-R01-C04",
+        "P01-R01-C06",
+        "P01-R01-C07",
+        "docs/PRODUCT.md"
+      ],
+      "defect": "一种计分状态无法充分表达所有模式，全面重写会扩大材料、兼容和维护风险；现有迁移契约待确认。",
+      "eliminated": [
+        "一次性重写",
+        "每题型另建完整 UI"
+      ],
+      "revision": "保留既有答题壳，以兼容版本契约与评分器处理新增场景。旧结果按旧版本解释。",
+      "gate": "回归全部存量计分及首发真实主路径，验证持久化、重复操作、版本固定和回滚。"
+    },
+    {
+      "round_id": "P01-R01-R04",
+      "theme": "隐私、安全、版权与商业风险",
+      "evidence": [
+        "docs/ISSUES.md",
+        "P01-R01-C10",
+        "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+      ],
+      "defect": "隐藏入口不足以控制已有接口。私密答题、第三方处理与双方共享存在披露风险。",
+      "eliminated": [
+        "身份或疾病判定",
+        "自动公开私人结果",
+        "精确相性宣称",
+        "现有付费墙直接商用"
+      ],
+      "revision": "只分享公开入口或用户清楚预览的低风险卡；私密、双人及收费待独立治理。",
+      "gate": "逐项核验 MQ-001 至 MQ-005、未批准入口、账户隔离、政策、删除及既有用户权益。"
+    },
+    {
+      "round_id": "P01-R01-R05",
+      "theme": "长期运营、竞争力与扩展",
+      "evidence": [
+        "docs/RESEARCH.md",
+        "docs/ROADMAP.md",
+        "docs/QA.md"
+      ],
+      "defect": "签到和邀请奖励的长期价值无证据，卡片导出不能等同于外部传播，内容产量会形成审核负担。",
+      "eliminated": [
+        "以奖励和高频重复上新为增长核心",
+        "按下载直接计算外部分享"
+      ],
+      "revision": "先验证独立内容页、可分享公开入口、专题与自愿回访；后续用有额外价值的增值练习验证商业。",
+      "gate": "按不同口径记录完成、导出、分享入口带来的开始、7 天有效回访和运营工时，待安全及批准后再进行商业试点。"
+    }
+  ],
+  "owner_decisions": [
+    {
+      "topic": "首发定位、中文目标用户、分类与首发测试清单",
+      "status": "候选",
+      "owner": "产品负责人",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "topic": "基本报告免费与已有权益边界，积分、签到、邀请、充值及付费墙的发布范围",
+      "status": "候选",
+      "owner": "产品负责人和商业负责人",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "topic": "来源、授权、原创角色及中文量表评价门槛",
+      "status": "候选",
+      "owner": "内容负责人和测评审核人",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "topic": "兼容版本契约、渐进模块化及迁移边界",
+      "status": "候选",
+      "owner": "工程负责人",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "topic": "部署地区、数据处理、发布门槛、未启用路径与用户权利",
+      "status": "候选",
+      "owner": "安全、隐私和产品负责人",
+      "approved_by": null,
+      "approved_at": null
+    }
+  ],
+  "sync": {
+    "status": "local_only",
+    "destination": "MindQuiz 项目评审控制台",
+    "submitted": false,
+    "reason": "当前可用控制台工具只接受 navigation 或 newtab 项目，MindQuiz 尚无可验证的项目与验收项映射。",
+    "submission_rule": "接入后按真实项目和验收项映射回填，保留 run_id 作幂等键，不将候选方案写成批准状态。"
+  },
+  "revision_conditions": [
+    "更新证据必须注明受测版本、日期、环境、实际结果和证据来源。追加运行使用独立稳定运行 ID，重试同一内容则沿用原 ID。",
+    "竞品获准直访时补做公开免费、匿名答题流程，待付款、敏感信息和权限要求按限制记录。",
+    "产品变更、题库发布、计分结构、权益和收费在有书面批准及可验证验收前保持候选。",
+    "主线更新或候选 PR 合并后重新核对五项 P0 及测试范围，不以未合并 CI 替代主线或上线验收。"
+  ],
+  "conclusion": "研究与方案修订已记录，产品与商业结论均为候选；P00 的五项 P0 发布阻断未关闭。",
+  "release_gates": {
+    "status": "待验证",
+    "open_issue_ids": [
+      "MQ-001",
+      "MQ-002",
+      "MQ-003",
+      "MQ-004",
+      "MQ-005"
+    ],
+    "decision": "本轮仅出候选方案。各项需按发布候选提交验证，完成范围处置与负责人签收。"
+  }
+}
