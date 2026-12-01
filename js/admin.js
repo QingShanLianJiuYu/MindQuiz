@@ -37,6 +37,7 @@ function showLoginGate() {
 
   const form = document.getElementById('admin-login-form');
   const errEl = document.getElementById('login-err');
+  form.focus({ preventScroll: true });
   form.onsubmit = async (e) => {
     e.preventDefault();
     errEl.style.display = 'none';
@@ -64,11 +65,16 @@ function showAdminShell() {
   document.getElementById('admin-shell').style.display = 'grid';
 
   // 导航切换
-  document.querySelectorAll('.admin-nav-item[data-tab]').forEach((el) => {
-    el.addEventListener('click', () => {
-      document.querySelectorAll('.admin-nav-item').forEach((x) => x.classList.remove('active'));
-      el.classList.add('active');
-      currentTab = el.dataset.tab;
+  const tabs = document.querySelectorAll('.admin-nav-item[data-tab]');
+  tabs.forEach(button => {
+    button.addEventListener('click', () => {
+      currentTab = button.dataset.tab;
+      tabs.forEach(item => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        if (active) item.setAttribute('aria-current', 'page');
+        else item.removeAttribute('aria-current');
+      });
       renderTab();
     });
   });
@@ -82,6 +88,7 @@ function showAdminShell() {
     } catch {
       button.disabled = false;
       alert('退出失败，请检查网络后重试');
+      button.focus();
     }
   });
 

@@ -241,11 +241,17 @@
       color: rgba(255,255,255,0.7);
       text-decoration: none;
       margin-bottom: 0.3rem;
+      font: inherit;
       font-size: 0.88rem;
       cursor: pointer;
       transition: all 0.25s;
       position: relative; z-index: 1;
     }
+    button.admin-nav-item {
+      width: 100%; border: 0; background: transparent; text-align: left;
+    }
+    .admin-nav-item:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+    button.admin-nav-item:disabled { cursor: wait; }
     .admin-nav-item i { width: 18px; text-align: center; font-size: 0.9rem; }
     .admin-nav-item:hover {
       background: rgba(255,255,255,0.08);
@@ -419,14 +425,15 @@
     /* ========== 移动端适配 ========== */
     @media (max-width: 768px) {
       .admin-shell { grid-template-columns: 1fr; }
-      .admin-sidebar {
-        display: flex; align-items: center; gap: 0.5rem;
-        padding: 0.8rem 1rem; overflow-x: auto;
+      .admin-sidebar { padding: 0.8rem 1rem; }
+      .admin-brand { margin: 0 0 0.55rem; }
+      .admin-sidebar nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.3rem; }
+      .admin-nav-item {
+        justify-content: center; gap: 0.35rem; min-height: 44px;
+        padding: 0.45rem 0.3rem; font-size: 0.8rem; margin: 0;
       }
-      .admin-brand { margin: 0 0.6rem 0 0; flex-shrink: 0; }
-      .admin-sidebar nav { display: flex; gap: 0.3rem; }
-      .admin-nav-item { padding: 0.45rem 0.7rem; font-size: 0.8rem; margin: 0; flex-shrink: 0; }
-      .sidebar-divider { display: none; }
+      .sidebar-divider { margin: 0; padding: 0; border: 0; }
+      .sidebar-divider a { display: none; }
       .admin-main { padding: 1.2rem 1rem; }
     }
   </style>
@@ -452,7 +459,7 @@
         </div>
       </div>
 
-      <form id="admin-login-form" autocomplete="off">
+      <form id="admin-login-form" autocomplete="off" tabindex="-1">
         <div class="field">
           <i class="fas fa-user field-icon"></i>
           <input type="text" name="email" placeholder="管理员账号" required />
@@ -481,17 +488,17 @@
           <small>FunQuiz Admin</small>
         </div>
       </div>
-      <nav>
-        <a class="admin-nav-item active" data-tab="stats"><i class="fas fa-chart-pie"></i> 数据概览</a>
-        <a class="admin-nav-item" data-tab="orders"><i class="fas fa-receipt"></i> 订单审核</a>
-        <a class="admin-nav-item" data-tab="users"><i class="fas fa-users"></i> 用户管理</a>
-        <a class="admin-nav-item" data-tab="alerts"><i class="fas fa-exclamation-triangle"></i> 风控告警</a>
-        <a class="admin-nav-item" data-tab="audit"><i class="fas fa-history"></i> 审计日志</a>
+      <nav aria-label="管理导航">
+        <button type="button" class="admin-nav-item active" data-tab="stats" aria-controls="panel-stats" aria-current="page"><i class="fas fa-chart-pie" aria-hidden="true"></i> 数据概览</button>
+        <button type="button" class="admin-nav-item" data-tab="orders" aria-controls="panel-orders"><i class="fas fa-receipt" aria-hidden="true"></i> 订单审核</button>
+        <button type="button" class="admin-nav-item" data-tab="users" aria-controls="panel-users"><i class="fas fa-users" aria-hidden="true"></i> 用户管理</button>
+        <button type="button" class="admin-nav-item" data-tab="alerts" aria-controls="panel-alerts"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> 风控告警</button>
+        <button type="button" class="admin-nav-item" data-tab="audit" aria-controls="panel-audit"><i class="fas fa-history" aria-hidden="true"></i> 审计日志</button>
+        <div class="sidebar-divider">
+          <button type="button" class="admin-nav-item" id="btn-logout"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> 退出登录</button>
+          <a class="admin-nav-item" href="index.html" target="_blank"><i class="fas fa-home"></i> 回到主站</a>
+        </div>
       </nav>
-      <div class="sidebar-divider">
-        <a class="admin-nav-item" id="btn-logout"><i class="fas fa-sign-out-alt"></i> 退出登录</a>
-        <a class="admin-nav-item" href="index.html" target="_blank"><i class="fas fa-home"></i> 回到主站</a>
-      </div>
     </aside>
 
     <main class="admin-main" id="admin-main">
