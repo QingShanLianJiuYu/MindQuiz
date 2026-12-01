@@ -1,0 +1,648 @@
+{
+  "sourceCommit": "2744b424c98702fa154281c31cfd04faca1cee83",
+  "sourceHashes": {
+    "js/data.js": "93c277effd3bb9f5753335980f2fe7cf1655e7a1e6af94b51f1d00f517a8ca16",
+    "js/tests.js": "97cfec4fa090c70e48c15d1fd329651c14456ff8baf0a370da1ced76940f759a",
+    "js/history.js": "33cdb378d739ea2c8e0bcb360be1a9d44871c58290c31fb8e29b31c83ab27903",
+    "js/main.js": "dead47af76ec5f414780efdf879422f99a1317a1da0f6aa17169f3e803a8ab54",
+    "js/components.js": "434938b587c609f4314f42ca15693f079f05b5faeb12ab4d6bdae18738cdfa5e",
+    "js/share.js": "8f5d11f7d1ebbd3cc296b6eb96efc146c63db504f13953c88aef8cf036daa23c"
+  },
+  "outcome": "passed",
+  "node": "v22.23.5",
+  "scope": "Frozen real legacy scorer with eight synthetic complete choices and manual totals. No real records, storage, network or production interaction.",
+  "fixedVectors": [
+    {
+      "id": "life-movie",
+      "letters": "AAADDAA",
+      "winner": "romance",
+      "description": "Q2-A with six identical controls",
+      "manualScores": {
+        "adventure": 8,
+        "romance": 10,
+        "family": 7,
+        "mystery": 0,
+        "fantasy": 3
+      },
+      "choices": [
+        {
+          "question": 1,
+          "option": "A",
+          "description": "快节奏充满挑战，像冒险动作片",
+          "weights": {
+            "adventure": 3,
+            "romance": 1
+          }
+        },
+        {
+          "question": 2,
+          "option": "A",
+          "description": "心动不如行动，出门试试才知道合不合适",
+          "weights": {
+            "romance": 3,
+            "adventure": 1
+          }
+        },
+        {
+          "question": 3,
+          "option": "A",
+          "description": "在家人、宠物身边哈哈一笑，生活烟火气是最重要的",
+          "weights": {
+            "family": 3,
+            "romance": 1
+          }
+        },
+        {
+          "question": 4,
+          "option": "D",
+          "description": "充满冒险和未知，期待挑战",
+          "weights": {
+            "adventure": 3,
+            "romance": 1
+          }
+        },
+        {
+          "question": 5,
+          "option": "D",
+          "description": "找亲近的人吐露补充能量，避免独自走过难关",
+          "weights": {
+            "family": 3,
+            "romance": 1
+          }
+        },
+        {
+          "question": 6,
+          "option": "A",
+          "description": "情感丰富，精神充实，深度体验",
+          "weights": {
+            "romance": 3,
+            "family": 1
+          }
+        },
+        {
+          "question": 7,
+          "option": "A",
+          "description": "穿越时空，去任何想去的时代",
+          "weights": {
+            "fantasy": 3,
+            "adventure": 1
+          }
+        }
+      ],
+      "actualResult": {
+        "name": "浪漫文艺片生活状态",
+        "description": "你的生活状态像一部浪漫文艺片！你重视情感体验，追求精神深度，注重内心世界的丰富。你的生活充满情感连接和深度思考，善于反思人生意义。建议你在追求深度的同时，也要关注现实基础。真正的深度需要思考也需要行动。",
+        "profile": "你是一个难以被单一标签定义的人——「浪漫文艺片生活状态」（36%）、「冒险动作片生活状态」（29%）、「温馨家庭片生活状态」（25%）在你身上几乎形成了三足鼎立。这意味着你拥有极强的情境适应力，能在不同场合展现不同的面貌。",
+        "matchPercent": 53
+      }
+    },
+    {
+      "id": "life-movie",
+      "letters": "ACADDAA",
+      "winner": "adventure",
+      "description": "Q2-C with six identical controls",
+      "manualScores": {
+        "adventure": 10,
+        "romance": 7,
+        "family": 8,
+        "mystery": 0,
+        "fantasy": 3
+      },
+      "choices": [
+        {
+          "question": 1,
+          "option": "A",
+          "description": "快节奏充满挑战，像冒险动作片",
+          "weights": {
+            "adventure": 3,
+            "romance": 1
+          }
+        },
+        {
+          "question": 2,
+          "option": "C",
+          "description": "主动迫不及待迎接，给我邀请函我就上阵",
+          "weights": {
+            "adventure": 3,
+            "family": 1
+          }
+        },
+        {
+          "question": 3,
+          "option": "A",
+          "description": "在家人、宠物身边哈哈一笑，生活烟火气是最重要的",
+          "weights": {
+            "family": 3,
+            "romance": 1
+          }
+        },
+        {
+          "question": 4,
+          "option": "D",
+          "description": "充满冒险和未知，期待挑战",
+          "weights": {
+            "adventure": 3,
+            "romance": 1
+          }
+        },
+        {
+          "question": 5,
+          "option": "D",
+          "description": "找亲近的人吐露补充能量，避免独自走过难关",
+          "weights": {
+            "family": 3,
+            "romance": 1
+          }
+        },
+        {
+          "question": 6,
+          "option": "A",
+          "description": "情感丰富，精神充实，深度体验",
+          "weights": {
+            "romance": 3,
+            "family": 1
+          }
+        },
+        {
+          "question": 7,
+          "option": "A",
+          "description": "穿越时空，去任何想去的时代",
+          "weights": {
+            "fantasy": 3,
+            "adventure": 1
+          }
+        }
+      ],
+      "actualResult": {
+        "name": "冒险动作片生活状态",
+        "description": "你的生活状态像一部冒险动作片！你充满活力和勇气，勇于面对挑战，不断突破自我。你的生活充满刺激和成长，善于应对变化和不确定性。建议你在保持冒险精神的同时，也要注意安全规划和稳定性。真正的冒险需要勇气也需要智慧。",
+        "profile": "你是一个难以被单一标签定义的人——「冒险动作片生活状态」（36%）、「温馨家庭片生活状态」（29%）、「浪漫文艺片生活状态」（25%）在你身上几乎形成了三足鼎立。这意味着你拥有极强的情境适应力，能在不同场合展现不同的面貌。",
+        "matchPercent": 54
+      }
+    },
+    {
+      "id": "life-movie",
+      "letters": "BBBABAD",
+      "winner": "mystery",
+      "description": "Q2-B empathy and written feelings separates leading mystery from romance",
+      "manualScores": {
+        "adventure": 3,
+        "romance": 8,
+        "family": 5,
+        "mystery": 10,
+        "fantasy": 2
+      },
+      "choices": [
+        {
+          "question": 1,
+          "option": "B",
+          "description": "注重情感体验，像浪漫文艺片",
+          "weights": {
+            "romance": 3,
+            "family": 1
+          }
+        },
+        {
+          "question": 2,
+          "option": "B",
+          "description": "在温柔中接受，记录下每个转折带来的感受",
+          "weights": {
+            "mystery": 3,
+            "romance": 1
+          }
+        },
+        {
+          "question": 3,
+          "option": "B",
+          "description": "冲浪、骑行、露营——身体能动起来才谈得上快乐",
+          "weights": {
+            "adventure": 3,
+            "mystery": 1
+          }
+        },
+        {
+          "question": 4,
+          "option": "A",
+          "description": "探索未知，解决难题，追求真相",
+          "weights": {
+            "mystery": 3,
+            "fantasy": 1
+          }
+        },
+        {
+          "question": 5,
+          "option": "B",
+          "description": "分析原因，制定方案，一步一步定位问题其根源",
+          "weights": {
+            "mystery": 3,
+            "fantasy": 1
+          }
+        },
+        {
+          "question": 6,
+          "option": "A",
+          "description": "情感丰富，精神充实，深度体验",
+          "weights": {
+            "romance": 3,
+            "family": 1
+          }
+        },
+        {
+          "question": 7,
+          "option": "D",
+          "description": "让身边的人永远幸福平安",
+          "weights": {
+            "family": 3,
+            "romance": 1
+          }
+        }
+      ],
+      "actualResult": {
+        "name": "悬疑惊悚片生活状态",
+        "description": "你的生活状态像一部悬疑惊悚片！你善于发现问题，喜欢解决难题，追求真相和答案。你的生活充满智力挑战和问题解决，逻辑思维强。建议你在追求答案的同时，也要学会放松和享受过程。真正的智慧需要探索也需要休息。",
+        "profile": "你主要呈现出「悬疑惊悚片生活状态」的特质（36%），但你的答题路径很有意思——在一些关键问题上，你的选择出人意料地偏向了「浪漫文艺片生活状态」。这种\"反差\"恰恰说明你的性格比表面看起来更有深度和层次。",
+        "matchPercent": 54
+      }
+    },
+    {
+      "id": "life-movie",
+      "letters": "BCDABAA",
+      "winner": "romance",
+      "description": "Q3-D contains an unresolved case but yields romance against mystery",
+      "manualScores": {
+        "adventure": 4,
+        "romance": 9,
+        "family": 3,
+        "mystery": 7,
+        "fantasy": 5
+      },
+      "choices": [
+        {
+          "question": 1,
+          "option": "B",
+          "description": "注重情感体验，像浪漫文艺片",
+          "weights": {
+            "romance": 3,
+            "family": 1
+          }
+        },
+        {
+          "question": 2,
+          "option": "C",
+          "description": "主动迫不及待迎接，给我邀请函我就上阵",
+          "weights": {
+            "adventure": 3,
+            "family": 1
+          }
+        },
+        {
+          "question": 3,
+          "option": "D",
+          "description": "一本诩市未解奇案、入迷独立电影，后劲极强",
+          "weights": {
+            "romance": 3,
+            "mystery": 1
+          }
+        },
+        {
+          "question": 4,
+          "option": "A",
+          "description": "探索未知，解决难题，追求真相",
+          "weights": {
+            "mystery": 3,
+            "fantasy": 1
+          }
+        },
+        {
+          "question": 5,
+          "option": "B",
+          "description": "分析原因，制定方案，一步一步定位问题其根源",
+          "weights": {
+            "mystery": 3,
+            "fantasy": 1
+          }
+        },
+        {
+          "question": 6,
+          "option": "A",
+          "description": "情感丰富，精神充实，深度体验",
+          "weights": {
+            "romance": 3,
+            "family": 1
+          }
+        },
+        {
+          "question": 7,
+          "option": "A",
+          "description": "穿越时空，去任何想去的时代",
+          "weights": {
+            "fantasy": 3,
+            "adventure": 1
+          }
+        }
+      ],
+      "actualResult": {
+        "name": "浪漫文艺片生活状态",
+        "description": "你的生活状态像一部浪漫文艺片！你重视情感体验，追求精神深度，注重内心世界的丰富。你的生活充满情感连接和深度思考，善于反思人生意义。建议你在追求深度的同时，也要关注现实基础。真正的深度需要思考也需要行动。",
+        "profile": "你主要呈现出「浪漫文艺片生活状态」的特质（32%），但你的答题路径很有意思——在一些关键问题上，你的选择出人意料地偏向了「悬疑惊悚片生活状态」。这种\"反差\"恰恰说明你的性格比表面看起来更有深度和层次。",
+        "matchPercent": 53
+      }
+    },
+    {
+      "id": "stress-coping",
+      "letters": "BCBCBA",
+      "winner": "emotionRegulation",
+      "description": "Q5-B and five identical controls",
+      "manualScores": {
+        "problemSolving": 3,
+        "emotionRegulation": 10,
+        "avoidance": 9,
+        "supportSeeking": 2
+      },
+      "choices": [
+        {
+          "question": 1,
+          "option": "B",
+          "description": "深呼吸放松，调整情绪状态",
+          "weights": {
+            "emotionRegulation": 3,
+            "avoidance": 1
+          }
+        },
+        {
+          "question": 2,
+          "option": "C",
+          "description": "暂时避开冲突，给自己思考时间",
+          "weights": {
+            "avoidance": 3,
+            "supportSeeking": 1
+          }
+        },
+        {
+          "question": 3,
+          "option": "B",
+          "description": "关注内心感受，保持情绪稳定",
+          "weights": {
+            "emotionRegulation": 3,
+            "avoidance": 1
+          }
+        },
+        {
+          "question": 4,
+          "option": "C",
+          "description": "先做简单的事，缓解压力",
+          "weights": {
+            "avoidance": 3,
+            "supportSeeking": 1
+          }
+        },
+        {
+          "question": 5,
+          "option": "B",
+          "description": "通过运动、音乐等方式调节情绪",
+          "weights": {
+            "emotionRegulation": 3,
+            "avoidance": 1
+          }
+        },
+        {
+          "question": 6,
+          "option": "A",
+          "description": "分析困难，制定应对策略",
+          "weights": {
+            "problemSolving": 3,
+            "emotionRegulation": 1
+          }
+        }
+      ],
+      "actualResult": {
+        "name": "情绪调节型",
+        "description": "加班崩溃你会先去做个spa或者泡个热水澡、心情糟透了打两小时游戏让自己重启、深夜写日记把情绪一笔笔倒出来——你最先听见的是自己心里的声音。你情感丰富、自我觉察强，能通过放松、娱乐、情感表达保持心理平衡，是压力情境中温暖的\"治愈者\"。给自己的小提醒：照顾好情绪是基本盘，但情绪平静下来之后，记得回去把那个真实的问题也面对一下。",
+        "profile": "你的结果呈现出罕见的均衡分布——没有任何一个类型完全主导你的性格。这说明你是一个高度灵活的人，能够在不同情境中自然切换模式。虽然我们为你匹配了「情绪调节型」，但你其实拥有每种类型的精华。",
+        "matchPercent": 53
+      }
+    },
+    {
+      "id": "stress-coping",
+      "letters": "BCBCCA",
+      "winner": "avoidance",
+      "description": "Q5-C and five identical controls",
+      "manualScores": {
+        "problemSolving": 3,
+        "emotionRegulation": 7,
+        "avoidance": 11,
+        "supportSeeking": 3
+      },
+      "choices": [
+        {
+          "question": 1,
+          "option": "B",
+          "description": "深呼吸放松，调整情绪状态",
+          "weights": {
+            "emotionRegulation": 3,
+            "avoidance": 1
+          }
+        },
+        {
+          "question": 2,
+          "option": "C",
+          "description": "暂时避开冲突，给自己思考时间",
+          "weights": {
+            "avoidance": 3,
+            "supportSeeking": 1
+          }
+        },
+        {
+          "question": 3,
+          "option": "B",
+          "description": "关注内心感受，保持情绪稳定",
+          "weights": {
+            "emotionRegulation": 3,
+            "avoidance": 1
+          }
+        },
+        {
+          "question": 4,
+          "option": "C",
+          "description": "先做简单的事，缓解压力",
+          "weights": {
+            "avoidance": 3,
+            "supportSeeking": 1
+          }
+        },
+        {
+          "question": 5,
+          "option": "C",
+          "description": "暂时逃避，做些开心的事",
+          "weights": {
+            "avoidance": 3,
+            "supportSeeking": 1
+          }
+        },
+        {
+          "question": 6,
+          "option": "A",
+          "description": "分析困难，制定应对策略",
+          "weights": {
+            "problemSolving": 3,
+            "emotionRegulation": 1
+          }
+        }
+      ],
+      "actualResult": {
+        "name": "缓冲应对型",
+        "description": "压力大的时候你会先刷一晚上剧、棘手的消息搁置一两天再回、决定难做就让它\"再飞一会儿\"——你不是逃，你只是知道急不得。你灵活应变，懂得避免冲动决策，是压力情境中冷静的观察者。给自己的小提醒：缓冲是策略，不是终点。给自己设一个时限（比如\"周日晚上之前必须回复\"），缓冲就不会变成拖延，反而会变成你的优势。",
+        "profile": "你身上同时具备「缓冲应对型」（46%）和「情绪调节型」（29%）两种特质，但前者更加突出。这种组合赋予了你独特的魅力——你既有缓冲应对型的核心力量，又不失情绪调节型带来的灵动与平衡。",
+        "matchPercent": 59
+      }
+    },
+    {
+      "id": "stress-coping",
+      "letters": "BBBBBB",
+      "winner": "emotionRegulation",
+      "description": "all emotion-oriented choices",
+      "manualScores": {
+        "problemSolving": 0,
+        "emotionRegulation": 18,
+        "avoidance": 6,
+        "supportSeeking": 0
+      },
+      "choices": [
+        {
+          "question": 1,
+          "option": "B",
+          "description": "深呼吸放松，调整情绪状态",
+          "weights": {
+            "emotionRegulation": 3,
+            "avoidance": 1
+          }
+        },
+        {
+          "question": 2,
+          "option": "B",
+          "description": "表达自己的感受，寻求理解",
+          "weights": {
+            "emotionRegulation": 3,
+            "avoidance": 1
+          }
+        },
+        {
+          "question": 3,
+          "option": "B",
+          "description": "关注内心感受，保持情绪稳定",
+          "weights": {
+            "emotionRegulation": 3,
+            "avoidance": 1
+          }
+        },
+        {
+          "question": 4,
+          "option": "B",
+          "description": "调整心态，避免过度焦虑",
+          "weights": {
+            "emotionRegulation": 3,
+            "avoidance": 1
+          }
+        },
+        {
+          "question": 5,
+          "option": "B",
+          "description": "通过运动、音乐等方式调节情绪",
+          "weights": {
+            "emotionRegulation": 3,
+            "avoidance": 1
+          }
+        },
+        {
+          "question": 6,
+          "option": "B",
+          "description": "保持积极心态，相信自己能克服",
+          "weights": {
+            "emotionRegulation": 3,
+            "avoidance": 1
+          }
+        }
+      ],
+      "actualResult": {
+        "name": "情绪调节型",
+        "description": "加班崩溃你会先去做个spa或者泡个热水澡、心情糟透了打两小时游戏让自己重启、深夜写日记把情绪一笔笔倒出来——你最先听见的是自己心里的声音。你情感丰富、自我觉察强，能通过放松、娱乐、情感表达保持心理平衡，是压力情境中温暖的\"治愈者\"。给自己的小提醒：照顾好情绪是基本盘，但情绪平静下来之后，记得回去把那个真实的问题也面对一下。",
+        "profile": "你的答案以压倒性的75%指向「情绪调节型」，这在所有测试者中属于非常罕见的高纯度结果。情绪调节型的特质已经成为你性格的核心标签，你对自己有着清晰而坚定的认知。",
+        "matchPercent": 88
+      }
+    },
+    {
+      "id": "stress-coping",
+      "letters": "DDDDDD",
+      "winner": "supportSeeking",
+      "description": "all assistance-oriented choices",
+      "manualScores": {
+        "problemSolving": 6,
+        "emotionRegulation": 0,
+        "avoidance": 0,
+        "supportSeeking": 18
+      },
+      "choices": [
+        {
+          "question": 1,
+          "option": "D",
+          "description": "寻求同事帮助，分工合作",
+          "weights": {
+            "supportSeeking": 3,
+            "problemSolving": 1
+          }
+        },
+        {
+          "question": 2,
+          "option": "D",
+          "description": "找朋友倾诉，听取建议",
+          "weights": {
+            "supportSeeking": 3,
+            "problemSolving": 1
+          }
+        },
+        {
+          "question": 3,
+          "option": "D",
+          "description": "寻求家人朋友的支持和建议",
+          "weights": {
+            "supportSeeking": 3,
+            "problemSolving": 1
+          }
+        },
+        {
+          "question": 4,
+          "option": "D",
+          "description": "寻求帮助，分担任务",
+          "weights": {
+            "supportSeeking": 3,
+            "problemSolving": 1
+          }
+        },
+        {
+          "question": 5,
+          "option": "D",
+          "description": "找信任的人聊天，获得支持",
+          "weights": {
+            "supportSeeking": 3,
+            "problemSolving": 1
+          }
+        },
+        {
+          "question": 6,
+          "option": "D",
+          "description": "寻求专家或经验丰富者的指导",
+          "weights": {
+            "supportSeeking": 3,
+            "problemSolving": 1
+          }
+        }
+      ],
+      "actualResult": {
+        "name": "寻求支持型",
+        "description": "加班焦虑你会先打个电话给闺蜜倒苦水、项目卡住第一反应是拉个群讨论、想换行业先约前辈喝咖啡问一圈——你深知\"一个人扛不下来的事，几个人就能\"。你善于合作，社交能力让你能整合多元视角和情感支持，是压力情境中天然的\"连接者\"。给自己的小提醒：寻求支持是优势，但偶尔也练练独自决定的能力，否则你会失去一种最珍贵的东西：相信自己。",
+        "profile": "你的答案以压倒性的75%指向「寻求支持型」，这在所有测试者中属于非常罕见的高纯度结果。寻求支持型的特质已经成为你性格的核心标签，你对自己有着清晰而坚定的认知。",
+        "matchPercent": 88
+      }
+    }
+  ]
+}

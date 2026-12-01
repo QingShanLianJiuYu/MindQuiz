@@ -8,7 +8,8 @@
 - 接管时工作区干净。各功能提交和测试退出均应记录精确版本。未完成的文件以 `git status --short` 为准。
 - 上轮 320×600 大五研究触控重复点按已修复。保留同位置复验，不重做已经证实的修复。 [原失败和终版日志](evidence/p03-r02/README.md#50-题实跑与截图)
 - `MQD-007` 和 `MQD-011` 两项发布准备的隔离演练已通过。MQ-001 至 MQ-005 的正式发行为另一项验收，全部继续开放。 [状态与证据](QA.md#v2-接管与发布准备)
-- `MQD-008`、`MQD-009`、`MQD-023` 分别通过记忆、职业、同设备双人及继承全量。最新完整受测为 `e30423e`。`MQD-021` 开始接入一步核对和静态清单对照，开关 `--decision-checklist`，路径 `/candidate/research/decision-checklist/`。未提交实现用 `git status --short` 核对。 [记忆](evidence/p03-r04/final-regression.json) · [职业](evidence/p03-r05/final-regression.json) · [双人](evidence/p03-r06/final-regression.json)
+- `MQD-008`、`MQD-009`、`MQD-023` 分别通过记忆、职业、同设备双人及继承全量。最新完整受测为 `e30423e`。 [记忆](evidence/p03-r04/final-regression.json) · [职业](evidence/p03-r05/final-regression.json) · [双人](evidence/p03-r06/final-regression.json)
+- `MQD-021` 冻结 `5562516` 及定向六项通过。开关 `--decision-checklist` 和路径 `/candidate/research/decision-checklist/` 已固定。回归结果要从精确归档收齐，真实用户比较另行执行。`MQD-025` 的人生电影和旧压力图卡取证已保存，局部校对、公共入口接线和保存身份按队列逐步执行。 [清单](evidence/p03-r07/checklist/README.md) · [存量取证](evidence/p03-r07/legacy-followup/README.md)
 
 ```sh
 git switch codex/mindquiz-development

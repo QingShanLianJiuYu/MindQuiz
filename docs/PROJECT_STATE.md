@@ -1,6 +1,6 @@
 # MindQuiz 持续研发状态
 
-更新于 2026-12-02（上海时区）。当前阶段为 P03-R07，正在接入低风险决策核对及静态对照。
+更新于 2026-12-02（上海时区）。当前为 P03-R07 冻结候选回归和存量专项复核。
 
 ## 当前检查点
 
@@ -11,12 +11,13 @@
 - `1f4a111` 数字顺序练习五视口及继承回归通过。用 `--memory` 访问 `/candidate/research/sequence-memory/`。 [阶段证据](evidence/p03-r04/README.md)
 - `3486afe` 职业活动兴趣六项浏览器及继承全量通过。用 `--career` 访问 `/candidate/research/career-interests/`。 [全量](evidence/p03-r05/final-regression.json)
 - 最新完整受测功能 `e30423e`。同机双人计划五视口、独立同点触控及全量 17 个进程退出 0。用 `--pair-plan` 访问 `/candidate/research/pair-planning/`。 [阶段证据](evidence/p03-r06/README.md) · [全量](evidence/p03-r06/final-regression.json)
+- 新冻结代码 `5562516` 的决策前一问已完成五视口和开关定向验收，继承全量仍在运行。用 `--decision-checklist` 访问 `/candidate/research/decision-checklist/`。 [定向证据](evidence/p03-r07/checklist/README.md)
 
 ## 风险、审批和下一项
 
 MQ-001 至 MQ-005 均开放。技术工作集中在准确候选版本回归、隔离保护、内容和报告口径；正式部署及资产处置、内容权利及测评、支付与权益、数据处理政策各按批准范围签收。PR 创建沿用既有拦截，当前云环境只配置 SSH 门户。 [问题台账](ISSUES.md) · [候选门槛](ROADMAP.md)
 
-进行中的工作和依赖以队列为准。P03-R07 先实现决策前一问，与静态清单验证结构差异。两个旧测试 ID、历史语义及权益继续沿用。候选的真实使用价值还需要参与者观察。 [队列](TASK_QUEUE.json) · [原有重复证据](evidence/p03-r07/decision-audit/README.md) · [恢复](HANDOFF.md)
+已对人生电影、压力应对的合成作答和旧压力图卡独立取证。决策候选的使用价值后续需与文本等价的静态清单实测。P03-R08 并行在隔离快照验证入口加载与保存身份。进行中的依赖及每项状态以队列为准。 [队列](TASK_QUEUE.json) · [旧题取证](evidence/p03-r07/legacy-followup/README.md) · [恢复](HANDOFF.md)
 
 ## 命令
 
@@ -28,6 +29,7 @@ node scripts/serve-product-candidate.mjs 5509 --logic
 node scripts/serve-product-candidate.mjs 5510 --memory
 node scripts/serve-product-candidate.mjs 5511 --career
 node scripts/serve-product-candidate.mjs 5512 --pair-plan
+node scripts/serve-product-candidate.mjs 5513 --decision-checklist
 node --experimental-default-type=module --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs tests/ci/product-scale.test.mjs
 ```
 
