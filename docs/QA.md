@@ -507,6 +507,8 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 
 `5562516` 于上海时间 01:49:19 完成 18 个冻结进程，全部退出 0。207 单元、4 发布文件、22 API、30 游客、11 可靠性、63 产品（38 次实际 PNG）、55 目录、四套研究各 7、职业和决策各 6，运行了实际隔离账号和合成管理员。决策五视口及四分支、旧路径和另行 503 故障回退通过。 [分支与对照](evidence/p03-r07/checklist/README.md) · [全量](evidence/p03-r07/checklist/final-regression.json) · [原始退出](evidence/p03-r07/checklist/final-exits.jsonl) · [结构化评审](P03-R07.review.json)
 
+同文决策对照从冻结 `0ee77fa` 内容直接读取 26 个字段，两种呈现逐项一致。实跑桌面键盘、320×600 触控和无脚本三条均通过，并在新临时目录复跑。记录四项的滚动距离，真实理解、完成时间与使用价值等待受批对照观察。 [视口截图及复现](evidence/p03-r07/checklist/equivalent-control/README.md) · [重新运行](evidence/p03-r07/checklist/equivalent-control/replay.jsonl)
+
 一字修正 `ce877f6` 由相同题库及引擎全枚举 16,384 组并对照旧访客、旧历史和实际下载。后续冻结 `c5fdc5a` 增加了候选元信息过滤及旧圆环动画上限，各自有定向前后证据。实际发布范围仍需签收。 [错字证据](evidence/p03-r07/life-copy/README.md) · [元信息](evidence/p03-r07/metadata/README.md) · [圆环](evidence/p03-r07/animation/README.md)
 
 ## P03-R08 内容合同与继承回归
@@ -529,4 +531,6 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 
 34 文件精品制品的第二次复用同时提供真实作答和模态模块。70 HTTP、10 条完整路径、独立焦点和竞态两条及旧暂存四项通过，276 次浏览器请求均为同源 GET。默认旧版 19 文件，两制品 JS 只共享计分、作答和模态模块。 [复验及源码证明](evidence/mq-v2/candidate-closure-attempt/README.md)
 
-`0ee77fa` 新增实跑五条账户作用域，以及精确六条入路由、错误恢复和旧公开范围。测试区分现实导航重新加载与人为持久化信号。环回精品制品更新为 35 文件，独立 HTTP 与浏览器 70／10 可复现。新版全量 22 个进程正在运行。 [账户作用域](evidence/mq-v2/auth-isolation/README.md) · [路由与真 503](evidence/mq-v2/candidate-route/README.md)
+`0ee77fa` 于上海时间 03:10:29 完成 22 个精确进程，全部退出 0。223 单元、4 发布文件、22 API、30 旧游客、13 可靠性、63 精品、55 目录、六项研究、五条账户作用域及实际隔离账号和合成管理员通过。38 份实际精品 PNG 与接管基准字节一致。浏览器区分真实导航重新加载与持续会话的事件夹具。独立 35 文件制品完成 70 条 HTTP 和十条实际答题。 [账户作用域](evidence/mq-v2/auth-isolation/README.md) · [路由与真 503](evidence/mq-v2/candidate-route/README.md) · [全量](evidence/mq-v2/candidate-route/final/final-regression.json) · [退出](evidence/mq-v2/candidate-route/final/final-exits.jsonl) · [清单](evidence/mq-v2/candidate-route/final/verified-manifest.json)
+
+`1b55a5d` 共用本机历史，精确四条历史路径和一条研究边界全部通过。另有三条独立交互，验证重新进入后点击次数、拒绝清除和历史范围。36 文件独立制品完成 70 条 HTTP 和十条完整旅程，旧默认 19 文件另验。精确全量另行运行。 [本机历史与归档](evidence/mq-v2/candidate-history/README.md)

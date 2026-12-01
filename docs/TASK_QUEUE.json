@@ -1400,7 +1400,7 @@
         "MQD-046",
         "MQD-049"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "同一候选路由模块可供预览与封闭候选调用",
         "旧默认文件与权限保持",
@@ -1413,12 +1413,13 @@
       "tested_code": "0ee77fa63ffa1c72d8b9ba72c57309a17ecc2bc3",
       "evidence": [
         "docs/evidence/mq-v2/candidate-route/README.md",
-        "docs/evidence/mq-v2/candidate-route/results/proposal-routes.jsonl"
+        "docs/evidence/mq-v2/candidate-route/results/proposal-routes.jsonl",
+        "docs/evidence/mq-v2/candidate-route/final/final-regression.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "守卫、六研究和 35 文件制品的定向通过，组合 22 个继承测试正在运行。"
+      "next": "精确 22 个进程全部退出 0。35 文件独立制品和 19 文件旧暂存分别验证。"
     },
     {
       "id": "MQD-048",
@@ -1460,7 +1461,7 @@
       "depends_on": [
         "MQD-038"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "四种受控信号实际复现及修复后零请求",
         "已初始化和初始化期间的旧账户行为一致",
@@ -1470,15 +1471,16 @@
         "js/auth.js",
         "tests/ci/product-auth-isolation-browser.mjs"
       ],
-      "tested_code": "659f25d47146ebf0f11550502c6c0e0b7d54e6f0",
+      "tested_code": "0ee77fa63ffa1c72d8b9ba72c57309a17ecc2bc3",
       "evidence": [
         "docs/evidence/mq-v2/auth-isolation/README.md",
-        "docs/evidence/mq-v2/auth-isolation/after.jsonl"
+        "docs/evidence/mq-v2/auth-isolation/after.jsonl",
+        "docs/evidence/mq-v2/candidate-route/final/final-regression.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "定向五条与独立真实账号通过，组合归档正在运行。"
+      "next": "独立正反两版、真实账号及组合冻结 22 个进程均通过。MQ-005 正式隐私仍保持开放。"
     },
     {
       "id": "MQD-050",
@@ -1497,16 +1499,47 @@
       ],
       "files": [
         "js/main.js",
-        "js/productStorage.js"
+        "js/productHistory.js"
       ],
-      "tested_code": null,
+      "tested_code": "1b55a5dbbd2480826417d80f39887b079dbd6c01",
       "evidence": [
-        "docs/evidence/mq-v2/candidate-route/README.md"
+        "docs/evidence/mq-v2/candidate-history/README.md",
+        "docs/evidence/mq-v2/candidate-history/results/integrated-history.jsonl",
+        "docs/evidence/mq-v2/candidate-history/results/integrated-research.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "以已完成路由复用为基线，在临时副本验证下一处最小实际抽取。"
+      "next": "独立 36 文件、精确四条历史和一条研究边界及三条独立复核通过。组合冻结 22 个进程正在运行。"
+    },
+    {
+      "id": "MQD-051",
+      "stage": "P03-R07",
+      "title": "让决策练习的静态对照和互动使用完全相同的内容",
+      "user_value": "判断交互是否真正帮助用户找到同一条核对动作和停止条件",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-021"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "两种呈现逐字段使用同一冻结题面和四条完整建议",
+        "真实键盘、触控及无脚本可取得同一条内容",
+        "记录滚动距离，同时区分布局复验和真实使用价值"
+      ],
+      "files": [
+        "docs/evidence/p03-r07/checklist/equivalent-control/"
+      ],
+      "tested_code": "0ee77fa63ffa1c72d8b9ba72c57309a17ecc2bc3",
+      "evidence": [
+        "docs/evidence/p03-r07/checklist/equivalent-control/README.md",
+        "docs/evidence/p03-r07/checklist/equivalent-control/browser.jsonl",
+        "docs/evidence/p03-r07/checklist/equivalent-control/replay.jsonl"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "三次浏览器条件及其复跑一致。经批准的真实观察另按原问题执行。"
     }
   ]
 }

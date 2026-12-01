@@ -1,0 +1,90 @@
+diff --git a/build.mjs b/build.mjs
+--- a/build.mjs
++++ b/build.mjs
+@@ -11,15 +11,17 @@
+ const source = join(home, 'source');
+ const artifact = join(home, 'artifact');
+ const sha = value => createHash('sha256').update(value).digest('hex');
+-const pinned = 'fbb5324ef8e7eace05c71e7b00b28f74b49c7170';
++const pinned = '0ee77fa63ffa1c72d8b9ba72c57309a17ecc2bc3';
+ const js = await readFile(join(source, 'js/main.js'), 'utf8');
+-assert.equal(sha(js), 'e72c24f1c5bb79cda311de31cea96e2bf714e5e89fd32eef11051fe1cd747c7e');
++assert.equal(sha(js), 'ca3f76ac7f1b162cd9150994df249a46a4e8c1211e6b23805bd12bc31997c4b5');
+ const modalSha256 = '81bd8321570bf39eb01ef2dc6d92b35449f6fea379a0139e1823954200d3bc64';
+ const attemptSha256 = '1234c6092d4d1a49d4aed14d30859da2038ca2d93d3547bfbb62c833e2abaafe';
+ assert.equal(sha(await readFile(join(source, 'js/quizModal.js'))), modalSha256, 'quizModal.js source drift');
+ assert.equal(sha(await readFile(join(source, 'js/quizAttemptLifecycle.js'))), attemptSha256, 'quizAttemptLifecycle.js source drift');
+ const routesSha256 = 'a48c3e0ebb92258caf2daa28fe5792ead9b8f1abddb61220db54cc51cabe8fb0';
+ assert.equal(sha(await readFile(join(source, 'js/productRoutes.js'))), routesSha256, 'productRoutes.js source drift');
++const historySha256 = 'a3aebbf5b0abde5126dd405719f000545dc4311f97800a6a0d83c969bdb0f66c';
++assert.equal(sha(await readFile(join(source, 'js/productHistory.js'))), historySha256, 'productHistory.js source drift');
+ const moduleTree = text => parse(text, { ecmaVersion: 'latest', sourceType: 'module' });
+ const program = moduleTree(js);
+ const nodeText = node => js.slice(node.start, node.end);
+@@ -53,13 +55,15 @@
+   "import * as share from './productShare.js';",
+   "import * as storage from './productStorage.js';",
+   "import { createCandidateRoutes } from './productRoutes.js';",
++  "import { mountCandidateHistory } from './productHistory.js';",
+   ...program.body.filter(node => node.type === 'VariableDeclaration')
+-    .filter(node => ['engine', 'attemptLifecycle', 'candidateIntroPath', 'historyNotice', 'currentTestData',
++    .filter(node => ['engine', 'attemptLifecycle', 'candidateIntroPath', 'currentTestData',
+       'testCardsGrid', 'testModal', 'modalOverlay', 'modalContent', 'quizModal',
+       'historyContainer'].includes(node.declarations[0].id.name)).map(nodeText),
+   nodeText(take(program.body, node => node.type === 'VariableDeclaration' &&
+     nodeText(node) === 'const { open: openModal, focusHeading: focusModalHeading } = quizModal;', 'shared modal method bindings')),
+-  'const product = { content, view, share, storage, routes: createCandidateRoutes(candidateIntroPath) };',
++  'const product = { content, view, share, storage, routes: createCandidateRoutes(candidateIntroPath),\n' +
++    '  refreshHistory: mountCandidateHistory(historyContainer, openCandidateHistoryRecord) };',
+   'function refreshCards() { product.view.renderCandidateCatalog(product.content.listCandidateTests(), testCardsGrid); }',
+   'function findTestById(testId) { return product.content.getCandidateTest(testId); }',
+   ...['cancelAttempt', 'forceCloseModal'].map(name => transformed(name)),
+@@ -116,6 +120,7 @@
+   ...['persistCandidateDraft', 'showDraftNotice', 'setCandidateDraft', 'publishCandidateReport',
+     'renderCurrentCandidateReport', 'renderCurrentCandidateShare', 'handleCandidateCompleteAction'].map(name =>
+       transformed(name, name === 'setCandidateDraft' ? [[' || isResearchTest(attempt.test)']] : [])),
++  transformed('openCandidateHistoryRecord'),
+   onlyBranch('refreshHistory'),
+ ];
+ function forEvent(id) {
+@@ -142,9 +147,6 @@
+   ['if (product) startAnswering();', 'startAnswering();'],
+ ]) modalEvents = replace(modalEvents, pattern, replacement);
+ generated.push(modalEvents);
+-const historyEvent = forEvent('historyContainer');
+-const historyHandler = historyEvent.consequent.body[0].expression.arguments[1].body;
+-generated.push(replace(nodeText(historyEvent), nodeText(historyHandler), nodeText(historyHandler.body[0].consequent)));
+ generated.push(transformed('initKeyboardShortcuts', [
+   ["  const researchKeys = [...keys, '5'];\n"],
+   ['.points-confirm-modal, .points-insufficient-modal, .paywall-modal, .confirm-dialog', '.confirm-dialog'],
+@@ -160,10 +162,12 @@
+   '    const research = product.research;\n'),
+   /      research: research && \{[\s\S]*?\n      \},\n/));
+ generated.push(transformed('showCandidateLoadFailure'), 'try { init(); } catch (error) { console.error(error); showCandidateLoadFailure(); }');
+-const entry = '// Scratch route proposal based on exact ' + pinned + ' js/main.js\n' + generated.join('\n\n') + '\n';
++const entry = '// Scratch history proposal based on exact ' + pinned + ' js/main.js\n' + generated.join('\n\n') + '\n';
+ moduleTree(entry);
+ assert.doesNotMatch(entry, /\b(?:requestAnimationFrame|setTimeout|clearTimeout|closeModalTimer|modalReturnFocus|modalView|currentAttempt|questionView|questionRevision|advanceTimer|scheduleAdvance)\b|function (?:openModal|focusModalHeading)\b/);
+ assert.match(entry, /quizModal\.close\(/);
++assert.match(entry, /mountCandidateHistory\(historyContainer, openCandidateHistoryRecord\)/);
++assert.doesNotMatch(entry, /\bhistoryNotice\b|candidate-clear-history|data-action="candidate-history"|readCandidateHistory|clearCandidateHistory|renderCandidateHistory\(/);
+ assert.doesNotMatch(entry, /\b(?:popstate|pagehide|pageshow|followRoute)\b|history\.(?:pushState|replaceState)/);
+ for (const method of ['mount', 'pushIntro', 'replaceWithCatalog']) {
+   assert.ok(entry.includes('product.routes.' + method + '('), method);
+@@ -201,7 +205,7 @@
+ }
+ await walk('js/candidate-entry.js', entry);
+ const exactClosure = ['candidate-entry', 'productArt', 'productBrand', 'productContent', 'productShare', 'productSocialContent',
+-  'productRoutes', 'productStorage', 'productTeamContent', 'productView', 'quizAttemptLifecycle', 'quizModal', 'tests'].map(name => 'js/' + name + '.js').sort();
++  'productHistory', 'productRoutes', 'productStorage', 'productTeamContent', 'productView', 'quizAttemptLifecycle', 'quizModal', 'tests'].map(name => 'js/' + name + '.js').sort();
+ assert.deepEqual([...closure.keys()].sort(), exactClosure);
+ await mkdir(artifact);
+ await mkdir(join(artifact, 'js'));
+@@ -221,6 +225,6 @@
+   assert.doesNotMatch(content.toString('utf8'), forbidden, path);
+   files[path] = { bytes: content.length, sha256: sha(content), exactSourceBytes: !['index.html', 'css/candidate-shell.css', 'js/candidate-entry.js'].includes(path) };
+ }
+-const summary = { pinned, mainSha256: sha(js), modalSha256, attemptSha256, routesSha256, proposal: 'worktree patch on source revision', closure: Object.fromEntries(closure), files: Object.fromEntries(Object.entries(files).sort()), totalFiles: Object.keys(files).length };
++const summary = { pinned, mainSha256: sha(js), modalSha256, attemptSha256, routesSha256, historySha256, proposal: 'worktree patch on source revision', closure: Object.fromEntries(closure), files: Object.fromEntries(Object.entries(files).sort()), totalFiles: Object.keys(files).length };
+ await writeFile(join(home, 'artifact-manifest.json'), JSON.stringify(summary, null, 2) + '\n', { flag: 'wx' });
+ console.log(JSON.stringify({ pinned, artifact, totalFiles: summary.totalFiles, entryBytes: Buffer.byteLength(entry), jsClosure: exactClosure.length }));

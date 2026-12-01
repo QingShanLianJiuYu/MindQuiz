@@ -63,10 +63,31 @@
     "static_javascript_files": 13,
     "legacy_default_files": 19,
     "integrated_targeted_checks": 6,
-    "inherited_full": "running",
+    "inherited_full": {
+      "exit": 0,
+      "processes": 22,
+      "evidence": "docs/evidence/mq-v2/candidate-route/final/final-regression.json"
+    },
     "evidence": [
       "docs/evidence/mq-v2/candidate-route/README.md",
       "docs/evidence/mq-v2/auth-isolation/README.md"
+    ]
+  },
+  "history_followup": {
+    "code": "1b55a5dbbd2480826417d80f39887b079dbd6c01",
+    "description": "独立与守卫候选共享本机历史",
+    "local_candidate_files": 36,
+    "static_javascript_files": 14,
+    "legacy_default_files": 19,
+    "integrated_targeted_checks": 5,
+    "independent_checks": 3,
+    "local_http": 70,
+    "local_browser_journeys": 10,
+    "inherited_full": "running",
+    "evidence": [
+      "docs/evidence/mq-v2/candidate-history/README.md",
+      "docs/evidence/mq-v2/candidate-history/results/integrated-history.jsonl",
+      "docs/evidence/mq-v2/candidate-history/results/integrated-research.jsonl"
     ]
   }
 }

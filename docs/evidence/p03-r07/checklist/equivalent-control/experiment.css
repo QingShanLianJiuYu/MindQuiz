@@ -1,0 +1,17 @@
+[data-experiment] .experiment-list { margin-block-start: 16px; }
+[data-experiment] article { margin-block: 16px 22px; }
+[data-experiment] [data-case-label] {
+  margin: 0 0 5px;
+  color: var(--mq-ink);
+  font: 700 1.16rem/1.45 var(--mq-serif);
+}
+[data-experiment] article p { margin: 3px 0 0; }
+[data-experiment] article h4 { margin: 0; color: var(--mq-ink); font-size: 1rem; }
+[data-experiment] article .mq-decision-notes { margin-block-start: 8px; }
+[data-experiment] .mq-decision-choices [aria-pressed="true"] {
+  background: var(--mq-accent);
+  color: white;
+  border-color: var(--mq-accent);
+}
+[data-experiment] [data-choice]:focus-visible { outline: 3px solid var(--mq-accent); outline-offset: 2px; }
+[data-experiment] .experiment-sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }

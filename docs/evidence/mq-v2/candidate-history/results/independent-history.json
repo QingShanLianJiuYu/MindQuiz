@@ -1,0 +1,50 @@
+{
+  "baseRef": "0ee77fa63ffa1c72d8b9ba72c57309a17ecc2bc3",
+  "unchanged": {
+    "js/productStorage.js": "05bb4da0217bdc9ec43fa7922e0bcae16620f22ba7083f04f6758743ad034963",
+    "js/productView.js": "176f0ad17b05121960b00052894fa748631b8f1bcc5d7211f31e8b4710b4c620",
+    "js/history.js": "33cdb378d739ea2c8e0bcb360be1a9d44871c58290c31fb8e29b31c83ab27903",
+    "scripts/stage-public-site.mjs": "de82bb38e478865c8fd709de181fd9afc9d54362cc92bd2ee7bcafea4995f682"
+  },
+  "checks": [
+    {
+      "name": "baseline",
+      "historyOpen": {
+        "events": [
+          [
+            "getItem",
+            "mindquiz.p02-r01.history"
+          ]
+        ],
+        "renders": 1
+      },
+      "legacyLookingControlsIgnored": true,
+      "deniedClearFocus": "本机历史",
+      "allOldKeysUnchanged": true,
+      "draftResumedAt": 2
+    },
+    {
+      "name": "proposed",
+      "historyOpen": {
+        "events": [
+          [
+            "getItem",
+            "mindquiz.p02-r01.history"
+          ]
+        ],
+        "renders": 1
+      },
+      "legacyLookingControlsIgnored": true,
+      "deniedClearFocus": "本机历史",
+      "allOldKeysUnchanged": true,
+      "draftResumedAt": 2
+    },
+    {
+      "name": "proposed research",
+      "firstLoadReads": 0,
+      "afterReturnHistoryReads": 1,
+      "allOldKeysUnchanged": true
+    }
+  ],
+  "scope": "Actual localhost Chromium touch and scoped synthetic storage denial/foreign UI shape; no real users."
+}

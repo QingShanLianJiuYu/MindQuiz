@@ -179,4 +179,4 @@ MQ-003、MQ-007、MQ-021 追加原创 18 题的来源、盲审和独立计分。
 | MQ-037 | P1，MQ-003 子项，候选通过 | 完整报告通用说明改用实际得分和所有并列最高。`fbb5324` 继承通过，合成全量字段对照一致。测试专属旧正文仍在内容签收范围。 [计分对照](evidence/p03-r07/exhaustive-compatibility/README.md) |
 | MQ-038 | P1，MQ-003 子项，候选通过 | `cce38ef` 在完整报告改为全部实际原分，锁定页保留标题和解锁；`fbb5324` 完成继承及两种访问范围。权利及逐题真实性仍待审批。 [旧算法和修订](evidence/p03-r07/raw-points/README.md) |
 | MQ-039 | P1，MQ-002 子项，候选通过 | 匿名回调可重建卡片并令焦点引用失效，已经独立复现。`fbb5324` 的 13 可靠性及 WebKit 两个边界通过。实体设备按原范围检查。 [焦点与非零退出](evidence/mq-v2/catalog-focus/README.md) |
-| MQ-040 | P1，MQ-005 子项，候选定向通过 | 研究页在四种受控同步信号下可意外读取账户。`659f25d` 定向验证无读取，有已启动账户则继续原同步。自然返回及持久化事件夹具分开保留。 [信号与独立账号回归](evidence/mq-v2/auth-isolation/README.md) |
+| MQ-040 | P1，MQ-005 子项，候选通过 | 研究页在四种受控同步信号下可意外读取账户。`659f25d` 定向验证无读取，有已启动账户则继续原同步。`0ee77fa` 精确 22 个进程全部通过。自然返回及持久化事件夹具分开保留，MQ-005 的生产范围继续开放。 [信号与独立账号回归](evidence/mq-v2/auth-isolation/README.md) · [精确全量](evidence/mq-v2/candidate-route/final/final-regression.json) |

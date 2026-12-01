@@ -1,0 +1,49 @@
+{
+  "baseRef": "0ee77fa63ffa1c72d8b9ba72c57309a17ecc2bc3",
+  "historyModuleSha256": "a3aebbf5b0abde5126dd405719f000545dc4311f97800a6a0d83c969bdb0f66c",
+  "proposedMainSha256": "ca3f76ac7f1b162cd9150994df249a46a4e8c1211e6b23805bd12bc31997c4b5",
+  "patches": {
+    "candidate-history.patch": "92f6f99613ed231db6788be4857fb19cc98d70b2c57a0919eacdb131853bc498",
+    "artifact-history-reuse.patch": "ebeac9927795a1b1abb629a9599bfac7ab97df63a052430f34398198bfcc0e39"
+  },
+  "candidate": {
+    "beforeFiles": 35,
+    "afterFiles": 36,
+    "staticJs": 14,
+    "priorFilesWithSameBytes": 34,
+    "byteDelta": 231,
+    "changedBytes": {
+      "js/candidate-entry.js": -985,
+      "js/productHistory.js": 1216
+    }
+  },
+  "legacy": {
+    "defaultFiles": 19,
+    "unitChecks": 4,
+    "unchangedFiles": 18,
+    "includedHistoryModule": false,
+    "actualGuestCases": 5
+  },
+  "guardedBaselineBrowserChecks": 4,
+  "guardedProposalBrowserChecks": 4,
+  "isolatedHistoryBrowserChecks": 4,
+  "researchBoundary": {
+    "whileResearch": [],
+    "afterReturningToCatalog": [
+      "getItem"
+    ],
+    "api": []
+  },
+  "isolatedIndependentHTTP": {
+    "302": 2,
+    "200": 12,
+    "404": 52,
+    "405": 4
+  },
+  "isolatedIndependentJourneys": 10,
+  "isolatedBrowserRequestCount": 300,
+  "copiedHistoryCodeInEntry": false,
+  "deterministicRebuild": true,
+  "historySourceDriftRejected": true,
+  "activeWorktreeModified": false
+}
