@@ -1,0 +1,46 @@
+{
+  "status": "editorial-scratch-only",
+  "name": "给一幕加个镜头",
+  "id": "life-scene-writing",
+  "versions": {
+    "content": "life-scene-writing-p03-r07-content-v1-draft",
+    "mapping": "life-scene-writing-p03-r07-direct-v1-draft",
+    "report": "life-scene-writing-p03-r07-one-frame-v1-draft"
+  },
+  "scenario": "散场后，窗上还有雨痕。一把蓝伞放在活动室门边。",
+  "question": "给这个画面接一个镜头，你想先写哪件事？",
+  "options": [
+    {
+      "id": "LMS-01-motion",
+      "text": "门快关了。有人提起蓝伞，朝走廊转角赶过去。",
+      "frame": "门缓缓合上。那人提起蓝伞，朝走廊拐角迈出两步。",
+      "prompt": "转角出现了什么，让那人的脚步突然变了？"
+    },
+    {
+      "id": "LMS-01-feeling",
+      "text": "留在门边，写两个人告别前一时没说出口的话。",
+      "frame": "两人都站在门边。蓝伞在两只手之间停了一下。",
+      "prompt": "如果只能补一句话，你会让哪一个人先开口？"
+    },
+    {
+      "id": "LMS-01-routine",
+      "text": "写一个人把空杯放回托盘，旁边的人收好最后一把椅子。",
+      "frame": "最后一只杯子放进托盘。旁边的椅脚碰到地上的摆放线。",
+      "prompt": "你想让哪一个寻常的小声音，在这一幕结束时响起来？"
+    },
+    {
+      "id": "LMS-01-clue",
+      "text": "先写伞旁那小块干地，再写一串湿脚印。",
+      "frame": "湿脚印在门边停下。伞旁的一小块地砖却干着。",
+      "prompt": "添一条什么样的线索，能让读者尝试解释这个差别？"
+    },
+    {
+      "id": "LMS-01-imagine",
+      "text": "蓝伞留在原地，影子却先从门口拐进走廊。",
+      "frame": "蓝伞还靠着门。它的影子先越过门口，拐进走廊。",
+      "prompt": "这个影子只有碰到什么条件，才会停下来等伞？"
+    }
+  ],
+  "limitations": "这是一段虚构的写作起点。你可以改写这两句、换一个镜头或到这里结束。",
+  "source": "题面、五个镜头、示例与接写问题均为本轮 MindQuiz 原创草稿。未使用已出版电影、角色、台词、音乐或图片。正式权利签收与公开范围审批尚未执行。"
+}

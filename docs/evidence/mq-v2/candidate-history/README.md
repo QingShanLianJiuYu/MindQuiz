@@ -20,5 +20,6 @@
 - 三套浏览器测试均无 API 请求，旧访客历史夹具未被修改。启用的共享研究期间未读写候选历史。退出回目录后原版和提案各读一次，无 API。
 - 精品独立 70 次 HTTP 检查、十条完整旅程、300 次同源浏览器 GET。重建产生一致清单，在历史模块哈希漂移时提前拒绝。 [原预览](results/baseline-history.jsonl) [提案预览](results/proposal-history.jsonl) [精品](results/isolated-history.jsonl) [研究范围](results/research-proposed-history.jsonl) [独立验证](results/artifact-verify.jsonl) [重建](results/artifact-source-proof.log)
 - 从精确提交重新解包的四条历史和一条研究边界通过，包括研究期零历史读取、离开时一次读取及全程零 API。独立复核另有三条交互，验证委托点击、清除失败和历史隔离。 [精确历史](results/integrated-history.jsonl) · [精确研究](results/integrated-research.jsonl) · [独立复核](results/independent-history.json)
+- 同一精确提交的 22 个完整回归进程全部退出 0。 [全量](final/final-regression.json) · [退出](final/final-exits.jsonl)
 
 源码补丁仅三个文件。另有一份工具补丁应用于前一步精品构建器副本。源码与工具分别执行正向应用、字节比较及逆向恢复。本地隔离制品仍使用临时源码投影，可用于检查代码复用，正式发布及消除其余投影应单独评审。 [源码补丁](candidate-history.patch) · [构建器补丁](artifact-history-reuse.patch) · [正反应用](results/patch-proof.log) · [历史复验脚本](history-browser.mjs) · [研究边界脚本](research-history-boundary.mjs)

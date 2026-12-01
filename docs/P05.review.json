@@ -83,7 +83,11 @@
     "independent_checks": 3,
     "local_http": 70,
     "local_browser_journeys": 10,
-    "inherited_full": "running",
+    "inherited_full": {
+      "exit": 0,
+      "processes": 22,
+      "evidence": "docs/evidence/mq-v2/candidate-history/final/final-regression.json"
+    },
     "evidence": [
       "docs/evidence/mq-v2/candidate-history/README.md",
       "docs/evidence/mq-v2/candidate-history/results/integrated-history.jsonl",

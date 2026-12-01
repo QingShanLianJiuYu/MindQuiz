@@ -166,7 +166,7 @@ MQ-003、MQ-007、MQ-021 追加原创 18 题的来源、盲审和独立计分。
 
 | ID | 状态 | 证据与下一步 |
 | --- | --- | --- |
-| MQ-027 | P2，处理中 | `life-movie` 的 Q2 中两个相近的主动选项可产出不同电影类型，Q3-D 混合未解奇案和独立电影并有文字错误。Q5-B 一字校对通过 16,384 组权重和结果对照及旧流程复验。新叙事题和 Q2、Q3 含义调整继续单独审读。 [题意反例](evidence/p03-r07/legacy-followup/README.md#人生电影) · [文字校对证据](evidence/p03-r07/life-copy/README.md) |
+| MQ-027 | P2，待审 | `life-movie` 两个相近的主动选项可切换旧电影类型，Q3-D 合并两种可分别成立的动机。核对八个位置及五组合成答卷后，保留旧 Q2、Q3 及存量合同。更改题意或权重需要独立版本。新镜头稿只供纸面比较。Q5-B 校对已有 16,384 组兼容证据。 [两题复核](evidence/p03-r07/life-q2q3/README.md) · [文字校对证据](evidence/p03-r07/life-copy/README.md) |
 | MQ-028 | P1，待审核 | `stress-coping` 的 Q5 混写短时休整和回避；全 B 合成图卡写入答卷未问到的私人情境和心理平衡结论。新内容待独立审读，先登记文案和传播边界。现有数据、历史、权益和正式发行策略按既有审批处理。 [公开呈现证据](evidence/p03-r07/legacy-followup/README.md#压力应对) |
 | MQ-029 | P1，候选通过 | 精品摘要保存方法接受其它测试或早期版本的报告，收到量表直接抛异常。`c5fdc5a` 修复通过四项定向和完整浏览器回归，确认正常主动保存和历史隔离。 [保存回归](evidence/p03-r08/storage/README.md) |
 | MQ-030 | P0，待审及处理中 | 旧版静态发布包和候选服务都发送完整的旧题库。界面隐藏旧项无法切断文件交付。归 MQ-001、MQ-003、MQ-021 的发布范围及权利复核，隔离制品可先行验证。 [五项内容审查](evidence/p03-r07/rights/README.md) · [实测默认制品](evidence/mq-v2/staged-legacy-audit/README.md) |
@@ -180,3 +180,4 @@ MQ-003、MQ-007、MQ-021 追加原创 18 题的来源、盲审和独立计分。
 | MQ-038 | P1，MQ-003 子项，候选通过 | `cce38ef` 在完整报告改为全部实际原分，锁定页保留标题和解锁；`fbb5324` 完成继承及两种访问范围。权利及逐题真实性仍待审批。 [旧算法和修订](evidence/p03-r07/raw-points/README.md) |
 | MQ-039 | P1，MQ-002 子项，候选通过 | 匿名回调可重建卡片并令焦点引用失效，已经独立复现。`fbb5324` 的 13 可靠性及 WebKit 两个边界通过。实体设备按原范围检查。 [焦点与非零退出](evidence/mq-v2/catalog-focus/README.md) |
 | MQ-040 | P1，MQ-005 子项，候选通过 | 研究页在四种受控同步信号下可意外读取账户。`659f25d` 定向验证无读取，有已启动账户则继续原同步。`0ee77fa` 精确 22 个进程全部通过。自然返回及持久化事件夹具分开保留，MQ-005 的生产范围继续开放。 [信号与独立账号回归](evidence/mq-v2/auth-isolation/README.md) · [精确全量](evidence/mq-v2/candidate-route/final/final-regression.json) |
+| MQ-041 | P1，分享候选修订中 | 分享返回再重开后，旧复制完成可改写当前提示、移动焦点并取消新邀请 PNG。旧角色 PNG 正确取消，但可暂时占用新下载按钮。精确 `1b55a5d` 已在 Chromium 与 WebKit 独立复现。 [复现及验收](evidence/mq-v2/share-visit/README.md) |

@@ -511,6 +511,8 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 
 一字修正 `ce877f6` 由相同题库及引擎全枚举 16,384 组并对照旧访客、旧历史和实际下载。后续冻结 `c5fdc5a` 增加了候选元信息过滤及旧圆环动画上限，各自有定向前后证据。实际发布范围仍需签收。 [错字证据](evidence/p03-r07/life-copy/README.md) · [元信息](evidence/p03-r07/metadata/README.md) · [圆环](evidence/p03-r07/animation/README.md)
 
+从 `1b55a5d` 读取人生电影 Q2、Q3 的八个实际映射。五组独立相加与旧引擎结果相符，确认修改题意需要显式版本。另有五条原创镜头提示通过匿名独立校阅和文本对照，保留纸面稿。 [两题复核及复现](evidence/p03-r07/life-q2q3/README.md) · [五组合成答卷](evidence/p03-r07/life-q2q3/frozen-check.json)
+
 ## P03-R08 内容合同与继承回归
 
 `c5fdc5a` 于上海时间 02:03:18 完成 20 个冻结进程，全部退出 0。217 单元、4 发布文件、22 API、30 游客、11 可靠性、63 产品（38 次实际 PNG）、55 目录、六项研究、5 条启动复原、分离的实际账号和合成管理员，以及离线登记 41 条。摘要保护在既有正常浏览器保存流程通过。 [全量](evidence/p03-r08/final/final-regression.json) · [退出码](evidence/p03-r08/final/final-exits.jsonl) · [登记实产](evidence/p03-r08/final/content-registry.json) · [结构化评审](P03-R08.review.json)
@@ -533,4 +535,6 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 
 `0ee77fa` 于上海时间 03:10:29 完成 22 个精确进程，全部退出 0。223 单元、4 发布文件、22 API、30 旧游客、13 可靠性、63 精品、55 目录、六项研究、五条账户作用域及实际隔离账号和合成管理员通过。38 份实际精品 PNG 与接管基准字节一致。浏览器区分真实导航重新加载与持续会话的事件夹具。独立 35 文件制品完成 70 条 HTTP 和十条实际答题。 [账户作用域](evidence/mq-v2/auth-isolation/README.md) · [路由与真 503](evidence/mq-v2/candidate-route/README.md) · [全量](evidence/mq-v2/candidate-route/final/final-regression.json) · [退出](evidence/mq-v2/candidate-route/final/final-exits.jsonl) · [清单](evidence/mq-v2/candidate-route/final/verified-manifest.json)
 
-`1b55a5d` 共用本机历史，精确四条历史路径和一条研究边界全部通过。另有三条独立交互，验证重新进入后点击次数、拒绝清除和历史范围。36 文件独立制品完成 70 条 HTTP 和十条完整旅程，旧默认 19 文件另验。精确全量另行运行。 [本机历史与归档](evidence/mq-v2/candidate-history/README.md)
+`1b55a5d` 于上海时间 03:21:43 完成 22 个精确进程，全部退出 0。223 单元、4 发布文件、22 API、30 旧游客、13 可靠性、63 精品、38 次实际 PNG、55 目录、六项研究、五条账户作用域、实际隔离账号和合成管理员通过。精确四条历史路径和一条研究边界通过，三条独立交互验证重新进入后点击次数、拒绝清除和历史范围。36 文件独立制品完成 70 条 HTTP 和十条完整旅程，旧默认 19 文件另验。 [本机历史与归档](evidence/mq-v2/candidate-history/README.md) · [全量](evidence/mq-v2/candidate-history/final/final-regression.json) · [退出](evidence/mq-v2/candidate-history/final/final-exits.jsonl)
+
+分享补充夹具在同一 `1b55a5d` 上用原生剪贴板、PNG 编码和可控完成时序复现三项，Chromium 和 WebKit 均可重现。旧角色导出受阻，旧下载可占用新按钮，旧复制可移动新焦点或取消当前邀请导出。独立修订回归待完成。 [六条基线证据](evidence/mq-v2/share-visit/README.md)

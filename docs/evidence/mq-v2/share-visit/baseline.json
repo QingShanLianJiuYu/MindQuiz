@@ -1,0 +1,89 @@
+{
+  "exact": "1b55a5dbbd2480826417d80f39887b079dbd6c01",
+  "sourceHashes": {
+    "main.js": "ca3f76ac7f1b162cd9150994df249a46a4e8c1211e6b23805bd12bc31997c4b5",
+    "productShare.js": "af63b2e2e662f8ceefb283ce7c2ff3ddf7ded8a7e8ea6ccfe58da1073e052992",
+    "productView.js": "176f0ad17b05121960b00052894fa748631b8f1bcc5d7211f31e8b4710b4c620"
+  },
+  "scenarios": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.79",
+      "name": "stale clipboard status after return and reenter",
+      "nativeClipboard": "fulfilled",
+      "publicLinkOnly": true,
+      "before": {
+        "id": "test-modal-title",
+        "manual": false,
+        "text": "预览分享"
+      },
+      "after": {
+        "id": "",
+        "action": "candidate-copy-link",
+        "manual": false,
+        "text": "复制测试链接"
+      },
+      "notice": "已复制测试介绍链接。",
+      "freshInvitationRemainsPrivate": true
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.79",
+      "name": "old private PNG blocked; fresh button silently ignored until old result settles",
+      "oldNativePngBytes": 1028537,
+      "staleRoleDownloadSuppressed": true,
+      "freshEnabledFirstTapIgnored": true,
+      "retryNativePngBytes": 1095235,
+      "actualDownloadedBytes": 1095235,
+      "actualDownloadMode": "invite"
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.79",
+      "name": "old copy cancels a current invitation PNG",
+      "genuineNewInviteBlob": 1095235,
+      "staleClipboardNotice": "已复制测试介绍链接。",
+      "freshExportCanceledByStaleRedraw": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "name": "stale clipboard status after return and reenter",
+      "nativeClipboard": "fulfilled",
+      "publicLinkOnly": true,
+      "before": {
+        "id": "test-modal-title",
+        "manual": false,
+        "text": "预览分享"
+      },
+      "after": {
+        "id": "",
+        "action": "candidate-copy-link",
+        "manual": false,
+        "text": "复制测试链接"
+      },
+      "notice": "已复制测试介绍链接。",
+      "freshInvitationRemainsPrivate": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "name": "old private PNG blocked; fresh button silently ignored until old result settles",
+      "oldNativePngBytes": 847913,
+      "staleRoleDownloadSuppressed": true,
+      "freshEnabledFirstTapIgnored": true,
+      "retryNativePngBytes": 918785,
+      "actualDownloadedBytes": 918785,
+      "actualDownloadMode": "invite"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "name": "old copy cancels a current invitation PNG",
+      "genuineNewInviteBlob": 918785,
+      "staleClipboardNotice": "已复制测试介绍链接。",
+      "freshExportCanceledByStaleRedraw": true
+    }
+  ],
+  "scope": "Local test; genuine native clipboard/toBlob work, deterministic hold on their app-level promise/callback delivery. Trusted Chromium mouse/WebKit touch. No staged or production site or real account."
+}

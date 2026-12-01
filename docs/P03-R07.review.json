@@ -168,5 +168,25 @@
       "docs/evidence/mq-v2/attempt-slice/final/final-regression.json",
       "docs/evidence/p03-r07/exhaustive-compatibility/coverage.json"
     ]
+  },
+  "decision_equivalent_followup": {
+    "code": "0ee77fa63ffa1c72d8b9ba72c57309a17ecc2bc3",
+    "scalar_fields": 26,
+    "browser_conditions": 3,
+    "independent_repeat": true,
+    "actual_participant_value_verified": false,
+    "evidence": "docs/evidence/p03-r07/checklist/equivalent-control/README.md"
+  },
+  "life_movie_semantics": {
+    "code": "1b55a5dbbd2480826417d80f39887b079dbd6c01",
+    "legacy_item_mappings": 8,
+    "actual_engine_vectors": 5,
+    "original_paper_options": 5,
+    "existing_items_modified": false,
+    "issue_state": "open_for_deliberate_version_review",
+    "evidence": [
+      "docs/evidence/p03-r07/life-q2q3/README.md",
+      "docs/evidence/p03-r07/life-q2q3/frozen-check.json"
+    ]
   }
 }

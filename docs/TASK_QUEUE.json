@@ -1491,7 +1491,7 @@
       "depends_on": [
         "MQD-047"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "同一真正功能用于守卫与独立候选",
         "实际保存、重开、清除和拒写",
@@ -1505,12 +1505,13 @@
       "evidence": [
         "docs/evidence/mq-v2/candidate-history/README.md",
         "docs/evidence/mq-v2/candidate-history/results/integrated-history.jsonl",
-        "docs/evidence/mq-v2/candidate-history/results/integrated-research.jsonl"
+        "docs/evidence/mq-v2/candidate-history/results/integrated-research.jsonl",
+        "docs/evidence/mq-v2/candidate-history/final/final-regression.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "独立 36 文件、精确四条历史和一条研究边界及三条独立复核通过。组合冻结 22 个进程正在运行。"
+      "next": "精确 22 个进程全部退出 0，独立 36 文件制品继续仅限本地。"
     },
     {
       "id": "MQD-051",
@@ -1540,6 +1541,64 @@
       "blocker": null,
       "unblock_when": null,
       "next": "三次浏览器条件及其复跑一致。经批准的真实观察另按原问题执行。"
+    },
+    {
+      "id": "MQD-052",
+      "stage": "P04-R03",
+      "title": "隔离返回重开分享时的复制和下载完成状态",
+      "user_value": "已离开的异步动作不能打断当前邀请图片或移动焦点",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-047"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "旧复制在重开分享后不变更提示和焦点",
+        "旧角色 PNG 不导出且不阻挡重开的默认邀请",
+        "真实 PNG 输出、复制限制及失败重试兼容"
+      ],
+      "files": [
+        "js/main.js",
+        "js/productView.js"
+      ],
+      "tested_code": "1b55a5dbbd2480826417d80f39887b079dbd6c01",
+      "evidence": [
+        "docs/evidence/mq-v2/share-visit/README.md",
+        "docs/evidence/mq-v2/share-visit/baseline.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "Chromium 与 WebKit 已证实三个失败场景，修订并独立复跑。"
+    },
+    {
+      "id": "MQD-053",
+      "stage": "P03-R07",
+      "title": "复核人生电影第二、三题是否可在兼容范围内修订",
+      "user_value": "保持历史答卷和输出可解释，不用一字校对掩盖题意错配",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-026",
+        "MQD-048"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "读取精确旧题的八个映射",
+        "五组固定答卷单独相加并运行真引擎",
+        "记录版本代价和纸面备选，保留实际旧路径"
+      ],
+      "files": [
+        "docs/evidence/p03-r07/life-q2q3/"
+      ],
+      "tested_code": "1b55a5dbbd2480826417d80f39887b079dbd6c01",
+      "evidence": [
+        "docs/evidence/p03-r07/life-q2q3/README.md",
+        "docs/evidence/p03-r07/life-q2q3/frozen-check.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "旧题项和权重保留。MQ-027 有意版本变更与真实参与者观察仍待签收。"
     }
   ]
 }

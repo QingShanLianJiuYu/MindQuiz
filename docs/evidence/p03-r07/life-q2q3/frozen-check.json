@@ -1,0 +1,137 @@
+{
+  "commit": "1b55a5dbbd2480826417d80f39887b079dbd6c01",
+  "sourceHashes": {
+    "js/data.js": "17e656b0b41cc9d2a1e4b02bd1e45689971eb0de853b86626b54753fac2be78e",
+    "js/tests.js": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b"
+  },
+  "resultOrder": [
+    "adventure",
+    "romance",
+    "family",
+    "mystery",
+    "fantasy"
+  ],
+  "rows": [
+    {
+      "sequence": 2,
+      "type": "change_attitude",
+      "options": [
+        {
+          "letter": "A",
+          "primary": "romance",
+          "secondary": "adventure"
+        },
+        {
+          "letter": "B",
+          "primary": "mystery",
+          "secondary": "romance"
+        },
+        {
+          "letter": "C",
+          "primary": "adventure",
+          "secondary": "family"
+        },
+        {
+          "letter": "D",
+          "primary": "family",
+          "secondary": "romance"
+        }
+      ]
+    },
+    {
+      "sequence": 3,
+      "type": "entertainment_preference",
+      "options": [
+        {
+          "letter": "A",
+          "primary": "family",
+          "secondary": "romance"
+        },
+        {
+          "letter": "B",
+          "primary": "adventure",
+          "secondary": "mystery"
+        },
+        {
+          "letter": "C",
+          "primary": "fantasy",
+          "secondary": "mystery"
+        },
+        {
+          "letter": "D",
+          "primary": "romance",
+          "secondary": "mystery"
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "id": "similar-active-A",
+      "letters": "AAADDAA",
+      "expected": [
+        8,
+        10,
+        7,
+        0,
+        3
+      ],
+      "winner": "romance",
+      "visibleResult": "浪漫文艺片生活状态"
+    },
+    {
+      "id": "similar-active-C",
+      "letters": "ACADDAA",
+      "expected": [
+        10,
+        7,
+        8,
+        0,
+        3
+      ],
+      "winner": "adventure",
+      "visibleResult": "冒险动作片生活状态"
+    },
+    {
+      "id": "writing-feelings",
+      "letters": "BBBABAD",
+      "expected": [
+        3,
+        8,
+        5,
+        10,
+        2
+      ],
+      "winner": "mystery",
+      "visibleResult": "悬疑惊悚片生活状态"
+    },
+    {
+      "id": "two-motives-one-input",
+      "letters": "BCDABAA",
+      "expected": [
+        4,
+        9,
+        3,
+        7,
+        5
+      ],
+      "winner": "romance",
+      "visibleResult": "浪漫文艺片生活状态"
+    },
+    {
+      "id": "alternative-genre-choice",
+      "letters": "BCCABAA",
+      "expected": [
+        4,
+        6,
+        3,
+        7,
+        8
+      ],
+      "winner": "fantasy",
+      "visibleResult": "奇幻科幻片生活状态"
+    }
+  ],
+  "candidateSha256": "d86402524e90847892e4ad0745584bad0eb78ab32053723760f811470189a158",
+  "scope": "Synthetic fixed old inputs with separate raw addition. Candidate is paper prose only; structural checks and frozen blind-text parity, no app implementation, legal or audience gate."
+}

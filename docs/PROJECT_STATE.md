@@ -1,6 +1,6 @@
 # MindQuiz 持续研发状态
 
-更新于 2026-12-02（上海时区）。P05 共享路由和账户隔离已完成组合回归。本机历史已进入研发线，正在跑精确全量。
+更新于 2026-12-02（上海时区）。P05 共享路由、账户隔离和本机历史已完成精确全量。正在修订分享异步动作。
 
 ## 当前检查点
 
@@ -19,8 +19,9 @@
 - `cce38ef` 移除旧百分比显示，完整报告列出原分。两套精确归档五条视觉操作复验已通过。 [原分复核](evidence/p03-r07/raw-points/README.md)
 - `fbb5324` 的 21 进程均退出 0，含 223 单元、13 可靠性、实际账号及隔离管理员。游客重绘焦点另经 WebKit 复验，旧 30 套全部 1,943,817 个合成答卷的分数及结果兼容。 [精确继承](evidence/mq-v2/attempt-slice/final/final-regression.json) · [焦点](evidence/mq-v2/catalog-focus/README.md) · [全组合](evidence/p03-r07/exhaustive-compatibility/README.md)
 - 定向 `659f25d` 使未启动账户的研究页在四种同步信号后保持零 API，保留已启动账户的恢复。候选路由共用试验以此为前置。 [独立前后验收](evidence/mq-v2/auth-isolation/README.md)
-- `0ee77fa` 是最近完整受测功能，22 个进程均退出 0。35 文件独立制品通过 HTTP、实际答题和焦点，未选的旧资源在物理范围之外。旧默认仍为 19 文件。 [路由复验](evidence/mq-v2/candidate-route/README.md) · [全量](evidence/mq-v2/candidate-route/final/final-regression.json)
-- `1b55a5d` 共用精品本机历史。精确版本的主动保存、结果重开、清除、存储拒绝和研究作用域已通过，36 文件独立制品通过 70 条 HTTP 和十条完整旅程。精确全量正在运行。 [本机历史](evidence/mq-v2/candidate-history/README.md)
+- `0ee77fa` 的 22 个进程均退出 0。35 文件独立制品通过 HTTP、实际答题和焦点，未选的旧资源在物理范围之外。旧默认仍为 19 文件。 [路由复验](evidence/mq-v2/candidate-route/README.md) · [全量](evidence/mq-v2/candidate-route/final/final-regression.json)
+- `1b55a5d` 是最近完整受测功能，22 个进程均退出 0。主动保存、结果重开、清除、存储拒绝和研究作用域已另外定向通过。36 文件独立制品通过 70 条 HTTP 和十条完整旅程。 [本机历史](evidence/mq-v2/candidate-history/README.md) · [全量](evidence/mq-v2/candidate-history/final/final-regression.json)
+- 同一 `1b55a5d` 的新异步测试另外发现分享重开和复制与下载并发问题，正在验证修订。 [独立复现](evidence/mq-v2/share-visit/README.md)
 
 ## 风险、审批和下一项
 
