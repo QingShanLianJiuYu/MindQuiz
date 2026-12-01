@@ -149,11 +149,14 @@ const careerResearchPath = '/candidate/research/career-interests/';
 const logicResearchPath = '/candidate/research/logic-challenge/';
 const memoryResearchPath = '/candidate/research/sequence-memory/';
 const pairPlanResearchPath = '/candidate/research/pair-planning/';
+const decisionChecklistResearchPath = '/candidate/research/decision-checklist/';
 const candidateHost = location.hostname === '127.0.0.1' &&
   document.querySelector('meta[name="mindquiz-product-candidate"]')?.content === 'isolated-guest-v1';
 const researchMarker = document.querySelector('meta[name="mindquiz-product-research"]')?.content;
 const memoryRequested = candidateHost && location.pathname === memoryResearchPath && researchMarker === 'sequence-memory-v1';
 const pairPlanRequested = candidateHost && location.pathname === pairPlanResearchPath && researchMarker === 'pair-planning-v1';
+const decisionChecklistRequested = candidateHost && location.pathname === decisionChecklistResearchPath &&
+  researchMarker === 'decision-checklist-v1';
 const researchPath = candidateHost && (
   (location.pathname === scaleResearchPath && researchMarker === 'big-five-v1') ||
   (location.pathname === careerResearchPath && researchMarker === 'career-interests-v1') ||
@@ -161,7 +164,7 @@ const researchPath = candidateHost && (
 ) ? location.pathname : null;
 const candidateRequested = candidateHost && (
   location.pathname === '/candidate/' || location.pathname.startsWith(candidateIntroPath) ||
-  researchPath !== null || memoryRequested || pairPlanRequested
+  researchPath !== null || memoryRequested || pairPlanRequested || decisionChecklistRequested
 );
 let product;
 let historyNotice = '';
@@ -1560,7 +1563,12 @@ function showCandidateLoadFailure() {
   recovery.querySelector('h1').focus();
 }
 
-if (pairPlanRequested) {
+if (decisionChecklistRequested) {
+  Promise.all([
+    import('./productDecisionChecklist.js'), import('./productView.js'),
+  ]).then(([{ mountDecisionChecklist }, { stageBar }]) => mountDecisionChecklist({ stageBar }))
+    .catch(showCandidateLoadFailure);
+} else if (pairPlanRequested) {
   Promise.all([
     import('./productPairPlanController.js'), import('./productView.js'),
   ]).then(([{ mountPairPlanning }, { stageBar }]) => mountPairPlanning({ stageBar }))

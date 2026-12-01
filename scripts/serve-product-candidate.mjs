@@ -21,6 +21,9 @@ const memoryStyles = '/css/product-memory.css';
 const pairPlanMarker = '<meta name="mindquiz-product-research" content="pair-planning-v1">';
 const pairPlanPage = '/candidate/research/pair-planning/';
 const pairPlanStyles = '/css/product-pair-plan.css';
+const decisionChecklistMarker = '<meta name="mindquiz-product-research" content="decision-checklist-v1">';
+const decisionChecklistPage = '/candidate/research/decision-checklist/';
+const decisionChecklistStyles = '/css/product-decision-checklist.css';
 const contentSecurityPolicy = [
   "default-src 'self'",
   "script-src 'self'",
@@ -100,6 +103,11 @@ const pairPlanFiles = new Set([
   '/js/productPairPlanView.js',
   pairPlanStyles,
 ]);
+const decisionChecklistFiles = new Set([
+  '/js/productDecisionChecklist.js',
+  '/js/productDecisionChecklistContent.js',
+  decisionChecklistStyles,
+]);
 
 async function readPublicFile(root, relativePath, encoding) {
   const file = resolve(root, relativePath);
@@ -139,7 +147,7 @@ function reply(response, status, type, body, method) {
 
 export async function startProductCandidate({
   port = 0, root = productRoot, enableResearch = false, enableLogic = false, enableMemory = false, enableCareer = false,
-  enablePairPlan = false,
+  enablePairPlan = false, enableDecisionChecklist = false,
 } = {}) {
   if (process.env.NODE_ENV === 'production') {
     throw new Error('The product candidate runner is only for local development');
@@ -162,12 +170,16 @@ export async function startProductCandidate({
   if (typeof enablePairPlan !== 'boolean') {
     throw new TypeError('Candidate pair plan flag must be boolean');
   }
+  if (typeof enableDecisionChecklist !== 'boolean') {
+    throw new TypeError('Candidate decision checklist flag must be boolean');
+  }
   const featureRoutes = new Map([
     [researchPage, enableResearch && { marker: researchMarker, styles: researchStyles }],
     [logicPage, enableLogic && { marker: logicMarker, styles: logicStyles }],
     [memoryPage, enableMemory && { marker: memoryMarker, styles: memoryStyles }],
     [careerPage, enableCareer && { marker: careerMarker, styles: researchStyles }],
     [pairPlanPage, enablePairPlan && { marker: pairPlanMarker, styles: pairPlanStyles }],
+    [decisionChecklistPage, enableDecisionChecklist && { marker: decisionChecklistMarker, styles: decisionChecklistStyles }],
   ]);
   const allowedFiles = new Set([
     ...publicFiles,
@@ -177,6 +189,7 @@ export async function startProductCandidate({
     ...(enableCareer ? ['/js/productCareerInterests.js'] : []),
     ...(enableResearch || enableCareer ? sharedScaleFiles : []),
     ...(enablePairPlan ? pairPlanFiles : []),
+    ...(enableDecisionChecklist ? decisionChecklistFiles : []),
   ]);
   const staticRoot = await realpath(root);
   const serve = async (request, response) => {
@@ -227,6 +240,7 @@ export async function startProductCandidate({
     memoryUrl: enableMemory ? origin + memoryPage : null,
     careerUrl: enableCareer ? origin + careerPage : null,
     pairPlanUrl: enablePairPlan ? origin + pairPlanPage : null,
+    decisionChecklistUrl: enableDecisionChecklist ? origin + decisionChecklistPage : null,
     close: () => new Promise((done, failed) => server.close(error => error ? failed(error) : done())),
   };
 }
@@ -234,15 +248,15 @@ export async function startProductCandidate({
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const args = process.argv.slice(2);
   const [port = '0', ...flags] = args[0]?.startsWith('--') ? ['0', ...args] : args;
-  const supportedFlags = ['--research', '--logic', '--memory', '--career', '--pair-plan'];
+  const supportedFlags = ['--research', '--logic', '--memory', '--career', '--pair-plan', '--decision-checklist'];
   if (!/^\d+$/.test(port) || flags.some(flag => !supportedFlags.includes(flag)) ||
       new Set(flags).size !== flags.length) {
-    throw new Error('Usage: node scripts/serve-product-candidate.mjs [port] [--research] [--logic] [--memory] [--career] [--pair-plan]');
+    throw new Error('Usage: node scripts/serve-product-candidate.mjs [port] [--research] [--logic] [--memory] [--career] [--pair-plan] [--decision-checklist]');
   }
   const site = await startProductCandidate({
     port: Number(port), enableResearch: flags.includes('--research'), enableLogic: flags.includes('--logic'),
     enableMemory: flags.includes('--memory'), enableCareer: flags.includes('--career'),
-    enablePairPlan: flags.includes('--pair-plan'),
+    enablePairPlan: flags.includes('--pair-plan'), enableDecisionChecklist: flags.includes('--decision-checklist'),
   });
   console.log(`MindQuiz candidate · ${site.url} · isolated guest fixture`);
   if (site.researchUrl) console.log(`MindQuiz Big Five research candidate · ${site.researchUrl}`);
@@ -250,6 +264,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   if (site.memoryUrl) console.log(`MindQuiz sequence memory research candidate · ${site.memoryUrl}`);
   if (site.careerUrl) console.log(`MindQuiz career interests research candidate · ${site.careerUrl}`);
   if (site.pairPlanUrl) console.log(`MindQuiz pair planning research candidate · ${site.pairPlanUrl}`);
+  if (site.decisionChecklistUrl) console.log(`MindQuiz decision checklist research candidate · ${site.decisionChecklistUrl}`);
   const stop = () => site.close().catch(() => { process.exitCode = 1; });
   process.once('SIGINT', stop);
   process.once('SIGTERM', stop);
