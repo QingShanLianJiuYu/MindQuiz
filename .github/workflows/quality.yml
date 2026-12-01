@@ -147,3 +147,5 @@ jobs:
         run: node --experimental-default-type=module tests/ci/product-standalone-bootstrap-browser.mjs
       - name: Test keyboard focus in research source details
         run: node --experimental-default-type=module tests/ci/product-research-focus-browser.mjs
+      - name: Test that research pages do not start account synchronization
+        run: node --experimental-default-type=module tests/ci/product-auth-isolation-browser.mjs

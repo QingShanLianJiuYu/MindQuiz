@@ -44,6 +44,8 @@ function resyncSession() {
     externalChangePending = true;
     return;
   }
+  // Loading the module for a research page does not start an account session.
+  if (!initPromise && !inited) return;
 
   // The browser cookie is shared between tabs. Hide the old account while the
   // server confirms the current one, and ignore responses from before this change.
