@@ -10,6 +10,35 @@ test('catalog identifiers are unique and no baseline quizzes were silently remov
   assert.equal(new Set(allTests.map(q => q.id)).size, allTests.length);
 });
 
+test('only a complete set of distinct legal answers can generate a report', () => {
+  const quiz = allTests.find(item => item.id === 'spirit-animal');
+  const engine = new TestEngine();
+  assert.equal(engine.selectAnswer(0, 0), false);
+  engine.startTest(quiz);
+  assert.equal(engine.goNext(), false);
+  assert.equal(engine.selectAnswer('0', 0), false);
+  assert.equal(engine.selectAnswer(0, '0'), false);
+  assert.equal(engine.selectAnswer(0, -1), false);
+  assert.equal(engine.selectAnswer(0.5, 0), false);
+  assert.equal(engine.selectAnswer(quiz.questions.length, 0), false);
+  assert.equal(engine.selectAnswer(0, quiz.questions[0].options.length), false);
+  assert.equal(engine.selectAnswer(0, 0), true);
+  assert.equal(engine.goNext(), true);
+  for (let index = 2; index < quiz.questions.length; index++) engine.selectAnswer(index, 0);
+  assert.equal(engine.firstUnansweredIndex(), 1);
+  assert.equal(engine.isComplete(), false);
+  assert.equal(engine.calculateResult(), null);
+  engine.answers.push({ questionIndex: 0, optionIndex: 0 });
+  assert.equal(engine.answers.length, quiz.questions.length);
+  assert.equal(engine.isComplete(), false);
+  engine.answers.pop();
+  engine.selectAnswer(1, 0);
+  assert.equal(engine.isComplete(), true);
+  assert.equal(engine.calculateResult().key, 'owl');
+  engine.answers.at(-1).optionIndex = 999;
+  assert.equal(engine.calculateResult(), null);
+});
+
 function complete(quiz, choices) {
   const e = new TestEngine();
   e.startTest(quiz);

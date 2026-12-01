@@ -519,6 +519,11 @@ body {
   transition: opacity 0.3s ease;
 }
 
+.quiz-validation {
+  margin: 0 2rem 1.5rem;
+  color: #7c2547;
+}
+
 #test-modal.modal-enter {
   opacity: 0;
 }

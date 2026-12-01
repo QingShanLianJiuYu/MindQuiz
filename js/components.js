@@ -126,20 +126,11 @@ export function renderTestIntro(test, container) {
   const tagClass = catConfig.tagClass || 'tag-fun';
   const catLabel = catConfig.label || '趣味测试';
 
-  // 生成虚拟参与人数
-  const randomFactor = 80 + Math.random() * 40; // 80-120
-  const participantCount = Math.round((test.popularity || 5000) * randomFactor / 100);
-  const formattedCount = participantCount >= 10000
-    ? (participantCount / 10000).toFixed(1) + '万'
-    : participantCount.toLocaleString();
-
-  // 热门结果预览（随机取3-4个）
   const resultKeys = test.results ? Object.keys(test.results) : [];
-  const shuffledKeys = resultKeys.sort(() => Math.random() - 0.5);
-  const previewResults = shuffledKeys.slice(0, Math.min(4, shuffledKeys.length));
+  const previewResults = resultKeys.slice(0, 4);
   const previewHTML = previewResults.length > 0 ? `
     <div class="result-preview-area">
-      <div class="preview-title"><i class="fas fa-eye"></i> 热门结果预览</div>
+      <div class="preview-title"><i class="fas fa-eye"></i> 可能的结果示例</div>
       <div class="result-preview-cards">
         ${previewResults.map(key => `
           <div class="result-preview-card">
@@ -154,7 +145,7 @@ export function renderTestIntro(test, container) {
 
   container.innerHTML = `
     <div class="modal-header">
-      <button class="close-btn" data-action="close-modal">
+      <button class="close-btn" data-action="close-modal" aria-label="关闭测试介绍">
         <i class="fas fa-times"></i>
       </button>
     </div>
@@ -174,10 +165,6 @@ export function renderTestIntro(test, container) {
         <div style="display: flex; align-items: center; gap: 0.5rem;">
           <i class="fas fa-clock" style="color: #ec4899;"></i>
           <span>约 ${test.duration} 分钟</span>
-        </div>
-        <div class="participant-count">
-          <i class="fas fa-users"></i>
-          <span class="intro-participant-count" data-target="${participantCount}">0</span> 人参与
         </div>
       </div>
       ${previewHTML}
@@ -212,7 +199,7 @@ export function renderQuestion(test, questionIndex, selectedOption, container) {
 
   container.innerHTML = `
     <div class="modal-header" style="position: relative;">
-      <button class="close-btn" data-action="close-modal">
+      <button class="close-btn" data-action="close-modal" aria-label="退出答题">
         <i class="fas fa-times"></i>
       </button>
       ${encourageHTML}
@@ -231,13 +218,13 @@ export function renderQuestion(test, questionIndex, selectedOption, container) {
     </div>
     <div class="question-enter" style="padding: 0 2rem 2rem;">
       <div style="background: linear-gradient(135deg, #f8f7ff, #fdf2f8); border-radius: 1rem; padding: 1.25rem; margin-bottom: 1.5rem; border: 1px solid rgba(124,58,237,0.06);">
-        <h3 style="font-size: 1.15rem; font-weight: 700; color: #1f2937; line-height: 1.7; margin: 0;">
+        <h3 data-quiz-heading style="font-size: 1.15rem; font-weight: 700; color: #1f2937; line-height: 1.7; margin: 0;">
           ${question.question}
         </h3>
       </div>
       <div style="display: flex; flex-direction: column; gap: 0.85rem;">
         ${question.options.map((opt, idx) => `
-          <button class="option-btn ${selectedOption === idx ? 'selected' : ''}" data-action="select-option" data-option-index="${idx}">
+          <button class="option-btn ${selectedOption === idx ? 'selected' : ''}" data-action="select-option" data-option-index="${idx}" aria-pressed="${selectedOption === idx}">
             <span class="option-letter">${opt.letter}</span>
             ${opt.text}
           </button>

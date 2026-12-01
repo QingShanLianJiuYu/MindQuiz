@@ -134,7 +134,7 @@ if (typeof window !== 'undefined' &&
 import { saveTestResult, getTestHistory, hasHistory, clearHistory } from './history.js';
 import { ConfettiAnimation } from './confetti.js';
 import { generateShareCard, downloadShareCard } from './share.js';
-import { initWhimsy, burstStardust, playSound, getEncouragement, showWhimsyToast, animateMatchPercent, triggerCombo, resetCombo } from './whimsy.js';
+import { initWhimsy, burstStardust, playSound, showWhimsyToast, animateMatchPercent, resetCombo } from './whimsy.js';
 import { shouldShowPaywall, consumeFreeQuota, renderPaywall, renderPaywallModal, consumePointsForTest, renderPointsConfirm, renderInsufficientPoints } from './paywall.js';
 import { initAuth, isLoggedIn, getAuthRevision, onAuthChange, setLocalPoints } from './auth.js';
 import { initUserCenter } from './userCenter.js';
@@ -147,8 +147,9 @@ let currentCategory = 'all';
 let currentSort = 'hot';
 let currentTestData = null;
 let currentAttempt = null;
-let isAnswering = false; // 答题状态标记
 let closeModalTimer;
+let modalView = 0;
+let modalReturnFocus;
 
 // ===== DOM 元素引用 =====
 const testCardsGrid = document.getElementById('test-cards-grid');
@@ -208,65 +209,86 @@ function refreshCards() {
  */
 function openModal() {
   clearTimeout(closeModalTimer);
-  testModal.classList.remove('hidden');
+  if (testModal.classList.contains('hidden') || testModal.classList.contains('modal-leave')) {
+    if (!testModal.contains(document.activeElement)) modalReturnFocus = document.activeElement;
+  }
+  const view = ++modalView;
+  testModal.classList.remove('hidden', 'modal-active', 'modal-leave');
   testModal.classList.add('modal-enter');
-  testModal.classList.remove('modal-active', 'modal-leave');
   document.body.style.overflow = 'hidden';
+  focusModalHeading();
 
-  // 触发重排后添加 active 类以启动动画
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
+      if (view !== modalView) return;
       testModal.classList.remove('modal-enter');
       testModal.classList.add('modal-active');
     });
   });
 }
 
-/**
- * 关闭模态框（带二次确认和过渡动画）
- */
+function focusModalHeading() {
+  const heading = modalContent.querySelector('[data-quiz-heading]') ??
+    modalContent.querySelector('h1, h2, h3');
+  modalContent.scrollTop = 0;
+  if (heading) {
+    heading.id = 'test-modal-title';
+    heading.tabIndex = -1;
+    testModal.setAttribute('aria-labelledby', heading.id);
+    heading.focus({ preventScroll: true });
+  } else {
+    testModal.removeAttribute('aria-labelledby');
+    testModal.focus({ preventScroll: true });
+  }
+}
+
+function cancelAttempt() {
+  clearTimeout(currentAttempt?.advanceTimer);
+  currentAttempt = null;
+  engine.reset();
+}
+
 function closeModal(force = false) {
-  if (isAnswering && !force) {
+  if (currentAttempt?.phase === 'answering' && !force) {
     showConfirmDialog();
     return;
   }
-  // 播放关闭动画
-  testModal.classList.remove('modal-active');
+
+  const view = ++modalView;
+  cancelAttempt();
+  currentTestData = null;
+  resetCombo();
+  testModal.classList.remove('modal-active', 'modal-enter');
   testModal.classList.add('modal-leave');
 
   clearTimeout(closeModalTimer);
   closeModalTimer = setTimeout(() => {
+    if (view !== modalView) return;
     testModal.classList.add('hidden');
-    testModal.classList.remove('modal-leave', 'modal-enter');
+    testModal.classList.remove('modal-leave');
     document.body.style.overflow = '';
-    engine.reset();
-    currentTestData = null;
-    currentAttempt = null;
-    isAnswering = false;
+    modalContent.replaceChildren();
+    modalReturnFocus?.focus({ preventScroll: true });
+    modalReturnFocus = null;
   }, 350);
 }
 
-/**
- * 强制关闭模态框（跳过确认，带动画）
- */
 function forceCloseModal() {
   closeModal(true);
 }
 
-/**
- * 显示二次确认弹窗
- */
 function showConfirmDialog() {
-  // 如果已有确认弹窗则不重复创建
   if (document.querySelector('.confirm-dialog')) return;
-
+  const previousFocus = document.activeElement;
   const dialog = document.createElement('div');
   dialog.className = 'confirm-dialog';
+  dialog.setAttribute('role', 'alertdialog');
+  dialog.setAttribute('aria-modal', 'true');
+  dialog.setAttribute('aria-labelledby', 'quiz-exit-title');
   dialog.innerHTML = `
     <div class="confirm-overlay"></div>
     <div class="confirm-box">
-      <div style="font-size: 2.5rem; margin-bottom: 0.75rem;">⚠️</div>
-      <h3>确定要退出吗？</h3>
+      <h3 id="quiz-exit-title">确定要退出吗？</h3>
       <p>答题进度将丢失，你需要重新开始测试。</p>
       <div class="confirm-actions">
         <button class="btn-secondary" data-confirm="cancel">继续答题</button>
@@ -276,23 +298,14 @@ function showConfirmDialog() {
   `;
 
   document.body.appendChild(dialog);
-
-  // 事件处理
-  dialog.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-confirm]');
-    if (!btn) return;
-
-    const action = btn.dataset.confirm;
+  dialog.querySelector('[data-confirm="cancel"]').focus();
+  dialog.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-confirm]');
+    const isBackdrop = event.target.classList.contains('confirm-overlay');
+    if (!button && !isBackdrop) return;
     dialog.remove();
-
-    if (action === 'exit') {
-      forceCloseModal();
-    }
-  });
-
-  // 点击遮罩关闭确认弹窗（回到答题）
-  dialog.querySelector('.confirm-overlay').addEventListener('click', () => {
-    dialog.remove();
+    if (button?.dataset.confirm === 'exit') forceCloseModal();
+    else previousFocus?.focus({ preventScroll: true });
   });
 }
 
@@ -309,145 +322,86 @@ function findTestById(testId) {
 function openTestIntro(testId) {
   const test = findTestById(testId);
   if (!test) return;
+  cancelAttempt();
   currentTestData = test;
-  currentAttempt = null;
   renderTestIntro(test, modalContent);
   openModal();
-
-  // 触发参与人数滚动动画
-  setTimeout(() => {
-    const countEl = modalContent.querySelector('.intro-participant-count');
-    if (countEl) {
-      const target = parseInt(countEl.dataset.target, 10);
-      if (!isNaN(target) && target > 0) {
-        animateIntroCounter(countEl, target, 800);
-      }
-    }
-  }, 400);
 }
 
-/**
- * 开始答题
- */
 function startAnswering() {
-  if (!currentTestData) return;
-  isAnswering = true;
-  currentAttempt = { id: createOperationKey(), loading: false };
+  if (!currentTestData || ['answering', 'submitting'].includes(currentAttempt?.phase)) return;
+  currentAttempt = {
+    id: createOperationKey(),
+    phase: 'answering',
+    test: currentTestData,
+    authRevision: getAuthRevision(),
+    questionView: 0,
+  };
   playSound('success');
   engine.startTest(currentTestData);
   showCurrentQuestion();
 }
 
-/**
- * 显示当前题目
- */
-function showCurrentQuestion() {
-  if (!currentTestData) return;
-  const selected = engine.getSelectedOption(engine.currentIndex);
-  renderQuestion(currentTestData, engine.currentIndex, selected, modalContent);
+function isCurrentAttempt(attempt) {
+  return attempt && currentAttempt === attempt && currentTestData === attempt.test &&
+    getAuthRevision() === attempt.authRevision && !testModal.classList.contains('hidden') &&
+    !testModal.classList.contains('modal-leave');
 }
 
-/**
- * 处理选项点击
- */
+function showCurrentQuestion(message = '') {
+  const attempt = currentAttempt;
+  if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
+  clearTimeout(attempt.advanceTimer);
+  attempt.questionView++;
+  const selected = engine.getSelectedOption(engine.currentIndex);
+  renderQuestion(currentTestData, engine.currentIndex, selected, modalContent);
+  if (message) {
+    const notice = document.createElement('p');
+    notice.className = 'quiz-validation';
+    notice.setAttribute('role', 'status');
+    notice.textContent = message;
+    modalContent.appendChild(notice);
+  }
+  focusModalHeading();
+}
+
 function handleOptionSelect(optionIndex) {
   const attempt = currentAttempt;
+  if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
   const questionIndex = engine.currentIndex;
-  const revision = getAuthRevision();
-  const isCurrentQuestion = () => attempt === currentAttempt && revision === getAuthRevision() &&
-    testModal.classList.contains('modal-active');
-  // 记录答案
-  engine.selectAnswer(questionIndex, optionIndex);
+  if (!engine.selectAnswer(questionIndex, optionIndex)) return;
 
-  // 高亮选中项 + 涟漪动效 + 星尘爆发
-  const options = modalContent.querySelectorAll('.option-btn');
-  options.forEach((btn, idx) => {
-    btn.classList.toggle('selected', idx === optionIndex);
-    if (idx === optionIndex) {
-      // 播放选中音效
-      playSound('click');
-
-      // 触发答题连击
-      triggerCombo();
-
-      // 创建涟漪效果
-      const ripple = document.createElement('span');
-      ripple.className = 'ripple';
-      const rect = btn.getBoundingClientRect();
-      const size = Math.max(rect.width, rect.height) * 2;
-      ripple.style.width = ripple.style.height = size + 'px';
-      ripple.style.left = (rect.width / 2 - size / 2) + 'px';
-      ripple.style.top = (rect.height / 2 - size / 2) + 'px';
-      btn.appendChild(ripple);
-      setTimeout(() => ripple.remove(), 500);
-
-      // ✨ 星尘爆发效果
-      burstStardust(
-        rect.left + rect.width - 30,
-        rect.top + rect.height / 2,
-        { count: 8, spread: 40 }
-      );
-    }
+  modalContent.querySelectorAll('.option-btn').forEach((button, index) => {
+    const selected = index === optionIndex;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
   });
+  playSound('click');
 
-  // 延迟后跳转
-  setTimeout(() => {
-    if (!isCurrentQuestion() || engine.currentIndex !== questionIndex) return;
-    if (engine.currentIndex < engine.getTotalQuestions() - 1) {
-      engine.currentIndex++;
-
-      // 进度条庆祝动画（25%、50%、75% 节点）
-      const progress = (engine.currentIndex + 1) / engine.getTotalQuestions();
-      if ([0.25, 0.5, 0.75].some(p => Math.abs(progress - p) < 0.01 || (engine.currentIndex > 0 && (engine.currentIndex / engine.getTotalQuestions()) < p && progress >= p))) {
-        setTimeout(() => {
-          const progressBar = modalContent.querySelector('.progress-bar-fill');
-          if (progressBar) {
-            progressBar.classList.add('celebrating');
-            playSound('success');
-            setTimeout(() => progressBar.classList.remove('celebrating'), 600);
-          }
-        }, 100);
-      }
-
-      // 播放划过音效
-      playSound('whoosh');
-      showCurrentQuestion();
-    } else {
-      // 所有题目已完成，显示"分析中"过渡页
-      resetCombo();
-      showAnalyzingOverlay();
-    }
+  const view = attempt.questionView;
+  clearTimeout(attempt.advanceTimer);
+  attempt.advanceTimer = setTimeout(() => {
+    if (!isCurrentAttempt(attempt) || attempt.questionView !== view || engine.currentIndex !== questionIndex) return;
+    advanceQuestion();
   }, 600);
 }
 
-/**
- * 显示"分析中"过渡页
- */
-function showAnalyzingOverlay() {
+function advanceQuestion() {
   const attempt = currentAttempt;
-  const funnyTexts = [
-    '正在窥探你的灵魂深处...',
-    '正在用量子算法解读你的选择...',
-    '正在和宇宙确认你的答案...',
-    '正在翻阅你的人生剧本...',
-    '正在对比10万份测试数据...'
-  ];
-  const randomText = funnyTexts[Math.floor(Math.random() * funnyTexts.length)];
+  if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering' ||
+      engine.getSelectedOption(engine.currentIndex) === null) return;
+  clearTimeout(attempt.advanceTimer);
+  if (engine.goNext()) {
+    playSound('whoosh');
+    showCurrentQuestion();
+  } else {
+    void showResult();
+  }
+}
 
-  modalContent.innerHTML = `
-    <div class="analyzing-overlay">
-      <div class="analyzing-spinner"></div>
-      <div class="analyzing-text">${randomText}</div>
-      <p style="color: #9ca3af; font-size: 0.85rem; margin-top: 0.75rem;">即将揭晓你的测试结果 ✨</p>
-    </div>
-  `;
-
-  playSound('whoosh');
-
-  // 延迟后显示结果
-  setTimeout(() => {
-    if (currentAttempt === attempt && isAnswering) showResult();
-  }, 1800);
+function goBack() {
+  if (!isCurrentAttempt(currentAttempt) || currentAttempt.phase !== 'answering') return;
+  if (engine.goBack()) showCurrentQuestion();
 }
 
 /**
@@ -455,216 +409,161 @@ function showAnalyzingOverlay() {
  */
 function renderPaywallVersion(result, recommended) {
   renderPaywall(modalContent, currentTestData, result, recommended);
+  focusModalHeading();
+  animateResult(result, false);
+}
 
-  if (currentTestData) {
-    saveTestResult(currentTestData.id, result.key, result.emoji, result.name);
-    refreshCards();
-    refreshHistory();
-  }
+function renderFullResult(result, recommended) {
+  renderResult(result, modalContent, recommended);
+  focusModalHeading();
+  animateResult(result, true);
+}
 
+function animateResult(result, fullReport) {
+  const attempt = currentAttempt;
+  const reportView = modalContent.firstElementChild;
+  const stillViewing = () => isCurrentAttempt(attempt) && modalContent.firstElementChild === reportView;
   playSound('celebrate');
   setTimeout(() => {
-    const emojiEl = modalContent.querySelector('.result-emoji');
-    if (emojiEl) {
-      emojiEl.classList.add('explode-in');
-      const rect = emojiEl.getBoundingClientRect();
-      burstStardust(rect.left + rect.width / 2, rect.top + rect.height / 2, {
-        count: 15, spread: 60, colors: ['#7c3aed', '#ec4899', '#fbbf24']
+    if (!stillViewing()) return;
+    const emoji = modalContent.querySelector('.result-emoji');
+    if (emoji) {
+      emoji.classList.add('explode-in');
+      const box = emoji.getBoundingClientRect();
+      burstStardust(box.left + box.width / 2, box.top + box.height / 2, {
+        count: 15, spread: 60, colors: ['#7c3aed', '#ec4899', '#fbbf24'],
       });
     }
   }, 100);
   setTimeout(() => {
-    const ringValue = modalContent.querySelector('.ring-value');
-    if (ringValue) animateMatchPercent(ringValue, result.matchPercent || 0, 1800);
+    if (!stillViewing()) return;
+    const ring = modalContent.querySelector('.ring-value');
+    if (ring) animateMatchPercent(ring, result.matchPercent || 0, 1800);
   }, 400);
+  if (!fullReport) return;
+
+  setTimeout(() => {
+    if (!stillViewing()) return;
+    const canvas = modalContent.querySelector('#confetti-canvas');
+    if (canvas) new ConfettiAnimation(canvas).start();
+  }, 300);
+  setTimeout(() => {
+    if (stillViewing()) modalContent.querySelector('#recommend-section')?.classList.add('visible');
+  }, 800);
 }
 
-/**
- * 渲染完整结果（含所有动效和推荐）
- */
-function renderFullResult(result, recommended) {
-  const revision = getAuthRevision();
-  renderResult(result, modalContent, recommended);
-
-    // ✨ 播放庆祝音效
-    playSound('celebrate');
-
-    // ✨ Emoji 爆炸入场动画
-    setTimeout(() => {
-      const emojiEl = modalContent.querySelector('.result-emoji');
-      if (emojiEl) {
-        emojiEl.classList.add('explode-in');
-        // 从 emoji 位置爆发星尘
-        const rect = emojiEl.getBoundingClientRect();
-        burstStardust(rect.left + rect.width / 2, rect.top + rect.height / 2, {
-          count: 20,
-          spread: 80,
-          colors: ['#7c3aed', '#ec4899', '#fbbf24', '#10b981', '#3b82f6']
-        });
-      }
-    }, 100);
-
-    // ✨ 匹配度数字弹性滚动
-    setTimeout(() => {
-      if (revision !== getAuthRevision()) return;
-      const ringValue = modalContent.querySelector('.ring-value');
-      if (ringValue) {
-        animateMatchPercent(ringValue, result.matchPercent || 0, 1800);
-      }
-    }, 400);
-
-    // 保存历史记录
-    if (currentTestData) {
-      saveTestResult(currentTestData.id, result.key, result.emoji, result.name);
-      // 刷新首页卡片（显示已完成标记）和历史面板
-      refreshCards();
-      refreshHistory();
-    }
-
-    // 触发彩纸庆祝动画
-    setTimeout(() => {
-      const canvas = document.getElementById('confetti-canvas');
-      if (canvas) {
-        const confetti = new ConfettiAnimation(canvas);
-        confetti.start();
-      }
-    }, 300);
-
-    // 延迟显示推荐区域（淡入动画）
-    setTimeout(() => {
-      const recommendSection = document.getElementById('recommend-section');
-      if (recommendSection) {
-        recommendSection.classList.add('visible');
-      }
-    }, 800);
-
-    // ✨ 显示趣味 Toast 祝贺
-    const celebrateMessages = [
-      `🎉 恭喜！你是 ${result.name}！`,
-      `✨ 结果揭晓！${result.emoji} ${result.name}！`,
-      `🌟 ${result.name} —— 这就是你！`
-    ];
-    setTimeout(() => {
-      if (revision === getAuthRevision()) {
-        showWhimsyToast(celebrateMessages[Math.floor(Math.random() * celebrateMessages.length)], 3000);
-      }
-    }, 1500);
-}
-
-/**
- * 显示测试结果（新版：已登录走积分，未登录走原付费墙）
- */
-async function showResult() {
-  const attempt = currentAttempt;
-  if (!attempt || attempt.loading || !testModal.classList.contains('modal-active')) return;
-  attempt.loading = true;
-  try {
-    await finishResult(attempt);
-  } finally {
-    attempt.loading = false;
+function publishResult(attempt, result, recommended, locked = false) {
+  if (!isCurrentAttempt(attempt) || attempt.phase !== 'submitting') return;
+  attempt.phase = 'complete';
+  attempt.result = result;
+  attempt.recommended = recommended;
+  if (locked) renderPaywallVersion(result, recommended);
+  else renderFullResult(result, recommended);
+  if (!attempt.historyWritten) {
+    attempt.historyWritten = true;
+    saveTestResult(attempt.test.id, result.key, result.emoji, result.name);
+    refreshCards();
+    refreshHistory();
   }
 }
 
-async function finishResult(attempt) {
-  const test = currentTestData;
-  const isCurrentAttempt = () => currentAttempt === attempt && currentTestData === test &&
-    testModal.classList.contains('modal-active');
-  await initAuth();
-  if (!isCurrentAttempt()) return;
-  isAnswering = false;
+async function showResult() {
+  const attempt = currentAttempt;
+  if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
+  clearTimeout(attempt.advanceTimer);
   const result = engine.calculateResult();
-  if (!result) return;
+  if (!result) {
+    const missing = engine.firstUnansweredIndex();
+    if (missing !== -1) engine.currentIndex = missing;
+    showCurrentQuestion('请完成所有题目后再查看结果。');
+    return;
+  }
 
-  const recommended = currentTestData
-    ? getRecommendedTests(currentTestData.id, currentTestData.category, allTests)
-    : [];
-  const testId = currentTestData ? currentTestData.id : null;
+  attempt.phase = 'submitting';
+  resetCombo();
+  modalContent.innerHTML = `
+    <div class="analyzing-overlay">
+      <button class="close-btn" data-action="close-modal" aria-label="关闭"><i class="fas fa-times" aria-hidden="true"></i></button>
+      <h2 class="analyzing-text" role="status">正在生成本次结果</h2>
+    </div>
+  `;
+  focusModalHeading();
+  try {
+    await finishResult(attempt, result);
+  } catch (error) {
+    if (!isCurrentAttempt(attempt) || attempt.phase !== 'submitting') return;
+    console.error('[showResult] 未能完成本次提交', error?.code ?? '');
+    attempt.phase = 'answering';
+    showCurrentQuestion('本次未能显示结果，可以重试。');
+  }
+}
 
-  // ===== 已登录用户：走积分系统 =====
-  if (isLoggedIn() && testId) {
-    const authRevision = getAuthRevision();
-    const stillViewing = () => isCurrentAttempt() && getAuthRevision() === authRevision;
-    let res = await consumePointsForTest(testId, { maxCharge: 0 }, `${attempt.id}-free`);
+async function finishResult(attempt, result) {
+  const test = attempt.test;
+  const stillViewing = () => isCurrentAttempt(attempt);
+  await initAuth();
+  if (!stillViewing()) return;
+  const recommended = getRecommendedTests(test.id, test.category, allTests);
+
+  if (isLoggedIn()) {
+    let response = await consumePointsForTest(test.id, { maxCharge: 0 }, `${attempt.id}-free`);
     if (!stillViewing()) return;
-    while (res.confirmationRequired) {
+    while (response.confirmationRequired) {
       const accepted = await new Promise(resolve => renderPointsConfirm({
         testName: test.name,
-        points: res.points,
-        required: res.required,
+        points: response.points,
+        required: response.required,
         onConfirm: () => resolve(true),
         onCancel: () => resolve(false),
       }));
       if (!stillViewing()) return;
       if (!accepted) {
-        isAnswering = true;
+        attempt.phase = 'answering';
         showCurrentQuestion();
         return;
       }
-      res = await consumePointsForTest(testId, {
-        maxCharge: res.required,
-        attemptId: `${attempt.id}-paid-${res.required}`,
+      response = await consumePointsForTest(test.id, {
+        maxCharge: response.required,
+        attemptId: `${attempt.id}-paid-${response.required}`,
       });
       if (!stillViewing()) return;
     }
-    if (res.ok) {
-      renderFullResult(result, recommended);
-      if (currentTestData) {
-        saveTestResult(currentTestData.id, result.key, result.emoji, result.name);
-        refreshCards();
-        refreshHistory();
-      }
-      // 播放扣分飘字（如果实际扣了分）
-      if (res.charged > 0) {
+    if (response.ok) {
+      publishResult(attempt, result, recommended);
+      if (response.charged > 0) {
         window.dispatchEvent(new CustomEvent('points-delta', {
-          detail: { delta: -res.charged, points: res.points }
+          detail: { delta: -response.charged, points: response.points },
         }));
-      } else if (res.firstFree) {
+      } else if (response.firstFree) {
         showWhimsyToast('🎁 首次体验，免费查看完整结果', 2500);
-      } else if (res.unlockedPermanent) {
+      } else if (response.unlockedPermanent) {
         showWhimsyToast('🔓 已永久解锁，免费查看', 2500);
       }
       return;
     }
-    if (res.insufficient) {
-      // 渲染带基础信息+遮罩（复用付费墙视觉），顶部展示积分不足提示
-      renderPaywallVersion(result, recommended);
+    if (response.insufficient) {
+      publishResult(attempt, result, recommended, true);
       setTimeout(() => {
         if (!stillViewing()) return;
         renderInsufficientPoints({
-          required: res.required,
-          current: res.current,
+          required: response.required,
+          current: response.current,
           onGoEarn: () => {
-            // 打开个人中心抽屉（任务 6 会接入）
             window.dispatchEvent(new CustomEvent('open-user-center', { detail: { tab: 'earn' } }));
-          }
+          },
         });
       }, 300);
       return;
     }
-    // 保留服务不可用时的既有降级展示。
-    console.error('[showResult] 积分消耗失败:', res.error);
-    renderFullResult(result, recommended);
-    if (currentTestData) {
-      saveTestResult(currentTestData.id, result.key, result.emoji, result.name);
-      refreshCards();
-      refreshHistory();
-    }
+    // Keep the existing result-display fallback when the points service is unavailable.
+    console.error('[showResult] 积分消耗失败:', response.error);
+    publishResult(attempt, result, recommended);
     return;
   }
 
-  // ===== 未登录用户：走原付费墙逻辑 =====
-  if (testId && shouldShowPaywall(testId)) {
-    renderPaywallVersion(result, recommended);
-    return;
-  }
-
-  if (testId) consumeFreeQuota(testId);
-  renderFullResult(result, recommended);
-  if (currentTestData) {
-    saveTestResult(currentTestData.id, result.key, result.emoji, result.name);
-    refreshCards();
-    refreshHistory();
-  }
+  const locked = shouldShowPaywall(test.id);
+  if (!locked) consumeFreeQuota(test.id);
+  publishResult(attempt, result, recommended, locked);
 }
 
 /**
@@ -791,7 +690,7 @@ if (testCardsGrid) {
 if (modalContent) {
   modalContent.addEventListener('click', (e) => {
     const target = e.target.closest('[data-action]');
-    if (!target) return;
+    if (!target || !modalContent.contains(target)) return;
 
     const action = target.dataset.action;
 
@@ -805,17 +704,13 @@ if (modalContent) {
         break;
 
       case 'select-option': {
-        const optionIndex = parseInt(target.dataset.optionIndex, 10);
-        if (!isNaN(optionIndex)) {
-          handleOptionSelect(optionIndex);
-        }
+        const index = target.dataset.optionIndex;
+        if (index !== undefined && /^\d+$/.test(index) && e.detail <= 1) handleOptionSelect(Number(index));
         break;
       }
 
       case 'go-back':
-        if (engine.goBack()) {
-          showCurrentQuestion();
-        }
+        if (e.detail <= 1) goBack();
         break;
 
       case 'retry-test':
@@ -831,8 +726,9 @@ if (modalContent) {
             // 关闭当前 → 打开新测试
             const revision = getAuthRevision();
             closeModal();
+            const view = modalView;
             setTimeout(() => {
-              if (revision === getAuthRevision()) openTestIntro(next.id);
+              if (revision === getAuthRevision() && view === modalView) openTestIntro(next.id);
             }, 220);
           }
         }
@@ -843,8 +739,8 @@ if (modalContent) {
         break;
 
       case 'generate-share': {
-        const result = engine.calculateResult();
-        if (result && currentTestData) {
+        const result = currentAttempt?.result;
+        if (result && currentTestData && currentAttempt.phase === 'complete') {
           const shareArea = document.getElementById('share-card-area');
           if (shareArea) {
             const canvas = generateShareCard(result, currentTestData.name);
@@ -891,22 +787,23 @@ if (modalContent) {
       case 'open-recommend': {
         const testId = target.dataset.testId;
         if (testId) {
-          // 重置当前状态后打开推荐测试
-          engine.reset();
-          isAnswering = false;
           openTestIntro(testId);
         }
         break;
       }
 
       case 'unlock-test': {
-        // 打开付费引导弹窗
-        if (currentTestData) {
-          renderPaywallModal(currentTestData, (unlockedTestId) => {
-            // 解锁成功后重新显示完整结果
-            showResult();
-            // 刷新首页卡片标签
-            refreshCards();
+        const attempt = currentAttempt;
+        if (attempt?.phase === 'complete' && isCurrentAttempt(attempt)) {
+          renderPaywallModal(attempt.test, () => {
+            if (!isCurrentAttempt(attempt)) return;
+            if (isLoggedIn()) {
+              attempt.phase = 'answering';
+              void showResult();
+            } else if (!shouldShowPaywall(attempt.test.id)) {
+              renderFullResult(attempt.result, attempt.recommended);
+              refreshCards();
+            }
           });
         }
         break;
@@ -1048,32 +945,6 @@ function animateCounter(element, target, duration = 1500) {
 /**
  * 介绍页参与人数滚动动画（格式化为"X万"）
  */
-function animateIntroCounter(element, target, duration = 800) {
-  const startTime = performance.now();
-
-  function easeOut(t) {
-    return 1 - Math.pow(1 - t, 3);
-  }
-
-  function formatNum(n) {
-    return n >= 10000 ? (n / 10000).toFixed(1) + '万' : n.toLocaleString();
-  }
-
-  function update(currentTime) {
-    const elapsed = currentTime - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    const easedProgress = easeOut(progress);
-    const currentValue = Math.round(easedProgress * target);
-
-    element.textContent = formatNum(currentValue);
-
-    if (progress < 1) {
-      requestAnimationFrame(update);
-    }
-  }
-
-  requestAnimationFrame(update);
-}
 
 /**
  * 初始化统计数字滚动动画（Intersection Observer）
@@ -1125,48 +996,45 @@ function initBackToTop() {
 
 // ===== 键盘快捷键 =====
 function initKeyboardShortcuts() {
-  document.addEventListener('keydown', (e) => {
-    // 仅在模态框打开时生效
-    const modalHidden = testModal.classList.contains('hidden');
-    if (modalHidden) return;
-
-    const pointsDialog = document.querySelector('.points-confirm-modal');
-    if (pointsDialog) {
-      if (e.key === 'Escape') pointsDialog.querySelector('[data-act="cancel"]').click();
-      return;
-    }
-
-    // 如果有确认弹窗打开，不处理快捷键
-    if (document.querySelector('.confirm-dialog')) return;
-
-    // Escape - 关闭模态框
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      closeModal();
-      return;
-    }
-
-    // 以下快捷键仅在答题状态时生效
-    if (!isAnswering) return;
-
-    // 数字键 1-4 选择选项
-    if (['1', '2', '3', '4'].includes(e.key)) {
-      e.preventDefault();
-      const optionIndex = parseInt(e.key, 10) - 1;
-      const options = modalContent.querySelectorAll('.option-btn');
-      if (options.length > optionIndex) {
-        handleOptionSelect(optionIndex);
+  const keys = ['1', '2', '3', '4'];
+  document.addEventListener('keydown', (event) => {
+    if (testModal.classList.contains('hidden') || testModal.classList.contains('modal-leave')) return;
+    const dialog = document.querySelector('.points-confirm-modal, .points-insufficient-modal, .paywall-modal, .confirm-dialog');
+    if (event.key === 'Tab' && (!dialog || dialog.classList.contains('confirm-dialog'))) {
+      const scope = dialog ?? modalContent;
+      const focusable = [...scope.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled)')]
+        .filter(element => element.getClientRects().length);
+      const first = focusable[0];
+      const last = focusable.at(-1);
+      if (first && (event.shiftKey
+        ? document.activeElement === first || !focusable.includes(document.activeElement)
+        : document.activeElement === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
       }
-      return;
     }
 
-    // Backspace 或 左方向键 - 上一题
-    if (e.key === 'Backspace' || e.key === 'ArrowLeft') {
-      e.preventDefault();
-      if (engine.goBack()) {
-        showCurrentQuestion();
-      }
+    if (dialog) {
+      if (event.key === 'Escape') dialog.querySelector('[data-act="cancel"], [data-confirm="cancel"]')?.click();
       return;
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      if (!event.repeat) closeModal();
+      return;
+    }
+    if (!isCurrentAttempt(currentAttempt) || currentAttempt.phase !== 'answering') return;
+    if (event.repeat && (event.key === 'Enter' || event.key === ' ' || keys.includes(event.key) ||
+        event.key === 'Backspace' || event.key === 'ArrowLeft')) {
+      event.preventDefault();
+      return;
+    }
+    if (keys.includes(event.key)) {
+      event.preventDefault();
+      handleOptionSelect(keys.indexOf(event.key));
+    } else if (event.key === 'Backspace' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      goBack();
     }
   });
 }
@@ -1192,10 +1060,9 @@ function init() {
       testModal.classList.add('hidden');
       modalContent.replaceChildren();
       document.body.style.overflow = '';
-      engine.reset();
+      ++modalView;
+      cancelAttempt();
       currentTestData = null;
-      currentAttempt = null;
-      isAnswering = false;
     }
     authRevision = currentRevision;
     refreshCards();

@@ -35,11 +35,9 @@ export class TestEngine {
    * @param {number} optionIndex - 选项索引
    */
   selectAnswer(questionIndex, optionIndex) {
+    const option = this.getOption(questionIndex, optionIndex);
+    if (!option) return false;
     const question = this.currentTest.questions[questionIndex];
-    if (!question) return;
-
-    const option = question.options[optionIndex];
-    if (!option) return;
 
     // 如果该题已有答案，先撤销之前的得分
     const existingAnswer = this.answers.find(a => a.questionIndex === questionIndex);
@@ -61,16 +59,24 @@ export class TestEngine {
         this.scores[key] = (this.scores[key] || 0) + value;
       });
     }
+    return true;
+  }
+
+  getOption(questionIndex, optionIndex) {
+    if (!Number.isInteger(questionIndex) || !Number.isInteger(optionIndex) ||
+        questionIndex < 0 || optionIndex < 0) return null;
+    return this.currentTest?.questions?.[questionIndex]?.options?.[optionIndex] ?? null;
   }
 
   /**
    * 回退到上一题 - 撤销上一题的得分
    * @returns {boolean} 是否成功回退
    */
-  goBack() {
+  goBack({ keepAnswer = false } = {}) {
     if (this.currentIndex <= 0) return false;
 
     this.currentIndex--;
+    if (keepAnswer) return true;
 
     // 撤销当前题的答案得分
     const answer = this.answers.find(a => a.questionIndex === this.currentIndex);
@@ -94,7 +100,8 @@ export class TestEngine {
    * @returns {boolean} 是否成功前进
    */
   goNext() {
-    if (this.currentIndex >= this.currentTest.questions.length - 1) return false;
+    if (this.currentIndex >= this.getTotalQuestions() - 1 ||
+        this.getSelectedOption(this.currentIndex) === null) return false;
     this.currentIndex++;
     return true;
   }
@@ -218,7 +225,7 @@ export class TestEngine {
    * @returns {Object|null} 结果对象
    */
   calculateResult() {
-    if (!this.currentTest || !this.currentTest.results) return null;
+    if (!this.currentTest?.results || !this.isComplete()) return null;
 
     let maxScore = -1;
     let resultKey = null;
@@ -352,8 +359,12 @@ export class TestEngine {
    * @returns {boolean}
    */
   isComplete() {
-    if (!this.currentTest || !this.currentTest.questions) return false;
-    return this.answers.length >= this.currentTest.questions.length;
+    const total = this.getTotalQuestions();
+    return total > 0 && this.answers.length === total && this.firstUnansweredIndex() === -1;
+  }
+
+  firstUnansweredIndex() {
+    return this.currentTest?.questions?.findIndex((_, index) => this.getSelectedOption(index) === null) ?? -1;
   }
 
   /**
@@ -363,7 +374,7 @@ export class TestEngine {
    */
   getSelectedOption(questionIndex) {
     const answer = this.answers.find(a => a.questionIndex === questionIndex);
-    return answer ? answer.optionIndex : null;
+    return answer && this.getOption(questionIndex, answer.optionIndex) ? answer.optionIndex : null;
   }
 
   /**
@@ -371,7 +382,7 @@ export class TestEngine {
    * @returns {number}
    */
   getTotalQuestions() {
-    return this.currentTest ? this.currentTest.questions.length : 0;
+    return this.currentTest?.questions?.length ?? 0;
   }
 
   /**
