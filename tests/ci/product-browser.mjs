@@ -50,13 +50,37 @@ const animalNames = {
   wolf: '狼', eagle: '鹰', bear: '熊', fox: '狐狸', owl: '猫头鹰', dolphin: '海豚',
   deer: '鹿', leopard: '豹', butterfly: '蝴蝶', turtle: '龟', lion: '狮子', snake: '蛇',
 };
-const candidateArtworkFiles = ['woodland', 'conversation', 'everyday', 'lion', 'fox', 'owl']
-  .map(name => `/assets/p02-r02/${name}.webp`);
+// Independent fixed inputs and winning totals from 5da52e9:docs/CONTENT.md §8.2.
+const roleFixtures = {
+  bear: { answers: 'DDDDDDDDDD', topScore: 9 },
+  butterfly: { answers: 'AAAAAADDBC', topScore: 9 },
+  deer: { answers: 'AAAADDCBCD', topScore: 9 },
+  dolphin: { answers: 'AAAAAAACCB', topScore: 11 },
+  eagle: { answers: 'AAAAABABDC', topScore: 10 },
+  fox: { answers: 'AAAADBBBBB', topScore: 10 },
+  leopard: { answers: 'AAAAAACDBC', topScore: 9 },
+  lion: { answers: 'BAAAAAAAAA', topScore: 12 },
+  owl: { answers: 'AAAAAAAAAA', topScore: 10 },
+  snake: { answers: 'AAAAAAACDA', topScore: 9 },
+  turtle: { answers: 'AAACAACADA', topScore: 10 },
+  wolf: { answers: 'AAAAAAABAA', topScore: 11 },
+};
+const roleArtworkPaths = Object.fromEntries(Object.keys(roleFixtures).map(key => [
+  key, `/assets/${['lion', 'fox', 'owl'].includes(key) ? 'p02-r02' : 'p02-r03'}/${key}.webp`,
+]));
+const themeArtworkPaths = {
+  'spirit-animal': '/assets/p02-r02/woodland.webp',
+  'communication-style': '/assets/p02-r02/conversation.webp',
+  'happiness-source': '/assets/p02-r02/everyday.webp',
+};
+const candidateArtworkFiles = [...Object.values(themeArtworkPaths), ...Object.values(roleArtworkPaths)];
+const candidateFavicon = '/assets/p02-r03/brand-favicon.svg';
 const viewports = [
   { name: 'desktop', width: 1440, height: 900, touch: false },
   { name: 'phone', width: 390, height: 844, touch: true },
   { name: 'tablet', width: 768, height: 1024, touch: true },
   { name: 'narrow', width: 320, height: 780, touch: true },
+  { name: 'short', width: 320, height: 600, touch: true },
 ];
 
 const phase = process.env.MQ_CANDIDATE_PHASE ?? '3';
@@ -100,18 +124,32 @@ async function verifyBoundary(site) {
   assert.match(document.headers.get('x-robots-tag'), /noindex/i);
   assert.match(document.headers.get('content-security-policy'), /connect-src 'self'/);
   const markup = await document.text();
+  assert.ok(markup.includes(`href="${candidateFavicon}"`), 'candidate serves its favicon in initial page markup');
+  const favicon = await fetch(site.origin + candidateFavicon);
+  assert.equal(favicon.status, 200);
+  assert.equal(favicon.headers.get('content-type'), 'image/svg+xml');
+  assert.match(await favicon.text(), /<svg[\s>]/);
   assert.match(markup, /<meta name="mindquiz-product-candidate" content="isolated-guest-v1">/);
   assert.doesNotMatch(markup, /cdn\.tailwindcss|cdnjs|localhost:3001/);
   const health = await fetch(site.origin + '/api/health');
   assert.deepEqual(await health.json(), { ok: true, mode: 'isolated-guest-fixture' });
   const guest = await fetch(site.origin + '/api/user/me');
   assert.deepEqual(await guest.json(), { code: 0, data: null });
+  const artworkBytes = {};
+  const distinctArtwork = new Set();
   for (const path of candidateArtworkFiles) {
-    const image = await fetch(site.origin + path, { method: 'HEAD' });
+    const image = await fetch(site.origin + path);
     assert.equal(image.status, 200, path);
     assert.equal(image.headers.get('content-type'), 'image/webp');
+    const bytes = Buffer.from(await image.arrayBuffer());
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+    artworkBytes[path] = bytes.length;
+    distinctArtwork.add(createHash('sha256').update(bytes).digest('hex'));
   }
-  assert.equal((await fetch(site.origin + '/assets/p02-r02/unlisted.webp')).status, 404);
+  assert.equal(distinctArtwork.size, candidateArtworkFiles.length, 'every allowlisted illustration has distinct bytes');
+  for (const path of ['/assets/p02-r02/unlisted.webp', '/assets/p02-r03/unlisted.webp']) {
+    assert.equal((await fetch(site.origin + path)).status, 404);
+  }
 
   for (const path of ['/admin.html', '/recharge.html', '/assets/pay.jpg', '/assets/wechat_pay.jpg',
     '/.git/config', '/server/config.js', '/js/admin.js', '/js/recharge.js', '/api/orders/tiers']) {
@@ -127,7 +165,7 @@ async function verifyBoundary(site) {
     }).once('error', fails);
   });
   assert.equal(rejected, 403);
-  record('runner isolation', { sameOriginGuestFixture: true, liveBackendTested: false });
+  record('runner isolation', { sameOriginGuestFixture: true, liveBackendTested: false, artworkBytes });
 }
 
 function option(page, fixture, index, letter) {
@@ -274,7 +312,7 @@ async function answerQuestions(page, fixture, answers, method) {
   }
 }
 
-async function assertResult(page, site, id, expected) {
+async function assertResult(page, site, id, expected, { assertArtwork = true } = {}) {
   const keys = modal(page).locator('[data-result-key]');
   await keys.first().waitFor();
   assert.deepEqual(
@@ -310,7 +348,58 @@ async function assertResult(page, site, id, expected) {
     'the report discloses a concrete limit for this test type');
   assert.doesNotMatch(report, /匹配度|稀有度|超过全国|参与人数|准确率/);
   if (expected.keys.length > 1) assert.match(report, /相同|并列/);
+  if (id === 'spirit-animal' && assertArtwork) await verifyReportArtwork(page, expected.keys);
   await assertLayout(page, 'report');
+}
+
+async function verifyReportArtwork(page, keys) {
+  if (keys.length === 1) {
+    assert.equal(await modal(page).locator('.mq-report-heading [data-quiz-heading]').innerText(), animalNames[keys[0]]);
+  }
+  for (const key of keys) {
+    const scope = keys.length === 1 ? modal(page).locator('.mq-report-heading')
+      : modal(page).locator(`[data-result-key="${key}"]`);
+    const image = scope.locator('.mq-result-art img');
+    await image.waitFor();
+    const found = await image.evaluate(async element => {
+      await element.decode();
+      return { src: new URL(element.currentSrc).pathname, alt: element.alt, width: element.naturalWidth };
+    });
+    assert.equal(found.src, roleArtworkPaths[key]);
+    assert.match(found.alt, new RegExp(animalNames[key]));
+    assert.ok(found.width > 0);
+  }
+}
+
+async function trackCanvasArtwork(page) {
+  await page.evaluate(() => {
+    const context = CanvasRenderingContext2D.prototype;
+    const draw = context.drawImage;
+    window.__candidateCanvasAssets = new WeakMap();
+    context.drawImage = function (image, ...coordinates) {
+      if (image instanceof HTMLImageElement) {
+        const sources = window.__candidateCanvasAssets.get(this.canvas) ?? [];
+        sources.push(new URL(image.currentSrc || image.src).pathname);
+        window.__candidateCanvasAssets.set(this.canvas, sources);
+      }
+      return draw.call(this, image, ...coordinates);
+    };
+  });
+}
+
+async function verifyTieNavigation(page, keys) {
+  const buttons = modal(page).locator('.mq-winner-list [data-action="candidate-report-jump"]');
+  assert.equal(await buttons.count(), keys.length);
+  for (const key of keys) {
+    const heading = modal(page).locator(`[data-result-key="${key}"] [data-result-heading]`);
+    const jump = buttons.and(modal(page).locator(`[data-winner-key="${key}"]`));
+    const label = await jump.innerText();
+    await jump.click();
+    assert.ok(await heading.evaluate(element => element === document.activeElement));
+    assert.equal(await heading.innerText(), label);
+  }
+  await modal(page).locator(`[data-result-key="${keys.at(-1)}"] [data-action="candidate-report-top"]`).click();
+  await assertFocused(modal(page).locator('[data-quiz-heading]'));
 }
 
 async function cardPreview(page, id, variant) {
@@ -321,6 +410,8 @@ async function cardPreview(page, id, variant) {
   return canvas.evaluate(element => ({
     label: element.getAttribute('aria-label'),
     png: element.toDataURL(),
+    assets: window.__candidateCanvasAssets?.get(element) ?? [],
+    artFallback: element.hasAttribute('data-card-art-fallback'),
   }));
 }
 
@@ -333,10 +424,13 @@ async function downloadPreview(page, filename, preview) {
 async function verifyShare(page, site, id, filename, expected, {
   testFailure = false, verifyDefaultDownload = false,
 } = {}) {
+  await trackCanvasArtwork(page);
   await action(page, 'candidate-share').click();
   await action(page, 'candidate-download').waitFor();
   const invitation = await cardPreview(page, id, 'invite');
   assert.match(invitation.label, /MindQuiz 心测/);
+  assert.deepEqual(invitation.assets, [themeArtworkPaths[id]]);
+  assert.equal(invitation.artFallback, false);
   let variant = 'invite';
   if (id === 'spirit-animal') {
     const toggle = action(page, 'candidate-share-toggle');
@@ -356,6 +450,9 @@ async function verifyShare(page, site, id, filename, expected, {
       if (!selectedNames.includes(animalNames[key])) assert.ok(!preview.label.includes(animalNames[key]));
     }
     assert.notEqual(invitation.png, preview.png, 'result opt-in changes the preview bitmap');
+    assert.deepEqual([...preview.assets].sort(), expected.keys.map(key => roleArtworkPaths[key]).sort(),
+      'PNG renderer painted exactly the expected role artwork files');
+    assert.equal(preview.artFallback, false);
     if (variant === 'tie') {
       const caption = await modal(page).locator('.mq-share-preview figcaption').innerText();
       assert.match(caption, /并列故事角色/);
@@ -385,7 +482,7 @@ async function verifyShare(page, site, id, filename, expected, {
   await action(page, 'candidate-share-back').click();
   await action(page, 'candidate-save').waitFor();
   assert.ok(await action(page, 'candidate-share').evaluate(button => button === document.activeElement));
-  return { ...png, variant, invitationHash: createHash('sha256').update(invitation.png).digest('hex') };
+  return { ...png, variant, artwork: preview.assets, invitationHash: createHash('sha256').update(invitation.png).digest('hex') };
 }
 
 async function verifyHistory(page, site, filename) {
@@ -435,6 +532,7 @@ async function exercisePath(page, site, viewport, id, fixture) {
     phone: fixture.tie,
     tablet: fixture.extreme,
     narrow: fixture.ordinary,
+    short: fixture.tie,
   })[viewport.name];
   await page.goto(site.url);
   await visiblePage(page, id);
@@ -479,6 +577,7 @@ async function exercisePath(page, site, viewport, id, fixture) {
   await answerQuestions(page, fixture, expected.answers, desktop ? 'double' : 'touch');
   await assertResult(page, site, id, expected);
   await capture(page, filename + '-report');
+  if (expected.keys.length > 1) await verifyTieNavigation(page, expected.keys);
   const png = await verifyShare(page, site, id, filename, expected, { testFailure: desktop });
   await verifyHistory(page, site, filename);
   return { id, viewport: [viewport.width, viewport.height], winners: expected.keys, independentScore: expected.topScore, png };
@@ -565,15 +664,17 @@ async function checkUnavailableStorage(page, site, id, fixture) {
   return { id, answerWorks: true, saveFailureShown: true };
 }
 
-async function verifyIllustratedFox(page, site) {
+async function verifyIllustratedRole(page, site, key) {
   const id = 'spirit-animal';
-  const expected = { answers: 'AAAADBBBBB', keys: ['fox'], topScore: 10 };
+  const expected = { ...roleFixtures[key], keys: [key] };
   await openIntro(page, site, id);
   await action(page, 'start-test').click();
   await answerQuestions(page, fixtures[id], expected.answers, 'click');
   await assertResult(page, site, id, expected);
-  const png = await verifyShare(page, site, id, id + '-fox-desktop', expected, { verifyDefaultDownload: true });
-  return { id, winner: 'fox', independentScore: 10, downloadedInvite: true, png };
+  const label = id + '-role-' + key;
+  await capture(page, label + '-report');
+  const png = await verifyShare(page, site, id, label, expected, { verifyDefaultDownload: key === 'fox' });
+  return { id, winner: key, independentScore: expected.topScore, downloadedInvite: key === 'fox', png };
 }
 
 async function verifyCardLayouts(page, site) {
@@ -592,7 +693,7 @@ async function verifyCardLayouts(page, site) {
     const winners = Object.keys(names).map(key => ({ key, name: 'private-stand-in', evidence: ['private-evidence'] }));
     const all = candidateCardFields(spirit, { winners }, true);
     if (all.items.length !== 12 || JSON.stringify(all).includes('private-') ||
-        all.items.filter(item => item.imageUrl).length !== 3 || all.items.filter(item => item.symbol).length !== 9) {
+        all.items.filter(item => item.imageUrl).length !== 12 || all.items.filter(item => item.symbol).length !== 12) {
       throw new Error('Role art allowlist or canonical label count changed');
     }
     const paint = [];
@@ -619,12 +720,82 @@ async function verifyCardLayouts(page, site) {
         throw new Error('Text operations exceed the export bitmap');
       }
       if (!paint.some(line => line.text.length > 12)) throw new Error('Long-title wrapping did not exercise text measurement');
-      return { symbolicRoles: 9, illustratedRoles: 3, tieBitmapHeight: manyRoles.height,
+      return { availableFallbacks: 12, illustratedRoles: 12, tieBitmapHeight: manyRoles.height,
         longTitleBitmapHeight: longInvite.height, checkedTextOperations: paint.length };
     } finally {
       CanvasRenderingContext2D.prototype.fillText = original;
     }
   }, animalNames);
+}
+
+async function verifyShortScreenBrand(page, site) {
+  await page.goto(site.url);
+  const chineseName = page.locator('nav .mq-brand-zh');
+  await chineseName.waitFor();
+  const box = await chineseName.boundingBox();
+  assert.ok(box.x >= 0 && box.x + box.width <= 320 && box.y >= 0 && box.y + box.height <= 600);
+  assert.equal(await chineseName.innerText(), '心测');
+  const { mark, liveIcon, iconMark, moduleMark } = await page.evaluate(async favicon => {
+    const { candidateBrand } = await import('/js/productBrand.js');
+    const svg = new DOMParser().parseFromString(await (await fetch(favicon)).text(), 'image/svg+xml');
+    return {
+      mark: document.querySelector('nav .mq-brand-sign path').getAttribute('d'),
+      liveIcon: new URL(document.querySelector('link[rel="icon"]').href).pathname,
+      iconMark: svg.querySelector('path').getAttribute('d'),
+      moduleMark: candidateBrand.path,
+    };
+  }, candidateFavicon);
+  assert.equal(liveIcon, candidateFavicon);
+  assert.equal(mark, moduleMark);
+  assert.equal(iconMark, moduleMark);
+  return { viewport: [320, 600], chineseName: '心测', sharedGeometry: true };
+}
+
+async function verifyRoleArtworkFailure(browser, site) {
+  const context = await browser.newContext({ viewport: { width: 320, height: 600 }, hasTouch: true, isMobile: true });
+  try {
+    const page = await context.newPage();
+    const key = 'wolf';
+    const id = 'spirit-animal';
+    const expected = { ...roleFixtures[key], keys: [key] };
+    const url = site.origin + roleArtworkPaths[key];
+    let unavailable = true;
+    let failedArtworkRequests = 0;
+    const runtimeErrors = [];
+    page.on('pageerror', error => runtimeErrors.push(error.message));
+    await page.route(url, async route => {
+      if (!unavailable) return route.continue();
+      failedArtworkRequests++;
+      return route.fulfill({ status: 503, contentType: 'text/plain', body: 'intentional QA role artwork fixture' });
+    });
+    await openIntro(page, site, id);
+    await action(page, 'start-test').click();
+    await answerQuestions(page, fixtures[id], expected.answers, 'touch');
+    await assertResult(page, site, id, expected, { assertArtwork: false });
+    await modal(page).locator('[data-art-unavailable]').first().waitFor({ state: 'attached' });
+    assert.equal(await modal(page).locator('.mq-result-art img').count(), 0);
+    assert.match(await modal(page).locator('.mq-report-heading').innerText(), /狼/);
+    await capture(page, 'spirit-animal-wolf-failed-art-report');
+    await trackCanvasArtwork(page);
+    await action(page, 'candidate-share').click();
+    const invite = await cardPreview(page, id, 'invite');
+    assert.deepEqual(invite.assets, [themeArtworkPaths[id]]);
+    assert.ok(!invite.label.includes('狼'));
+    await action(page, 'candidate-share-toggle').check();
+    const fallback = await cardPreview(page, id, 'role');
+    assert.equal(fallback.artFallback, true);
+    assert.match(fallback.label, /狼的插画暂不可用，使用同名符号/);
+    assert.deepEqual(fallback.assets, []);
+    await capture(page, 'spirit-animal-wolf-failed-art-share');
+    // A recovered connection must not change what the user already chose to download.
+    unavailable = false;
+    const png = await downloadPreview(page, 'spirit-animal-wolf-failed-art-card', fallback);
+    assert.ok(failedArtworkRequests >= 2, 'the report and opted-in preview both encountered the missing role');
+    assert.deepEqual(runtimeErrors, [], 'failed role artwork avoids uncaught JS errors');
+    return { id, key, failedArtworkRequests, reusedPreviewAfterRecovery: true, png };
+  } finally {
+    await context.close();
+  }
 }
 
 async function verifyCoverFailure(browser, site) {
@@ -682,6 +853,8 @@ try {
     return { unmarkedQueryRejected: true };
   });
   record('candidate marker guard', queryGuard);
+  record('short-screen brand and favicon', await observePage(browser, site, viewports.at(-1),
+    page => verifyShortScreenBrand(page, site)));
   const invitationHashes = new Set();
   for (const id of testIds) {
     const hashesForTest = new Set();
@@ -705,10 +878,14 @@ try {
   }
   assert.equal(invitationHashes.size, testIds.length, 'each test uses visually distinct invitation output');
   record('default invitation privacy', { tests: testIds.length, goal: 'same pixels across distinct results, different pixels across themes' });
-  record('illustrated fox and default animal PNG', await observePage(browser, site, viewports[0],
-    page => verifyIllustratedFox(page, site)));
+  const existingRoles = new Set(['lion', 'owl', 'bear']);
+  for (const key of Object.keys(roleFixtures).filter(key => !existingRoles.has(key))) {
+    record('illustrated role report and PNG', await observePage(browser, site, viewports[0],
+      page => verifyIllustratedRole(page, site, key)));
+  }
   record('card privacy and export typography stress', await observePage(browser, site, viewports[3],
     page => verifyCardLayouts(page, site)));
+  record('missing role portrait scope and PNG', await verifyRoleArtworkFailure(browser, site));
   record('cover asset HTTP failure', await verifyCoverFailure(browser, site));
 } finally {
   await browser?.close();

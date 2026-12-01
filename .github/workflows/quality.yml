@@ -90,6 +90,8 @@ jobs:
           node --experimental-default-type=module tests/ci/admin-browser.mjs
       - name: Test the isolated three-sample product candidate
         run: MQ_CANDIDATE_PHASE=3 node --experimental-default-type=module tests/ci/product-browser.mjs
+      - name: Test candidate catalog layouts with isolated fixtures
+        run: node --experimental-default-type=module tests/ci/product-catalog-browser.mjs
       - name: Install locked server dependencies for account browser checks
         working-directory: server
         run: npm ci --no-audit --no-fund

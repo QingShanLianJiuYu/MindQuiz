@@ -1,5 +1,6 @@
 /** The preview and export use the same private-by-default card model and renderer. */
 import { candidateCharacterArt, candidateTopic } from './productArt.js';
+import { candidateBrand } from './productBrand.js';
 
 const themes = {
   'spirit-animal': {
@@ -16,13 +17,10 @@ const themes = {
   },
 };
 
-const illustratedRoles = {
-  lion: { accent: '#873c29', tone: '#f2e1d6' },
-  fox: { accent: '#88482d', tone: '#f7e5d2' },
-  owl: { accent: '#3a4f64', tone: '#e0e8e8' },
-};
-
-const symbolicRoles = {
+const roleMarks = {
+  lion: { symbol: 'M50 8l9 9 13-2 3 12 12 6-4 13 6 12-10 9-2 13-13 3-10 10-11-8-13-1-3-13-11-8 5-13-4-13 12-6 3-13 13 2zM37 47h3m20 0h3m-22 14q9 9 18 0', accent: '#873c29', tone: '#f2e1d6' },
+  fox: { symbol: 'M14 23l28 13h16l28-13-8 34-28 22-28-22-8-34zM34 51l7 5m25-5-7 5M46 67l4 4 4-4', accent: '#88482d', tone: '#f7e5d2' },
+  owl: { symbol: 'M20 33l11-8 19 5 19-5 11 8v25q-5 23-30 23T20 58zm11 12a9 9 0 1018 0 9 9 0 10-18 0zm20 0a9 9 0 1018 0 9 9 0 10-18 0zm-7 14l6 7 6-7', accent: '#3a4f64', tone: '#e0e8e8' },
   wolf: { symbol: 'M12 74L36 31l18 21 14-18 20 40H12Z', accent: '#455263', tone: '#e5e8e9' },
   eagle: { symbol: 'M10 34c16 0 30 11 40 26 10-15 24-26 40-26M18 66l17-4 15 11 15-11 17 4', accent: '#655336', tone: '#efead9' },
   bear: { symbol: 'M27 30a14 14 0 1128-2m-10 0a14 14 0 1128 2M21 57a29 26 0 1058 0 29 26 0 10-58 0zM42 65q8 7 16 0', accent: '#684f3c', tone: '#eee3d5' },
@@ -35,10 +33,9 @@ const symbolicRoles = {
 };
 
 function roleArtwork(key) {
-  if (Object.hasOwn(illustratedRoles, key)) {
-    return { imageUrl: candidateCharacterArt(key), ...illustratedRoles[key] };
-  }
-  return Object.hasOwn(symbolicRoles, key) ? symbolicRoles[key] : null;
+  return Object.hasOwn(roleMarks, key)
+    ? { imageUrl: candidateCharacterArt(key), ...roleMarks[key] }
+    : null;
 }
 
 export function candidatePublicUrl(testId) {
@@ -62,7 +59,7 @@ export function candidateCardFields(test, report, includeResult = false) {
   return {
     theme: theme.name,
     variant,
-    label: `MindQuiz 心测 · ${topic.label}`,
+    label: `${candidateBrand.name} ${candidateBrand.zhName} · ${topic.label}`,
     title: variant === 'tie' ? '并列故事角色' : items[0]?.name ?? test.name,
     footer: items.length ? test.name : theme.invitation,
     accent: theme.accent,
@@ -75,9 +72,8 @@ export function candidateCardFields(test, report, includeResult = false) {
 const width = 960;
 const inset = 58;
 const textWidth = width - 2 * inset;
-const paper = '#f7f2e8';
+const { ink, paper } = candidateBrand;
 const surface = '#fffdf7';
-const ink = '#1b2934';
 const secondary = '#575a53';
 const fontFamily = '"Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
 
@@ -154,16 +150,16 @@ function drawLines(ctx, lines, x, y, lineHeight) {
 }
 
 function drawBrand(ctx, fields) {
-  rectangle(ctx, inset, 52, 40, 37, 7, fields.accent);
-  ctx.beginPath();
-  ctx.moveTo(inset + 9, 79);
-  ctx.lineTo(inset + 31, 61);
-  ctx.strokeStyle = surface;
-  ctx.lineWidth = 3;
-  ctx.stroke();
+  const factor = 44 / candidateBrand.size;
+  ctx.save();
+  ctx.translate(inset - 4, 46);
+  ctx.scale(factor, factor);
+  ctx.fillStyle = ink;
+  ctx.fill(new Path2D(candidateBrand.path));
+  ctx.restore();
   ctx.font = font(750, 32);
   ctx.fillStyle = ink;
-  ctx.fillText('MindQuiz 心测', inset + 54, 50);
+  ctx.fillText(`${candidateBrand.name} ${candidateBrand.zhName}`, inset + 54, 50);
   ctx.font = font(650, 26);
   ctx.fillStyle = fields.accent;
   const category = fields.label.split(' · ')[1];
@@ -183,7 +179,8 @@ function drawTiles(ctx, fields, images, top) {
     const x = inset + (tileWidth + gap) * (index % columnCount);
     const y = top + 220 * Math.floor(index / columnCount);
     rectangle(ctx, x, y, tileWidth, 202, 16, surface);
-    if (item.imageUrl) drawImage(ctx, images.get(item.imageUrl), x + 8, y + 8, tileWidth - 16, 141);
+    const image = images.get(item.imageUrl);
+    if (image) drawImage(ctx, image, x + 8, y + 8, tileWidth - 16, 141);
     else drawSymbol(ctx, item, x + 8, y + 8, tileWidth - 16, 141);
     ctx.font = font(650, 30);
     ctx.fillStyle = ink;
@@ -195,9 +192,12 @@ function drawTiles(ctx, fields, images, top) {
 
 /** Produces the exact same card bitmap used for the downloadable PNG. */
 export async function renderCandidateCardPreview(fields) {
-  const urls = [fields.imageUrl, ...fields.items.map(item => item.imageUrl)].filter(Boolean);
   await document.fonts.ready;
-  const images = new Map(await Promise.all([...new Set(urls)].map(async url => [url, await loadArtwork(url)])));
+  const cover = fields.imageUrl ? await loadArtwork(fields.imageUrl) : null;
+  const images = new Map(await Promise.all(fields.items.filter(item => item.imageUrl).map(async ({ imageUrl }) =>
+    [imageUrl, await loadArtwork(imageUrl).catch(() => null)]
+  )));
+  const unavailable = fields.items.filter(item => !images.get(item.imageUrl));
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('无法开始生成图片');
@@ -217,8 +217,11 @@ export async function renderCandidateCardPreview(fields) {
   canvas.height = footerTop + 48 * footerLines.length + 70;
   canvas.dataset.cardTheme = fields.theme;
   canvas.dataset.cardVariant = fields.variant;
+  if (unavailable.length) canvas.dataset.cardArtFallback = '';
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', [fields.label, fields.title, ...fields.items.map(item => item.name).filter(name => name !== fields.title), fields.footer].join('，'));
+  const label = [fields.label, fields.title, ...fields.items.map(item => item.name).filter(name => name !== fields.title), fields.footer];
+  if (unavailable.length) label.push(`${unavailable.map(item => item.name).join('、')}的插画暂不可用，使用同名符号`);
+  canvas.setAttribute('aria-label', label.join('，'));
 
   ctx.fillStyle = paper;
   ctx.fillRect(0, 0, width, canvas.height);
@@ -231,8 +234,8 @@ export async function renderCandidateCardPreview(fields) {
     drawTiles(ctx, fields, images, artTop);
   } else {
     const item = fields.items[0];
-    const imageUrl = item?.imageUrl ?? fields.imageUrl;
-    if (imageUrl) drawImage(ctx, images.get(imageUrl), inset, artTop, textWidth, artHeight);
+    const image = item ? images.get(item.imageUrl) : cover;
+    if (image) drawImage(ctx, image, inset, artTop, textWidth, artHeight);
     else drawSymbol(ctx, item, inset, artTop, textWidth, artHeight);
   }
   ctx.fillStyle = fields.accent;
@@ -244,11 +247,13 @@ export async function renderCandidateCardPreview(fields) {
 }
 
 /** Returns whether a PNG download was requested in the still-active view. */
-export async function downloadCandidateCard(test, report, { includeResult = false, shouldDownload = () => true } = {}) {
+export async function downloadCandidateCard(test, report, {
+  includeResult = false, previewCanvas = null, shouldDownload = () => true,
+} = {}) {
   let url;
   let link;
   try {
-    const canvas = await renderCandidateCardPreview(candidateCardFields(test, report, includeResult));
+    const canvas = previewCanvas ?? await renderCandidateCardPreview(candidateCardFields(test, report, includeResult));
     const png = await new Promise((resolve, reject) => {
       canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('无法生成图片')), 'image/png');
     });

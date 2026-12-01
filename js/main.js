@@ -715,6 +715,23 @@ async function handleCandidateCompleteAction(action, target) {
   const attempt = currentAttempt;
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'complete' || !attempt.report) return;
   switch (action) {
+    case 'candidate-report-jump': {
+      if (attempt.screen !== 'report') return;
+      const entries = modalContent.querySelectorAll('[data-result-key]');
+      const entry = Array.from(entries).find(item => item.dataset.resultKey === target.dataset.winnerKey);
+      const heading = entry?.querySelector('[data-result-heading]');
+      if (heading) {
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'start' });
+      }
+      break;
+    }
+    case 'candidate-report-top':
+      if (attempt.screen === 'report') {
+        focusModalHeading();
+        modalContent.scrollTop = 0;
+      }
+      break;
     case 'candidate-save':
       if (!attempt.saved) {
         attempt.saved = product.storage.saveCandidateReport(attempt.test, attempt.report);
@@ -760,11 +777,13 @@ async function handleCandidateCompleteAction(action, target) {
       if (attempt.downloading) return;
       attempt.downloading = true;
       const includeResult = attempt.includeResult;
+      const previewCanvas = modalContent.querySelector('.mq-share-preview canvas');
       const stillSharing = () => isCurrentAttempt(attempt) && attempt.screen === 'share';
       renderCurrentCandidateShare(attempt, { isDownloading: true });
       const pendingView = modalContent.firstElementChild;
       const downloaded = await product.share.downloadCandidateCard(attempt.test, attempt.report, {
         includeResult,
+        previewCanvas,
         shouldDownload: () => stillSharing() && modalContent.firstElementChild === pendingView,
       });
       attempt.downloading = false;

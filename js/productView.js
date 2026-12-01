@@ -1,15 +1,12 @@
 /** UI rendering for the isolated MindQuiz candidate. The app owns actions and state. */
 import { candidateCharacterArt, candidateTopic } from './productArt.js';
+import { candidateWordmark, installCandidateBrand } from './productBrand.js';
 import { candidateCardFields, candidatePublicUrl, renderCandidateCardPreview } from './productShare.js';
 const styleSheet = new URL('../css/product-candidate.css', import.meta.url).href;
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
 function text(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => entities[c]);
-}
-
-function wordmark() {
-  return '<span class="mq-mark" aria-hidden="true"></span><strong>MindQuiz</strong><span>心测</span>';
 }
 
 function cover(url, className, alt = '') {
@@ -49,6 +46,7 @@ export function activateCandidateView() {
   styles.href = styleSheet;
   document.head.append(styles);
   document.body.classList.add('mq-product');
+  installCandidateBrand(document);
   const skip = document.createElement('a');
   skip.className = 'mq-skip-link';
   skip.href = '#tests-section';
@@ -57,7 +55,7 @@ export function activateCandidateView() {
   tests.tabIndex = -1;
 
   nav.innerHTML = `<div class="mq-shell mq-sitebar">
-    <a class="mq-brand" href="#candidate-home" aria-label="MindQuiz 心测首页">${wordmark()}</a>
+    <a class="mq-brand" href="#candidate-home" aria-label="MindQuiz 心测首页">${candidateWordmark()}</a>
     <div class="mq-site-nav"><a href="#tests-section">探索测试</a><a href="#history-section">本机历史</a><a href="#candidate-privacy">方法与隐私</a></div>
   </div>`;
   banner.id = 'candidate-home';
@@ -85,9 +83,13 @@ export function activateCandidateView() {
 
 export function renderCandidateCatalog(tests, container) {
   container.className = 'mq-directory';
+  if (!tests.length) {
+    container.innerHTML = '<p class="mq-directory-empty" role="status">暂无可用测试，请稍后再来。</p>';
+    return;
+  }
   container.innerHTML = tests.map(test => {
     const topic = candidateTopic(test.id);
-    return `<button type="button" class="test-card mq-test" data-action="open-intro" data-topic="${text(test.id)}" data-test-id="${text(test.id)}">
+    return `<button type="button" class="test-card mq-test${topic ? '' : ' mq-test-no-cover'}" data-action="open-intro" data-topic="${text(test.id)}" data-test-id="${text(test.id)}">
       ${topic ? `<span class="mq-card-art" aria-hidden="true">${cover(topic.cover, 'mq-cover')}</span>` : ''}
       <span class="mq-test-text"><span class="mq-category">${text(test.claimStatus)}</span><strong>${text(test.name)}</strong><span>${text(test.summary)}</span></span>
       <span class="mq-metadata">${test.questions.length} 题 · 约 ${text(test.duration)} 分钟</span>
@@ -99,7 +101,7 @@ export function renderCandidateCatalog(tests, container) {
 
 function stageBar(action = 'close-modal', label = '返回测试目录') {
   return `<div class="mq-stage-bar"><div class="mq-shell mq-sitebar">
-    <span class="mq-brand">${wordmark()}</span>
+    <span class="mq-brand">${candidateWordmark()}</span>
     <button class="mq-link" type="button" data-action="${action}">${label}</button>
   </div></div>`;
 }
@@ -204,16 +206,20 @@ function reportEvidence(questions, evidence) {
   </li>`).join('')}</ul>`;
 }
 
+function reportArtwork(winner) {
+  const art = candidateCharacterArt(winner.key);
+  return art ? `<figure class="mq-result-art">${cover(art, 'mq-cover', `${winner.name}的原创角色插画`)}</figure>` : '';
+}
+
 function reportEntry(test, winner, format, tied) {
-  const art = test.reportKind === 'character' ? candidateCharacterArt(winner.key) : null;
   const roleCaption = test.reportKind === 'character' && winner.headline !== winner.name ? winner.headline : '';
   return `<article class="mq-result-entry" data-result-key="${text(winner.key)}">
     <div class="mq-result-entry-head">
-      <h3>${text(tied ? winner.name : format.heading)}</h3>
+      <h3 data-result-heading tabindex="-1">${text(tied ? winner.name : format.heading)}</h3>
       ${roleCaption ? `<p class="mq-result-headline">${text(roleCaption)}</p>` : ''}
       ${tied && winner.rationale ? `<p class="mq-result-rationale">${text(winner.rationale)}</p>` : ''}
     </div>
-    ${art ? `<figure class="mq-result-art">${cover(art, 'mq-cover', `${winner.name}的原创角色插画`)}</figure>` : ''}
+    ${tied && test.reportKind === 'character' ? reportArtwork(winner) : ''}
     ${format.sections.map(([key, heading]) => {
       if (key === 'evidence' && !winner.evidence.length) return '';
       const content = key === 'evidence' ? reportEvidence(test.questions, winner.evidence) : `<p>${text(winner[key])}</p>`;
@@ -221,6 +227,7 @@ function reportEntry(test, winner, format, tied) {
         <h4>${heading}</h4>${content}
       </section>`;
     }).join('')}
+    ${tied ? '<div class="mq-result-return"><button class="mq-link" type="button" data-action="candidate-report-top">返回并列结果</button></div>' : ''}
   </article>`;
 }
 
@@ -228,15 +235,19 @@ export function renderCandidateResult(test, report, container, { saved = false, 
   const { winners } = report;
   const tied = winners.length > 1;
   const format = reportFormats[test.reportKind];
+  const heroArt = !tied && test.reportKind === 'character' ? reportArtwork(winners[0]) : '';
   const related = relatedTests.filter(item => item.id !== test.id);
   useTopic(container, test.id);
   container.innerHTML = `${stageBar()}
   <div class="mq-shell mq-stage">
-    <header class="mq-report-heading">
-      <p class="mq-category">${text(test.claimStatus)}结果</p>
-      <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${tied ? '并列结果' : text(winners[0].name)}</h2>
-      ${tied ? `<ul class="mq-winner-list" aria-label="本次并列结果">${winners.map(winner => `<li>${text(winner.name)}</li>`).join('')}</ul>` : ''}
-      <p class="mq-lead">${text(tied ? '这些结果在本次选择中的分数相同，都可以阅读。' : (winners[0].rationale || format.summary))}</p>
+    <header class="mq-report-heading${heroArt ? ' mq-report-with-art' : ''}">
+      <div>
+        <p class="mq-category">${text(test.claimStatus)}结果</p>
+        <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${tied ? '并列结果' : text(winners[0].name)}</h2>
+        <p class="mq-lead">${text(tied ? '这些结果在本次选择中的分数相同。可选择一个结果查看依据。' : (winners[0].rationale || format.summary))}</p>
+        ${tied ? `<ul class="mq-winner-list" aria-label="本次并列结果">${winners.map(winner => `<li><button type="button" data-action="candidate-report-jump" data-winner-key="${text(winner.key)}">${text(winner.name)}</button></li>`).join('')}</ul>` : ''}
+      </div>
+      ${heroArt}
     </header>
     <div class="mq-report-grid">
       <div class="mq-report-entries">${winners.map(winner => reportEntry(test, winner, format, tied)).join('')}
@@ -315,7 +326,11 @@ export function renderCandidateShare(test, report, container, {
   </div>`;
   const preview = container.querySelector('.mq-share-art');
   renderCandidateCardPreview(fields).then(canvas => {
-    if (preview.isConnected) preview.replaceChildren(canvas);
+    if (!preview.isConnected) return;
+    preview.replaceChildren(canvas);
+    if (canvas.hasAttribute('data-card-art-fallback')) {
+      preview.insertAdjacentHTML('beforeend', '<p class="mq-save-hint" role="status">部分插画未能加载。卡片保留角色名称和对应图符。</p>');
+    }
   }).catch(() => {
     if (preview.isConnected) preview.firstElementChild.textContent = '图片预览暂时不可用。你可以重试下载或复制测试链接。';
   });

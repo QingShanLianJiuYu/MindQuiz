@@ -30,15 +30,26 @@ const publicFiles = new Set([
   '/favicon.svg',
   '/css/style.css',
   '/css/product-candidate.css',
+  '/css/product-brand.css',
+  '/assets/p02-r03/brand-favicon.svg',
   '/assets/p02-r02/woodland.webp',
   '/assets/p02-r02/conversation.webp',
   '/assets/p02-r02/everyday.webp',
   '/assets/p02-r02/lion.webp',
   '/assets/p02-r02/fox.webp',
   '/assets/p02-r02/owl.webp',
+  '/assets/p02-r03/wolf.webp',
+  '/assets/p02-r03/eagle.webp',
+  '/assets/p02-r03/bear.webp',
+  '/assets/p02-r03/dolphin.webp',
+  '/assets/p02-r03/deer.webp',
+  '/assets/p02-r03/leopard.webp',
+  '/assets/p02-r03/butterfly.webp',
+  '/assets/p02-r03/turtle.webp',
+  '/assets/p02-r03/snake.webp',
   ...[
     'api', 'auth', 'authModal', 'components', 'confetti', 'data', 'history',
-    'main', 'payChannel', 'paywall', 'productArt', 'productContent', 'productShare', 'productStorage', 'productView',
+    'main', 'payChannel', 'paywall', 'productArt', 'productBrand', 'productContent', 'productShare', 'productStorage', 'productView',
     'share', 'tests', 'userCenter', 'whimsy',
   ].map(module => `/js/${module}.js`),
 ]);
@@ -57,7 +68,8 @@ function candidateDocument(index) {
   return index
     .replace(localApiScript, '')
     .replace(legacyCdn, '')
-    .replace(/((?:src|href)=["'])(js\/|css\/|favicon\.svg["'])/g, '$1/$2')
+    .replace(/((?:src|href)=["'])(js\/|css\/)/g, '$1/$2')
+    .replace('href="favicon.svg"', 'href="/assets/p02-r03/brand-favicon.svg"')
     .replace(paidOriginLinks, '')
     .replace('<head>', `<head>\n  ${marker}\n  <meta name="api-base" content="/">`);
 }

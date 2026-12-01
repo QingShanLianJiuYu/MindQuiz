@@ -1,0 +1,37 @@
+/* Brand lockup for the isolated candidate navigation and stage bars. */
+.mq-product .mq-brand {
+  gap: 7px;
+  flex: none;
+  color: var(--mq-ink);
+}
+
+.mq-product a.mq-brand { min-height: 44px; }
+
+.mq-product .mq-brand-sign {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.mq-product .mq-brand > strong.mq-brand-en {
+  font-weight: 780;
+  letter-spacing: -.035em;
+}
+
+.mq-product .mq-brand > .mq-brand-zh {
+  color: inherit;
+  font-size: .81rem;
+  font-weight: 630;
+  letter-spacing: .035em;
+}
+
+@media (max-width: 550px) {
+  .mq-product .mq-brand { gap: 5px; }
+  .mq-product .mq-brand-sign { width: 25px; height: 25px; }
+  .mq-product .mq-brand > .mq-brand-zh { font-size: .76rem; }
+}
+
+@media (max-width: 365px) {
+  .mq-product > nav .mq-sitebar { flex-wrap: wrap; row-gap: 0; padding-block: 3px; }
+  .mq-product > nav .mq-site-nav { justify-content: flex-start; }
+}
