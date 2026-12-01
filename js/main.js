@@ -1359,10 +1359,9 @@ function initKeyboardShortcuts() {
     if (event.key === 'Tab' && (!dialog || dialog.classList.contains('confirm-dialog'))) {
       const scope = dialog ?? modalContent;
       const controls = 'button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled)';
-      const hasResearchDetails = scope.hasAttribute('data-logic-research') ||
-        (scope.hasAttribute('data-scale-research') && product?.research?.path === careerResearchPath);
+      const hasResearchDetails = scope.hasAttribute('data-logic-research') || scope.hasAttribute('data-scale-research');
       const focusable = [...scope.querySelectorAll(hasResearchDetails ? controls + ',details > summary' : controls)]
-        .filter(element => element.getClientRects().length);
+        .filter(element => element.getClientRects().length && !element.closest('details:not([open]) > :not(summary)'));
       const first = focusable[0];
       const last = focusable.at(-1);
       if (first && (event.shiftKey

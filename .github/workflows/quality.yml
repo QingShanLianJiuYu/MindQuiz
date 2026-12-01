@@ -145,3 +145,5 @@ jobs:
         run: node --experimental-default-type=module tests/ci/product-decision-checklist-browser.mjs
       - name: Test standalone research loading and recovery
         run: node --experimental-default-type=module tests/ci/product-standalone-bootstrap-browser.mjs
+      - name: Test keyboard focus in research source details
+        run: node --experimental-default-type=module tests/ci/product-research-focus-browser.mjs

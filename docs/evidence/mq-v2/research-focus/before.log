@@ -1,0 +1,19 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: expected focus on 返回测试目录
+
+false !== true
+
+    at expectFocus (file:///workspace/MindQuiz/tests/ci/product-research-focus-browser.mjs:13:10)
+    at async file:///workspace/MindQuiz/tests/ci/product-research-focus-browser.mjs:44:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5
