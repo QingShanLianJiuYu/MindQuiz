@@ -1,6 +1,6 @@
 # MindQuiz 持续研发状态
 
-更新于 2026-12-02（上海时区）。P05 共享路由、账户隔离和本机历史已完成精确全量。正在修订分享异步动作。
+更新于 2026-12-02（上海时区）。P05 本机历史已完成精确全量。分享异步修订与台账标签已通过定向，组合版本正在跑精确全量。
 
 ## 当前检查点
 
@@ -21,7 +21,8 @@
 - 定向 `659f25d` 使未启动账户的研究页在四种同步信号后保持零 API，保留已启动账户的恢复。候选路由共用试验以此为前置。 [独立前后验收](evidence/mq-v2/auth-isolation/README.md)
 - `0ee77fa` 的 22 个进程均退出 0。35 文件独立制品通过 HTTP、实际答题和焦点，未选的旧资源在物理范围之外。旧默认仍为 19 文件。 [路由复验](evidence/mq-v2/candidate-route/README.md) · [全量](evidence/mq-v2/candidate-route/final/final-regression.json)
 - `1b55a5d` 是最近完整受测功能，22 个进程均退出 0。主动保存、结果重开、清除、存储拒绝和研究作用域已另外定向通过。36 文件独立制品通过 70 条 HTTP 和十条完整旅程。 [本机历史](evidence/mq-v2/candidate-history/README.md) · [全量](evidence/mq-v2/candidate-history/final/final-regression.json)
-- 同一 `1b55a5d` 的新异步测试另外发现分享重开和复制与下载并发问题，正在验证修订。 [独立复现](evidence/mq-v2/share-visit/README.md)
+- `a1cfb5e` 共享分享动作并修复重开及并发时序。Chromium 与 WebKit 独立 16 条通过，37 文件本地制品通过 70 条 HTTP 和十次完整旅程。永久 Chromium 回归已加，精确全量运行中。 [独立复现与修订](evidence/mq-v2/share-visit/README.md)
+- `7858a43` 修正管理端台账标签。实际合成登录、时间窗口、八个 API 聚合值及统计权限通过。 [实际运营口径](evidence/mq-v2/ops-metrics/README.md)
 
 ## 风险、审批和下一项
 

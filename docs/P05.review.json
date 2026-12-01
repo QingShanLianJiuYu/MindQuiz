@@ -93,5 +93,23 @@
       "docs/evidence/mq-v2/candidate-history/results/integrated-history.jsonl",
       "docs/evidence/mq-v2/candidate-history/results/integrated-research.jsonl"
     ]
+  },
+  "share_followup": {
+    "code": "a1cfb5e9bdbf57d76a2b970a3620ad06a733a582",
+    "description": "守卫与独立候选共用分享，隔离跨预览和同页异步回调",
+    "local_candidate_files": 37,
+    "static_javascript_files": 15,
+    "independent_chromium_webkit": 16,
+    "guarded_and_isolated_checks": 14,
+    "local_http": 70,
+    "local_browser_journeys": 10,
+    "inherited_full": "running",
+    "evidence": [
+      "docs/evidence/mq-v2/share-visit/README.md",
+      "docs/evidence/mq-v2/share-visit/baseline.json",
+      "docs/evidence/mq-v2/share-visit/fixed/overlap-corrected.jsonl",
+      "docs/evidence/mq-v2/share-visit/fixed/permanent-browser.jsonl",
+      "docs/evidence/mq-v2/share-visit/isolated/summary.json"
+    ]
   }
 }

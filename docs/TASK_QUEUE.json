@@ -1555,21 +1555,28 @@
       "acceptance": [
         "旧复制在重开分享后不变更提示和焦点",
         "旧角色 PNG 不导出且不阻挡重开的默认邀请",
-        "真实 PNG 输出、复制限制及失败重试兼容"
+        "真实 PNG 输出、复制限制及失败重试兼容",
+        "同一次预览里的复制和下载均有真实独立反馈，下载不会抢走复制焦点"
       ],
       "files": [
         "js/main.js",
-        "js/productView.js"
+        "js/productShareActions.js",
+        "js/productView.js",
+        "scripts/serve-product-candidate.mjs",
+        "tests/ci/product-browser.mjs"
       ],
-      "tested_code": "1b55a5dbbd2480826417d80f39887b079dbd6c01",
+      "tested_code": "a1cfb5e9bdbf57d76a2b970a3620ad06a733a582",
       "evidence": [
         "docs/evidence/mq-v2/share-visit/README.md",
-        "docs/evidence/mq-v2/share-visit/baseline.json"
+        "docs/evidence/mq-v2/share-visit/baseline.json",
+        "docs/evidence/mq-v2/share-visit/fixed/overlap-corrected.jsonl",
+        "docs/evidence/mq-v2/share-visit/fixed/permanent-browser.jsonl",
+        "docs/evidence/mq-v2/share-visit/isolated/summary.json"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "Chromium 与 WebKit 已证实三个失败场景，修订并独立复跑。"
+      "next": "Chromium 与 WebKit 独立 16 条、两运行环境各七条及追加 Chromium 用例通过。精确 22 个进程运行中。"
     },
     {
       "id": "MQD-053",
@@ -1599,6 +1606,35 @@
       "blocker": null,
       "unblock_when": null,
       "next": "旧题项和权重保留。MQ-027 有意版本变更与真实参与者观察仍待签收。"
+    },
+    {
+      "id": "MQD-054",
+      "stage": "P04-R05",
+      "title": "修正管理端台账名称与服务器日说明",
+      "user_value": "运营查看扣积分行和订单时明确当前口径",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-011"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "实际合成积分和审批核对两个当前字段的口径",
+        "真正管理端显示精确标签及服务器本地零点",
+        "八个聚合值、权限、去重原样复验",
+        "新增说明可在窄屏读取且文本颜色满足对比"
+      ],
+      "files": [
+        "js/admin.js"
+      ],
+      "tested_code": "e8964f72582ab596fac1dc8e3e3b567d1cf400fc",
+      "evidence": [
+        "docs/evidence/mq-v2/ops-metrics/README.md",
+        "docs/evidence/mq-v2/ops-metrics/integrated.jsonl"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "初步标签精确归档、同值及权限通过。提高新增说明对比后进行独立窄屏及非 UTC 时间复验。"
     }
   ]
 }

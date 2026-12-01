@@ -1,0 +1,110 @@
+{
+  "baseline": "1b55a5dbbd2480826417d80f39887b079dbd6c01",
+  "target": "/workspace/work/p05-share-independent/final-source",
+  "expected": "corrected",
+  "sourceHashes": {
+    "main.js": "a199fabe808f14ac22279cd22bb23e0d655ce8aae7183685ae6000ac168b6f3c",
+    "productShare.js": "af63b2e2e662f8ceefb283ce7c2ff3ddf7ded8a7e8ea6ccfe58da1073e052992",
+    "productView.js": "b5841b5d9267dd49f9c6c298efd14120477504de3daacf185ecca0384cfa3154",
+    "productShareActions.js": "146d522e0eff263d2f650327ff865c871b219eeaa628a41e3d63bffbdfa312d5"
+  },
+  "scenarios": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.79",
+      "name": "png begins; clipboard completes first",
+      "startedFirst": "png",
+      "completedFirst": "clipboard",
+      "authenticEncodedBytes": 1095235,
+      "copyNoticeWhilePngPending": true,
+      "downloadStillDisabled": true,
+      "finalCopyNotice": true,
+      "finalPngNotice": true,
+      "downloadCount": 1
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.79",
+      "name": "png begins; png completes first",
+      "startedFirst": "png",
+      "completedFirst": "png",
+      "authenticEncodedBytes": 1095235,
+      "finalCopyNotice": true,
+      "finalPngNotice": true,
+      "downloadCount": 1
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.79",
+      "name": "clipboard begins; clipboard completes first",
+      "startedFirst": "clipboard",
+      "completedFirst": "clipboard",
+      "authenticEncodedBytes": 1095235,
+      "copyNoticeWhilePngPending": true,
+      "downloadStillDisabled": true,
+      "finalCopyNotice": true,
+      "finalPngNotice": true,
+      "downloadCount": 1
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.79",
+      "name": "clipboard begins; png completes first",
+      "startedFirst": "clipboard",
+      "completedFirst": "png",
+      "authenticEncodedBytes": 1095235,
+      "finalCopyNotice": true,
+      "finalPngNotice": true,
+      "downloadCount": 1
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "name": "png begins; clipboard completes first",
+      "startedFirst": "png",
+      "completedFirst": "clipboard",
+      "authenticEncodedBytes": 918785,
+      "copyNoticeWhilePngPending": true,
+      "downloadStillDisabled": true,
+      "finalCopyNotice": true,
+      "finalPngNotice": true,
+      "downloadCount": 1
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "name": "png begins; png completes first",
+      "startedFirst": "png",
+      "completedFirst": "png",
+      "authenticEncodedBytes": 918785,
+      "finalCopyNotice": true,
+      "finalPngNotice": true,
+      "downloadCount": 1
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "name": "clipboard begins; clipboard completes first",
+      "startedFirst": "clipboard",
+      "completedFirst": "clipboard",
+      "authenticEncodedBytes": 918785,
+      "copyNoticeWhilePngPending": true,
+      "downloadStillDisabled": true,
+      "finalCopyNotice": true,
+      "finalPngNotice": true,
+      "downloadCount": 1
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "name": "clipboard begins; png completes first",
+      "startedFirst": "clipboard",
+      "completedFirst": "png",
+      "authenticEncodedBytes": 918785,
+      "finalCopyNotice": true,
+      "finalPngNotice": true,
+      "downloadCount": 1
+    }
+  ],
+  "scope": "One continuously open share visit, same public URL/neutral invite, original native clipboard and PNG held at callback delivery."
+}

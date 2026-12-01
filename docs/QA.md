@@ -537,4 +537,8 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 
 `1b55a5d` 于上海时间 03:21:43 完成 22 个精确进程，全部退出 0。223 单元、4 发布文件、22 API、30 旧游客、13 可靠性、63 精品、38 次实际 PNG、55 目录、六项研究、五条账户作用域、实际隔离账号和合成管理员通过。精确四条历史路径和一条研究边界通过，三条独立交互验证重新进入后点击次数、拒绝清除和历史范围。36 文件独立制品完成 70 条 HTTP 和十条完整旅程，旧默认 19 文件另验。 [本机历史与归档](evidence/mq-v2/candidate-history/README.md) · [全量](evidence/mq-v2/candidate-history/final/final-regression.json) · [退出](evidence/mq-v2/candidate-history/final/final-exits.jsonl)
 
-分享补充夹具在同一 `1b55a5d` 上用原生剪贴板、PNG 编码和可控完成时序复现三项，Chromium 和 WebKit 均可重现。旧角色导出受阻，旧下载可占用新按钮，旧复制可移动新焦点或取消当前邀请导出。独立修订回归待完成。 [六条基线证据](evidence/mq-v2/share-visit/README.md)
+分享补充夹具在同一 `1b55a5d` 上用原生剪贴板、PNG 编码和可控完成时序复现三项。`a1cfb5e` 修订由 Chromium 和 WebKit 独立通过 16 条，守卫与独立制品各通过七条。37 文件制品复用代码并完成 70 条 HTTP 和十次完整旅程。永久 Chromium 额外验证两个真实邀请 PNG 与预览相同。精确全量运行中。 [基线、独立与制品证据](evidence/mq-v2/share-visit/README.md)
+
+## P04-R05 台账显示和运维口径
+
+`7858a43` 精确解包并选择管理端文件，完成真实迁移、合成登录以及扣积分和审批的端到端复核。八个 JSON 聚合字段保持原值。匿名与普通账号分别被拒绝。另行恢复样本读取快照的 80 分、两笔流水，源库快照后为 85 分、三笔。 [管理端、合成证据与恢复](evidence/mq-v2/ops-metrics/README.md)

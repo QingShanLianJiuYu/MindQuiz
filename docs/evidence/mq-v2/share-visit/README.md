@@ -12,6 +12,14 @@
 
 下一版用于持续回归的 Chromium 断言，在旧归档确实因重开后首按未开始下载而退出 1。 [永久用例原失败](baseline-permanent.stderr)
 
+## 修订与复验
+
+`a1cfb5e9bdbf57d76a2b970a3620ad06a733a582` 将分享动作抽为共用模块。返回、重入和改变角色选择会更换预览。异步回调只在原预览仍有效时更新。当前预览上的复制和下载分别呈现反馈，保持原画布。暂时禁用下载按钮避免重复操作，不会阻挡下一次预览。下载完成时保留当前复制按钮或手动复制框的焦点。
+
+- 第一版修订解决跨预览时序，但现有预览内的复制晚到时仍可取消当前下载，反序会丢掉有效复制提示。两引擎均实测重现。终版 16 条独立本地复验通过，其中八条覆盖开始与结束先后、两种引擎，八条覆盖重开、取消角色、旧复制与新下载、旧编码未结束时的首按。每次有请求的浏览器都读取真实 PNG。 [初版剩余问题](fixed/overlap-preliminary.jsonl) · [同页并发通过](fixed/overlap-corrected.jsonl) · [重入与角色撤回](fixed/fixed-final-trace.jsonl)
+- 守卫站和 37 文件独立制品各七条，14 次实际 PNG，观测一致。包含真实权限拒绝后的手动复制，同时显示当前下载结果。独立包另通过 70 条 HTTP 和十条旅程，312 次同源浏览器 GET；默认旧版仍为 19 文件。 [守卫](isolated/guarded-corrected.jsonl) · [独立](isolated/isolated-corrected.jsonl) · [制品验证](isolated/artifact-verify.jsonl) · [制品构建器补丁](isolated/artifact-share-actions-corrected.patch)
+- 永久 Chromium 用例确认旧操作先完成以后当前图片仍待处理，实际导出和预览字节一致。同一次预览的第二条路径还确认两个反馈和复制焦点可共存。 [追加的质量门断言](fixed/permanent-browser.jsonl)
+
 将脚本复制到空白临时目录，把精确提交解包到同目录的 `source/`。以项目的 Node 22、Playwright 运行，环境设置 `QA_BROWSER_DIR` 和可用的 Chromium 路径 `MQ_CHROMIUM_EXECUTABLE`，准备 Playwright 对应的 WebKit 运行环境。脚本断言旧缺陷，运行修订后源码需要启用相应的正向用例。 [基线脚本](baseline-browser.mjs) · [WebKit 环境](../compatibility/webkit/README.md)
 
 ```sh

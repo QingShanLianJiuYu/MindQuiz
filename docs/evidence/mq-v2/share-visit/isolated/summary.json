@@ -1,0 +1,193 @@
+{
+  "baseRef": "1b55a5dbbd2480826417d80f39887b079dbd6c01",
+  "moduleHashes": {
+    "js/productShareActions.js": "146d522e0eff263d2f650327ff865c871b219eeaa628a41e3d63bffbdfa312d5",
+    "js/productView.js": "b5841b5d9267dd49f9c6c298efd14120477504de3daacf185ecca0384cfa3154"
+  },
+  "proposedMainSha256": "a199fabe808f14ac22279cd22bb23e0d655ce8aae7183685ae6000ac168b6f3c",
+  "patches": {
+    "candidate-share-actions-corrected.patch": "8c085c794805e6b0b83683dca290d5c6b4e5193ed4e2906f92faffa17bb5f9fc",
+    "share-races-only.patch": "b69c25da7e365000854cc1f5509ef9cb9073e08245fc5383254c7ae54544b809",
+    "artifact-share-actions-corrected.patch": "bc8337f1d13adf731ac391cde1e03bb8729bb3a2f8b8afb9b54c415ebd48bf9e"
+  },
+  "candidate": {
+    "beforeFiles": 36,
+    "afterFiles": 37,
+    "staticJs": 15,
+    "byteDelta": 1250,
+    "changedBytes": {
+      "js/candidate-entry.js": -2383,
+      "js/productShareActions.js": 2905,
+      "js/productView.js": 728
+    },
+    "unchangedPriorFiles": 34,
+    "changedFromInitialShareSliceFiles": 2
+  },
+  "legacy": {
+    "defaultFiles": 19,
+    "unitChecks": 4,
+    "unchangedFiles": 18,
+    "includedShareActionsModule": false
+  },
+  "focusedBrowserCases": {
+    "guarded": 7,
+    "isolated": 7
+  },
+  "actualBrowserDownloads": 14,
+  "localMatchedObservations": [
+    {
+      "label": "private invite, explicit role, real PNG, back and reset",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "invitePng": {
+        "bytes": 1095235,
+        "width": 960,
+        "height": 904,
+        "hash": "87e0ca8280b56d62f33d325c8ecdd179c94cf10e46651c687b306773dea1684d"
+      },
+      "rolePng": {
+        "bytes": 1055892,
+        "width": 960,
+        "height": 991,
+        "hash": "fc400a97e35d5c20c8420c5d25139bc52be8f1da940b6701a46951208b76db2a"
+      },
+      "resetToPrivatePreview": true,
+      "emittedDownloads": 2,
+      "storageWrites": 0,
+      "api": 0
+    },
+    {
+      "label": "clipboard refusal and real retry after export failure",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "manualLinkWithoutAnswerData": true,
+      "failureNotice": true,
+      "png": {
+        "bytes": 1095235,
+        "width": 960,
+        "height": 904,
+        "hash": "87e0ca8280b56d62f33d325c8ecdd179c94cf10e46651c687b306773dea1684d"
+      },
+      "emittedDownloads": 1,
+      "storageWrites": 0,
+      "api": 0
+    },
+    {
+      "label": "fresh PNG starts before old settles; old release and doubles cannot unlock it",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "realOldEncodedBytes": 1055892,
+      "realFreshEncodedBytes": 1095235,
+      "beforeOldSettles": true,
+      "disabledAfterOldRelease": true,
+      "doubleClickNoThirdEncode": true,
+      "oldRoleDownloaded": false,
+      "png": {
+        "bytes": 1095235,
+        "width": 960,
+        "height": 904,
+        "hash": "87e0ca8280b56d62f33d325c8ecdd179c94cf10e46651c687b306773dea1684d"
+      },
+      "emittedDownloads": 1,
+      "storageWrites": 0,
+      "api": 0
+    },
+    {
+      "label": "late prior copy cannot redraw a new sharing visit or cancel its PNG",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "nativeOldCopySucceeded": true,
+      "publicLinkOnly": true,
+      "freshViewAndFocusPreserved": true,
+      "png": {
+        "bytes": 1095235,
+        "width": 960,
+        "height": 904,
+        "hash": "87e0ca8280b56d62f33d325c8ecdd179c94cf10e46651c687b306773dea1684d"
+      },
+      "emittedDownloads": 1,
+      "storageWrites": 0,
+      "api": 0
+    },
+    {
+      "label": "role toggle invalidates old copy feedback; live refusal and native retry preserve role",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "oldNoticeSuppressed": true,
+      "retainedRoleHash": "fc400a97e35d5c20c8420c5d25139bc52be8f1da940b6701a46951208b76db2a",
+      "liveFailureShowsManualUrl": true,
+      "liveNativeRetry": true,
+      "emittedDownloads": 0,
+      "storageWrites": 0,
+      "api": 0
+    },
+    {
+      "label": "concurrent live PNG and copy success",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "actualClipboard": "fulfilled",
+      "copyAndDownloadBothSettled": true,
+      "retainedCopyFocus": true,
+      "png": {
+        "bytes": 1055892,
+        "width": 960,
+        "height": 991,
+        "hash": "fc400a97e35d5c20c8420c5d25139bc52be8f1da940b6701a46951208b76db2a"
+      },
+      "emittedDownloads": 1,
+      "storageWrites": 0,
+      "api": 0
+    },
+    {
+      "label": "concurrent live PNG and copy manual fallback",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "actualClipboard": "NotAllowedError",
+      "copyAndDownloadBothSettled": true,
+      "retainedCopyFocus": true,
+      "png": {
+        "bytes": 1055892,
+        "width": 960,
+        "height": 991,
+        "hash": "fc400a97e35d5c20c8420c5d25139bc52be8f1da940b6701a46951208b76db2a"
+      },
+      "emittedDownloads": 1,
+      "storageWrites": 0,
+      "api": 0
+    }
+  ],
+  "independentHTTP": {
+    "302": 2,
+    "200": 12,
+    "404": 52,
+    "405": 4
+  },
+  "independentJourneys": 10,
+  "independentPackageBrowserRequests": 312,
+  "automaticStorageWrites": 0,
+  "api": 0,
+  "activeWorktreeModified": false,
+  "independentChromiumAndWebkitCases": {
+    "reentryAndOptOut": 8,
+    "bothOverlapCompletionOrders": 8
+  },
+  "deterministicRebuild": true,
+  "declaredSourceDriftRejected": [
+    "productShareActions.js",
+    "productView.js"
+  ]
+}

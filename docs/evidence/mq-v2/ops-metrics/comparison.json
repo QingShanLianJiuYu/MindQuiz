@@ -1,0 +1,51 @@
+{
+  "commit": "d211c86591806cbbc19e25afae54ba41d5aef184",
+  "sourceFileHashes": {
+    "before": "9813d52171950d0ccdbbed576e741184764b4cce8e31cb959e7e443642f9ff07",
+    "after": "97130e54775d31942d1a18a6babd0b765cf5f34fc956bd23a28a570867a53fa2"
+  },
+  "changed": [
+    "js/admin.js"
+  ],
+  "unchangedApiTotals": {
+    "totalUsers": 3,
+    "todayUsers": 3,
+    "totalTests": 2,
+    "todayTests": 2,
+    "totalConsumedPoints": 40,
+    "todayConsumedPoints": 40,
+    "totalRechargedAmount": 600,
+    "todayRechargedAmount": 500
+  },
+  "releaseApproved": false,
+  "restore": {
+    "result": "pass",
+    "fixture": "synthetic",
+    "node": "v22.23.5",
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0,
+    "walBytes": 49472,
+    "backupBytes": 94208,
+    "restored": {
+      "users": 1,
+      "balance": 80,
+      "ledgerRows": 2,
+      "ledgerDelta": 80,
+      "pendingOrders": 1,
+      "permanentCompletions": 1,
+      "mutationReceipts": 1,
+      "migrations": [
+        "20260507123055_init",
+        "20261201090000_add_mutation_receipts"
+      ]
+    },
+    "sourceAfterSnapshot": {
+      "balance": 85,
+      "ledgerRows": 3
+    },
+    "app": {
+      "health": 200,
+      "ormReadRestoredBalance": 80
+    }
+  }
+}

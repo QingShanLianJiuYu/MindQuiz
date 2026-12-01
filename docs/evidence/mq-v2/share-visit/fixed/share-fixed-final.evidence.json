@@ -1,0 +1,85 @@
+{
+  "baseline": "1b55a5dbbd2480826417d80f39887b079dbd6c01",
+  "target": "/workspace/work/p05-share-independent/final-source",
+  "sourceHashes": {
+    "main.js": "a199fabe808f14ac22279cd22bb23e0d655ce8aae7183685ae6000ac168b6f3c",
+    "productShareActions.js": "146d522e0eff263d2f650327ff865c871b219eeaa628a41e3d63bffbdfa312d5",
+    "productShare.js": "af63b2e2e662f8ceefb283ce7c2ff3ddf7ded8a7e8ea6ccfe58da1073e052992",
+    "productView.js": "b5841b5d9267dd49f9c6c298efd14120477504de3daacf185ecca0384cfa3154"
+  },
+  "scenarios": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.79",
+      "name": "old clipboard after reopen leaves new heading and notice alone; current native copy still works",
+      "oldCopyIgnored": true,
+      "activeClipboardStillWorks": true,
+      "focusStayedOnNewHeading": true
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.79",
+      "name": "reopened invitation can start before old private PNG settles",
+      "oldRoleSuppressed": true,
+      "newerStartedBeforeOldCompletion": true,
+      "disabledWhileNewerPending": true,
+      "nativeVariant": "invite",
+      "actualDownloadedBytes": 1095235
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.79",
+      "name": "old clipboard cannot redraw and cancel the newer invite export",
+      "oldCopyIgnored": true,
+      "activeExportPreserved": true,
+      "nativeVariant": "invite",
+      "actualDownloadedBytes": 1095235
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.79",
+      "name": "turning off result revokes old private PNG and immediately enables neutral export",
+      "includeResultOptOutRevokedOldRole": true,
+      "neutralCanStartBeforeOldCompletion": true,
+      "nativeVariant": "invite",
+      "actualDownloadedBytes": 1095235
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "name": "old clipboard after reopen leaves new heading and notice alone; current native copy still works",
+      "oldCopyIgnored": true,
+      "activeClipboardStillWorks": true,
+      "focusStayedOnNewHeading": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "name": "reopened invitation can start before old private PNG settles",
+      "oldRoleSuppressed": true,
+      "newerStartedBeforeOldCompletion": true,
+      "disabledWhileNewerPending": true,
+      "nativeVariant": "invite",
+      "actualDownloadedBytes": 918785
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "name": "old clipboard cannot redraw and cancel the newer invite export",
+      "oldCopyIgnored": true,
+      "activeExportPreserved": true,
+      "nativeVariant": "invite",
+      "actualDownloadedBytes": 918785
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "name": "turning off result revokes old private PNG and immediately enables neutral export",
+      "includeResultOptOutRevokedOldRole": true,
+      "neutralCanStartBeforeOldCompletion": true,
+      "nativeVariant": "invite",
+      "actualDownloadedBytes": 918785
+    }
+  ],
+  "scope": "Guarded scratch source, genuine clipboard/PNG with delayed app notification, Chrome mouse and WebKit touch; prior privacy boundary preserved."
+}
