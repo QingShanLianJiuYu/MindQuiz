@@ -1,0 +1,89 @@
+{
+  "project": "MindQuiz",
+  "round": "P02-R02",
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "origin": "OpenAI ImageGen 根据本轮独立编写的主题提示生成，无参考图；手工选图，用 Pillow 缩放并转码 WebP。",
+  "production_rights": "负责人待复核生成条款、权利及发布范围；目前仅供隔离候选验证。",
+  "external_assets": "未导入第三方插画、竞争对手资产或额外 Web 字体。",
+  "art_direction": "暖色纸本、手工不透明水粉、深墨木刻线条、细颗粒，三张横向情境及三张横向角色肖像。图内无标题、文字、品牌标志或界面。",
+  "fallbacks": {
+    "other_roles": "报告使用名称和原本文字，主动卡片使用同一角色名与内部编写的几何符号。",
+    "report_image_failure": "保留真实角色标题、解释和操作，移除加载失败的图像。目录图失败时仍保留主题色与完整入口。",
+    "png_image_failure": "预览和下载显示失败提示，继续提供公开链接、返回结果与重试。"
+  },
+  "assets": [
+    {
+      "path": "assets/p02-r02/woodland.webp",
+      "brief": "林中小径与深色树影。无角色暗示。",
+      "usage": "趣味故事目录、详情及默认邀请",
+      "role_key": null,
+      "original_generation_file": "exec-4abe6ad7-229d-4138-abd1-a7d3902e7f5b.png",
+      "format": "WebP",
+      "width": 780,
+      "height": 520,
+      "bytes": 94684,
+      "sha256": "9f9c89eb4f42f8db58180462aef319b29d87ec529ec6b67ca32948ef5d5e5cbf"
+    },
+    {
+      "path": "assets/p02-r02/conversation.webp",
+      "brief": "两只陶杯、两张空白纸与桌面。",
+      "usage": "沟通反思目录、详情及公共邀请",
+      "role_key": null,
+      "original_generation_file": "exec-b7f35ccd-f39f-43a9-96cb-5c3c8b8bedfc.png",
+      "format": "WebP",
+      "width": 780,
+      "height": 520,
+      "bytes": 73808,
+      "sha256": "153ec6eb51ebea34a5f2905a26697dcf6164b4d63fc7330484c8a0a6a6c08070"
+    },
+    {
+      "path": "assets/p02-r02/everyday.webp",
+      "brief": "有植物、梨和空白笔记本的窗边。",
+      "usage": "生活反思目录、详情及公共邀请",
+      "role_key": null,
+      "original_generation_file": "exec-def880fd-a426-4fbb-a940-66b11fd49ca3.png",
+      "format": "WebP",
+      "width": 780,
+      "height": 520,
+      "bytes": 76508,
+      "sha256": "488bc7322943466da1c3efa6c8ae49921a1c165f03714b2ca74635bcee426c68"
+    },
+    {
+      "path": "assets/p02-r02/lion.webp",
+      "brief": "暖锈色鬃毛的狮子，草影与暖纸背景。",
+      "usage": "狮子报告及主动加入角色的卡片",
+      "role_key": "lion",
+      "original_generation_file": "exec-cd3bbddd-5d6a-418d-b327-e2a4e53615b2.png",
+      "format": "WebP",
+      "width": 780,
+      "height": 520,
+      "bytes": 64722,
+      "sha256": "dc958edeb125909ec21597e8c880e1b06c4eb8c4f4c03c73e8b6dc487588d821"
+    },
+    {
+      "path": "assets/p02-r02/fox.webp",
+      "brief": "赤狐侧脸、白色口鼻与细小枝叶。",
+      "usage": "狐狸报告及主动加入角色的卡片",
+      "role_key": "fox",
+      "original_generation_file": "exec-a6c5eb7f-05c5-453e-8a75-754bcf8b66b8.png",
+      "format": "WebP",
+      "width": 780,
+      "height": 520,
+      "bytes": 73894,
+      "sha256": "d4f59b759f209ee71417e204f02805f6091d507db17b366b69635cb67d509110"
+    },
+    {
+      "path": "assets/p02-r02/owl.webp",
+      "brief": "金色眼睛的猫头鹰与一枝叶影。",
+      "usage": "猫头鹰报告及主动加入角色的卡片",
+      "role_key": "owl",
+      "original_generation_file": "exec-a405c341-6c85-4a71-9188-734275de12d2.png",
+      "format": "WebP",
+      "width": 780,
+      "height": 520,
+      "bytes": 76604,
+      "sha256": "ec92771b776063de0cb892e60983d2843781bd45ee2278e381673158f600466c"
+    }
+  ]
+}

@@ -1,0 +1,403 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "P02-R02-2026-12-01",
+  "project": "MindQuiz",
+  "title": "产品体验深度评审、原创视觉与报告价值升级",
+  "reviewed_on": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "source": {
+    "repository": "QingShanLianJiuYu/MindQuiz",
+    "main_at_takeover": "7e929d526633607d5d44b3e834f3cec807f18334",
+    "baseline_revision": "4f54e09e4c5e07e6744bd2bddd28314098fd342c",
+    "baseline_branch": "codex/p02-r01-product",
+    "prior_product_functional_revision": "e6197a926bd8c0423fad3fc3f7286db6b131d0f3",
+    "tested_revision": "2fc64d00869c35587540a0d34dd55c96e035d990",
+    "candidate_branch": "codex/p02-r02-experience",
+    "open_prs": [
+      {
+        "number": 2,
+        "head": "d1481b3ca0f441bbcf7d4c2797540f518f923b7b",
+        "status": "OPEN",
+        "already_in_baseline": true
+      },
+      {
+        "number": 3,
+        "head": "c604da03f130c600776aa9fc9654bfa44d64014f",
+        "status": "OPEN",
+        "already_in_baseline": true
+      }
+    ],
+    "ancestry": "PR #2 → PR #3 → 基线 → 本轮候选，未重复整合。"
+  },
+  "environment": {
+    "production_used": false,
+    "candidate_start": "node scripts/serve-product-candidate.mjs 5502",
+    "candidate_access": "http://127.0.0.1:5502/candidate/",
+    "candidate_backend": "同源环回只读访客 fixture",
+    "isolated_backend_regression": "临时 SQLite、虚拟账号及模拟订单",
+    "node": "22.23.5",
+    "chromium": "156.0.8078.79",
+    "playwright": "1.56.1",
+    "tested_viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        780
+      ]
+    ],
+    "additional_touch_short_screen": [
+      320,
+      600
+    ],
+    "external_preview": "当前实例仅 SSH，无 HTTP 门户。"
+  },
+  "gate_results": [
+    {
+      "id": "G0",
+      "status": "通过",
+      "detail": "精确基线 21 项候选浏览器检查，并用合成答卷实走首页到报告、下载及历史。已在冻结基线定位 A–F。",
+      "evidence": [
+        "docs/evidence/p02-r02/baseline-browser.jsonl",
+        "docs/evidence/p02-r02/README.md"
+      ]
+    },
+    {
+      "id": "G1",
+      "status": "候选通过",
+      "detail": "三张主题封面、狮子狐狸猫头鹰原画共用纸面、字级和控件。正式视觉及授权待签收。",
+      "evidence": [
+        "docs/evidence/p02-r02/assets.json",
+        "docs/evidence/p02-r02/README.md"
+      ]
+    },
+    {
+      "id": "G2",
+      "status": "候选通过",
+      "detail": "390×844 全部三个入口在首屏，旧版第三项只露边缘。界面保留真实题量、估时、免费和用途。",
+      "evidence": [
+        "docs/evidence/p02-r02/README.md",
+        "docs/evidence/p02-r02/after/catalog-phone.webp"
+      ]
+    },
+    {
+      "id": "G3",
+      "status": "候选通过",
+      "detail": "手动推进、改答、未答提示、退出和续答实跑，320 短屏和常规屏均可触达末项。",
+      "evidence": [
+        "docs/evidence/p02-r02/candidate-browser.jsonl",
+        "docs/evidence/p02-r02/edge-review.jsonl"
+      ]
+    },
+    {
+      "id": "G4",
+      "status": "候选通过",
+      "detail": "真实答卷依据、三类不同报告顺序、可用小行动与全部并列。只提升解释版。",
+      "evidence": [
+        "docs/evidence/p02-r02/README.md",
+        "docs/evidence/p02-r02/candidate-browser.jsonl"
+      ]
+    },
+    {
+      "id": "G5",
+      "status": "候选通过",
+      "detail": "14 次实下载与当前预览相同，默认公共邀请、角色主动加入和 PNG 失败反馈复验。",
+      "evidence": [
+        "docs/evidence/p02-r02/download-manifest.json",
+        "docs/evidence/p02-r02/candidate-browser.jsonl",
+        "docs/evidence/p02-r02/card-pixel-comparison.json"
+      ]
+    },
+    {
+      "id": "G6",
+      "status": "候选通过",
+      "detail": "完成八维内部评审及证据定位。真实用户、外部 AI 比较和实际社交意愿待验。",
+      "evidence": [
+        "docs/QA.md",
+        "docs/evidence/p02-r02/live-review.jsonl",
+        "docs/evidence/p02-r02/edge-review.jsonl"
+      ]
+    },
+    {
+      "id": "G7",
+      "status": "候选通过",
+      "detail": "全四尺寸、候选 24 项与存量完整回归。正式环境、真机、Safari 和完整读屏待验。",
+      "evidence": [
+        "docs/evidence/p02-r02/candidate-browser.jsonl",
+        "docs/evidence/p02-r02/integrated-regression.json",
+        "docs/evidence/p02-r02/legacy-reliability.jsonl"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "A",
+      "page": "首页",
+      "classification": "设计问题",
+      "priority": "P1",
+      "actual": "旧版手机首屏最后一项顶边约 y841，三入口样式同质。",
+      "reproduction": "屏宽 390×844 启动同页面，记录三项顶底坐标。",
+      "impact": "部分访客需额外滚动才发现第三项。",
+      "candidate_solution": "采用紧凑图文目录，保留原测试就近元数据。",
+      "acceptance": "390 尺寸最后一项可见 y591–731，三入口可辨。",
+      "evidence": "docs/evidence/p02-r02/after/catalog-phone.webp",
+      "status": "候选改进，价值待真实观察"
+    },
+    {
+      "id": "B",
+      "page": "目录、报告、下载",
+      "classification": "设计问题",
+      "priority": "P1",
+      "actual": "旧版玻璃图重复，报告和图卡缺动物肖像。",
+      "reproduction": "完成三个测试并比较真实加载源及下载上方像素。",
+      "impact": "图像无法交代结果与主题。",
+      "candidate_solution": "分主题原创图，三个角色按稳定键，其他角色用名称与图符。",
+      "acceptance": "六图同源解码，三画真实输出，无错误角色替换。",
+      "evidence": "docs/evidence/p02-r02/assets.json",
+      "status": "候选改进，价值待真实观察"
+    },
+    {
+      "id": "C",
+      "page": "设备内答题",
+      "classification": "设计问题",
+      "priority": "P2",
+      "actual": "样式接近传统问卷，原版手动推进和缺答保护有实证。",
+      "reproduction": "使用键盘和触屏点选、连点、后退、拒绝空答，测短屏。",
+      "impact": "原版信息重点弱，过度动效会增加误触。",
+      "candidate_solution": "增强题号、已答计数、选中标记和窄屏控制，保留状态机。",
+      "acceptance": "所有尺寸按实际答案推进，未选留在原题，末项可触选。",
+      "evidence": "docs/evidence/p02-r02/edge-review.jsonl",
+      "status": "候选改进，价值待真实观察"
+    },
+    {
+      "id": "D",
+      "page": "当前报告",
+      "classification": "设计问题",
+      "priority": "P1",
+      "actual": "分享保存及通图前置，390 沟通并列标题两行并拆词。",
+      "reproduction": "同答卷开启旧新报告，测标题和证据位置。",
+      "impact": "最先看到的区域缺少结果解释和上手行动。",
+      "candidate_solution": "结论和解释先到，紧凑总标题列全部并列，操作放在正文后。",
+      "acceptance": "分数、选项、版本一致，三类各有可用实体证据。",
+      "evidence": "docs/evidence/p02-r02/after/communication-style-phone-report.webp",
+      "status": "候选改进，价值待真实观察"
+    },
+    {
+      "id": "E",
+      "page": "分享与 PNG",
+      "classification": "设计问题",
+      "priority": "P1",
+      "actual": "真实导出上方 318 像素相同。社交分享意愿暂无观察。",
+      "reproduction": "实际下载、解码、比较邀请随答卷的哈希与主题差异。",
+      "impact": "识别测试的视觉信息弱，自动公开个人角色超出允许范围。",
+      "candidate_solution": "三个公开邀请主题，以显式勾选加入动物真名和画像或符号。",
+      "acceptance": "14 次下载匹配预览，无私人答案；503、重试及公开链接可用。",
+      "evidence": "docs/evidence/p02-r02/download-manifest.json",
+      "status": "候选改进，价值待真实观察"
+    },
+    {
+      "id": "F",
+      "page": "浏览器历史",
+      "classification": "既有范围中的术语问题",
+      "priority": "P2",
+      "actual": "按钮旧称保存到本机，仅写结果摘要，容易预期能还原全文。",
+      "reproduction": "打开空状态、保存，读取实际字段、看历史并清除。",
+      "impact": "用户可能在日后找不到以为保存的上下文。",
+      "candidate_solution": "明确结果摘要、清除和只在此浏览器，完整报告继续会话内。",
+      "acceptance": "保存字段、版本与草稿独立性一致，摘要查看和删除正常。",
+      "evidence": "docs/evidence/p02-r02/after/phone-spirit-06-history.webp",
+      "status": "候选改进，价值待真实观察"
+    }
+  ],
+  "implemented_changes": [
+    "统一纸本视觉与主题色，替换目录通图，压缩首屏占用。",
+    "保留共享会话，更新主题进度、选中、明确下一步、退出与续答视觉。",
+    "升级二十种解释，保持二十二题、八十八选项、真实权重、稳定 ID 及结果名称。",
+    "将分享和保存移到报告正文后并恢复相关控件焦点，历史明确结果摘要。",
+    "同一 Canvas 生成预览和 PNG；角色加入显式、私人报告字段不进入普通邀请。"
+  ],
+  "tests": {
+    "exact_runs": "docs/evidence/p02-r02/integrated-regression.json",
+    "candidate_baseline_browser": {
+      "checks": 21,
+      "pass": 21,
+      "evidence": "docs/evidence/p02-r02/baseline-browser.jsonl"
+    },
+    "candidate_browser": {
+      "checks": 24,
+      "pass": 24,
+      "core_paths": 12,
+      "real_downloads": 14,
+      "evidence": "docs/evidence/p02-r02/candidate-browser.jsonl"
+    },
+    "legacy_reliability_browser": {
+      "checks": 11,
+      "pass": 11,
+      "evidence": "docs/evidence/p02-r02/legacy-reliability.jsonl"
+    },
+    "layout": {
+      "independent_four_viewport_core_paths": 12,
+      "short_screen_touch_checks": 6,
+      "narrow_contrast_samples": 84,
+      "minimum_text_contrast": 5.52,
+      "evidence": "docs/evidence/p02-r02/edge-review.jsonl"
+    },
+    "visual_art": {
+      "files": 6,
+      "all_webp_bytes": 460220,
+      "homepage_webp_bytes": 245000,
+      "evidence": "docs/evidence/p02-r02/assets.json"
+    },
+    "download_files": [
+      {
+        "file": "png/before-lion.png",
+        "original_artifact": "spirit-animal-desktop-card.png",
+        "source": "before",
+        "width": 960,
+        "height": 552,
+        "bytes": 510283,
+        "sha256": "043a67ab3489066e1021804daacec78cc7f7810e6133cfeb3b0b4ee2d3f4414e"
+      },
+      {
+        "file": "png/animal-invitation.png",
+        "original_artifact": "spirit-animal-fox-desktop-invite-card.png",
+        "source": "after",
+        "width": 960,
+        "height": 904,
+        "bytes": 1095307,
+        "sha256": "7056c790f3551676c28b30c7f2d44a326c24e82060a3470d95e016a8725f3105"
+      },
+      {
+        "file": "png/lion.png",
+        "original_artifact": "spirit-animal-desktop-card.png",
+        "source": "after",
+        "width": 960,
+        "height": 991,
+        "bytes": 1028595,
+        "sha256": "d655486f9c62e318c9a1faea73302c3ff65204d3d1915d454f6b785ac6f97eb1"
+      },
+      {
+        "file": "png/fox.png",
+        "original_artifact": "spirit-animal-fox-desktop-card.png",
+        "source": "after",
+        "width": 960,
+        "height": 991,
+        "bytes": 1053787,
+        "sha256": "3850e5dfb3e61a9bb4355787b9de4fceccca0f7aa9d6660b765259f5a76d79ca"
+      },
+      {
+        "file": "png/owl.png",
+        "original_artifact": "spirit-animal-narrow-card.png",
+        "source": "after",
+        "width": 960,
+        "height": 991,
+        "bytes": 1056047,
+        "sha256": "399060b584f06f13f0aaa714f2ad40cb2b2cfdf8419056f0955c8709450e55a3"
+      },
+      {
+        "file": "png/animal-tie.png",
+        "original_artifact": "spirit-animal-phone-card.png",
+        "source": "after",
+        "width": 960,
+        "height": 614,
+        "bytes": 251367,
+        "sha256": "4e7fe0004154cd7ae58d40c4d08617bff43d31031da94dd195d6477acd606b30"
+      },
+      {
+        "file": "png/bear-symbol.png",
+        "original_artifact": "spirit-animal-tablet-card.png",
+        "source": "after",
+        "width": 960,
+        "height": 991,
+        "bytes": 72166,
+        "sha256": "29c792e746dcae39408060a6184f110bc7b0b5fb1d3e390d8b968b9eba35c295"
+      },
+      {
+        "file": "png/communication-invitation.png",
+        "original_artifact": "communication-style-desktop-card.png",
+        "source": "after",
+        "width": 960,
+        "height": 904,
+        "bytes": 978045,
+        "sha256": "118f734267ca65dc792a23c233cb1560f1da0fe430f5ac88b1927ef5644d7be3"
+      },
+      {
+        "file": "png/happiness-invitation.png",
+        "original_artifact": "happiness-source-desktop-card.png",
+        "source": "after",
+        "width": 960,
+        "height": 904,
+        "bytes": 1067691,
+        "sha256": "8a120b0eecf17c220ef9413ceb967ca3c2d171c80a6d38d9cf6a7f0dc6b8edd0"
+      }
+    ],
+    "regression_totals": {
+      "unit": 105,
+      "isolated_backend": 22,
+      "legacy_guest_browser": 30,
+      "account_browser": "通过",
+      "synthetic_admin_browser": "通过",
+      "exit_status": 0
+    },
+    "independent_browser": {
+      "observations": 26,
+      "core_paths": 12,
+      "actual_downloads": 20,
+      "evidence": "docs/evidence/p02-r02/independent-observations.json"
+    }
+  },
+  "issue_tracking": {
+    "launch_blockers_open": [
+      "MQ-001",
+      "MQ-002",
+      "MQ-003",
+      "MQ-004",
+      "MQ-005"
+    ],
+    "linked": {
+      "MQ-007": "处理中",
+      "MQ-010": "处理中",
+      "MQ-012": "处理中",
+      "MQ-016": "待验证",
+      "MQ-020": "处理中",
+      "MQ-021": "待处理"
+    },
+    "ledger": "docs/ISSUES.md"
+  },
+  "unverified": [
+    "实际目标用户独立完成、术语理解、个体价值、分享与复访",
+    "经批准的外部 AI 同任务与七日复访",
+    "真实设备、Safari、完整读屏和正式吞吐／性能",
+    "内容与原创素材正式授权、发行范围、付费和上线批准",
+    "完整报告保存期限、共享设备处理与跨设备归属",
+    "生产数据库、真实订单与支付，以及五项 P0 的发布验收"
+  ],
+  "next_plan": [
+    "负责人比较首页、完整报告及实际下载证据，签收设计候选和资产权利范围。",
+    "按 PRODUCT.md 的可复用任务招募目标用户，试用同任务 AI 和常用方式对照，采集自述及真实行为。",
+    "按需求观察评估完整报告主动保存，再独立决定数据期限、清除及跨设备策略。",
+    "继续办理 P0，按发布范围补真机、Safari、读屏和正式部署证据。"
+  ],
+  "console_sync": {
+    "status": "stored_in_repository",
+    "submitted": false,
+    "reason": "当前评审控制台工具仅支持 navigation 和 newtab，MindQuiz 无对应项目 ID。",
+    "record": "docs/P02-R02.review.json"
+  },
+  "handoff": {
+    "review_target": "codex/p02-r01-product",
+    "candidate_branch": "codex/p02-r02-experience",
+    "review_scope": "独立评审 R02。正式主线归并、上线、素材发行及付费各自另审。"
+  }
+}

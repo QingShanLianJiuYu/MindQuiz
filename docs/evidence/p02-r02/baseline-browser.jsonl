@@ -1,0 +1,21 @@
+{"check":"runner isolation","result":"pass","sameOriginGuestFixture":true,"liveBackendTested":false}
+{"check":"candidate marker guard","result":"pass","unmarkedQueryRejected":true}
+{"check":"core candidate path","result":"pass","id":"spirit-animal","viewport":[1440,900],"winners":["lion"],"independentScore":12,"png":{"width":960,"height":552,"bytes":510283}}
+{"check":"core candidate path","result":"pass","id":"spirit-animal","viewport":[390,844],"winners":["dolphin","lion","owl"],"independentScore":8,"png":{"width":960,"height":552,"bytes":520519}}
+{"check":"core candidate path","result":"pass","id":"spirit-animal","viewport":[768,1024],"winners":["bear"],"independentScore":9,"png":{"width":960,"height":552,"bytes":510490}}
+{"check":"core candidate path","result":"pass","id":"spirit-animal","viewport":[320,780],"winners":["owl"],"independentScore":10,"png":{"width":960,"height":552,"bytes":513329}}
+{"check":"refresh, exit, resume, offline","result":"pass","id":"spirit-animal","offlineKeyboardAnswers":10,"draftOffByDefault":true,"explicitDraftRestored":true,"expiredDraftCleared":true}
+{"check":"storage failure","result":"pass","id":"spirit-animal","answerWorks":true,"saveFailureShown":true}
+{"check":"core candidate path","result":"pass","id":"communication-style","viewport":[1440,900],"winners":["analytical"],"independentScore":9,"png":{"width":960,"height":512,"bytes":515441}}
+{"check":"core candidate path","result":"pass","id":"communication-style","viewport":[390,844],"winners":["amiable","direct","expressive"],"independentScore":7,"png":{"width":960,"height":512,"bytes":515441}}
+{"check":"core candidate path","result":"pass","id":"communication-style","viewport":[768,1024],"winners":["analytical","direct"],"independentScore":8,"png":{"width":960,"height":512,"bytes":515441}}
+{"check":"core candidate path","result":"pass","id":"communication-style","viewport":[320,780],"winners":["direct"],"independentScore":8,"png":{"width":960,"height":512,"bytes":515441}}
+{"check":"refresh, exit, resume, offline","result":"pass","id":"communication-style","offlineKeyboardAnswers":6,"draftOffByDefault":true,"explicitDraftRestored":true,"expiredDraftCleared":true}
+{"check":"storage failure","result":"pass","id":"communication-style","answerWorks":true,"saveFailureShown":true}
+{"check":"core candidate path","result":"pass","id":"happiness-source","viewport":[1440,900],"winners":["relational"],"independentScore":15,"png":{"width":960,"height":512,"bytes":513774}}
+{"check":"core candidate path","result":"pass","id":"happiness-source","viewport":[390,844],"winners":["achievement","relational"],"independentScore":9,"png":{"width":960,"height":512,"bytes":513774}}
+{"check":"core candidate path","result":"pass","id":"happiness-source","viewport":[768,1024],"winners":["serenity"],"independentScore":18,"png":{"width":960,"height":512,"bytes":513774}}
+{"check":"core candidate path","result":"pass","id":"happiness-source","viewport":[320,780],"winners":["relational"],"independentScore":18,"png":{"width":960,"height":512,"bytes":513774}}
+{"check":"refresh, exit, resume, offline","result":"pass","id":"happiness-source","offlineKeyboardAnswers":6,"draftOffByDefault":true,"explicitDraftRestored":true,"expiredDraftCleared":true}
+{"check":"storage failure","result":"pass","id":"happiness-source","answerWorks":true,"saveFailureShown":true}
+{"check":"cover asset HTTP failure","result":"pass","id":"spirit-animal","simulatedStatus":503,"coverRequests":6,"failedDownloads":0,"reportRetained":true}

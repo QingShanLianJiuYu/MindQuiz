@@ -1,0 +1,198 @@
+{
+  "round": "P02-R02",
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "baseline": "4f54e09e4c5e07e6744bd2bddd28314098fd342c",
+  "after": "2fc64d00869c35587540a0d34dd55c96e035d990",
+  "matchingExactSourceFiles": {
+    "index.html": "720cbe6dbee211d72159898110c01880721349b2a3587cc9b6ba8b743ae1e667",
+    "css/product-candidate.css": "0a48198d6b79ee503a7280d5dcdd7804c00310077be8669b33ec92c802e2a622",
+    "js/main.js": "22501b1dedf2fbf101cf5f3a9e770cd57044dac7ac01e5a1c99773dd2e820f0e",
+    "js/productView.js": "466b37a2b939be3167c8846a2229b71ef677ca1182572e0e1797466b02c86b54",
+    "js/productArt.js": "96de49cc29085c7716c1e72e877e9749b0e6f85e17a1383419582ae19eb0a32d",
+    "js/productContent.js": "44ba2e02785bf4dfcad0c32560e232b89d9560c8a1e277e3044bd7120eb15ecc",
+    "js/productStorage.js": "0b3d87f2b96aeaa99f859d09fa26b21f304d56481bb762a79a836c2808cf2094",
+    "js/productShare.js": "26b5a739c941edb2d33c39a1cb07668bb978a3161474c65dec6944c0ce479057",
+    "scripts/serve-product-candidate.mjs": "1575c678cb3a2ffba508c6886482a54c0f9422c19d5397314b67e706b99d1dd6"
+  },
+  "baselineObservations": 13,
+  "afterObservations": 26,
+  "fourWidths": [
+    [
+      1440,
+      900
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      780
+    ]
+  ],
+  "core": 12,
+  "allDownloads": 20,
+  "roles": [
+    [
+      "lion",
+      "phone-spirit-lion-downloaded-card.png"
+    ],
+    [
+      "fox",
+      "phone-spirit-fox-downloaded-card.png"
+    ]
+  ],
+  "lowestTextContrast": 5.52,
+  "sampledTextElements": 84,
+  "pngDownloads": [
+    {
+      "filename": "desktop-spirit-downloaded-card.png",
+      "bytes": 1056047,
+      "width": 960,
+      "height": 991
+    },
+    {
+      "filename": "desktop-communication-downloaded-card.png",
+      "bytes": 978045,
+      "width": 960,
+      "height": 904
+    },
+    {
+      "filename": "desktop-happiness-downloaded-card.png",
+      "bytes": 1067691,
+      "width": 960,
+      "height": 904
+    },
+    {
+      "filename": "phone-spirit-downloaded-card.png",
+      "bytes": 1056047,
+      "width": 960,
+      "height": 991
+    },
+    {
+      "filename": "phone-communication-downloaded-card.png",
+      "bytes": 978045,
+      "width": 960,
+      "height": 904
+    },
+    {
+      "filename": "phone-happiness-downloaded-card.png",
+      "bytes": 1067691,
+      "width": 960,
+      "height": 904
+    },
+    {
+      "filename": "phone-spirit-lion-downloaded-card.png",
+      "bytes": 1028595,
+      "width": 960,
+      "height": 991
+    },
+    {
+      "filename": "phone-spirit-fox-downloaded-card.png",
+      "bytes": 1053787,
+      "width": 960,
+      "height": 991
+    },
+    {
+      "filename": "phone-spirit-tied-downloaded-card.png",
+      "bytes": 76574,
+      "width": 960,
+      "height": 834
+    },
+    {
+      "filename": "phone-communication-tied-downloaded-card.png",
+      "bytes": 978045,
+      "width": 960,
+      "height": 904
+    },
+    {
+      "filename": "phone-happiness-tied-downloaded-card.png",
+      "bytes": 1067691,
+      "width": 960,
+      "height": 904
+    },
+    {
+      "filename": "tablet-spirit-downloaded-card.png",
+      "bytes": 1056047,
+      "width": 960,
+      "height": 991
+    },
+    {
+      "filename": "tablet-communication-downloaded-card.png",
+      "bytes": 978045,
+      "width": 960,
+      "height": 904
+    },
+    {
+      "filename": "tablet-happiness-downloaded-card.png",
+      "bytes": 1067691,
+      "width": 960,
+      "height": 904
+    },
+    {
+      "filename": "narrow-spirit-downloaded-card.png",
+      "bytes": 1056047,
+      "width": 960,
+      "height": 991
+    },
+    {
+      "filename": "narrow-communication-downloaded-card.png",
+      "bytes": 978045,
+      "width": 960,
+      "height": 904
+    },
+    {
+      "filename": "narrow-happiness-downloaded-card.png",
+      "bytes": 1067691,
+      "width": 960,
+      "height": 904
+    },
+    {
+      "filename": "narrow-spirit-tied-downloaded-card.png",
+      "bytes": 76574,
+      "width": 960,
+      "height": 834
+    },
+    {
+      "filename": "narrow-communication-tied-downloaded-card.png",
+      "bytes": 978045,
+      "width": 960,
+      "height": 904
+    },
+    {
+      "filename": "narrow-happiness-tied-downloaded-card.png",
+      "bytes": 1067691,
+      "width": 960,
+      "height": 904
+    }
+  ],
+  "phoneCatalog": [
+    {
+      "test": "spirit-animal",
+      "top": 291,
+      "bottom": 431,
+      "title": "你的灵魂动物是什么？"
+    },
+    {
+      "test": "communication-style",
+      "top": 441,
+      "bottom": 581,
+      "title": "你的沟通风格是什么？"
+    },
+    {
+      "test": "happiness-source",
+      "top": 591,
+      "bottom": 731,
+      "title": "你的幸福感来源于什么？"
+    }
+  ],
+  "limits": [
+    "独立环回游客候选,合成答卷",
+    "未验证物理设备、Safari、读屏、真实用户、外部传播或生产商业"
+  ]
+}

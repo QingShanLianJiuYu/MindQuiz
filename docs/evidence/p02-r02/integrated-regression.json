@@ -1,0 +1,230 @@
+{
+  "timezone": "Asia/Shanghai",
+  "tested_date": "2026-12-01",
+  "baseline": {
+    "source": "4f54e09e4c5e07e6744bd2bddd28314098fd342c",
+    "mode": "4f54e09e4c5e07e6744bd2bddd28314098fd342c",
+    "node": "v22.23.5",
+    "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "exit_status": {
+      "install": "0",
+      "quiz": "0",
+      "product-content": "0",
+      "admin": "0",
+      "backend": "0",
+      "account": "0",
+      "guest": "0"
+    },
+    "scope": {
+      "guest_backend": "browser harness simulates anonymous GET user identity",
+      "account_backend": "real local Express application, temporary SQLite, synthetic accounts and transactions",
+      "admin_backend": "synthetic API responses"
+    },
+    "units": {
+      "quiz": {
+        "tests": 92,
+        "pass": 92,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "product-content": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "backend": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "guests": {
+      "paths": 30,
+      "desktop_viewport": 15,
+      "mobile_viewport": 15,
+      "unique_ids": 30,
+      "recorded_ids": [
+        "attachment-type",
+        "breakup-recovery",
+        "career-power",
+        "color-personality",
+        "communication-style",
+        "company-fit",
+        "decision-style",
+        "dessert-personality",
+        "ei-person",
+        "emotion-energy",
+        "enneagram-simple",
+        "ghibli-character",
+        "happiness-source",
+        "inner-animal",
+        "inner-child",
+        "learning-style",
+        "life-movie",
+        "love-animal",
+        "love-color",
+        "love-ideal-type",
+        "love-weakness",
+        "mbti-simple",
+        "meeting-role",
+        "mental-age",
+        "past-life",
+        "social-role",
+        "spirit-animal",
+        "stress-coping",
+        "thinking-patterns",
+        "work-animal"
+      ],
+      "required_ids_match": true
+    },
+    "admin": {
+      "pass_observed": true
+    },
+    "account": {
+      "pass_observed": true
+    },
+    "candidate_browser": {
+      "pass": 21,
+      "checks": 21
+    }
+  },
+  "candidate": {
+    "source": "2fc64d00869c35587540a0d34dd55c96e035d990",
+    "mode": "2fc64d00869c35587540a0d34dd55c96e035d990",
+    "node": "v22.23.5",
+    "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "exit_status": {
+      "install": "0",
+      "quiz": "0",
+      "product-content": "0",
+      "admin": "0",
+      "backend": "0",
+      "account": "0",
+      "guest": "0"
+    },
+    "scope": {
+      "guest_backend": "browser harness simulates anonymous GET user identity",
+      "account_backend": "real local Express application, temporary SQLite, synthetic accounts and transactions",
+      "admin_backend": "synthetic API responses"
+    },
+    "units": {
+      "quiz": {
+        "tests": 92,
+        "pass": 92,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "product-content": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "backend": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "guests": {
+      "paths": 30,
+      "desktop_viewport": 15,
+      "mobile_viewport": 15,
+      "unique_ids": 30,
+      "recorded_ids": [
+        "attachment-type",
+        "breakup-recovery",
+        "career-power",
+        "color-personality",
+        "communication-style",
+        "company-fit",
+        "decision-style",
+        "dessert-personality",
+        "ei-person",
+        "emotion-energy",
+        "enneagram-simple",
+        "ghibli-character",
+        "happiness-source",
+        "inner-animal",
+        "inner-child",
+        "learning-style",
+        "life-movie",
+        "love-animal",
+        "love-color",
+        "love-ideal-type",
+        "love-weakness",
+        "mbti-simple",
+        "meeting-role",
+        "mental-age",
+        "past-life",
+        "social-role",
+        "spirit-animal",
+        "stress-coping",
+        "thinking-patterns",
+        "work-animal"
+      ],
+      "required_ids_match": true
+    },
+    "admin": {
+      "pass_observed": true
+    },
+    "account": {
+      "pass_observed": true
+    },
+    "started_at": "2026-12-01T19:53:37+08:00",
+    "finished_at": "2026-12-01T20:00:44+08:00",
+    "timezone": "Asia/Shanghai",
+    "date": "2026-12-01",
+    "reliability": {
+      "tests": 11,
+      "pass": 11,
+      "raw": "reliability.jsonl"
+    },
+    "launcher_isolation": {
+      "groups_passed": 4,
+      "raw": "../isolation-2fc64d0.jsonl"
+    },
+    "asset_catalog": {
+      "images_served": 6,
+      "encoded_bytes_total": 460220,
+      "raw": "../art-2fc64d0.jsonl"
+    },
+    "syntax": {
+      "status": "pass",
+      "raw": "syntax.log"
+    },
+    "candidate_browser": {
+      "pass": 24,
+      "checks": 24
+    }
+  },
+  "candidate_regression_clock": {
+    "start": "19:53:37",
+    "end": "20:00:44"
+  },
+  "legacy_reliability": {
+    "pass": 11,
+    "checks": 11,
+    "exit_status": 0,
+    "file": "legacy-reliability.jsonl"
+  },
+  "launcher_isolation": {
+    "pass": 4,
+    "checks": 4,
+    "file": "launcher-isolation.jsonl"
+  },
+  "candidate_webp_fetches": {
+    "pass": 6,
+    "checks": 6,
+    "file": "asset-delivery.jsonl"
+  }
+}
