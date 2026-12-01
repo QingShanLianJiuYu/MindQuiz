@@ -36,6 +36,8 @@ jobs:
         run: node --experimental-default-type=module --test tests/ci/product-memory.test.mjs
       - name: Career interest scoring, fixed vectors and scale bank isolation
         run: node --experimental-default-type=module --test tests/ci/product-interest.test.mjs
+      - name: Pair activity consent, withdrawal and expiry contracts
+        run: node --experimental-default-type=module --test tests/ci/product-pair-plan.test.mjs
       - name: Verify the public static staging boundary
         run: node --test tests/ci/public-files.test.mjs
 
@@ -137,3 +139,5 @@ jobs:
         run: node --experimental-default-type=module tests/ci/product-memory-browser.mjs
       - name: Test career interests and shared scale boundaries
         run: node --experimental-default-type=module tests/ci/product-interest-browser.mjs
+      - name: Test the paired activity privacy and release flow
+        run: node --experimental-default-type=module tests/ci/product-pair-plan-browser.mjs

@@ -148,17 +148,21 @@ const scaleResearchPath = '/candidate/research/big-five/';
 const careerResearchPath = '/candidate/research/career-interests/';
 const logicResearchPath = '/candidate/research/logic-challenge/';
 const memoryResearchPath = '/candidate/research/sequence-memory/';
+const pairPlanResearchPath = '/candidate/research/pair-planning/';
 const candidateHost = location.hostname === '127.0.0.1' &&
   document.querySelector('meta[name="mindquiz-product-candidate"]')?.content === 'isolated-guest-v1';
 const researchMarker = document.querySelector('meta[name="mindquiz-product-research"]')?.content;
 const memoryRequested = candidateHost && location.pathname === memoryResearchPath && researchMarker === 'sequence-memory-v1';
+const pairPlanRequested = candidateHost && location.pathname === pairPlanResearchPath && researchMarker === 'pair-planning-v1';
 const researchPath = candidateHost && (
   (location.pathname === scaleResearchPath && researchMarker === 'big-five-v1') ||
   (location.pathname === careerResearchPath && researchMarker === 'career-interests-v1') ||
   (location.pathname === logicResearchPath && researchMarker === 'logic-challenge-v1')
 ) ? location.pathname : null;
-const candidateRequested = candidateHost &&
-  (location.pathname === '/candidate/' || location.pathname.startsWith(candidateIntroPath) || researchPath !== null || memoryRequested);
+const candidateRequested = candidateHost && (
+  location.pathname === '/candidate/' || location.pathname.startsWith(candidateIntroPath) ||
+  researchPath !== null || memoryRequested || pairPlanRequested
+);
 let product;
 let historyNotice = '';
 let currentCategory = 'all';
@@ -1556,7 +1560,12 @@ function showCandidateLoadFailure() {
   recovery.querySelector('h1').focus();
 }
 
-if (memoryRequested) {
+if (pairPlanRequested) {
+  Promise.all([
+    import('./productPairPlanController.js'), import('./productView.js'),
+  ]).then(([{ mountPairPlanning }, { stageBar }]) => mountPairPlanning({ stageBar }))
+    .catch(showCandidateLoadFailure);
+} else if (memoryRequested) {
   Promise.all([
     import('./productMemoryController.js'), import('./productView.js'),
   ]).then(([{ mountMemoryPractice }, { stageBar }]) => mountMemoryPractice({ stageBar }))
