@@ -1,0 +1,86 @@
+import { bigFiveItems, bigFiveSource } from './productBigFiveItems.js';
+
+const responseLabels = ['很不符合', '较不符合', '介于两者之间', '较符合', '很符合'];
+
+const dimensions = [
+  {
+    id: 'extraversion',
+    name: '外向性',
+    itemCount: 10,
+    definition: '这一组题涉及在群体中说话、结识他人和参与交流时的自我感受。',
+    direction: '较高原始分对应更主动参与和交流的自我描述。',
+    belowMid: '本次的回答更接近较少主动开启交流的描述。不同群体的熟悉程度可能会影响你的回答。',
+    atMid: '按方向换算后的平均响应在理论中点。你在不同场合的交流选择仍可能不同。',
+    aboveMid: '本次的回答更接近愿意讲话、结识他人和参与交流的描述。',
+    reflection: '回想一次沟通很自然的场合。当时有什么让你愿意开口？',
+  },
+  {
+    id: 'agreeableness',
+    name: '宜人性',
+    itemCount: 10,
+    definition: '这一组题涉及对他人感受和需要的关注，以及愿意提供帮助的自我描述。',
+    direction: '较高原始分对应更多体谅、关注和愿意帮助他人的自我描述。',
+    belowMid: '本次较少认同这组题里关注和体谅他人的表述。可结合具体的人和情境理解。',
+    atMid: '按方向换算后的平均响应在理论中点。你对不同相处方式的感受可能各不相同。',
+    aboveMid: '本次的回答更接近关注他人感受和愿意提供帮助的描述。也可以留意自己的需要。',
+    reflection: '你最近在什么条件下更愿意给别人帮个小忙？',
+  },
+  {
+    id: 'conscientiousness',
+    name: '尽责性',
+    itemCount: 10,
+    definition: '这一组题涉及准备、计划、条理和处理细节的自我描述。',
+    direction: '较高原始分对应更多按计划、做准备和留意细节的自我描述。',
+    belowMid: '本次较少认同预先准备、保持条理或按计划做事的描述。可结合任务和可用时间来理解。',
+    atMid: '按方向换算后的平均响应在理论中点。你在不同任务中的准备方式可能不同。',
+    aboveMid: '本次的回答更接近愿意做准备、留意细节和按安排做事的描述。',
+    reflection: '对最近一件要办的小事，哪一个准备动作刚好够用？',
+  },
+  {
+    id: 'emotionalStability',
+    name: '情绪稳定性',
+    itemCount: 10,
+    definition: '这一组题涉及日常感到放松、担心、受困扰或情绪起伏的自我描述。',
+    direction: '担心或起伏等反向题先换向。较高原始分对应较平稳的自我描述。',
+    belowMid: '本次较多认同紧张、困扰或情绪起伏的描述。作答时想到的情境可能影响回答。',
+    atMid: '按情绪稳定性方向换算后的平均响应在理论中点。不同的平稳和起伏体验可能得到同一分数。',
+    aboveMid: '本次的回答更接近放松或较少报告情绪起伏的描述。分值反映的是本次自我报告。',
+    reflection: '近期出现意料之外的变化时，有哪些安排让你更容易缓下来？',
+  },
+  {
+    id: 'intellectImagination',
+    name: '智性／想象力',
+    itemCount: 10,
+    definition: '这一组题涉及抽象想法、词汇、理解和想象活动的自我描述。',
+    direction: '较高原始分对应更多认同抽象思考、语言表达和想象活动的描述。语言与教育经历可能影响回答。',
+    belowMid: '本次较少认同抽象想法、词汇或想象方面的描述。可同时考虑语言与学习经验。',
+    atMid: '按方向换算后的平均响应在理论中点。你在词汇、抽象话题和想象活动上的回答可能不同。',
+    aboveMid: '本次较多认同抽象想法、语言与想象活动的描述。这些题没有测量实际智力。',
+    reflection: '最近有没有一个平常的点子，你想用另一种方式表达或试一试？',
+  },
+];
+
+export const bigFiveTest = {
+  id: 'big-five',
+  mode: 'scale',
+  name: 'IPIP 大五人格 · 50 题研究版',
+  summary: '按你平时的实际情况作答，查看五组自我描述各自的原始分。',
+  audience: '能够阅读简体中文、希望了解这组自我描述题的成年人。中文表述尚待认知访谈和试测。',
+  purpose: '读懂五维分数各自的范围和方向，并选一个日常情境继续反思。',
+  duration: 8,
+  responsePrompt: '每题选择与自己平时实际情况最相符的一项，可以返回修改。',
+  method: '每题 1 到 5 分。正向题用原分，反向题用 6 减原分。每个维度的 10 题各自相加，理论范围为 10 到 50 分，理论中点为 30。',
+  limitations: '简体中文候选尚未完成测量验证，当前没有适用的常模。结果仅供自我反思。请勿用作心理诊断、招聘、职业资格或能力评定。',
+  source: bigFiveSource,
+  cover: new URL('../assets/p03-r02/big-five.webp', import.meta.url).href,
+  versions: {
+    content: 'big-five-ipip50-zh-hans-research-v1',
+    scoring: 'ipip-bffm50-keyed-1-5-v1',
+    report: 'big-five-p03-r02-raw-report-v1',
+  },
+  dimensions,
+  questions: bigFiveItems.map(({ id, dimension, direction, text, original }) => ({
+    id, dimension, direction, question: text, original,
+    options: responseLabels.map((text, index) => ({ id: `${id}-${index + 1}`, text, value: index + 1 })),
+  })),
+};
