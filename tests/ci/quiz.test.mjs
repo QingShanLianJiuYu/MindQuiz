@@ -65,6 +65,27 @@ function expectedScores(quiz, choices) {
   return out;
 }
 
+test('legacy explanation reports a unique highest raw score', () => {
+  const quiz = allTests.find(item => item.id === 'life-movie');
+  const choices = Array.from('AAADDAA', letter => 'ABCD'.indexOf(letter));
+  const { result } = complete(quiz, choices);
+  assert.equal(result.key, 'romance');
+  assert.equal(result.score, 10);
+  assert.ok(result.profile.includes(`「${result.name}」得 10 分，为本次最高`));
+  assert.doesNotMatch(result.profile, /罕见|测试者|人格|心理/);
+});
+
+test('legacy explanation includes every tied leader, even past the display chart limit', () => {
+  const quiz = allTests.find(item => item.id === 'spirit-animal');
+  const choices = Array.from('DABAABAABB', letter => 'ABCD'.indexOf(letter));
+  const { result } = complete(quiz, choices);
+  const leaders = ['fox', 'dolphin', 'deer', 'turtle', 'lion', 'snake'];
+  assert.equal(result.key, leaders[0]);
+  assert.deepEqual(result.allScores.filter(row => row.score === 7).map(row => row.key), leaders);
+  for (const key of leaders) assert.ok(result.profile.includes(`「${quiz.results[key].name}」`));
+  assert.match(result.profile, /均得 7 分，并列本次最高/);
+});
+
 for (const quiz of allTests) {
   test(quiz.id + ' / data integrity', () => {
     assert.ok(quiz.id && quiz.name && Object.hasOwn(categoryConfig, quiz.category));

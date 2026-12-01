@@ -242,7 +242,7 @@ export class TestEngine {
     if (resultKey) {
       const allScores = this.getAllScores();
       const matchPercent = this.getMatchPercent();
-      const profile = this._buildPersonalityProfile(allScores);
+      const profile = this._buildScoreExplanation(allScores);
       const subType = this._getSubTypeHint(allScores);
 
       return {
@@ -251,7 +251,7 @@ export class TestEngine {
         score: maxScore,
         allScores,
         matchPercent,
-        profile,      // 个性化画像文案
+        profile,      // 本次计分说明
         subType       // 次要类型提示
       };
     }
@@ -260,41 +260,17 @@ export class TestEngine {
   }
 
   /**
-   * 生成个性化人格画像文案 — v2.1 基于分数分布+维度组合动态生成
-   * 6种模式：纯粹型、主导型、融合型、多面型、反差型、均衡型
+   * 根据已排序的原始分解释本次最高分，保留所有并列项。
    */
-  _buildPersonalityProfile(allScores) {
+  _buildScoreExplanation(allScores) {
     if (!allScores || allScores.length < 2) return '';
 
-    const top = allScores[0];
-    const second = allScores[1];
-    const third = allScores.length > 2 ? allScores[2] : null;
-    const discrimination = this._getDiscrimination();
-    const consistency = this._getConsistency();
-
-    // 计算top1和top2的百分比差
-    const gap = top.percent - second.percent;
-
-    if (discrimination > 0.65) {
-      // 纯粹型：非常明确指向单一类型
-      return `你的答案以压倒性的${top.percent}%指向「${top.name}」，这在所有测试者中属于非常罕见的高纯度结果。${top.name}的特质已经成为你性格的核心标签，你对自己有着清晰而坚定的认知。`;
-    } else if (discrimination > 0.45 && consistency > 0.65) {
-      // 主导型：有明确倾向，答题一致性高
-      const totalQ = (this.currentTest && this.currentTest.questions) ? this.currentTest.questions.length : this.answers.length;
-      return `在你的${totalQ}道回答中，你始终展现出「${top.name}」的核心倾向（${top.percent}%）。有趣的是，你在某些情境下也会流露出「${second.name}」的影子（${second.percent}%），但这丝毫不影响你本质上是一个典型的${top.name}。`;
-    } else if (discrimination > 0.3 && gap > 10) {
-      // 融合型：两种类型明显但有主次
-      return `你身上同时具备「${top.name}」（${top.percent}%）和「${second.name}」（${second.percent}%）两种特质，但前者更加突出。这种组合赋予了你独特的魅力——你既有${top.name}的核心力量，又不失${second.name}带来的灵动与平衡。`;
-    } else if (discrimination > 0.15 && third && third.percent > 20) {
-      // 多面型：三种类型都比较突出
-      return `你是一个难以被单一标签定义的人——「${top.name}」（${top.percent}%）、「${second.name}」（${second.percent}%）、「${third.name}」（${third.percent}%）在你身上几乎形成了三足鼎立。这意味着你拥有极强的情境适应力，能在不同场合展现不同的面貌。`;
-    } else if (discrimination <= 0.15) {
-      // 均衡型：各维度分布非常均匀
-      return `你的结果呈现出罕见的均衡分布——没有任何一个类型完全主导你的性格。这说明你是一个高度灵活的人，能够在不同情境中自然切换模式。虽然我们为你匹配了「${top.name}」，但你其实拥有每种类型的精华。`;
-    } else {
-      // 反差型：答题一致性低但有倾向
-      return `你主要呈现出「${top.name}」的特质（${top.percent}%），但你的答题路径很有意思——在一些关键问题上，你的选择出人意料地偏向了「${second.name}」。这种"反差"恰恰说明你的性格比表面看起来更有深度和层次。`;
-    }
+    const highestScore = allScores[0].score;
+    const leaders = allScores.filter(item => item.score === highestScore);
+    const names = leaders.map(item => `「${item.name}」`).join('、');
+    const basis = '各项得分按本次所选答案的预设权重相加。';
+    if (leaders.length === 1) return `${basis}${names}得 ${highestScore} 分，为本次最高。`;
+    return `${basis}${names}均得 ${highestScore} 分，并列本次最高。上方标题按题库顺序显示其中一项。`;
   }
 
   /**

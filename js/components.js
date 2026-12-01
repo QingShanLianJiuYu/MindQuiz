@@ -349,8 +349,8 @@ export function renderResult(animalResult, container, recommendedTests) {
       </div>
       ${animalResult.profile ? `
         <div style="margin: 0 0 1.5rem; padding: 1.15rem 1.3rem; background: linear-gradient(135deg, #f5f3ff 0%, #fce7f3 100%); border-radius: 1rem; border-left: 4px solid #7c3aed; text-align: left;">
-          <div style="font-size: 0.82rem; color: #7c3aed; font-weight: 700; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
-            <i class="fas fa-fingerprint"></i> 你的专属解读
+          <div role="heading" aria-level="3" style="font-size: 0.82rem; color: #7c3aed; font-weight: 700; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
+            <i class="fas fa-calculator" aria-hidden="true"></i> 本次计分说明
           </div>
           <div style="font-size: 0.9rem; color: #4b5563; line-height: 1.75;">${animalResult.profile}</div>
         </div>
