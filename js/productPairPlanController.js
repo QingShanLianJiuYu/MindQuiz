@@ -4,6 +4,11 @@ import { pairPlanningContent } from './productPairPlanContent.js';
 import { renderPairPlan } from './productPairPlanView.js';
 
 const terminal = new Set(['expired', 'withdrawn', 'closed']);
+const touchRepeatMs = 350;
+
+function samePoint(point, x, y) {
+  return point && Math.hypot(x - point.x, y - point.y) <= 6;
+}
 
 export function mountPairPlanning({ stageBar }) {
   const root = document.createElement('main');
@@ -17,6 +22,7 @@ export function mountPairPlanning({ stageBar }) {
   let serial = 0;
   let expiry;
   let lastPointer;
+  let pendingTouch;
 
   function schedule(view) {
     clearTimeout(expiry);
@@ -55,6 +61,7 @@ export function mountPairPlanning({ stageBar }) {
   function reset() {
     session = undefined;
     lastPointer = undefined;
+    pendingTouch = undefined;
     show({ phase: 'intro' });
   }
 
@@ -64,20 +71,29 @@ export function mountPairPlanning({ stageBar }) {
     dispatch('answer', { questionId: input.dataset.questionId, optionId: input.dataset.optionId });
   });
 
+  root.addEventListener('pointerdown', event => {
+    pendingTouch = event.isTrusted && event.pointerType === 'touch'
+      ? { x: event.clientX, y: event.clientY } : undefined;
+  }, { capture: true });
+  root.addEventListener('pointercancel', () => { pendingTouch = undefined; }, { capture: true });
+
   root.addEventListener('click', event => {
+    const { clientX: x, clientY: y, detail, timeStamp } = event;
+    // WebKit can report a touch-generated click as a mouse click with detail 1.
+    const fromTouch = Boolean(event.isTrusted && detail > 0 && samePoint(pendingTouch, x, y));
+    pendingTouch = undefined;
     const button = event.target.closest('button[data-action^="pair-"]');
     const answer = event.target.closest('.mq-pair-option');
     if (!button && !answer) return;
     const phase = session?.phase ?? 'intro';
-    const { clientX: x, clientY: y, detail } = event;
-    const relocated = detail > 1 && lastPointer && lastPointer.phase !== phase &&
-      Math.hypot(x - lastPointer.x, y - lastPointer.y) <= 6;
+    const repeated = fromTouch ? lastPointer?.touch && timeStamp - lastPointer.at <= touchRepeatMs : detail > 1;
+    const relocated = repeated && lastPointer && lastPointer.phase !== phase && samePoint(lastPointer, x, y);
     if (relocated || document.hidden) {
       // Cancel the label's native activation before a spurious radio change can fire.
       event.preventDefault();
       return;
     }
-    if (detail > 0) lastPointer = { x, y, phase };
+    if (detail > 0) lastPointer = { x, y, phase, touch: fromTouch, at: timeStamp };
     else if (button) lastPointer = undefined;
     if (!button) return;
 

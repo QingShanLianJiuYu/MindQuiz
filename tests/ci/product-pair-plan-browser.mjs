@@ -68,6 +68,7 @@ async function samePointTwice(page, node) {
   const y = bounds.y + bounds.height / 2;
   await page.touchscreen.tap(x, y);
   await page.touchscreen.tap(x, y);
+  return { x, y };
 }
 
 async function fillSeat(page, { keyboard, answers, offer, name, firstSeat, rapid, rapidConsent }) {
@@ -76,11 +77,21 @@ async function fillSeat(page, { keyboard, answers, offer, name, firstSeat, rapid
   if (rapid) await samePointTwice(page, continueButton);
   else await activate(page, continueButton, keyboard);
   await phase(page, 'consent');
-  if (rapidConsent) await samePointTwice(page, control(page, 'consent'));
+  let consentPoint;
+  if (rapidConsent) consentPoint = await samePointTwice(page, control(page, 'consent'));
   else await activate(page, control(page, 'consent'), keyboard);
   await phase(page, 'answer');
   assert.equal(await root(page).locator('input:checked').count(), 0);
   assert.equal(await control(page, 'prepare-offer').isDisabled(), true);
+  if (consentPoint) {
+    const answerAtPoint = await page.evaluate(({ x, y }) =>
+      document.elementFromPoint(x, y)?.closest('.mq-pair-option')?.querySelector('input')?.dataset.optionId,
+    consentPoint);
+    assert.ok(answerAtPoint, 'the tablet repeat must hit a newly visible option');
+    await page.waitForTimeout(400);
+    await page.touchscreen.tap(consentPoint.x, consentPoint.y);
+    assert.equal(await input(page, answerAtPoint).isChecked(), true);
+  }
   for (const choice of answers) {
     const radio = input(page, choice);
     await activate(page, keyboard ? radio : radio.locator('..'), keyboard, 'Space');
