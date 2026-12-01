@@ -411,6 +411,7 @@ function handleOptionSelect(optionIndex) {
   const attempt = currentAttempt;
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
   const questionIndex = engine.currentIndex;
+  if (product && engine.getSelectedOption(questionIndex) === optionIndex) return;
   if (!engine.selectAnswer(questionIndex, optionIndex)) return;
 
   modalContent.querySelectorAll('.option-btn').forEach((button, index) => {
@@ -928,7 +929,9 @@ if (modalContent) {
 
       case 'select-option': {
         const index = target.dataset.optionIndex;
-        if (index !== undefined && /^\d+$/.test(index) && e.detail <= 1) handleOptionSelect(Number(index));
+        if (index !== undefined && /^\d+$/.test(index) && (product || e.detail <= 1)) {
+          handleOptionSelect(Number(index));
+        }
         break;
       }
 

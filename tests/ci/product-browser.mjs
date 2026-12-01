@@ -35,6 +35,11 @@ const reportStructures = {
   'communication-style': ['action', 'evidence', 'example', 'strength', 'limitation'],
   'happiness-source': ['example', 'evidence', 'action', 'strength', 'limitation'],
 };
+const reportLimits = {
+  'spirit-animal': /没有概率、人格能力或排名含义/,
+  'communication-style': /不用于评价沟通能力、关系质量或工作表现/,
+  'happiness-source': /不衡量幸福程度，也不用于健康诊断/,
+};
 const viewports = [
   { name: 'desktop', width: 1440, height: 900, touch: false },
   { name: 'phone', width: 390, height: 844, touch: true },
@@ -42,7 +47,7 @@ const viewports = [
   { name: 'narrow', width: 320, height: 780, touch: true },
 ];
 
-const phase = process.env.MQ_CANDIDATE_PHASE ?? '2';
+const phase = process.env.MQ_CANDIDATE_PHASE ?? '3';
 assert.ok(['2', '3'].includes(phase), 'MQ_CANDIDATE_PHASE must be 2 or 3');
 const testIds = phase === '2' ? ['spirit-animal'] : Object.keys(fixtures);
 const evidenceDir = process.env.MQ_CANDIDATE_EVIDENCE_DIR
@@ -255,7 +260,10 @@ async function assertResult(page, site, id, expected) {
   assert.equal(observedScore, expected.topScore, 'engine score equals independent numerical fixture');
   const report = await modal(page).innerText();
   assert.match(report, /这次的选择|本次选择/);
-  assert.match(report, /局限|使用范围|不能/);
+  const method = modal(page).locator('.mq-report-grid aside');
+  await method.getByRole('heading', { name: '使用范围', exact: true }).waitFor();
+  assert.match(await method.innerText(), reportLimits[id],
+    'the report discloses a concrete limit for this test type');
   assert.doesNotMatch(report, /匹配度|稀有度|超过全国|参与人数|准确率/);
   if (expected.keys.length > 1) assert.match(report, /相同|并列/);
   await assertLayout(page, 'report');

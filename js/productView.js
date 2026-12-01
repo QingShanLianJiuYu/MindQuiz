@@ -63,7 +63,7 @@ export function activateCandidateView() {
   footer.innerHTML = `<div class="mq-shell" id="candidate-privacy">
     <h2>方法与隐私</h2>
     <p>测试按这次的选择生成报告。开始前可以查看方法与适用范围。</p>
-    <p>答题进度可以选择在本机保留 24 小时。完成记录需要主动保存，可在本机历史中清除。</p>
+    <p>开启本机续答后，最后一次保存起 24 小时内可恢复。过期草稿在下次打开对应测试时清除。完成记录需要主动保存，可在本机历史中清除。</p>
   </div>`;
 }
 
@@ -205,7 +205,7 @@ export function renderCandidateResult(test, report, container, { saved = false, 
     </div>${cover()}</header>
     <div class="mq-report-grid">
       <div class="mq-report-entries">${winners.map(winner => reportEntry(test, winner, format.sections, winners.length > 1)).join('')}</div>
-      <aside class="mq-aside"><h3>结果如何计算</h3><p>${text(test.method)}</p><p>${text(test.limitations)}</p>
+      <aside class="mq-aside"><h3>结果如何计算</h3><p>${text(test.method)}</p><h3>使用范围</h3><p>${text(test.limitations)}</p>
         <details class="mq-versions"><summary>本次内容版本</summary><p>题目 ${text(report.version.content)}<br>计分 ${text(report.version.scoring)}<br>解释 ${text(report.version.report)}</p></details>
       </aside>
     </div>
