@@ -992,7 +992,9 @@ if (modalContent) {
 
       case 'select-option': {
         const index = target.dataset.optionIndex;
-        if (index !== undefined && /^\d+$/.test(index) && (product || e.detail <= 1)) {
+        // A repeated touch may land on an option after the question redraws on a short screen.
+        const allowsRepeatedClick = product && !isResearchTest(currentAttempt?.test);
+        if (index !== undefined && /^\d+$/.test(index) && (allowsRepeatedClick || e.detail <= 1)) {
           handleOptionSelect(Number(index));
         }
         break;
