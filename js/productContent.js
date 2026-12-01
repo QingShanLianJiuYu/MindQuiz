@@ -201,8 +201,178 @@ const spiritAnimal = defineCandidate({
   },
 });
 
+const communicationStyle = defineCandidate({
+  id: 'communication-style',
+  name: '你的沟通风格是什么？',
+  summary: '从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。',
+  purpose: '观察自己在协作、倾诉或分歧时如何开场，从结果中试一句可以用在下次对话的话。',
+  audience: '想为同伴协调、朋友倾诉、分歧表达或边界沟通找到一个起点的人。',
+  duration: 2,
+  category: 'personality',
+  method: '每个选项给一个开场方式主权重和另一个方式辅权重。报告展示本次最高分的全部方式，并列表示这些开场同样贴近本次题目选择。',
+  limitations: '结论只覆盖这些题目里的自选开场。对不同人或场合可以有不同说法。结果不用于评价沟通能力、关系质量或工作表现。',
+  claimStatus: '沟通反思',
+  reportKind: 'communication',
+}, [
+  question('C-01', '群里有伙伴问「这件事怎么处理？」你最先会怎么回应？', [
+    ['A', '先回建议的方案和预计时间', { direct: 3, amiable: 1 }],
+    ['B', '看一下相关记录，再列出几个备选', { analytical: 3, direct: 1 }],
+    ['C', '先说明自己愿意接手，再讲为什么这样想', { expressive: 3, amiable: 1 }],
+    ['D', '先问受影响的伙伴怎么看，再回到群里', { amiable: 3, expressive: 1 }],
+  ]),
+  question('C-02', '讨论进行到一半，你发现自己看到的数据不同。你会怎么开场？', [
+    ['A', '核对来源之后再说「这里可能需要确认一下」', { analytical: 3, direct: 1 }],
+    ['B', '当场用一句话指出这个数字需要核对', { direct: 3, analytical: 1 }],
+    ['C', '讨论结束后找对方私下商量怎么核对', { amiable: 3, expressive: 1 }],
+    ['D', '说明这个数字与自己看到的有差异，并举例澄清', { expressive: 3, amiable: 1 }],
+  ]),
+  question('C-03', '一位朋友来聊与亲近的人发生的分歧。你通常如何开场？', [
+    ['A', '说出自己听到后最明显的感受', { expressive: 3, amiable: 1 }],
+    ['B', '先听完，再问朋友需要什么支持', { amiable: 3, expressive: 1 }],
+    ['C', '问朋友要不要一起想一个下一步', { direct: 3, analytical: 1 }],
+    ['D', '先确认事情经过和仍不清楚的细节', { analytical: 3, direct: 1 }],
+  ]),
+  question('C-04', '伙伴说上次一起定的方案遇到了问题。你最先会怎么说？', [
+    ['A', '先问对方最担心的影响，一起想怎样调整', { amiable: 3, expressive: 1 }],
+    ['B', '讲清自己听到这件事时的感受和意图', { expressive: 3, amiable: 1 }],
+    ['C', '对照原来的约定，找出理解不一致的地方', { analytical: 3, direct: 1 }],
+    ['D', '请对方说出最需要先改的一点', { direct: 3, analytical: 1 }],
+  ]),
+  question('C-05', '刚认识的人送你一份不太需要的礼物。你最可能怎么回应？', [
+    ['A', '当场感谢，并直接说明自己暂时用不上', { direct: 3, amiable: 1 }],
+    ['B', '说说自己收到心意时的感受', { expressive: 3, amiable: 1 }],
+    ['C', '先道谢，找合适的时间私下说明自己是否用得上', { amiable: 3, expressive: 1 }],
+    ['D', '先问它的用途，弄清怎么用之后再回应', { analytical: 3, direct: 1 }],
+  ]),
+  question('C-06', '活动最后，讲者提出一个你不完全同意的观点。你会怎么回应？', [
+    ['A', '先查一下支持不同看法的资料，准备一个问题', { analytical: 3, direct: 1 }],
+    ['B', '说出自己哪里不认同，再用一个例子解释为什么', { expressive: 3, amiable: 1 }],
+    ['C', '等活动结束后私下请教讲者', { amiable: 3, expressive: 1 }],
+    ['D', '当场用一句话说明自己想讨论的分歧', { direct: 3, analytical: 1 }],
+  ]),
+], {
+  direct: {
+    name: '先讲重点',
+    headline: '先讲重点',
+    example: '在群里协调任务时，用一句话写清下一步和时间。',
+    strength: '把要讨论的行动放在前面，有助于大家用更短的时间对齐下一步。',
+    limitation: '紧急沟通时有帮助。需要表达关心时，只有结论可能显得生硬。',
+    action: '先说你建议的行动，再问一句对方有什么顾虑。',
+  },
+  analytical: {
+    name: '先核对信息',
+    headline: '先核对信息',
+    example: '发现会议里的数字有出入时，先确认口径和来源。',
+    strength: '先定来源和口径，能把事实分歧和观点分歧区分开。',
+    limitation: '复杂问题更容易厘清。时间紧时可以先说明目前能确认的一点。',
+    action: '用一句话区分已经确认的事实和仍待核对的信息。',
+  },
+  expressive: {
+    name: '先说感受与意图',
+    headline: '先说感受与意图',
+    example: '大家还没形成共识时，用一个例子解释自己为什么关注这件事。',
+    strength: '给出感受和一件具体的事情，可以让抽象的分歧落到同一场景。',
+    limitation: '生动的例子有助于接住话题。意见不合时留出停顿，让对方也能表达。',
+    action: '分享例子后，补一句你希望大家现在讨论的问题。',
+  },
+  amiable: {
+    name: '先听清彼此需求',
+    headline: '先听清彼此需求',
+    example: '朋友来倾诉时，先给对方讲完的空间，再问需要哪种支持。',
+    strength: '先确认彼此需要，可以分清对方想被倾听还是想一起找办法。',
+    limitation: '关照双方的感受时有帮助。涉及安排或边界时，也要给出自己的选项。',
+    action: '复述你听到的需要，然后说清自己能做的一件事。',
+  },
+});
+
+const happinessSource = defineCandidate({
+  id: 'happiness-source',
+  name: '你的幸福感来源于什么？',
+  summary: '回顾过去两周让你觉得满足的片段，从中挑一个小行动。',
+  purpose: '用近期选择整理自己想为哪种体验留一点时间，并获得可在一周内试一试的行动。',
+  audience: '希望温和回顾近期生活、寻找小行动的人。可随时退出。',
+  duration: 2,
+  category: 'emotion',
+  method: '选项给连接、进展、自主探索与安静休息四个主题累加主辅权重。报告展示最高分主题以及可选的小行动。',
+  limitations: '答案取决于本次回忆和题面选择。反馈适用于近期生活反思。不衡量幸福程度，也不用于健康诊断。',
+  claimStatus: '生活反思',
+  reportKind: 'reflection',
+}, [
+  question('H-01', '回想近两周一个让你觉得满足的时刻。它最接近下面哪一种？', [
+    ['C', '尝试新事物带来的新鲜感', { freedom: 3, achievement: 1 }],
+    ['A', '和重要的人共度的温暖时光', { relational: 3, serenity: 1 }],
+    ['D', '安静独处时内心的平和', { serenity: 3, relational: 1 }],
+    ['B', '完成某件事后的成就感', { achievement: 3, freedom: 1 }],
+  ]),
+  question('H-02', '理想的周末，你最想怎么度过？', [
+    ['D', '给自己空出一段安静时间', { serenity: 3, relational: 1 }],
+    ['B', '完成一件自己在意的小事', { achievement: 3, freedom: 1 }],
+    ['A', '约熟悉的人聊一会儿', { relational: 3, freedom: 1 }],
+    ['C', '试一件平时没做过的小事', { freedom: 3, achievement: 1 }],
+  ]),
+  question('H-03', '过去两周，你最想给哪种体验多留一点时间？', [
+    ['B', '做完一件搁置了的小事', { achievement: 3, freedom: 1 }],
+    ['D', '放慢节奏，空出一点休息时间', { serenity: 3, relational: 1 }],
+    ['C', '按自己的方式试一个新点子', { freedom: 3, achievement: 1 }],
+    ['A', '和喜欢的人聊聊彼此近况', { relational: 3, serenity: 1 }],
+  ]),
+  question('H-04', '听到下面哪句话最能打动你？', [
+    ['A', '"有你真好，我们彼此陪伴"', { relational: 3, serenity: 1 }],
+    ['C', '"去做你想做的，我支持你"', { freedom: 3, achievement: 1 }],
+    ['B', '"你比想象中更优秀"', { achievement: 3, freedom: 1 }],
+    ['D', '"慢慢来，一切都会好的"', { serenity: 3, relational: 1 }],
+  ]),
+  question('H-05', '最近一次完成任务或日常安排，哪一部分最让你满足？', [
+    ['D', '从容做完之后还能停下来休息', { serenity: 3, relational: 1 }],
+    ['C', '能自己选择做法和顺序', { freedom: 3, achievement: 1 }],
+    ['B', '让卡住的事情有一点进展', { achievement: 3, freedom: 1 }],
+    ['A', '和他人一起完成一件事的过程', { relational: 3, serenity: 1 }],
+  ]),
+  question('H-06', '回想过去两周，如果只留一个片段提醒自己，这个片段更可能是？', [
+    ['B', '一件事情有了进展', { achievement: 3, freedom: 1 }],
+    ['A', '和熟悉的人自在相处', { relational: 3, serenity: 1 }],
+    ['C', '自己决定怎么用一段时间', { freedom: 3, achievement: 1 }],
+    ['D', '安静地休息了一会儿', { serenity: 3, relational: 1 }],
+  ]),
+], {
+  relational: {
+    name: '连接与陪伴',
+    headline: '连接与陪伴',
+    example: '最近让你满足的片段，可能包括一段被认真听见的对话。',
+    strength: '让连接变成一次时间明确的小约定，有时比等一个大计划更容易开始。',
+    limitation: '能相约的时间和人会变，近期没能见面也不必勉强。可以从一条不急着收回信的问候开始。',
+    action: '这周找一个合适的时间，约可信任的人聊十分钟。',
+  },
+  achievement: {
+    name: '推进与完成',
+    headline: '推进与完成',
+    example: '把一件搁置的事往前推一点，也可能让你感到满足。',
+    strength: '注意一件事的进展，可以帮你看见哪些做法想继续。',
+    limitation: '一次完成感不能代表每段时间的生活状态。计划被打断时，可以只记下已经推进的一点。',
+    action: '挑一件十五分钟内能完成的事，做完后记下哪一步最满足。',
+  },
+  freedom: {
+    name: '探索与选择',
+    headline: '探索与选择',
+    example: '试一条新路线，或按自己的节奏安排一点时间，可能比期待的大事更有意思。',
+    strength: '对一段时间拥有一点选择权，可以帮你发现什么体验值得保留。',
+    limitation: '尝试新事也需要精力。选择有限的那天，可以只挑一件自己能决定的小事。',
+    action: '这周尝试一件免费的、平时没做过的小事。',
+  },
+  serenity: {
+    name: '安静与舒缓',
+    headline: '安静与舒缓',
+    example: '不用回应消息的一段空白时间，可能就是这几天想留住的片段。',
+    strength: '主动留一段不赶时间的片刻，可以帮助你察觉什么样的休息适合自己。',
+    limitation: '有些阶段很难留出安静时间。短一点的休息同样可以观察，也不必给自己设固定标准。',
+    action: '留十分钟给一件安静的小事，结束后观察它是否让你舒服。',
+  },
+});
+
 const candidateTests = {
   'spirit-animal': spiritAnimal,
+  'communication-style': communicationStyle,
+  'happiness-source': happinessSource,
 };
 
 export function getCandidateTest(id) {

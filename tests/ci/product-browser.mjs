@@ -30,6 +30,11 @@ const fixtures = {
     modified: { answers: 'BAAAAA', keys: ['relational'], topScore: 15 },
   },
 };
+const reportStructures = {
+  'spirit-animal': ['evidence', 'example', 'strength', 'limitation', 'action'],
+  'communication-style': ['action', 'evidence', 'example', 'strength', 'limitation'],
+  'happiness-source': ['example', 'evidence', 'action', 'strength', 'limitation'],
+};
 const viewports = [
   { name: 'desktop', width: 1440, height: 900, touch: false },
   { name: 'phone', width: 390, height: 844, touch: true },
@@ -232,6 +237,9 @@ async function assertResult(page, site, id, expected) {
     (await keys.evaluateAll(cards => cards.map(card => card.dataset.resultKey))).sort(),
     expected.keys, 'report contains exactly the independently expected winners',
   );
+  const structure = await keys.first().locator('[data-report-block]').evaluateAll(
+    blocks => blocks.map(block => block.dataset.reportBlock));
+  assert.deepEqual(structure, reportStructures[id], 'the report emphasizes the requested type-specific sections');
   const observedScore = await page.evaluate(async ({ origin, testId, letters }) => {
     const { getCandidateTest } = await import(origin + '/js/productContent.js');
     const { TestEngine } = await import(origin + '/js/tests.js');
@@ -262,6 +270,8 @@ async function verifyShare(page, site, id, filename, { testFailure = false, incl
     const toggle = action(page, 'candidate-share-toggle');
     assert.equal(await toggle.isChecked(), false, 'share omits result details by default');
     if (includeCharacter) await toggle.check();
+  } else {
+    assert.equal(await action(page, 'candidate-share-toggle').count(), 0, 'personal reflection result cannot be embedded');
   }
   assert.equal(await preview.locator('img').evaluate(async image => {
     await image.decode();
@@ -297,6 +307,8 @@ async function verifyShare(page, site, id, filename, { testFailure = false, incl
 async function verifyHistory(page, site, filename) {
   const entries = page.locator('#history-container [data-action="candidate-history"]');
   const stored = () => page.evaluate(() => localStorage.getItem('mindquiz.p02-r01.history'));
+  const legacyRecord = '[{"testId":"spirit-animal","resultKey":"owl","resultName":"既有记录"}]';
+  await page.evaluate(record => localStorage.setItem('quiz_site_history:guest', record), legacyRecord);
   assert.equal(await entries.count(), 0, 'report and PNG download did not silently save history');
   assert.ok(!(await stored()) || JSON.parse(await stored()).length === 0, 'no implicit record in storage');
   await action(page, 'candidate-save').click();
@@ -324,6 +336,8 @@ async function verifyHistory(page, site, filename) {
   await entries.first().waitFor({ state: 'hidden' });
   await page.reload();
   assert.equal(await entries.count(), 0, 'cleared history does not return after refresh');
+  assert.equal(await page.evaluate(() => localStorage.getItem('quiz_site_history:guest')), legacyRecord,
+    'candidate history actions preserve existing guest data');
 }
 
 async function exercisePath(page, site, viewport, id, fixture) {
@@ -403,6 +417,9 @@ async function verifyInterruptedSessions(page, context, site, id, fixture) {
   await choose(page, fixture, 0, 'A');
   await action(page, 'next-question').click();
   await currentQuestion(page, 1);
+  const retained = JSON.parse(await draftEntry());
+  assert.ok(retained.expiresAt - Date.now() > 23 * 60 * 60 * 1000 && retained.expiresAt - Date.now() <= 24 * 60 * 60 * 1000,
+    'enabled draft is capped at 24 hours');
   await page.reload();
   await resume.click();
   await currentQuestion(page, 1);
@@ -414,6 +431,16 @@ async function verifyInterruptedSessions(page, context, site, id, fixture) {
   await page.reload();
   await start.waitFor();
   assert.equal(await resume.count(), 0, 'turning off draft removes the stored draft');
+  await start.click();
+  await draft.check();
+  await page.evaluate(key => {
+    const draft = JSON.parse(localStorage.getItem(key));
+    draft.expiresAt = Date.now() - 1000;
+    localStorage.setItem(key, JSON.stringify(draft));
+  }, 'mindquiz.p02-r01.draft.' + id);
+  await page.reload();
+  await modal(page).getByText('旧草稿已过期或与当前版本不符，请重新开始。').waitFor();
+  assert.equal(await draftEntry(), null, 'expired draft was removed');
   await start.click();
   await action(page, 'close-modal').click();
   await page.getByRole('button', { name: '确定退出', exact: true }).click();
@@ -431,7 +458,7 @@ async function verifyInterruptedSessions(page, context, site, id, fixture) {
     fixture.ordinary.keys, 'fully loaded guest flow is usable without an API connection',
   );
   await context.setOffline(false);
-  return { id, offlineKeyboardAnswers: fixture.ordinary.answers.length, draftOffByDefault: true, explicitDraftRestored: true };
+  return { id, offlineKeyboardAnswers: fixture.ordinary.answers.length, draftOffByDefault: true, explicitDraftRestored: true, expiredDraftCleared: true };
 }
 
 async function checkUnavailableStorage(page, site, id, fixture) {
@@ -449,6 +476,40 @@ async function checkUnavailableStorage(page, site, id, fixture) {
   assert.equal(await action(page, 'candidate-save').isEnabled(), true);
   assert.equal(await modal(page).locator('[data-result-key]').count(), fixture.ordinary.keys.length);
   return { id, answerWorks: true, saveFailureShown: true };
+}
+
+async function verifyCoverFailure(browser, site) {
+  const context = await browser.newContext();
+  try {
+    const page = await context.newPage();
+    const coverUrl = site.origin + '/assets/p02-r01/clear-record.webp';
+    const runtimeErrors = [];
+    let failedDownloads = 0;
+    let coverRequests = 0;
+    page.on('pageerror', error => runtimeErrors.push(error.message));
+    page.on('download', () => failedDownloads++);
+    await page.route(coverUrl, route => {
+      coverRequests++;
+      return route.fulfill({ status: 503, contentType: 'text/plain', body: 'intentional QA fixture' });
+    });
+    const id = 'spirit-animal';
+    const fixture = fixtures[id];
+    await openIntro(page, site, id);
+    await action(page, 'start-test').click();
+    await answerQuestions(page, fixture, fixture.ordinary.answers, 'click');
+    await action(page, 'candidate-share').click();
+    await action(page, 'candidate-download').click();
+    await modal(page).getByText('这次未能生成图片，可以重试或复制测试链接。').waitFor();
+    assert.ok(coverRequests > 0, 'same-origin asset was actually requested and denied');
+    assert.equal(await action(page, 'candidate-download').isEnabled(), true);
+    assert.equal(failedDownloads, 0, 'failed cover does not claim successful PNG download');
+    await action(page, 'candidate-share-back').click();
+    await assertResult(page, site, id, fixture.ordinary);
+    assert.deepEqual(runtimeErrors, [], 'asset failure avoids uncaught JS errors');
+    return { id, simulatedStatus: 503, coverRequests, failedDownloads, reportRetained: true };
+  } finally {
+    await context.close();
+  }
 }
 
 const site = await startProductCandidate();
@@ -488,6 +549,7 @@ try {
     record('storage failure', await observePage(browser, site, viewports[0],
       page => checkUnavailableStorage(page, site, id, fixtures[id])));
   }
+  record('cover asset HTTP failure', await verifyCoverFailure(browser, site));
 } finally {
   await browser?.close();
   await site.close();

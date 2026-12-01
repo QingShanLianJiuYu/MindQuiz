@@ -22,6 +22,37 @@ const vectors = [
     // Bear 2+3+2+2, wolf 2+3+1+2. The owl receives no contribution.
     scores: { wolf: 8, eagle: 3, bear: 9, fox: 1, owl: 0, dolphin: 6, deer: 7, leopard: 6, butterfly: 7, turtle: 5, lion: 6, snake: 3 },
   },
+  {
+    testId: 'communication-style', id: 'mixed analytical', letters: 'BADBCD', winners: ['analytical'],
+    // Analytical = C-01-B (3) + C-02-A (3) + C-03-D (3) + C-06-D (1).
+    scores: { direct: 6, analytical: 10, expressive: 4, amiable: 4 },
+  },
+  {
+    testId: 'communication-style', id: 'three-way tie', letters: 'AAAAAB', winners: ['direct', 'expressive', 'amiable'],
+    // Direct 3+1+3, expressive 3+1+3, amiable 1+1+3+1+1.
+    scores: { direct: 7, analytical: 3, expressive: 7, amiable: 7 },
+  },
+  {
+    testId: 'communication-style', id: 'every selection prioritizes the same method', letters: 'ABCDAD', winners: ['direct'],
+    // Each choice gives direct 3; the first and fifth give amiable 1, the others analytical 1.
+    scores: { direct: 18, analytical: 4, expressive: 0, amiable: 2 },
+  },
+  {
+    testId: 'happiness-source', id: 'mixed freedom', letters: 'ACDBCC', winners: ['freedom'],
+    // Freedom = H-02-C (3) + H-04-B (1) + H-05-C (3) + H-06-C (3).
+    scores: { relational: 4, achievement: 6, freedom: 10, serenity: 4 },
+  },
+  {
+    testId: 'happiness-source', id: 'two-way tie', letters: 'AAABBB', winners: ['relational', 'achievement'],
+    // The first three give relational 3; the last three give achievement 3.
+    // H-02-A and the last three give freedom 1; the other A choices give serenity 1.
+    scores: { relational: 9, achievement: 9, freedom: 4, serenity: 2 },
+  },
+  {
+    testId: 'happiness-source', id: 'same original option across varied display positions', letters: 'DDDDDD', winners: ['serenity'],
+    // Each stable D gives serenity 3 and relational 1, regardless of where D is shown.
+    scores: { relational: 6, achievement: 0, freedom: 0, serenity: 18 },
+  },
 ];
 
 function complete({ testId, letters }) {
@@ -75,7 +106,7 @@ for (const vector of vectors) {
 }
 
 test('candidate content has stable option IDs and inherits legacy weights without replacing the legacy catalog', () => {
-  assert.deepEqual(listCandidateTests().map(({ id }) => id), ['spirit-animal']);
+  assert.deepEqual(listCandidateTests().map(({ id }) => id), ['spirit-animal', 'communication-style', 'happiness-source']);
   assert.equal(getCandidateTest('constructor'), null);
   assert.equal(getCandidateTest('not-a-candidate'), null);
 
@@ -96,4 +127,11 @@ test('candidate content has stable option IDs and inherits legacy weights withou
       }
     });
   }
+});
+
+test('happiness-source rotates displayed positions while keeping stable option IDs', () => {
+  const quiz = getCandidateTest('happiness-source');
+  assert.deepEqual(quiz.questions.map(question => question.options.map(option => option.letter).join('')), [
+    'CADB', 'DBAC', 'BDCA', 'ACBD', 'DCBA', 'BACD',
+  ]);
 });

@@ -350,13 +350,11 @@ body.mq-product {
 .mq-product .mq-result-entry + .mq-result-entry { margin-top: 16px; }
 .mq-product .mq-result-entry h3 { font-size: clamp(1.22rem, 3vw, 1.72rem); }
 .mq-product .mq-result-headline { margin-top: 5px; font-weight: 630; }
-.mq-product .mq-signals { margin-top: 19px; }
-.mq-product .mq-signals ul { padding-left: 1.15em; margin-block: 6px 0; list-style: disc; }
-.mq-product .mq-signals li { padding-bottom: 6px; }
-.mq-product .mq-signals span { display: block; color: var(--mq-muted); font-size: .82rem; }
-.mq-product .mq-report-sections > div { margin-top: 15px; }
-.mq-product .mq-report-sections dt { font-weight: 720; }
-.mq-product .mq-report-sections dd { margin-top: 4px; }
+.mq-product .mq-report-block { margin-top: 16px; }
+.mq-product .mq-report-block > p { margin-top: 4px; }
+.mq-product .mq-evidence-list { padding-left: 1.15em; margin-top: 6px; list-style: disc; }
+.mq-product .mq-evidence-list li + li { margin-top: 5px; }
+.mq-product .mq-evidence-list span { display: block; color: var(--mq-muted); font-size: .82rem; }
 .mq-product .mq-action-note { border-left: 3px solid var(--mq-blue); padding: 10px 13px; background: #edf4ff; }
 .mq-product .mq-versions { margin-top: 14px; font-size: .84rem; color: var(--mq-muted); }
 .mq-product .mq-versions summary { cursor: pointer; padding-block: 8px; text-underline-offset: 3px; }

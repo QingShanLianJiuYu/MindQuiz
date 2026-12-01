@@ -135,43 +135,76 @@ export function renderCandidateQuestion(test, index, selectedOption, container, 
   </div>`;
 }
 
-function reportEvidence(questions, evidence = []) {
-  if (!evidence.length) return '';
-  return `<div class="mq-signals"><h4>这次的选择</h4><ul>${evidence.map(signal => `<li>
+const reportFormats = {
+  character: {
+    summary: '以下内容来自这一次的选择。',
+    sections: [
+      ['evidence', '这次的选择'],
+      ['example', '在什么情境下有用'],
+      ['strength', '做得顺手的地方'],
+      ['limitation', '可能的局限'],
+      ['action', '带走一个角色动作'],
+    ],
+  },
+  communication: {
+    summary: '从这次的选择里，看看你通常怎样开启一段对话。',
+    sections: [
+      ['action', '下一次怎么开口'],
+      ['evidence', '支持这种开场的选择'],
+      ['example', '放进一段真实对话'],
+      ['strength', '这样回应能帮上什么忙'],
+      ['limitation', '什么时候可以换个说法'],
+    ],
+  },
+  reflection: {
+    summary: '从这次的选择里，回看哪些近期片段让你觉得满足。',
+    sections: [
+      ['example', '回看一个近期片段'],
+      ['evidence', '让你留意到这个主题的选择'],
+      ['action', '给这一周留一个小行动'],
+      ['strength', '做完可以留意什么'],
+      ['limitation', '生活变化时怎样理解结果'],
+    ],
+  },
+};
+
+function reportEvidence(questions, evidence) {
+  return `<ul class="mq-evidence-list">${evidence.map(signal => `<li>
     <strong>${text(signal.text)}</strong><span>${text(questions.find(question => question.id === signal.questionId)?.question)}</span>
-  </li>`).join('')}</ul></div>`;
+  </li>`).join('')}</ul>`;
 }
 
-function reportEntry(test, winner, labels, tied) {
+function reportEntry(test, winner, sections, tied) {
   return `<article class="mq-result-entry" data-result-key="${text(winner.key)}">
-    <h3>${tied ? text(winner.name) : '依据与建议'}</h3><p class="mq-result-headline">${text(winner.headline)}</p>
-    ${reportEvidence(test.questions, winner.evidence)}
-    <dl class="mq-report-sections">
-      <div><dt>${labels.example}</dt><dd>${text(winner.example)}</dd></div>
-      <div><dt>做得顺手的地方</dt><dd>${text(winner.strength)}</dd></div>
-      <div><dt>可能的局限</dt><dd>${text(winner.limitation)}</dd></div>
-      <div class="mq-action-note"><dt>${labels.action}</dt><dd>${text(winner.action)}</dd></div>
-    </dl>
+    <h3>${tied ? text(winner.name) : '依据与建议'}</h3>
+    ${winner.headline !== winner.name ? `<p class="mq-result-headline">${text(winner.headline)}</p>` : ''}
+    ${sections.map(([key, heading]) => {
+      if (key === 'evidence' && !winner.evidence.length) return '';
+      const content = key === 'evidence' ? reportEvidence(test.questions, winner.evidence) : `<p>${text(winner[key])}</p>`;
+      return `<section class="mq-report-block${key === 'action' ? ' mq-action-note' : ''}" data-report-block="${key}">
+        <h4>${heading}</h4>${content}
+      </section>`;
+    }).join('')}
   </article>`;
 }
 
 export function renderCandidateResult(test, report, container, { saved = false, notice: message = '', relatedTests = [] } = {}) {
   const { winners } = report;
   const displayName = winners.map(winner => winner.name).join('、');
-  const labels = { example: '在什么情境下有用', action: '带走一个角色动作' };
+  const format = reportFormats[test.reportKind];
   const related = relatedTests.filter(item => item.id !== test.id);
   container.innerHTML = `${stageBar()}
   <div class="mq-shell mq-stage">
     <header class="mq-report-heading"><div>
       <p class="mq-category">${text(test.claimStatus)}结果</p>
       <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${text(displayName)}</h2>
-      ${winners.length > 1 ? '<p class="mq-lead">这些结果在本次选择中的分数相同，都可以阅读。</p>' : '<p class="mq-lead">以下内容来自这一次的选择。</p>'}
+      <p class="mq-lead">${winners.length > 1 ? '这些结果在本次选择中的分数相同，都可以阅读。' : format.summary}</p>
       <div class="mq-actions"><button type="button" class="mq-button mq-primary" data-action="candidate-share">预览分享</button><button type="button" class="mq-button" data-action="candidate-save"${saved ? ' disabled' : ''}>${saved ? '已保存在本机' : '保存到本机'}</button></div>
       <p class="mq-save-hint">保存后可从本机历史查看结果名称和版本。</p>
       ${notice(message)}
     </div>${cover()}</header>
     <div class="mq-report-grid">
-      <div class="mq-report-entries">${winners.map(winner => reportEntry(test, winner, labels, winners.length > 1)).join('')}</div>
+      <div class="mq-report-entries">${winners.map(winner => reportEntry(test, winner, format.sections, winners.length > 1)).join('')}</div>
       <aside class="mq-aside"><h3>结果如何计算</h3><p>${text(test.method)}</p><p>${text(test.limitations)}</p>
         <details class="mq-versions"><summary>本次内容版本</summary><p>题目 ${text(report.version.content)}<br>计分 ${text(report.version.scoring)}<br>解释 ${text(report.version.report)}</p></details>
       </aside>
