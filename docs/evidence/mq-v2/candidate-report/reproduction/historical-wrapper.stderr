@@ -1,0 +1,20 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'a008d3c4ca38f3fdc51dc534b511107b41cb8f51c02bd592a1aab1ae744e8b8f'
+- '28d154c9b118e7addd47c9b62fea07caede9305b7ab7e62abbdc6400ac984caa'
+
+    at file:///tmp/mq-p05-candidate.CB7ynlOm/build.mjs:16:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'a008d3c4ca38f3fdc51dc534b511107b41cb8f51c02bd592a1aab1ae744e8b8f',
+  expected: '28d154c9b118e7addd47c9b62fea07caede9305b7ab7e62abbdc6400ac984caa',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

@@ -1743,6 +1743,66 @@
       "blocker": null,
       "unblock_when": null,
       "next": "精确源码定向及独立制品通过，c3bb1db 的 22 个精确继承进程正在运行。闭合包另尝试由新归档复建。"
+    },
+    {
+      "id": "MQD-058",
+      "stage": "P05",
+      "title": "从干净 Git 克隆复建 38 文件独立工程制品",
+      "user_value": "临时环境更换后仍可重新取得和验证独立候选",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-046",
+        "MQD-050",
+        "MQD-052"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "只从 Git 读真实源码与六个构建补丁",
+        "验收实跑 70 HTTP、十个答题流程和旧白名单",
+        "可重建，保留旧脚本入口与精确 SHA 不一致的失败证据"
+      ],
+      "files": [
+        "docs/evidence/mq-v2/candidate-report/reproduce.sh"
+      ],
+      "tested_code": "c3bb1dbdd4ff2a70805f05cdfbddd0511bdd1ba7",
+      "evidence": [
+        "docs/evidence/mq-v2/candidate-report/README.md",
+        "docs/evidence/mq-v2/candidate-report/reproduction/wrapper-replay.stdout",
+        "docs/evidence/mq-v2/candidate-report/reproduction/archive-script-replay.stdout"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "清洁克隆和主代理分别运行，均通过。制品用途仍为本地验证。"
+    },
+    {
+      "id": "MQD-059",
+      "stage": "P05",
+      "title": "让旧站 CI 浏览器回归使用真实公开文件白名单",
+      "user_value": "发现制品漏装依赖，避免整目录夹具掩盖 404",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-007",
+        "MQD-055"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "实际 CI 同一旧站命令通过真实 21 文件及显式管理端",
+        "未选候选模块、样式、充值入口返回 404",
+        "候选代码和已有权限无变化"
+      ],
+      "files": [
+        ".github/workflows/quality.yml"
+      ],
+      "tested_code": "1991daf502a93a1401e8ed3375582880baa9036c",
+      "evidence": [
+        "docs/evidence/mq-v2/ci-public-stage/artifact-scope.json",
+        "docs/evidence/mq-v2/ci-public-stage/extracted-browser-step.sh"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "实际暂存和 HTTP 已验证。完整 30 游客、13 可靠性及管理回归正在白名单运行。"
     }
   ]
 }

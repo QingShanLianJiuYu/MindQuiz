@@ -1,0 +1,50 @@
+{
+  "commit": "fbbfe03132f3b9543c49760cf9c0a80720decb9c",
+  "functionalSource": "c3bb1db",
+  "fileCount": 21,
+  "oldBroadFixtureCount": 60,
+  "excludedFilesCount": 39,
+  "sameBytesInRetainedFiles": true,
+  "staged": [
+    "admin.html",
+    "css/style.css",
+    "favicon.svg",
+    "index.html",
+    "js/admin.js",
+    "js/api.js",
+    "js/auth.js",
+    "js/authModal.js",
+    "js/components.js",
+    "js/confetti.js",
+    "js/data.js",
+    "js/history.js",
+    "js/main.js",
+    "js/payChannel.js",
+    "js/paywall.js",
+    "js/quizAttemptLifecycle.js",
+    "js/quizModal.js",
+    "js/share.js",
+    "js/tests.js",
+    "js/userCenter.js",
+    "js/whimsy.js"
+  ],
+  "actualHttp": {
+    "index.html": 200,
+    "admin.html": 200,
+    "js/history.js": 200,
+    "js/productDecisionChecklistContent.js": 404,
+    "recharge.html": 404,
+    "js/productReportPresentation.js": 404,
+    "js/productStorage.js": 404,
+    "css/product-candidate.css": 404
+  },
+  "presentInOldBroadCopyAbsentFromExact": [
+    "js/productDecisionChecklistContent.js",
+    "js/productReportPresentation.js",
+    "js/productStorage.js",
+    "css/product-candidate.css"
+  ],
+  "new_workflow_commit": "1991daf502a93a1401e8ed3375582880baa9036c",
+  "runtime_exact": "c3bb1dbdd4ff2a70805f05cdfbddd0511bdd1ba7",
+  "saved_workflow_body_sha256": "452de092c7c20b6a2c430a3c07d5877ddbd8ae045a72be6397e13033e86d31ca"
+}

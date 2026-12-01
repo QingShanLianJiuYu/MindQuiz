@@ -187,6 +187,19 @@
       "docs/evidence/mq-v2/candidate-report/results/webkit-independent.json",
       "docs/evidence/mq-v2/candidate-report/results/summary.json",
       "docs/evidence/mq-v2/candidate-report/native-entry/proof.json"
-    ]
+    ],
+    "git_reproduction": {
+      "evidence_ref": "fbbfe03132f3b9543c49760cf9c0a80720decb9c",
+      "runtime": "c3bb1dbdd4ff2a70805f05cdfbddd0511bdd1ba7",
+      "ordered_builder_patches": 6,
+      "same_manifest_rebuild": true,
+      "local_http": 70,
+      "local_journeys": 10,
+      "evidence": [
+        "docs/evidence/mq-v2/candidate-report/README.md",
+        "docs/evidence/mq-v2/candidate-report/reproduction/wrapper-replay.stdout",
+        "docs/evidence/mq-v2/candidate-report/reproduction/archive-script-replay.stdout"
+      ]
+    }
   }
 }

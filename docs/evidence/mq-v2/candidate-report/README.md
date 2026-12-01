@@ -23,3 +23,16 @@
 ```sh
 node --experimental-default-type=module report-presentation-browser.mjs guarded-proposal /path/to/MindQuiz
 ```
+
+## 从干净克隆复建
+
+从远端 `fbbfe03` 新克隆后，实际取回所需的八个固定提交，按序应用六个仓库内的补丁。使用 Node 22.23.5、Playwright 1.56.1 和 Chromium 156。构建器保留实验基线 `400a979`，其源码校验实际对应 `c3bb1db`。两个 SHA 分开记录。旧阶段的 `reproduce.sh` 固定 `fbb5324`，直接套到最终生成器会因源码哈希不同而退出。 [提交检查](reproduction/refs.log) · [补丁顺序](reproduction/patch-chain.log) · [旧脚本预期失败](reproduction/historical-wrapper.stderr)
+
+新脚本从 Git 读取源码和证据，在临时目录生成制品，主代理也从当前安全工作区重新跑通。两次都验证 38 文件、16 个 JS、17,743 字节入口、70 条 HTTP、十条完整旅程、两个焦点竞态和默认旧制品。重复构建的清单逐字节相同。 [重建脚本](reproduce.sh) · [干净克隆](reproduction/wrapper-replay.stdout) · [第二次执行](reproduction/archive-script-replay.stdout)
+
+```sh
+QA_BROWSER_DIR=/path/to/playwright-install \
+MQ_NODE22=/path/to/node22 \
+MQ_CHROMIUM_EXECUTABLE=/path/to/chromium \
+bash docs/evidence/mq-v2/candidate-report/reproduce.sh .
+```
