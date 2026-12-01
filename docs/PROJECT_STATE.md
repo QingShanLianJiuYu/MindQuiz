@@ -16,6 +16,7 @@
 - `fc8a0c7` 的 21 项均通过。隔离 WebKit 完成 16 条代表性流程和六条焦点。Safari、真实设备及完整读屏仍在独立验收范围。 [键盘回归](evidence/mq-v2/research-focus/README.md) · [WebKit](evidence/mq-v2/compatibility/webkit/README.md)
 - 最近完整受测功能 `b6bb64e`，21 项退出 0，38 份实际精品 PNG 同原版。包括 `602489d` 的跨引擎连触和共用模态职责。新临时制品复用真实模块，33 文件和 10 条流程另有证据。 [连触](evidence/p03-r06/webkit-consent/README.md) · [模态回归](evidence/mq-v2/modal-slice/final/final-regression.json) · [制品验证](evidence/mq-v2/candidate-closure-modal/README.md)
 - `6ecf3bd` 含旧锁定页真实性修复及完整报告的本次原分说明，两种内容均已通过定向浏览器，精确继承回归继续运行。 [锁定预览](evidence/p03-r07/locked-preview/README.md) · [完整报告](evidence/p03-r07/full-report/README.md)
+- `cce38ef` 移除两个旧百分比显示，用「各项得分」列出完整原分。隔离 5 条和活动两条已通过，两份精确归档的独立视觉和操作复验正在运行。 [原分复核](evidence/p03-r07/raw-points/README.md)
 
 ## 风险、审批和下一项
 

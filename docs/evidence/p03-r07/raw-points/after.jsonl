@@ -1,0 +1,2 @@
+{"status":"PASS","case":"last-question duplicate produces one report, one history write and one quota write","actual":{"question":null,"reports":1,"reportInstalls":1,"history":[{"testId":"spirit-animal","resultKey":"owl"}],"quota":1,"writes":{"history":1,"quota":1}}}
+{"status":"PASS","case":"locked guest report shows the existing offer without invented statistics","actual":{"question":null,"heading":"解锁完整测试报告","reports":1,"reportInstalls":1,"history":[{"testId":"spirit-animal","resultKey":"owl"}],"quota":2,"writes":{"history":1,"quota":0},"inventedPreview":false}}

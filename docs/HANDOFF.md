@@ -13,6 +13,7 @@
 - P03-R08 的 `c5fdc5a` 已通过 20 项。`fc8a0c7` 的 21 项也已完成。另有 WebKit 代表性流程 16 条及焦点六条。 [R08 全量](evidence/p03-r08/final/final-regression.json) · [焦点全量](evidence/mq-v2/research-focus/final/final-regression.json) · [WebKit](evidence/mq-v2/compatibility/webkit/README.md)
 - `b6bb64e` 的双人 WebKit 修订、共用模态抽取和 21 个继承进程均通过，38 份产品 PNG 字节一致。33 文件制品真实复用抽出的模态模块，已完成独立 HTTP、五项实跑和时序。下一步在隔离快照检查共享尝试生命周期的最小提取。 [完整回归](evidence/mq-v2/modal-slice/final/final-regression.json) · [制品复用](evidence/mq-v2/candidate-closure-modal/README.md)
 - `6ecf3bd` 含旧锁定统计清理与完整报告本次计分说明。前后实际访客、合成边界及独立浏览器已经保存。使用新的冻结回归验证 219 单元和 12 可靠性，正式发布问题继续开放。 [锁定预览](evidence/p03-r07/locked-preview/README.md) · [本次原分](evidence/p03-r07/full-report/README.md) · [队列](TASK_QUEUE.json)
+- `cce38ef` 在两种报告去掉旧规则百分比，完整报告列出全部原分。新旧白名单制品的定向浏览器对照通过。下一项共享尝试状态仍在隔离快照检验，合入时保留这一提交的展示调整。 [原分](evidence/p03-r07/raw-points/README.md)
 
 ```sh
 git switch codex/mindquiz-development

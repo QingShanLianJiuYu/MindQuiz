@@ -1307,14 +1307,16 @@
         "js/components.js",
         "js/paywall.js"
       ],
-      "tested_code": null,
+      "tested_code": "cce38efaca9bd0100a76aab964cd5abd30c93693",
       "evidence": [
-        "docs/evidence/p03-r07/full-report/README.md"
+        "docs/evidence/p03-r07/raw-points/README.md",
+        "docs/evidence/p03-r07/raw-points/score-audit.jsonl",
+        "docs/evidence/p03-r07/raw-points/after.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "对实际同答卷运行呈现候选，评审语义和视觉收益后接入。"
+      "next": "五条隔离前后与活动两条通过。独立精确归档组合复验及继承计划继续。"
     }
   ]
 }
