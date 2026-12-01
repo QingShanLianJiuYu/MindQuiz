@@ -526,3 +526,5 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 `6ecf3bd` 含旧锁定页和旧完整报告说明。两组各五个实际场景定向通过。精确继承 20/21，旧界面首次键盘开始超时。保留错误及复现。两次匿名更新在旧归档均导致目录或模态返回失焦，`8adbf7f` 保持实际控件，前后独立对照通过。 [报告](evidence/p03-r07/full-report/README.md) · [原失败](evidence/p03-r07/full-report/inherited-initial/exits.jsonl) · [焦点](evidence/mq-v2/catalog-focus/README.md)
 
 `cce38ef` 两精确浏览器归档五条通过，有十二个原分、手机和桌面锁定及旧实际下载字节对照。`fbb5324` 在此基础上抽取共用作答状态，单元 223 及启动定向通过，其它继承进行中。 [原分](evidence/p03-r07/raw-points/README.md) · [作答模块](evidence/mq-v2/attempt-slice/README.md)
+
+34 文件精品制品的第二次复用同时提供真实作答和模态模块。70 HTTP、10 条完整路径、独立焦点和竞态两条及旧暂存四项通过，276 次浏览器请求均为同源 GET。默认旧版 19 文件，两制品 JS 只共享计分、作答和模态模块。 [复验及源码证明](evidence/mq-v2/candidate-closure-attempt/README.md)

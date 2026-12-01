@@ -1,0 +1,305 @@
+diff --git a/build.mjs b/build.mjs
+--- a/build.mjs
++++ b/build.mjs
+@@ -11,11 +11,13 @@
+ const source = join(home, 'source');
+ const artifact = join(home, 'artifact');
+ const sha = value => createHash('sha256').update(value).digest('hex');
+-const pinned = 'b6bb64e7fa42d4e4448b6a67d81d30169d97cc93';
++const pinned = 'fbb5324ef8e7eace05c71e7b00b28f74b49c7170';
+ const js = await readFile(join(source, 'js/main.js'), 'utf8');
+-assert.equal(sha(js), '1088fa271bea05dd07c8e29c9c12ea00fd3e2316ba2b48b8c345ee0c2228e22f');
+-const modalSha256 = 'cb8e012d09018ae1a11947a862d71605160292c1874d6e3da6c67bddfc772caf';
+-assert.equal(sha(await readFile(join(source, 'js/quizModal.js'))), modalSha256);
++assert.equal(sha(js), 'a008d3c4ca38f3fdc51dc534b511107b41cb8f51c02bd592a1aab1ae744e8b8f');
++const modalSha256 = '81bd8321570bf39eb01ef2dc6d92b35449f6fea379a0139e1823954200d3bc64';
++const attemptSha256 = '1234c6092d4d1a49d4aed14d30859da2038ca2d93d3547bfbb62c833e2abaafe';
++assert.equal(sha(await readFile(join(source, 'js/quizModal.js'))), modalSha256, 'quizModal.js source drift');
++assert.equal(sha(await readFile(join(source, 'js/quizAttemptLifecycle.js'))), attemptSha256, 'quizAttemptLifecycle.js source drift');
+ const moduleTree = text => parse(text, { ecmaVersion: 'latest', sourceType: 'module' });
+ const program = moduleTree(js);
+ const nodeText = node => js.slice(node.start, node.end);
+@@ -42,14 +44,15 @@
+ }
+ const generated = [
+   "import { TestEngine } from './tests.js';",
+-  nodeText(take(program.body, node => node.type === 'ImportDeclaration' && node.source.value === './quizModal.js', 'shared modal import')),
++  ...['quizModal', 'quizAttemptLifecycle'].map(name => nodeText(take(program.body, node =>
++    node.type === 'ImportDeclaration' && node.source.value === './' + name + '.js', name + ' shared import'))),
+   "import * as content from './productContent.js';",
+   "import * as view from './productView.js';",
+   "import * as share from './productShare.js';",
+   "import * as storage from './productStorage.js';",
+   'const product = { content, view, share, storage };',
+   ...program.body.filter(node => node.type === 'VariableDeclaration')
+-    .filter(node => ['engine', 'candidateIntroPath', 'historyNotice', 'currentTestData', 'currentAttempt',
++    .filter(node => ['engine', 'attemptLifecycle', 'candidateIntroPath', 'historyNotice', 'currentTestData',
+       'testCardsGrid', 'testModal', 'modalOverlay', 'modalContent', 'quizModal',
+       'historyContainer'].includes(node.declarations[0].id.name)).map(nodeText),
+   nodeText(take(program.body, node => node.type === 'VariableDeclaration' &&
+@@ -65,8 +68,8 @@
+     ['    if (clearingResearch) refreshHistory();\n'],
+   ]),
+   transformed('showConfirmDialog', [[
+-    "isResearchTest(currentTestData) ? '退出会清除这次作答，下次需要重新开始。' : currentAttempt?.draftEnabled",
+-    'currentAttempt?.draftEnabled',
++    "isResearchTest(currentTestData) ? '退出会清除这次作答，下次需要重新开始。' : attemptLifecycle.current?.draftEnabled",
++    'attemptLifecycle.current?.draftEnabled',
+   ]]),
+   transformed('openTestIntro', [
+     ['  if (candidateRequested && !product) return;\n'],
+@@ -99,7 +102,7 @@
+   ]),
+   transformed('goBack', [
+     ['keepAnswer: Boolean(product)', 'keepAnswer: true'],
+-    ['if (product) persistCandidateDraft(currentAttempt);', 'persistCandidateDraft(currentAttempt);'],
++    ['if (product) persistCandidateDraft(attempt);', 'persistCandidateDraft(attempt);'],
+   ]),
+   transformed('showResult', [
+     [/  const research = isResearchTest\(attempt.test\);\n  const result = [^\n]+/, '  const result = engine.calculateResult();'],
+@@ -155,8 +158,11 @@
+ generated.push(transformed('showCandidateLoadFailure'), 'try { init(); } catch (error) { console.error(error); showCandidateLoadFailure(); }');
+ const entry = '// Scratch projection from exact ' + pinned + ' js/main.js\n' + generated.join('\n\n') + '\n';
+ moduleTree(entry);
+-assert.doesNotMatch(entry, /requestAnimationFrame|closeModalTimer|modalReturnFocus|modalView|function (?:openModal|focusModalHeading)\b/);
++assert.doesNotMatch(entry, /\b(?:requestAnimationFrame|setTimeout|clearTimeout|closeModalTimer|modalReturnFocus|modalView|currentAttempt|questionView|questionRevision|advanceTimer|scheduleAdvance)\b|function (?:openModal|focusModalHeading)\b/);
+ assert.match(entry, /quizModal\.close\(/);
++for (const method of ['start', 'isCurrent', 'cancel', 'invalidateAdvance']) {
++  assert.ok(entry.includes('attemptLifecycle.' + method + '('), method);
++}
+
+ const assets = [
+   'p02-r02/woodland.webp', 'p02-r02/conversation.webp', 'p02-r02/everyday.webp',
+@@ -187,7 +193,7 @@
+ }
+ await walk('js/candidate-entry.js', entry);
+ const exactClosure = ['candidate-entry', 'productArt', 'productBrand', 'productContent', 'productShare', 'productSocialContent',
+-  'productStorage', 'productTeamContent', 'productView', 'quizModal', 'tests'].map(name => 'js/' + name + '.js').sort();
++  'productStorage', 'productTeamContent', 'productView', 'quizAttemptLifecycle', 'quizModal', 'tests'].map(name => 'js/' + name + '.js').sort();
+ assert.deepEqual([...closure.keys()].sort(), exactClosure);
+ await mkdir(artifact);
+ await mkdir(join(artifact, 'js'));
+@@ -207,6 +213,6 @@
+   assert.doesNotMatch(content.toString('utf8'), forbidden, path);
+   files[path] = { bytes: content.length, sha256: sha(content), exactSourceBytes: !['index.html', 'css/candidate-shell.css', 'js/candidate-entry.js'].includes(path) };
+ }
+-const summary = { pinned, mainSha256: sha(js), modalSha256, closure: Object.fromEntries(closure), files: Object.fromEntries(Object.entries(files).sort()), totalFiles: Object.keys(files).length };
++const summary = { pinned, mainSha256: sha(js), modalSha256, attemptSha256, closure: Object.fromEntries(closure), files: Object.fromEntries(Object.entries(files).sort()), totalFiles: Object.keys(files).length };
+ await writeFile(join(home, 'artifact-manifest.json'), JSON.stringify(summary, null, 2) + '\n', { flag: 'wx' });
+ console.log(JSON.stringify({ pinned, artifact, totalFiles: summary.totalFiles, entryBytes: Buffer.byteLength(entry), jsClosure: exactClosure.length }));
+diff --git a/compare-payload.mjs b/compare-payload.mjs
+--- a/compare-payload.mjs
++++ b/compare-payload.mjs
+@@ -7,34 +7,38 @@
+ const json = async path => JSON.parse(await read(path));
+ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+ const old = process.argv[2]
+-  ? JSON.parse(await readFile(resolve(process.argv[2]))) : await json('../evidence-subset/artifact-manifest.json');
++  ? JSON.parse(await readFile(resolve(process.argv[2]))) : await json('../evidence-subset-b6bb64e/artifact-manifest.json');
+ const current = await json('./artifact-manifest.json');
+ const legacy = (await json('./legacy-stage.json')).files;
+
+-assert.equal(old.pinned, 'ce877f6a00beb8b58a00f0ea77cec4167589f6b3');
+-assert.equal(current.pinned, 'b6bb64e7fa42d4e4448b6a67d81d30169d97cc93');
++assert.equal(old.pinned, 'b6bb64e7fa42d4e4448b6a67d81d30169d97cc93');
++assert.equal(current.pinned, 'fbb5324ef8e7eace05c71e7b00b28f74b49c7170');
+ assert.equal(current.mainSha256, sha(await read('./source/js/main.js')));
+-const module = 'js/quizModal.js';
+-const copiedModal = await read('./artifact/' + module);
+-assert.deepEqual(copiedModal, await read('./source/' + module));
+-assert.deepEqual(copiedModal, await read('./legacy-stage/' + module));
+-assert.equal(sha(copiedModal), current.modalSha256);
++const modulePins = {
++  'js/quizAttemptLifecycle.js': current.attemptSha256,
++  'js/quizModal.js': current.modalSha256,
++};
++for (const [path, pinnedHash] of Object.entries(modulePins)) {
++  const bytes = await read('./artifact/' + path);
++  assert.deepEqual(bytes, await read('./source/' + path), path);
++  assert.equal(sha(bytes), pinnedHash, path);
++  assert.deepEqual(current.closure[path], []);
++  assert.ok(current.closure['js/candidate-entry.js'].includes(path));
++}
+
+ const oldPaths = Object.keys(old.files);
+ const currentPaths = Object.keys(current.files);
+ const added = currentPaths.filter(path => !Object.hasOwn(old.files, path));
+ const removed = oldPaths.filter(path => !Object.hasOwn(current.files, path));
+ const changed = oldPaths.filter(path => old.files[path].sha256 !== current.files[path]?.sha256);
+-assert.deepEqual(added, [module]);
++assert.deepEqual(added, ['js/quizAttemptLifecycle.js']);
+ assert.deepEqual(removed, []);
+-assert.deepEqual(changed, ['js/candidate-entry.js']);
+-assert.equal(currentPaths.length, 33);
+-assert.equal(legacy.length, 18);
++assert.deepEqual(changed, ['js/candidate-entry.js', 'js/quizModal.js', 'js/tests.js']);
++assert.equal(currentPaths.length, 34);
++assert.equal(legacy.length, 19);
+ const sharedJs = legacy.filter(path => path.startsWith('js/') && currentPaths.includes(path)).sort();
+-assert.deepEqual(sharedJs, [module, 'js/tests.js']);
++assert.deepEqual(sharedJs, [...Object.keys(modulePins), 'js/tests.js']);
+ for (const path of sharedJs) assert.deepEqual(await read('./artifact/' + path), await read('./legacy-stage/' + path), path);
+-assert.deepEqual(current.closure[module], []);
+-assert.ok(current.closure['js/candidate-entry.js'].includes(module));
+ for (const path of ['js/main.js', 'js/data.js', 'js/auth.js', 'js/api.js', 'js/paywall.js', 'admin.html', 'recharge.html']) {
+   assert.ok(!currentPaths.includes(path), path);
+ }
+@@ -52,7 +56,7 @@
+     bytes: size(old), entryBytes: old.files['js/candidate-entry.js'].bytes, mainSha256: old.mainSha256 },
+   now: { revision: current.pinned, files: currentPaths.length, js: Object.keys(current.closure).length,
+     bytes: size(current), entryBytes: current.files['js/candidate-entry.js'].bytes, mainSha256: current.mainSha256 },
+-  sourceModalSha256: current.modalSha256, unchangedPriorFiles: oldPaths.length - changed.length,
++  sourceSharedSha256: modulePins, unchangedPriorFiles: oldPaths.length - changed.length,
+   exactSourceFiles: Object.values(current.files).filter(file => file.exactSourceBytes).length,
+   added, removed, changed, legacyDefaultFiles: legacy.length, sharedJs,
+ }, null, 2));
+diff --git a/focus-timing.mjs b/focus-timing.mjs
+--- a/focus-timing.mjs
++++ b/focus-timing.mjs
+@@ -12,7 +12,8 @@
+ try {
+   browser = await chromium.launch({ executablePath: process.env.MQ_CHROMIUM_EXECUTABLE ?? '/usr/bin/chromium', headless: true });
+   for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 600 }]) {
+-    const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
++    const touch = viewport.width < 400;
++    const context = await browser.newContext({ viewport, reducedMotion: 'reduce', hasTouch: touch, isMobile: touch });
+     try {
+       const page = await context.newPage();
+       const requests = [];
+@@ -26,6 +27,15 @@
+       await page.clock.pauseAt(new Date('2026-01-01T00:00:30Z'));
+       const modal = page.locator('#test-modal');
+       const heading = modal.locator('[data-quiz-heading]');
++      const action = name => modal.locator(`[data-action="${name}"]`).first();
++      const choose = target => touch ? target.tap() : target.press('Enter');
++      const readAttempt = () => page.evaluate(() => ({
++        question: Number(document.querySelector('[data-quiz-current]')?.textContent),
++        selected: [...document.querySelectorAll('[data-action="select-option"][aria-pressed="true"]')]
++          .map(node => Number(node.dataset.optionIndex)),
++        reportCount: document.querySelectorAll('[data-result-key]').length,
++        attemptKeys: Object.keys(localStorage).filter(key => key.startsWith('mindquiz.p02-r01.')),
++      }));
+       const state = () => page.evaluate(() => ({
+         focused: document.activeElement.id,
+         focusTest: document.activeElement.dataset.testId ?? null,
+@@ -36,6 +46,7 @@
+       }));
+
+       await launcher.focus();
++      await launcher.evaluate(node => { node.id = 'qa-focus-replacement-trigger'; });
+       await page.keyboard.press('Enter');
+       const opened = await state();
+       assert.equal(opened.focused, 'test-modal-title');
+@@ -44,6 +55,10 @@
+       await page.clock.runFor(40);
+       assert.equal((await state()).open, true);
+       await page.keyboard.press('Escape');
++      const oldLauncher = await launcher.elementHandle();
++      assert.ok(oldLauncher);
++      // Force the shared modal's detached-trigger path with the same stable ID.
++      await oldLauncher.evaluate(node => node.replaceWith(node.cloneNode(true)));
+       await page.clock.runFor(349);
+       assert.equal((await state()).hidden, false);
+       await page.clock.runFor(1);
+@@ -51,6 +66,9 @@
+       assert.equal(closed.hidden, true);
+       assert.equal(closed.overflow, '');
+       assert.equal(closed.focusTest, 'spirit-animal');
++      assert.equal(closed.focused, 'qa-focus-replacement-trigger');
++      assert.equal(await oldLauncher.evaluate(node => node.isConnected), false);
++      await oldLauncher.dispose();
+       assert.equal(await heading.count(), 0);
+
+       await page.keyboard.press('Enter');
+@@ -69,12 +87,43 @@
+       assert.equal(await heading.textContent(), reopened);
+       assert.ok(reopened.includes('沟通'));
+
++      await choose(action('start-test'));
++      await choose(action('select-option'));
++      await page.clock.runFor(750);
++      assert.deepEqual(await readAttempt(), { question: 1, selected: [0], reportCount: 0, attemptKeys: [] });
++      const oldOption = await action('select-option').elementHandle();
++      const oldNext = await action('next-question').elementHandle();
++      assert.ok(oldOption && oldNext);
++      await page.keyboard.press('Escape');
++      await page.locator('[data-confirm="cancel"]').press('Enter');
++      assert.deepEqual(await readAttempt(), { question: 1, selected: [0], reportCount: 0, attemptKeys: [] });
++      await page.keyboard.press('Escape');
++      await page.locator('[data-confirm="exit"]').press('Enter');
++      await page.clock.runFor(150);
++      await page.evaluate(() => {
++        history.pushState(null, '', '/candidate/tests/spirit-animal');
++        window.dispatchEvent(new PopStateEvent('popstate'));
++      });
++      await choose(action('start-test'));
++      await oldOption.evaluate(node => node.click());
++      await oldNext.evaluate(node => node.click());
++      await oldOption.dispose();
++      await oldNext.dispose();
++      await page.clock.runFor(750);
++      const latest = await readAttempt();
++      assert.deepEqual(latest, { question: 1, selected: [], reportCount: 0, attemptKeys: [] });
++      assert.equal((await state()).open, true);
++      assert.equal((await state()).focused, 'test-modal-title');
++
+       assert.deepEqual(failures, []);
+       assert.ok(requests.every(([method, type, url]) => method === 'GET' &&
+         new URL(url).origin === site.origin && !['xhr', 'fetch', 'websocket'].includes(type)));
+-      assert.ok(requests.some(([, , url]) => new URL(url).pathname === '/js/quizModal.js'));
+-      console.log(JSON.stringify({ test: 'packaged focus, 350ms close and stale close', result: 'pass',
+-        viewport: [viewport.width, viewport.height], focusReturned: true, retainedNewIntro: true }));
++      for (const shared of ['quizModal.js', 'quizAttemptLifecycle.js']) {
++        assert.ok(requests.some(([, , url]) => new URL(url).pathname === '/js/' + shared), shared);
++      }
++      console.log(JSON.stringify({ test: 'packaged focus recovery and overlapping attempt restart', result: 'pass',
++        viewport: [viewport.width, viewport.height], touch, timingMs: [349, 350], focusReturnedToReplacement: true,
++        retainedNewIntro: true, noAutoAdvanceAfterMs: 750, staleControlsIgnored: true, latest }));
+     } finally {
+       await context.close();
+     }
+diff --git a/reproduce.sh b/reproduce.sh
+--- a/reproduce.sh
++++ b/reproduce.sh
+@@ -2,7 +2,7 @@
+ set -euo pipefail
+ repo=${1:?Usage: bash reproduce.sh /absolute/path/to/MindQuiz}
+ node22=${MQ_NODE22:-node}
+-pinned=b6bb64e7fa42d4e4448b6a67d81d30169d97cc93
++pinned=fbb5324ef8e7eace05c71e7b00b28f74b49c7170
+ evidence=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ scratch=$(mktemp -d /tmp/mq-p05-candidate.XXXXXXXX)
+ printf 'Disposable evidence workspace: %s\n' "$scratch"
+@@ -31,22 +31,16 @@
+   cmp -- artifact-manifest.json rebuild/artifact-manifest.json
+   cp -- build.mjs changed/
+   mkdir -p -- changed/source/js
+-  cp -- source/js/main.js changed/source/js/
+-  printf '\n// deliberate scratch drift check\n' >> changed/source/js/main.js
+-  if (cd -- changed && "$node22" --expose-internals build.mjs >stdout.log 2>stderr.log); then
+-    printf 'Unexpected build success for modified source fixture\n' >&2
+-    exit 1
+-  fi
+-  test ! -e changed/artifact
+-  grep -q 'AssertionError' changed/stderr.log
+-  cp -- source/js/main.js source/js/quizModal.js changed/source/js/
+-  printf '\n// deliberate scratch modal drift check\n' >> changed/source/js/quizModal.js
+-  if (cd -- changed && "$node22" --expose-internals build.mjs >modal-drift.stdout 2>modal-drift.stderr); then
+-    printf 'Unexpected build success for modified modal source fixture\n' >&2
+-    exit 1
+-  fi
+-  test ! -e changed/artifact
+-  grep -q 'AssertionError' changed/modal-drift.stderr
++  for module in main quizModal quizAttemptLifecycle; do
++    cp -- source/js/{main,quizModal,quizAttemptLifecycle}.js changed/source/js/
++    printf '\n// deliberate scratch source drift check\n' >> "changed/source/js/$module.js"
++    if (cd -- changed && "$node22" --expose-internals build.mjs >"$module-drift.stdout" 2>"$module-drift.stderr"); then
++      printf 'Unexpected build success for modified %s\n' "$module" >&2
++      exit 1
++    fi
++    test ! -e changed/artifact
++    grep -q 'AssertionError' "changed/$module-drift.stderr"
++  done
+   if [[ ${MQ_SKIP_INHERITED:-0} != 1 ]]; then
+     "$node22" adapt-inherited.mjs
+     "$node22" browser-inherited.mjs | tee inherited.ndjson

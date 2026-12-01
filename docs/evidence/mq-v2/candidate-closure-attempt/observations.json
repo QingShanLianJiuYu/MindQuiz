@@ -1,0 +1,585 @@
+{
+  "source": "fbb5324ef8e7eace05c71e7b00b28f74b49c7170",
+  "http": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate",
+      "status": 302,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/",
+      "status": 200,
+      "media": "text/html; charset=utf-8"
+    },
+    {
+      "method": "HEAD",
+      "path": "/candidate/",
+      "status": 200,
+      "media": "text/html; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/spirit-animal",
+      "status": 200,
+      "media": "text/html; charset=utf-8"
+    },
+    {
+      "method": "HEAD",
+      "path": "/candidate/tests/spirit-animal",
+      "status": 200,
+      "media": "text/html; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/communication-style",
+      "status": 200,
+      "media": "text/html; charset=utf-8"
+    },
+    {
+      "method": "HEAD",
+      "path": "/candidate/tests/communication-style",
+      "status": 200,
+      "media": "text/html; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/happiness-source",
+      "status": 200,
+      "media": "text/html; charset=utf-8"
+    },
+    {
+      "method": "HEAD",
+      "path": "/candidate/tests/happiness-source",
+      "status": 200,
+      "media": "text/html; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/ei-person",
+      "status": 200,
+      "media": "text/html; charset=utf-8"
+    },
+    {
+      "method": "HEAD",
+      "path": "/candidate/tests/ei-person",
+      "status": 200,
+      "media": "text/html; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/meeting-role",
+      "status": 200,
+      "media": "text/html; charset=utf-8"
+    },
+    {
+      "method": "HEAD",
+      "path": "/candidate/tests/meeting-role",
+      "status": 200,
+      "media": "text/html; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/js/data.js",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/js/main.js",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/js/components.js",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/js/auth.js",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/js/authModal.js",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/js/api.js",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/js/paywall.js",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/js/payChannel.js",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/js/recharge.js",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/js/admin.js",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/js/userCenter.js",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/admin.html",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/recharge.html",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/pay.jpg",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/wechat_pay.jpg",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.svg",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/css/style.css",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/api/user/me",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/api/orders/tiers",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/index.html",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/color-personality",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/love-animal",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/career-power",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/mbti-simple",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/emotion-energy",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/dessert-personality",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/social-role",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/mental-age",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/attachment-type",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/past-life",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/enneagram-simple",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/ghibli-character",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/love-ideal-type",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/thinking-patterns",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/decision-style",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/learning-style",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/stress-coping",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/inner-animal",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/work-animal",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/company-fit",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/love-weakness",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/love-color",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/life-movie",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/breakup-recovery",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/tests/inner-child",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/research/big-five/",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/research/career-interests/",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/research/logic-challenge/",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/research/sequence-memory/",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/research/pair-planning/",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "GET",
+      "path": "/candidate/research/decision-checklist/",
+      "status": 404,
+      "media": "text/plain"
+    },
+    {
+      "method": "POST",
+      "path": "/api/points/consume",
+      "status": 405,
+      "media": "text/plain"
+    },
+    {
+      "method": "POST",
+      "path": "/api/orders/create",
+      "status": 405,
+      "media": "text/plain"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 405,
+      "media": "text/plain"
+    },
+    {
+      "method": "POST",
+      "path": "/api/user/migrate",
+      "status": 405,
+      "media": "text/plain"
+    }
+  ],
+  "browserJourneys": [
+    {
+      "mode": "viewport-1280",
+      "id": "spirit-animal",
+      "intro": "你的灵魂动物是什么？",
+      "vector": "BAAAAAAAAA",
+      "winners": [
+        "lion"
+      ],
+      "near": [],
+      "summarySavedThenCleared": true
+    },
+    {
+      "mode": "viewport-1280",
+      "id": "communication-style",
+      "intro": "你的沟通风格是什么？",
+      "vector": "AAAAAB",
+      "winners": [
+        "amiable",
+        "direct",
+        "expressive"
+      ],
+      "near": [],
+      "summarySavedThenCleared": true
+    },
+    {
+      "mode": "viewport-1280",
+      "id": "happiness-source",
+      "intro": "你的幸福感来源于什么？",
+      "vector": "DDDDDD",
+      "winners": [
+        "serenity"
+      ],
+      "near": [],
+      "summarySavedThenCleared": true
+    },
+    {
+      "mode": "viewport-1280",
+      "id": "ei-person",
+      "intro": "什么样的社交方式让你恢复精力？",
+      "vector": "AAADCCA",
+      "winners": [
+        "solo"
+      ],
+      "near": [
+        "familiar",
+        "open"
+      ],
+      "summarySavedThenCleared": true
+    },
+    {
+      "mode": "viewport-1280",
+      "id": "meeting-role",
+      "intro": "团队协作时，你愿意先做什么？",
+      "vector": "ACEBD",
+      "winners": [
+        "alternatives",
+        "coordination",
+        "framing",
+        "handoff",
+        "verification"
+      ],
+      "near": [],
+      "summarySavedThenCleared": true
+    },
+    {
+      "mode": "viewport-390",
+      "id": "spirit-animal",
+      "intro": "你的灵魂动物是什么？",
+      "vector": "BAAAAAAAAA",
+      "winners": [
+        "lion"
+      ],
+      "near": [],
+      "summarySavedThenCleared": true
+    },
+    {
+      "mode": "viewport-390",
+      "id": "communication-style",
+      "intro": "你的沟通风格是什么？",
+      "vector": "AAAAAB",
+      "winners": [
+        "amiable",
+        "direct",
+        "expressive"
+      ],
+      "near": [],
+      "summarySavedThenCleared": true
+    },
+    {
+      "mode": "viewport-390",
+      "id": "happiness-source",
+      "intro": "你的幸福感来源于什么？",
+      "vector": "DDDDDD",
+      "winners": [
+        "serenity"
+      ],
+      "near": [],
+      "summarySavedThenCleared": true
+    },
+    {
+      "mode": "viewport-390",
+      "id": "ei-person",
+      "intro": "什么样的社交方式让你恢复精力？",
+      "vector": "AAADCCA",
+      "winners": [
+        "solo"
+      ],
+      "near": [
+        "familiar",
+        "open"
+      ],
+      "summarySavedThenCleared": true
+    },
+    {
+      "mode": "viewport-390",
+      "id": "meeting-role",
+      "intro": "团队协作时，你愿意先做什么？",
+      "vector": "ACEBD",
+      "winners": [
+        "alternatives",
+        "coordination",
+        "framing",
+        "handoff",
+        "verification"
+      ],
+      "near": [],
+      "summarySavedThenCleared": true
+    }
+  ],
+  "catalogVisible": {
+    "viewport-1280": [
+      "spirit-animal",
+      "communication-style",
+      "happiness-source",
+      "ei-person",
+      "meeting-role"
+    ],
+    "viewport-390": [
+      "spirit-animal",
+      "communication-style",
+      "happiness-source",
+      "ei-person",
+      "meeting-role"
+    ]
+  },
+  "browserRequestTypes": {
+    "document": 12,
+    "stylesheet": 36,
+    "script": 144,
+    "image": 62,
+    "other": 22
+  },
+  "browserRequestMethods": {
+    "GET": 276
+  },
+  "browserRequestQueries": 0,
+  "browserFailures": [],
+  "realDeviceVerified": false,
+  "liveDeploymentVerified": false
+}

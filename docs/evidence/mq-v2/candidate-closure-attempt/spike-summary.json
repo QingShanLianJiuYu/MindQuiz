@@ -1,0 +1,40 @@
+{
+  "source": "fbb5324ef8e7eace05c71e7b00b28f74b49c7170",
+  "priorSource": "b6bb64e7fa42d4e4448b6a67d81d30169d97cc93",
+  "sharedSourceHashes": {
+    "js/quizAttemptLifecycle.js": "1234c6092d4d1a49d4aed14d30859da2038ca2d93d3547bfbb62c833e2abaafe",
+    "js/quizModal.js": "81bd8321570bf39eb01ef2dc6d92b35449f6fea379a0139e1823954200d3bc64"
+  },
+  "candidateFiles": 34,
+  "staticJsModules": 12,
+  "exactSourceFiles": 31,
+  "unchangedPriorFiles": 30,
+  "candidateByteDelta": -1024,
+  "fileByteDeltas": {
+    "js/quizAttemptLifecycle.js": 1065,
+    "js/candidate-entry.js": 177,
+    "js/quizModal.js": 126,
+    "js/tests.js": -2392
+  },
+  "legacyDefaultFiles": 19,
+  "sharedJs": [
+    "js/quizAttemptLifecycle.js",
+    "js/quizModal.js",
+    "js/tests.js"
+  ],
+  "legacyPublicFileUnitChecksPassed": 4,
+  "httpStatusCounts": {
+    "302": 2,
+    "200": 12,
+    "404": 52,
+    "405": 4
+  },
+  "browserJourneysPassed": 10,
+  "browserGetRequests": 276,
+  "focusAndRacePassed": 2,
+  "packagedTextFilesScanned": 17,
+  "patchSha256": "3d126e58e54ceca15b1127d572d83e84d5e5900bc62f9523f156e73adc71ef05",
+  "legacyAuthOrPaymentFilesInCandidate": false,
+  "liveDeploymentVerified": false,
+  "realDeviceVerified": false
+}

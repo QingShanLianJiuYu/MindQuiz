@@ -36,5 +36,20 @@
     "正式安全、范围、生产环境和回滚",
     "实际用户权益与隐私策略",
     "共享尝试流程的第二小步，及真正独立发布入口"
-  ]
+  ],
+  "followup": {
+    "code": "fbb5324ef8e7eace05c71e7b00b28f74b49c7170",
+    "candidate_spike_files": 34,
+    "candidate_static_js": 12,
+    "old_default_artifact_files": 19,
+    "http": 70,
+    "browser": 10,
+    "focus_and_race": 2,
+    "public_file_tests": 4,
+    "evidence": [
+      "docs/evidence/mq-v2/candidate-closure-attempt/README.md",
+      "docs/evidence/mq-v2/attempt-slice/README.md"
+    ],
+    "inherited_full": "running"
+  }
 }

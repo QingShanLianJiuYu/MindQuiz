@@ -1,0 +1,39 @@
+{
+  "before": {
+    "revision": "b6bb64e7fa42d4e4448b6a67d81d30169d97cc93",
+    "files": 33,
+    "js": 11,
+    "bytes": 1548836,
+    "entryBytes": 21877,
+    "mainSha256": "1088fa271bea05dd07c8e29c9c12ea00fd3e2316ba2b48b8c345ee0c2228e22f"
+  },
+  "now": {
+    "revision": "fbb5324ef8e7eace05c71e7b00b28f74b49c7170",
+    "files": 34,
+    "js": 12,
+    "bytes": 1547812,
+    "entryBytes": 22054,
+    "mainSha256": "a008d3c4ca38f3fdc51dc534b511107b41cb8f51c02bd592a1aab1ae744e8b8f"
+  },
+  "sourceSharedSha256": {
+    "js/quizAttemptLifecycle.js": "1234c6092d4d1a49d4aed14d30859da2038ca2d93d3547bfbb62c833e2abaafe",
+    "js/quizModal.js": "81bd8321570bf39eb01ef2dc6d92b35449f6fea379a0139e1823954200d3bc64"
+  },
+  "unchangedPriorFiles": 30,
+  "exactSourceFiles": 31,
+  "added": [
+    "js/quizAttemptLifecycle.js"
+  ],
+  "removed": [],
+  "changed": [
+    "js/candidate-entry.js",
+    "js/quizModal.js",
+    "js/tests.js"
+  ],
+  "legacyDefaultFiles": 19,
+  "sharedJs": [
+    "js/quizAttemptLifecycle.js",
+    "js/quizModal.js",
+    "js/tests.js"
+  ]
+}

@@ -1346,12 +1346,13 @@
       "tested_code": "8adbf7fcffa2b37539698ac742a1f3e064be3bd3",
       "evidence": [
         "docs/evidence/mq-v2/catalog-focus/README.md",
-        "docs/evidence/mq-v2/catalog-focus/modal-return.jsonl"
+        "docs/evidence/mq-v2/catalog-focus/modal-return.jsonl",
+        "docs/evidence/mq-v2/catalog-focus/webkit/legacy-focus-webkit.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "独立测试已经通过，组合冻结继承与 WebKit 代表性复验同时推进。"
+      "next": "精确 Chromium 两条及 WebKit 双焦点边界通过，组合冻结全量继续。"
     },
     {
       "id": "MQD-046",
@@ -1374,12 +1375,42 @@
       ],
       "tested_code": "fbb5324ef8e7eace05c71e7b00b28f74b49c7170",
       "evidence": [
-        "docs/evidence/mq-v2/candidate-closure-modal/README.md"
+        "docs/evidence/mq-v2/candidate-closure-modal/README.md",
+        "docs/evidence/mq-v2/candidate-closure-attempt/README.md",
+        "docs/evidence/mq-v2/candidate-closure-attempt/observations.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "以真实冻结码复验临时制品，继续保留正式发行权限检查。"
+      "next": "独立 70 HTTP、10 实际流程、2 时序及 4 暂存通过，保留父项的完整继承过程。"
+    },
+    {
+      "id": "MQD-047",
+      "stage": "P05",
+      "title": "验证两种候选入口的共享路线处理",
+      "user_value": "精品详情和历史导航可共用真实入口逻辑，保持研究独立与退出清除",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-046"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "同一候选路由模块可供预览与封闭候选调用",
+        "旧默认文件与权限保持",
+        "未注册路由、实际前进后退和允许研究的清除检查"
+      ],
+      "files": [
+        "js/main.js",
+        "scripts/serve-product-candidate.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/evidence/mq-v2/candidate-closure-attempt/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "临时副本比较动态候选入口与静态制品的路径接线。"
     }
   ]
 }
