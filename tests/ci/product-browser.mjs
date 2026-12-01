@@ -1,0 +1,494 @@
+import assert from 'node:assert/strict';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { get } from 'node:http';
+import { createRequire } from 'node:module';
+import { join, resolve } from 'node:path';
+import { startProductCandidate } from '../../scripts/serve-product-candidate.mjs';
+
+// Fixed numerical expectations were worked out from CONTENT.md's frozen
+// option-weight tables, independently of the tested scoring implementation.
+const fixtures = {
+  'spirit-animal': {
+    prefix: 'A',
+    ordinary: { answers: 'AAAAAAAAAA', keys: ['owl'], topScore: 10 },
+    extreme: { answers: 'DDDDDDDDDD', keys: ['bear'], topScore: 9 },
+    tie: { answers: 'AAAAAAAACB', keys: ['dolphin', 'lion', 'owl'], topScore: 8 },
+    modified: { answers: 'BAAAAAAAAA', keys: ['lion'], topScore: 12 },
+  },
+  'communication-style': {
+    prefix: 'C',
+    ordinary: { answers: 'AAAAAA', keys: ['direct'], topScore: 8 },
+    extreme: { answers: 'DDDDDD', keys: ['analytical', 'direct'], topScore: 8 },
+    tie: { answers: 'AAAAAB', keys: ['amiable', 'direct', 'expressive'], topScore: 7 },
+    modified: { answers: 'BAAAAA', keys: ['analytical'], topScore: 9 },
+  },
+  'happiness-source': {
+    prefix: 'H',
+    ordinary: { answers: 'AAAAAA', keys: ['relational'], topScore: 18 },
+    extreme: { answers: 'DDDDDD', keys: ['serenity'], topScore: 18 },
+    tie: { answers: 'AAABBB', keys: ['achievement', 'relational'], topScore: 9 },
+    modified: { answers: 'BAAAAA', keys: ['relational'], topScore: 15 },
+  },
+};
+const viewports = [
+  { name: 'desktop', width: 1440, height: 900, touch: false },
+  { name: 'phone', width: 390, height: 844, touch: true },
+  { name: 'tablet', width: 768, height: 1024, touch: true },
+  { name: 'narrow', width: 320, height: 780, touch: true },
+];
+
+const phase = process.env.MQ_CANDIDATE_PHASE ?? '2';
+assert.ok(['2', '3'].includes(phase), 'MQ_CANDIDATE_PHASE must be 2 or 3');
+const testIds = phase === '2' ? ['spirit-animal'] : Object.keys(fixtures);
+const evidenceDir = process.env.MQ_CANDIDATE_EVIDENCE_DIR
+  ? resolve(process.env.MQ_CANDIDATE_EVIDENCE_DIR)
+  : null;
+if (evidenceDir) await mkdir(evidenceDir, { recursive: true });
+const requireBrowser = createRequire(process.env.QA_BROWSER_DIR
+  ? join(resolve(process.env.QA_BROWSER_DIR), 'package.json')
+  : import.meta.url);
+const { chromium } = requireBrowser('playwright');
+
+function record(check, actual) {
+  console.log(JSON.stringify({ check, result: 'pass', ...actual }));
+}
+
+async function capture(page, name) {
+  if (!evidenceDir) return;
+  await page.screenshot({
+    path: join(evidenceDir, name + '.png'),
+    fullPage: !(await page.locator('#test-modal').isVisible()),
+    animations: 'disabled',
+  });
+}
+
+async function assertLayout(page, label) {
+  const dimensions = await page.evaluate(() => ({
+    width: document.documentElement.clientWidth,
+    scrollWidth: document.documentElement.scrollWidth,
+    bodyWidth: document.body.scrollWidth,
+  }));
+  assert.ok(dimensions.scrollWidth <= dimensions.width + 1, label + ' document width: ' + JSON.stringify(dimensions));
+  assert.ok(dimensions.bodyWidth <= dimensions.width + 1, label + ' body width: ' + JSON.stringify(dimensions));
+}
+
+async function verifyBoundary(site) {
+  const document = await fetch(site.url, { redirect: 'error' });
+  assert.equal(document.status, 200);
+  assert.match(document.headers.get('x-robots-tag'), /noindex/i);
+  assert.match(document.headers.get('content-security-policy'), /connect-src 'self'/);
+  const markup = await document.text();
+  assert.match(markup, /<meta name="mindquiz-product-candidate" content="isolated-guest-v1">/);
+  assert.doesNotMatch(markup, /cdn\.tailwindcss|cdnjs|localhost:3001/);
+  const health = await fetch(site.origin + '/api/health');
+  assert.deepEqual(await health.json(), { ok: true, mode: 'isolated-guest-fixture' });
+  const guest = await fetch(site.origin + '/api/user/me');
+  assert.deepEqual(await guest.json(), { code: 0, data: null });
+
+  for (const path of ['/admin.html', '/recharge.html', '/assets/pay.jpg', '/assets/wechat_pay.jpg',
+    '/.git/config', '/server/config.js', '/js/admin.js', '/js/recharge.js', '/api/orders/tiers']) {
+    assert.equal((await fetch(site.origin + path)).status, 404, path);
+  }
+  for (const path of ['/api/points/consume', '/api/auth/login', '/api/user/migrate', '/api/orders/create']) {
+    assert.equal((await fetch(site.origin + path, { method: 'POST' })).status, 405, path);
+  }
+  const rejected = await new Promise((done, fails) => {
+    get(site.url, { headers: { Host: 'different.example' } }, response => {
+      response.resume();
+      done(response.statusCode);
+    }).once('error', fails);
+  });
+  assert.equal(rejected, 403);
+  record('runner isolation', { sameOriginGuestFixture: true, liveBackendTested: false });
+}
+
+function option(page, fixture, index, letter) {
+  return page.locator(`button[data-option-id="${fixture.prefix}-${String(index + 1).padStart(2, '0')}-${letter}"]`);
+}
+
+async function verifyPng(download, filename) {
+  assert.equal(await download.failure(), null, 'PNG download succeeds');
+  assert.match(download.suggestedFilename(), /\.png$/i);
+  const bytes = await readFile(await download.path());
+  assert.ok(bytes.length > 1000);
+  assert.deepEqual([...bytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], 'PNG signature');
+  assert.equal(bytes.toString('ascii', 12, 16), 'IHDR');
+  assert.equal(bytes.toString('ascii', bytes.length - 8, bytes.length - 4), 'IEND');
+  const width = bytes.readUInt32BE(16);
+  const height = bytes.readUInt32BE(20);
+  assert.ok(width >= 320 && height >= 320, `PNG dimensions ${width}x${height}`);
+  if (evidenceDir) await writeFile(join(evidenceDir, filename + '.png'), bytes);
+  return { width, height, bytes: bytes.length };
+}
+
+async function observePage(browser, site, viewport, run) {
+  const context = await browser.newContext({
+    viewport: { width: viewport.width, height: viewport.height },
+    hasTouch: viewport.touch,
+    isMobile: viewport.touch,
+    acceptDownloads: true,
+    reducedMotion: 'reduce',
+  });
+  try {
+    const faults = [];
+    const apiWrites = [];
+    context.on('request', request => {
+      const url = new URL(request.url());
+      if (url.origin === site.origin && url.pathname.startsWith('/api/') && request.method() !== 'GET') {
+        apiWrites.push(request.method() + ' ' + url.pathname);
+      }
+    });
+    await context.route('**/*', route => {
+      if (new URL(route.request().url()).origin === site.origin) return route.continue();
+      faults.push('external request: ' + new URL(route.request().url()).hostname);
+      return route.abort();
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    page.on('pageerror', error => faults.push(error.message));
+    page.on('response', response => {
+      if (response.status() >= 400) faults.push(`HTTP ${response.status()} ${new URL(response.url()).pathname}`);
+    });
+    page.on('console', message => {
+      if (message.type() === 'error') faults.push(message.text());
+    });
+    const actual = await run(page, context);
+    assert.deepEqual(apiWrites, [], 'candidate issued a commercial/auth write');
+    assert.deepEqual(faults, [], 'unexpected browser, resource, or console errors');
+    return actual;
+  } finally {
+    await context.close();
+  }
+}
+
+const modal = page => page.locator('#modal-content');
+const action = (page, name) => modal(page).locator(`[data-action="${name}"]`);
+const visiblePage = async (page, id) => {
+  await page.locator('body.mq-product').waitFor();
+  await page.locator(`.test-card[data-test-id="${id}"]`).waitFor();
+};
+const currentQuestion = (page, index) => page.waitForFunction(position =>
+  document.querySelector('[data-quiz-current]')?.textContent.trim() === position, String(index + 1));
+const assertFocused = (locator) => locator.evaluate(node => {
+  if (node !== document.activeElement) throw new Error('Focus was not moved to the current step heading');
+});
+
+async function openIntro(page, site, id, viaCatalog = false) {
+  if (viaCatalog) {
+    await visiblePage(page, id);
+    await page.locator(`.test-card[data-test-id="${id}"]`).click();
+  } else {
+    await page.goto(site.url + 'tests/' + id);
+  }
+  await action(page, 'start-test').waitFor();
+  assert.equal(new URL(page.url()).pathname, '/candidate/tests/' + id);
+  assert.match(await modal(page).innerText(), /完成|完整基础报告/);
+  await assertLayout(page, 'intro');
+}
+
+async function tabTo(page, locator) {
+  for (let step = 0; step < 12; step++) {
+    if (await locator.evaluate(node => node === document.activeElement)) return;
+    await page.keyboard.press('Tab');
+  }
+  throw new Error('Could not reach the control using Tab');
+}
+
+async function choose(page, fixture, index, letter, method = 'click') {
+  await currentQuestion(page, index);
+  const button = option(page, fixture, index, letter);
+  if (method === 'keyboard') {
+    await tabTo(page, button);
+    assert.ok(await button.evaluate(node => node === document.activeElement && node.matches(':focus-visible')));
+    await page.keyboard.press('Space');
+  } else if (method === 'touch') {
+    await button.tap();
+  } else if (method === 'double') {
+    await button.dblclick();
+  } else {
+    await button.click();
+  }
+  assert.equal(await button.getAttribute('aria-pressed'), 'true', 'correct stable option is selected');
+  await currentQuestion(page, index);
+}
+
+async function answerQuestions(page, fixture, answers, method) {
+  for (const [index, letter] of [...answers].entries()) {
+    await choose(page, fixture, index, letter, method);
+    const proceed = action(page, 'next-question');
+    if (method === 'double') await proceed.dblclick();
+    else if (method === 'touch') await proceed.tap();
+    else if (method === 'keyboard') {
+      await tabTo(page, proceed);
+      await page.keyboard.press('Enter');
+    } else await proceed.click();
+  }
+}
+
+async function assertResult(page, site, id, expected) {
+  const keys = modal(page).locator('[data-result-key]');
+  await keys.first().waitFor();
+  assert.deepEqual(
+    (await keys.evaluateAll(cards => cards.map(card => card.dataset.resultKey))).sort(),
+    expected.keys, 'report contains exactly the independently expected winners',
+  );
+  const observedScore = await page.evaluate(async ({ origin, testId, letters }) => {
+    const { getCandidateTest } = await import(origin + '/js/productContent.js');
+    const { TestEngine } = await import(origin + '/js/tests.js');
+    const engine = new TestEngine();
+    const test = getCandidateTest(testId);
+    engine.startTest(test);
+    [...letters].forEach((letter, index) => {
+      const answer = test.questions[index].options.findIndex(option => option.id.endsWith('-' + letter));
+      if (!engine.selectAnswer(index, answer)) throw new Error('Fixture did not find the stable option');
+    });
+    return Math.max(...Object.values(engine.scores));
+  }, { origin: site.origin, testId: id, letters: expected.answers });
+  assert.equal(observedScore, expected.topScore, 'engine score equals independent numerical fixture');
+  const report = await modal(page).innerText();
+  assert.match(report, /这次的选择|本次选择/);
+  assert.match(report, /局限|使用范围|不能/);
+  assert.doesNotMatch(report, /匹配度|稀有度|超过全国|参与人数|准确率/);
+  if (expected.keys.length > 1) assert.match(report, /相同|并列/);
+  await assertLayout(page, 'report');
+}
+
+async function verifyShare(page, site, id, filename, { testFailure = false, includeCharacter = true } = {}) {
+  await action(page, 'candidate-share').click();
+  await action(page, 'candidate-download').waitFor();
+  const preview = modal(page).locator('.mq-share-preview');
+  await preview.waitFor();
+  if (id === 'spirit-animal') {
+    const toggle = action(page, 'candidate-share-toggle');
+    assert.equal(await toggle.isChecked(), false, 'share omits result details by default');
+    if (includeCharacter) await toggle.check();
+  }
+  assert.equal(await preview.locator('img').evaluate(async image => {
+    await image.decode();
+    return image.naturalWidth > 0;
+  }), true);
+  assert.doesNotMatch(await preview.innerText(), /此结果|原始答|\+\d+|已答|账号/);
+  await assertLayout(page, 'share');
+  await capture(page, filename + '-share');
+  if (testFailure) {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: site.origin });
+    await action(page, 'candidate-copy-link').click();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), site.url + 'tests/' + id,
+      'shared link is only the public test introduction');
+    await page.evaluate(() => {
+      const original = HTMLCanvasElement.prototype.toBlob;
+      HTMLCanvasElement.prototype.toBlob = function (callback) {
+        HTMLCanvasElement.prototype.toBlob = original;
+        callback(null);
+      };
+    });
+    await action(page, 'candidate-download').click();
+    await modal(page).getByText(/下载失败|无法生成|未能生成/).first().waitFor();
+    assert.ok(await action(page, 'candidate-download').isEnabled(), 'download can recover');
+  }
+  const pending = page.waitForEvent('download');
+  await action(page, 'candidate-download').click();
+  const png = await verifyPng(await pending, filename + '-card');
+  await action(page, 'candidate-share-back').click();
+  await action(page, 'candidate-save').waitFor();
+  return png;
+}
+
+async function verifyHistory(page, site, filename) {
+  const entries = page.locator('#history-container [data-action="candidate-history"]');
+  const stored = () => page.evaluate(() => localStorage.getItem('mindquiz.p02-r01.history'));
+  assert.equal(await entries.count(), 0, 'report and PNG download did not silently save history');
+  assert.ok(!(await stored()) || JSON.parse(await stored()).length === 0, 'no implicit record in storage');
+  await action(page, 'candidate-save').click();
+  assert.equal(await action(page, 'candidate-save').isDisabled(), true);
+  await action(page, 'close-modal').first().click();
+  await entries.first().waitFor();
+  assert.equal(await entries.count(), 1);
+  const storedResult = await stored();
+  assert.match(storedResult, /"version"/);
+  assert.doesNotMatch(storedResult, /"answers"|"optionIds"|[ACH]-\d{2}-[ABCD]/, 'stored completion has no raw answer identifiers');
+  await page.goto(site.url + '#history-section');
+  await entries.first().waitFor();
+  assert.equal(await entries.count(), 1, 'explicit save survives refresh without duplicates');
+  await assertLayout(page, 'history');
+  await capture(page, filename + '-history');
+  await entries.first().click();
+  const history = modal(page).locator('.mq-history-reader');
+  await history.waitFor();
+  assert.match(await history.innerText(), /版本|旧版/);
+  assert.equal(await history.locator('[data-action="candidate-share"]').count(), 0);
+  await action(page, 'close-modal').first().click();
+  await page.locator('#history-container [data-action="candidate-clear-history"]').click();
+  const confirm = page.getByRole('button', { name: /确认清除/ });
+  if (await confirm.isVisible()) await confirm.click();
+  await entries.first().waitFor({ state: 'hidden' });
+  await page.reload();
+  assert.equal(await entries.count(), 0, 'cleared history does not return after refresh');
+}
+
+async function exercisePath(page, site, viewport, id, fixture) {
+  const desktop = viewport.name === 'desktop';
+  const filename = id + '-' + viewport.name;
+  const expected = ({
+    desktop: fixture.modified,
+    phone: fixture.tie,
+    tablet: fixture.extreme,
+    narrow: fixture.ordinary,
+  })[viewport.name];
+  await page.goto(site.url);
+  await visiblePage(page, id);
+  assert.equal(await page.locator('.test-card[data-test-id]').count(), testIds.length);
+  await assertLayout(page, 'home');
+  if (id === testIds[0]) await capture(page, 'catalog-' + viewport.name);
+  await openIntro(page, site, id, true);
+  await capture(page, filename + '-intro');
+  await action(page, 'start-test').click();
+  await currentQuestion(page, 0);
+  await assertFocused(modal(page).locator('[data-quiz-heading]'));
+  await assertLayout(page, 'question');
+  if (viewport.touch) {
+    const target = await option(page, fixture, 0, 'A').boundingBox();
+    assert.ok(target.width >= 44 && target.height >= 44, 'primary answer touch target is at least 44×44 CSS px');
+  }
+  await capture(page, filename + '-answer');
+
+  if (desktop) {
+    await action(page, 'next-question').click();
+    await modal(page).getByRole('alert').filter({ hasText: /选/ }).waitFor();
+    await currentQuestion(page, 0);
+    assert.equal(await modal(page).locator('[data-result-key]').count(), 0);
+    const unchecked = option(page, fixture, 0, 'A');
+    await unchecked.evaluate(button => {
+      const invalid = button.cloneNode(true);
+      invalid.dataset.optionIndex = '999';
+      invalid.dataset.optionId += '-invalid';
+      button.after(invalid);
+      invalid.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      invalid.remove();
+    });
+    assert.equal(await unchecked.getAttribute('aria-pressed'), 'false', 'invalid option ignored');
+    await choose(page, fixture, 0, 'A', 'keyboard');
+    assert.equal(await page.locator('#candidate-progress').evaluate(element => element.value), 1);
+    await action(page, 'next-question').dblclick();
+    await currentQuestion(page, 1);
+    await action(page, 'go-back').click();
+    await currentQuestion(page, 0);
+    assert.equal(await option(page, fixture, 0, 'A').getAttribute('aria-pressed'), 'true', 'previous answer retained on back');
+  }
+  await answerQuestions(page, fixture, expected.answers, desktop ? 'double' : 'touch');
+  await assertResult(page, site, id, expected);
+  await capture(page, filename + '-report');
+  const png = await verifyShare(page, site, id, filename, { testFailure: desktop });
+  await verifyHistory(page, site, filename);
+  return { id, viewport: [viewport.width, viewport.height], winners: expected.keys, independentScore: expected.topScore, png };
+}
+
+async function verifyInterruptedSessions(page, context, site, id, fixture) {
+  const start = action(page, 'start-test');
+  const draft = action(page, 'candidate-draft');
+  const resume = action(page, 'resume-test');
+  await openIntro(page, site, id);
+  await start.click();
+  await choose(page, fixture, 0, 'A');
+  await action(page, 'next-question').click();
+  await currentQuestion(page, 1);
+  await page.reload();
+  await start.waitFor();
+  assert.equal(await resume.count(), 0, 'refresh never enables draft storage silently');
+  await start.click();
+  await draft.waitFor();
+  const draftEntry = () => page.evaluate(key => localStorage.getItem(key), 'mindquiz.p02-r01.draft.' + id);
+  assert.equal(await draftEntry(), null);
+  await draft.check();
+  await choose(page, fixture, 0, 'A');
+  await action(page, 'next-question').click();
+  await currentQuestion(page, 1);
+  await page.reload();
+  await resume.click();
+  await currentQuestion(page, 1);
+  assert.equal(await modal(page).locator('[data-quiz-answered]').textContent(), '1');
+  await action(page, 'go-back').click();
+  await currentQuestion(page, 0);
+  assert.equal(await option(page, fixture, 0, 'A').getAttribute('aria-pressed'), 'true');
+  await draft.uncheck();
+  await page.reload();
+  await start.waitFor();
+  assert.equal(await resume.count(), 0, 'turning off draft removes the stored draft');
+  await start.click();
+  await action(page, 'close-modal').click();
+  await page.getByRole('button', { name: '确定退出', exact: true }).click();
+  await page.locator('#test-modal').waitFor({ state: 'hidden' });
+  const entries = page.locator('#history-container [data-action="candidate-history"]');
+  assert.equal(await entries.count(), 0, 'interrupted inputs do not complete history');
+
+  await openIntro(page, site, id, true);
+  await start.click();
+  await page.waitForLoadState('networkidle');
+  await context.setOffline(true);
+  await answerQuestions(page, fixture, fixture.ordinary.answers, 'keyboard');
+  assert.deepEqual(
+    (await modal(page).locator('[data-result-key]').evaluateAll(cards => cards.map(card => card.dataset.resultKey))).sort(),
+    fixture.ordinary.keys, 'fully loaded guest flow is usable without an API connection',
+  );
+  await context.setOffline(false);
+  return { id, offlineKeyboardAnswers: fixture.ordinary.answers.length, draftOffByDefault: true, explicitDraftRestored: true };
+}
+
+async function checkUnavailableStorage(page, site, id, fixture) {
+  await page.addInitScript(() => {
+    for (const name of ['getItem', 'setItem', 'removeItem']) {
+      Storage.prototype[name] = () => { throw new DOMException('Simulated storage refusal', 'SecurityError'); };
+    }
+  });
+  await openIntro(page, site, id);
+  await action(page, 'start-test').click();
+  await answerQuestions(page, fixture, fixture.ordinary.answers, 'click');
+  await assertResult(page, site, id, fixture.ordinary);
+  await action(page, 'candidate-save').click();
+  await modal(page).getByText(/保存失败|无法保存|未能保存|存储不可用/).first().waitFor();
+  assert.equal(await action(page, 'candidate-save').isEnabled(), true);
+  assert.equal(await modal(page).locator('[data-result-key]').count(), fixture.ordinary.keys.length);
+  return { id, answerWorks: true, saveFailureShown: true };
+}
+
+const site = await startProductCandidate();
+let browser;
+try {
+  await verifyBoundary(site);
+  browser = await chromium.launch({
+    headless: true,
+    ...(process.env.MQ_CHROMIUM_EXECUTABLE ? { executablePath: process.env.MQ_CHROMIUM_EXECUTABLE } : {}),
+  });
+  const queryGuard = await observePage(browser, site, viewports[0], async page => {
+    const path = site.url + '?candidate=1';
+    await page.route(path, async route => {
+      const response = await route.fetch();
+      const html = (await response.text()).replace('<meta name="mindquiz-product-candidate" content="isolated-guest-v1">', '');
+      await route.fulfill({ response, body: html });
+    });
+    await page.goto(path);
+    await page.locator('.test-card[data-test-id]').first().waitFor();
+    assert.equal(await page.locator('body.mq-product').count(), 0, 'URL flags cannot enable isolated mode');
+    return { unmarkedQueryRejected: true };
+  });
+  record('candidate marker guard', queryGuard);
+  for (const id of testIds) {
+    for (const viewport of viewports) {
+      let actual;
+      try {
+        actual = await observePage(browser, site, viewport, page => exercisePath(page, site, viewport, id, fixtures[id]));
+      } catch (error) {
+        console.error(JSON.stringify({ check: 'core candidate path', result: 'fail', id, viewport: viewport.name, message: error.message }));
+        throw error;
+      }
+      record('core candidate path', actual);
+    }
+    record('refresh, exit, resume, offline', await observePage(browser, site, viewports[0],
+      (page, context) => verifyInterruptedSessions(page, context, site, id, fixtures[id])));
+    record('storage failure', await observePage(browser, site, viewports[0],
+      page => checkUnavailableStorage(page, site, id, fixtures[id])));
+  }
+} finally {
+  await browser?.close();
+  await site.close();
+}

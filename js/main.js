@@ -143,6 +143,12 @@ import { pointsApi, createOperationKey, retryNetwork } from './api.js';
 
 // ===== 全局状态 =====
 const engine = new TestEngine();
+const candidateIntroPath = '/candidate/tests/';
+const candidateRequested = location.hostname === '127.0.0.1' &&
+  (location.pathname === '/candidate/' || location.pathname.startsWith(candidateIntroPath)) &&
+  document.querySelector('meta[name="mindquiz-product-candidate"]')?.content === 'isolated-guest-v1';
+let product;
+let historyNotice = '';
 let currentCategory = 'all';
 let currentSort = 'hot';
 let currentTestData = null;
@@ -169,6 +175,7 @@ const scrollToTestsBtn = document.getElementById('scroll-to-tests');
  * 根据分类和排序筛选测试数据
  */
 function getFilteredTests() {
+  if (product) return product.content.listCandidateTests();
   let filtered = [...allTests];
 
   // 分类筛选
@@ -197,7 +204,9 @@ function getFilteredTests() {
  */
 function refreshCards() {
   const filtered = getFilteredTests();
-  if (filtered.length === 0) {
+  if (product) {
+    product.view.renderCandidateCatalog(filtered, testCardsGrid);
+  } else if (filtered.length === 0) {
     renderEmptyState(testCardsGrid);
   } else {
     renderTestCards(filtered, testCardsGrid);
@@ -248,7 +257,7 @@ function cancelAttempt() {
   engine.reset();
 }
 
-function closeModal(force = false) {
+function closeModal(force = false, returnToCatalog = true) {
   if (currentAttempt?.phase === 'answering' && !force) {
     showConfirmDialog();
     return;
@@ -271,6 +280,9 @@ function closeModal(force = false) {
     modalReturnFocus?.focus({ preventScroll: true });
     modalReturnFocus = null;
   }, 350);
+  if (product && returnToCatalog && location.pathname !== '/candidate/') {
+    history.replaceState(null, '', '/candidate/');
+  }
 }
 
 function forceCloseModal() {
@@ -289,7 +301,9 @@ function showConfirmDialog() {
     <div class="confirm-overlay"></div>
     <div class="confirm-box">
       <h3 id="quiz-exit-title">确定要退出吗？</h3>
-      <p>答题进度将丢失，你需要重新开始测试。</p>
+      <p>${currentAttempt?.draftEnabled
+        ? '已保存的本机进度可以在测试介绍页继续。'
+        : '本次答题未保存，下次打开时需要重新开始。'}</p>
       <div class="confirm-actions">
         <button class="btn-secondary" data-confirm="cancel">继续答题</button>
         <button class="btn-primary" data-confirm="exit">确定退出</button>
@@ -313,22 +327,31 @@ function showConfirmDialog() {
  * 根据测试ID查找测试数据
  */
 function findTestById(testId) {
-  return allTests.find(t => t.id === testId);
+  return product ? product.content.getCandidateTest(testId)
+    : allTests.find(test => test.id === testId);
 }
 
 /**
  * 打开测试介绍页
  */
-function openTestIntro(testId) {
+function openTestIntro(testId, updateRoute = true) {
+  if (candidateRequested && !product) return;
   const test = findTestById(testId);
   if (!test) return;
   cancelAttempt();
   currentTestData = test;
-  renderTestIntro(test, modalContent);
+  if (product) {
+    const { draft, notice } = product.storage.readCandidateDraft(test);
+    product.view.renderCandidateIntro(test, modalContent, { canResume: Boolean(draft), notice });
+    const route = candidateIntroPath + testId;
+    if (updateRoute && location.pathname !== route) history.pushState(null, '', route);
+  } else {
+    renderTestIntro(test, modalContent);
+  }
   openModal();
 }
 
-function startAnswering() {
+function startAnswering(draft = null) {
   if (!currentTestData || ['answering', 'submitting'].includes(currentAttempt?.phase)) return;
   currentAttempt = {
     id: createOperationKey(),
@@ -336,9 +359,18 @@ function startAnswering() {
     test: currentTestData,
     authRevision: getAuthRevision(),
     questionView: 0,
+    draftEnabled: Boolean(draft),
   };
-  playSound('success');
+  if (!product) playSound('success');
   engine.startTest(currentTestData);
+  if (product) {
+    if (draft) {
+      draft.answers.forEach(({ questionIndex, optionIndex }) => engine.selectAnswer(questionIndex, optionIndex));
+      engine.currentIndex = draft.index;
+    } else if (!product.storage.clearCandidateDraft(currentTestData)) {
+      currentAttempt.draftNotice = '当前浏览器未允许清除旧草稿。仍可完成本次测试。';
+    }
+  }
   showCurrentQuestion();
 }
 
@@ -354,8 +386,18 @@ function showCurrentQuestion(message = '') {
   clearTimeout(attempt.advanceTimer);
   attempt.questionView++;
   const selected = engine.getSelectedOption(engine.currentIndex);
-  renderQuestion(currentTestData, engine.currentIndex, selected, modalContent);
-  if (message) {
+  if (product) {
+    product.view.renderCandidateQuestion(currentTestData, engine.currentIndex, selected, modalContent, {
+      answeredCount: engine.answers.length,
+      error: message,
+      draftEnabled: attempt.draftEnabled,
+      showDraftControl: true,
+      notice: attempt.draftNotice,
+    });
+  } else {
+    renderQuestion(currentTestData, engine.currentIndex, selected, modalContent);
+  }
+  if (message && !product) {
     const notice = document.createElement('p');
     notice.className = 'quiz-validation';
     notice.setAttribute('role', 'status');
@@ -376,6 +418,18 @@ function handleOptionSelect(optionIndex) {
     button.classList.toggle('selected', selected);
     button.setAttribute('aria-pressed', String(selected));
   });
+  if (product) {
+    const next = modalContent.querySelector('[data-action="next-question"]');
+    if (next) next.disabled = false;
+    const answered = modalContent.querySelector('[data-quiz-answered]');
+    if (answered) answered.textContent = String(engine.answers.length);
+    const progress = modalContent.querySelector('#candidate-progress');
+    if (progress) progress.value = engine.answers.length;
+    const error = modalContent.querySelector('#candidate-question-error');
+    if (error) error.hidden = true;
+    persistCandidateDraft(attempt);
+    return;
+  }
   playSound('click');
 
   const view = attempt.questionView;
@@ -388,11 +442,21 @@ function handleOptionSelect(optionIndex) {
 
 function advanceQuestion() {
   const attempt = currentAttempt;
-  if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering' ||
-      engine.getSelectedOption(engine.currentIndex) === null) return;
+  if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
+  if (engine.getSelectedOption(engine.currentIndex) === null) {
+    if (product) {
+      const notice = modalContent.querySelector('#candidate-question-error');
+      if (notice) {
+        notice.textContent = '请先选择一个答案。';
+        notice.hidden = false;
+      }
+    }
+    return;
+  }
   clearTimeout(attempt.advanceTimer);
   if (engine.goNext()) {
-    playSound('whoosh');
+    if (product) persistCandidateDraft(attempt);
+    else playSound('whoosh');
     showCurrentQuestion();
   } else {
     void showResult();
@@ -401,7 +465,10 @@ function advanceQuestion() {
 
 function goBack() {
   if (!isCurrentAttempt(currentAttempt) || currentAttempt.phase !== 'answering') return;
-  if (engine.goBack()) showCurrentQuestion();
+  if (engine.goBack({ keepAnswer: Boolean(product) })) {
+    if (product) persistCandidateDraft(currentAttempt);
+    showCurrentQuestion();
+  }
 }
 
 /**
@@ -499,6 +566,10 @@ async function showResult() {
 }
 
 async function finishResult(attempt, result) {
+  if (product) {
+    publishCandidateReport(attempt, result);
+    return;
+  }
   const test = attempt.test;
   const stillViewing = () => isCurrentAttempt(attempt);
   await initAuth();
@@ -566,6 +637,144 @@ async function finishResult(attempt, result) {
   publishResult(attempt, result, recommended, locked);
 }
 
+function persistCandidateDraft(attempt) {
+  if (!attempt.draftEnabled || product.storage.writeCandidateDraft(attempt.test, engine)) return;
+  attempt.draftEnabled = false;
+  product.storage.clearCandidateDraft(attempt.test);
+  attempt.draftNotice = '当前浏览器不能保存进度。可在本次会话完成测试。';
+  const control = modalContent.querySelector('[data-action="candidate-draft"]');
+  if (control) control.checked = false;
+  showDraftNotice(attempt.draftNotice);
+}
+
+function showDraftNotice(message) {
+  let status = modalContent.querySelector('[data-candidate-draft-status]');
+  if (!status) {
+    status = document.createElement('p');
+    status.dataset.candidateDraftStatus = '';
+    status.className = 'mq-notice';
+    status.setAttribute('role', 'status');
+    modalContent.querySelector('[data-action="candidate-draft"]')?.closest('label')?.after(status);
+  }
+  status.textContent = message;
+}
+
+function setCandidateDraft(enabled) {
+  const attempt = currentAttempt;
+  if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
+  attempt.draftEnabled = enabled;
+  if (enabled) {
+    attempt.draftNotice = '';
+    persistCandidateDraft(attempt);
+    if (attempt.draftEnabled) showDraftNotice('本机已保存进度。最后保存起 24 小时内可继续。');
+  } else {
+    attempt.draftNotice = product.storage.clearCandidateDraft(attempt.test)
+      ? '已清除本机草稿。' : '浏览器未允许清除本机草稿，可稍后重试。';
+    showDraftNotice(attempt.draftNotice);
+  }
+}
+
+function publishCandidateReport(attempt, result) {
+  const report = product.content.buildCandidateReport(attempt.test, result, engine.answers);
+  if (!report) {
+    attempt.phase = 'answering';
+    showCurrentQuestion('这次结果无法生成，可以返回核对选择或重新开始。');
+    return;
+  }
+  attempt.phase = 'complete';
+  attempt.report = report;
+  attempt.reportNotice = product.storage.clearCandidateDraft(attempt.test) ? ''
+    : '浏览器未允许移除本机草稿。可在重开时再次清除。';
+  renderCurrentCandidateReport(attempt);
+}
+
+function renderCurrentCandidateReport(attempt) {
+  attempt.screen = 'report';
+  attempt.includeResult = false;
+  const relatedTests = product.content.listCandidateTests().filter(test => test.id !== attempt.test.id);
+  product.view.renderCandidateResult(attempt.test, attempt.report, modalContent, {
+    saved: Boolean(attempt.saved),
+    notice: attempt.reportNotice,
+    relatedTests,
+  });
+  focusModalHeading();
+}
+
+function renderCurrentCandidateShare(attempt, options = {}) {
+  attempt.screen = 'share';
+  product.view.renderCandidateShare(attempt.test, attempt.report, modalContent, {
+    includeResult: Boolean(attempt.includeResult),
+    ...options,
+  });
+}
+
+async function handleCandidateCompleteAction(action, target) {
+  const attempt = currentAttempt;
+  if (!isCurrentAttempt(attempt) || attempt.phase !== 'complete' || !attempt.report) return;
+  switch (action) {
+    case 'candidate-save':
+      if (!attempt.saved) {
+        attempt.saved = product.storage.saveCandidateReport(attempt.test, attempt.report);
+        attempt.reportNotice = attempt.saved ? '已保存结果摘要到本机历史。' :
+          '当前浏览器无法保存，仍可阅读和分享本次报告。';
+        renderCurrentCandidateReport(attempt);
+        refreshHistory();
+      }
+      break;
+    case 'candidate-share':
+      attempt.includeResult = false;
+      renderCurrentCandidateShare(attempt);
+      focusModalHeading();
+      break;
+    case 'candidate-share-toggle':
+      attempt.includeResult = target.checked;
+      renderCurrentCandidateShare(attempt);
+      modalContent.querySelector('[data-action="candidate-share-toggle"]')?.focus();
+      break;
+    case 'candidate-share-back':
+      renderCurrentCandidateReport(attempt);
+      modalContent.querySelector('[data-action="candidate-share"]')?.focus();
+      break;
+    case 'candidate-copy-link': {
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(product.share.candidatePublicUrl(attempt.test.id));
+        copied = true;
+      } catch {
+        // Manual copying remains available in restricted browser contexts.
+      }
+      if (!isCurrentAttempt(attempt) || attempt.screen !== 'share') return;
+      renderCurrentCandidateShare(attempt, {
+        notice: copied ? '已复制测试介绍链接。' : '浏览器无法复制，可复制下面的链接。',
+        manualCopy: !copied,
+      });
+      const focus = copied ? modalContent.querySelector('[data-action="candidate-copy-link"]')
+        : modalContent.querySelector('.mq-copy-field input');
+      focus?.focus();
+      if (!copied) focus?.select();
+      break;
+    }
+    case 'candidate-download': {
+      if (attempt.downloading) return;
+      attempt.downloading = true;
+      const includeResult = attempt.includeResult;
+      const stillSharing = () => isCurrentAttempt(attempt) && attempt.screen === 'share';
+      renderCurrentCandidateShare(attempt, { isDownloading: true });
+      const pendingView = modalContent.firstElementChild;
+      const downloaded = await product.share.downloadCandidateCard(attempt.test, attempt.report, {
+        includeResult,
+        shouldDownload: () => stillSharing() && modalContent.firstElementChild === pendingView,
+      });
+      attempt.downloading = false;
+      if (!stillSharing() || modalContent.firstElementChild !== pendingView) return;
+      renderCurrentCandidateShare(attempt, { notice: downloaded
+        ? '图片已交给浏览器下载。' : '这次未能生成图片，可以重试或复制测试链接。' });
+      modalContent.querySelector('[data-action="candidate-download"]')?.focus();
+      break;
+    }
+  }
+}
+
 /**
  * 更新导航栏激活状态
  */
@@ -584,6 +793,16 @@ function updateNavActive(category) {
  * 刷新历史记录面板
  */
 function refreshHistory() {
+  if (product) {
+    const container = document.getElementById('history-container');
+    if (!container) return;
+    const { records, readable } = product.storage.readCandidateHistory();
+    product.view.renderCandidateHistory(records, container, {
+      notice: historyNotice || (readable ? '' : '当前浏览器无法读取本机历史。'),
+    });
+    historyNotice = '';
+    return;
+  }
   const historyContainer = document.getElementById('history-container');
   if (historyContainer && hasHistory()) {
     renderHistoryPanel(getTestHistory(), allTests, historyContainer);
@@ -693,6 +912,10 @@ if (modalContent) {
     if (!target || !modalContent.contains(target)) return;
 
     const action = target.dataset.action;
+    if (product && action.startsWith('candidate-') && action !== 'candidate-draft') {
+      void handleCandidateCompleteAction(action, target);
+      return;
+    }
 
     switch (action) {
       case 'close-modal':
@@ -711,6 +934,26 @@ if (modalContent) {
 
       case 'go-back':
         if (e.detail <= 1) goBack();
+        break;
+
+      case 'next-question':
+        if (product && e.detail <= 1) advanceQuestion();
+        break;
+
+      case 'candidate-draft':
+        if (product) setCandidateDraft(target.checked);
+        break;
+
+      case 'resume-test': {
+        if (!product || !currentTestData) break;
+        const { draft } = product.storage.readCandidateDraft(currentTestData);
+        if (draft) startAnswering(draft);
+        else openTestIntro(currentTestData.id, false);
+        break;
+      }
+
+      case 'restart-test':
+        if (product) startAnswering();
         break;
 
       case 'retry-test':
@@ -816,6 +1059,29 @@ if (modalContent) {
 const historyContainer = document.getElementById('history-container');
 if (historyContainer) {
   historyContainer.addEventListener('click', (e) => {
+    if (product) {
+      if (e.target.closest('[data-action="candidate-clear-history"]')) {
+        historyNotice = product.storage.clearCandidateHistory() ? '已清除本机历史。' : '浏览器未允许清除本机历史。';
+        refreshHistory();
+        const heading = document.querySelector('#history-section h2');
+        if (heading) {
+          heading.tabIndex = -1;
+          heading.focus();
+        }
+      }
+      const saved = e.target.closest('[data-action="candidate-history"]');
+      if (saved) {
+        const { records } = product.storage.readCandidateHistory();
+        const record = records.find(item => item.testId === saved.dataset.recordId);
+        if (record) {
+          cancelAttempt();
+          currentTestData = findTestById(record.testId);
+          product.view.renderCandidateHistoryRecord(record, modalContent);
+          openModal();
+        }
+      }
+      return;
+    }
     // 清除历史记录
     const clearBtn = e.target.closest('[data-action="clear-history"]');
     if (clearBtn) {
@@ -1041,6 +1307,29 @@ function initKeyboardShortcuts() {
 
 // ===== 页面初始化 =====
 function init() {
+  if (product) {
+    product.view.activateCandidateView();
+    refreshCards();
+    refreshHistory();
+    initKeyboardShortcuts();
+    const followRoute = () => {
+      const id = location.pathname.startsWith(candidateIntroPath)
+        ? location.pathname.slice(candidateIntroPath.length) : '';
+      if (id && findTestById(id)) openTestIntro(id, false);
+      else if (id) {
+        cancelAttempt();
+        currentTestData = null;
+        modalContent.innerHTML = '<div class="mq-shell mq-stage"><h2 data-quiz-heading>没有找到这个测试</h2><p>请返回目录选择已开放的体验。</p><button class="mq-button" data-action="close-modal">返回目录</button></div>';
+        openModal();
+      } else if (!testModal.classList.contains('hidden')) {
+        closeModal(true, false);
+      }
+    };
+    window.addEventListener('popstate', followRoute);
+    followRoute();
+    return;
+  }
+
   // 先显示骨架屏
   showSkeletonCards();
 
@@ -1122,4 +1411,17 @@ function init() {
   initKeyboardShortcuts();
 }
 
-init();
+if (candidateRequested) {
+  Promise.all([
+    import('./productContent.js'), import('./productView.js'),
+    import('./productShare.js'), import('./productStorage.js'),
+  ]).then(([content, view, share, storage]) => {
+    product = { content, view, share, storage };
+    init();
+  }).catch(() => {
+    testCardsGrid.textContent = '候选体验未能加载。请刷新或重新启动本地服务。';
+    testCardsGrid.setAttribute('role', 'alert');
+  });
+} else {
+  init();
+}

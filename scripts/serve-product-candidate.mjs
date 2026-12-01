@@ -1,0 +1,136 @@
+import { once } from 'node:events';
+import { readFile, realpath } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { extname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const productRoot = fileURLToPath(new URL('../', import.meta.url));
+const localhost = '127.0.0.1';
+const marker = '<meta name="mindquiz-product-candidate" content="isolated-guest-v1">';
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'none'",
+  "form-action 'none'",
+].join('; ');
+const publicTypes = new Map([
+  ['.css', 'text/css; charset=utf-8'],
+  ['.js', 'text/javascript; charset=utf-8'],
+  ['.svg', 'image/svg+xml'],
+  ['.webp', 'image/webp'],
+]);
+const candidatePage = /^\/candidate\/(?:tests\/[a-z0-9]+(?:-[a-z0-9]+)*)?$/;
+// Only assets used by the browser app. Commerce pages, scripts and QR assets
+// remain outside this runner, including all files in the legacy assets root.
+const publicFiles = new Set([
+  '/favicon.svg',
+  '/css/style.css',
+  '/css/product-candidate.css',
+  '/assets/p02-r01/clear-record.webp',
+  ...[
+    'api', 'auth', 'authModal', 'components', 'confetti', 'data', 'history',
+    'main', 'payChannel', 'paywall', 'productContent', 'productShare', 'productStorage', 'productView',
+    'share', 'tests', 'userCenter', 'whimsy',
+  ].map(module => `/js/${module}.js`),
+]);
+
+async function readPublicFile(root, relativePath, encoding) {
+  const file = resolve(root, relativePath);
+  const resolvedFile = await realpath(file);
+  if (resolvedFile !== file) return null;
+  return readFile(file, encoding);
+}
+
+function candidateDocument(index) {
+  const localApiScript = /<!-- API 基础地址[^\n]*-->\s*<script>[\s\S]*?<\/script>/;
+  const legacyCdn = /[ \t]*<(?:link|script)\b[^>]*(?:https:\/\/cdnjs\.cloudflare\.com|https:\/\/cdn\.tailwindcss\.com)[^>]*>(?:<\/script>)?\r?\n?/g;
+  const paidOriginLinks = /<link\b[^>]*rel="canonical"[^>]*>\s*|<meta\b[^>]*property="og:url"[^>]*>\s*/g;
+  return index
+    .replace(localApiScript, '')
+    .replace(legacyCdn, '')
+    .replace(/((?:src|href)=["'])(js\/|css\/|favicon\.svg["'])/g, '$1/$2')
+    .replace(paidOriginLinks, '')
+    .replace('<head>', `<head>\n  ${marker}\n  <meta name="api-base" content="/">`);
+}
+
+function reply(response, status, type, body, method) {
+  response.writeHead(status, {
+    'Cache-Control': 'no-store',
+    'Content-Type': type,
+    'Content-Security-Policy': contentSecurityPolicy,
+    'Referrer-Policy': 'no-referrer',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Robots-Tag': 'noindex, nofollow',
+  });
+  response.end(method === 'HEAD' ? undefined : body);
+}
+
+export async function startProductCandidate({ port = 0, root = productRoot } = {}) {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('The product candidate runner is only for local development');
+  }
+  if (!Number.isInteger(port) || port < 0 || port > 65535) {
+    throw new Error('Candidate port must be a whole number from 0 to 65535');
+  }
+  const staticRoot = await realpath(root);
+  const serve = async (request, response) => {
+    const send = (status, type, body) => reply(response, status, type, body, request.method);
+    const json = (status, body) => send(status, 'application/json; charset=utf-8', JSON.stringify(body));
+    const plain = (status, body) => send(status, 'text/plain; charset=utf-8', body);
+    const origin = new URL(`http://${localhost}:${server.address().port}`);
+    const expectedHost = origin.host;
+    // Reject browser requests addressed to another host even if that host later
+    // resolves to loopback. Never interpret forwarded host headers.
+    if (request.headers.host !== expectedHost) return plain(403, 'Loopback host required');
+    if (!['GET', 'HEAD'].includes(request.method)) return plain(405, 'Candidate is read-only at the HTTP boundary');
+    const target = URL.parse(request.url, origin);
+    if (!target) return plain(400, 'Invalid URL');
+    if (target.host !== expectedHost || target.protocol !== 'http:') return plain(403, 'Loopback URL required');
+    const pathname = target.pathname;
+    if (pathname === '/') {
+      response.writeHead(302, { Location: '/candidate/', 'Cache-Control': 'no-store' });
+      return response.end();
+    }
+    if (pathname === '/api/health') return json(200, { ok: true, mode: 'isolated-guest-fixture' });
+    if (pathname === '/api/user/me') return json(200, { code: 0, data: null });
+    if (candidatePage.test(pathname)) {
+      const index = await readPublicFile(staticRoot, 'index.html', 'utf8');
+      if (index === null) return plain(404, 'Not found');
+      return send(200, 'text/html; charset=utf-8', candidateDocument(index));
+    }
+    if (!publicFiles.has(pathname)) return plain(404, 'Not found');
+    const body = await readPublicFile(staticRoot, '.' + pathname);
+    if (body === null) return plain(404, 'Not found');
+    return send(200, publicTypes.get(extname(pathname)), body);
+  };
+  const server = createServer((request, response) => {
+    serve(request, response).catch(error => {
+      const status = error.code === 'ENOENT' ? 404 : 500;
+      reply(response, status, 'text/plain; charset=utf-8', status === 404 ? 'Not found' : 'Candidate request failed', request.method);
+    });
+  });
+  server.listen(port, localhost);
+  await once(server, 'listening');
+  const origin = new URL(`http://${localhost}:${server.address().port}`).origin;
+  return {
+    origin,
+    url: origin + '/candidate/',
+    close: () => new Promise((done, failed) => server.close(error => error ? failed(error) : done())),
+  };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  const [port = '0', ...extraArguments] = process.argv.slice(2);
+  if (extraArguments.length || !/^\d+$/.test(port)) {
+    throw new Error('Usage: node scripts/serve-product-candidate.mjs [port]');
+  }
+  const site = await startProductCandidate({ port: Number(port) });
+  console.log(`MindQuiz candidate · ${site.url} · isolated guest fixture`);
+  const stop = () => site.close().catch(() => { process.exitCode = 1; });
+  process.once('SIGINT', stop);
+  process.once('SIGTERM', stop);
+}

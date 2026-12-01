@@ -1,0 +1,99 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { allTests } from '../../js/data.js';
+import { buildCandidateReport, getCandidateTest, listCandidateTests } from '../../js/productContent.js';
+import { TestEngine } from '../../js/tests.js';
+
+// Fixed expected totals were calculated by hand from the P01-R02 weight tables.
+// Letters are stable option ID suffixes, independent of display order.
+const vectors = [
+  {
+    testId: 'spirit-animal', id: 'mixed fox', letters: 'ABCDABCDAD', winners: ['fox'],
+    // Fox = A-02-B (3) + A-03-C (3) + A-06-B (2).
+    scores: { wolf: 7, eagle: 5, bear: 5, fox: 8, owl: 6, dolphin: 7, deer: 4, leopard: 7, butterfly: 3, turtle: 2, lion: 7, snake: 1 },
+  },
+  {
+    testId: 'spirit-animal', id: 'four-way tie', letters: 'AAAAAACBDC', winners: ['wolf', 'eagle', 'leopard', 'snake'],
+    // Wolf 2+3+3, eagle 3+1+2+2, leopard 1+3+2+2, snake 1+3+3+1.
+    scores: { wolf: 8, eagle: 8, bear: 5, fox: 2, owl: 5, dolphin: 4, deer: 3, leopard: 8, butterfly: 5, turtle: 3, lion: 3, snake: 8 },
+  },
+  {
+    testId: 'spirit-animal', id: 'all final choices', letters: 'DDDDDDDDDD', winners: ['bear'],
+    // Bear 2+3+2+2, wolf 2+3+1+2. The owl receives no contribution.
+    scores: { wolf: 8, eagle: 3, bear: 9, fox: 1, owl: 0, dolphin: 6, deer: 7, leopard: 6, butterfly: 7, turtle: 5, lion: 6, snake: 3 },
+  },
+];
+
+function complete({ testId, letters }) {
+  const quiz = getCandidateTest(testId);
+  const engine = new TestEngine();
+  engine.startTest(quiz);
+  Array.from(letters, (letter, questionIndex) => {
+    const question = quiz.questions[questionIndex];
+    const optionIndex = question.options.findIndex(option => option.id === `${question.id}-${letter}`);
+    assert.ok(optionIndex >= 0);
+    engine.selectAnswer(questionIndex, optionIndex);
+  });
+  assert.equal(engine.isComplete(), true);
+  return { quiz, engine, result: engine.calculateResult() };
+}
+
+for (const vector of vectors) {
+  test(`candidate score and evidence: ${vector.testId} ${vector.id}`, () => {
+    const { quiz, engine, result } = complete(vector);
+    assert.deepEqual(Object.fromEntries(result.allScores.map(({ key, score }) => [key, score])), vector.scores);
+
+    const report = buildCandidateReport(quiz, result, engine.answers);
+    assert.deepEqual(report.winners.map(winner => winner.key), vector.winners);
+    assert.deepEqual(report.version, quiz.versions);
+    assert.equal(Object.hasOwn(report, 'matchPercent'), false);
+
+    for (const winner of report.winners) {
+      assert.ok(winner.evidence.length >= 1 && winner.evidence.length <= 2);
+      for (const evidence of winner.evidence) {
+        const questionIndex = quiz.questions.findIndex(question => question.id === evidence.questionId);
+        const answer = engine.answers.find(choice => choice.questionIndex === questionIndex);
+        const option = quiz.questions[questionIndex].options[answer.optionIndex];
+        assert.deepEqual(evidence, {
+          questionId: quiz.questions[questionIndex].id,
+          optionId: option.id,
+          text: option.text,
+          weight: option.scores[winner.key],
+        });
+      }
+    }
+
+    const partial = engine.answers.slice(0, -1);
+    assert.equal(buildCandidateReport(quiz, result, partial), null);
+    assert.equal(buildCandidateReport(quiz, result, [...partial, partial[0]]), null);
+    assert.equal(buildCandidateReport(quiz, result, [...partial, null]), null);
+    assert.equal(buildCandidateReport(quiz, result, [...partial, { questionIndex: partial.length, optionIndex: 4 }]), null);
+    assert.equal(buildCandidateReport(quiz, result, [...partial, { questionIndex: partial.length, optionIndex: '0' }]), null);
+    assert.equal(buildCandidateReport(quiz, result, [...partial, { questionIndex: quiz.questionCount, optionIndex: 0 }]), null);
+    assert.equal(buildCandidateReport(quiz, { ...result, allScores: result.allScores.slice(1) }, engine.answers), null);
+  });
+}
+
+test('candidate content has stable option IDs and inherits legacy weights without replacing the legacy catalog', () => {
+  assert.deepEqual(listCandidateTests().map(({ id }) => id), ['spirit-animal']);
+  assert.equal(getCandidateTest('constructor'), null);
+  assert.equal(getCandidateTest('not-a-candidate'), null);
+
+  for (const candidate of listCandidateTests()) {
+    const legacy = allTests.find(quiz => quiz.id === candidate.id);
+    assert.notEqual(candidate, legacy);
+    assert.equal(candidate.questionCount, legacy.questions.length);
+    assert.deepEqual(Object.keys(candidate.results), Object.keys(legacy.results));
+    assert.equal(new Set(Object.values(candidate.results).map(result => result.headline)).size, Object.keys(candidate.results).length);
+
+    candidate.questions.forEach((question, index) => {
+      const oldQuestion = legacy.questions[index];
+      assert.equal(question.options.length, oldQuestion.options.length);
+      assert.equal(new Set(question.options.map(option => option.id)).size, oldQuestion.options.length);
+      for (const option of question.options) {
+        assert.equal(option.id, `${question.id}-${option.letter}`);
+        assert.deepEqual(option.scores, oldQuestion.options.find(oldOption => oldOption.letter === option.letter).scores);
+      }
+    });
+  }
+});
