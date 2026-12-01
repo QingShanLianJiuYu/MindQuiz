@@ -525,6 +525,6 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 
 `6ecf3bd` 含旧锁定页和旧完整报告说明。两组各五个实际场景定向通过。精确继承 20/21，旧界面首次键盘开始超时。保留错误及复现。两次匿名更新在旧归档均导致目录或模态返回失焦，`8adbf7f` 保持实际控件，前后独立对照通过。 [报告](evidence/p03-r07/full-report/README.md) · [原失败](evidence/p03-r07/full-report/inherited-initial/exits.jsonl) · [焦点](evidence/mq-v2/catalog-focus/README.md)
 
-`cce38ef` 两精确浏览器归档五条通过，有十二个原分、手机和桌面锁定及旧实际下载字节对照。`fbb5324` 在此基础上抽取共用作答状态，单元 223 及启动定向通过，其它继承进行中。 [原分](evidence/p03-r07/raw-points/README.md) · [作答模块](evidence/mq-v2/attempt-slice/README.md)
+`cce38ef` 两精确浏览器归档五条通过，有十二个原分、锁定范围及旧实际下载字节对照。`fbb5324` 02:53:14 完成全部 21 个进程，223 单元、4 发布文件、22 API、30 旧游客、13 可靠性、63 精品、55 目录、六个研究及合计 38 份实际精品 PNG 与基准字节一致。独立 30 套合计 1,943,817 个合法完整作答的旧引擎合约完全一致，唯一改变的通用说明逐组对应真实最高项。 [精确全量](evidence/mq-v2/attempt-slice/final/final-regression.json) · [原分](evidence/p03-r07/raw-points/README.md) · [全组合](evidence/p03-r07/exhaustive-compatibility/README.md)
 
 34 文件精品制品的第二次复用同时提供真实作答和模态模块。70 HTTP、10 条完整路径、独立焦点和竞态两条及旧暂存四项通过，276 次浏览器请求均为同源 GET。默认旧版 19 文件，两制品 JS 只共享计分、作答和模态模块。 [复验及源码证明](evidence/mq-v2/candidate-closure-attempt/README.md)

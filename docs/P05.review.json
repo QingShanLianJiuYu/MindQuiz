@@ -50,6 +50,10 @@
       "docs/evidence/mq-v2/candidate-closure-attempt/README.md",
       "docs/evidence/mq-v2/attempt-slice/README.md"
     ],
-    "inherited_full": "running"
+    "inherited_full": {
+      "exit": 0,
+      "processes": 21,
+      "evidence": "docs/evidence/mq-v2/attempt-slice/final/final-regression.json"
+    }
   }
 }

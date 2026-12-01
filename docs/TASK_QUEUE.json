@@ -1180,7 +1180,7 @@
       "depends_on": [
         "MQD-025"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "真实旧锁定视图复现虚构排名和预览",
         "清理显示后价格、已购、额度与账户规则保持",
@@ -1190,16 +1190,17 @@
         "js/paywall.js",
         "css/style.css"
       ],
-      "tested_code": "eee0304f28e90b00add68b9e1232a14d4ad45d75",
+      "tested_code": "fbb5324ef8e7eace05c71e7b00b28f74b49c7170",
       "evidence": [
         "docs/evidence/p03-r07/locked-preview/README.md",
         "docs/evidence/p03-r07/locked-preview/reliability-after.jsonl",
-        "docs/evidence/p03-r07/locked-preview/verified-manifest.json"
+        "docs/evidence/p03-r07/locked-preview/verified-manifest.json",
+        "docs/evidence/mq-v2/attempt-slice/final/final-regression.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "五种隔离状态和新旧实际访客对照通过，等精确继承全量。"
+      "next": "组合冻结 21 个进程全部通过；正式发布和真实用户、设备范围分别保留。"
     },
     {
       "id": "MQD-041",
@@ -1210,7 +1211,7 @@
       "depends_on": [
         "MQD-025"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "以实际分值和全部并列最高名为依据",
         "旧键、计分、算法、已购访问、PNG 沿用既有合同",
@@ -1220,18 +1221,19 @@
         "js/tests.js",
         "js/components.js"
       ],
-      "tested_code": "6ecf3bdb4e3342ef7f9d6af5f6a71fa4bf62ad69",
+      "tested_code": "fbb5324ef8e7eace05c71e7b00b28f74b49c7170",
       "evidence": [
         "docs/evidence/p03-r07/full-report/README.md",
         "docs/evidence/p03-r07/full-report/score-contract.json",
         "docs/evidence/p03-r07/full-report/after-browser.jsonl",
         "docs/evidence/p03-r07/full-report/exact-browser.jsonl",
-        "docs/evidence/p03-r07/full-report/inherited-initial/exits.jsonl"
+        "docs/evidence/p03-r07/full-report/inherited-initial/exits.jsonl",
+        "docs/evidence/mq-v2/attempt-slice/final/final-regression.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "精确五条通过。原始全量保留一次旧键盘失败，组合修复在 fbb5324 复跑。"
+      "next": "组合冻结 21 个进程全部通过；正式发布和真实用户、设备范围分别保留。"
     },
     {
       "id": "MQD-042",
@@ -1271,7 +1273,7 @@
       "depends_on": [
         "MQD-042"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "共享尝试只有一个所有者",
         "原 600ms 和手动前进契约",
@@ -1285,12 +1287,13 @@
       "evidence": [
         "docs/evidence/mq-v2/candidate-closure-modal/README.md",
         "docs/evidence/mq-v2/attempt-slice/README.md",
-        "docs/evidence/mq-v2/attempt-slice/outcomes-race.json"
+        "docs/evidence/mq-v2/attempt-slice/outcomes-race.json",
+        "docs/evidence/mq-v2/attempt-slice/final/final-regression.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "独立四个竞态和标准旧／新模式已过，具焦点修订的完整候选逐项继承中。"
+      "next": "组合冻结 21 个进程全部通过；正式发布和真实用户、设备范围分别保留。"
     },
     {
       "id": "MQD-044",
@@ -1301,7 +1304,7 @@
       "depends_on": [
         "MQD-041"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "区分规则内部指标、可复算相对分和人群比较",
         "真实锁定及完整报告窄宽视口比较",
@@ -1311,17 +1314,18 @@
         "js/components.js",
         "js/paywall.js"
       ],
-      "tested_code": "cce38efaca9bd0100a76aab964cd5abd30c93693",
+      "tested_code": "fbb5324ef8e7eace05c71e7b00b28f74b49c7170",
       "evidence": [
         "docs/evidence/p03-r07/raw-points/README.md",
         "docs/evidence/p03-r07/raw-points/score-audit.jsonl",
         "docs/evidence/p03-r07/raw-points/after.jsonl",
-        "docs/evidence/p03-r07/raw-points/exact-browser.jsonl"
+        "docs/evidence/p03-r07/raw-points/exact-browser.jsonl",
+        "docs/evidence/mq-v2/attempt-slice/final/final-regression.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "精确前后归档 5/5，短屏 12 项及 3 份实际 PNG 字节保持。完整候选正在回归。"
+      "next": "组合冻结 21 个进程全部通过；正式发布和真实用户、设备范围分别保留。"
     },
     {
       "id": "MQD-045",
@@ -1332,7 +1336,7 @@
       "depends_on": [
         "MQD-036"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "两精确旧归档受控复现真实 BODY 失焦",
         "独立精确修复的两条路径通过",
@@ -1343,16 +1347,17 @@
         "js/quizModal.js",
         "tests/ci/reliability-browser.mjs"
       ],
-      "tested_code": "8adbf7fcffa2b37539698ac742a1f3e064be3bd3",
+      "tested_code": "fbb5324ef8e7eace05c71e7b00b28f74b49c7170",
       "evidence": [
         "docs/evidence/mq-v2/catalog-focus/README.md",
         "docs/evidence/mq-v2/catalog-focus/modal-return.jsonl",
-        "docs/evidence/mq-v2/catalog-focus/webkit/legacy-focus-webkit.jsonl"
+        "docs/evidence/mq-v2/catalog-focus/webkit/legacy-focus-webkit.jsonl",
+        "docs/evidence/mq-v2/attempt-slice/final/final-regression.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "精确 Chromium 两条及 WebKit 双焦点边界通过，组合冻结全量继续。"
+      "next": "组合冻结 21 个进程全部通过；正式发布和真实用户、设备范围分别保留。"
     },
     {
       "id": "MQD-046",
@@ -1364,7 +1369,7 @@
         "MQD-042",
         "MQD-043"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "封闭精品 JavaScript 依赖复用两个共用模块",
         "原版默认暂存另行验收",
@@ -1377,12 +1382,13 @@
       "evidence": [
         "docs/evidence/mq-v2/candidate-closure-modal/README.md",
         "docs/evidence/mq-v2/candidate-closure-attempt/README.md",
-        "docs/evidence/mq-v2/candidate-closure-attempt/observations.json"
+        "docs/evidence/mq-v2/candidate-closure-attempt/observations.json",
+        "docs/evidence/mq-v2/attempt-slice/final/final-regression.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "独立 70 HTTP、10 实际流程、2 时序及 4 暂存通过，保留父项的完整继承过程。"
+      "next": "组合冻结 21 个进程全部通过；正式发布和真实用户、设备范围分别保留。"
     },
     {
       "id": "MQD-047",
@@ -1411,6 +1417,37 @@
       "blocker": null,
       "unblock_when": null,
       "next": "临时副本比较动态候选入口与静态制品的路径接线。"
+    },
+    {
+      "id": "MQD-048",
+      "stage": "P03-R07",
+      "title": "穷举复验旧题库与新计分说明的兼容边界",
+      "user_value": "保留每种合法答卷的旧结果与得分，报告文字依据真实得分",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-041",
+        "MQD-044"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "用两个精确源码真实引擎比对所有 30 个旧题组",
+        "结果解释以全部实际最高项为依据",
+        "源及每个题组的输出摘要独立校核"
+      ],
+      "files": [
+        "js/data.js",
+        "js/tests.js",
+        "docs/QA.md"
+      ],
+      "tested_code": "fbb5324ef8e7eace05c71e7b00b28f74b49c7170",
+      "evidence": [
+        "docs/evidence/p03-r07/exhaustive-compatibility/README.md",
+        "docs/evidence/p03-r07/exhaustive-compatibility/coverage.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "所有 1,943,817 组备份结果同值。内容适用性与真实发布仍按现有审核。"
     }
   ]
 }

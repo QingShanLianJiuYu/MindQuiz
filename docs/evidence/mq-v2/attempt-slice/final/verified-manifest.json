@@ -1,0 +1,287 @@
+{
+  "functional_commit": "fbb5324ef8e7eace05c71e7b00b28f74b49c7170",
+  "verified_utc": "2026-12-01T18:53:20.634217+00:00",
+  "started_utc": "2026-12-01T18:42:17.548756+00:00",
+  "finished_utc": "2026-12-01T18:53:14.846669+00:00",
+  "raw_suite_logs": {
+    "syntax": {
+      "path": "syntax.log",
+      "bytes": 8055,
+      "sha256": "2304ae9ec5270de01aa3340c9b8f49f11601e7491eaf0ccc4d80bc3e7469144c"
+    },
+    "install": {
+      "path": "install.log",
+      "bytes": 707,
+      "sha256": "85e13051e417cf337edf287fb04b2be5fd46acf0cde70e40535d67f33dd3e296"
+    },
+    "units": {
+      "path": "units.log",
+      "bytes": 46039,
+      "sha256": "1e465548db2ace519689c26625af220e4e41c720000aa34e84e466d0aa1d7f86"
+    },
+    "public-files": {
+      "path": "public-files.log",
+      "bytes": 1260,
+      "sha256": "5ea3f6d4e243239f4cec0c3e99c9be448c03e62f0e4817004d3fafafcba226f1"
+    },
+    "content-registry": {
+      "path": "content-registry.json",
+      "bytes": 64846,
+      "sha256": "07b50e4b97e4000f2f5dce3686ed98d183d3b52866f223ab8707cc97873ee4ed"
+    },
+    "prisma": {
+      "path": "prisma.log",
+      "bytes": 520,
+      "sha256": "5f3b857bd7be63a58b04cce91bc0e34ef3c0d713e8881a6dcb4d1a8fde8ce5cc"
+    },
+    "focus-browser": {
+      "path": "focus-browser.jsonl",
+      "bytes": 572,
+      "sha256": "bdcf2a63039b79c0040f1a58f9804aa0c16dece70142600d0bfe0b1993f733db"
+    },
+    "backend": {
+      "path": "backend.log",
+      "bytes": 6170,
+      "sha256": "abbbe79e146ccd9a28baf9f17a20377acdc2272442508c653df49340e2311760"
+    },
+    "bootstrap-browser": {
+      "path": "bootstrap-browser.jsonl",
+      "bytes": 587,
+      "sha256": "4f88abb1f51dac3289300e4dbdd582aa35f0d0e298150290dd15c466f2620eb4"
+    },
+    "decision-browser": {
+      "path": "decision-browser.jsonl",
+      "bytes": 1299,
+      "sha256": "85673c1f288f4b28043c3c02c7c5a0e58a8b2687d6a22035a7845d9541c64d58"
+    },
+    "pair-browser": {
+      "path": "pair-browser.jsonl",
+      "bytes": 1511,
+      "sha256": "7d043a75ac04f04629b6961639936f997b2690e2ffa192a88fc052f975e762df"
+    },
+    "account": {
+      "path": "account.log",
+      "bytes": 287,
+      "sha256": "184020b29934bfd7f3b24945e1576bb30c05a87951d1188e5b5854afdeeb3704"
+    },
+    "interest-browser": {
+      "path": "interest-browser.jsonl",
+      "bytes": 1065,
+      "sha256": "f13b1cd07d2a40b9356f336306e48470bef9caf4d4aa0950eee9f0d19c50bdc3"
+    },
+    "memory-browser": {
+      "path": "memory-browser.jsonl",
+      "bytes": 1338,
+      "sha256": "29c9b10799bd06925f780bd7afc5541934aefbcde7551d70128c26e0b58d5547"
+    },
+    "logic-browser": {
+      "path": "logic-browser.jsonl",
+      "bytes": 2275,
+      "sha256": "0e3bae87b44722265c613c2c7efcf14c355166e7144889f74971f3da2b7eeb2b"
+    },
+    "guest": {
+      "path": "guest.log",
+      "bytes": 1581,
+      "sha256": "ce4d4842847025cd4d51b36e15bd527f0b6757e44462b6a42217cbc79a6d4695"
+    },
+    "reliability": {
+      "path": "reliability.jsonl",
+      "bytes": 2495,
+      "sha256": "efeaa7ca230f4f2b08d38f57c86d4dc4eb60fc8edb368050804959c2582b1ce8"
+    },
+    "admin": {
+      "path": "admin.log",
+      "bytes": 264,
+      "sha256": "78cc32fc44e50770a3d36be483c18b5fac2f2e81f39e182642ba7f2e008c588c"
+    },
+    "product": {
+      "path": "product.jsonl",
+      "bytes": 17960,
+      "sha256": "7ad573681bfc017faf5dca18874e501b985c4b36f301b9a7c337fc7b4a66f1f3"
+    },
+    "catalog": {
+      "path": "catalog.jsonl",
+      "bytes": 17077,
+      "sha256": "be4bce246280151dc6cb017198fd53008d1c69e914b682b0fc5c9beae5653ada"
+    },
+    "scale-browser": {
+      "path": "scale-browser.jsonl",
+      "bytes": 2970,
+      "sha256": "62382dcd7a5eb1a185b4044bc854981fea025888005cae754a0f1467341fb0f0"
+    }
+  },
+  "raw_process_exits": {
+    "path": "exits.jsonl",
+    "bytes": 8781,
+    "sha256": "e239aabd323885251a9b425f1971152672d6b01fe9a1e01623dac7752394315a"
+  },
+  "actual_counts": {
+    "units": {
+      "tests": 223,
+      "pass": 223,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "backend": {
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "guest": {
+      "paths": 30,
+      "unique_ids": 30,
+      "desktop": 15,
+      "mobile": 15
+    },
+    "reliability": {
+      "rows": 13,
+      "pass": 13
+    },
+    "product": {
+      "rows": 63,
+      "pass": 63,
+      "actual_png_downloads": 38
+    },
+    "catalog": {
+      "rows": 55,
+      "pass": 55
+    },
+    "scale-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "logic-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "memory-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "interest-browser": {
+      "rows": 6,
+      "pass": 6
+    },
+    "pair-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "decision-browser": {
+      "rows": 6,
+      "pass": 6
+    },
+    "bootstrap-browser": {
+      "rows": 5,
+      "pass": 5
+    },
+    "focus-browser": {
+      "rows": 4,
+      "pass": 4
+    },
+    "public-files": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "content-registry": {
+      "entries": 41,
+      "legacy": 30,
+      "catalog": 5,
+      "research": 6
+    },
+    "account": {
+      "pass": 1
+    },
+    "admin": {
+      "pass": 1
+    }
+  },
+  "png_byte_parity": {
+    "baseline": "fc8a0c77bcac479fbb460986348a371664ec676a",
+    "count": 38,
+    "sha256s_by_name": {
+      "communication-style-desktop-card.png": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+      "communication-style-narrow-card.png": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+      "communication-style-phone-card.png": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+      "communication-style-short-card.png": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+      "communication-style-tablet-card.png": "7d53202882ceff5b78e5c94e57522093468e7f4b0c1abd6b1c81971fea05595d",
+      "ei-person-desktop-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "ei-person-narrow-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "ei-person-near-two-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "ei-person-phone-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "ei-person-short-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "ei-person-tablet-card.png": "af1107d1f717f765b43f3314a527f45ba020c89eaa6f91776dba50c966e6b2d0",
+      "happiness-source-desktop-card.png": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+      "happiness-source-narrow-card.png": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+      "happiness-source-phone-card.png": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+      "happiness-source-short-card.png": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+      "happiness-source-tablet-card.png": "747e8355c70abcd868c0621c928553fd51a4eee41b280c6c28e12e91c15e5864",
+      "meeting-role-desktop-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "meeting-role-narrow-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "meeting-role-phone-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "meeting-role-short-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "meeting-role-tablet-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "meeting-role-three-near-directions-card.png": "3c9a7acb57fb3d2e86fded572ebc14b6bda65cf894e328b76a9439dbf58ba8c9",
+      "spirit-animal-desktop-card.png": "ae8d55ab5de599be494744cb394ec9664e4baa356d5191b2cd236707b7991058",
+      "spirit-animal-narrow-card.png": "fc400a97e35d5c20c8420c5d25139bc52be8f1da940b6701a46951208b76db2a",
+      "spirit-animal-phone-card.png": "244af495e9a872f73403b0326a8b82ff5561eb773214b0780cfe8410e7061de8",
+      "spirit-animal-role-butterfly-card.png": "f799a621a35fab86977fdc6cef121f4d1f9a1172aea92707d1e2e147172d93a9",
+      "spirit-animal-role-deer-card.png": "ab78c175f59633db10c8d755d85f6898ab173a5b5df9f0de55358ed1e59beea1",
+      "spirit-animal-role-dolphin-card.png": "e9ac8147a2bfdb863d6d0da4cafbacd9128a71330633a3669940a4047fa57a70",
+      "spirit-animal-role-eagle-card.png": "03f6bf781360544bd4b83a44ac4b3e4441797f069b0a488cc32234ff1bcc222f",
+      "spirit-animal-role-fox-card.png": "9e1bcea5bc5bd21ff99a70cc851fb6a21c1b70108608d72dcc5643f9213dfb97",
+      "spirit-animal-role-fox-invite-card.png": "87e0ca8280b56d62f33d325c8ecdd179c94cf10e46651c687b306773dea1684d",
+      "spirit-animal-role-leopard-card.png": "49ad471bde6b95f23b6be2344f8c998b0ce6f5115300983c1bbebb68f60ecd97",
+      "spirit-animal-role-snake-card.png": "48759eea862dce79d3d901b3785c5e848340765950851884b4db4e898812f23b",
+      "spirit-animal-role-turtle-card.png": "c15617a6662659d86d9b8a3fbc1868a6a616f4bde4e26e42139b9aefcc0ec2cf",
+      "spirit-animal-role-wolf-card.png": "a0d77c1ac50b4620c35d4a1a03aae56f8d2ce35203c07c6010f7d58a39f34636",
+      "spirit-animal-short-card.png": "244af495e9a872f73403b0326a8b82ff5561eb773214b0780cfe8410e7061de8",
+      "spirit-animal-tablet-card.png": "b0e1bdc756383bfb616fd57570eb3e8ebb49fd48a66f0775043e16959f4bc7e2",
+      "spirit-animal-wolf-failed-art-card.png": "fd6a8056c5696e58f77506ea3780e3766c38dc86517084c63c5e995e2cc63d1f"
+    }
+  },
+  "locked_preview": {
+    "question": null,
+    "heading": "\u89e3\u9501\u5b8c\u6574\u6d4b\u8bd5\u62a5\u544a",
+    "reports": 1,
+    "reportInstalls": 1,
+    "history": [
+      {
+        "testId": "spirit-animal",
+        "resultKey": "owl"
+      }
+    ],
+    "quota": 2,
+    "writes": {
+      "history": 1,
+      "quota": 0
+    },
+    "inventedPreview": false
+  },
+  "attempt_integration": {
+    "default_staging": {
+      "path": "default-staging-delta.json",
+      "bytes": 1995,
+      "sha256": "44ac6c0b86efed0b3676ff8a0646531f85bd0d318dcc0baefc254a30eb311974"
+    },
+    "legacy_focus": {
+      "status": "PASS",
+      "case": "anonymous catalog refresh keeps the focused Start control",
+      "actual": "anonymous refresh retained card and question focus, and exit returned to the equivalent card"
+    },
+    "legacy_raw_score_audit": {
+      "rows": 5,
+      "byte_identical_legacy_png_pairs": 3,
+      "raw_log": {
+        "path": "raw-report-audit/browser.jsonl",
+        "bytes": 10705,
+        "sha256": "614f13339908a1645742620504760fe9ac0dabfb333289d474409db8878a9ff5"
+      }
+    }
+  }
+}

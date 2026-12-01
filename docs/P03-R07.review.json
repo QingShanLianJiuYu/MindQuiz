@@ -155,5 +155,18 @@
   "console": {
     "state": "repository_record_only",
     "synchronized": false
+  },
+  "compatibility_followup": {
+    "code": "fbb5324ef8e7eace05c71e7b00b28f74b49c7170",
+    "inherited_exit": 0,
+    "processes": 21,
+    "legacy_banks": 30,
+    "complete_legacy_vectors": 1943817,
+    "score_or_result_mismatches": 0,
+    "scope": "旧题合法合成输入与真实原引擎，计分说明只有获准的文字调整",
+    "evidence": [
+      "docs/evidence/mq-v2/attempt-slice/final/final-regression.json",
+      "docs/evidence/p03-r07/exhaustive-compatibility/coverage.json"
+    ]
   }
 }

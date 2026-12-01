@@ -1,0 +1,13 @@
+{"status":"PASS","case":"anonymous catalog refresh keeps the focused Start control","actual":"anonymous refresh retained card and question focus, and exit returned to the equivalent card"}
+{"status":"PASS","case":"keyboard focus and exit cancellation follow question stage","actual":"question heading focuses on start, cancelled exit and advance"}
+{"status":"PASS","case":"double click on first and middle questions advances once each","actual":"questions 1 and 3 each moved one position despite a double click"}
+{"status":"PASS","case":"repeated key activation advances once","actual":"repeated Enter and digit key moved one question each"}
+{"status":"PASS","case":"simulated mobile touch double tap advances once","actual":"both taps were made at the same visible option position"}
+{"status":"PASS","case":"invalid indices and no selection cannot advance or complete","actual":"illegal selection had no effect; invalid engine indexes generated no result"}
+{"status":"PASS","case":"missing required answer rejects final submission after nine valid answers","actual":"test-injected empty first answer rejected; return to question 1 with no history or quota"}
+{"status":"PASS","case":"last-question duplicate produces one report, one history write and one quota write","actual":{"question":null,"reports":1,"reportInstalls":1,"history":[{"testId":"spirit-animal","resultKey":"owl"}],"quota":1,"writes":{"history":1,"quota":1}}}
+{"status":"PASS","case":"locked guest report shows the existing offer without invented statistics","actual":{"question":null,"heading":"解锁完整测试报告","reports":1,"reportInstalls":1,"history":[{"testId":"spirit-animal","resultKey":"owl"}],"quota":2,"writes":{"history":1,"quota":0},"inventedPreview":false}}
+{"status":"PASS","case":"back edits the answer before one correct completion","actual":{"question":null,"reports":1,"reportInstalls":1,"history":[{"testId":"spirit-animal","resultKey":"lion"}],"quota":1,"writes":{"history":1,"quota":1}}}
+{"status":"PASS","case":"refresh abandons unfinished attempt and reopens with no answer","actual":"unfinished attempt wrote no history; new attempt opens on question 1"}
+{"status":"PASS","case":"pending old answer and close timers do not move a new test","actual":"new quiz remained on question 1 after both old timer windows elapsed"}
+{"status":"PASS","case":"pending old completion cannot affect a new test after exit","actual":"old completion remained obsolete after the paused test guest response arrived"}

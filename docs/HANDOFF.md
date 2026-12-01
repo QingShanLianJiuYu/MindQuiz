@@ -13,7 +13,7 @@
 - P03-R08 的 `c5fdc5a` 已通过 20 项。`fc8a0c7` 的 21 项也已完成。另有 WebKit 代表性流程 16 条及焦点六条。 [R08 全量](evidence/p03-r08/final/final-regression.json) · [焦点全量](evidence/mq-v2/research-focus/final/final-regression.json) · [WebKit](evidence/mq-v2/compatibility/webkit/README.md)
 - `b6bb64e` 的双人 WebKit 修订、共用模态抽取和 21 个继承进程均通过，38 份产品 PNG 字节一致。33 文件制品真实复用抽出的模态模块，已完成独立 HTTP、五项实跑和时序。下一步在隔离快照检查共享尝试生命周期的最小提取。 [完整回归](evidence/mq-v2/modal-slice/final/final-regression.json) · [制品复用](evidence/mq-v2/candidate-closure-modal/README.md)
 - `6ecf3bd` 报告定向通过，完整 20/21 的唯一失败为此前旧目录焦点。`cce38ef` 两处去掉百分比和全原分，两精确归档五条通过。 [原退出](evidence/p03-r07/full-report/inherited-initial/exits.jsonl) · [报告原分](evidence/p03-r07/raw-points/README.md)
-- `8adbf7f` 旧焦点修订独立两条通过，`fbb5324` 新抽取共用作答状态，并保留原报告改动。组合冻结已通过 223 单元，完整回归及独立制品继续执行。 [焦点](evidence/mq-v2/catalog-focus/README.md) · [作答模块](evidence/mq-v2/attempt-slice/README.md) · [队列](TASK_QUEUE.json)
+- `fbb5324` 是最近完整受测功能。21 个进程退出 0，223 单元及 13 可靠性通过。WebKit 的两处旧目录焦点亦通过。旧 30 项 1,943,817 组合逐组验证分数和旧结果。 [精确全量](evidence/mq-v2/attempt-slice/final/final-regression.json) · [焦点](evidence/mq-v2/catalog-focus/README.md) · [全组合](evidence/p03-r07/exhaustive-compatibility/README.md)
 - `fbb5324` 的 34 文件独立制品已通过 70 HTTP、10 个精品流程和 2 条独立时序。默认旧版 19 文件另验。后续只在隔离条件验证共享候选路由，保持当前本地产品门控和发行审核。 [制品](evidence/mq-v2/candidate-closure-attempt/README.md)
 
 ```sh

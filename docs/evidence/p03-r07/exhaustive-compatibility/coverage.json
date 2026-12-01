@@ -1,0 +1,1118 @@
+{
+  "beforeCommit": "07a1718c66cdcfe9ecd838131a0604b03060ce11",
+  "afterCommit": "fbb5324ef8e7eace05c71e7b00b28f74b49c7170",
+  "expectedTotal": 1943817,
+  "sourceHashes": {
+    "js/data.js": {
+      "before": "93c277effd3bb9f5753335980f2fe7cf1655e7a1e6af94b51f1d00f517a8ca16",
+      "after": "17e656b0b41cc9d2a1e4b02bd1e45689971eb0de853b86626b54753fac2be78e"
+    },
+    "js/tests.js": {
+      "before": "97cfec4fa090c70e48c15d1fd329651c14456ff8baf0a370da1ced76940f759a",
+      "after": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b"
+    },
+    "js/history.js": {
+      "before": "33cdb378d739ea2c8e0bcb360be1a9d44871c58290c31fb8e29b31c83ab27903",
+      "after": "33cdb378d739ea2c8e0bcb360be1a9d44871c58290c31fb8e29b31c83ab27903"
+    },
+    "js/main.js": {
+      "before": "659707fccdb0cf520eb8d2725a446647961e39f4f9a7a2a866abbe9edb6a9cce",
+      "after": "a008d3c4ca38f3fdc51dc534b511107b41cb8f51c02bd592a1aab1ae744e8b8f"
+    },
+    "js/share.js": {
+      "before": "8f5d11f7d1ebbd3cc296b6eb96efc146c63db504f13953c88aef8cf036daa23c",
+      "after": "8f5d11f7d1ebbd3cc296b6eb96efc146c63db504f13953c88aef8cf036daa23c"
+    }
+  },
+  "optionCopyChanges": [
+    {
+      "testId": "life-movie",
+      "question": 5,
+      "letter": "B",
+      "before": "分析原因，制定方案，一步一步定位问题其根源",
+      "after": "分析原因，制定方案，一步一步定位问题的根源"
+    }
+  ],
+  "checks": {
+    "comparisons": "Exact JSON representation of every own enumerable result property except the string profile; assert identical published history-source arguments and byte-identical history module. No browser history behavior claimed.",
+    "checksums": "SHA-256 streams over the synthetic selections in ascending mixed-radix order, each payload without profile followed by one LF. Source files loaded directly from frozen Git object bytes.",
+    "profile": "Assert each observed profile maps to its highest-scoring keys and score. Each distinct observed string is first validated against the leaders in the previous exact result. Each bank also has a raw-weight representative recomputed from item values and result order."
+  },
+  "tests": [
+    {
+      "testId": "career-power",
+      "compared": 1024,
+      "expected": 1024,
+      "beforeSha256": "2d9a59be1b65baa1ff318e9eb2b630c3055f57b746aafdc3349a16b445162344",
+      "afterSha256": "2d9a59be1b65baa1ff318e9eb2b630c3055f57b746aafdc3349a16b445162344",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 63,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          2,
+          2,
+          2
+        ],
+        "leaders": [
+          "strategist",
+          "creator"
+        ],
+        "score": 9
+      },
+      "representative": {
+        "letters": "DCBAD",
+        "expectedTop": 7,
+        "expectedLeaders": [
+          "strategist",
+          "executor"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「战略大师」、「执行之王」均得 7 分，并列本次最高。上方标题按题库顺序显示其中一项。"
+      },
+      "samples": [],
+      "elapsedMs": 123
+    },
+    {
+      "testId": "emotion-energy",
+      "compared": 1024,
+      "expected": 1024,
+      "beforeSha256": "bc19abf6b8d4aaa367efecb73c329734bd6912e00101cee36c6cdae032f23180",
+      "afterSha256": "bc19abf6b8d4aaa367efecb73c329734bd6912e00101cee36c6cdae032f23180",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 62,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          1,
+          2,
+          3
+        ],
+        "leaders": [
+          "sunshine",
+          "ocean"
+        ],
+        "score": 7
+      },
+      "representative": {
+        "letters": "BADCB",
+        "expectedTop": 8,
+        "expectedLeaders": [
+          "ocean"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「深海能量体」得 8 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 68
+    },
+    {
+      "testId": "social-role",
+      "compared": 1024,
+      "expected": 1024,
+      "beforeSha256": "c3b3334b4b83ef8c55e47479f255f83c54cb00bde2a30d7f6204f75d780e4ead",
+      "afterSha256": "c3b3334b4b83ef8c55e47479f255f83c54cb00bde2a30d7f6204f75d780e4ead",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 55,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "leaders": [
+          "host",
+          "listener"
+        ],
+        "score": 8
+      },
+      "representative": {
+        "letters": "DCBAD",
+        "expectedTop": 7,
+        "expectedLeaders": [
+          "listener",
+          "advisor"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「灵魂倾听者」、「智慧军师」均得 7 分，并列本次最高。上方标题按题库顺序显示其中一项。"
+      },
+      "samples": [],
+      "elapsedMs": 53
+    },
+    {
+      "testId": "mental-age",
+      "compared": 1024,
+      "expected": 1024,
+      "beforeSha256": "21c7269037c17d19ec086dde88b234e0d5dc9f977aff93cfe7891b10da2ce31a",
+      "afterSha256": "21c7269037c17d19ec086dde88b234e0d5dc9f977aff93cfe7891b10da2ce31a",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 52,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          1,
+          1,
+          3
+        ],
+        "leaders": [
+          "child",
+          "youth"
+        ],
+        "score": 9
+      },
+      "representative": {
+        "letters": "ADCBA",
+        "expectedTop": 7,
+        "expectedLeaders": [
+          "child"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「童心未泯 (心理年龄: 8-15岁)」得 7 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 25
+    },
+    {
+      "testId": "past-life",
+      "compared": 1024,
+      "expected": 1024,
+      "beforeSha256": "8106911a2d682b347221ba31bb7fcbd7c38dc66635c483d10d62601c8f520057",
+      "afterSha256": "8106911a2d682b347221ba31bb7fcbd7c38dc66635c483d10d62601c8f520057",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 52,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "leaders": [
+          "warrior",
+          "artist"
+        ],
+        "score": 7
+      },
+      "representative": {
+        "letters": "CBADC",
+        "expectedTop": 10,
+        "expectedLeaders": [
+          "healer"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「自然治愈师」得 10 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 29
+    },
+    {
+      "testId": "ei-person",
+      "compared": 1024,
+      "expected": 1024,
+      "beforeSha256": "66171da597600b351f541af6fbe72a3e7fa45da46729b543d72a5a1f66c82659",
+      "afterSha256": "66171da597600b351f541af6fbe72a3e7fa45da46729b543d72a5a1f66c82659",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 16,
+      "firstTie": null,
+      "representative": {
+        "letters": "BADCB",
+        "expectedTop": 9,
+        "expectedLeaders": [
+          "introvert"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「I人（内向型）」得 9 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 63
+    },
+    {
+      "testId": "breakup-recovery",
+      "compared": 1024,
+      "expected": 1024,
+      "beforeSha256": "1ac00108d9a2f4597a675b9a8a01fa3aa74129a22564a6b56510caa99ddf3c67",
+      "afterSha256": "1ac00108d9a2f4597a675b9a8a01fa3aa74129a22564a6b56510caa99ddf3c67",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 35,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        "leaders": [
+          "fast",
+          "medium"
+        ],
+        "score": 8
+      },
+      "representative": {
+        "letters": "CBADC",
+        "expectedTop": 7,
+        "expectedLeaders": [
+          "fast"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「快速恢复型」得 7 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 74
+    },
+    {
+      "testId": "color-personality",
+      "compared": 4096,
+      "expected": 4096,
+      "beforeSha256": "1d2f5a6148ffd028a31cff30f486f3f724e6a671d7c950786cf170661116da73",
+      "afterSha256": "1d2f5a6148ffd028a31cff30f486f3f724e6a671d7c950786cf170661116da73",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 116,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "leaders": [
+          "red",
+          "blue"
+        ],
+        "score": 9
+      },
+      "representative": {
+        "letters": "BADCBA",
+        "expectedTop": 8,
+        "expectedLeaders": [
+          "blue"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「沉静蓝」得 8 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 165
+    },
+    {
+      "testId": "mbti-simple",
+      "compared": 4096,
+      "expected": 4096,
+      "beforeSha256": "ff79b8c929849efc03e00d45bd8552c916b0ab345d1594eab392521646020ca7",
+      "afterSha256": "ff79b8c929849efc03e00d45bd8552c916b0ab345d1594eab392521646020ca7",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 81,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "leaders": [
+          "explorer",
+          "guardian"
+        ],
+        "score": 9
+      },
+      "representative": {
+        "letters": "ADCBAD",
+        "expectedTop": 9,
+        "expectedLeaders": [
+          "explorer"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「探索者」得 9 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 145
+    },
+    {
+      "testId": "thinking-patterns",
+      "compared": 4096,
+      "expected": 4096,
+      "beforeSha256": "7f1caeb11bb978cf6a971ef08f85537b13b9ff119ce8741fe8d1af338f89c36c",
+      "afterSha256": "7f1caeb11bb978cf6a971ef08f85537b13b9ff119ce8741fe8d1af338f89c36c",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 52,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "leaders": [
+          "logical",
+          "intuitive"
+        ],
+        "score": 9
+      },
+      "representative": {
+        "letters": "DCBADC",
+        "expectedTop": 8,
+        "expectedLeaders": [
+          "practical"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「实用行动型」得 8 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 175
+    },
+    {
+      "testId": "decision-style",
+      "compared": 4096,
+      "expected": 4096,
+      "beforeSha256": "b22283b43b2e549eb338a6ba1f34e22f50b4bfab702a1b57e87d269fda8ce7a6",
+      "afterSha256": "b22283b43b2e549eb338a6ba1f34e22f50b4bfab702a1b57e87d269fda8ce7a6",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 52,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "leaders": [
+          "rational",
+          "intuitive"
+        ],
+        "score": 9
+      },
+      "representative": {
+        "letters": "ADCBAD",
+        "expectedTop": 8,
+        "expectedLeaders": [
+          "rational"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「理性分析型」得 8 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 203
+    },
+    {
+      "testId": "stress-coping",
+      "compared": 4096,
+      "expected": 4096,
+      "beforeSha256": "f629128fe000c3fce3ccf670204abb3efe9108e8f16cedbc47dc4992ca486c33",
+      "afterSha256": "f629128fe000c3fce3ccf670204abb3efe9108e8f16cedbc47dc4992ca486c33",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 52,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "leaders": [
+          "problemSolving",
+          "emotionRegulation"
+        ],
+        "score": 9
+      },
+      "representative": {
+        "letters": "CBADCB",
+        "expectedTop": 8,
+        "expectedLeaders": [
+          "avoidance"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「缓冲应对型」得 8 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 118
+    },
+    {
+      "testId": "company-fit",
+      "compared": 4096,
+      "expected": 4096,
+      "beforeSha256": "237c2f3e3e98f9270f01ba15fe0af83e96807c9e485d641df1de1de501129020",
+      "afterSha256": "237c2f3e3e98f9270f01ba15fe0af83e96807c9e485d641df1de1de501129020",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 52,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "leaders": [
+          "innovative",
+          "stable"
+        ],
+        "score": 9
+      },
+      "representative": {
+        "letters": "BADCBA",
+        "expectedTop": 8,
+        "expectedLeaders": [
+          "stable"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「稳定型公司」得 8 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 134
+    },
+    {
+      "testId": "meeting-role",
+      "compared": 4096,
+      "expected": 4096,
+      "beforeSha256": "e74c4901c695428c9658f98f217c56ca894f238f055b36b4929ea8d964125f13",
+      "afterSha256": "e74c4901c695428c9658f98f217c56ca894f238f055b36b4929ea8d964125f13",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 95,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          0
+        ],
+        "leaders": [
+          "facilitator",
+          "innovator"
+        ],
+        "score": 7
+      },
+      "representative": {
+        "letters": "CBADCB",
+        "expectedTop": 7,
+        "expectedLeaders": [
+          "analyst"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「分析型」得 7 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 99
+    },
+    {
+      "testId": "communication-style",
+      "compared": 4096,
+      "expected": 4096,
+      "beforeSha256": "0ef763c6dd43bca715e73b48b1ce173189feea6bcb260dfa308bb91c6113404b",
+      "afterSha256": "0ef763c6dd43bca715e73b48b1ce173189feea6bcb260dfa308bb91c6113404b",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 54,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "leaders": [
+          "direct",
+          "expressive",
+          "amiable"
+        ],
+        "score": 7
+      },
+      "representative": {
+        "letters": "DCBADC",
+        "expectedTop": 15,
+        "expectedLeaders": [
+          "amiable"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「温和型沟通风格」得 15 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 88
+    },
+    {
+      "testId": "happiness-source",
+      "compared": 4096,
+      "expected": 4096,
+      "beforeSha256": "b873cc3fcd0161f7584609f3b4115fff619821ab6de14629e62e26ecf36ce0b4",
+      "afterSha256": "b873cc3fcd0161f7584609f3b4115fff619821ab6de14629e62e26ecf36ce0b4",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 51,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "leaders": [
+          "relational",
+          "achievement"
+        ],
+        "score": 9
+      },
+      "representative": {
+        "letters": "ADCBAD",
+        "expectedTop": 8,
+        "expectedLeaders": [
+          "relational",
+          "serenity"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「关系型幸福」、「宁静型幸福」均得 8 分，并列本次最高。上方标题按题库顺序显示其中一项。"
+      },
+      "samples": [],
+      "elapsedMs": 85
+    },
+    {
+      "testId": "inner-child",
+      "compared": 15625,
+      "expected": 15625,
+      "beforeSha256": "5b3a55312938f9c680d4e77f31ead91301b1ada374a5e1422885cbe4f86e57ad",
+      "afterSha256": "5b3a55312938f9c680d4e77f31ead91301b1ada374a5e1422885cbe4f86e57ad",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 120,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          2,
+          2,
+          2
+        ],
+        "leaders": [
+          "explorer",
+          "caregiver"
+        ],
+        "score": 9
+      },
+      "representative": {
+        "letters": "ECADBE",
+        "expectedTop": 8,
+        "expectedLeaders": [
+          "joyful"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「快乐小孩」得 8 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 359
+    },
+    {
+      "testId": "learning-style",
+      "compared": 16384,
+      "expected": 16384,
+      "beforeSha256": "86058d046ed17341ac390019f0fd15287417ed068836a2657d553368241aa679",
+      "afterSha256": "86058d046ed17341ac390019f0fd15287417ed068836a2657d553368241aa679",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 52,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "leaders": [
+          "visual",
+          "auditory"
+        ],
+        "score": 9
+      },
+      "representative": {
+        "letters": "BADCBAD",
+        "expectedTop": 8,
+        "expectedLeaders": [
+          "visual",
+          "auditory"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「视觉学习型」、「听觉学习型」均得 8 分，并列本次最高。上方标题按题库顺序显示其中一项。"
+      },
+      "samples": [],
+      "elapsedMs": 343
+    },
+    {
+      "testId": "love-color",
+      "compared": 16384,
+      "expected": 16384,
+      "beforeSha256": "dc4a97d1ae56d34f7d1267589d834bc1a1b258db053d36369768ea50d6c4b4f9",
+      "afterSha256": "dc4a97d1ae56d34f7d1267589d834bc1a1b258db053d36369768ea50d6c4b4f9",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 84,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          3
+        ],
+        "leaders": [
+          "red",
+          "blue"
+        ],
+        "score": 12
+      },
+      "representative": {
+        "letters": "ADCBADC",
+        "expectedTop": 10,
+        "expectedLeaders": [
+          "purple"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「紫色爱情观」得 10 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 377
+    },
+    {
+      "testId": "life-movie",
+      "compared": 16384,
+      "expected": 16384,
+      "beforeSha256": "c5c594f0b38f34b59af8d11cae6d70e1aef8d04ed90b1b07a912651cb7c80575",
+      "afterSha256": "c5c594f0b38f34b59af8d11cae6d70e1aef8d04ed90b1b07a912651cb7c80575",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 131,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3
+        ],
+        "leaders": [
+          "adventure",
+          "romance"
+        ],
+        "score": 7
+      },
+      "representative": {
+        "letters": "BADCBAD",
+        "expectedTop": 16,
+        "expectedLeaders": [
+          "romance"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「浪漫文艺片生活状态」得 16 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 390
+    },
+    {
+      "testId": "love-animal",
+      "compared": 65536,
+      "expected": 65536,
+      "beforeSha256": "f581abdb81a1fa8ce35da2afbd8e2beffc9144f55c78e676a12d1fb1e68993ce",
+      "afterSha256": "f581abdb81a1fa8ce35da2afbd8e2beffc9144f55c78e676a12d1fb1e68993ce",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 120,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          1,
+          3
+        ],
+        "leaders": [
+          "cat",
+          "bear_love"
+        ],
+        "score": 13
+      },
+      "representative": {
+        "letters": "CBADCBAD",
+        "expectedTop": 11,
+        "expectedLeaders": [
+          "bear_love"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「熊系恋人」得 11 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 1313
+    },
+    {
+      "testId": "dessert-personality",
+      "compared": 65536,
+      "expected": 65536,
+      "beforeSha256": "04f6eb27dbb94824ed70537152b762bd4c1b151c1781cc30819425299691fe5e",
+      "afterSha256": "04f6eb27dbb94824ed70537152b762bd4c1b151c1781cc30819425299691fe5e",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 117,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "leaders": [
+          "chocolate",
+          "macaron"
+        ],
+        "score": 16
+      },
+      "representative": {
+        "letters": "CBADCBAD",
+        "expectedTop": 11,
+        "expectedLeaders": [
+          "chocolate"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「浓情巧克力」得 11 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 1595
+    },
+    {
+      "testId": "attachment-type",
+      "compared": 65536,
+      "expected": 65536,
+      "beforeSha256": "0865e488333dfbfe3aeaaa991d7bbb03873499d1c545e001b49d5ac7e09f5aef",
+      "afterSha256": "0865e488333dfbfe3aeaaa991d7bbb03873499d1c545e001b49d5ac7e09f5aef",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 124,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          2
+        ],
+        "leaders": [
+          "secure",
+          "anxious"
+        ],
+        "score": 13
+      },
+      "representative": {
+        "letters": "BADCBADC",
+        "expectedTop": 11,
+        "expectedLeaders": [
+          "fearful"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「矛盾型依恋」得 11 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 1404
+    },
+    {
+      "testId": "ghibli-character",
+      "compared": 65536,
+      "expected": 65536,
+      "beforeSha256": "a21f51cf435129af6d2654d4dc1caf4488cc4b9d2c0477634c15c872d3a928ec",
+      "afterSha256": "a21f51cf435129af6d2654d4dc1caf4488cc4b9d2c0477634c15c872d3a928ec",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 634,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "leaders": [
+          "chihiro",
+          "totoro",
+          "san"
+        ],
+        "score": 10
+      },
+      "representative": {
+        "letters": "ADCBADCB",
+        "expectedTop": 11,
+        "expectedLeaders": [
+          "chihiro",
+          "nausicaa"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「千寻」、「娜乌西卡」均得 11 分，并列本次最高。上方标题按题库顺序显示其中一项。"
+      },
+      "samples": [],
+      "elapsedMs": 3425
+    },
+    {
+      "testId": "love-ideal-type",
+      "compared": 65536,
+      "expected": 65536,
+      "beforeSha256": "63edd58edce2f945a884f0f377dc7ae6ad2c5d7661cf30c261a0624f5accb91f",
+      "afterSha256": "63edd58edce2f945a884f0f377dc7ae6ad2c5d7661cf30c261a0624f5accb91f",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 145,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          3,
+          2
+        ],
+        "leaders": [
+          "romantic",
+          "nurturing"
+        ],
+        "score": 13
+      },
+      "representative": {
+        "letters": "CBADCBAD",
+        "expectedTop": 8,
+        "expectedLeaders": [
+          "intellectual"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「智慧型」得 8 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 1788
+    },
+    {
+      "testId": "inner-animal",
+      "compared": 65536,
+      "expected": 65536,
+      "beforeSha256": "7ff2470f77363db2c199205e01364099dd0e91b8a19214d44ff532c7a3286f58",
+      "afterSha256": "7ff2470f77363db2c199205e01364099dd0e91b8a19214d44ff532c7a3286f58",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 244,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          3
+        ],
+        "leaders": [
+          "lion",
+          "fox"
+        ],
+        "score": 10
+      },
+      "representative": {
+        "letters": "DCBADCBA",
+        "expectedTop": 12,
+        "expectedLeaders": [
+          "butterfly"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「蝴蝶型」得 12 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 1636
+    },
+    {
+      "testId": "work-animal",
+      "compared": 65536,
+      "expected": 65536,
+      "beforeSha256": "a75f86860dcd6bedeee35a769166e67d64d9c6e9009184b5d0577f522cbdd413",
+      "afterSha256": "a75f86860dcd6bedeee35a769166e67d64d9c6e9009184b5d0577f522cbdd413",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 163,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          3
+        ],
+        "leaders": [
+          "lion",
+          "dolphin"
+        ],
+        "score": 12
+      },
+      "representative": {
+        "letters": "ADCBADCB",
+        "expectedTop": 9,
+        "expectedLeaders": [
+          "fox"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「狐狸型」得 9 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 1705
+    },
+    {
+      "testId": "love-weakness",
+      "compared": 65536,
+      "expected": 65536,
+      "beforeSha256": "4f5cedbc4abba2f280427873afa7202deecd9daead87f8da604ee964f883fa99",
+      "afterSha256": "4f5cedbc4abba2f280427873afa7202deecd9daead87f8da604ee964f883fa99",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 134,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          3
+        ],
+        "leaders": [
+          "dependent",
+          "detached"
+        ],
+        "score": 13
+      },
+      "representative": {
+        "letters": "DCBADCBA",
+        "expectedTop": 8,
+        "expectedLeaders": [
+          "detached",
+          "controlling",
+          "selfSacrificing"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「情感疏离型」、「控制欲强型」、「自我牺牲型」均得 8 分，并列本次最高。上方标题按题库顺序显示其中一项。"
+      },
+      "samples": [],
+      "elapsedMs": 1992
+    },
+    {
+      "testId": "enneagram-simple",
+      "compared": 262144,
+      "expected": 262144,
+      "beforeSha256": "ff46ee1895e5e4b0f30f1ba41fd3b4e65281dd145a7d77de2d723c098ca52026",
+      "afterSha256": "ff46ee1895e5e4b0f30f1ba41fd3b4e65281dd145a7d77de2d723c098ca52026",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 686,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        "leaders": [
+          "type1",
+          "type3",
+          "type8"
+        ],
+        "score": 6
+      },
+      "representative": {
+        "letters": "DCBADCBAD",
+        "expectedTop": 7,
+        "expectedLeaders": [
+          "type2",
+          "type4"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「助人者」、「浪漫主义者」均得 7 分，并列本次最高。上方标题按题库顺序显示其中一项。"
+      },
+      "samples": [],
+      "elapsedMs": 8508
+    },
+    {
+      "testId": "spirit-animal",
+      "compared": 1048576,
+      "expected": 1048576,
+      "beforeSha256": "0dd115d4ab561e184b3208e983321abd1eea40a434b37ca1e7837b83a78a9efd",
+      "afterSha256": "0dd115d4ab561e184b3208e983321abd1eea40a434b37ca1e7837b83a78a9efd",
+      "parityMismatches": 0,
+      "profileMismatches": 0,
+      "distinctProfileStringsChecked": 3680,
+      "firstTie": {
+        "indexes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        "leaders": [
+          "owl",
+          "dolphin",
+          "lion"
+        ],
+        "score": 8
+      },
+      "representative": {
+        "letters": "ADCBADCBAD",
+        "expectedTop": 11,
+        "expectedLeaders": [
+          "wolf"
+        ],
+        "currentProfile": "各项得分按本次所选答案的预设权重相加。「狼」得 11 分，为本次最高。"
+      },
+      "samples": [],
+      "elapsedMs": 37391
+    }
+  ],
+  "coverage": {
+    "completedBanks": 30,
+    "compared": 1943817,
+    "parityMismatches": 0,
+    "profileMismatches": 0,
+    "elapsedMs": 63902
+  }
+}
