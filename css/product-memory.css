@@ -1,0 +1,180 @@
+/* The fixed digit strip and keypad are the only new visual language in this exercise. */
+main[data-memory-research] {
+  --mq-accent: #5d4e35;
+  --mq-wash: #eee6d6;
+  --mq-memory-rule: #cbbda9;
+  min-width: 0;
+}
+
+main[data-memory-research] .mq-memory-stage { max-width: 43rem; }
+main[data-memory-research] h1[data-memory-heading] {
+  margin-block: 3px 8px;
+  font-size: clamp(1.72rem, 5vw, 3.15rem);
+  text-wrap: pretty;
+}
+
+main[data-memory-research] h1[data-memory-heading]:focus { outline: none; }
+main[data-memory-research] :is(.mq-memory-instructions, .mq-memory-reviews, .mq-memory-practice) h2 {
+  margin-block: 0 6px;
+  font-size: clamp(1.13rem, 3vw, 1.45rem);
+  letter-spacing: 0;
+}
+
+main[data-memory-research] .mq-memory-intro,
+main[data-memory-research] .mq-memory-summary { border-block-end: 1px solid var(--mq-line); padding-block-end: 15px; }
+
+main[data-memory-research] .mq-memory-instructions,
+main[data-memory-research] .mq-memory-reviews,
+main[data-memory-research] .mq-memory-practice,
+main[data-memory-research] .mq-memory-footer { margin-block-start: clamp(18px, 4vw, 29px); }
+
+main[data-memory-research] .mq-memory-instructions ol {
+  margin: 0 0 7px;
+  padding-inline-start: 1.5em;
+  list-style: decimal;
+}
+
+main[data-memory-research] .mq-memory-microcopy { margin-block-start: 10px; font-size: .86rem; }
+main[data-memory-research] .mq-memory-status { margin-block: 5px 9px; font-size: .88rem; }
+main[data-memory-research] .mq-memory-strip {
+  display: flex;
+  flex-wrap: wrap;
+  width: max-content;
+  max-width: 100%;
+  gap: 6px;
+  margin-block: 13px 5px;
+  padding: 7px;
+  border: 1px solid var(--mq-memory-rule);
+  border-radius: 5px;
+  background: var(--mq-surface);
+  list-style: none;
+}
+
+main[data-memory-research] .mq-memory-strip > li {
+  display: grid;
+  place-items: center;
+  width: clamp(39px, 12vw, 59px);
+  min-height: clamp(44px, 12vw, 55px);
+  border: 1px dashed var(--mq-memory-rule);
+  border-radius: 3px;
+  color: var(--mq-muted);
+  font-size: clamp(1.22rem, 4.5vw, 1.8rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+main[data-memory-research] .mq-memory-strip > li[data-filled] {
+  border-style: solid;
+  background: var(--mq-wash);
+  color: var(--mq-ink);
+  font-weight: 720;
+}
+
+main[data-memory-research] .mq-memory-keypad {
+  display: grid;
+  width: min(100%, 20rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+main[data-memory-research] .mq-memory-keypad button {
+  min-height: 48px;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  touch-action: manipulation;
+}
+
+main[data-memory-research] .mq-memory-keypad button[aria-disabled='true'] {
+  background: var(--mq-wash);
+  color: var(--mq-muted);
+  cursor: default;
+}
+
+main[data-memory-research] .mq-memory-recall-actions { margin-block-start: 12px; }
+main[data-memory-research] .mq-memory-recall-actions .mq-button { padding-inline: 13px; }
+main[data-memory-research] .mq-memory-round-outcome {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 10px;
+  color: var(--mq-muted);
+  font-size: .9rem;
+}
+
+main[data-memory-research] .mq-memory-round-outcome strong { color: var(--mq-ink); font-variant-numeric: tabular-nums; }
+main[data-memory-research] .mq-memory-comparison {
+  width: min(100%, 30rem);
+  margin-block-start: 8px;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+main[data-memory-research] .mq-memory-comparison :is(th, td) {
+  border-block-end: 1px solid var(--mq-memory-rule);
+  padding: 6px;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+main[data-memory-research] .mq-memory-comparison thead th { font-weight: 630; }
+main[data-memory-research] .mq-memory-comparison tbody th { font-weight: 540; }
+main[data-memory-research] .mq-memory-comparison tr[data-memory-position-match='false'] { background: var(--mq-wash); }
+main[data-memory-research] .mq-memory-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 22px;
+  margin: 11px 0 8px;
+}
+
+main[data-memory-research] .mq-memory-totals dt { color: var(--mq-muted); font-size: .87rem; }
+main[data-memory-research] .mq-memory-totals dd { font-variant-numeric: tabular-nums; }
+main[data-memory-research] .mq-memory-totals strong {
+  color: var(--mq-ink);
+  font-size: clamp(1.43rem, 5vw, 2.1rem);
+  line-height: 1.2;
+}
+
+main[data-memory-research] .mq-memory-reviews details { border-block-start: 1px solid var(--mq-line); }
+main[data-memory-research] .mq-memory-reviews details:last-child { border-block-end: 1px solid var(--mq-line); }
+main[data-memory-research] .mq-memory-reviews summary { min-height: 44px; padding-block: 8px; cursor: pointer; }
+main[data-memory-research] .mq-memory-reviews summary .mq-memory-round-outcome { margin-inline-start: 8px; }
+main[data-memory-research] .mq-memory-reviews details[open] { padding-block-end: 10px; }
+main[data-memory-research] .mq-memory-practice p + p { margin-block-start: 5px; }
+main[data-memory-research] .mq-memory-footer { border-block-start: 1px solid var(--mq-line); padding-block-start: 12px; }
+
+main[data-memory-research] .mq-memory-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) and (max-height: 660px) {
+  main[data-memory-research] .mq-memory-stage { padding-block-start: 17px; }
+  main[data-memory-research] .mq-memory-recall-actions { gap: 6px; }
+  main[data-memory-research] .mq-memory-recall-actions .mq-button { padding-inline: 10px; }
+}
+
+.mq-product dialog[data-memory-exit-dialog] {
+  box-sizing: border-box;
+  inset: 0;
+  margin: auto;
+  width: min(26rem, calc(100% - 36px));
+  max-height: calc(100% - 36px);
+  padding: clamp(17px, 4vw, 26px);
+  overflow-y: auto;
+  border: 1px solid var(--mq-line);
+  border-block-start: 3px solid #5d4e35;
+  border-radius: var(--mq-radius);
+  background: var(--mq-surface);
+  color: var(--mq-ink);
+  --mq-accent: #5d4e35;
+}
+
+.mq-product dialog[data-memory-exit-dialog]::backdrop { background: rgb(27 41 52 / 48%); }
+.mq-product dialog[data-memory-exit-dialog] h2 { margin: 0 0 6px; font-size: clamp(1.26rem, 4vw, 1.75rem); letter-spacing: 0; }
+.mq-product dialog[data-memory-exit-dialog] .mq-actions { gap: 6px; margin-block-start: 14px; }
+.mq-product dialog[data-memory-exit-dialog] button { padding-inline: 10px; }

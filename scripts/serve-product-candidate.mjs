@@ -13,6 +13,9 @@ const researchStyles = '/css/product-scale.css';
 const logicMarker = '<meta name="mindquiz-product-research" content="logic-challenge-v1">';
 const logicPage = '/candidate/research/logic-challenge/';
 const logicStyles = '/css/product-logic.css';
+const memoryMarker = '<meta name="mindquiz-product-research" content="sequence-memory-v1">';
+const memoryPage = '/candidate/research/sequence-memory/';
+const memoryStyles = '/css/product-memory.css';
 const contentSecurityPolicy = [
   "default-src 'self'",
   "script-src 'self'",
@@ -76,6 +79,13 @@ const logicFiles = new Set([
   '/js/productLogicView.js',
   logicStyles,
 ]);
+const memoryFiles = new Set([
+  '/js/productMemory.js',
+  '/js/productMemoryContent.js',
+  '/js/productMemoryView.js',
+  '/js/productMemoryController.js',
+  memoryStyles,
+]);
 
 async function readPublicFile(root, relativePath, encoding) {
   const file = resolve(root, relativePath);
@@ -113,7 +123,9 @@ function reply(response, status, type, body, method) {
   response.end(method === 'HEAD' ? undefined : body);
 }
 
-export async function startProductCandidate({ port = 0, root = productRoot, enableResearch = false, enableLogic = false } = {}) {
+export async function startProductCandidate({
+  port = 0, root = productRoot, enableResearch = false, enableLogic = false, enableMemory = false,
+} = {}) {
   if (process.env.NODE_ENV === 'production') {
     throw new Error('The product candidate runner is only for local development');
   }
@@ -125,6 +137,9 @@ export async function startProductCandidate({ port = 0, root = productRoot, enab
   }
   if (typeof enableLogic !== 'boolean') {
     throw new TypeError('Candidate logic flag must be boolean');
+  }
+  if (typeof enableMemory !== 'boolean') {
+    throw new TypeError('Candidate memory flag must be boolean');
   }
   const staticRoot = await realpath(root);
   const serve = async (request, response) => {
@@ -149,15 +164,16 @@ export async function startProductCandidate({ port = 0, root = productRoot, enab
     if (pathname === '/api/user/me') return json(200, { code: 0, data: null });
     const research = enableResearch && pathname === researchPage;
     const logic = enableLogic && pathname === logicPage;
-    if (research || logic || candidatePage.test(pathname)) {
+    const memory = enableMemory && pathname === memoryPage;
+    if (research || logic || memory || candidatePage.test(pathname)) {
       const index = await readPublicFile(staticRoot, 'index.html', 'utf8');
       if (index === null) return plain(404, 'Not found');
-      const featureMarker = research ? researchMarker : logic ? logicMarker : '';
-      const featureStyles = research ? researchStyles : logic ? logicStyles : '';
+      const featureMarker = research ? researchMarker : logic ? logicMarker : memory ? memoryMarker : '';
+      const featureStyles = research ? researchStyles : logic ? logicStyles : memory ? memoryStyles : '';
       return send(200, 'text/html; charset=utf-8', candidateDocument(index, featureMarker, featureStyles));
     }
     if (!publicFiles.has(pathname) && !(enableResearch && researchFiles.has(pathname)) &&
-        !(enableLogic && logicFiles.has(pathname))) return plain(404, 'Not found');
+        !(enableLogic && logicFiles.has(pathname)) && !(enableMemory && memoryFiles.has(pathname))) return plain(404, 'Not found');
     const body = await readPublicFile(staticRoot, '.' + pathname);
     if (body === null) return plain(404, 'Not found');
     return send(200, publicTypes.get(extname(pathname)), body);
@@ -176,6 +192,7 @@ export async function startProductCandidate({ port = 0, root = productRoot, enab
     url: origin + '/candidate/',
     researchUrl: enableResearch ? origin + researchPage : null,
     logicUrl: enableLogic ? origin + logicPage : null,
+    memoryUrl: enableMemory ? origin + memoryPage : null,
     close: () => new Promise((done, failed) => server.close(error => error ? failed(error) : done())),
   };
 }
@@ -183,16 +200,19 @@ export async function startProductCandidate({ port = 0, root = productRoot, enab
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const args = process.argv.slice(2);
   const [port = '0', ...flags] = args[0]?.startsWith('--') ? ['0', ...args] : args;
-  if (!/^\d+$/.test(port) || flags.some(flag => flag !== '--research' && flag !== '--logic') ||
+  const supportedFlags = ['--research', '--logic', '--memory'];
+  if (!/^\d+$/.test(port) || flags.some(flag => !supportedFlags.includes(flag)) ||
       new Set(flags).size !== flags.length) {
-    throw new Error('Usage: node scripts/serve-product-candidate.mjs [port] [--research] [--logic]');
+    throw new Error('Usage: node scripts/serve-product-candidate.mjs [port] [--research] [--logic] [--memory]');
   }
   const site = await startProductCandidate({
     port: Number(port), enableResearch: flags.includes('--research'), enableLogic: flags.includes('--logic'),
+    enableMemory: flags.includes('--memory'),
   });
   console.log(`MindQuiz candidate · ${site.url} · isolated guest fixture`);
   if (site.researchUrl) console.log(`MindQuiz Big Five research candidate · ${site.researchUrl}`);
   if (site.logicUrl) console.log(`MindQuiz logic challenge research candidate · ${site.logicUrl}`);
+  if (site.memoryUrl) console.log(`MindQuiz sequence memory research candidate · ${site.memoryUrl}`);
   const stop = () => site.close().catch(() => { process.exitCode = 1; });
   process.once('SIGINT', stop);
   process.once('SIGTERM', stop);

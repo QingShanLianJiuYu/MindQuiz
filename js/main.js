@@ -146,15 +146,17 @@ const engine = new TestEngine();
 const candidateIntroPath = '/candidate/tests/';
 const scaleResearchPath = '/candidate/research/big-five/';
 const logicResearchPath = '/candidate/research/logic-challenge/';
+const memoryResearchPath = '/candidate/research/sequence-memory/';
 const candidateHost = location.hostname === '127.0.0.1' &&
   document.querySelector('meta[name="mindquiz-product-candidate"]')?.content === 'isolated-guest-v1';
 const researchMarker = document.querySelector('meta[name="mindquiz-product-research"]')?.content;
+const memoryRequested = candidateHost && location.pathname === memoryResearchPath && researchMarker === 'sequence-memory-v1';
 const researchPath = candidateHost && (
   (location.pathname === scaleResearchPath && researchMarker === 'big-five-v1') ||
   (location.pathname === logicResearchPath && researchMarker === 'logic-challenge-v1')
 ) ? location.pathname : null;
 const candidateRequested = candidateHost &&
-  (location.pathname === '/candidate/' || location.pathname.startsWith(candidateIntroPath) || researchPath !== null);
+  (location.pathname === '/candidate/' || location.pathname.startsWith(candidateIntroPath) || researchPath !== null || memoryRequested);
 let product;
 let historyNotice = '';
 let currentCategory = 'all';
@@ -1547,7 +1549,12 @@ function showCandidateLoadFailure() {
   recovery.querySelector('h1').focus();
 }
 
-if (candidateRequested) {
+if (memoryRequested) {
+  Promise.all([
+    import('./productMemoryController.js'), import('./productView.js'),
+  ]).then(([{ mountMemoryPractice }, { stageBar }]) => mountMemoryPractice({ stageBar }))
+    .catch(showCandidateLoadFailure);
+} else if (candidateRequested) {
   Promise.all([
     import('./productContent.js'), import('./productView.js'),
     import('./productShare.js'), import('./productStorage.js'),
