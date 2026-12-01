@@ -134,7 +134,7 @@ if (typeof window !== 'undefined' &&
 import { saveTestResult, getTestHistory, hasHistory, clearHistory } from './history.js';
 import { ConfettiAnimation } from './confetti.js';
 import { generateShareCard, downloadShareCard } from './share.js';
-import { initWhimsy, burstStardust, playSound, showWhimsyToast, animateMatchPercent, resetCombo } from './whimsy.js';
+import { initWhimsy, burstStardust, playSound, showWhimsyToast, resetCombo } from './whimsy.js';
 import { shouldShowPaywall, consumeFreeQuota, renderPaywall, renderPaywallModal, consumePointsForTest, renderPointsConfirm, renderInsufficientPoints } from './paywall.js';
 import { initAuth, isLoggedIn, getAuthRevision, onAuthChange, setLocalPoints } from './auth.js';
 import { initUserCenter } from './userCenter.js';
@@ -472,16 +472,16 @@ function goBack() {
 function renderPaywallVersion(result, recommended) {
   renderPaywall(modalContent, currentTestData, result, recommended);
   focusModalHeading();
-  animateResult(result, false);
+  animateResult(false);
 }
 
 function renderFullResult(result, recommended) {
   renderResult(result, modalContent, recommended);
   focusModalHeading();
-  animateResult(result, true);
+  animateResult(true);
 }
 
-function animateResult(result, fullReport) {
+function animateResult(fullReport) {
   const attempt = currentAttempt;
   const reportView = modalContent.firstElementChild;
   const stillViewing = () => isCurrentAttempt(attempt) && modalContent.firstElementChild === reportView;
@@ -497,11 +497,6 @@ function animateResult(result, fullReport) {
       });
     }
   }, 100);
-  setTimeout(() => {
-    if (!stillViewing()) return;
-    const ring = modalContent.querySelector('.ring-value');
-    if (ring) animateMatchPercent(ring, result.matchPercent || 0, 1800);
-  }, 400);
   if (!fullReport) return;
 
   setTimeout(() => {

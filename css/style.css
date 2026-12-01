@@ -1079,6 +1079,43 @@ body {
   }
 }
 
+/* Legacy result points, grouped without percentage bars. */
+.legacy-score-list .dim-title {
+  margin: 0 0 0.35rem;
+}
+
+.legacy-score-list > p + p {
+  margin: 0 0 0.8rem;
+  color: #575a65;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.legacy-score-list dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.legacy-score-list dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid #ece7f1;
+}
+
+.legacy-score-list dt {
+  overflow-wrap: anywhere;
+}
+
+.legacy-score-list dd {
+  margin: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ===== 维度分析区域 ===== */
 .dimension-analysis {
   margin-bottom: 1.5rem;

@@ -253,8 +253,6 @@ export function renderInsufficientPoints({ required, current, onGoEarn }) {
 export function renderPaywall(container, testData, result, recommendedTests) {
   if (!container || !result) return;
 
-  const matchPercent = result.matchPercent || 0;
-
   const recommendHTML = recommendedTests && recommendedTests.length > 0 ? `
     <div class="recommend-section visible" style="opacity: 1; transform: none;">
       <div class="recommend-title">✨ 你可能还想试试</div>
@@ -298,11 +296,6 @@ export function renderPaywall(container, testData, result, recommendedTests) {
       <div class="result-title">测试结果揭晓</div>
       <div class="result-type">${result.emoji} ${result.name}</div>
 
-      <div class="match-ring" style="--percent: ${matchPercent}">
-        <span class="ring-value">${matchPercent}%</span>
-        <span class="ring-label">匹配度</span>
-      </div>
-
       <div class="paywall-divider"></div>
 
       <div class="paywall-cta-card">
@@ -311,8 +304,8 @@ export function renderPaywall(container, testData, result, recommendedTests) {
         </div>
         <h3 class="paywall-cta-title">解锁完整测试报告</h3>
         <div class="paywall-cta-features">
-          <div class="paywall-cta-feature"><i class="fas fa-check-circle"></i><span>维度深度分析</span></div>
-          <div class="paywall-cta-feature"><i class="fas fa-check-circle"></i><span>你的专属人格解读</span></div>
+          <div class="paywall-cta-feature"><i class="fas fa-check-circle"></i><span>各项得分</span></div>
+          <div class="paywall-cta-feature"><i class="fas fa-check-circle"></i><span>结果说明</span></div>
           <div class="paywall-cta-feature"><i class="fas fa-check-circle"></i><span>性格标签与特质</span></div>
           <div class="paywall-cta-feature"><i class="fas fa-check-circle"></i><span>精美分享卡片</span></div>
         </div>

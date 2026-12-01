@@ -276,25 +276,20 @@ export function renderResult(animalResult, container, recommendedTests) {
     'background: #d1fae5; color: #059669;'
   ];
 
-  // 匹配度圆环
-  const matchPercent = animalResult.matchPercent || 0;
-
-  // 维度分析条形图（取前5项，展示更完整的画像）
-  const allScores = animalResult.allScores || [];
-  const topScores = allScores.slice(0, Math.min(5, allScores.length));
-  const dimensionHTML = topScores.length > 1 ? `
-    <div class="dimension-analysis">
-      <div class="dim-title"><i class="fas fa-chart-bar" style="color: #7c3aed;"></i> 维度分析</div>
-      ${topScores.map((item, idx) => `
-        <div class="dim-bar-item ${idx === 0 ? 'top-score' : ''}" style="animation-delay: ${0.3 + idx * 0.15}s">
-          <span class="dim-label">${item.emoji} ${item.name}</span>
-          <div class="dim-bar-track">
-            <div class="dim-bar-fill" style="width: ${item.percent}%; animation-delay: ${0.3 + idx * 0.15}s"></div>
+  const scores = animalResult.allScores || [];
+  const scoreHTML = scores.length ? `
+    <section class="dimension-analysis legacy-score-list" aria-labelledby="legacy-score-title">
+      <p class="dim-title" id="legacy-score-title">各项得分</p>
+      <p>一个选项可以给多个结果加分。</p>
+      <dl>
+        ${scores.map(item => `
+          <div>
+            <dt>${item.emoji} ${item.name}</dt>
+            <dd>${item.score} 分</dd>
           </div>
-          <span class="dim-percent">${item.percent}%</span>
-        </div>
-      `).join('')}
-    </div>
+        `).join('')}
+      </dl>
+    </section>
   ` : '';
 
   // 推荐区域
@@ -327,18 +322,6 @@ export function renderResult(animalResult, container, recommendedTests) {
       <div class="result-type">
         ${animalResult.emoji} ${animalResult.name}
       </div>
-      <!-- 匹配度圆环 -->
-      <div class="match-ring" style="--percent: ${matchPercent}">
-        <span class="ring-value">${matchPercent}%</span>
-        <span class="ring-label">匹配度</span>
-      </div>
-      ${animalResult.subType ? `
-        <div style="margin-bottom: 1.25rem;">
-          <span style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 1.1rem; border-radius: 9999px; background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; font-size: 0.82rem; font-weight: 600; box-shadow: 0 2px 8px rgba(217,119,6,0.1);">
-            ${animalResult.subType.emoji} ${animalResult.subType.hint}
-          </span>
-        </div>
-      ` : ''}
       <div style="margin-bottom: 1.5rem;">
         <span style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 1.1rem; border-radius: 9999px; background: #f5f3ff; color: #7c3aed; font-size: 0.85rem; font-weight: 600;">
           <i class="fas fa-star" style="font-size: 0.7rem;"></i> ${animalResult.symbol}
@@ -355,8 +338,7 @@ export function renderResult(animalResult, container, recommendedTests) {
           <div style="font-size: 0.9rem; color: #4b5563; line-height: 1.75;">${animalResult.profile}</div>
         </div>
       ` : ''}
-      <!-- 维度分析 -->
-      ${dimensionHTML}
+      ${scoreHTML}
       <div class="result-traits">
         ${animalResult.traits.map((trait, idx) => `
           <span class="result-trait" style="${traitColors[idx % traitColors.length]}">

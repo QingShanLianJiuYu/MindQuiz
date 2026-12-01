@@ -252,6 +252,9 @@ try {
     assert.equal(actual.reports, 1, 'exactly one visible report');
     assert.equal(actual.reportInstalls, 1, 'report rendered just once');
     assert.equal(actual.quota, 1, 'exactly one guest free-use increment');
+    assert.equal(await modal.locator('.match-ring').count(), 0);
+    assert.equal(await modal.locator('.legacy-score-list dl > div').count(), 12);
+    assert.equal(await modal.locator('.legacy-score-list dd').first().innerText(), '10 分');
     // Fixed input AAAAAAAAAA, independently summed in the sample data.
     assert.deepEqual(actual.history, [{ testId: spirit, resultKey: 'owl' }]);
     assert.deepEqual(actual.writes, { history: 1, quota: 1 });
@@ -267,6 +270,8 @@ try {
     const offer = modal.locator('.paywall-cta-card');
     await offer.waitFor({ state: 'visible' });
     assert.doesNotMatch(await modal.innerText(), /超过了[^。]*测试者|维度[一二三四]|特质标签[一二三四五]|深层心理动机/);
+    assert.equal(await modal.locator('.match-ring, .legacy-score-list').count(), 0);
+    assert.match(await offer.innerText(), /各项得分/);
     assert.equal(await offer.locator('[data-action="open-auth-register"]').innerText(), '注册立得 100 积分，可测 5 次');
     assert.equal((await offer.locator('[data-action="unlock-test"]').innerText()).trim(), '直接付费解锁 ¥0.5');
     assert.equal(await action(modal, 'generate-share').count(), 0);
