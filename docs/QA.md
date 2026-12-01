@@ -523,4 +523,6 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 
 复用真实模态模块的 33 文件制品再次在环回通过 70 HTTP、10 次实际五项流程和两种宽度的焦点、关窗时序。旧默认制品为独立 18 文件。两套的静态 JS 只共享答题引擎与模态模块。 [复跑和源哈希](evidence/mq-v2/candidate-closure-modal/README.md)
 
-`6ecf3bd` 含旧锁定页和旧完整报告两项说明修订。锁定页五种 Chromium 对照及实际访客回归通过。完整报告定向两项和真实五种答卷通过，覆盖 6 项并列、旧权重与历史及预览 PNG 字节。精确继承正在运行。 [锁定预览](evidence/p03-r07/locked-preview/README.md) · [本次原分](evidence/p03-r07/full-report/README.md)
+`6ecf3bd` 含旧锁定页和旧完整报告说明。两组各五个实际场景定向通过。精确继承 20/21，旧界面首次键盘开始超时。保留错误及复现。两次匿名更新在旧归档均导致目录或模态返回失焦，`8adbf7f` 保持实际控件，前后独立对照通过。 [报告](evidence/p03-r07/full-report/README.md) · [原失败](evidence/p03-r07/full-report/inherited-initial/exits.jsonl) · [焦点](evidence/mq-v2/catalog-focus/README.md)
+
+`cce38ef` 两精确浏览器归档五条通过，有十二个原分、手机和桌面锁定及旧实际下载字节对照。`fbb5324` 在此基础上抽取共用作答状态，单元 223 及启动定向通过，其它继承进行中。 [原分](evidence/p03-r07/raw-points/README.md) · [作答模块](evidence/mq-v2/attempt-slice/README.md)

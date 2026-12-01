@@ -1,0 +1,29 @@
+{
+  "source": "cce38efaca9bd0100a76aab964cd5abd30c93693",
+  "patch_sha256": "9a6979d0299f539cdb6510482787d7c24f8f8256eba8a890d133065b82cbecde",
+  "before_after_race_sha256": "a1a5d691ff5d245ca5b10ef40eb925f499e6efc0f063408c5b57fe2f5220d2fe",
+  "race_cases": [
+    "legacy delayed callback cannot advance a replacement attempt",
+    "weighted product touch and same-document restart",
+    "scale research touch and same-document restart",
+    "correctness research touch and same-document restart"
+  ],
+  "frontend_units": {
+    "pass": 223,
+    "fail": 0
+  },
+  "public_files": {
+    "pass": 4,
+    "fail": 0
+  },
+  "runtime": {
+    "node": "22.23.5",
+    "playwright": "1.56.1",
+    "chromium": "156.0.8078.79"
+  },
+  "applied_to_active_worktree": false,
+  "isolated_account": {
+    "pass": 1,
+    "standard_proxy_rc": 0
+  }
+}

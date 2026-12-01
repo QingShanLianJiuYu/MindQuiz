@@ -1,0 +1,32 @@
+[
+  {
+    "name": "baseline-race",
+    "status": 0,
+    "started": "2026-12-01T18:35:33.136289+00:00",
+    "finished": "2026-12-01T18:36:13.168758+00:00",
+    "argv": [
+      "node",
+      "--require",
+      "/workspace/scratch/mindquiz-dev/chromium.cjs",
+      "--experimental-default-type=module",
+      "../race-browser.mjs",
+      "/workspace/work/p05-attempt-slice-cce38ef/baseline",
+      "http://127.0.0.1:44685"
+    ]
+  },
+  {
+    "name": "proposed-race",
+    "status": 0,
+    "started": "2026-12-01T18:35:33.147957+00:00",
+    "finished": "2026-12-01T18:36:14.467627+00:00",
+    "argv": [
+      "node",
+      "--require",
+      "/workspace/scratch/mindquiz-dev/chromium.cjs",
+      "--experimental-default-type=module",
+      "../race-browser.mjs",
+      "/workspace/work/p05-attempt-slice-cce38ef/proposed",
+      "http://127.0.0.1:41979"
+    ]
+  }
+]

@@ -22,6 +22,8 @@ Chromium 156 的基线五条都在通用解读区命中无依据人群或人格�
 
 完整计分事实与方法见 [固定答卷](vectors.json) · [计分对照](score-contract.json) · [短屏六项](green-six-way-320.png)。新增测试在原版失败，修订后通过。 [失败](before.tap) · [通过](after.tap)
 
+`6ecf3bd` 精确归档真实五条报告另外通过。该归档的完整 21 进程中有一次旧键盘进入测试超时，保留退出 1；其余 20 个进程通过，所有 38 份精品图卡同字节。键盘根因在原继承版本已独立复现，修正另一项。 [精准五条](exact-browser.jsonl) · [完整原退出](inherited-initial/exits.jsonl) · [原测试](inherited-initial/reliability.jsonl) · [焦点修复](../../mq-v2/catalog-focus/README.md)
+
 ```sh
 node --experimental-default-type=module --test --test-name-pattern='legacy explanation' tests/ci/quiz.test.mjs
 ```

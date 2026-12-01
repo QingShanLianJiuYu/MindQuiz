@@ -1,0 +1,413 @@
+{
+  "sha": "6ecf3bdb4e3342ef7f9d6af5f6a71fa4bf62ad69",
+  "started_utc": "2026-12-01T18:27:16.475904+00:00",
+  "node": "v22.23.5",
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "playwright": "1.56.1",
+  "scope": "independent Git archive, loopback HTTP and ephemeral SQLite, synthetic browser users/data, no deployment",
+  "finished_utc": "2026-12-01T18:40:41.510664+00:00",
+  "suites": {
+    "syntax": {
+      "suite": "syntax",
+      "status": 0,
+      "started_utc": "2026-12-01T18:27:17.328567+00:00",
+      "finished_utc": "2026-12-01T18:27:23.818483+00:00",
+      "log": "syntax.log",
+      "args": [
+        "bash",
+        "-c",
+        "for f in js/*.js; do \"$1\" --experimental-default-type=module --check \"$f\" || exit 1; done; find server -name .git -type d -prune -o -type d -name node_modules -prune -o -name \"*.js\" -print0 | xargs -0 -r \"$1\" --check",
+        "syntax",
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node"
+      ]
+    },
+    "install": {
+      "suite": "install",
+      "status": 0,
+      "started_utc": "2026-12-01T18:27:17.329040+00:00",
+      "finished_utc": "2026-12-01T18:27:23.986613+00:00",
+      "log": "install.log",
+      "args": [
+        "npm",
+        "ci",
+        "--prefer-offline",
+        "--no-audit",
+        "--no-fund"
+      ]
+    },
+    "units": {
+      "suite": "units",
+      "status": 0,
+      "started_utc": "2026-12-01T18:27:23.820220+00:00",
+      "finished_utc": "2026-12-01T18:27:25.576217+00:00",
+      "log": "units.log",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--experimental-default-type=module",
+        "--test",
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/product-content.test.mjs",
+        "tests/ci/product-expansion.test.mjs",
+        "tests/ci/product-scale.test.mjs",
+        "tests/ci/product-correctness.test.mjs",
+        "tests/ci/product-memory.test.mjs",
+        "tests/ci/product-interest.test.mjs",
+        "tests/ci/product-pair-plan.test.mjs",
+        "tests/ci/product-storage.test.mjs",
+        "tests/ci/content-contracts.test.mjs",
+        "tests/ci/legacy-match-display.test.mjs"
+      ]
+    },
+    "public-files": {
+      "suite": "public-files",
+      "status": 0,
+      "started_utc": "2026-12-01T18:27:25.576774+00:00",
+      "finished_utc": "2026-12-01T18:27:25.866058+00:00",
+      "log": "public-files.log",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--test",
+        "tests/ci/public-files.test.mjs"
+      ]
+    },
+    "content-registry": {
+      "suite": "content-registry",
+      "status": 0,
+      "started_utc": "2026-12-01T18:27:25.866370+00:00",
+      "finished_utc": "2026-12-01T18:27:25.957767+00:00",
+      "log": "content-registry.json",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--experimental-default-type=module",
+        "scripts/inspect-content-contracts.mjs"
+      ]
+    },
+    "prisma": {
+      "suite": "prisma",
+      "status": 0,
+      "started_utc": "2026-12-01T18:27:23.986872+00:00",
+      "finished_utc": "2026-12-01T18:27:26.275923+00:00",
+      "log": "prisma.log",
+      "args": [
+        "npx",
+        "--no-install",
+        "prisma",
+        "generate"
+      ]
+    },
+    "focus-browser": {
+      "suite": "focus-browser",
+      "status": 0,
+      "started_utc": "2026-12-01T18:27:17.330297+00:00",
+      "finished_utc": "2026-12-01T18:27:28.604293+00:00",
+      "log": "focus-browser.jsonl",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--experimental-default-type=module",
+        "tests/ci/product-research-focus-browser.mjs"
+      ]
+    },
+    "backend": {
+      "suite": "backend",
+      "status": 0,
+      "started_utc": "2026-12-01T18:27:26.276176+00:00",
+      "finished_utc": "2026-12-01T18:27:31.234748+00:00",
+      "log": "backend.log",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--test",
+        "tests/ci/api.test.cjs",
+        "tests/ci/security.test.cjs",
+        "tests/ci/csv.test.cjs",
+        "tests/ci/ledger.test.cjs",
+        "tests/ci/privacy.test.cjs"
+      ]
+    },
+    "bootstrap-browser": {
+      "suite": "bootstrap-browser",
+      "status": 0,
+      "started_utc": "2026-12-01T18:27:28.604640+00:00",
+      "finished_utc": "2026-12-01T18:27:34.260752+00:00",
+      "log": "bootstrap-browser.jsonl",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--experimental-default-type=module",
+        "tests/ci/product-standalone-bootstrap-browser.mjs"
+      ]
+    },
+    "decision-browser": {
+      "suite": "decision-browser",
+      "status": 0,
+      "started_utc": "2026-12-01T18:27:34.261675+00:00",
+      "finished_utc": "2026-12-01T18:27:44.443211+00:00",
+      "log": "decision-browser.jsonl",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--experimental-default-type=module",
+        "tests/ci/product-decision-checklist-browser.mjs"
+      ],
+      "controls": {
+        "MQ_DECISION_CHECKLIST_EVIDENCE_DIR": "/workspace/work/mq-v2-baseline/6ecf3bd/decision-evidence"
+      }
+    },
+    "pair-browser": {
+      "suite": "pair-browser",
+      "status": 0,
+      "started_utc": "2026-12-01T18:27:44.443494+00:00",
+      "finished_utc": "2026-12-01T18:28:07.041105+00:00",
+      "log": "pair-browser.jsonl",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--experimental-default-type=module",
+        "tests/ci/product-pair-plan-browser.mjs"
+      ],
+      "controls": {
+        "MQ_PAIR_PLAN_EVIDENCE_DIR": "/workspace/work/mq-v2-baseline/6ecf3bd/pair-evidence"
+      }
+    },
+    "account": {
+      "suite": "account",
+      "status": 0,
+      "started_utc": "2026-12-01T18:27:31.236916+00:00",
+      "finished_utc": "2026-12-01T18:28:33.647733+00:00",
+      "log": "account.log",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--require",
+        "/workspace/scratch/mindquiz-dev/chromium.cjs",
+        "--experimental-default-type=module",
+        "tests/ci/account-browser.mjs"
+      ]
+    },
+    "interest-browser": {
+      "suite": "interest-browser",
+      "status": 0,
+      "started_utc": "2026-12-01T18:28:07.041892+00:00",
+      "finished_utc": "2026-12-01T18:28:45.285250+00:00",
+      "log": "interest-browser.jsonl",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--experimental-default-type=module",
+        "tests/ci/product-interest-browser.mjs"
+      ],
+      "controls": {
+        "MQ_INTEREST_EVIDENCE_DIR": "/workspace/work/mq-v2-baseline/6ecf3bd/interest-evidence"
+      }
+    },
+    "memory-browser": {
+      "suite": "memory-browser",
+      "status": 0,
+      "started_utc": "2026-12-01T18:28:45.285733+00:00",
+      "finished_utc": "2026-12-01T18:29:13.396290+00:00",
+      "log": "memory-browser.jsonl",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--experimental-default-type=module",
+        "tests/ci/product-memory-browser.mjs"
+      ],
+      "controls": {
+        "MQ_MEMORY_EVIDENCE_DIR": "/workspace/work/mq-v2-baseline/6ecf3bd/memory-evidence"
+      }
+    },
+    "logic-browser": {
+      "suite": "logic-browser",
+      "status": 0,
+      "started_utc": "2026-12-01T18:29:13.396846+00:00",
+      "finished_utc": "2026-12-01T18:30:00.090399+00:00",
+      "log": "logic-browser.jsonl",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--experimental-default-type=module",
+        "tests/ci/product-logic-browser.mjs"
+      ],
+      "controls": {
+        "MQ_LOGIC_EVIDENCE_DIR": "/workspace/work/mq-v2-baseline/6ecf3bd/logic-evidence"
+      }
+    },
+    "guest": {
+      "suite": "guest",
+      "status": 0,
+      "started_utc": "2026-12-01T18:27:17.426576+00:00",
+      "finished_utc": "2026-12-01T18:35:25.571405+00:00",
+      "log": "guest.log",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--require",
+        "/workspace/scratch/mindquiz-dev/chromium.cjs",
+        "--experimental-default-type=module",
+        "tests/ci/browser.mjs"
+      ],
+      "controls": {
+        "QA_SITE_ORIGIN": "http://127.0.0.1:43903",
+        "QA_ALL_QUIZZES": "1"
+      }
+    },
+    "product": {
+      "suite": "product",
+      "status": 0,
+      "started_utc": "2026-12-01T18:30:00.090649+00:00",
+      "finished_utc": "2026-12-01T18:38:12.398500+00:00",
+      "log": "product.jsonl",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--experimental-default-type=module",
+        "tests/ci/product-browser.mjs"
+      ],
+      "controls": {
+        "MQ_CANDIDATE_PHASE": "5",
+        "MQ_CANDIDATE_EVIDENCE_DIR": "/workspace/work/mq-v2-baseline/6ecf3bd/product-evidence"
+      }
+    },
+    "reliability": {
+      "suite": "reliability",
+      "status": 1,
+      "started_utc": "2026-12-01T18:35:25.571837+00:00",
+      "finished_utc": "2026-12-01T18:38:31.662541+00:00",
+      "log": "reliability.jsonl",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--require",
+        "/workspace/scratch/mindquiz-dev/chromium.cjs",
+        "--experimental-default-type=module",
+        "tests/ci/reliability-browser.mjs"
+      ],
+      "controls": {
+        "QA_SITE_ORIGIN": "http://127.0.0.1:43903"
+      }
+    },
+    "admin": {
+      "suite": "admin",
+      "status": 0,
+      "started_utc": "2026-12-01T18:38:31.663014+00:00",
+      "finished_utc": "2026-12-01T18:38:35.609643+00:00",
+      "log": "admin.log",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--require",
+        "/workspace/scratch/mindquiz-dev/chromium.cjs",
+        "--experimental-default-type=module",
+        "tests/ci/admin-browser.mjs"
+      ],
+      "controls": {
+        "QA_SITE_ORIGIN": "http://127.0.0.1:43903"
+      }
+    },
+    "catalog": {
+      "suite": "catalog",
+      "status": 0,
+      "started_utc": "2026-12-01T18:38:12.398857+00:00",
+      "finished_utc": "2026-12-01T18:39:43.562229+00:00",
+      "log": "catalog.jsonl",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--experimental-default-type=module",
+        "tests/ci/product-catalog-browser.mjs"
+      ],
+      "controls": {
+        "MQ_CANDIDATE_PHASE": "5",
+        "MQ_CATALOG_EVIDENCE_DIR": "/workspace/work/mq-v2-baseline/6ecf3bd/catalog-evidence"
+      }
+    },
+    "scale-browser": {
+      "suite": "scale-browser",
+      "status": 0,
+      "started_utc": "2026-12-01T18:39:43.562570+00:00",
+      "finished_utc": "2026-12-01T18:40:41.503569+00:00",
+      "log": "scale-browser.jsonl",
+      "args": [
+        "/workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node",
+        "--experimental-default-type=module",
+        "tests/ci/product-scale-browser.mjs"
+      ],
+      "controls": {
+        "MQ_SCALE_EVIDENCE_DIR": "/workspace/work/mq-v2-baseline/6ecf3bd/scale-evidence"
+      }
+    }
+  },
+  "counts": {
+    "units": {
+      "tests": 219,
+      "pass": 219,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "backend": {
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "guest": {
+      "paths": 30,
+      "unique_ids": 30,
+      "desktop": 15,
+      "mobile": 15
+    },
+    "reliability": {
+      "rows": 12,
+      "pass": 11
+    },
+    "product": {
+      "rows": 63,
+      "pass": 63,
+      "actual_png_downloads": 38
+    },
+    "catalog": {
+      "rows": 55,
+      "pass": 55
+    },
+    "scale-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "logic-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "memory-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "interest-browser": {
+      "rows": 6,
+      "pass": 6
+    },
+    "pair-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "decision-browser": {
+      "rows": 6,
+      "pass": 6
+    },
+    "bootstrap-browser": {
+      "rows": 5,
+      "pass": 5
+    },
+    "focus-browser": {
+      "rows": 4,
+      "pass": 4
+    },
+    "public-files": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "content-registry": {
+      "entries": 41,
+      "legacy": 30,
+      "catalog": 5,
+      "research": 6
+    },
+    "account": {
+      "pass": 1
+    },
+    "admin": {
+      "pass": 1
+    }
+  }
+}

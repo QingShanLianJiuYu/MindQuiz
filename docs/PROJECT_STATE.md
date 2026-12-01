@@ -15,8 +15,9 @@
 - `c5fdc5a` 的摘要身份及版本、独立入口复用、离线合同和两个存量显示修订通过全部 20 个进程。 [内容合同](evidence/p03-r08/content-contracts/README.md) · [全量](evidence/p03-r08/final/final-regression.json)
 - `fc8a0c7` 的 21 项均通过。隔离 WebKit 完成 16 条代表性流程和六条焦点。Safari、真实设备及完整读屏仍在独立验收范围。 [键盘回归](evidence/mq-v2/research-focus/README.md) · [WebKit](evidence/mq-v2/compatibility/webkit/README.md)
 - 最近完整受测功能 `b6bb64e`，21 项退出 0，38 份实际精品 PNG 同原版。包括 `602489d` 的跨引擎连触和共用模态职责。新临时制品复用真实模块，33 文件和 10 条流程另有证据。 [连触](evidence/p03-r06/webkit-consent/README.md) · [模态回归](evidence/mq-v2/modal-slice/final/final-regression.json) · [制品验证](evidence/mq-v2/candidate-closure-modal/README.md)
-- `6ecf3bd` 含旧锁定页真实性修复及完整报告的本次原分说明，两种内容均已通过定向浏览器，精确继承回归继续运行。 [锁定预览](evidence/p03-r07/locked-preview/README.md) · [完整报告](evidence/p03-r07/full-report/README.md)
-- `cce38ef` 移除两个旧百分比显示，用「各项得分」列出完整原分。隔离 5 条和活动两条已通过，两份精确归档的独立视觉和操作复验正在运行。 [原分复核](evidence/p03-r07/raw-points/README.md)
+- `6ecf3bd` 的旧锁定及完整报告定向通过。精确全量 20/21，唯一失败为定向复现的旧目录焦点时机，保留原始失败。 [完整报告](evidence/p03-r07/full-report/README.md) · [旧焦点](evidence/mq-v2/catalog-focus/README.md)
+- `cce38ef` 移除旧百分比显示，完整报告列出原分。两套精确归档五条视觉操作复验已通过。 [原分复核](evidence/p03-r07/raw-points/README.md)
+- `8adbf7f` 游客目录保留同一个开始控件及对话框返回焦点。`fbb5324` 另外抽取共用作答状态。新冻结 223 单元已过，13 条可靠性及继承套件继续运行。 [焦点](evidence/mq-v2/catalog-focus/README.md) · [作答模块](evidence/mq-v2/attempt-slice/README.md)
 
 ## 风险、审批和下一项
 

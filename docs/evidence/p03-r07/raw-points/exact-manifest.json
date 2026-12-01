@@ -1,0 +1,121 @@
+{
+  "beforeCommit": "6ecf3bdb4e3342ef7f9d6af5f6a71fa4bf62ad69",
+  "afterCommit": "cce38efaca9bd0100a76aab964cd5abd30c93693",
+  "gitArchiveUsesOverlay": false,
+  "stagedFiles": [
+    {
+      "file": "index.html",
+      "beforeSha256": "720cbe6dbee211d72159898110c01880721349b2a3587cc9b6ba8b743ae1e667",
+      "afterSha256": "720cbe6dbee211d72159898110c01880721349b2a3587cc9b6ba8b743ae1e667",
+      "byteEqual": true
+    },
+    {
+      "file": "favicon.svg",
+      "beforeSha256": "5597aa3f776aca4903c583e11ce3e7425b51506d85c8aa1e8eb5fc5a8ca904d6",
+      "afterSha256": "5597aa3f776aca4903c583e11ce3e7425b51506d85c8aa1e8eb5fc5a8ca904d6",
+      "byteEqual": true
+    },
+    {
+      "file": "css/style.css",
+      "beforeSha256": "7734c774bdbfccb4eb6ce0663d22d2790c60cecd60294b7791e5fd1f1e424324",
+      "afterSha256": "34cab9bfb5bcbdf2c50621d75823a93dd57581e220666a459083786ebd1acd0d",
+      "byteEqual": false
+    },
+    {
+      "file": "js/api.js",
+      "beforeSha256": "2e1c0557618e15a10fc2cc07b56a4538ccea5d8c8361e440991b3d2efc9bf325",
+      "afterSha256": "2e1c0557618e15a10fc2cc07b56a4538ccea5d8c8361e440991b3d2efc9bf325",
+      "byteEqual": true
+    },
+    {
+      "file": "js/auth.js",
+      "beforeSha256": "9e392f568e7e71ee1f48c5e8f067a86f055a4c47d10c8a2576f77a19b9f5b2a3",
+      "afterSha256": "9e392f568e7e71ee1f48c5e8f067a86f055a4c47d10c8a2576f77a19b9f5b2a3",
+      "byteEqual": true
+    },
+    {
+      "file": "js/authModal.js",
+      "beforeSha256": "9f4fe0a677d9d65b4bc0002386338993eeb9048b825c14cda7d29e72245f27da",
+      "afterSha256": "9f4fe0a677d9d65b4bc0002386338993eeb9048b825c14cda7d29e72245f27da",
+      "byteEqual": true
+    },
+    {
+      "file": "js/components.js",
+      "beforeSha256": "8f09b8218127b429c9b50ac28850d42adda62b793aa9dd32b2fd317cea0ccc5b",
+      "afterSha256": "9c6b9cb425a5a5cdac1fd0a6fb3a79e3834c9046a739c24264ef6ee50f48790f",
+      "byteEqual": false
+    },
+    {
+      "file": "js/confetti.js",
+      "beforeSha256": "9d3192ca6e715a5409f0c8ab42923c6b551d2f69d465f11df5a04848b9d34190",
+      "afterSha256": "9d3192ca6e715a5409f0c8ab42923c6b551d2f69d465f11df5a04848b9d34190",
+      "byteEqual": true
+    },
+    {
+      "file": "js/data.js",
+      "beforeSha256": "17e656b0b41cc9d2a1e4b02bd1e45689971eb0de853b86626b54753fac2be78e",
+      "afterSha256": "17e656b0b41cc9d2a1e4b02bd1e45689971eb0de853b86626b54753fac2be78e",
+      "byteEqual": true
+    },
+    {
+      "file": "js/history.js",
+      "beforeSha256": "33cdb378d739ea2c8e0bcb360be1a9d44871c58290c31fb8e29b31c83ab27903",
+      "afterSha256": "33cdb378d739ea2c8e0bcb360be1a9d44871c58290c31fb8e29b31c83ab27903",
+      "byteEqual": true
+    },
+    {
+      "file": "js/main.js",
+      "beforeSha256": "1088fa271bea05dd07c8e29c9c12ea00fd3e2316ba2b48b8c345ee0c2228e22f",
+      "afterSha256": "bd1d9eef302da884237083d4f947e488f5abbbe78b31ded5296949db1cdf5212",
+      "byteEqual": false
+    },
+    {
+      "file": "js/payChannel.js",
+      "beforeSha256": "7a111f6c3407fea507229a2840f31dd7ce5417b42b41e160073e4e39262d5cb2",
+      "afterSha256": "7a111f6c3407fea507229a2840f31dd7ce5417b42b41e160073e4e39262d5cb2",
+      "byteEqual": true
+    },
+    {
+      "file": "js/paywall.js",
+      "beforeSha256": "7f08599b68273aa180aa4abae46145b20f3f2f4489781f8b64a29b0ad1695ae8",
+      "afterSha256": "a29a3a265dd9862af3491149c7221bf02da4e4e951572e1b5150d6aafb51cbf4",
+      "byteEqual": false
+    },
+    {
+      "file": "js/quizModal.js",
+      "beforeSha256": "cb8e012d09018ae1a11947a862d71605160292c1874d6e3da6c67bddfc772caf",
+      "afterSha256": "cb8e012d09018ae1a11947a862d71605160292c1874d6e3da6c67bddfc772caf",
+      "byteEqual": true
+    },
+    {
+      "file": "js/share.js",
+      "beforeSha256": "8f5d11f7d1ebbd3cc296b6eb96efc146c63db504f13953c88aef8cf036daa23c",
+      "afterSha256": "8f5d11f7d1ebbd3cc296b6eb96efc146c63db504f13953c88aef8cf036daa23c",
+      "byteEqual": true
+    },
+    {
+      "file": "js/tests.js",
+      "beforeSha256": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b",
+      "afterSha256": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b",
+      "byteEqual": true
+    },
+    {
+      "file": "js/userCenter.js",
+      "beforeSha256": "b5b31b7f557d2ecb5e1600d38e6ef7f2214bc5e7c62c6ff70a969216ec6b4734",
+      "afterSha256": "b5b31b7f557d2ecb5e1600d38e6ef7f2214bc5e7c62c6ff70a969216ec6b4734",
+      "byteEqual": true
+    },
+    {
+      "file": "js/whimsy.js",
+      "beforeSha256": "f5661e943bfd665f0fdec6a6a9554a5b5089e48f94dc182e7f497ac6400dcb05",
+      "afterSha256": "f5661e943bfd665f0fdec6a6a9554a5b5089e48f94dc182e7f497ac6400dcb05",
+      "byteEqual": true
+    }
+  ],
+  "changed": [
+    "css/style.css",
+    "js/components.js",
+    "js/main.js",
+    "js/paywall.js"
+  ]
+}

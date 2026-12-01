@@ -1224,12 +1224,14 @@
       "evidence": [
         "docs/evidence/p03-r07/full-report/README.md",
         "docs/evidence/p03-r07/full-report/score-contract.json",
-        "docs/evidence/p03-r07/full-report/after-browser.jsonl"
+        "docs/evidence/p03-r07/full-report/after-browser.jsonl",
+        "docs/evidence/p03-r07/full-report/exact-browser.jsonl",
+        "docs/evidence/p03-r07/full-report/inherited-initial/exits.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "当前分数、完整并列及浏览器五条通过。完整继承正在运行。"
+      "next": "精确五条通过。原始全量保留一次旧键盘失败，组合修复在 fbb5324 复跑。"
     },
     {
       "id": "MQD-042",
@@ -1279,14 +1281,16 @@
         "js/main.js",
         "scripts/stage-public-site.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "fbb5324ef8e7eace05c71e7b00b28f74b49c7170",
       "evidence": [
-        "docs/evidence/mq-v2/candidate-closure-modal/README.md"
+        "docs/evidence/mq-v2/candidate-closure-modal/README.md",
+        "docs/evidence/mq-v2/attempt-slice/README.md",
+        "docs/evidence/mq-v2/attempt-slice/outcomes-race.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "在隔离快照提取状态并比较竞态；公共发布范围由既有门槛管理。"
+      "next": "独立四个竞态和标准旧／新模式已过，具焦点修订的完整候选逐项继承中。"
     },
     {
       "id": "MQD-044",
@@ -1311,12 +1315,71 @@
       "evidence": [
         "docs/evidence/p03-r07/raw-points/README.md",
         "docs/evidence/p03-r07/raw-points/score-audit.jsonl",
-        "docs/evidence/p03-r07/raw-points/after.jsonl"
+        "docs/evidence/p03-r07/raw-points/after.jsonl",
+        "docs/evidence/p03-r07/raw-points/exact-browser.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "五条隔离前后与活动两条通过。独立精确归档组合复验及继承计划继续。"
+      "next": "精确前后归档 5/5，短屏 12 项及 3 份实际 PNG 字节保持。完整候选正在回归。"
+    },
+    {
+      "id": "MQD-045",
+      "stage": "P04-R06",
+      "title": "保持游客重绘中的目录和返回焦点",
+      "user_value": "用键盘可从目录进入并返回原测试",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-036"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "两精确旧归档受控复现真实 BODY 失焦",
+        "独立精确修复的两条路径通过",
+        "组合候选 13 可靠性全部通过"
+      ],
+      "files": [
+        "js/components.js",
+        "js/quizModal.js",
+        "tests/ci/reliability-browser.mjs"
+      ],
+      "tested_code": "8adbf7fcffa2b37539698ac742a1f3e064be3bd3",
+      "evidence": [
+        "docs/evidence/mq-v2/catalog-focus/README.md",
+        "docs/evidence/mq-v2/catalog-focus/modal-return.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "独立测试已经通过，组合冻结继承与 WebKit 代表性复验同时推进。"
+    },
+    {
+      "id": "MQD-046",
+      "stage": "P05",
+      "title": "验证独立精品与旧版实际共用作答模块",
+      "user_value": "独立精品制品逐步复用真实控制器工作",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-042",
+        "MQD-043"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "封闭精品 JavaScript 依赖复用两个共用模块",
+        "原版默认暂存另行验收",
+        "70 HTTP、10 真实浏览器及焦点与竞态"
+      ],
+      "files": [
+        "docs/evidence/mq-v2/candidate-closure-modal/"
+      ],
+      "tested_code": "fbb5324ef8e7eace05c71e7b00b28f74b49c7170",
+      "evidence": [
+        "docs/evidence/mq-v2/candidate-closure-modal/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "以真实冻结码复验临时制品，继续保留正式发行权限检查。"
     }
   ]
 }

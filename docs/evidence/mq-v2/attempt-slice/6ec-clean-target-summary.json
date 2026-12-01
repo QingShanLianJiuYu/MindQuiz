@@ -1,0 +1,109 @@
+{
+  "source": "6ecf3bdb4e3342ef7f9d6af5f6a71fa4bf62ad69",
+  "patch_sha256": "fa862a89cd4aa4092e4e38d597ae5e5297185aeab8f05b215f59b0ff1a863019",
+  "before_after_race_sha256": "a1a5d691ff5d245ca5b10ef40eb925f499e6efc0f063408c5b57fe2f5220d2fe",
+  "race_cases": [
+    "legacy delayed callback cannot advance a replacement attempt",
+    "weighted product touch and same-document restart",
+    "scale research touch and same-document restart",
+    "correctness research touch and same-document restart"
+  ],
+  "frontend_units": {
+    "pass": 223,
+    "fail": 0
+  },
+  "public_files": {
+    "pass": 4,
+    "fail": 0
+  },
+  "runtime": {
+    "node": "22.23.5",
+    "playwright": "1.56.1",
+    "chromium": "156.0.8078.79"
+  },
+  "applied_to_active_worktree": false,
+  "isolated_account": {
+    "pass": 1,
+    "first_run_fallback": "direct CDN did not expose layout required by the existing browser check",
+    "standard_proxy_rc": 0
+  },
+  "frontend_baseline_units": {
+    "pass": 219,
+    "fail": 0
+  },
+  "standard_browser": {
+    "legacy-30": 30,
+    "reliability": 12,
+    "product": 63,
+    "scale": 7,
+    "logic": 7
+  },
+  "standard_browser_status": 0,
+  "standard_browser_runs": [
+    {
+      "name": "proposed-legacy-30",
+      "status": 0,
+      "started": "2026-12-01T18:32:52.526267+00:00",
+      "finished": "2026-12-01T18:41:04.526126+00:00",
+      "argv": [
+        "node",
+        "--require",
+        "/workspace/scratch/mindquiz-dev/chromium.cjs",
+        "--experimental-default-type=module",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "name": "proposed-reliability",
+      "status": 0,
+      "started": "2026-12-01T18:32:52.522095+00:00",
+      "finished": "2026-12-01T18:35:18.257922+00:00",
+      "argv": [
+        "node",
+        "--require",
+        "/workspace/scratch/mindquiz-dev/chromium.cjs",
+        "--experimental-default-type=module",
+        "tests/ci/reliability-browser.mjs"
+      ]
+    },
+    {
+      "name": "proposed-product",
+      "status": 0,
+      "started": "2026-12-01T18:32:52.519516+00:00",
+      "finished": "2026-12-01T18:40:36.213072+00:00",
+      "argv": [
+        "node",
+        "--require",
+        "/workspace/scratch/mindquiz-dev/chromium.cjs",
+        "--experimental-default-type=module",
+        "tests/ci/product-browser.mjs"
+      ]
+    },
+    {
+      "name": "proposed-scale",
+      "status": 0,
+      "started": "2026-12-01T18:35:18.260113+00:00",
+      "finished": "2026-12-01T18:37:42.218661+00:00",
+      "argv": [
+        "node",
+        "--require",
+        "/workspace/scratch/mindquiz-dev/chromium.cjs",
+        "--experimental-default-type=module",
+        "tests/ci/product-scale-browser.mjs"
+      ]
+    },
+    {
+      "name": "proposed-logic",
+      "status": 0,
+      "started": "2026-12-01T18:37:42.218879+00:00",
+      "finished": "2026-12-01T18:39:01.582929+00:00",
+      "argv": [
+        "node",
+        "--require",
+        "/workspace/scratch/mindquiz-dev/chromium.cjs",
+        "--experimental-default-type=module",
+        "tests/ci/product-logic-browser.mjs"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "functional_commit": "6ecf3bdb4e3342ef7f9d6af5f6a71fa4bf62ad69",
+  "started_utc": "2026-12-01T18:27:16.475904+00:00",
+  "finished_utc": "2026-12-01T18:40:41.510664+00:00",
+  "gate_status": "fail",
+  "orchestrator_exit": 1,
+  "process_total": 21,
+  "processes_passed": 20,
+  "failed_suites": [
+    "reliability"
+  ],
+  "actual_counts": {
+    "units": {
+      "tests": 219,
+      "pass": 219,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "backend": {
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "guest": {
+      "paths": 30,
+      "unique_ids": 30,
+      "desktop": 15,
+      "mobile": 15
+    },
+    "reliability": {
+      "rows": 12,
+      "pass": 11
+    },
+    "product": {
+      "rows": 63,
+      "pass": 63,
+      "actual_png_downloads": 38
+    },
+    "catalog": {
+      "rows": 55,
+      "pass": 55
+    },
+    "scale-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "logic-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "memory-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "interest-browser": {
+      "rows": 6,
+      "pass": 6
+    },
+    "pair-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "decision-browser": {
+      "rows": 6,
+      "pass": 6
+    },
+    "bootstrap-browser": {
+      "rows": 5,
+      "pass": 5
+    },
+    "focus-browser": {
+      "rows": 4,
+      "pass": 4
+    },
+    "public-files": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "content-registry": {
+      "entries": 41,
+      "legacy": 30,
+      "catalog": 5,
+      "research": 6
+    },
+    "account": {
+      "pass": 1
+    },
+    "admin": {
+      "pass": 1
+    }
+  },
+  "failed_reliability_rows": [
+    {
+      "status": "FAIL",
+      "case": "keyboard focus and exit cancellation follow question stage",
+      "error": "locator.press: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#modal-content').locator('[data-action=\"start-test\"]')\u001b[22m\n",
+      "pageErrors": [],
+      "writeRequests": []
+    }
+  ],
+  "passed_locked_preview": {
+    "status": "PASS",
+    "case": "locked guest report shows the existing offer without invented statistics",
+    "actual": {
+      "question": null,
+      "heading": "\u89e3\u9501\u5b8c\u6574\u6d4b\u8bd5\u62a5\u544a",
+      "reports": 1,
+      "reportInstalls": 1,
+      "history": [
+        {
+          "testId": "spirit-animal",
+          "resultKey": "owl"
+        }
+      ],
+      "quota": 2,
+      "writes": {
+        "history": 1,
+        "quota": 0
+      },
+      "inventedPreview": false
+    }
+  },
+  "png_byte_parity": {
+    "baseline": "b6bb64e7fa42d4e4448b6a67d81d30169d97cc93",
+    "count": 38
+  },
+  "raw": {
+    "exits.jsonl": {
+      "path": "exits.jsonl",
+      "bytes": 8649,
+      "sha256": "8873c9f7c08cbfc8fa0bb9f3f9a8670a9fb6233ee8e05135dd0ee3781376f11c"
+    },
+    "summary.json": {
+      "path": "summary.json",
+      "bytes": 12927,
+      "sha256": "daba6ab0d259cb86f721fe90b47f402a32ad05c2c9bd6cb9a3998e4847531f8a"
+    },
+    "environment.json": {
+      "path": "environment.json",
+      "bytes": 354,
+      "sha256": "32442808df2823b22a5a2a2244f3a4f47d6fc25ef592e2e79bf75cd8fc576480"
+    },
+    "reliability.jsonl": {
+      "path": "reliability.jsonl",
+      "bytes": 2434,
+      "sha256": "3629c3d11ffc577ab8032185b182a6df4b724cad995d162517b4b56578996db0"
+    },
+    "product.jsonl": {
+      "path": "product.jsonl",
+      "bytes": 17960,
+      "sha256": "7ad573681bfc017faf5dca18874e501b985c4b36f301b9a7c337fc7b4a66f1f3"
+    },
+    "legacy-keyboard-red/reproduction.jsonl": {
+      "path": "legacy-keyboard-red/reproduction.jsonl",
+      "bytes": 902,
+      "sha256": "bf7191b463a08ea6d99d17ff15c5129c719da23215b85e0bd9b26f55e0913aae"
+    },
+    "legacy-keyboard-red/return-focus-reproduction.jsonl": {
+      "path": "legacy-keyboard-red/return-focus-reproduction.jsonl",
+      "bytes": 908,
+      "sha256": "ae26d8f7df35cf65a7e757d646bffd0dfb56ba66f831f90a05bf1c7d6d1c0676"
+    },
+    "legacy-keyboard-red/unchanged-retry-exits.jsonl": {
+      "path": "legacy-keyboard-red/unchanged-retry-exits.jsonl",
+      "bytes": 552,
+      "sha256": "56b281dfa0b9726d13b255c13c18283b3d840c2097fe22bfe43a5d75208581a9"
+    },
+    "full-report-audit/after-browser.jsonl": {
+      "path": "full-report-audit/after-browser.jsonl",
+      "bytes": 9230,
+      "sha256": "ff04f0b66566705dd256938976e37b31451157c9aad0259f339e3f3a698e6ded"
+    },
+    "full-report-audit/green-six-way-320.png": {
+      "path": "full-report-audit/green-six-way-320.png",
+      "bytes": 88260,
+      "sha256": "ab984e973dcd7bf9944312644bab1ca460f1f3c34dc293d9a71aefc2b10346d9"
+    }
+  }
+}

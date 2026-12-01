@@ -1,0 +1,31 @@
+{
+  "source": "cce38efaca9bd0100a76aab964cd5abd30c93693",
+  "before": 18,
+  "after": 19,
+  "unchanged": 17,
+  "added": [
+    "js/quizAttemptLifecycle.js"
+  ],
+  "changed": [
+    "js/main.js"
+  ],
+  "removed": [],
+  "beforeBytes": 465707,
+  "afterBytes": 466900,
+  "beforeDetail": {
+    "js/main.js": {
+      "sha256": "bd1d9eef302da884237083d4f947e488f5abbbe78b31ded5296949db1cdf5212",
+      "bytes": 56454
+    }
+  },
+  "afterDetail": {
+    "js/main.js": {
+      "sha256": "a008d3c4ca38f3fdc51dc534b511107b41cb8f51c02bd592a1aab1ae744e8b8f",
+      "bytes": 56582
+    },
+    "js/quizAttemptLifecycle.js": {
+      "sha256": "1234c6092d4d1a49d4aed14d30859da2038ca2d93d3547bfbb62c833e2abaafe",
+      "bytes": 1065
+    }
+  }
+}

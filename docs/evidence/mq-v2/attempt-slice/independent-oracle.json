@@ -1,0 +1,58 @@
+{
+  "baseline": "cce38efaca9bd0100a76aab964cd5abd30c93693",
+  "originalPatchBase": "6ecf3bdb4e3342ef7f9d6af5f6a71fa4bf62ad69",
+  "patchSha": "5476f1a3c359c3e3117c8cf08bdfacb1004870ae115f186c2b77be7c1266b8c4",
+  "equivalentMainFunctions": [
+    "finishResult",
+    "publishResult",
+    "persistCandidateDraft",
+    "publishCandidateReport",
+    "scoreResearchAttempt",
+    "renderPaywallVersion",
+    "renderFullResult"
+  ],
+  "legacyDisplayFiles": {
+    "js/components.js": "9c6b9cb425a5a5cdac1fd0a6fb3a79e3834c9046a739c24264ef6ee50f48790f",
+    "js/paywall.js": "a29a3a265dd9862af3491149c7221bf02da4e4e951572e1b5150d6aafb51cbf4",
+    "css/style.css": "34cab9bfb5bcbdf2c50621d75823a93dd57581e220666a459083786ebd1acd0d"
+  },
+  "displayAnimationContextPreserved": true,
+  "sameRuntimeObservation": {
+    "snapshot": {
+      "id": "op-fixed",
+      "phase": "answering",
+      "testId": "candidate-test",
+      "authRevision": 31,
+      "draftEnabled": false
+    },
+    "withoutConsent": [
+      "engine:start",
+      "clear:existing-draft",
+      "draw"
+    ],
+    "guards": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "trace": [
+      "engine:start",
+      "clear:existing-draft",
+      "draw",
+      "store:draft",
+      "notice",
+      "schedule:600",
+      "clear:0",
+      "engine:reset:false"
+    ],
+    "stillCurrent": false,
+    "afterCancel": null,
+    "cleared": [
+      0
+    ]
+  },
+  "scope": "Standalone source-sliced Node oracle with a synthetic account revision, scheduler, DOM flags and storage sink. Original and patched source methods were executed and compared."
+}
