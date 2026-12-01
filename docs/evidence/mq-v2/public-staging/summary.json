@@ -1,0 +1,23 @@
+{
+  "source": "5a0371fdb1502e453ce2bec5c5cfb6a810dd2740",
+  "scope": "explicit static staging directory, loopback HTTP, synthetic visitor",
+  "exits": {
+    "unit": 0,
+    "stage": 0,
+    "browser": 0
+  },
+  "guest_paths": 5,
+  "http": {
+    "/": 200,
+    "/js/main.js": 200,
+    "/admin.html": 404,
+    "/recharge.html": 404,
+    "/assets/wechat_pay.jpg": 404,
+    "/home-real.zip": 404,
+    "/js/productBigFiveItems.js": 404,
+    "/js/productLogic.js": 404,
+    "/css/product-scale.css": 404,
+    "/docs/PROJECT_STATE.md": 404,
+    "/server/package.json": 404
+  }
+}

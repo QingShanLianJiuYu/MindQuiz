@@ -51,7 +51,7 @@
       "depends_on": [
         "MQD-001"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "复跑锁依赖、全部单测、API、存量/产品/目录/量表浏览器、账号与管理员",
         "保留退出码、覆盖面和 SHA"
@@ -60,12 +60,15 @@
         ".github/workflows/quality.yml",
         "docs/QA.md"
       ],
-      "tested_code": null,
-      "evidence": [],
+      "tested_code": "07a1718c66cdcfe9ecd838131a0604b03060ce11",
+      "evidence": [
+        "docs/evidence/mq-v2/takeover/07a1718-verification.json",
+        "docs/evidence/mq-v2/takeover/07a1718-exits.jsonl"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "按实际子进程核收脱敏证据。"
+      "next": "以同一门槛复跑逻辑挑战的冻结提交。"
     },
     {
       "id": "MQD-003",
@@ -185,7 +188,7 @@
       "depends_on": [
         "MQD-001"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "核对现有部署文件范围措施与实际候选文件",
         "必要时补最小离线打包或可执行白名单校验",
@@ -196,14 +199,15 @@
         "docs/ISSUES.md",
         "docs/QA.md"
       ],
-      "tested_code": null,
+      "tested_code": "5a0371fdb1502e453ce2bec5c5cfb6a810dd2740",
       "evidence": [
-        "docs/ISSUES.md"
+        "docs/evidence/mq-v2/public-staging/summary.json",
+        "docs/evidence/mq-v2/public-staging/units.tap"
       ],
-      "attempts": 0,
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "检查现有 Nginx 路径与打包脚本，找出缺证部分。"
+      "next": "正式范围获准后依照新的实际发布配置逐项核对。"
     },
     {
       "id": "MQD-008",
@@ -299,7 +303,7 @@
       "depends_on": [
         "MQD-001"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "用临时库、合成已有记录和本地恢复命令",
         "核对恢复前后 schema、余额、订单和历史",
@@ -310,14 +314,15 @@
         "server/prisma/",
         "docs/ISSUES.md"
       ],
-      "tested_code": null,
+      "tested_code": "5a0371fdb1502e453ce2bec5c5cfb6a810dd2740",
       "evidence": [
-        "docs/ISSUES.md"
+        "docs/evidence/mq-v2/restore/exact-5a0371f.json",
+        "docs/evidence/mq-v2/restore/result.json"
       ],
-      "attempts": 0,
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "定位现有备份说明并确认本地 SQLite 工具。"
+      "next": "在获准预发布环境中单列恢复目标、真实保留与职责验收。"
     },
     {
       "id": "MQD-012",

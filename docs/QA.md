@@ -466,3 +466,11 @@ node --experimental-default-type=module tests/ci/product-scale-browser.mjs
 | 锁定依赖、Prisma、语法及隔离启动器 | 通过，启动器 4/4 组 | 通过，基础 4/4 组及研究资源双模式 2/2 |
 
 终版冻结快照的整合继承用例于上海时间 21:59:02 收齐。初版 `6ebb2b6` 的产品与目录回归返回 0，研究浏览器返回 1，实测短屏跨题误选。终版研究、产品、目录进程均返回 0，独立短屏同动作复验返回 0。另保留初始脚本路径拼写失败记录。研究页运行记录的 API、存储修改、控制台消息和下载均为 0。 [全部退出及原始记录](evidence/p03-r02/integrated-regression.json) · [38 次旧候选 PNG 字节清单](evidence/p03-r02/inherited-png-manifest.json) · [评审记录](P03-R02.review.json)
+
+## V2 接管与发布准备
+
+2026-12-02（上海时区）将远端 `07a1718` 冻结在隔离 Git 快照，以 Node 22.23.5、Playwright 1.56.1、Chromium 156 复验。155 单元、22 API、30 游客、11 可靠性、63 候选、55 目录、7 大五、真实本机合成账户与合成管理员均通过。12 个实测子进程均退出 0。保留普通候选的 38 次实际下载结论。 [精确基线实测](evidence/mq-v2/takeover/07a1718-verification.json) · [原始退出](evidence/mq-v2/takeover/07a1718-exits.jsonl) · [继承关系](evidence/mq-v2/takeover/refs.json)
+
+发布范围工作 `5a0371f` 用显式 17 项首页文件暂存到新目录。4 项单测及 5 条旧游客代表路径通过，首页和主模块请求 200，本次范围外的 9 个路径在暂存服务返回 404。管理员与充值按声明的文件组合各自测试，暂存工具未接入实际部署。 [实测 HTTP、命令和文件](evidence/mq-v2/public-staging/summary.json) · [暂存说明](../deploy/points-system-deploy.md#nginx-与公开文件)
+
+SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库，在线备份后恢复出备份时余额 80，源库保留备份后余额 85。实际环回健康检查和 Prisma 查询通过。精确 `5a0371f` 归档的默认缓存安装退出 254，改用工作区缓存后安装成功。首次恢复子进程的 schema engine 空错误退出 1。随后从归档根目录运行并启用 schema engine 诊断，实测退出 0，原错误未提供更具体原因。 [演练说明](evidence/mq-v2/restore/README.md) · [精确复验与原失败](evidence/mq-v2/restore/exact-5a0371f.json)

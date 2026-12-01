@@ -1,0 +1,47 @@
+{
+  "source": "5a0371fdb1502e453ce2bec5c5cfb6a810dd2740",
+  "exit_code": 0,
+  "environment": "Exact Git archive; locked npm cache in workspace; executed from archive root with RUST_LOG=error,schema_engine=info.",
+  "initial_attempts": [
+    {
+      "operation": "locked install using default cache",
+      "exit_code": 254,
+      "raw": "first-install-environment.log"
+    },
+    {
+      "operation": "restore after installing dependencies, initial execution from server directory without diagnostic log setting",
+      "exit_code": 1,
+      "raw": "initial-schema-engine-error.log"
+    }
+  ],
+  "checks": {
+    "result": "pass",
+    "fixture": "synthetic",
+    "node": "v22.23.5",
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0,
+    "walBytes": 49472,
+    "backupBytes": 94208,
+    "restored": {
+      "users": 1,
+      "balance": 80,
+      "ledgerRows": 2,
+      "ledgerDelta": 80,
+      "pendingOrders": 1,
+      "permanentCompletions": 1,
+      "mutationReceipts": 1,
+      "migrations": [
+        "20260507123055_init",
+        "20261201090000_add_mutation_receipts"
+      ]
+    },
+    "sourceAfterSnapshot": {
+      "balance": 85,
+      "ledgerRows": 3
+    },
+    "app": {
+      "health": 200,
+      "ormReadRestoredBalance": 80
+    }
+  }
+}
