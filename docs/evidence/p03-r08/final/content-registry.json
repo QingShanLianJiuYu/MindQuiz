@@ -1,0 +1,2821 @@
+{
+  "entries": [
+    {
+      "key": "legacy/spirit-animal",
+      "scope": "legacy",
+      "id": "spirit-animal",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/color-personality",
+      "scope": "legacy",
+      "id": "color-personality",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/love-animal",
+      "scope": "legacy",
+      "id": "love-animal",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/career-power",
+      "scope": "legacy",
+      "id": "career-power",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/mbti-simple",
+      "scope": "legacy",
+      "id": "mbti-simple",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/emotion-energy",
+      "scope": "legacy",
+      "id": "emotion-energy",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/dessert-personality",
+      "scope": "legacy",
+      "id": "dessert-personality",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/social-role",
+      "scope": "legacy",
+      "id": "social-role",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/mental-age",
+      "scope": "legacy",
+      "id": "mental-age",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/attachment-type",
+      "scope": "legacy",
+      "id": "attachment-type",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/past-life",
+      "scope": "legacy",
+      "id": "past-life",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/enneagram-simple",
+      "scope": "legacy",
+      "id": "enneagram-simple",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/ghibli-character",
+      "scope": "legacy",
+      "id": "ghibli-character",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/ei-person",
+      "scope": "legacy",
+      "id": "ei-person",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/love-ideal-type",
+      "scope": "legacy",
+      "id": "love-ideal-type",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/thinking-patterns",
+      "scope": "legacy",
+      "id": "thinking-patterns",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/decision-style",
+      "scope": "legacy",
+      "id": "decision-style",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/learning-style",
+      "scope": "legacy",
+      "id": "learning-style",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/stress-coping",
+      "scope": "legacy",
+      "id": "stress-coping",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/inner-animal",
+      "scope": "legacy",
+      "id": "inner-animal",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/work-animal",
+      "scope": "legacy",
+      "id": "work-animal",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/company-fit",
+      "scope": "legacy",
+      "id": "company-fit",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/meeting-role",
+      "scope": "legacy",
+      "id": "meeting-role",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/love-weakness",
+      "scope": "legacy",
+      "id": "love-weakness",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/love-color",
+      "scope": "legacy",
+      "id": "love-color",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/life-movie",
+      "scope": "legacy",
+      "id": "life-movie",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/breakup-recovery",
+      "scope": "legacy",
+      "id": "breakup-recovery",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/communication-style",
+      "scope": "legacy",
+      "id": "communication-style",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/happiness-source",
+      "scope": "legacy",
+      "id": "happiness-source",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "legacy/inner-child",
+      "scope": "legacy",
+      "id": "inner-child",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "legacy-result",
+      "keys": {
+        "strategy": "question-and-option-index",
+        "optionCounts": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "versions": null,
+      "storage": {
+        "draft": "none",
+        "history": "legacy-guest-or-account-summary"
+      },
+      "rights": {
+        "status": "review-required",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/ISSUES.md"
+        ]
+      },
+      "release": {
+        "status": "existing-legacy"
+      },
+      "fixtures": [
+        "tests/ci/quiz.test.mjs",
+        "tests/ci/browser.mjs"
+      ]
+    },
+    {
+      "key": "catalog/spirit-animal",
+      "scope": "catalog",
+      "id": "spirit-animal",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "character",
+      "keys": {
+        "strategy": "stable-question-and-option",
+        "items": [
+          {
+            "id": "A-01",
+            "optionIds": [
+              "A-01-A",
+              "A-01-B",
+              "A-01-C",
+              "A-01-D"
+            ]
+          },
+          {
+            "id": "A-02",
+            "optionIds": [
+              "A-02-A",
+              "A-02-B",
+              "A-02-C",
+              "A-02-D"
+            ]
+          },
+          {
+            "id": "A-03",
+            "optionIds": [
+              "A-03-A",
+              "A-03-B",
+              "A-03-C",
+              "A-03-D"
+            ]
+          },
+          {
+            "id": "A-04",
+            "optionIds": [
+              "A-04-A",
+              "A-04-B",
+              "A-04-C",
+              "A-04-D"
+            ]
+          },
+          {
+            "id": "A-05",
+            "optionIds": [
+              "A-05-A",
+              "A-05-B",
+              "A-05-C",
+              "A-05-D"
+            ]
+          },
+          {
+            "id": "A-06",
+            "optionIds": [
+              "A-06-A",
+              "A-06-B",
+              "A-06-C",
+              "A-06-D"
+            ]
+          },
+          {
+            "id": "A-07",
+            "optionIds": [
+              "A-07-A",
+              "A-07-B",
+              "A-07-C",
+              "A-07-D"
+            ]
+          },
+          {
+            "id": "A-08",
+            "optionIds": [
+              "A-08-A",
+              "A-08-B",
+              "A-08-C",
+              "A-08-D"
+            ]
+          },
+          {
+            "id": "A-09",
+            "optionIds": [
+              "A-09-A",
+              "A-09-B",
+              "A-09-C",
+              "A-09-D"
+            ]
+          },
+          {
+            "id": "A-10",
+            "optionIds": [
+              "A-10-A",
+              "A-10-B",
+              "A-10-C",
+              "A-10-D"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "content": "spirit-animal-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "spirit-animal-p02-r02-report-v1"
+      },
+      "storage": {
+        "draft": "optional-local-24-hours",
+        "history": "explicit-local-summary"
+      },
+      "rights": {
+        "status": "candidate-only",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/evidence/p03-r01/assets.json"
+        ]
+      },
+      "release": {
+        "status": "local-catalog-candidate",
+        "route": "/candidate/tests/spirit-animal"
+      },
+      "fixtures": [
+        "tests/ci/product-content.test.mjs",
+        "tests/ci/product-expansion.test.mjs",
+        "tests/ci/product-browser.mjs"
+      ]
+    },
+    {
+      "key": "catalog/communication-style",
+      "scope": "catalog",
+      "id": "communication-style",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "communication",
+      "keys": {
+        "strategy": "stable-question-and-option",
+        "items": [
+          {
+            "id": "C-01",
+            "optionIds": [
+              "C-01-A",
+              "C-01-B",
+              "C-01-C",
+              "C-01-D"
+            ]
+          },
+          {
+            "id": "C-02",
+            "optionIds": [
+              "C-02-A",
+              "C-02-B",
+              "C-02-C",
+              "C-02-D"
+            ]
+          },
+          {
+            "id": "C-03",
+            "optionIds": [
+              "C-03-A",
+              "C-03-B",
+              "C-03-C",
+              "C-03-D"
+            ]
+          },
+          {
+            "id": "C-04",
+            "optionIds": [
+              "C-04-A",
+              "C-04-B",
+              "C-04-C",
+              "C-04-D"
+            ]
+          },
+          {
+            "id": "C-05",
+            "optionIds": [
+              "C-05-A",
+              "C-05-B",
+              "C-05-C",
+              "C-05-D"
+            ]
+          },
+          {
+            "id": "C-06",
+            "optionIds": [
+              "C-06-A",
+              "C-06-B",
+              "C-06-C",
+              "C-06-D"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "content": "communication-style-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "communication-style-p02-r02-report-v1"
+      },
+      "storage": {
+        "draft": "optional-local-24-hours",
+        "history": "explicit-local-summary"
+      },
+      "rights": {
+        "status": "candidate-only",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/evidence/p03-r01/assets.json"
+        ]
+      },
+      "release": {
+        "status": "local-catalog-candidate",
+        "route": "/candidate/tests/communication-style"
+      },
+      "fixtures": [
+        "tests/ci/product-content.test.mjs",
+        "tests/ci/product-expansion.test.mjs",
+        "tests/ci/product-browser.mjs"
+      ]
+    },
+    {
+      "key": "catalog/happiness-source",
+      "scope": "catalog",
+      "id": "happiness-source",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "reflection",
+      "keys": {
+        "strategy": "stable-question-and-option",
+        "items": [
+          {
+            "id": "H-01",
+            "optionIds": [
+              "H-01-C",
+              "H-01-A",
+              "H-01-D",
+              "H-01-B"
+            ]
+          },
+          {
+            "id": "H-02",
+            "optionIds": [
+              "H-02-D",
+              "H-02-B",
+              "H-02-A",
+              "H-02-C"
+            ]
+          },
+          {
+            "id": "H-03",
+            "optionIds": [
+              "H-03-B",
+              "H-03-D",
+              "H-03-C",
+              "H-03-A"
+            ]
+          },
+          {
+            "id": "H-04",
+            "optionIds": [
+              "H-04-A",
+              "H-04-C",
+              "H-04-B",
+              "H-04-D"
+            ]
+          },
+          {
+            "id": "H-05",
+            "optionIds": [
+              "H-05-D",
+              "H-05-C",
+              "H-05-B",
+              "H-05-A"
+            ]
+          },
+          {
+            "id": "H-06",
+            "optionIds": [
+              "H-06-B",
+              "H-06-A",
+              "H-06-C",
+              "H-06-D"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "content": "happiness-source-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "happiness-source-p02-r02-report-v1"
+      },
+      "storage": {
+        "draft": "optional-local-24-hours",
+        "history": "explicit-local-summary"
+      },
+      "rights": {
+        "status": "candidate-only",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/evidence/p03-r01/assets.json"
+        ]
+      },
+      "release": {
+        "status": "local-catalog-candidate",
+        "route": "/candidate/tests/happiness-source"
+      },
+      "fixtures": [
+        "tests/ci/product-content.test.mjs",
+        "tests/ci/product-expansion.test.mjs",
+        "tests/ci/product-browser.mjs"
+      ]
+    },
+    {
+      "key": "catalog/ei-person",
+      "scope": "catalog",
+      "id": "ei-person",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "social-recovery",
+      "keys": {
+        "strategy": "stable-question-and-option",
+        "items": [
+          {
+            "id": "SR-01",
+            "optionIds": [
+              "SR-01-A",
+              "SR-01-B",
+              "SR-01-C",
+              "SR-01-D"
+            ]
+          },
+          {
+            "id": "SR-02",
+            "optionIds": [
+              "SR-02-A",
+              "SR-02-B",
+              "SR-02-C",
+              "SR-02-D"
+            ]
+          },
+          {
+            "id": "SR-03",
+            "optionIds": [
+              "SR-03-A",
+              "SR-03-B",
+              "SR-03-C",
+              "SR-03-D"
+            ]
+          },
+          {
+            "id": "SR-04",
+            "optionIds": [
+              "SR-04-A",
+              "SR-04-B",
+              "SR-04-C",
+              "SR-04-D"
+            ]
+          },
+          {
+            "id": "SR-05",
+            "optionIds": [
+              "SR-05-A",
+              "SR-05-B",
+              "SR-05-C",
+              "SR-05-D"
+            ]
+          },
+          {
+            "id": "SR-06",
+            "optionIds": [
+              "SR-06-A",
+              "SR-06-B",
+              "SR-06-C",
+              "SR-06-D"
+            ]
+          },
+          {
+            "id": "SR-07",
+            "optionIds": [
+              "SR-07-A",
+              "SR-07-B",
+              "SR-07-C",
+              "SR-07-D"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "content": "ei-person-p03-r01-content-v1",
+        "scoring": "ei-person-p03-r01-scoring-v1",
+        "report": "ei-person-p03-r01-report-v1"
+      },
+      "storage": {
+        "draft": "optional-local-24-hours",
+        "history": "explicit-local-summary"
+      },
+      "rights": {
+        "status": "candidate-only",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/evidence/p03-r01/assets.json"
+        ]
+      },
+      "release": {
+        "status": "local-catalog-candidate",
+        "route": "/candidate/tests/ei-person"
+      },
+      "fixtures": [
+        "tests/ci/product-content.test.mjs",
+        "tests/ci/product-expansion.test.mjs",
+        "tests/ci/product-browser.mjs"
+      ]
+    },
+    {
+      "key": "catalog/meeting-role",
+      "scope": "catalog",
+      "id": "meeting-role",
+      "type": "weighted",
+      "scoring": "weighted",
+      "report": "team-contribution",
+      "keys": {
+        "strategy": "stable-question-and-option",
+        "items": [
+          {
+            "id": "T-01",
+            "optionIds": [
+              "T-01-A",
+              "T-01-B",
+              "T-01-C",
+              "T-01-D",
+              "T-01-E"
+            ]
+          },
+          {
+            "id": "T-02",
+            "optionIds": [
+              "T-02-C",
+              "T-02-D",
+              "T-02-E",
+              "T-02-A",
+              "T-02-B"
+            ]
+          },
+          {
+            "id": "T-03",
+            "optionIds": [
+              "T-03-E",
+              "T-03-A",
+              "T-03-B",
+              "T-03-C",
+              "T-03-D"
+            ]
+          },
+          {
+            "id": "T-04",
+            "optionIds": [
+              "T-04-B",
+              "T-04-C",
+              "T-04-D",
+              "T-04-E",
+              "T-04-A"
+            ]
+          },
+          {
+            "id": "T-05",
+            "optionIds": [
+              "T-05-D",
+              "T-05-E",
+              "T-05-A",
+              "T-05-B",
+              "T-05-C"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "content": "meeting-role-p03-r01-content-v1",
+        "scoring": "meeting-role-p03-r01-scoring-v1",
+        "report": "meeting-role-p03-r01-report-v1"
+      },
+      "storage": {
+        "draft": "optional-local-24-hours",
+        "history": "explicit-local-summary"
+      },
+      "rights": {
+        "status": "candidate-only",
+        "evidence": [
+          "docs/CONTENT.md",
+          "docs/evidence/p03-r01/assets.json"
+        ]
+      },
+      "release": {
+        "status": "local-catalog-candidate",
+        "route": "/candidate/tests/meeting-role"
+      },
+      "fixtures": [
+        "tests/ci/product-content.test.mjs",
+        "tests/ci/product-expansion.test.mjs",
+        "tests/ci/product-browser.mjs"
+      ]
+    },
+    {
+      "key": "research/big-five",
+      "scope": "research",
+      "id": "big-five",
+      "type": "scale",
+      "scoring": "scale-1-5",
+      "report": "dimensions",
+      "keys": {
+        "strategy": "stable-question-and-option",
+        "items": [
+          {
+            "id": "BF50-01",
+            "optionIds": [
+              "BF50-01-1",
+              "BF50-01-2",
+              "BF50-01-3",
+              "BF50-01-4",
+              "BF50-01-5"
+            ]
+          },
+          {
+            "id": "BF50-02",
+            "optionIds": [
+              "BF50-02-1",
+              "BF50-02-2",
+              "BF50-02-3",
+              "BF50-02-4",
+              "BF50-02-5"
+            ]
+          },
+          {
+            "id": "BF50-03",
+            "optionIds": [
+              "BF50-03-1",
+              "BF50-03-2",
+              "BF50-03-3",
+              "BF50-03-4",
+              "BF50-03-5"
+            ]
+          },
+          {
+            "id": "BF50-04",
+            "optionIds": [
+              "BF50-04-1",
+              "BF50-04-2",
+              "BF50-04-3",
+              "BF50-04-4",
+              "BF50-04-5"
+            ]
+          },
+          {
+            "id": "BF50-05",
+            "optionIds": [
+              "BF50-05-1",
+              "BF50-05-2",
+              "BF50-05-3",
+              "BF50-05-4",
+              "BF50-05-5"
+            ]
+          },
+          {
+            "id": "BF50-06",
+            "optionIds": [
+              "BF50-06-1",
+              "BF50-06-2",
+              "BF50-06-3",
+              "BF50-06-4",
+              "BF50-06-5"
+            ]
+          },
+          {
+            "id": "BF50-07",
+            "optionIds": [
+              "BF50-07-1",
+              "BF50-07-2",
+              "BF50-07-3",
+              "BF50-07-4",
+              "BF50-07-5"
+            ]
+          },
+          {
+            "id": "BF50-08",
+            "optionIds": [
+              "BF50-08-1",
+              "BF50-08-2",
+              "BF50-08-3",
+              "BF50-08-4",
+              "BF50-08-5"
+            ]
+          },
+          {
+            "id": "BF50-09",
+            "optionIds": [
+              "BF50-09-1",
+              "BF50-09-2",
+              "BF50-09-3",
+              "BF50-09-4",
+              "BF50-09-5"
+            ]
+          },
+          {
+            "id": "BF50-10",
+            "optionIds": [
+              "BF50-10-1",
+              "BF50-10-2",
+              "BF50-10-3",
+              "BF50-10-4",
+              "BF50-10-5"
+            ]
+          },
+          {
+            "id": "BF50-11",
+            "optionIds": [
+              "BF50-11-1",
+              "BF50-11-2",
+              "BF50-11-3",
+              "BF50-11-4",
+              "BF50-11-5"
+            ]
+          },
+          {
+            "id": "BF50-12",
+            "optionIds": [
+              "BF50-12-1",
+              "BF50-12-2",
+              "BF50-12-3",
+              "BF50-12-4",
+              "BF50-12-5"
+            ]
+          },
+          {
+            "id": "BF50-13",
+            "optionIds": [
+              "BF50-13-1",
+              "BF50-13-2",
+              "BF50-13-3",
+              "BF50-13-4",
+              "BF50-13-5"
+            ]
+          },
+          {
+            "id": "BF50-14",
+            "optionIds": [
+              "BF50-14-1",
+              "BF50-14-2",
+              "BF50-14-3",
+              "BF50-14-4",
+              "BF50-14-5"
+            ]
+          },
+          {
+            "id": "BF50-15",
+            "optionIds": [
+              "BF50-15-1",
+              "BF50-15-2",
+              "BF50-15-3",
+              "BF50-15-4",
+              "BF50-15-5"
+            ]
+          },
+          {
+            "id": "BF50-16",
+            "optionIds": [
+              "BF50-16-1",
+              "BF50-16-2",
+              "BF50-16-3",
+              "BF50-16-4",
+              "BF50-16-5"
+            ]
+          },
+          {
+            "id": "BF50-17",
+            "optionIds": [
+              "BF50-17-1",
+              "BF50-17-2",
+              "BF50-17-3",
+              "BF50-17-4",
+              "BF50-17-5"
+            ]
+          },
+          {
+            "id": "BF50-18",
+            "optionIds": [
+              "BF50-18-1",
+              "BF50-18-2",
+              "BF50-18-3",
+              "BF50-18-4",
+              "BF50-18-5"
+            ]
+          },
+          {
+            "id": "BF50-19",
+            "optionIds": [
+              "BF50-19-1",
+              "BF50-19-2",
+              "BF50-19-3",
+              "BF50-19-4",
+              "BF50-19-5"
+            ]
+          },
+          {
+            "id": "BF50-20",
+            "optionIds": [
+              "BF50-20-1",
+              "BF50-20-2",
+              "BF50-20-3",
+              "BF50-20-4",
+              "BF50-20-5"
+            ]
+          },
+          {
+            "id": "BF50-21",
+            "optionIds": [
+              "BF50-21-1",
+              "BF50-21-2",
+              "BF50-21-3",
+              "BF50-21-4",
+              "BF50-21-5"
+            ]
+          },
+          {
+            "id": "BF50-22",
+            "optionIds": [
+              "BF50-22-1",
+              "BF50-22-2",
+              "BF50-22-3",
+              "BF50-22-4",
+              "BF50-22-5"
+            ]
+          },
+          {
+            "id": "BF50-23",
+            "optionIds": [
+              "BF50-23-1",
+              "BF50-23-2",
+              "BF50-23-3",
+              "BF50-23-4",
+              "BF50-23-5"
+            ]
+          },
+          {
+            "id": "BF50-24",
+            "optionIds": [
+              "BF50-24-1",
+              "BF50-24-2",
+              "BF50-24-3",
+              "BF50-24-4",
+              "BF50-24-5"
+            ]
+          },
+          {
+            "id": "BF50-25",
+            "optionIds": [
+              "BF50-25-1",
+              "BF50-25-2",
+              "BF50-25-3",
+              "BF50-25-4",
+              "BF50-25-5"
+            ]
+          },
+          {
+            "id": "BF50-26",
+            "optionIds": [
+              "BF50-26-1",
+              "BF50-26-2",
+              "BF50-26-3",
+              "BF50-26-4",
+              "BF50-26-5"
+            ]
+          },
+          {
+            "id": "BF50-27",
+            "optionIds": [
+              "BF50-27-1",
+              "BF50-27-2",
+              "BF50-27-3",
+              "BF50-27-4",
+              "BF50-27-5"
+            ]
+          },
+          {
+            "id": "BF50-28",
+            "optionIds": [
+              "BF50-28-1",
+              "BF50-28-2",
+              "BF50-28-3",
+              "BF50-28-4",
+              "BF50-28-5"
+            ]
+          },
+          {
+            "id": "BF50-29",
+            "optionIds": [
+              "BF50-29-1",
+              "BF50-29-2",
+              "BF50-29-3",
+              "BF50-29-4",
+              "BF50-29-5"
+            ]
+          },
+          {
+            "id": "BF50-30",
+            "optionIds": [
+              "BF50-30-1",
+              "BF50-30-2",
+              "BF50-30-3",
+              "BF50-30-4",
+              "BF50-30-5"
+            ]
+          },
+          {
+            "id": "BF50-31",
+            "optionIds": [
+              "BF50-31-1",
+              "BF50-31-2",
+              "BF50-31-3",
+              "BF50-31-4",
+              "BF50-31-5"
+            ]
+          },
+          {
+            "id": "BF50-32",
+            "optionIds": [
+              "BF50-32-1",
+              "BF50-32-2",
+              "BF50-32-3",
+              "BF50-32-4",
+              "BF50-32-5"
+            ]
+          },
+          {
+            "id": "BF50-33",
+            "optionIds": [
+              "BF50-33-1",
+              "BF50-33-2",
+              "BF50-33-3",
+              "BF50-33-4",
+              "BF50-33-5"
+            ]
+          },
+          {
+            "id": "BF50-34",
+            "optionIds": [
+              "BF50-34-1",
+              "BF50-34-2",
+              "BF50-34-3",
+              "BF50-34-4",
+              "BF50-34-5"
+            ]
+          },
+          {
+            "id": "BF50-35",
+            "optionIds": [
+              "BF50-35-1",
+              "BF50-35-2",
+              "BF50-35-3",
+              "BF50-35-4",
+              "BF50-35-5"
+            ]
+          },
+          {
+            "id": "BF50-36",
+            "optionIds": [
+              "BF50-36-1",
+              "BF50-36-2",
+              "BF50-36-3",
+              "BF50-36-4",
+              "BF50-36-5"
+            ]
+          },
+          {
+            "id": "BF50-37",
+            "optionIds": [
+              "BF50-37-1",
+              "BF50-37-2",
+              "BF50-37-3",
+              "BF50-37-4",
+              "BF50-37-5"
+            ]
+          },
+          {
+            "id": "BF50-38",
+            "optionIds": [
+              "BF50-38-1",
+              "BF50-38-2",
+              "BF50-38-3",
+              "BF50-38-4",
+              "BF50-38-5"
+            ]
+          },
+          {
+            "id": "BF50-39",
+            "optionIds": [
+              "BF50-39-1",
+              "BF50-39-2",
+              "BF50-39-3",
+              "BF50-39-4",
+              "BF50-39-5"
+            ]
+          },
+          {
+            "id": "BF50-40",
+            "optionIds": [
+              "BF50-40-1",
+              "BF50-40-2",
+              "BF50-40-3",
+              "BF50-40-4",
+              "BF50-40-5"
+            ]
+          },
+          {
+            "id": "BF50-41",
+            "optionIds": [
+              "BF50-41-1",
+              "BF50-41-2",
+              "BF50-41-3",
+              "BF50-41-4",
+              "BF50-41-5"
+            ]
+          },
+          {
+            "id": "BF50-42",
+            "optionIds": [
+              "BF50-42-1",
+              "BF50-42-2",
+              "BF50-42-3",
+              "BF50-42-4",
+              "BF50-42-5"
+            ]
+          },
+          {
+            "id": "BF50-43",
+            "optionIds": [
+              "BF50-43-1",
+              "BF50-43-2",
+              "BF50-43-3",
+              "BF50-43-4",
+              "BF50-43-5"
+            ]
+          },
+          {
+            "id": "BF50-44",
+            "optionIds": [
+              "BF50-44-1",
+              "BF50-44-2",
+              "BF50-44-3",
+              "BF50-44-4",
+              "BF50-44-5"
+            ]
+          },
+          {
+            "id": "BF50-45",
+            "optionIds": [
+              "BF50-45-1",
+              "BF50-45-2",
+              "BF50-45-3",
+              "BF50-45-4",
+              "BF50-45-5"
+            ]
+          },
+          {
+            "id": "BF50-46",
+            "optionIds": [
+              "BF50-46-1",
+              "BF50-46-2",
+              "BF50-46-3",
+              "BF50-46-4",
+              "BF50-46-5"
+            ]
+          },
+          {
+            "id": "BF50-47",
+            "optionIds": [
+              "BF50-47-1",
+              "BF50-47-2",
+              "BF50-47-3",
+              "BF50-47-4",
+              "BF50-47-5"
+            ]
+          },
+          {
+            "id": "BF50-48",
+            "optionIds": [
+              "BF50-48-1",
+              "BF50-48-2",
+              "BF50-48-3",
+              "BF50-48-4",
+              "BF50-48-5"
+            ]
+          },
+          {
+            "id": "BF50-49",
+            "optionIds": [
+              "BF50-49-1",
+              "BF50-49-2",
+              "BF50-49-3",
+              "BF50-49-4",
+              "BF50-49-5"
+            ]
+          },
+          {
+            "id": "BF50-50",
+            "optionIds": [
+              "BF50-50-1",
+              "BF50-50-2",
+              "BF50-50-3",
+              "BF50-50-4",
+              "BF50-50-5"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "content": "big-five-ipip50-zh-hans-research-v1",
+        "scoring": "ipip-bffm50-keyed-1-5-v1",
+        "report": "big-five-p03-r02-raw-report-v1"
+      },
+      "storage": {
+        "draft": "none",
+        "history": "none",
+        "session": "memory-only"
+      },
+      "rights": {
+        "status": "candidate-only",
+        "note": "IPIP English items are public domain. The Chinese adaptation and artwork evidence apply to the research candidate.",
+        "evidence": [
+          "docs/evidence/p03-r02/ipip50-items.json",
+          "docs/evidence/p03-r02/artwork.json"
+        ]
+      },
+      "release": {
+        "status": "opt-in-research",
+        "flag": "--research",
+        "route": "/candidate/research/big-five/",
+        "marker": "big-five-v1"
+      },
+      "fixtures": [
+        "tests/ci/product-scale.test.mjs",
+        "tests/ci/product-scale-browser.mjs"
+      ]
+    },
+    {
+      "key": "research/logic-challenge",
+      "scope": "research",
+      "id": "logic-challenge",
+      "type": "correctness",
+      "scoring": "correctness",
+      "report": "item-explanations",
+      "keys": {
+        "strategy": "stable-question-and-option",
+        "items": [
+          {
+            "id": "LGC-01",
+            "optionIds": [
+              "LGC-01-A",
+              "LGC-01-B",
+              "LGC-01-C",
+              "LGC-01-D"
+            ]
+          },
+          {
+            "id": "LGC-02",
+            "optionIds": [
+              "LGC-02-A",
+              "LGC-02-B",
+              "LGC-02-C",
+              "LGC-02-D"
+            ]
+          },
+          {
+            "id": "LGC-03",
+            "optionIds": [
+              "LGC-03-A",
+              "LGC-03-B",
+              "LGC-03-C",
+              "LGC-03-D"
+            ]
+          },
+          {
+            "id": "LGC-04",
+            "optionIds": [
+              "LGC-04-A",
+              "LGC-04-B",
+              "LGC-04-C",
+              "LGC-04-D"
+            ]
+          },
+          {
+            "id": "LGC-05",
+            "optionIds": [
+              "LGC-05-A",
+              "LGC-05-B",
+              "LGC-05-C",
+              "LGC-05-D"
+            ]
+          },
+          {
+            "id": "LGC-06",
+            "optionIds": [
+              "LGC-06-A",
+              "LGC-06-B",
+              "LGC-06-C",
+              "LGC-06-D"
+            ]
+          },
+          {
+            "id": "LGC-07",
+            "optionIds": [
+              "LGC-07-A",
+              "LGC-07-B",
+              "LGC-07-C",
+              "LGC-07-D"
+            ]
+          },
+          {
+            "id": "LGC-08",
+            "optionIds": [
+              "LGC-08-A",
+              "LGC-08-B",
+              "LGC-08-C",
+              "LGC-08-D"
+            ]
+          },
+          {
+            "id": "LGC-09",
+            "optionIds": [
+              "LGC-09-A",
+              "LGC-09-B",
+              "LGC-09-C",
+              "LGC-09-D"
+            ]
+          },
+          {
+            "id": "LGC-10",
+            "optionIds": [
+              "LGC-10-A",
+              "LGC-10-B",
+              "LGC-10-C",
+              "LGC-10-D"
+            ]
+          },
+          {
+            "id": "LGC-11",
+            "optionIds": [
+              "LGC-11-A",
+              "LGC-11-B",
+              "LGC-11-C",
+              "LGC-11-D"
+            ]
+          },
+          {
+            "id": "LGC-12",
+            "optionIds": [
+              "LGC-12-A",
+              "LGC-12-B",
+              "LGC-12-C",
+              "LGC-12-D"
+            ]
+          },
+          {
+            "id": "LGC-13",
+            "optionIds": [
+              "LGC-13-A",
+              "LGC-13-B",
+              "LGC-13-C",
+              "LGC-13-D"
+            ]
+          },
+          {
+            "id": "LGC-14",
+            "optionIds": [
+              "LGC-14-A",
+              "LGC-14-B",
+              "LGC-14-C",
+              "LGC-14-D"
+            ]
+          },
+          {
+            "id": "LGC-15",
+            "optionIds": [
+              "LGC-15-A",
+              "LGC-15-B",
+              "LGC-15-C",
+              "LGC-15-D"
+            ]
+          },
+          {
+            "id": "LGC-16",
+            "optionIds": [
+              "LGC-16-A",
+              "LGC-16-B",
+              "LGC-16-C",
+              "LGC-16-D"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "content": "logic-challenge-p03-r03-content-v1",
+        "scoring": "logic-challenge-p03-r03-scoring-v1",
+        "report": "logic-challenge-p03-r03-report-v1"
+      },
+      "storage": {
+        "draft": "none",
+        "history": "none",
+        "session": "memory-only"
+      },
+      "rights": {
+        "status": "candidate-only",
+        "note": "Original prompts and diagrams recorded for candidate review.",
+        "evidence": [
+          "docs/evidence/p03-r03/item-review.json"
+        ]
+      },
+      "release": {
+        "status": "opt-in-research",
+        "flag": "--logic",
+        "route": "/candidate/research/logic-challenge/",
+        "marker": "logic-challenge-v1"
+      },
+      "fixtures": [
+        "docs/evidence/p03-r03/independent-key.json",
+        "tests/ci/product-correctness.test.mjs",
+        "tests/ci/product-logic-browser.mjs"
+      ]
+    },
+    {
+      "key": "research/sequence-memory",
+      "scope": "research",
+      "id": "sequence-memory",
+      "type": "memory",
+      "scoring": "ordered-recall",
+      "report": "recall-summary",
+      "keys": {
+        "strategy": "ordered-round-and-token",
+        "tokenIds": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "rounds": [
+          {
+            "id": "SMR-01",
+            "positions": 3
+          },
+          {
+            "id": "SMR-02",
+            "positions": 3
+          },
+          {
+            "id": "SMR-03",
+            "positions": 4
+          },
+          {
+            "id": "SMR-04",
+            "positions": 5
+          },
+          {
+            "id": "SMR-05",
+            "positions": 5
+          }
+        ],
+        "repeatPolicy": "allow"
+      },
+      "versions": {
+        "content": "sequence-memory-p03-r04-content-v1",
+        "scoring": "sequence-memory-p03-r04-scoring-v1",
+        "report": "sequence-memory-p03-r04-report-v1"
+      },
+      "storage": {
+        "draft": "none",
+        "history": "none",
+        "session": "memory-only"
+      },
+      "rights": {
+        "status": "candidate-only",
+        "note": "Original frozen sequences and exercise copy. Formal release approval remains pending.",
+        "evidence": [
+          "docs/evidence/p03-r04/content.md"
+        ]
+      },
+      "release": {
+        "status": "opt-in-research",
+        "flag": "--memory",
+        "route": "/candidate/research/sequence-memory/",
+        "marker": "sequence-memory-v1"
+      },
+      "fixtures": [
+        "docs/evidence/p03-r04/independent-position-and-lifecycle.json",
+        "tests/ci/product-memory.test.mjs",
+        "tests/ci/product-memory-browser.mjs"
+      ]
+    },
+    {
+      "key": "research/career-interests",
+      "scope": "research",
+      "id": "career-interests",
+      "type": "scale",
+      "scoring": "scale-1-5",
+      "report": "dimensions",
+      "keys": {
+        "strategy": "stable-question-and-option",
+        "items": [
+          {
+            "id": "CI18-01",
+            "optionIds": [
+              "CI18-01-1",
+              "CI18-01-2",
+              "CI18-01-3",
+              "CI18-01-4",
+              "CI18-01-5"
+            ]
+          },
+          {
+            "id": "CI18-02",
+            "optionIds": [
+              "CI18-02-1",
+              "CI18-02-2",
+              "CI18-02-3",
+              "CI18-02-4",
+              "CI18-02-5"
+            ]
+          },
+          {
+            "id": "CI18-03",
+            "optionIds": [
+              "CI18-03-1",
+              "CI18-03-2",
+              "CI18-03-3",
+              "CI18-03-4",
+              "CI18-03-5"
+            ]
+          },
+          {
+            "id": "CI18-04",
+            "optionIds": [
+              "CI18-04-1",
+              "CI18-04-2",
+              "CI18-04-3",
+              "CI18-04-4",
+              "CI18-04-5"
+            ]
+          },
+          {
+            "id": "CI18-05",
+            "optionIds": [
+              "CI18-05-1",
+              "CI18-05-2",
+              "CI18-05-3",
+              "CI18-05-4",
+              "CI18-05-5"
+            ]
+          },
+          {
+            "id": "CI18-06",
+            "optionIds": [
+              "CI18-06-1",
+              "CI18-06-2",
+              "CI18-06-3",
+              "CI18-06-4",
+              "CI18-06-5"
+            ]
+          },
+          {
+            "id": "CI18-07",
+            "optionIds": [
+              "CI18-07-1",
+              "CI18-07-2",
+              "CI18-07-3",
+              "CI18-07-4",
+              "CI18-07-5"
+            ]
+          },
+          {
+            "id": "CI18-08",
+            "optionIds": [
+              "CI18-08-1",
+              "CI18-08-2",
+              "CI18-08-3",
+              "CI18-08-4",
+              "CI18-08-5"
+            ]
+          },
+          {
+            "id": "CI18-09",
+            "optionIds": [
+              "CI18-09-1",
+              "CI18-09-2",
+              "CI18-09-3",
+              "CI18-09-4",
+              "CI18-09-5"
+            ]
+          },
+          {
+            "id": "CI18-10",
+            "optionIds": [
+              "CI18-10-1",
+              "CI18-10-2",
+              "CI18-10-3",
+              "CI18-10-4",
+              "CI18-10-5"
+            ]
+          },
+          {
+            "id": "CI18-11",
+            "optionIds": [
+              "CI18-11-1",
+              "CI18-11-2",
+              "CI18-11-3",
+              "CI18-11-4",
+              "CI18-11-5"
+            ]
+          },
+          {
+            "id": "CI18-12",
+            "optionIds": [
+              "CI18-12-1",
+              "CI18-12-2",
+              "CI18-12-3",
+              "CI18-12-4",
+              "CI18-12-5"
+            ]
+          },
+          {
+            "id": "CI18-13",
+            "optionIds": [
+              "CI18-13-1",
+              "CI18-13-2",
+              "CI18-13-3",
+              "CI18-13-4",
+              "CI18-13-5"
+            ]
+          },
+          {
+            "id": "CI18-14",
+            "optionIds": [
+              "CI18-14-1",
+              "CI18-14-2",
+              "CI18-14-3",
+              "CI18-14-4",
+              "CI18-14-5"
+            ]
+          },
+          {
+            "id": "CI18-15",
+            "optionIds": [
+              "CI18-15-1",
+              "CI18-15-2",
+              "CI18-15-3",
+              "CI18-15-4",
+              "CI18-15-5"
+            ]
+          },
+          {
+            "id": "CI18-16",
+            "optionIds": [
+              "CI18-16-1",
+              "CI18-16-2",
+              "CI18-16-3",
+              "CI18-16-4",
+              "CI18-16-5"
+            ]
+          },
+          {
+            "id": "CI18-17",
+            "optionIds": [
+              "CI18-17-1",
+              "CI18-17-2",
+              "CI18-17-3",
+              "CI18-17-4",
+              "CI18-17-5"
+            ]
+          },
+          {
+            "id": "CI18-18",
+            "optionIds": [
+              "CI18-18-1",
+              "CI18-18-2",
+              "CI18-18-3",
+              "CI18-18-4",
+              "CI18-18-5"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "content": "career-interests-p03-r05-content-v1",
+        "scoring": "career-interests-p03-r05-scoring-v1",
+        "report": "career-interests-p03-r05-report-v1"
+      },
+      "storage": {
+        "draft": "none",
+        "history": "none",
+        "session": "memory-only"
+      },
+      "rights": {
+        "status": "candidate-only",
+        "note": "Original Chinese activity prompts use RIASEC as a framework. O*NET items, translations and occupation mappings were excluded.",
+        "evidence": [
+          "docs/evidence/p03-r05/content.md",
+          "docs/evidence/p03-r05/ONET-preflight.md"
+        ]
+      },
+      "release": {
+        "status": "opt-in-research",
+        "flag": "--career",
+        "route": "/candidate/research/career-interests/",
+        "marker": "career-interests-v1"
+      },
+      "fixtures": [
+        "docs/evidence/p03-r05/independent-language-verified.json",
+        "tests/ci/product-interest.test.mjs",
+        "tests/ci/product-interest-browser.mjs"
+      ]
+    },
+    {
+      "key": "research/pair-planning",
+      "scope": "research",
+      "id": "pair-planning",
+      "type": "pair-plan",
+      "scoring": "unscored",
+      "report": "shared-prompt",
+      "keys": {
+        "strategy": "separate-seat-questions",
+        "items": [
+          {
+            "id": "DPA-01",
+            "optionIds": [
+              "DPA-01-edges",
+              "DPA-01-fan",
+              "DPA-01-pattern",
+              "DPA-01-defer"
+            ]
+          },
+          {
+            "id": "DPA-02",
+            "optionIds": [
+              "DPA-02-shared",
+              "DPA-02-separate",
+              "DPA-02-turns",
+              "DPA-02-defer"
+            ]
+          },
+          {
+            "id": "DPA-03",
+            "optionIds": [
+              "DPA-03-inspect",
+              "DPA-03-switch",
+              "DPA-03-park",
+              "DPA-03-defer"
+            ]
+          },
+          {
+            "id": "DPA-04",
+            "optionIds": [
+              "DPA-04-keep",
+              "DPA-04-sort",
+              "DPA-04-pack",
+              "DPA-04-defer"
+            ]
+          }
+        ],
+        "promptIds": [
+          "pair-plan-neutral",
+          "shared-DPA-01-edges",
+          "shared-DPA-01-fan",
+          "shared-DPA-01-pattern",
+          "shared-DPA-02-shared",
+          "shared-DPA-02-separate",
+          "shared-DPA-02-turns",
+          "shared-DPA-03-inspect",
+          "shared-DPA-03-switch",
+          "shared-DPA-03-park",
+          "shared-DPA-04-keep",
+          "shared-DPA-04-sort",
+          "shared-DPA-04-pack"
+        ]
+      },
+      "versions": {
+        "content": "pair-plan-p03-r06-content-v1",
+        "selection": "pair-plan-p03-r06-selection-v1",
+        "report": "pair-plan-p03-r06-report-v1"
+      },
+      "storage": {
+        "draft": "none",
+        "history": "none",
+        "session": "memory-only"
+      },
+      "rights": {
+        "status": "candidate-only",
+        "note": "Original prompts and shared suggestions for the same-device candidate.",
+        "evidence": [
+          "docs/evidence/p03-r06/content.md"
+        ]
+      },
+      "release": {
+        "status": "opt-in-research",
+        "flag": "--pair-plan",
+        "route": "/candidate/research/pair-planning/",
+        "marker": "pair-planning-v1"
+      },
+      "fixtures": [
+        "docs/evidence/p03-r06/independent-pair-plan.json",
+        "tests/ci/product-pair-plan.test.mjs",
+        "tests/ci/product-pair-plan-browser.mjs"
+      ]
+    },
+    {
+      "key": "research/decision-checklist",
+      "scope": "research",
+      "id": "decision-checklist",
+      "type": "checklist",
+      "scoring": "unscored",
+      "report": "selected-checklist",
+      "keys": {
+        "strategy": "single-unscored-choice",
+        "optionIds": [
+          "DCU-01-time",
+          "DCU-02-materials",
+          "DCU-03-others",
+          "DCU-04-restore"
+        ]
+      },
+      "versions": {
+        "content": "decision-checklist-p03-r07-content-v1",
+        "interaction": "decision-checklist-p03-r07-interaction-v1",
+        "report": "decision-checklist-p03-r07-report-v1"
+      },
+      "storage": {
+        "draft": "none",
+        "history": "none",
+        "session": "memory-only"
+      },
+      "rights": {
+        "status": "candidate-only",
+        "note": "Original borrowing-table scenario, checks, stop conditions and static alternative. Release approval pending.",
+        "evidence": [
+          "docs/evidence/p03-r07/checklist/content.md"
+        ]
+      },
+      "release": {
+        "status": "opt-in-research",
+        "flag": "--decision-checklist",
+        "route": "/candidate/research/decision-checklist/",
+        "marker": "decision-checklist-v1"
+      },
+      "fixtures": [
+        "docs/evidence/p03-r07/checklist/decision-browser.jsonl",
+        "tests/ci/product-decision-checklist-browser.mjs"
+      ]
+    }
+  ]
+}

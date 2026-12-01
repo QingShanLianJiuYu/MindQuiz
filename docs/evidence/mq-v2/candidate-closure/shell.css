@@ -1,0 +1,15 @@
+*, ::before, ::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+#test-modal.hidden { display: none; }
+#test-modal.modal-enter, #test-modal.modal-leave { opacity: 0; }
+#test-modal.modal-active { opacity: 1; }
+.confirm-dialog { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; }
+.confirm-dialog .confirm-overlay { position: absolute; inset: 0; background: #1b293466; }
+.confirm-dialog .confirm-box { position: relative; width: min(90%, 360px); padding: 1.5rem; background: #fffdf7; box-shadow: 0 12px 42px #1b293433; }
+.confirm-box h3, .confirm-box p { margin-block-end: .8rem; }
+.confirm-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.confirm-actions button { min-height: 44px; padding: .45rem .75rem; border: 1px solid var(--mq-line); border-radius: var(--mq-radius); }
+.confirm-actions .btn-primary { color: var(--mq-surface); }
+.analyzing-overlay { padding: 2rem; }

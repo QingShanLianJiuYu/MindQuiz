@@ -1,0 +1,75 @@
+{
+  "scope": "scratch-only candidate static artifact and dependency closure",
+  "sourceCommit": "ce877f6a00beb8b58a00f0ea77cec4167589f6b3",
+  "controllerSha256": "6001f1efe70b236317df51090383f08b6b9d6bcd8fa958084f2f3d8aef313476",
+  "artifact": {
+    "files": 32,
+    "bytes": 1548053,
+    "jsModules": 10,
+    "directSharedModules": 9,
+    "textFilesScanned": 15,
+    "knownNoncandidateLegacyArtifactIdsExcluded": 25,
+    "deterministicRebuild": true,
+    "rejectedModifiedScratchControllerWithoutArtifact": true
+  },
+  "independentHttp": {
+    "total": 70,
+    "statusCounts": {
+      "200": 12,
+      "302": 2,
+      "404": 52,
+      "405": 4
+    }
+  },
+  "independentBrowser": {
+    "chromium": "156.0.8078.79",
+    "viewportsPx": [
+      "1280x800",
+      "390x844"
+    ],
+    "completePaths": 10,
+    "browserRequests": 252,
+    "errors": 0,
+    "apiCommerceOrExternalRequests": 0,
+    "candidateIds": [
+      "spirit-animal",
+      "communication-style",
+      "happiness-source",
+      "ei-person",
+      "meeting-role"
+    ]
+  },
+  "inheritedBrowser": {
+    "completedPasses": 62,
+    "checks": {
+      "runner isolation": 1,
+      "short-screen brand and favicon": 1,
+      "direct mobile intro waits for layout CSS": 1,
+      "core candidate path": 25,
+      "refresh, exit, resume, offline": 5,
+      "storage failure": 5,
+      "independent additional outcome": 11,
+      "default invitation privacy": 1,
+      "illustrated role report and PNG": 9,
+      "card privacy and export typography stress": 1,
+      "missing role portrait scope and PNG": 1,
+      "cover asset HTTP failure": 1
+    }
+  },
+  "scopeLimits": {
+    "productionFilesWritten": false,
+    "deployed": false,
+    "realDeviceVerified": false,
+    "paidPathsOpened": false,
+    "rightsEstablishedByArtifactCheck": false,
+    "stableSharedControllerImplementationIsFuture": true
+  },
+  "artifacts": [
+    "candidate-closure-spike.md",
+    "artifact-manifest.json",
+    "verified.json",
+    "inherited.ndjson",
+    "inherited-adaptation.diff",
+    "checks"
+  ]
+}

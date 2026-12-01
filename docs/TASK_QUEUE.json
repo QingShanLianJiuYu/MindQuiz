@@ -492,7 +492,7 @@
       "depends_on": [
         "MQD-006"
       ],
-      "status": "BLOCKED",
+      "status": "RUNNING",
       "acceptance": [
         "分别记录 WebKit、真实 Safari、实际手机和读屏结果",
         "每类证据注明环境、过程和缺陷"
@@ -506,10 +506,10 @@
         "docs/evidence/mq-v2/compatibility/availability.log",
         "docs/evidence/mq-v2/compatibility/dependency-inventory.jsonl"
       ],
-      "attempts": 1,
-      "blocker": "本机 Playwright WebKit 二进制及七个系统依赖缺失，未配置系统包工具。真机及完整读屏尚未接入。",
+      "attempts": 2,
+      "blocker": "真实 Safari、实体手机与完整读屏仍缺；WebKit 已在临时目录启动并进行代表流程取证。",
       "unblock_when": "具备合适包依赖或独立 WebKit 运行环境，再分别核实 Safari、手机及读屏。",
-      "next": "检查现有 WebKit 支持，按可用范围执行。"
+      "next": "完成隔离 WebKit 的真实键盘和触控模拟，明确不能替代的设备证据。"
     },
     {
       "id": "MQD-018",
@@ -791,7 +791,7 @@
       "depends_on": [
         "MQD-021"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "真实三种流程对照及短屏故障恢复一致",
         "每个独立入口只下载获准的模块",
@@ -801,15 +801,16 @@
         "js/main.js",
         "tests/ci/"
       ],
-      "tested_code": "a1243694e2ce73158da8a6643ee5f40f4dae8c3c",
+      "tested_code": "c5fdc5a3a1dad511e5e3fdef5180641b196d1435",
       "evidence": [
         "docs/evidence/p03-r08/bootstrap/README.md",
-        "docs/evidence/p03-r08/bootstrap/verified-comparison.json"
+        "docs/evidence/p03-r08/bootstrap/verified-comparison.json",
+        "docs/evidence/p03-r08/final/final-regression.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "两份隔离和工作树专用检查通过，随后收齐更新后的继承回归。"
+      "next": "冻结版 20 项全通过。正式发布、内容口径和设备验收仍按既有问题签收。"
     },
     {
       "id": "MQD-028",
@@ -820,7 +821,7 @@
       "depends_on": [
         "MQD-021"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "另一目录测试和同 slug 旧测试不能写入错误摘要",
         "量表报告不会触发保存或抛异常",
@@ -830,16 +831,17 @@
         "js/productStorage.js",
         "tests/ci/product-storage.test.mjs"
       ],
-      "tested_code": "4048b72d7e0749ec30b20108716ccf853e6deb7c",
+      "tested_code": "c5fdc5a3a1dad511e5e3fdef5180641b196d1435",
       "evidence": [
         "docs/evidence/p03-r08/storage/README.md",
         "docs/evidence/p03-r08/storage/before.tap",
-        "docs/evidence/p03-r08/storage/after.tap"
+        "docs/evidence/p03-r08/storage/after.tap",
+        "docs/evidence/p03-r08/final/final-regression.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "隔离正反回归完成，已接入 CI，等待正常保存、历史、其它研究和产品流程的冻结全量。"
+      "next": "冻结版 20 项全通过。正式发布、内容口径和设备验收仍按既有问题签收。"
     },
     {
       "id": "MQD-029",
@@ -850,7 +852,7 @@
       "depends_on": [
         "MQD-021"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "30 旧项、5 精品、6 研究共 41 个作用域键",
         "五同名 slug 区分、版本和输入策略不混用",
@@ -862,12 +864,13 @@
       ],
       "tested_code": "c5fdc5a3a1dad511e5e3fdef5180641b196d1435",
       "evidence": [
-        "docs/evidence/p03-r08/content-contracts/README.md"
+        "docs/evidence/p03-r08/content-contracts/README.md",
+        "docs/evidence/p03-r08/final/final-regression.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "精确冻结已生成 41 条；待最后继承进程退出，保存统一回归。"
+      "next": "冻结版 20 项全通过。正式发布、内容口径和设备验收仍按既有问题签收。"
     },
     {
       "id": "MQD-030",
@@ -909,7 +912,7 @@
         "MQD-021",
         "MQD-030"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "43 条候选 HTML 及其浏览器后置 DOM 不含旧标签",
         "所有已核资源及普通首页字节相同",
@@ -920,12 +923,13 @@
       ],
       "tested_code": "c5fdc5a3a1dad511e5e3fdef5180641b196d1435",
       "evidence": [
-        "docs/evidence/p03-r07/metadata/README.md"
+        "docs/evidence/p03-r07/metadata/README.md",
+        "docs/evidence/p03-r08/final/final-regression.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "定向通过，更新后完整继承回归在跑。"
+      "next": "冻结版 20 项全通过。正式发布、内容口径和设备验收仍按既有问题签收。"
     },
     {
       "id": "MQD-032",
@@ -936,7 +940,7 @@
       "depends_on": [
         "MQD-001"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "实际浏览器重现旧超出最终值",
         "55 个合法目标确定帧单调且不越界",
@@ -948,12 +952,13 @@
       ],
       "tested_code": "c5fdc5a3a1dad511e5e3fdef5180641b196d1435",
       "evidence": [
-        "docs/evidence/p03-r07/animation/README.md"
+        "docs/evidence/p03-r07/animation/README.md",
+        "docs/evidence/p03-r08/final/final-regression.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "定向通过，继承回归中；真实意义和稀有度口径继续另审。"
+      "next": "冻结版 20 项全通过。正式发布、内容口径和设备验收仍按既有问题签收。"
     },
     {
       "id": "MQD-033",
@@ -964,7 +969,7 @@
       "depends_on": [
         "MQD-030"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "独立环回入口保留五项稳定键的实际体验",
         "静态响应和浏览器网络均排除旧题库及管理充值",
@@ -974,14 +979,16 @@
         "scripts/stage-public-site.mjs",
         "docs/ROADMAP.md"
       ],
-      "tested_code": null,
+      "tested_code": "ce877f6a00beb8b58a00f0ea77cec4167589f6b3",
       "evidence": [
-        "docs/evidence/mq-v2/staged-legacy-audit/README.md"
+        "docs/evidence/mq-v2/candidate-closure/README.md",
+        "docs/evidence/mq-v2/candidate-closure/spike-summary.json",
+        "docs/evidence/mq-v2/candidate-architecture/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "隔离快照验证最小技术切口，收齐研发证据再决定是否接入；正式放行仍待审批。"
+      "next": "原型及 70 个 HTTP、10 次独立、62 条适配继承浏览器通过。正式结构从共享模块做最小抽取。"
     },
     {
       "id": "MQD-034",
@@ -992,7 +999,7 @@
       "depends_on": [
         "MQD-021"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "同一场景的静态与交互有明确可比内容",
         "实际键盘、窄屏验证，完全会话内",
@@ -1002,12 +1009,102 @@
         "docs/CONTENT.md",
         "docs/ROADMAP.md"
       ],
-      "tested_code": null,
-      "evidence": [],
+      "tested_code": "c5fdc5a3a1dad511e5e3fdef5180641b196d1435",
+      "evidence": [
+        "docs/evidence/p03-r09/discovery/README.md",
+        "docs/evidence/p03-r09/discovery/browser.jsonl",
+        "docs/evidence/p03-r09/discovery/actual-existing.jsonl"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "同文静态对照与小型互动正在临时目录试做；尚未扩大候选目录。"
+      "next": "保留静态研究原型和互动对照。真实创作价值比较需参与者，当前不扩大默认目录。"
+    },
+    {
+      "id": "MQD-035",
+      "stage": "P03-R07",
+      "title": "核对30项旧测试的实际选项位置和复用权重",
+      "user_value": "按真实权重和浏览器呈现决定下一步审核优先级",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-025"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "199 条原 HTML 题行与 802 个权重验证",
+        "按 121 固定位置答卷和独立统计复算",
+        "全 30 ID 补充已知限制和具体处置"
+      ],
+      "files": [
+        "docs/CONTENT.md",
+        "docs/ISSUES.md"
+      ],
+      "tested_code": "c5fdc5a3a1dad511e5e3fdef5180641b196d1435",
+      "evidence": [
+        "docs/evidence/p03-r07/position-audit/README.md",
+        "docs/evidence/p03-r07/position-audit/position-audit.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "按来源、用途、权重和报告单独审核，四套重复权重的旧测试留在历史兼容范围。"
+    },
+    {
+      "id": "MQD-036",
+      "stage": "P04-R06",
+      "title": "保持折叠的量表来源说明在模态焦点顺序内",
+      "user_value": "键盘用户不必离开开放的对话框找回操作焦点",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-027"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "冻结旧版实测泄漏",
+        "两量表、两视口验证正反循环、出处链接与退出",
+        "独立的完整继承及 WebKit 能力确认"
+      ],
+      "files": [
+        "js/main.js",
+        "tests/ci/product-research-focus-browser.mjs"
+      ],
+      "tested_code": "fc8a0c77bcac479fbb460986348a371664ec676a",
+      "evidence": [
+        "docs/evidence/mq-v2/research-focus/README.md",
+        "docs/evidence/mq-v2/research-focus/exact-focus.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "冻结 4 条焦点已经退出 0，等待全量与 WebKit 独立结果。"
+    },
+    {
+      "id": "MQD-037",
+      "stage": "P05",
+      "title": "抽取一处既有候选与旧版共用的控制器职责",
+      "user_value": "为独立制品复用真实生命周期，不维护复制的引擎",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-033"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "旧版与候选真实既有调用共用一处职责",
+        "范围受控、可单独回滚、沿用原 30 项及候选验证",
+        "旧版暂存如需增加公共文件，逐项核实"
+      ],
+      "files": [
+        "js/main.js",
+        "scripts/stage-public-site.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/evidence/mq-v2/candidate-architecture/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "在隔离副本先移植最小模态职责，保持账务、账号、研究门控和存储生效范围。"
     }
   ]
 }

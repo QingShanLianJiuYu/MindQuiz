@@ -1,6 +1,6 @@
 # MindQuiz 持续研发状态
 
-更新于 2026-12-02（上海时区）。当前为 P03-R08 内容与引擎合同精确回归，存量专项并行。
+更新于 2026-12-02（上海时区）。P03-R08 已通过。当前并行核对 P04-R06 焦点及 WebKit，并验证 P05 独立制品的可维护入口。
 
 ## 当前检查点
 
@@ -11,14 +11,15 @@
 - `1f4a111` 数字顺序练习五视口及继承回归通过。用 `--memory` 访问 `/candidate/research/sequence-memory/`。 [阶段证据](evidence/p03-r04/README.md)
 - `3486afe` 职业活动兴趣六项浏览器及继承全量通过。用 `--career` 访问 `/candidate/research/career-interests/`。 [全量](evidence/p03-r05/final-regression.json)
 - `e30423e` 同机双人计划五视口、独立同点触控及全量 17 个进程退出 0。用 `--pair-plan` 访问 `/candidate/research/pair-planning/`。 [阶段证据](evidence/p03-r06/README.md) · [全量](evidence/p03-r06/final-regression.json)
-- 最近完整受测功能 `5562516`。决策前一问五视口及 18 个继承进程全部通过。用 `--decision-checklist` 访问 `/candidate/research/decision-checklist/`。 [定向证据](evidence/p03-r07/checklist/README.md) · [全量](evidence/p03-r07/checklist/final-regression.json)
-- 新冻结 `c5fdc5a` 包含摘要身份及版本保护、三个独立入口共用启动、离线合同和两个存量显示修订。各定向检查已通过，20 个完整进程运行中。 [保存](evidence/p03-r08/storage/README.md) · [启动](evidence/p03-r08/bootstrap/README.md) · [内容合同](evidence/p03-r08/content-contracts/README.md)
+- `5562516` 决策前一问五视口及 18 个继承进程全部通过。用 `--decision-checklist` 访问 `/candidate/research/decision-checklist/`。 [定向证据](evidence/p03-r07/checklist/README.md) · [全量](evidence/p03-r07/checklist/final-regression.json)
+- 最近完整受测功能 `c5fdc5a`。摘要身份及版本、三个独立入口共用启动、离线合同和两个存量显示修订通过全部 20 个进程。 [内容合同](evidence/p03-r08/content-contracts/README.md) · [全量](evidence/p03-r08/final/final-regression.json)
+- 新冻结 `fc8a0c7` 已通过四个折叠来源说明的实际焦点流程，正在运行 21 个进程。独立 WebKit 在临时运行环境已启动，路径复测中。 [键盘回归](evidence/mq-v2/research-focus/README.md)
 
 ## 风险、审批和下一项
 
 MQ-001 至 MQ-005 均开放。技术工作集中在准确候选版本回归、隔离保护、内容和报告口径；正式部署及资产处置、内容权利及测评、支付与权益、数据处理政策各按批准范围签收。PR 创建沿用既有拦截，当前云环境只配置 SSH 门户。 [问题台账](ISSUES.md) · [候选门槛](ROADMAP.md)
 
-已对人生电影、压力应对、旧报告动画和第三方内容交付独立取证。默认静态 17 文件仍下载完整旧库，发行版需要物理制品范围和逐项权利签收。决策候选的相对价值还需实际观察。进行中的依赖及每项状态以队列为准。 [队列](TASK_QUEUE.json) · [实际发布制品证据](evidence/mq-v2/staged-legacy-audit/README.md) · [恢复](HANDOFF.md)
+已核实旧 30 项的选项位置和重复权重。默认静态 17 文件仍下载完整旧库。独立的 32 文件精品制品在环回完成封闭验证，下一步移出一处共享控制器职责，避免维护两份运行实现。P03-R09 已保留静态写作研究和互动对照，真实增量价值待观察。进行中的依赖以队列为准。 [存量复核](evidence/p03-r07/position-audit/README.md) · [制品](evidence/mq-v2/candidate-closure/README.md) · [写作原型](evidence/p03-r09/discovery/README.md) · [队列](TASK_QUEUE.json) · [恢复](HANDOFF.md)
 
 ## 命令
 

@@ -508,3 +508,13 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 `5562516` 于上海时间 01:49:19 完成 18 个冻结进程，全部退出 0。207 单元、4 发布文件、22 API、30 游客、11 可靠性、63 产品（38 次实际 PNG）、55 目录、四套研究各 7、职业和决策各 6，运行了实际隔离账号和合成管理员。决策五视口及四分支、旧路径和另行 503 故障回退通过。 [分支与对照](evidence/p03-r07/checklist/README.md) · [全量](evidence/p03-r07/checklist/final-regression.json) · [原始退出](evidence/p03-r07/checklist/final-exits.jsonl) · [结构化评审](P03-R07.review.json)
 
 一字修正 `ce877f6` 由相同题库及引擎全枚举 16,384 组并对照旧访客、旧历史和实际下载。后续冻结 `c5fdc5a` 增加了候选元信息过滤及旧圆环动画上限，各自有定向前后证据。实际发布范围仍需签收。 [错字证据](evidence/p03-r07/life-copy/README.md) · [元信息](evidence/p03-r07/metadata/README.md) · [圆环](evidence/p03-r07/animation/README.md)
+
+## P03-R08 内容合同与继承回归
+
+`c5fdc5a` 于上海时间 02:03:18 完成 20 个冻结进程，全部退出 0。217 单元、4 发布文件、22 API、30 游客、11 可靠性、63 产品（38 次实际 PNG）、55 目录、六项研究、5 条启动复原、分离的实际账号和合成管理员，以及离线登记 41 条。摘要保护在既有正常浏览器保存流程通过。 [全量](evidence/p03-r08/final/final-regression.json) · [退出码](evidence/p03-r08/final/final-exits.jsonl) · [登记实产](evidence/p03-r08/final/content-registry.json) · [结构化评审](P03-R08.review.json)
+
+## P04-R06 量表焦点与 P05 制品实验
+
+独立键盘审查复现关闭来源详情后的焦点泄漏。`fc8a0c7` 精确浏览器修复已验证四条实际流程，强制色和 CSS 缩放口径单独记录。该提交的继承全量和 WebKit 代表性取证进行中。 [焦点](evidence/mq-v2/research-focus/README.md) · [冻结四条](evidence/mq-v2/research-focus/exact-focus.jsonl)
+
+独立的 32 文件制品在环回通过 70 条 HTTP、10 次五项实际流程、62 条适配继承回归。旧数据、管理、支付和研究资源都在该制品范围外。源代码形状锁定的投影用于验证可行性，迁移会逐步移出共用职责。现有默认制品及生产边界另行验收。 [实验和复现](evidence/mq-v2/candidate-closure/README.md) · [导入边界](evidence/mq-v2/candidate-architecture/README.md)

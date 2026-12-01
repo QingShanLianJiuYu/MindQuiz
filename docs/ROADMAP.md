@@ -141,3 +141,9 @@ V1.0 用稳定 testId 保留链接和权限关联。缺少原始答案或旧版�
 下一次多维扩展以能解释用途与合法题键的具体量表为前提。继续独立处理原有候选的授权、支付、正式部署和设备验收。 [发布问题](ISSUES.md)
 
 候选集成路径为从 `codex/p03-r01-content-expansion` 审查本轮增量。提交 PR 获准后以届时有效的五项候选为基础，复核 PR #2、#3 安全与订单祖先及 CI。产品主线正式放行由负责人另行签收 MQ-001 至 MQ-005。合并工程能力依然使用默认关闭的研究入口。正式中文量表是否进入目录需根据复核和试测另行决定。 [本轮分支比较](https://github.com/QingShanLianJiuYu/MindQuiz/compare/codex/p03-r01-content-expansion...codex/p03-r02-ipip-scale)
+
+## P05 独立精品制品与 P03-R09 研究选题
+
+默认旧包仍交付完整旧题。首发审批需逐项确认真实文件与来源。独立精品静态制品已在环回验证五项流程、明确文件范围及旧业务的不可达；先以小步公共控制器抽取形成长期入口，继续用旧 30 项、现有研究和权限回归保护继承。正式域名、旧网址访问、本机记录、资产权利及上线由既有门槛签收。 [原包取证](evidence/mq-v2/staged-legacy-audit/README.md) · [制品实验](evidence/mq-v2/candidate-closure/README.md) · [迁移边界](evidence/mq-v2/candidate-architecture/README.md)
+
+写作练习保留为后续研究候选。同一原创故事用静态展示和单次视角切换比较，当前保留静态为低维护基线。真实参与者比较需要验证能否写出两个不同视角并区分事件线索。正式目录范围到相应评审时再决策。 [验证记录](evidence/p03-r09/discovery/README.md)

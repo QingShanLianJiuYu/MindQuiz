@@ -1,0 +1,32 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "P03-R09-2026-12-02",
+  "project": "MindQuiz",
+  "title": "双视角写作练习的最小研究候选",
+  "reviewed_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "status": "isolated_prototype_verified",
+  "source": {
+    "branch": "codex/mindquiz-development",
+    "comparison_baseline": "c5fdc5a3a1dad511e5e3fdef5180641b196d1435",
+    "prototype_source": "docs/evidence/p03-r09/discovery"
+  },
+  "conditions": ["同一原创虚构事件的两段静态提示", "相同提示的一次视角切换"],
+  "verified": {
+    "existing_entries_opened": 11,
+    "viewports": ["1440x900", "390x844", "320x600"],
+    "keyboard_and_touch": true,
+    "no_javascript_fallback": true,
+    "user_data_persisted": false,
+    "participant_trial_completed": false
+  },
+  "decision": "保留静态版与同文互动对照。极窄屏滚动差异只能解释布局，当前维持既有候选和默认目录。",
+  "open": ["独立受试者的理解和产出", "决定是否需要交互", "正式内容及发布审批"],
+  "evidence": [
+    "docs/evidence/p03-r09/discovery/README.md",
+    "docs/evidence/p03-r09/discovery/actual-existing.jsonl",
+    "docs/evidence/p03-r09/discovery/browser.jsonl"
+  ],
+  "console": {"state": "repository_record_only", "synchronized": false}
+}

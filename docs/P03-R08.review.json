@@ -1,0 +1,148 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "P03-R08-2026-12-02",
+  "project": "MindQuiz",
+  "title": "内容合同和引擎边界收敛",
+  "reviewed_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "status": "engineering_candidate_verified",
+  "source": {
+    "branch": "codex/mindquiz-development",
+    "baseline_functional": "55625169d5ee5f495881560b7eb6c5ef2986f016",
+    "tested_functional": "c5fdc5a3a1dad511e5e3fdef5180641b196d1435",
+    "subsequent_focus": "fc8a0c77bcac479fbb460986348a371664ec676a"
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "priority": "P1",
+      "problem": "五项精品有同名旧 slug，保存器接受错测试和旧版本，量表报告可令其抛异常。",
+      "change": "保存前验证实际测试 ID、当前版本和报告形态，历史仍可读。",
+      "evidence": [
+        "docs/evidence/p03-r08/storage/README.md"
+      ]
+    },
+    {
+      "id": "F02",
+      "priority": "P2",
+      "problem": "三种独立控制器重复实现同一挂载与恢复，内容登记缺作用域。",
+      "change": "提取最小共用挂载，离线生成 41 条正式状态可审计的研发内容合同。",
+      "evidence": [
+        "docs/evidence/p03-r08/bootstrap/README.md",
+        "docs/evidence/p03-r08/final/content-registry.json"
+      ]
+    },
+    {
+      "id": "F03",
+      "priority": "P0",
+      "problem": "五项的界面范围和旧题库交付范围不一致。",
+      "change": "独立静态制品验证 32 文件封闭导入及原服务边界，下一小步切分控制器。",
+      "evidence": [
+        "docs/evidence/mq-v2/candidate-closure/README.md",
+        "docs/evidence/mq-v2/candidate-architecture/README.md"
+      ]
+    }
+  ],
+  "tests": {
+    "exact_processes": 20,
+    "all_exit_zero": true,
+    "counts": {
+      "units": {
+        "tests": 217,
+        "pass": 217,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "backend": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "guest": {
+        "paths": 30,
+        "unique_ids": 30,
+        "desktop": 15,
+        "mobile": 15
+      },
+      "reliability": {
+        "rows": 11,
+        "pass": 11
+      },
+      "product": {
+        "rows": 63,
+        "pass": 63,
+        "actual_png_downloads": 38
+      },
+      "catalog": {
+        "rows": 55,
+        "pass": 55
+      },
+      "scale-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "logic-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "memory-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "interest-browser": {
+        "rows": 6,
+        "pass": 6
+      },
+      "pair-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "decision-browser": {
+        "rows": 6,
+        "pass": 6
+      },
+      "bootstrap-browser": {
+        "rows": 5,
+        "pass": 5
+      },
+      "public-files": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "content-registry": {
+        "entries": 41,
+        "legacy": 30,
+        "catalog": 5,
+        "research": 6
+      },
+      "account": {
+        "pass": 1
+      },
+      "admin": {
+        "pass": 1
+      }
+    },
+    "evidence": [
+      "docs/evidence/p03-r08/final/final-regression.json",
+      "docs/evidence/p03-r08/final/final-exits.jsonl",
+      "docs/evidence/p03-r08/final/verified-manifest.json"
+    ]
+  },
+  "open": [
+    "独立制品为本地实验，需可维护控制器及正式分发签收",
+    "MQ-001 至 MQ-005 继续开放",
+    "实体设备、实际 Safari 和完整读屏",
+    "真实用户理解及价值研究"
+  ],
+  "console": {
+    "state": "repository_record_only",
+    "synchronized": false
+  }
+}

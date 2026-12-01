@@ -1,0 +1,52 @@
+.mq-product .writing-sheet {
+  --writing-rust: #8d3b31;
+  --writing-moss: #405955;
+  --writing-paper: #fffcf5;
+  width: min(48rem, calc(100% - 2 * var(--mq-gutter)));
+  padding-block: clamp(22px, 4vw, 56px);
+  margin-inline: auto;
+}
+.writing-sheet h1, .writing-sheet h2, .writing-sheet h3 {
+  font-family: var(--mq-serif);
+  font-weight: 700;
+  color: var(--mq-ink);
+  margin: 0;
+}
+.writing-sheet h1 { font-size: clamp(2.05rem, 7vw, 3.65rem); line-height: 1.2; }
+.writing-sheet h2 { font-size: 1.17rem; }
+.writing-sheet h3 { font-size: 1.28rem; color: var(--perspective-ink); }
+.writing-sheet [data-common-scene] { max-width: 36rem; margin-block: 13px 23px; }
+.writing-controls { display: flex; flex-wrap: wrap; gap: 7px; margin-block: 9px 13px; }
+.writing-controls .mq-button { min-height: 44px; padding: 7px 12px; }
+.writing-controls .mq-button[aria-pressed="true"] { background: var(--mq-ink); border-color: var(--mq-ink); color: var(--mq-surface); }
+.writing-controls .mq-button:focus-visible { outline: 3px solid var(--writing-rust); outline-offset: 2px; }
+.writing-perspectives { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 8px; background: var(--mq-line); border: 1px solid var(--mq-line); }
+.writing-sheet[data-enhanced] .writing-perspectives { grid-template-columns: 1fr; }
+.writing-perspectives article {
+  --perspective-ink: var(--writing-rust);
+  background: var(--writing-paper);
+  border-block-start: 3px solid var(--perspective-ink);
+  padding: clamp(12px, 3vw, 24px);
+  min-width: 0;
+}
+.writing-perspectives article[data-perspective="attendant"] { --perspective-ink: var(--writing-moss); }
+.writing-perspectives dl { display: grid; gap: 2px; margin: 10px 0 13px; }
+.writing-perspectives dl > div { display: grid; grid-template-columns: 3.25em 1fr; }
+.writing-perspectives dt { font-weight: 650; }
+.writing-perspectives dd { margin: 0; color: var(--mq-muted); }
+.writing-lead { border-block-start: 1px solid var(--mq-line); margin: 0; padding-top: 9px; }
+.writing-lead span { display: block; color: var(--perspective-ink); font-size: .85rem; font-weight: 700; }
+.writing-lead q { quotes: "「" "」"; font-family: var(--mq-serif); font-size: 1.06rem; }
+.writing-task { max-width: 36rem; margin-block: 0 19px; }
+.writing-task p { margin: 5px 0 0; color: var(--mq-muted); }
+.writing-sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+
+@media (max-width: 575px) {
+  .writing-perspectives { grid-template-columns: 1fr; }
+}
+@media (max-width: 355px) {
+  .mq-product .writing-sheet { width: calc(100% - 2 * 17px); padding-block: 17px; }
+  .writing-sheet h1 { font-size: 1.88rem; }
+  .writing-sheet [data-common-scene] { margin-block-end: 15px; }
+  .writing-task { margin-bottom: 14px; }
+}
