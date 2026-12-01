@@ -605,7 +605,7 @@
         "MQD-010",
         "MQD-023"
       ],
-      "status": "BLOCKED",
+      "status": "RUNNING",
       "acceptance": [
         "实际小流程产生一个现实核对动作和停止条件",
         "与静态清单比较是否需要交互",
@@ -619,10 +619,10 @@
       "evidence": [
         "docs/evidence/p03-r07/decision-audit/README.md"
       ],
-      "attempts": 0,
-      "blocker": "按连续产品阶段排在 R06 之后，原存量审计已完成。",
-      "unblock_when": "双人活动准备工程门完成，且新决策候选保持低风险场景。",
-      "next": "制作一个独立低风险任务，验证正确性与旧路径兼容。"
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "接入低风险一步检查及静态对照，保留两个旧 ID 和全部历史。"
     },
     {
       "id": "MQD-022",
@@ -664,7 +664,7 @@
         "MQD-009",
         "MQD-024"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "两次主动同意、分别作答、暂存清除与二次确认",
         "没有双方确认时隐藏共享提示",
@@ -679,12 +679,14 @@
       "tested_code": "e30423eb4fb01301fb0715b9926c9e2c93344109",
       "evidence": [
         "docs/evidence/p03-r06/pair-plan-browser.jsonl",
-        "docs/evidence/p03-r06/independent-review.json"
+        "docs/evidence/p03-r06/independent-review.json",
+        "docs/evidence/p03-r06/final-regression.json",
+        "docs/evidence/p03-r06/final-exits.jsonl"
       ],
       "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "冻结版五视口和隐私通过，核收继承全量后转入决策核对候选。"
+      "next": "已开始存量决策方向的一步核对对照。"
     },
     {
       "id": "MQD-024",

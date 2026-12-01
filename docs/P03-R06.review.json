@@ -6,7 +6,7 @@
   "title": "同设备双人活动安排",
   "reviewed_on": "2026-12-02",
   "timezone": "Asia/Shanghai",
-  "status": "inherited_regression_running",
+  "status": "engineering_candidate_verified",
   "source": {
     "branch": "codex/mindquiz-development",
     "baseline_functional": "3486afec94d31be516e6a651b311bee30ff85b41",
@@ -72,10 +72,81 @@
       "docs/evidence/p03-r06/pair-plan-browser.jsonl",
       "docs/evidence/p03-r06/independent-review.json",
       "docs/evidence/p03-r06/README.md"
-    ]
+    ],
+    "initial_archive": "docs/evidence/p03-r06/initial-regression.json",
+    "initial_archive_note": "原标准套件无非零退出，独立真实事件复现新问题后按验收范围淘汰。",
+    "final_test_counts": {
+      "units": {
+        "tests": 207,
+        "pass": 207,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "backend": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "guest": {
+        "paths": 30,
+        "unique_ids": 30,
+        "desktop": 15,
+        "mobile": 15
+      },
+      "reliability": {
+        "rows": 11,
+        "pass": 11
+      },
+      "product": {
+        "rows": 63,
+        "pass": 63,
+        "actual_png_downloads": 38
+      },
+      "catalog": {
+        "rows": 55,
+        "pass": 55
+      },
+      "scale-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "logic-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "memory-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "interest-browser": {
+        "rows": 6,
+        "pass": 6
+      },
+      "pair-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "public-files": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "account": {
+        "pass": 1
+      },
+      "admin": {
+        "pass": 1
+      }
+    },
+    "final_exact": "docs/evidence/p03-r06/final-regression.json",
+    "final_exits": "docs/evidence/p03-r06/final-exits.jsonl"
   },
   "pending": [
-    "完整继承回归",
     "两位真实参与者、真实设备、Safari、完整读屏",
     "正式多用户和隐私签收"
   ],
@@ -87,7 +158,7 @@
     "MQ-005"
   ],
   "formal_approval": false,
-  "next": "MQD-021 低风险决策前一问",
+  "next": "MQD-021 决策前一问已接入研发。",
   "console_sync": {
     "submitted": false,
     "status": "stored_in_repository",
