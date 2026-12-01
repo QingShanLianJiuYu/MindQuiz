@@ -479,7 +479,9 @@ SQLite 演练用两个真实迁移、合成账本和带 WAL 的临时数据库�
 
 冻结实现 `a0d07ca` 完成五种视口的全部 16 题。独立内容按无键题库与原图数据推导，再核查运行题库。正误新增单测 12/12，含 64 个题项／选项映射、未完成、跨题、重放、全对、全错、分类汇总与舍入。浏览器逐题查真实选择与解析，物理键盘和模拟触控覆盖改答、缺答、连点、退出、返回及资源异常。 [原始题键](evidence/p03-r03/independent-key.json) · [截图与失败记录](evidence/p03-r03/README.md)
 
-初版资源 503 的选择器能够找到提示，但是短屏初始位置不在视口内。`a0f7579` 给专用恢复页、可见焦点、刷新和返回目录。两种手机尺寸独立实跑，320×600 标题从 y≈48 开始，两个操作均在首屏。冻结版本 7 项新增浏览器全绿，完整继承回归仍在执行。 [独立前后对照](evidence/p03-r03/bootstrap-before-after.json) · [冻结的候选浏览器](evidence/p03-r03/logic-browser.jsonl)
+初版资源 503 的选择器能够找到提示，但是短屏初始位置不在视口内。`a0f7579` 给专用恢复页、可见焦点、刷新和返回目录。两种手机尺寸独立实跑，320×600 标题从 y≈48 开始，两个操作均在首屏。 [独立前后对照](evidence/p03-r03/bootstrap-before-after.json) · [冻结的候选浏览器](evidence/p03-r03/logic-browser.jsonl)
+
+最终 `a0f7579` 的 14 个独立回归进程于 2026-12-02 上海时间 00:40:50 全部完成并退出 0。167 单元、4 发布文件、22 API、30 游客、11 可靠性、63 产品、55 目录及两个研究入口各 7 项浏览器。实际本机账号和合成管理员通过。五项产品保留 12 种动物结果和 38 次真实 PNG 下载。初版的全量结果独立留存。 [初版精确回归](evidence/p03-r03/initial-regression.json) · [终版精确回归](evidence/p03-r03/final-regression.json) · [原始退出码](evidence/p03-r03/final-exits.jsonl) · [评审](P03-R03.review.json)
 
 当前 Playwright WebKit 未安装，依赖检查见七个未满足的系统包。Safari、实体手机及完整读屏按独立环境验收。 [WebKit 环境](evidence/mq-v2/compatibility/dependency-inventory.jsonl)
 

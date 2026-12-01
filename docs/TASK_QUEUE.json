@@ -171,7 +171,7 @@
         "MQD-005",
         "MQD-020"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "五个视口完整答题、改答、缺答、重复及退出",
         "测试局部资源失败、隔离和既有全部质量门",
@@ -184,12 +184,14 @@
       ],
       "tested_code": "a0f7579e3e1fecdb781dc9a2c620cafe7ad7d859",
       "evidence": [
+        "docs/evidence/p03-r03/final-regression.json",
+        "docs/evidence/p03-r03/final-exits.jsonl",
         "docs/evidence/p03-r03/logic-browser.jsonl"
       ],
       "attempts": 5,
       "blocker": null,
       "unblock_when": null,
-      "next": "核收修复后的精确全量测试并与原版复验对照。"
+      "next": "P03-R04 数字顺序练习已启动，沿用既有质量门。"
     },
     {
       "id": "MQD-007",
@@ -230,7 +232,7 @@
       "depends_on": [
         "MQD-006"
       ],
-      "status": "BLOCKED",
+      "status": "RUNNING",
       "acceptance": [
         "先完成一个清晰且跨输入方式的练习",
         "前后台切换、重新开始、资源失败和当次评分可重演",
@@ -243,12 +245,12 @@
       ],
       "tested_code": null,
       "evidence": [
-        "docs/ROADMAP.md"
+        "docs/evidence/p03-r03/final-regression.json"
       ],
-      "attempts": 0,
-      "blocker": "P03-R03 最终工程门尚未完成。",
-      "unblock_when": "逻辑挑战报告记录与完整质量门已验证。",
-      "next": "比较手动观察与计时显示，推进小型无计时流程。"
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "接入无计时、逐位核对和独立记忆状态。真实浏览器覆盖后台遮盖、重复数字和退出。"
     },
     {
       "id": "MQD-009",

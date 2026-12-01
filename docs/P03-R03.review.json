@@ -6,7 +6,7 @@
   "title": "原创图形推理与逻辑挑战",
   "reviewed_on": "2026-12-02",
   "timezone": "Asia/Shanghai",
-  "status": "inherited_regression_running",
+  "status": "engineering_candidate_verified",
   "source": {
     "branch": "codex/mindquiz-development",
     "baseline": "07a1718c66cdcfe9ecd838131a0604b03060ce11",
@@ -71,17 +71,84 @@
     "browser": "docs/evidence/p03-r03/logic-browser.jsonl",
     "initial_full": "docs/evidence/p03-r03/initial-regression.json",
     "initial_exits": "docs/evidence/p03-r03/initial-exits.jsonl",
-    "screens": "docs/evidence/p03-r03/README.md"
+    "screens": "docs/evidence/p03-r03/README.md",
+    "final_full": "docs/evidence/p03-r03/final-regression.json",
+    "final_exits": "docs/evidence/p03-r03/final-exits.jsonl"
   },
   "pending": [
-    "final exact inherited browsers and exits",
     "用户实际难度、真机、Safari、完整读屏",
     "正式权利与五项P0审批"
   ],
-  "next": "MQD-008 P03-R04 数字顺序练习",
+  "next": "MQD-008 P03-R04 实际执行中",
   "console_sync": {
     "submitted": false,
     "status": "stored_in_repository",
     "reason": "现有控制台尚无 MindQuiz 映射。"
+  },
+  "test_counts": {
+    "units": {
+      "tests": 167,
+      "pass": 167,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "backend": {
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "guest": {
+      "paths": 30,
+      "unique_ids": 30,
+      "desktop": 15,
+      "mobile": 15
+    },
+    "reliability": {
+      "rows": 11,
+      "pass": 11
+    },
+    "product": {
+      "rows": 63,
+      "pass": 63,
+      "actual_png_downloads": 38
+    },
+    "catalog": {
+      "rows": 55,
+      "pass": 55
+    },
+    "scale-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "logic-browser": {
+      "rows": 7,
+      "pass": 7
+    },
+    "public-files": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "account": {
+      "pass": 1
+    },
+    "admin": {
+      "pass": 1
+    }
+  },
+  "release": {
+    "formal_approval": false,
+    "open_p0": [
+      "MQ-001",
+      "MQ-002",
+      "MQ-003",
+      "MQ-004",
+      "MQ-005"
+    ]
   }
 }
