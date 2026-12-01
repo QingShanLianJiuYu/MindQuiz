@@ -1,0 +1,90 @@
+TAP version 13
+# (node:109887) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: candidate score and evidence: spirit-animal mixed fox
+ok 1 - candidate score and evidence: spirit-animal mixed fox
+  ---
+  duration_ms: 11.217215
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: spirit-animal four-way tie
+ok 2 - candidate score and evidence: spirit-animal four-way tie
+  ---
+  duration_ms: 0.718534
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: spirit-animal all final choices
+ok 3 - candidate score and evidence: spirit-animal all final choices
+  ---
+  duration_ms: 0.418381
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style mixed analytical
+ok 4 - candidate score and evidence: communication-style mixed analytical
+  ---
+  duration_ms: 0.488887
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style three-way tie
+ok 5 - candidate score and evidence: communication-style three-way tie
+  ---
+  duration_ms: 0.524211
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style every selection prioritizes the same method
+ok 6 - candidate score and evidence: communication-style every selection prioritizes the same method
+  ---
+  duration_ms: 2.594663
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source mixed freedom
+ok 7 - candidate score and evidence: happiness-source mixed freedom
+  ---
+  duration_ms: 0.407134
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source two-way tie
+ok 8 - candidate score and evidence: happiness-source two-way tie
+  ---
+  duration_ms: 0.845595
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source same original option across varied display positions
+ok 9 - candidate score and evidence: happiness-source same original option across varied display positions
+  ---
+  duration_ms: 0.647907
+  type: 'test'
+  ...
+# Subtest: candidate content has stable option IDs and inherits legacy weights without replacing the legacy catalog
+ok 10 - candidate content has stable option IDs and inherits legacy weights without replacing the legacy catalog
+  ---
+  duration_ms: 0.823602
+  type: 'test'
+  ...
+# Subtest: happiness-source rotates displayed positions while keeping stable option IDs
+ok 11 - happiness-source rotates displayed positions while keeping stable option IDs
+  ---
+  duration_ms: 0.187853
+  type: 'test'
+  ...
+# Subtest: new advice has its own report version and preserves completed-record names
+ok 12 - new advice has its own report version and preserves completed-record names
+  ---
+  duration_ms: 0.874919
+  type: 'test'
+  ...
+# Subtest: similar answers keep the result but show different actual responses
+ok 13 - similar answers keep the result but show different actual responses
+  ---
+  duration_ms: 0.621738
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 336.996435

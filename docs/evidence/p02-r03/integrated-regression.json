@@ -1,0 +1,250 @@
+{
+  "timezone": "Asia/Shanghai",
+  "baseline": {
+    "source": "5da52e920514c1239c353d5c4b1b5c158fea3f19",
+    "mode": "5da52e920514c1239c353d5c4b1b5c158fea3f19",
+    "node": "v22.23.5",
+    "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "exit_status": {
+      "install": "0",
+      "quiz": "0",
+      "product-content": "0",
+      "admin": "0",
+      "backend": "0",
+      "account": "0",
+      "guest": "0"
+    },
+    "scope": {
+      "guest_backend": "browser harness simulates anonymous GET user identity",
+      "account_backend": "real local Express application, temporary SQLite, synthetic accounts and transactions",
+      "admin_backend": "synthetic API responses"
+    },
+    "units": {
+      "quiz": {
+        "tests": 92,
+        "pass": 92,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "product-content": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "backend": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "guests": {
+      "paths": 30,
+      "desktop_viewport": 15,
+      "mobile_viewport": 15,
+      "unique_ids": 30,
+      "recorded_ids": [
+        "attachment-type",
+        "breakup-recovery",
+        "career-power",
+        "color-personality",
+        "communication-style",
+        "company-fit",
+        "decision-style",
+        "dessert-personality",
+        "ei-person",
+        "emotion-energy",
+        "enneagram-simple",
+        "ghibli-character",
+        "happiness-source",
+        "inner-animal",
+        "inner-child",
+        "learning-style",
+        "life-movie",
+        "love-animal",
+        "love-color",
+        "love-ideal-type",
+        "love-weakness",
+        "mbti-simple",
+        "meeting-role",
+        "mental-age",
+        "past-life",
+        "social-role",
+        "spirit-animal",
+        "stress-coping",
+        "thinking-patterns",
+        "work-animal"
+      ],
+      "required_ids_match": true
+    },
+    "admin": {
+      "pass_observed": true
+    },
+    "account": {
+      "pass_observed": true
+    },
+    "started_at": "2026-12-01T20:14:25+08:00",
+    "finished_at": "2026-12-01T20:21:46+08:00",
+    "timezone": "Asia/Shanghai",
+    "date": "2026-12-01",
+    "reliability": {
+      "tests": 11,
+      "pass": 11,
+      "raw": "reliability.jsonl"
+    },
+    "launcher_isolation": {
+      "groups_passed": 4,
+      "raw": "../isolation-5da52e9.jsonl"
+    },
+    "syntax": {
+      "status": "pass",
+      "raw": "syntax.log"
+    }
+  },
+  "candidate": {
+    "source": "a3402cdce9a0c97756a1e3b58d1cb803766abab0",
+    "mode": "a3402cdce9a0c97756a1e3b58d1cb803766abab0",
+    "node": "v22.23.5",
+    "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "exit_status": {
+      "install": "0",
+      "quiz": "0",
+      "product-content": "0",
+      "admin": "0",
+      "backend": "0",
+      "account": "1",
+      "guest": "0"
+    },
+    "scope": {
+      "guest_backend": "browser harness simulates anonymous GET user identity",
+      "account_backend": "real local Express application, temporary SQLite, synthetic accounts and transactions",
+      "admin_backend": "synthetic API responses"
+    },
+    "units": {
+      "quiz": {
+        "tests": 92,
+        "pass": 92,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "product-content": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "backend": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "guests": {
+      "paths": 30,
+      "desktop_viewport": 15,
+      "mobile_viewport": 15,
+      "unique_ids": 30,
+      "recorded_ids": [
+        "attachment-type",
+        "breakup-recovery",
+        "career-power",
+        "color-personality",
+        "communication-style",
+        "company-fit",
+        "decision-style",
+        "dessert-personality",
+        "ei-person",
+        "emotion-energy",
+        "enneagram-simple",
+        "ghibli-character",
+        "happiness-source",
+        "inner-animal",
+        "inner-child",
+        "learning-style",
+        "life-movie",
+        "love-animal",
+        "love-color",
+        "love-ideal-type",
+        "love-weakness",
+        "mbti-simple",
+        "meeting-role",
+        "mental-age",
+        "past-life",
+        "social-role",
+        "spirit-animal",
+        "stress-coping",
+        "thinking-patterns",
+        "work-animal"
+      ],
+      "required_ids_match": true
+    },
+    "admin": {
+      "pass_observed": true
+    },
+    "account": {
+      "initial": {
+        "status": "timeout",
+        "exit": 1,
+        "case": "retake quote wait",
+        "deadline_ms": 15000,
+        "raw": "regression/account-browser-first-attempt.log"
+      },
+      "unchanged_retry": {
+        "status": "pass",
+        "exit": 0,
+        "raw": "regression/account-browser-rerun-1.log"
+      },
+      "unchanged_harness_with_timing_listeners": {
+        "status": "pass",
+        "exit": 0,
+        "retake_watch_ms": 10159,
+        "retake_request_to_response_ms": 30,
+        "raw": "regression/account-browser-timing-events.jsonl"
+      },
+      "classification": "intermittent watch timeout on first run; exact cause of first-run delay unobserved; no deterministic product failure reproduced"
+    },
+    "started_at": "2026-12-01T20:24:16+08:00",
+    "finished_at": "2026-12-01T20:31:36+08:00",
+    "timezone": "Asia/Shanghai",
+    "date": "2026-12-01",
+    "reliability": {
+      "tests": 11,
+      "pass": 11,
+      "raw": "regression/reliability.jsonl"
+    },
+    "initial_suite_exit": 1,
+    "launcher_isolation": {
+      "groups_passed": 4,
+      "raw": "isolation-a3402cd.jsonl"
+    },
+    "assets": {
+      "covers": 3,
+      "portraits": 12,
+      "encoded_image_set_bytes": 1261556,
+      "favicon_status": 200,
+      "favicon_mime": "image/svg+xml",
+      "raw": "art-a3402cd.jsonl"
+    },
+    "syntax": {
+      "status": "pass",
+      "raw": "regression/syntax.log"
+    }
+  },
+  "parallel_isolated_browser": {
+    "baseline": 24,
+    "product": 37,
+    "catalog": 40,
+    "product_downloads": 26,
+    "product_core_paths": 15,
+    "product_exit": 0,
+    "catalog_exit": 0
+  }
+}

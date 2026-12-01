@@ -1,0 +1,268 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "project": "MindQuiz",
+  "run_id": "P02-R03-2026-12-01",
+  "title": "品牌定型、原创内容完整性与首发候选收敛",
+  "reviewed_on": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "source": {
+    "repository": "QingShanLianJiuYu/MindQuiz",
+    "baseline_branch": "codex/p02-r02-experience",
+    "baseline_revision": "5da52e920514c1239c353d5c4b1b5c158fea3f19",
+    "tested_revision": "a3402cdce9a0c97756a1e3b58d1cb803766abab0",
+    "candidate_branch": "codex/p02-r03-launch-candidate",
+    "main_at_takeover": "7e929d526633607d5d44b3e834f3cec807f18334",
+    "research_r01": "75c0ff97ad60dbf9c56a4c1214b107f12fe3e203",
+    "blueprint_r02": "07f6b7cac3ae41f5d08c4c9a6eef856d973083cf",
+    "inherited_integration": "566f180477fe19c43ebbfe6ccee5beb4f817138e",
+    "open_pull_requests": [
+      {
+        "number": 2,
+        "head": "d1481b3ca0f441bbcf7d4c2797540f518f923b7b",
+        "already_in_baseline": true
+      },
+      {
+        "number": 3,
+        "head": "c604da03f130c600776aa9fc9654bfa44d64014f",
+        "already_in_baseline": true
+      }
+    ]
+  },
+  "implementation": {
+    "affected": "现有隔离业务候选的品牌、资源、目录空态、报告跳转和 PNG。",
+    "score_and_storage_contract": "维持原题、权重、排序、版本及本机摘要协议。只有三项真实条目。",
+    "original_portraits": {
+      "total": 12,
+      "new": 9,
+      "existing": 3,
+      "new_encoded_bytes": 801336,
+      "all_portraits_bytes": 1016556,
+      "evidence": "docs/evidence/p02-r03/assets.json"
+    }
+  },
+  "environment": {
+    "chromium": "156.0.8078.79",
+    "playwright": "1.56.1",
+    "node": "22.23.5",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        780
+      ],
+      [
+        320,
+        600
+      ]
+    ],
+    "candidate_start": "node scripts/serve-product-candidate.mjs 5503",
+    "candidate_url": "http://127.0.0.1:5503/candidate/",
+    "production_used": false,
+    "database": "用于继承测试的临时 SQLite 与虚拟账户。"
+  },
+  "gate_results": [
+    {
+      "id": "G0",
+      "status": "通过",
+      "detail": "精确 P02-R02 源归档并重跑候选和存量，复核祖先关系与已有边界，核看实际桌面和手机。",
+      "evidence": "docs/evidence/p02-r03/baseline-product-browser.jsonl"
+    },
+    {
+      "id": "G1",
+      "status": "候选通过",
+      "detail": "三个原创方向比较，寻页进入候选导航、favicon 及 PNG。确认品牌与正式权利仍待负责人。",
+      "evidence": "docs/evidence/p02-r03/brand-browser.jsonl"
+    },
+    {
+      "id": "G2",
+      "status": "候选通过",
+      "detail": "现有 3 张和新增 9 张画像，全 12 种固定答卷达到相应真实结果，逐个验证正确资产及 PNG。",
+      "evidence": "docs/evidence/p02-r03/assets.json"
+    },
+    {
+      "id": "G3",
+      "status": "候选通过",
+      "detail": "五视口 40 个 3/5/8/30 项目录场景。定位缺图空列并修复。5/8/30 为不可作答的合成数据。",
+      "evidence": "docs/evidence/p02-r03/catalog-browser.jsonl"
+    },
+    {
+      "id": "G4",
+      "status": "候选通过",
+      "detail": "单动物首屏画像和依据同组，全部并列可直接跳转和返回，故事、沟通、生活仍用各自内容排序。",
+      "evidence": "docs/evidence/p02-r03/report-and-history-observations.json"
+    },
+    {
+      "id": "G5",
+      "status": "候选通过",
+      "detail": "真实 PNG、隐私、同名符号回退、普通主题图失败及下载异常。历史继续主动摘要。",
+      "evidence": "docs/evidence/p02-r03/download-manifest.json"
+    },
+    {
+      "id": "G6",
+      "status": "候选研究完成",
+      "detail": "旧五项样本的十条浏览器路径及分值核算，优先社交恢复和会议协作。先保留三项，依准入再扩。",
+      "evidence": "docs/evidence/p02-r03/launch-content-weights.json"
+    },
+    {
+      "id": "G7",
+      "status": "候选通过，记录间歇性测试超时",
+      "detail": "五视口、26 次真实下载、37 项候选、40 项目录，存量全量回归。账号初跑超时，原脚本原提交复跑通过。",
+      "evidence": "docs/evidence/p02-r03/integrated-regression.json"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "priority": "P2",
+      "page": "站标",
+      "classification": "审美与品牌语义",
+      "observed": "R02 通用方块和斜线可读，和 MindQuiz 心测关联弱。",
+      "decision": "比较三方向后采用寻页及完整双语锁定。",
+      "evidence": "docs/evidence/p02-r03/brand/directions.png",
+      "status": "候选确认，真实偏好待研究"
+    },
+    {
+      "id": "F02",
+      "priority": "P1",
+      "page": "结果首屏",
+      "classification": "设计问题",
+      "observed": "同一狮子答卷的 390px 画像在 y985，桌面 y484，和结论分离。",
+      "decision": "正确画像进入结论首段，手机版限制宽度并保留依据。",
+      "evidence": "docs/evidence/p02-r03/report-and-history-observations.json",
+      "status": "已修订"
+    },
+    {
+      "id": "F03",
+      "priority": "P1",
+      "page": "角色报告和下载",
+      "classification": "内容资产覆盖",
+      "observed": "R02 仅 3 角色画像，另外 9 个可用同名回退。",
+      "decision": "补齐 9 张原画，按全部 12 稳定键验证。保留错误时的同名回退。",
+      "evidence": "docs/evidence/p02-r03/assets.json",
+      "status": "候选完成，正式素材权利待签收"
+    },
+    {
+      "id": "F04",
+      "priority": "P2",
+      "page": "并列报告",
+      "classification": "设计问题",
+      "observed": "原版短标题后逐个滚动查找真实并列结果。",
+      "decision": "跳转和返回使用实际结果键并移动可见焦点。",
+      "evidence": "docs/evidence/p02-r03/after/r03-communication-390-third-jump.webp",
+      "status": "已修订"
+    },
+    {
+      "id": "F05",
+      "priority": "P2",
+      "page": "目录扩展夹具",
+      "classification": "可读性与扩展",
+      "observed": "缺封面长卡片在短屏保留约 70px 空列，30 项目录顺序导航较长。",
+      "decision": "未知封面改全宽文字，已有封面失败保留原位回退。真实获批内容到规模后再比较筛选和搜索。",
+      "evidence": "docs/evidence/p02-r03/catalog/catalog-long-card-short-touch.webp",
+      "status": "已修订，真人查找效率待验证"
+    },
+    {
+      "id": "F06",
+      "priority": "P2",
+      "page": "历史与分享",
+      "classification": "候选边界",
+      "observed": "主动摘要有明确范围。完整报告可再读的需求和材料提出，缺真实用户证据。",
+      "decision": "保留主动本机摘要、清除与真实角色选择，完整报告快照走独立评审。",
+      "evidence": "docs/evidence/p02-r03/history-research.jsonl",
+      "status": "保持"
+    },
+    {
+      "id": "F07",
+      "priority": "P2",
+      "page": "真实本地账号浏览器",
+      "classification": "自动化间歇性超时",
+      "observed": "首轮在整套复测答题之前启动的 15 秒报价观察超时。",
+      "decision": "保留失败；相同 SHA 及原脚本重跑通过。附独立计时显示观察窗覆盖答题。",
+      "evidence": "docs/evidence/p02-r03/regression/account-browser-first-attempt.log",
+      "status": "回归复跑通过，测试稳定性继续跟踪"
+    }
+  ],
+  "tests": {
+    "inherited_exact_results": "docs/evidence/p02-r03/integrated-regression.json",
+    "baseline_candidate_browser_checks": 24,
+    "candidate_browser_checks": 37,
+    "catalog_browser_checks": 40,
+    "candidate_core_paths": 15,
+    "actual_downloads": 26,
+    "role_result_keys": [
+      "bear",
+      "butterfly",
+      "deer",
+      "dolphin",
+      "eagle",
+      "fox",
+      "leopard",
+      "lion",
+      "owl",
+      "snake",
+      "turtle",
+      "wolf"
+    ],
+    "catalog_by_scenario": {
+      "three approved candidate cards": 5,
+      "empty directory feedback": 5,
+      "simulated filter zero results feeds existing empty state": 5,
+      "synthetic catalog scale": 15,
+      "real card cover failure fallback": 5,
+      "synthetic long title and introduction": 5
+    },
+    "isolated_legacy_launch_content_paths": 10,
+    "account_browser_retry": {
+      "first_attempt": "15 秒报价观察超时。",
+      "unchanged_retry": "通过",
+      "timing_observation": "通过",
+      "observed_retest_window_ms": 10159,
+      "observed_response_ms": 30,
+      "evidence": "docs/evidence/p02-r03/regression/account-browser-timing-events.jsonl"
+    },
+    "original_download_manifest": "docs/evidence/p02-r03/download-manifest.json"
+  },
+  "pending_owner_signoff": [
+    "寻页及双语标志正式确认、地域近似检索、正式发行权和画像授权。",
+    "首发保持三项，或在两项候选均签收后扩至五项。扩到八项前另核内容与实际发现。",
+    "完整报告的字段范围、期限与删除。当前继续主动本机摘要。",
+    "商业、上线和正式权益，各自完成发布门与相应权限审批。"
+  ],
+  "p0_open": [
+    "MQ-001",
+    "MQ-002",
+    "MQ-003",
+    "MQ-004",
+    "MQ-005"
+  ],
+  "unverified": [
+    "真实参与者、复访、外部 AI 同题、分享意愿、真机、Safari、完整读屏。",
+    "正式视觉、商标近似、发布许可、生产数据与支付、正式性能。"
+  ],
+  "next_steps": [
+    "从 CONTENT 与 ROADMAP 的准入规格开始两项内容准备，先写独立用户任务、答卷及权重版本，后接本机候选。",
+    "用 PRODUCT 的参与者资料开展审阅授权后的观察与同题研究。",
+    "依 BASELINE 路线处理正式整合与发布阶段，重新比对届时远端祖先及全部发布门。"
+  ],
+  "handoff": {
+    "pull_request": "既有外部写入拦截仍有效，保存独立远端分支与对照。",
+    "comparison": "https://github.com/QingShanLianJiuYu/MindQuiz/compare/codex/p02-r02-experience...codex/p02-r03-launch-candidate"
+  },
+  "console_sync": {
+    "submitted": false,
+    "status": "stored_in_repository",
+    "reason": "评审控制台只支持 navigation、newtab，无 MindQuiz 项目 ID。"
+  }
+}

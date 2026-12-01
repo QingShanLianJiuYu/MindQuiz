@@ -1,0 +1,623 @@
+{
+  "baseline": "5da52e920514c1239c353d5c4b1b5c158fea3f19",
+  "comparisonImages": "before/",
+  "candidate": {
+    "scope": "Frozen public files copied from R03 working candidate",
+    "digests": {
+      "index.html": "720cbe6dbee211d72159898110c01880721349b2a3587cc9b6ba8b743ae1e667",
+      "js/main.js": "32dc637f3aa75c9789e6410e21ce6293bdaa8c3f516d64cfd2c4c5ba0e66a1d4",
+      "js/productView.js": "7f5c47bb4c4a88e22b5e6d6d5d71aa6de67096fa93fedaac8057bdf8f996248f",
+      "js/productStorage.js": "0b3d87f2b96aeaa99f859d09fa26b21f304d56481bb762a79a836c2808cf2094",
+      "js/productContent.js": "44ba2e02785bf4dfcad0c32560e232b89d9560c8a1e277e3044bd7120eb15ecc",
+      "css/product-candidate.css": "217651271a2b5058f37b83bc000c6b29e709c7cbfac188446baea806df7dd1d2",
+      "css/product-brand.css": "0839d8a02f80e18ce17c7b982cb0b7aaa5208ed7822630a13dfc13330a01e18a"
+    }
+  },
+  "browserVersion": "156.0.8078.79",
+  "visual": [
+    {
+      "version": "baseline",
+      "test": "spirit-animal/lion",
+      "viewportName": "desktop",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "modalWidth": 1440,
+      "modalScrollWidth": 1440,
+      "title": "狮子",
+      "titleBox": {
+        "x": 174,
+        "y": 188,
+        "h": 73,
+        "w": 1092
+      },
+      "heroBox": {
+        "x": 144,
+        "y": 115,
+        "h": 229,
+        "w": 1152
+      },
+      "leadBox": {
+        "x": 174,
+        "y": 287,
+        "h": 27,
+        "w": 716
+      },
+      "artworkInHero": false,
+      "artBox": {
+        "x": 675,
+        "y": 484,
+        "h": 210,
+        "w": 210
+      },
+      "artName": "lion.webp",
+      "artNatural": [
+        780,
+        520
+      ],
+      "evidenceBox": {
+        "x": 173,
+        "y": 486,
+        "h": 131,
+        "w": 712
+      },
+      "actionBox": {
+        "x": 173,
+        "y": 842,
+        "h": 74,
+        "w": 712
+      },
+      "actionText": "小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」",
+      "jumpActions": 0
+    },
+    {
+      "version": "candidate",
+      "test": "spirit-animal/lion",
+      "viewportName": "desktop",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "modalWidth": 1440,
+      "modalScrollWidth": 1440,
+      "title": "狮子",
+      "titleBox": {
+        "x": 174,
+        "y": 184,
+        "h": 73,
+        "w": 823
+      },
+      "heroBox": {
+        "x": 144,
+        "y": 115,
+        "h": 221,
+        "w": 1152
+      },
+      "leadBox": {
+        "x": 174,
+        "y": 269,
+        "h": 27,
+        "w": 716
+      },
+      "artworkInHero": true,
+      "artBox": {
+        "x": 1011,
+        "y": 147,
+        "h": 159,
+        "w": 255
+      },
+      "artName": "lion.webp",
+      "artNatural": [
+        780,
+        520
+      ],
+      "evidenceBox": {
+        "x": 173,
+        "y": 478,
+        "h": 131,
+        "w": 712
+      },
+      "actionBox": {
+        "x": 173,
+        "y": 834,
+        "h": 74,
+        "w": 712
+      },
+      "actionText": "小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」",
+      "jumpActions": 0
+    },
+    {
+      "version": "baseline",
+      "test": "spirit-animal/lion",
+      "viewportName": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "modalWidth": 390,
+      "modalScrollWidth": 390,
+      "title": "狮子",
+      "titleBox": {
+        "x": 37,
+        "y": 147,
+        "h": 35,
+        "w": 317
+      },
+      "heroBox": {
+        "x": 20,
+        "y": 87,
+        "h": 192,
+        "w": 351
+      },
+      "leadBox": {
+        "x": 37,
+        "y": 208,
+        "h": 55,
+        "w": 317
+      },
+      "artworkInHero": false,
+      "artBox": {
+        "x": 38,
+        "y": 985,
+        "h": 167,
+        "w": 225
+      },
+      "artName": "lion.webp",
+      "artNatural": [
+        780,
+        520
+      ],
+      "evidenceBox": {
+        "x": 38,
+        "y": 412,
+        "h": 152,
+        "w": 316
+      },
+      "actionBox": {
+        "x": 38,
+        "y": 869,
+        "h": 100,
+        "w": 316
+      },
+      "actionText": "小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」",
+      "jumpActions": 0
+    },
+    {
+      "version": "candidate",
+      "test": "spirit-animal/lion",
+      "viewportName": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "modalWidth": 390,
+      "modalScrollWidth": 390,
+      "title": "狮子",
+      "titleBox": {
+        "x": 37,
+        "y": 133,
+        "h": 35,
+        "w": 217
+      },
+      "heroBox": {
+        "x": 20,
+        "y": 87,
+        "h": 164,
+        "w": 351
+      },
+      "leadBox": {
+        "x": 37,
+        "y": 180,
+        "h": 55,
+        "w": 217
+      },
+      "artworkInHero": true,
+      "artBox": {
+        "x": 268,
+        "y": 127,
+        "h": 86,
+        "w": 86
+      },
+      "artName": "lion.webp",
+      "artNatural": [
+        780,
+        520
+      ],
+      "evidenceBox": {
+        "x": 38,
+        "y": 384,
+        "h": 152,
+        "w": 316
+      },
+      "actionBox": {
+        "x": 38,
+        "y": 841,
+        "h": 100,
+        "w": 316
+      },
+      "actionText": "小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」",
+      "jumpActions": 0
+    },
+    {
+      "version": "baseline",
+      "test": "spirit-animal/lion",
+      "viewportName": "short",
+      "viewport": [
+        320,
+        600
+      ],
+      "documentWidth": 320,
+      "modalWidth": 320,
+      "modalScrollWidth": 320,
+      "title": "狮子",
+      "titleBox": {
+        "x": 35,
+        "y": 147,
+        "h": 35,
+        "w": 250
+      },
+      "heroBox": {
+        "x": 18,
+        "y": 87,
+        "h": 192,
+        "w": 284
+      },
+      "leadBox": {
+        "x": 35,
+        "y": 208,
+        "h": 55,
+        "w": 250
+      },
+      "artworkInHero": false,
+      "artBox": {
+        "x": 36,
+        "y": 1064,
+        "h": 167,
+        "w": 225
+      },
+      "artName": "lion.webp",
+      "artNatural": [
+        780,
+        520
+      ],
+      "evidenceBox": {
+        "x": 36,
+        "y": 412,
+        "h": 179,
+        "w": 249
+      },
+      "actionBox": {
+        "x": 36,
+        "y": 922,
+        "h": 127,
+        "w": 249
+      },
+      "actionText": "小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」",
+      "jumpActions": 0
+    },
+    {
+      "version": "candidate",
+      "test": "spirit-animal/lion",
+      "viewportName": "short",
+      "viewport": [
+        320,
+        600
+      ],
+      "documentWidth": 320,
+      "modalWidth": 320,
+      "modalScrollWidth": 320,
+      "title": "狮子",
+      "titleBox": {
+        "x": 35,
+        "y": 133,
+        "h": 35,
+        "w": 162
+      },
+      "heroBox": {
+        "x": 18,
+        "y": 87,
+        "h": 192,
+        "w": 284
+      },
+      "leadBox": {
+        "x": 35,
+        "y": 180,
+        "h": 82,
+        "w": 162
+      },
+      "artworkInHero": true,
+      "artBox": {
+        "x": 211,
+        "y": 147,
+        "h": 74,
+        "w": 74
+      },
+      "artName": "lion.webp",
+      "artNatural": [
+        780,
+        520
+      ],
+      "evidenceBox": {
+        "x": 36,
+        "y": 411,
+        "h": 179,
+        "w": 249
+      },
+      "actionBox": {
+        "x": 36,
+        "y": 921,
+        "h": 127,
+        "w": 249
+      },
+      "actionText": "小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」",
+      "jumpActions": 0
+    },
+    {
+      "version": "baseline",
+      "test": "communication-style/tied",
+      "viewportName": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "modalWidth": 390,
+      "modalScrollWidth": 390,
+      "title": "并列结果",
+      "titleBox": {
+        "x": 37,
+        "y": 147,
+        "h": 35,
+        "w": 317
+      },
+      "heroBox": {
+        "x": 20,
+        "y": 87,
+        "h": 298,
+        "w": 351
+      },
+      "leadBox": {
+        "x": 37,
+        "y": 313,
+        "h": 55,
+        "w": 317
+      },
+      "artworkInHero": false,
+      "artBox": null,
+      "artName": null,
+      "artNatural": null,
+      "evidenceBox": {
+        "x": 38,
+        "y": 690,
+        "h": 174,
+        "w": 316
+      },
+      "actionBox": {
+        "x": 38,
+        "y": 547,
+        "h": 127,
+        "w": 316
+      },
+      "actionText": "下次群里需要定分工，可以说「我先整理出一页提纲，今晚发。你最担心哪一步？」",
+      "jumpActions": 0
+    },
+    {
+      "version": "candidate",
+      "test": "communication-style/tied",
+      "viewportName": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "modalWidth": 390,
+      "modalScrollWidth": 390,
+      "title": "并列结果",
+      "titleBox": {
+        "x": 37,
+        "y": 133,
+        "h": 35,
+        "w": 317
+      },
+      "heroBox": {
+        "x": 20,
+        "y": 87,
+        "h": 271,
+        "w": 351
+      },
+      "leadBox": {
+        "x": 37,
+        "y": 180,
+        "h": 55,
+        "w": 317
+      },
+      "artworkInHero": false,
+      "artBox": null,
+      "artName": null,
+      "artNatural": null,
+      "evidenceBox": {
+        "x": 38,
+        "y": 663,
+        "h": 174,
+        "w": 316
+      },
+      "actionBox": {
+        "x": 38,
+        "y": 520,
+        "h": 127,
+        "w": 316
+      },
+      "actionText": "下次群里需要定分工，可以说「我先整理出一页提纲，今晚发。你最担心哪一步？」",
+      "jumpActions": 3
+    },
+    {
+      "version": "baseline",
+      "test": "happiness-source/relational",
+      "viewportName": "short",
+      "viewport": [
+        320,
+        600
+      ],
+      "documentWidth": 320,
+      "modalWidth": 320,
+      "modalScrollWidth": 320,
+      "title": "连接与陪伴",
+      "titleBox": {
+        "x": 35,
+        "y": 147,
+        "h": 35,
+        "w": 250
+      },
+      "heroBox": {
+        "x": 18,
+        "y": 87,
+        "h": 192,
+        "w": 284
+      },
+      "leadBox": {
+        "x": 35,
+        "y": 208,
+        "h": 55,
+        "w": 250
+      },
+      "artworkInHero": false,
+      "artBox": null,
+      "artName": null,
+      "artNatural": null,
+      "evidenceBox": {
+        "x": 36,
+        "y": 503,
+        "h": 152,
+        "w": 249
+      },
+      "actionBox": {
+        "x": 36,
+        "y": 671,
+        "h": 127,
+        "w": 249
+      },
+      "actionText": "如果想再试一次，这周问候一个你想联系的人，发一句无需及时回复的话。",
+      "jumpActions": 0
+    },
+    {
+      "version": "candidate",
+      "test": "happiness-source/relational",
+      "viewportName": "short",
+      "viewport": [
+        320,
+        600
+      ],
+      "documentWidth": 320,
+      "modalWidth": 320,
+      "modalScrollWidth": 320,
+      "title": "连接与陪伴",
+      "titleBox": {
+        "x": 35,
+        "y": 133,
+        "h": 35,
+        "w": 250
+      },
+      "heroBox": {
+        "x": 18,
+        "y": 87,
+        "h": 164,
+        "w": 284
+      },
+      "leadBox": {
+        "x": 35,
+        "y": 180,
+        "h": 55,
+        "w": 250
+      },
+      "artworkInHero": false,
+      "artBox": null,
+      "artName": null,
+      "artNatural": null,
+      "evidenceBox": {
+        "x": 36,
+        "y": 475,
+        "h": 152,
+        "w": 249
+      },
+      "actionBox": {
+        "x": 36,
+        "y": 643,
+        "h": 127,
+        "w": 249
+      },
+      "actionText": "如果想再试一次，这周问候一个你想联系的人，发一句无需及时回复的话。",
+      "jumpActions": 0
+    }
+  ],
+  "interaction": [
+    {
+      "check": "communication tie same-session jumps",
+      "jumpViaTap": {
+        "id": "",
+        "key": "amiable",
+        "top": 14,
+        "boxHeight": 28,
+        "text": "先听清彼此需求"
+      },
+      "returnedViaTap": {
+        "id": "test-modal-title",
+        "key": null,
+        "top": 133,
+        "boxHeight": 35,
+        "text": "并列结果"
+      },
+      "tabs": 1,
+      "jumpViaKeyboard": {
+        "id": "",
+        "key": "direct",
+        "top": 14,
+        "boxHeight": 28,
+        "text": "先讲重点"
+      },
+      "returnedViaKeyboard": {
+        "id": "test-modal-title",
+        "key": null,
+        "top": 133,
+        "boxHeight": 35,
+        "text": "并列结果"
+      },
+      "winners": [
+        "amiable",
+        "direct",
+        "expressive"
+      ]
+    },
+    {
+      "check": "happiness short-screen answer and summary",
+      "blockedAdvanceWithNoSelection": true,
+      "actualFirstAction": "如果想再试一次，这周问候一个你想联系的人，发一句无需及时回复的话。",
+      "firstActionTopAtOpen": 643,
+      "savedKeys": [
+        "completedAt",
+        "testId",
+        "testName",
+        "version",
+        "winners"
+      ],
+      "legacyScoreVersion": "p02-r01-weighted-highest-ties-v1",
+      "noRawChoices": true,
+      "visibleSummaryAfterReload": true,
+      "clearedAfterReload": true
+    }
+  ],
+  "requests": {
+    "origins": [
+      "http://127.0.0.1:43721",
+      "http://127.0.0.1:34697"
+    ],
+    "methods": [
+      "GET"
+    ]
+  },
+  "outcome": "passed"
+}

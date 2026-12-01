@@ -1,0 +1,2063 @@
+{
+  "sourceSha": "5da52e9",
+  "method": "All option combinations. Independent integer sums, no application scorer. Counts are over synthetic option combinations.",
+  "decisionAndStressMatricesIdentical": true,
+  "tests": {
+    "spirit-animal": {
+      "total": 1048576,
+      "ties": 225757,
+      "near": 348527,
+      "resultOrder": [
+        "wolf",
+        "eagle",
+        "bear",
+        "fox",
+        "owl",
+        "dolphin",
+        "deer",
+        "leopard",
+        "butterfly",
+        "turtle",
+        "lion",
+        "snake"
+      ],
+      "maxTotals": {
+        "wolf": 22,
+        "eagle": 18,
+        "bear": 18,
+        "fox": 16,
+        "owl": 20,
+        "dolphin": 23,
+        "deer": 18,
+        "leopard": 16,
+        "butterfly": 17,
+        "turtle": 18,
+        "lion": 20,
+        "snake": 17
+      },
+      "unique": {
+        "wolf": 128889,
+        "eagle": 45184,
+        "bear": 46747,
+        "fox": 38774,
+        "owl": 97382,
+        "dolphin": 131934,
+        "deer": 72600,
+        "leopard": 41654,
+        "butterfly": 54372,
+        "turtle": 44431,
+        "lion": 78984,
+        "snake": 41868
+      },
+      "primaryPositions": {
+        "wolf": "//D//B/A//B//D",
+        "eagle": "///B/A/////C",
+        "bear": "/D////////D",
+        "fox": "/B/C//////B/",
+        "owl": "A/////C/B/A//A",
+        "dolphin": "///D/C/B//C//B",
+        "deer": "/A/B//////C/D",
+        "leopard": "C//////C/D//C",
+        "butterfly": "//A//D//D///BC",
+        "turtle": "D///C//////A",
+        "lion": "B/////D/A//A/B",
+        "snake": "/C//A/////D/A"
+      },
+      "firstUniqueWinner": {
+        "owl": {
+          "letters": "AAAAAAAAAA",
+          "topScore": 10,
+          "runnerUp": 9,
+          "scores": [
+            8,
+            5,
+            5,
+            1,
+            10,
+            4,
+            4,
+            1,
+            3,
+            5,
+            9,
+            7
+          ]
+        },
+        "lion": {
+          "letters": "AAAAAAAAAB",
+          "topScore": 11,
+          "runnerUp": 9,
+          "scores": [
+            9,
+            5,
+            4,
+            2,
+            8,
+            6,
+            3,
+            1,
+            5,
+            3,
+            11,
+            5
+          ]
+        },
+        "wolf": {
+          "letters": "AAAAAAAAAD",
+          "topScore": 10,
+          "runnerUp": 9,
+          "scores": [
+            10,
+            5,
+            6,
+            1,
+            8,
+            5,
+            5,
+            1,
+            3,
+            4,
+            9,
+            5
+          ]
+        },
+        "eagle": {
+          "letters": "AAAAAAABDC",
+          "topScore": 10,
+          "runnerUp": 9,
+          "scores": [
+            9,
+            10,
+            3,
+            2,
+            5,
+            4,
+            3,
+            5,
+            5,
+            2,
+            6,
+            8
+          ]
+        },
+        "dolphin": {
+          "letters": "AAAAAAACBB",
+          "topScore": 9,
+          "runnerUp": 8,
+          "scores": [
+            7,
+            5,
+            4,
+            5,
+            6,
+            9,
+            5,
+            1,
+            5,
+            1,
+            8,
+            6
+          ]
+        },
+        "snake": {
+          "letters": "AAAAAAACDA",
+          "topScore": 9,
+          "runnerUp": 7,
+          "scores": [
+            6,
+            7,
+            5,
+            1,
+            7,
+            7,
+            6,
+            1,
+            3,
+            4,
+            6,
+            9
+          ]
+        },
+        "bear": {
+          "letters": "AAAAAACCAA",
+          "topScore": 8,
+          "runnerUp": 7,
+          "scores": [
+            7,
+            3,
+            8,
+            1,
+            7,
+            7,
+            6,
+            4,
+            3,
+            4,
+            6,
+            6
+          ]
+        },
+        "leopard": {
+          "letters": "AAAAAACDAC",
+          "topScore": 9,
+          "runnerUp": 8,
+          "scores": [
+            7,
+            5,
+            6,
+            2,
+            5,
+            4,
+            3,
+            9,
+            6,
+            2,
+            8,
+            5
+          ]
+        },
+        "deer": {
+          "letters": "AAAAAACDCD",
+          "topScore": 8,
+          "runnerUp": 7,
+          "scores": [
+            7,
+            3,
+            7,
+            1,
+            5,
+            7,
+            8,
+            7,
+            5,
+            3,
+            5,
+            4
+          ]
+        },
+        "butterfly": {
+          "letters": "AAAAAADACC",
+          "topScore": 9,
+          "runnerUp": 8,
+          "scores": [
+            5,
+            5,
+            3,
+            2,
+            8,
+            8,
+            7,
+            3,
+            9,
+            3,
+            3,
+            6
+          ]
+        },
+        "fox": {
+          "letters": "AAAADBBBBB",
+          "topScore": 10,
+          "runnerUp": 9,
+          "scores": [
+            6,
+            1,
+            1,
+            10,
+            9,
+            9,
+            4,
+            2,
+            9,
+            0,
+            3,
+            7
+          ]
+        },
+        "turtle": {
+          "letters": "AAABCACADA",
+          "topScore": 9,
+          "runnerUp": 8,
+          "scores": [
+            5,
+            5,
+            6,
+            0,
+            8,
+            7,
+            4,
+            4,
+            6,
+            9,
+            1,
+            7
+          ]
+        }
+      },
+      "weightingMatrix": [
+        [
+          [
+            2,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            3,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            3,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            3,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            3,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            3,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            3,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            1
+          ],
+          [
+            3,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            0,
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            3,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            2,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            2,
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            2,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    "ei-person": {
+      "total": 1024,
+      "ties": 0,
+      "near": 310,
+      "resultOrder": [
+        "extrovert",
+        "introvert"
+      ],
+      "maxTotals": {
+        "extrovert": 15,
+        "introvert": 15
+      },
+      "unique": {
+        "extrovert": 512,
+        "introvert": 512
+      },
+      "primaryPositions": {
+        "extrovert": "AD/AC/AC/AC/AC",
+        "introvert": "BC/BD/BD/BD/BD"
+      },
+      "firstUniqueWinner": {
+        "extrovert": {
+          "letters": "AAAAA",
+          "topScore": 15,
+          "runnerUp": 0,
+          "scores": [
+            15,
+            0
+          ]
+        },
+        "introvert": {
+          "letters": "AABBB",
+          "topScore": 9,
+          "runnerUp": 6,
+          "scores": [
+            6,
+            9
+          ]
+        }
+      },
+      "weightingMatrix": [
+        [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ]
+    },
+    "decision-style": {
+      "total": 4096,
+      "ties": 1000,
+      "near": 960,
+      "resultOrder": [
+        "rational",
+        "intuitive",
+        "emotional",
+        "practical"
+      ],
+      "maxTotals": {
+        "rational": 18,
+        "intuitive": 18,
+        "emotional": 18,
+        "practical": 18
+      },
+      "unique": {
+        "rational": 774,
+        "intuitive": 774,
+        "emotional": 774,
+        "practical": 774
+      },
+      "primaryPositions": {
+        "rational": "A/A/A/A/A/A",
+        "intuitive": "B/B/B/B/B/B",
+        "emotional": "C/C/C/C/C/C",
+        "practical": "D/D/D/D/D/D"
+      },
+      "firstUniqueWinner": {
+        "rational": {
+          "letters": "AAAAAA",
+          "topScore": 18,
+          "runnerUp": 6,
+          "scores": [
+            18,
+            6,
+            0,
+            0
+          ]
+        },
+        "intuitive": {
+          "letters": "AAABBB",
+          "topScore": 12,
+          "runnerUp": 9,
+          "scores": [
+            9,
+            12,
+            3,
+            0
+          ]
+        },
+        "emotional": {
+          "letters": "AABCCC",
+          "topScore": 10,
+          "runnerUp": 6,
+          "scores": [
+            6,
+            5,
+            10,
+            3
+          ]
+        },
+        "practical": {
+          "letters": "AACDDD",
+          "topScore": 10,
+          "runnerUp": 9,
+          "scores": [
+            9,
+            2,
+            3,
+            10
+          ]
+        }
+      },
+      "weightingMatrix": [
+        [
+          [
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            3
+          ]
+        ]
+      ]
+    },
+    "stress-coping": {
+      "total": 4096,
+      "ties": 1000,
+      "near": 960,
+      "resultOrder": [
+        "problemSolving",
+        "emotionRegulation",
+        "avoidance",
+        "supportSeeking"
+      ],
+      "maxTotals": {
+        "problemSolving": 18,
+        "emotionRegulation": 18,
+        "avoidance": 18,
+        "supportSeeking": 18
+      },
+      "unique": {
+        "problemSolving": 774,
+        "emotionRegulation": 774,
+        "avoidance": 774,
+        "supportSeeking": 774
+      },
+      "primaryPositions": {
+        "problemSolving": "A/A/A/A/A/A",
+        "emotionRegulation": "B/B/B/B/B/B",
+        "avoidance": "C/C/C/C/C/C",
+        "supportSeeking": "D/D/D/D/D/D"
+      },
+      "firstUniqueWinner": {
+        "problemSolving": {
+          "letters": "AAAAAA",
+          "topScore": 18,
+          "runnerUp": 6,
+          "scores": [
+            18,
+            6,
+            0,
+            0
+          ]
+        },
+        "emotionRegulation": {
+          "letters": "AAABBB",
+          "topScore": 12,
+          "runnerUp": 9,
+          "scores": [
+            9,
+            12,
+            3,
+            0
+          ]
+        },
+        "avoidance": {
+          "letters": "AABCCC",
+          "topScore": 10,
+          "runnerUp": 6,
+          "scores": [
+            6,
+            5,
+            10,
+            3
+          ]
+        },
+        "supportSeeking": {
+          "letters": "AACDDD",
+          "topScore": 10,
+          "runnerUp": 9,
+          "scores": [
+            9,
+            2,
+            3,
+            10
+          ]
+        }
+      },
+      "weightingMatrix": [
+        [
+          [
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            3
+          ]
+        ]
+      ]
+    },
+    "meeting-role": {
+      "total": 4096,
+      "ties": 598,
+      "near": 1019,
+      "resultOrder": [
+        "facilitator",
+        "innovator",
+        "analyst",
+        "coordinator",
+        "executor"
+      ],
+      "maxTotals": {
+        "facilitator": 18,
+        "innovator": 18,
+        "analyst": 16,
+        "coordinator": 12,
+        "executor": 14
+      },
+      "unique": {
+        "facilitator": 1009,
+        "innovator": 752,
+        "analyst": 881,
+        "coordinator": 347,
+        "executor": 509
+      },
+      "primaryPositions": {
+        "facilitator": "A/A/A/A/A/B",
+        "innovator": "B/B/B/B/B/C",
+        "analyst": "C/C//C/C/D",
+        "coordinator": "D//C/D//",
+        "executor": "/D/D//D/A"
+      },
+      "firstUniqueWinner": {
+        "facilitator": {
+          "letters": "AAAAAA",
+          "topScore": 16,
+          "runnerUp": 6,
+          "scores": [
+            16,
+            1,
+            0,
+            1,
+            6
+          ]
+        },
+        "innovator": {
+          "letters": "AAABBC",
+          "topScore": 10,
+          "runnerUp": 9,
+          "scores": [
+            9,
+            10,
+            2,
+            1,
+            2
+          ]
+        },
+        "analyst": {
+          "letters": "AABBCD",
+          "topScore": 8,
+          "runnerUp": 7,
+          "scores": [
+            6,
+            7,
+            8,
+            2,
+            1
+          ]
+        },
+        "executor": {
+          "letters": "AABDDA",
+          "topScore": 8,
+          "runnerUp": 7,
+          "scores": [
+            7,
+            4,
+            1,
+            4,
+            8
+          ]
+        },
+        "coordinator": {
+          "letters": "AACDCC",
+          "topScore": 8,
+          "runnerUp": 7,
+          "scores": [
+            7,
+            4,
+            3,
+            8,
+            2
+          ]
+        }
+      },
+      "weightingMatrix": [
+        [
+          [
+            3,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            0
+          ]
+        ]
+      ]
+    },
+    "life-movie": {
+      "total": 16384,
+      "ties": 2346,
+      "near": 3888,
+      "resultOrder": [
+        "adventure",
+        "romance",
+        "family",
+        "mystery",
+        "fantasy"
+      ],
+      "maxTotals": {
+        "adventure": 21,
+        "romance": 17,
+        "family": 17,
+        "mystery": 19,
+        "fantasy": 16
+      },
+      "unique": {
+        "adventure": 3953,
+        "romance": 3300,
+        "family": 1705,
+        "mystery": 3380,
+        "fantasy": 1700
+      },
+      "primaryPositions": {
+        "adventure": "A/C/B/D/A/C/C",
+        "romance": "B/A/D/C//A/",
+        "family": "C/D/A//D//D",
+        "mystery": "D/B//A/B/D/B",
+        "fantasy": "//C/B/C/B/A"
+      },
+      "firstUniqueWinner": {
+        "romance": {
+          "letters": "AAAAAAA",
+          "topScore": 9,
+          "runnerUp": 8,
+          "scores": [
+            8,
+            9,
+            4,
+            3,
+            4
+          ]
+        },
+        "adventure": {
+          "letters": "AAAAAAC",
+          "topScore": 10,
+          "runnerUp": 9,
+          "scores": [
+            10,
+            9,
+            4,
+            4,
+            1
+          ]
+        },
+        "mystery": {
+          "letters": "AAAAADB",
+          "topScore": 9,
+          "runnerUp": 7,
+          "scores": [
+            7,
+            7,
+            3,
+            9,
+            2
+          ]
+        },
+        "fantasy": {
+          "letters": "AAAABBA",
+          "topScore": 8,
+          "runnerUp": 6,
+          "scores": [
+            6,
+            5,
+            3,
+            6,
+            8
+          ]
+        },
+        "family": {
+          "letters": "AAAADBD",
+          "topScore": 9,
+          "runnerUp": 7,
+          "scores": [
+            5,
+            7,
+            9,
+            3,
+            4
+          ]
+        }
+      },
+      "weightingMatrix": [
+        [
+          [
+            3,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            3,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            3,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            3,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            3,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            3,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            3,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            3,
+            0,
+            0
+          ]
+        ]
+      ]
+    }
+  }
+}
