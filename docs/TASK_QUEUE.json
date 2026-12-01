@@ -263,7 +263,7 @@
       "depends_on": [
         "MQD-008"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "官方来源和许可可核对",
         "题键、人群及中文适配差异登记",
@@ -278,12 +278,14 @@
         "docs/evidence/p03-r05/ONET-preflight.md",
         "docs/evidence/p03-r05/onet-evidence.json",
         "docs/evidence/p03-r05/independent-language-verified.json",
-        "docs/evidence/p03-r05/interest-browser.jsonl"
+        "docs/evidence/p03-r05/interest-browser.jsonl",
+        "docs/evidence/p03-r05/final-regression.json",
+        "docs/evidence/p03-r05/final-exits.jsonl"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "核收同一功能提交的完整继承回归。"
+      "next": "已启动双人活动安排；正式工具改编和验证单列。"
     },
     {
       "id": "MQD-010",
@@ -600,7 +602,8 @@
       "priority": "P2",
       "depends_on": [
         "MQD-008",
-        "MQD-010"
+        "MQD-010",
+        "MQD-023"
       ],
       "status": "BLOCKED",
       "acceptance": [
@@ -617,8 +620,8 @@
         "docs/evidence/p03-r07/decision-audit/README.md"
       ],
       "attempts": 0,
-      "blocker": "按产品优先级先完成顺序记忆候选。",
-      "unblock_when": "记忆练习工程门通过，且决策候选保持低风险场景。",
+      "blocker": "按连续产品阶段排在 R06 之后，原存量审计已完成。",
+      "unblock_when": "双人活动准备工程门完成，且新决策候选保持低风险场景。",
       "next": "制作一个独立低风险任务，验证正确性与旧路径兼容。"
     },
     {
@@ -660,7 +663,7 @@
       "depends_on": [
         "MQD-009"
       ],
-      "status": "BLOCKED",
+      "status": "RUNNING",
       "acceptance": [
         "两次主动同意、分别作答、暂存清除与二次确认",
         "没有双方确认时隐藏共享提示",
@@ -676,10 +679,10 @@
       "evidence": [
         "docs/ROADMAP.md"
       ],
-      "attempts": 0,
-      "blocker": "职业兴趣最终工程门尚未完成。",
-      "unblock_when": "MQD-009 完整回归通过。",
-      "next": "以双方轮流使用同机为边界，开发最小独立交互。"
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "接入两次参与、各自四题、各自提议、两个最终确认、过期与撤回。"
     }
   ]
 }

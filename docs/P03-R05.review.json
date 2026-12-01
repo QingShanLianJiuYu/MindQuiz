@@ -6,7 +6,7 @@
   "title": "原创职业活动兴趣与多维量表复用",
   "reviewed_on": "2026-12-02",
   "timezone": "Asia/Shanghai",
-  "status": "inherited_regression_running",
+  "status": "engineering_candidate_verified",
   "source": {
     "branch": "codex/mindquiz-development",
     "baseline_functional": "1f4a111f0f8019699897e0bf467bb235dd2fc8b9",
@@ -77,10 +77,75 @@
       "docs/evidence/p03-r05/interest-browser.jsonl",
       "docs/evidence/p03-r05/runner-matrix.jsonl",
       "docs/evidence/p03-r05/README.md"
-    ]
+    ],
+    "final_test_counts": {
+      "units": {
+        "tests": 191,
+        "pass": 191,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "backend": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "guest": {
+        "paths": 30,
+        "unique_ids": 30,
+        "desktop": 15,
+        "mobile": 15
+      },
+      "reliability": {
+        "rows": 11,
+        "pass": 11
+      },
+      "product": {
+        "rows": 63,
+        "pass": 63,
+        "actual_png_downloads": 38
+      },
+      "catalog": {
+        "rows": 55,
+        "pass": 55
+      },
+      "scale-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "logic-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "memory-browser": {
+        "rows": 7,
+        "pass": 7
+      },
+      "interest-browser": {
+        "rows": 6,
+        "pass": 6
+      },
+      "public-files": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "account": {
+        "pass": 1
+      },
+      "admin": {
+        "pass": 1
+      }
+    },
+    "final_exact": "docs/evidence/p03-r05/final-regression.json",
+    "exits": "docs/evidence/p03-r05/final-exits.jsonl"
   },
   "pending": [
-    "完整继承回归",
     "理解、真实用时、适用性、真机、Safari 和完整读屏",
     "正式内容和技术发行审批"
   ],
@@ -92,7 +157,7 @@
     "MQ-005"
   ],
   "approved_release": false,
-  "next": "MQD-023 P03-R06 同设备轮流使用的共同活动准备",
+  "next": "MQD-023 P03-R06 同设备双人准备已开始接入。",
   "console_sync": {
     "submitted": false,
     "status": "stored_in_repository",
