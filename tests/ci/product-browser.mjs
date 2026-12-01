@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { get } from 'node:http';
 import { createRequire } from 'node:module';
@@ -40,6 +41,17 @@ const reportLimits = {
   'communication-style': /不用于评价沟通能力、关系质量或工作表现/,
   'happiness-source': /不衡量幸福程度，也不用于健康诊断/,
 };
+const shareThemes = {
+  'spirit-animal': 'animal',
+  'communication-style': 'communication',
+  'happiness-source': 'reflection',
+};
+const animalNames = {
+  wolf: '狼', eagle: '鹰', bear: '熊', fox: '狐狸', owl: '猫头鹰', dolphin: '海豚',
+  deer: '鹿', leopard: '豹', butterfly: '蝴蝶', turtle: '龟', lion: '狮子', snake: '蛇',
+};
+const candidateArtworkFiles = ['woodland', 'conversation', 'everyday', 'lion', 'fox', 'owl']
+  .map(name => `/assets/p02-r02/${name}.webp`);
 const viewports = [
   { name: 'desktop', width: 1440, height: 900, touch: false },
   { name: 'phone', width: 390, height: 844, touch: true },
@@ -94,6 +106,12 @@ async function verifyBoundary(site) {
   assert.deepEqual(await health.json(), { ok: true, mode: 'isolated-guest-fixture' });
   const guest = await fetch(site.origin + '/api/user/me');
   assert.deepEqual(await guest.json(), { code: 0, data: null });
+  for (const path of candidateArtworkFiles) {
+    const image = await fetch(site.origin + path, { method: 'HEAD' });
+    assert.equal(image.status, 200, path);
+    assert.equal(image.headers.get('content-type'), 'image/webp');
+  }
+  assert.equal((await fetch(site.origin + '/assets/p02-r02/unlisted.webp')).status, 404);
 
   for (const path of ['/admin.html', '/recharge.html', '/assets/pay.jpg', '/assets/wechat_pay.jpg',
     '/.git/config', '/server/config.js', '/js/admin.js', '/js/recharge.js', '/api/orders/tiers']) {
@@ -116,7 +134,7 @@ function option(page, fixture, index, letter) {
   return page.locator(`button[data-option-id="${fixture.prefix}-${String(index + 1).padStart(2, '0')}-${letter}"]`);
 }
 
-async function verifyPng(download, filename) {
+async function verifyPng(download, filename, previewData) {
   assert.equal(await download.failure(), null, 'PNG download succeeds');
   assert.match(download.suggestedFilename(), /\.png$/i);
   const bytes = await readFile(await download.path());
@@ -127,11 +145,13 @@ async function verifyPng(download, filename) {
   const width = bytes.readUInt32BE(16);
   const height = bytes.readUInt32BE(20);
   assert.ok(width >= 320 && height >= 320, `PNG dimensions ${width}x${height}`);
+  const digest = data => createHash('sha256').update(data).digest('hex');
+  assert.equal(digest(bytes), digest(Buffer.from(previewData.split(',')[1], 'base64')), 'download matches preview pixels');
   if (evidenceDir) await writeFile(join(evidenceDir, filename + '.png'), bytes);
   return { width, height, bytes: bytes.length };
 }
 
-async function observePage(browser, site, viewport, run) {
+async function observePage(browser, site, viewport, run, { intentionalOffline = false } = {}) {
   const context = await browser.newContext({
     viewport: { width: viewport.width, height: viewport.height },
     hasTouch: viewport.touch,
@@ -141,6 +161,8 @@ async function observePage(browser, site, viewport, run) {
   });
   try {
     const faults = [];
+    const consoleErrors = [];
+    const offlineArtwork = new Set();
     const apiWrites = [];
     context.on('request', request => {
       const url = new URL(request.url());
@@ -159,12 +181,29 @@ async function observePage(browser, site, viewport, run) {
     page.on('response', response => {
       if (response.status() >= 400) faults.push(`HTTP ${response.status()} ${new URL(response.url()).pathname}`);
     });
+    page.on('requestfailed', request => {
+      const url = new URL(request.url());
+      const reason = request.failure()?.errorText;
+      if (intentionalOffline && url.origin === site.origin && candidateArtworkFiles.includes(url.pathname) &&
+          reason === 'net::ERR_INTERNET_DISCONNECTED') {
+        offlineArtwork.add(url.href);
+      } else {
+        faults.push(`${reason} ${url.pathname}`);
+      }
+    });
     page.on('console', message => {
-      if (message.type() === 'error') faults.push(message.text());
+      if (message.type() === 'error') consoleErrors.push({ text: message.text(), url: message.location().url });
     });
     const actual = await run(page, context);
+    const unexpectedLog = consoleErrors.filter(({ text, url }) =>
+      !text.includes('net::ERR_INTERNET_DISCONNECTED') || !offlineArtwork.has(url));
     assert.deepEqual(apiWrites, [], 'candidate issued a commercial/auth write');
-    assert.deepEqual(faults, [], 'unexpected browser, resource, or console errors');
+    assert.deepEqual([...faults, ...unexpectedLog], [], 'unexpected browser, resource, or console errors');
+    if (offlineArtwork.size) {
+      await page.waitForFunction(() => !document.querySelector('#modal-content .mq-result-art img'));
+      assert.ok(await page.locator('#modal-content [data-art-unavailable]').count() > 0, 'failed art is replaced safely');
+      return { ...actual, offlineArtwork: [...offlineArtwork].map(url => new URL(url).pathname) };
+    }
     return actual;
   } finally {
     await context.close();
@@ -192,7 +231,7 @@ async function openIntro(page, site, id, viaCatalog = false) {
   }
   await action(page, 'start-test').waitFor();
   assert.equal(new URL(page.url()).pathname, '/candidate/tests/' + id);
-  assert.match(await modal(page).innerText(), /完成|完整基础报告/);
+  assert.match(await modal(page).innerText(), /免登录 · 免费完整报告/);
   await assertLayout(page, 'intro');
 }
 
@@ -245,21 +284,26 @@ async function assertResult(page, site, id, expected) {
   const structure = await keys.first().locator('[data-report-block]').evaluateAll(
     blocks => blocks.map(block => block.dataset.reportBlock));
   assert.deepEqual(structure, reportStructures[id], 'the report emphasizes the requested type-specific sections');
-  const observedScore = await page.evaluate(async ({ origin, testId, letters }) => {
+  const observed = await page.evaluate(async ({ origin, testId, letters }) => {
     const { getCandidateTest } = await import(origin + '/js/productContent.js');
     const { TestEngine } = await import(origin + '/js/tests.js');
     const engine = new TestEngine();
     const test = getCandidateTest(testId);
     engine.startTest(test);
-    [...letters].forEach((letter, index) => {
+    const selectedOptions = [...letters].map((letter, index) => {
       const answer = test.questions[index].options.findIndex(option => option.id.endsWith('-' + letter));
       if (!engine.selectAnswer(index, answer)) throw new Error('Fixture did not find the stable option');
+      return test.questions[index].options[answer].text;
     });
-    return Math.max(...Object.values(engine.scores));
+    return { topScore: Math.max(...Object.values(engine.scores)), selectedOptions };
   }, { origin: site.origin, testId: id, letters: expected.answers });
-  assert.equal(observedScore, expected.topScore, 'engine score equals independent numerical fixture');
+  assert.equal(observed.topScore, expected.topScore, 'engine score equals independent numerical fixture');
+  for (const entry of await keys.all()) {
+    const evidence = await entry.locator('.mq-evidence-list li strong').allTextContents();
+    assert.ok(evidence.length > 0, 'result explains its actual evidence');
+    assert.ok(evidence.every(text => observed.selectedOptions.includes(text)), 'evidence only cites selected answers');
+  }
   const report = await modal(page).innerText();
-  assert.match(report, /这次的选择|本次选择/);
   const method = modal(page).locator('.mq-report-grid aside');
   await method.getByRole('heading', { name: '使用范围', exact: true }).waitFor();
   assert.match(await method.innerText(), reportLimits[id],
@@ -269,23 +313,55 @@ async function assertResult(page, site, id, expected) {
   await assertLayout(page, 'report');
 }
 
-async function verifyShare(page, site, id, filename, { testFailure = false, includeCharacter = true } = {}) {
+async function cardPreview(page, id, variant) {
+  const stage = modal(page).locator('.mq-share-preview');
+  const canvas = stage.locator(`canvas[data-card-theme="${shareThemes[id]}"][data-card-variant="${variant}"]`);
+  await canvas.waitFor();
+  assert.doesNotMatch(await stage.innerText(), /此结果|原始答|\+\d+|已答|账号/);
+  return canvas.evaluate(element => ({
+    label: element.getAttribute('aria-label'),
+    png: element.toDataURL(),
+  }));
+}
+
+async function downloadPreview(page, filename, preview) {
+  const pending = page.waitForEvent('download');
+  await action(page, 'candidate-download').click();
+  return verifyPng(await pending, filename, preview.png);
+}
+
+async function verifyShare(page, site, id, filename, expected, {
+  testFailure = false, verifyDefaultDownload = false,
+} = {}) {
   await action(page, 'candidate-share').click();
   await action(page, 'candidate-download').waitFor();
-  const preview = modal(page).locator('.mq-share-preview');
-  await preview.waitFor();
+  const invitation = await cardPreview(page, id, 'invite');
+  assert.match(invitation.label, /MindQuiz 心测/);
+  let variant = 'invite';
   if (id === 'spirit-animal') {
     const toggle = action(page, 'candidate-share-toggle');
     assert.equal(await toggle.isChecked(), false, 'share omits result details by default');
-    if (includeCharacter) await toggle.check();
+    for (const name of Object.values(animalNames)) assert.ok(!invitation.label.includes(name));
+    if (verifyDefaultDownload) await downloadPreview(page, filename + '-invite-card', invitation);
+    await toggle.check();
+    variant = expected.keys.length > 1 ? 'tie' : 'role';
   } else {
     assert.equal(await action(page, 'candidate-share-toggle').count(), 0, 'personal reflection result cannot be embedded');
   }
-  assert.equal(await preview.locator('img').evaluate(async image => {
-    await image.decode();
-    return image.naturalWidth > 0;
-  }), true);
-  assert.doesNotMatch(await preview.innerText(), /此结果|原始答|\+\d+|已答|账号/);
+  let preview = await cardPreview(page, id, variant);
+  if (variant !== 'invite') {
+    for (const key of expected.keys) assert.ok(preview.label.includes(animalNames[key]), 'opted-in result appears');
+    for (const key of Object.keys(animalNames).filter(key => !expected.keys.includes(key))) {
+      const selectedNames = expected.keys.map(winner => animalNames[winner]).join('');
+      if (!selectedNames.includes(animalNames[key])) assert.ok(!preview.label.includes(animalNames[key]));
+    }
+    assert.notEqual(invitation.png, preview.png, 'result opt-in changes the preview bitmap');
+    if (variant === 'tie') {
+      const caption = await modal(page).locator('.mq-share-preview figcaption').innerText();
+      assert.match(caption, /并列故事角色/);
+      for (const key of expected.keys) assert.ok(caption.includes(animalNames[key]));
+    }
+  }
   await assertLayout(page, 'share');
   await capture(page, filename + '-share');
   if (testFailure) {
@@ -303,13 +379,13 @@ async function verifyShare(page, site, id, filename, { testFailure = false, incl
     await action(page, 'candidate-download').click();
     await modal(page).getByText(/下载失败|无法生成|未能生成/).first().waitFor();
     assert.ok(await action(page, 'candidate-download').isEnabled(), 'download can recover');
+    preview = await cardPreview(page, id, variant);
   }
-  const pending = page.waitForEvent('download');
-  await action(page, 'candidate-download').click();
-  const png = await verifyPng(await pending, filename + '-card');
+  const png = await downloadPreview(page, filename + '-card', preview);
   await action(page, 'candidate-share-back').click();
   await action(page, 'candidate-save').waitFor();
-  return png;
+  assert.ok(await action(page, 'candidate-share').evaluate(button => button === document.activeElement));
+  return { ...png, variant, invitationHash: createHash('sha256').update(invitation.png).digest('hex') };
 }
 
 async function verifyHistory(page, site, filename) {
@@ -320,6 +396,9 @@ async function verifyHistory(page, site, filename) {
   assert.equal(await entries.count(), 0, 'report and PNG download did not silently save history');
   assert.ok(!(await stored()) || JSON.parse(await stored()).length === 0, 'no implicit record in storage');
   await action(page, 'candidate-save').click();
+  const status = modal(page).locator('.mq-report-tools [role="status"]');
+  assert.match(await status.innerText(), /已保存结果摘要/);
+  assert.ok(await status.evaluate(node => node === document.activeElement));
   assert.equal(await action(page, 'candidate-save').isDisabled(), true);
   await action(page, 'close-modal').first().click();
   await entries.first().waitFor();
@@ -400,7 +479,7 @@ async function exercisePath(page, site, viewport, id, fixture) {
   await answerQuestions(page, fixture, expected.answers, desktop ? 'double' : 'touch');
   await assertResult(page, site, id, expected);
   await capture(page, filename + '-report');
-  const png = await verifyShare(page, site, id, filename, { testFailure: desktop });
+  const png = await verifyShare(page, site, id, filename, expected, { testFailure: desktop });
   await verifyHistory(page, site, filename);
   return { id, viewport: [viewport.width, viewport.height], winners: expected.keys, independentScore: expected.topScore, png };
 }
@@ -486,11 +565,73 @@ async function checkUnavailableStorage(page, site, id, fixture) {
   return { id, answerWorks: true, saveFailureShown: true };
 }
 
+async function verifyIllustratedFox(page, site) {
+  const id = 'spirit-animal';
+  const expected = { answers: 'AAAADBBBBB', keys: ['fox'], topScore: 10 };
+  await openIntro(page, site, id);
+  await action(page, 'start-test').click();
+  await answerQuestions(page, fixtures[id], expected.answers, 'click');
+  await assertResult(page, site, id, expected);
+  const png = await verifyShare(page, site, id, id + '-fox-desktop', expected, { verifyDefaultDownload: true });
+  return { id, winner: 'fox', independentScore: 10, downloadedInvite: true, png };
+}
+
+async function verifyCardLayouts(page, site) {
+  await page.goto(site.url);
+  return page.evaluate(async names => {
+    const { candidateCardFields, renderCandidateCardPreview } = await import('/js/productShare.js');
+    const { getCandidateTest } = await import('/js/productContent.js');
+    const spirit = getCandidateTest('spirit-animal');
+    const forbiddenReport = new Proxy({}, { get() { throw new Error('private report accessed'); } });
+    for (const id of ['spirit-animal', 'communication-style', 'happiness-source']) {
+      const fields = candidateCardFields(getCandidateTest(id), forbiddenReport, id !== 'spirit-animal');
+      if (fields.variant !== 'invite' || fields.items.length !== 0 || !fields.imageUrl) {
+        throw new Error('Invite contains private report model fields');
+      }
+    }
+    const winners = Object.keys(names).map(key => ({ key, name: 'private-stand-in', evidence: ['private-evidence'] }));
+    const all = candidateCardFields(spirit, { winners }, true);
+    if (all.items.length !== 12 || JSON.stringify(all).includes('private-') ||
+        all.items.filter(item => item.imageUrl).length !== 3 || all.items.filter(item => item.symbol).length !== 9) {
+      throw new Error('Role art allowlist or canonical label count changed');
+    }
+    const paint = [];
+    const original = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (text, x, y) {
+      const size = Number(this.font.match(/([\d.]+)px/)?.[1]);
+      const width = this.measureText(text).width;
+      const left = this.textAlign === 'center' ? x - width / 2 : x;
+      paint.push({ text, left, right: left + width, top: y, bottom: y + size * 1.25,
+        canvasWidth: this.canvas.width, canvasHeight: this.canvas.height });
+      return original.call(this, text, x, y);
+    };
+    try {
+      const manyRoles = await renderCandidateCardPreview(all);
+      const longTitle = '回看最近那些给你留下印象的生活片段，想一想接下来愿意给哪一种体验留出更多时间。'.repeat(3);
+      const longInvite = await renderCandidateCardPreview(candidateCardFields({
+        ...getCandidateTest('happiness-source'), name: longTitle,
+      }, forbiddenReport));
+      for (const name of Object.values(names)) {
+        if (!paint.some(item => item.text === name)) throw new Error('Missing role label in bitmap text operations');
+      }
+      if (paint.some(line => line.left < 0 || line.right > line.canvasWidth ||
+          line.top < 0 || !Number.isFinite(line.bottom) || line.bottom > line.canvasHeight)) {
+        throw new Error('Text operations exceed the export bitmap');
+      }
+      if (!paint.some(line => line.text.length > 12)) throw new Error('Long-title wrapping did not exercise text measurement');
+      return { symbolicRoles: 9, illustratedRoles: 3, tieBitmapHeight: manyRoles.height,
+        longTitleBitmapHeight: longInvite.height, checkedTextOperations: paint.length };
+    } finally {
+      CanvasRenderingContext2D.prototype.fillText = original;
+    }
+  }, animalNames);
+}
+
 async function verifyCoverFailure(browser, site) {
   const context = await browser.newContext();
   try {
     const page = await context.newPage();
-    const coverUrl = site.origin + '/assets/p02-r01/clear-record.webp';
+    const coverUrl = site.origin + '/assets/p02-r02/woodland.webp';
     const runtimeErrors = [];
     let failedDownloads = 0;
     let coverRequests = 0;
@@ -541,7 +682,9 @@ try {
     return { unmarkedQueryRejected: true };
   });
   record('candidate marker guard', queryGuard);
+  const invitationHashes = new Set();
   for (const id of testIds) {
+    const hashesForTest = new Set();
     for (const viewport of viewports) {
       let actual;
       try {
@@ -550,13 +693,22 @@ try {
         console.error(JSON.stringify({ check: 'core candidate path', result: 'fail', id, viewport: viewport.name, message: error.message }));
         throw error;
       }
+      hashesForTest.add(actual.png.invitationHash);
       record('core candidate path', actual);
     }
+    assert.equal(hashesForTest.size, 1, 'invitation pixels are independent of answers, results and viewport');
+    invitationHashes.add([...hashesForTest][0]);
     record('refresh, exit, resume, offline', await observePage(browser, site, viewports[0],
-      (page, context) => verifyInterruptedSessions(page, context, site, id, fixtures[id])));
+      (page, context) => verifyInterruptedSessions(page, context, site, id, fixtures[id]), { intentionalOffline: true }));
     record('storage failure', await observePage(browser, site, viewports[0],
       page => checkUnavailableStorage(page, site, id, fixtures[id])));
   }
+  assert.equal(invitationHashes.size, testIds.length, 'each test uses visually distinct invitation output');
+  record('default invitation privacy', { tests: testIds.length, goal: 'same pixels across distinct results, different pixels across themes' });
+  record('illustrated fox and default animal PNG', await observePage(browser, site, viewports[0],
+    page => verifyIllustratedFox(page, site)));
+  record('card privacy and export typography stress', await observePage(browser, site, viewports[3],
+    page => verifyCardLayouts(page, site)));
   record('cover asset HTTP failure', await verifyCoverFailure(browser, site));
 } finally {
   await browser?.close();

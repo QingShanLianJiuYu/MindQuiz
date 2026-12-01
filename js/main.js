@@ -689,7 +689,7 @@ function publishCandidateReport(attempt, result) {
   renderCurrentCandidateReport(attempt);
 }
 
-function renderCurrentCandidateReport(attempt) {
+function renderCurrentCandidateReport(attempt, focusSelector = '') {
   attempt.screen = 'report';
   attempt.includeResult = false;
   const relatedTests = product.content.listCandidateTests().filter(test => test.id !== attempt.test.id);
@@ -698,7 +698,9 @@ function renderCurrentCandidateReport(attempt) {
     notice: attempt.reportNotice,
     relatedTests,
   });
-  focusModalHeading();
+  const target = focusSelector && modalContent.querySelector(focusSelector);
+  if (target) target.focus();
+  else focusModalHeading();
 }
 
 function renderCurrentCandidateShare(attempt, options = {}) {
@@ -718,7 +720,7 @@ async function handleCandidateCompleteAction(action, target) {
         attempt.saved = product.storage.saveCandidateReport(attempt.test, attempt.report);
         attempt.reportNotice = attempt.saved ? '已保存结果摘要到本机历史。' :
           '当前浏览器无法保存，仍可阅读和分享本次报告。';
-        renderCurrentCandidateReport(attempt);
+        renderCurrentCandidateReport(attempt, '.mq-report-tools [role="status"]');
         refreshHistory();
       }
       break;
@@ -733,8 +735,7 @@ async function handleCandidateCompleteAction(action, target) {
       modalContent.querySelector('[data-action="candidate-share-toggle"]')?.focus();
       break;
     case 'candidate-share-back':
-      renderCurrentCandidateReport(attempt);
-      modalContent.querySelector('[data-action="candidate-share"]')?.focus();
+      renderCurrentCandidateReport(attempt, '[data-action="candidate-share"]');
       break;
     case 'candidate-copy-link': {
       let copied = false;

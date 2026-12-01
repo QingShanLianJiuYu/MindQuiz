@@ -1,5 +1,6 @@
 /** UI rendering for the isolated MindQuiz candidate. The app owns actions and state. */
-import { candidateCardFields, candidateCoverUrl, candidatePublicUrl } from './productShare.js';
+import { candidateCharacterArt, candidateTopic } from './productArt.js';
+import { candidateCardFields, candidatePublicUrl, renderCandidateCardPreview } from './productShare.js';
 const styleSheet = new URL('../css/product-candidate.css', import.meta.url).href;
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
@@ -11,12 +12,28 @@ function wordmark() {
   return '<span class="mq-mark" aria-hidden="true"></span><strong>MindQuiz</strong><span>心测</span>';
 }
 
-function cover() {
-  return `<img class="mq-cover" src="${text(candidateCoverUrl)}" alt="" width="960" height="640">`;
+function cover(url, className, alt = '') {
+  return `<img class="${className}" src="${text(url)}" alt="${text(alt)}" width="780" height="520" decoding="async">`;
+}
+
+function useTopic(container, testId) {
+  if (candidateTopic(testId)) container.dataset.topic = testId;
+  else delete container.dataset.topic;
+}
+
+function artworkFallback(container) {
+  for (const image of container.querySelectorAll('.mq-card-art img, .mq-intro-art img, .mq-result-art img')) {
+    const removeFailedImage = () => {
+      image.parentElement.dataset.artUnavailable = '';
+      image.remove();
+    };
+    if (image.complete && !image.naturalWidth) removeFailedImage();
+    else image.addEventListener('error', removeFailedImage, { once: true });
+  }
 }
 
 function notice(value) {
-  return value ? `<p class="mq-notice" role="status">${text(value)}</p>` : '';
+  return value ? `<p class="mq-notice" role="status" tabindex="-1">${text(value)}</p>` : '';
 }
 
 /** Swap only the presentation in the existing app shell. Called after candidate entry is authorized. */
@@ -49,32 +66,35 @@ export function activateCandidateView() {
   banner.closest('section').className = 'mq-hero-section';
   banner.innerHTML = `<div>
     <h1>慢一点，认识自己。</h1>
-    <p>从一个短测试开始。做完就能看到这次选择的解释和一个可以尝试的小行动。</p>
-    <a class="mq-button mq-primary" href="#tests-section">浏览测试</a>
-  </div>${cover()}`;
+    <p>用几分钟探索故事里的自己、日常沟通，或最近让你满足的小事。做完就能看到依据和一个小建议。</p>
+  </div>`;
 
   const directory = tests.firstElementChild;
   directory.className = 'mq-shell';
   directory.firstElementChild.className = 'mq-section-head';
-  directory.firstElementChild.innerHTML = '<h2>选一个想探索的主题</h2><p>免登录 · 完整基础报告</p>';
+  directory.firstElementChild.innerHTML = '<h2>选一个想探索的主题</h2><p>免登录 · 免费完整报告</p>';
   tests.after(history);
   history.firstElementChild.className = 'mq-shell';
   footer.className = 'mq-footer';
   footer.innerHTML = `<div class="mq-shell" id="candidate-privacy">
     <h2>方法与隐私</h2>
     <p>测试按这次的选择生成报告。开始前可以查看方法与适用范围。</p>
-    <p>开启本机续答后，最后一次保存起 24 小时内可恢复。过期草稿在下次打开对应测试时清除。完成记录需要主动保存，可在本机历史中清除。</p>
+    <p>开启本机续答后，最后一次保存起 24 小时内可恢复。过期草稿在下次打开对应测试时清除。主动保存的历史只有结果名称和版本等摘要，可随时清除。</p>
   </div>`;
 }
 
 export function renderCandidateCatalog(tests, container) {
   container.className = 'mq-directory';
-  container.innerHTML = tests.map(test => `<button type="button" class="test-card mq-test" data-action="open-intro" data-test-id="${text(test.id)}">
-    <span class="mq-topic-icon" aria-hidden="true"></span>
-    <span class="mq-test-text"><span class="mq-category">${text(test.claimStatus)}</span><strong>${text(test.name)}</strong><span>${text(test.summary)}</span></span>
-    <span class="mq-metadata">${test.questions.length} 题 · 约 ${text(test.duration)} 分钟</span>
-    <span class="mq-arrow" aria-hidden="true">→</span>
-  </button>`).join('');
+  container.innerHTML = tests.map(test => {
+    const topic = candidateTopic(test.id);
+    return `<button type="button" class="test-card mq-test" data-action="open-intro" data-topic="${text(test.id)}" data-test-id="${text(test.id)}">
+      ${topic ? `<span class="mq-card-art" aria-hidden="true">${cover(topic.cover, 'mq-cover')}</span>` : ''}
+      <span class="mq-test-text"><span class="mq-category">${text(test.claimStatus)}</span><strong>${text(test.name)}</strong><span>${text(test.summary)}</span></span>
+      <span class="mq-metadata">${test.questions.length} 题 · 约 ${text(test.duration)} 分钟</span>
+      <span class="mq-arrow" aria-hidden="true">→</span>
+    </button>`;
+  }).join('');
+  artworkFallback(container);
 }
 
 function stageBar(action = 'close-modal', label = '返回测试目录') {
@@ -85,21 +105,27 @@ function stageBar(action = 'close-modal', label = '返回测试目录') {
 }
 
 export function renderCandidateIntro(test, container, { canResume = false, notice: message = '' } = {}) {
+  useTopic(container, test.id);
+  const topic = candidateTopic(test.id);
   container.innerHTML = `${stageBar()}
   <div class="mq-shell mq-stage mq-intro-grid">
     <div class="mq-intro-main">
       <p class="mq-category">${text(test.claimStatus)}</p>
       <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${text(test.name)}</h2>
       <p class="mq-lead">${text(test.summary)}</p>
-      <dl class="mq-facts"><div><dt>题目</dt><dd>${test.questions.length} 题</dd></div><div><dt>时间</dt><dd>约 ${text(test.duration)} 分钟</dd></div><div><dt>报告</dt><dd>免登录 · 完整基础报告</dd></div></dl>
+      <dl class="mq-facts"><div><dt>题目</dt><dd>${test.questions.length} 题</dd></div><div><dt>时间</dt><dd>约 ${text(test.duration)} 分钟</dd></div><div><dt>报告</dt><dd>免登录 · 免费完整报告</dd></div></dl>
       <div class="mq-intro-copy"><h3>适合谁</h3><p>${text(test.audience)}</p><h3>做完会看到什么</h3><p>${text(test.purpose)}</p></div>
       <div class="mq-actions">
         ${canResume ? '<button type="button" class="mq-button mq-primary" data-action="resume-test">继续答题</button><button type="button" class="mq-button" data-action="restart-test">重新开始</button>' : '<button type="button" class="mq-button mq-primary" data-action="start-test">开始答题</button>'}
       </div>
+      <p class="mq-save-hint">续答草稿和结果摘要都需你主动保存，留在此浏览器。</p>
       ${notice(message)}
     </div>
-    <aside class="mq-aside"><h3>方法与使用范围</h3><p>${text(test.method)}</p><p>${text(test.limitations)}</p></aside>
+    <aside class="mq-aside"><h3>方法与使用范围</h3><p>${text(test.method)}</p><p>${text(test.limitations)}</p>
+      ${topic ? `<div class="mq-intro-art" aria-hidden="true">${cover(topic.cover, 'mq-cover')}</div>` : ''}
+    </aside>
   </div>`;
+  artworkFallback(container);
 }
 
 export function renderCandidateQuestion(test, index, selectedOption, container, {
@@ -108,6 +134,7 @@ export function renderCandidateQuestion(test, index, selectedOption, container, 
   const question = test.questions[index];
   const total = test.questions.length;
   const label = index + 1 === total ? '查看结果' : '下一题';
+  useTopic(container, test.id);
   container.innerHTML = `${stageBar('close-modal', '退出答题')}
   <div class="mq-shell mq-stage mq-question-grid">
     <aside class="mq-aside mq-progress">
@@ -124,11 +151,11 @@ export function renderCandidateQuestion(test, index, selectedOption, container, 
           <span class="mq-option-marker" aria-hidden="true"></span><span>${text(option.text)}</span>
         </button>`).join('')}
       </div>
+      <p id="candidate-question-error" class="mq-error" role="alert"${error ? '' : ' hidden'}>${text(error)}</p>
       <div class="mq-actions mq-quiz-actions">
         <button type="button" class="mq-button" data-action="go-back" ${index === 0 ? 'disabled' : ''}>上一题</button>
         <button type="button" class="mq-button mq-primary" data-action="next-question">${label}</button>
       </div>
-      <p id="candidate-question-error" class="mq-error" role="alert"${error ? '' : ' hidden'}>${text(error)}</p>
       ${showDraftControl ? `<div class="mq-draft"><label><input type="checkbox" data-action="candidate-draft"${draftEnabled ? ' checked' : ''}> 在本机保留进度（24 小时）</label><p>可随时关闭和清除。下次可从测试介绍继续。</p></div>` : ''}
       ${notice(message)}
     </div>
@@ -137,7 +164,8 @@ export function renderCandidateQuestion(test, index, selectedOption, container, 
 
 const reportFormats = {
   character: {
-    summary: '以下内容来自这一次的选择。',
+    summary: '这次的选择给了故事角色一些线索。',
+    heading: '角色怎样行动',
     sections: [
       ['evidence', '这次的选择'],
       ['example', '在什么情境下有用'],
@@ -148,6 +176,7 @@ const reportFormats = {
   },
   communication: {
     summary: '从这次的选择里，看看你通常怎样开启一段对话。',
+    heading: '试着开口',
     sections: [
       ['action', '下一次怎么开口'],
       ['evidence', '支持这种开场的选择'],
@@ -158,6 +187,7 @@ const reportFormats = {
   },
   reflection: {
     summary: '从这次的选择里，回看哪些近期片段让你觉得满足。',
+    heading: '把结果放回最近的生活',
     sections: [
       ['example', '回看一个近期片段'],
       ['evidence', '让你留意到这个主题的选择'],
@@ -174,11 +204,17 @@ function reportEvidence(questions, evidence) {
   </li>`).join('')}</ul>`;
 }
 
-function reportEntry(test, winner, sections, tied) {
+function reportEntry(test, winner, format, tied) {
+  const art = test.reportKind === 'character' ? candidateCharacterArt(winner.key) : null;
+  const roleCaption = test.reportKind === 'character' && winner.headline !== winner.name ? winner.headline : '';
   return `<article class="mq-result-entry" data-result-key="${text(winner.key)}">
-    <h3>${tied ? text(winner.name) : '依据与建议'}</h3>
-    ${winner.headline !== winner.name ? `<p class="mq-result-headline">${text(winner.headline)}</p>` : ''}
-    ${sections.map(([key, heading]) => {
+    <div class="mq-result-entry-head">
+      <h3>${text(tied ? winner.name : format.heading)}</h3>
+      ${roleCaption ? `<p class="mq-result-headline">${text(roleCaption)}</p>` : ''}
+      ${tied && winner.rationale ? `<p class="mq-result-rationale">${text(winner.rationale)}</p>` : ''}
+    </div>
+    ${art ? `<figure class="mq-result-art">${cover(art, 'mq-cover', `${winner.name}的原创角色插画`)}</figure>` : ''}
+    ${format.sections.map(([key, heading]) => {
       if (key === 'evidence' && !winner.evidence.length) return '';
       const content = key === 'evidence' ? reportEvidence(test.questions, winner.evidence) : `<p>${text(winner[key])}</p>`;
       return `<section class="mq-report-block${key === 'action' ? ' mq-action-note' : ''}" data-report-block="${key}">
@@ -190,21 +226,26 @@ function reportEntry(test, winner, sections, tied) {
 
 export function renderCandidateResult(test, report, container, { saved = false, notice: message = '', relatedTests = [] } = {}) {
   const { winners } = report;
-  const displayName = winners.map(winner => winner.name).join('、');
+  const tied = winners.length > 1;
   const format = reportFormats[test.reportKind];
   const related = relatedTests.filter(item => item.id !== test.id);
+  useTopic(container, test.id);
   container.innerHTML = `${stageBar()}
   <div class="mq-shell mq-stage">
-    <header class="mq-report-heading"><div>
+    <header class="mq-report-heading">
       <p class="mq-category">${text(test.claimStatus)}结果</p>
-      <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${text(displayName)}</h2>
-      <p class="mq-lead">${winners.length > 1 ? '这些结果在本次选择中的分数相同，都可以阅读。' : format.summary}</p>
-      <div class="mq-actions"><button type="button" class="mq-button mq-primary" data-action="candidate-share">预览分享</button><button type="button" class="mq-button" data-action="candidate-save"${saved ? ' disabled' : ''}>${saved ? '已保存在本机' : '保存到本机'}</button></div>
-      <p class="mq-save-hint">保存后可从本机历史查看结果名称和版本。</p>
-      ${notice(message)}
-    </div>${cover()}</header>
+      <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${tied ? '并列结果' : text(winners[0].name)}</h2>
+      ${tied ? `<ul class="mq-winner-list" aria-label="本次并列结果">${winners.map(winner => `<li>${text(winner.name)}</li>`).join('')}</ul>` : ''}
+      <p class="mq-lead">${text(tied ? '这些结果在本次选择中的分数相同，都可以阅读。' : (winners[0].rationale || format.summary))}</p>
+    </header>
     <div class="mq-report-grid">
-      <div class="mq-report-entries">${winners.map(winner => reportEntry(test, winner, format.sections, winners.length > 1)).join('')}</div>
+      <div class="mq-report-entries">${winners.map(winner => reportEntry(test, winner, format, tied)).join('')}
+        <div class="mq-report-tools">
+          <div class="mq-actions"><button type="button" class="mq-button" data-action="candidate-share">预览分享</button><button type="button" class="mq-button" data-action="candidate-save"${saved ? ' disabled' : ''}>${saved ? '已保存摘要' : '保存结果摘要'}</button></div>
+          <p class="mq-save-hint">本机历史只保留结果名称、完成时间和版本。</p>
+          ${notice(message)}
+        </div>
+      </div>
       <aside class="mq-aside"><h3>结果如何计算</h3><p>${text(test.method)}</p><h3>使用范围</h3><p>${text(test.limitations)}</p>
         <details class="mq-versions"><summary>本次内容版本</summary><p>题目 ${text(report.version.content)}<br>计分 ${text(report.version.scoring)}<br>解释 ${text(report.version.report)}</p></details>
       </aside>
@@ -212,6 +253,7 @@ export function renderCandidateResult(test, report, container, { saved = false, 
     ${related.length ? `<section class="mq-related"><h3>继续探索</h3><div class="mq-actions">${related.map(item => `<button type="button" class="mq-button" data-action="open-recommend" data-test-id="${text(item.id)}">${text(item.name)}</button>`).join('')}</div></section>` : ''}
     <div class="mq-actions"><button type="button" class="mq-button" data-action="restart-test">重新测试</button><button type="button" class="mq-button" data-action="close-modal">返回目录</button></div>
   </div>`;
+  artworkFallback(container);
 }
 
 function completedDate(record) {
@@ -220,11 +262,11 @@ function completedDate(record) {
 }
 
 export function renderCandidateHistory(records, container, { notice: message = '' } = {}) {
-  container.innerHTML = `<div class="mq-section-head"><h2 tabindex="-1">本机历史</h2>${records.length ? '<button type="button" class="mq-link" data-action="candidate-clear-history">清除记录</button>' : ''}</div>
+  container.innerHTML = `<div class="mq-section-head"><h2 tabindex="-1">本机历史</h2>${records.length ? '<button type="button" class="mq-link" data-action="candidate-clear-history">清除本机摘要</button>' : ''}</div>
     ${records.length ? `<ul class="mq-history-list">${records.map(record => `<li>
       <button type="button" class="mq-link" data-action="candidate-history" data-record-id="${text(record.testId)}">${text(record.testName)} · ${text(historyResultName(record))}</button>
-      <small>${text(completedDate(record))} · 解释 ${text(record.version?.report || '未知')}</small>
-    </li>`).join('')}</ul>` : '<p>这里会显示你主动保存的测试完成记录。</p>'}
+      <small>结果摘要 · ${text(completedDate(record))} · 解释 ${text(record.version?.report || '未知')}</small>
+    </li>`).join('')}</ul>` : '<p>这里会显示你主动保存的测试结果摘要。</p>'}
     ${notice(message)}`;
 }
 
@@ -233,12 +275,13 @@ function historyResultName(record) {
 }
 
 export function renderCandidateHistoryRecord(record, container) {
+  useTopic(container, record.testId);
   container.innerHTML = `${stageBar()}
   <div class="mq-shell mq-stage">
-    <article class="mq-aside mq-history-reader"><p class="mq-category">本机完成记录</p>
+    <article class="mq-aside mq-history-reader"><p class="mq-category">本机结果摘要</p>
       <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${text(historyResultName(record))}</h2>
       <p>${text(record.testName)} · ${text(completedDate(record))}</p>
-      <p>只保存了这次的结果名称和版本。你可以重新开始测试。</p>
+      <p>这条摘要包含结果名称、完成时间和内容版本。你可以重新开始测试，生成一份新报告。</p>
       <details class="mq-versions"><summary>记录版本</summary><p>题目 ${text(record.version?.content || '未知')}<br>计分 ${text(record.version?.scoring || '未知')}<br>解释 ${text(record.version?.report || '未知')}</p></details>
       <div class="mq-actions"><button type="button" class="mq-button mq-primary" data-action="open-recommend" data-test-id="${text(record.testId)}">查看测试介绍</button></div>
     </article>
@@ -249,11 +292,12 @@ export function renderCandidateShare(test, report, container, {
   includeResult = false, notice: message = '', manualCopy = false, isDownloading = false
 } = {}) {
   const fields = candidateCardFields(test, report, includeResult);
+  useTopic(container, test.id);
   container.innerHTML = `${stageBar('candidate-share-back', '返回结果')}
   <div class="mq-shell mq-stage mq-share-grid">
     <div><h2 id="test-modal-title" data-quiz-heading tabindex="-1">预览分享</h2>
       <p class="mq-lead">卡片只包含预览里的内容。候选链接仅在当前预览环境打开。</p>
-      ${test.reportKind === 'character' ? `<label class="mq-share-select"><input type="checkbox" data-action="candidate-share-toggle"${includeResult ? ' checked' : ''}> 卡片显示角色名称</label>` : ''}
+      ${test.reportKind === 'character' ? `<label class="mq-share-select"><input type="checkbox" data-action="candidate-share-toggle"${includeResult ? ' checked' : ''}> 在卡片中加入角色结果</label>` : ''}
       <div class="mq-actions">
         <button type="button" class="mq-button mq-primary" data-action="candidate-download"${isDownloading ? ' disabled' : ''}>${isDownloading ? '正在生成图片' : '下载卡片'}</button>
         <button type="button" class="mq-button" data-action="candidate-copy-link">复制测试链接</button>
@@ -261,8 +305,18 @@ export function renderCandidateShare(test, report, container, {
       ${manualCopy ? `<label class="mq-copy-field">手动复制测试链接 <input type="url" data-candidate-copy-value readonly value="${text(candidatePublicUrl(test.id))}"></label>` : ''}
       ${notice(message)}
     </div>
-    <figure class="mq-share-preview">${cover()}
-      <figcaption><p>${text(fields.label)}</p><strong>${text(fields.title)}</strong>${fields.footer ? `<small>${text(fields.footer)}</small>` : ''}</figcaption>
+    <figure class="mq-share-preview">
+      <div class="mq-share-art"><p role="status">正在生成卡片预览</p></div>
+      <figcaption><p>${text(fields.label)}</p><strong>${text(fields.title)}</strong>
+        ${fields.items?.length > 1 ? `<p>${text(fields.items.map(item => item.name).join('、'))}</p>` : ''}
+        ${fields.footer ? `<small>${text(fields.footer)}</small>` : ''}
+      </figcaption>
     </figure>
   </div>`;
+  const preview = container.querySelector('.mq-share-art');
+  renderCandidateCardPreview(fields).then(canvas => {
+    if (preview.isConnected) preview.replaceChildren(canvas);
+  }).catch(() => {
+    if (preview.isConnected) preview.firstElementChild.textContent = '图片预览暂时不可用。你可以重试下载或复制测试链接。';
+  });
 }

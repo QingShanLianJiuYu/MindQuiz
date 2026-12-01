@@ -135,3 +135,47 @@ test('happiness-source rotates displayed positions while keeping stable option I
     'CADB', 'DBAC', 'BDCA', 'ACBD', 'DCBA', 'BACD',
   ]);
 });
+
+test('new advice has its own report version and preserves completed-record names', () => {
+  const stableNames = {
+    'spirit-animal': ['狼', '鹰', '熊', '狐狸', '猫头鹰', '海豚', '鹿', '豹', '蝴蝶', '龟', '狮子', '蛇'],
+    'communication-style': ['先讲重点', '先核对信息', '先说感受与意图', '先听清彼此需求'],
+    'happiness-source': ['连接与陪伴', '推进与完成', '探索与选择', '安静与舒缓'],
+  };
+  for (const quiz of listCandidateTests()) {
+    assert.deepEqual(quiz.versions, {
+      content: `${quiz.id}-p02-r01-content-v1`,
+      scoring: 'p02-r01-weighted-highest-ties-v1',
+      report: `${quiz.id}-p02-r02-report-v1`,
+    });
+
+    const results = Object.values(quiz.results);
+    assert.deepEqual(results.map(result => result.name), stableNames[quiz.id]);
+    for (const section of ['headline', 'rationale', 'example', 'strength', 'limitation', 'action']) {
+      const text = results.map(result => result[section]);
+      assert.ok(text.every(value => typeof value === 'string' && value.trim()), `${quiz.id} ${section}`);
+      assert.equal(new Set(text).size, results.length, `${quiz.id} ${section} differentiates every result`);
+    }
+    if (quiz.id === 'communication-style') {
+      assert.ok(results.every(result => /「[^」]+[？。]」/.test(result.action)), 'each action includes words users can try');
+    }
+    if (quiz.id === 'happiness-source') {
+      assert.ok(results.every(result => /(?:愿意的话|可以).*过去两周/.test(result.example)), 'recall is recent and optional');
+      assert.ok(results.every(result => /^(?:愿意的话|如果)/.test(result.action)), 'actions remain optional');
+    }
+  }
+});
+
+test('similar answers keep the result but show different actual responses', () => {
+  const run = letters => {
+    const { quiz, engine, result } = complete({ testId: 'communication-style', letters });
+    const { winners } = buildCandidateReport(quiz, result, engine.answers);
+    assert.equal(winners.length, 1);
+    assert.equal(winners[0].key, 'analytical');
+    assert.equal(winners[0].rationale, quiz.results.analytical.rationale);
+    return winners[0].evidence.map(({ optionId }) => optionId);
+  };
+
+  assert.deepEqual(run('BADCDA'), ['C-01-B', 'C-02-A']);
+  assert.deepEqual(run('AADCDA'), ['C-02-A', 'C-03-D']);
+});

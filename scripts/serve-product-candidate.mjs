@@ -30,10 +30,15 @@ const publicFiles = new Set([
   '/favicon.svg',
   '/css/style.css',
   '/css/product-candidate.css',
-  '/assets/p02-r01/clear-record.webp',
+  '/assets/p02-r02/woodland.webp',
+  '/assets/p02-r02/conversation.webp',
+  '/assets/p02-r02/everyday.webp',
+  '/assets/p02-r02/lion.webp',
+  '/assets/p02-r02/fox.webp',
+  '/assets/p02-r02/owl.webp',
   ...[
     'api', 'auth', 'authModal', 'components', 'confetti', 'data', 'history',
-    'main', 'payChannel', 'paywall', 'productContent', 'productShare', 'productStorage', 'productView',
+    'main', 'payChannel', 'paywall', 'productArt', 'productContent', 'productShare', 'productStorage', 'productView',
     'share', 'tests', 'userCenter', 'whimsy',
   ].map(module => `/js/${module}.js`),
 ]);
