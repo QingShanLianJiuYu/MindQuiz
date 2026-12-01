@@ -1,0 +1,74 @@
+{
+  "method": "Synthetic seat vectors prepared from the fixed prompt IDs. Expected output follows only two matching declared offers and two separate release permissions.",
+  "questionIds": ["DPA-01", "DPA-02", "DPA-03", "DPA-04"],
+  "answerVectors": {
+    "first": ["DPA-01-edges", "DPA-02-turns", "DPA-03-park", "DPA-04-keep"],
+    "second": ["DPA-01-pattern", "DPA-02-turns", "DPA-03-inspect", "DPA-04-sort"],
+    "firstEdited": ["DPA-01-fan", "DPA-02-turns", "DPA-03-switch", "DPA-04-pack"],
+    "firstDeferred": ["DPA-01-defer", "DPA-02-defer", "DPA-03-defer", "DPA-04-defer"]
+  },
+  "sharedCases": [
+    {
+      "id": "one-identical-offer-and-two-permissions",
+      "vectors": ["first", "second"],
+      "offers": ["DPA-02-turns", "DPA-02-turns"],
+      "allowTheme": [true, true],
+      "expectedPrompt": "shared-DPA-02-turns"
+    },
+    {
+      "id": "unoffered-input-changes-do-not-change-the-result",
+      "vectors": ["firstEdited", "second"],
+      "offers": ["DPA-02-turns", "DPA-02-turns"],
+      "allowTheme": [true, true],
+      "expectedPrompt": "shared-DPA-02-turns"
+    },
+    {
+      "id": "different-offers-even-though-another-answer-is-the-same",
+      "vectors": ["first", "second"],
+      "offers": ["DPA-01-edges", "DPA-01-pattern"],
+      "allowTheme": [true, true],
+      "expectedPrompt": "pair-plan-neutral"
+    },
+    {
+      "id": "one-withholds-an-offer",
+      "vectors": ["first", "second"],
+      "offers": [null, "DPA-02-turns"],
+      "allowTheme": [true, true],
+      "expectedPrompt": "pair-plan-neutral"
+    },
+    {
+      "id": "complete-using-defer-and-voluntary-no-offer",
+      "vectors": ["firstDeferred", "second"],
+      "offers": [null, null],
+      "allowTheme": [true, true],
+      "expectedPrompt": "pair-plan-neutral"
+    },
+    {
+      "id": "matching-offers-with-first-seat-neutral-only",
+      "vectors": ["first", "second"],
+      "offers": ["DPA-02-turns", "DPA-02-turns"],
+      "allowTheme": [false, true],
+      "expectedPrompt": "pair-plan-neutral"
+    },
+    {
+      "id": "matching-offers-with-second-seat-neutral-only",
+      "vectors": ["first", "second"],
+      "offers": ["DPA-02-turns", "DPA-02-turns"],
+      "allowTheme": [true, false],
+      "expectedPrompt": "pair-plan-neutral"
+    }
+  ],
+  "invalidOffers": [
+    { "vector": "first", "offer": "DPA-01-pattern", "cause": "valid option selected only by the other seat" },
+    { "vector": "first", "offer": "DPA-02-separate", "cause": "valid but unselected own-bank option" },
+    { "vector": "firstDeferred", "offer": "DPA-01-defer", "cause": "selected option has no allowed shared prompt" },
+    { "vector": "first", "offer": "DPA-05-nope", "cause": "unknown option" }
+  ],
+  "idleClock": {
+    "lastActivityAt": 1000,
+    "lastValidAt": 300999,
+    "firstExpiredAt": 301000,
+    "backwardsAt": 999,
+    "limitMs": 300000
+  }
+}
