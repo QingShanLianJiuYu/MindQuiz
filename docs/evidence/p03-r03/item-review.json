@@ -1,0 +1,278 @@
+{
+  "stage": "P03-R03",
+  "candidateId": "logic-challenge",
+  "status": "development-candidate",
+  "versions": {
+    "content": "logic-challenge-p03-r03-content-v1",
+    "scoring": "logic-challenge-p03-r03-scoring-v1",
+    "report": "logic-challenge-p03-r03-report-v1"
+  },
+  "sourceFile": "js/productLogic.js",
+  "sources": {
+    "mindquiz-r03-original": {
+      "provenance": "本轮为 MindQuiz 新作的中文题面、数值与图形组合、选项、文字等价描述及解法。题中几何图形由程序绘制。",
+      "externalQuestionOrAssetInputs": [],
+      "rightsStatus": "已记录原创设计来源，限开发候选。正式内容及发行权审批待签收。"
+    }
+  },
+  "editorialDecisions": [
+    {
+      "finding": "开放式数列或抽象图形可能有多条合理补全规则。",
+      "disposition": "每题明示规则族、步骤或全部条件，答案由给定约束推出。"
+    },
+    {
+      "finding": "初稿每组四题各有一次 A、B、C、D，且组间存在对称顺序。",
+      "disposition": "盲审提出在 LGC-02 和 LGC-11 各交换 A 与 B 的原始选项内容。冻结前完成两处交换，保持全卷 4/4/4/4，打破组内固定配额及组间镜像结构。题目语义和解答保持一致。"
+    },
+    {
+      "finding": "图形题使用填充、位置与方向，纯颜色或省略方向会使部分用户缺失必要条件。",
+      "disposition": "网格按行从左至右描述每个格位和实空属性，箭头补充方向。图形选项写出等价文字，待补格只描述为待补格。"
+    }
+  ],
+  "authorChecks": {
+    "itemCount": 16,
+    "categoryTotals": {
+      "pattern": 4,
+      "sequence": 4,
+      "spatial": 4,
+      "condition": 4
+    },
+    "correctPositionTotals": {
+      "A": 4,
+      "B": 4,
+      "C": 4,
+      "D": 4
+    },
+    "individualStableIds": true,
+    "standaloneOptionFeedback": true,
+    "literalVisualDataChecks": true
+  },
+  "independentReviewFile": "independent-key.json",
+  "evidenceLimits": "此文件记录内容作者静态审查与来源。独立逻辑审查和浏览器、读屏验证分别留证。预计时长为设计估计。没有实测题目难度、信度、常模或诊断主张。",
+  "items": [
+    {
+      "id": "LGC-01",
+      "category": "pattern",
+      "sourceRef": "mindquiz-r03-original",
+      "task": "分别识别形状周期和填充相位",
+      "uniquenessAndAccessCheck": "圈出前三格的形状序列，独立检查实空交替。图案不依赖颜色。",
+      "answerId": "LGC-01-C",
+      "workedSolution": "沿两排依次编号。第 1 到第 3 格是圆、正方形、三角形，第 4 到第 6 格重复这三种形状。第 5 格是实心，所以第 6 格是空心三角形。",
+      "distractorBasis": {
+        "LGC-01-A": "三角形的位置对了。前一格是实心，第六格应为空心。",
+        "LGC-01-B": "空心符合交替。第五格已经是正方形，第六格轮到三角形。",
+        "LGC-01-D": "空心符合交替。圆是每轮第一种形状，第六格仍处在第二轮末尾。"
+      }
+    },
+    {
+      "id": "LGC-02",
+      "category": "pattern",
+      "sourceRef": "mindquiz-r03-original",
+      "task": "同时应用排内形状约束与实心数条件",
+      "uniquenessAndAccessCheck": "上排实心计数为一，下排为零。作为机械核对，两排各用一次圆、正方形、三角形。",
+      "answerId": "LGC-02-B",
+      "workedSolution": "上排前两格里有一个实心图形，第三格是实心。下排前两格分别为空心正方形和空心圆，缺少三角形。前两格的实心数是零，故第三格应填空心三角形。",
+      "distractorBasis": {
+        "LGC-02-A": "下排还缺三角形。前两格里实心为零个，因此第三格应为空心。",
+        "LGC-02-C": "空心符合填充规则。下排已有圆，缺的是三角形。",
+        "LGC-02-D": "下排已经有正方形，而且前两格都为空心，第三格也应为空心。"
+      }
+    },
+    {
+      "id": "LGC-03",
+      "category": "pattern",
+      "sourceRef": "mindquiz-r03-original",
+      "task": "处理列循环映射，再翻转填充",
+      "uniquenessAndAccessCheck": "按三列的下排→上排列映射 1→3、2→1、3→2 列出，不用读者猜移动方向。",
+      "answerId": "LGC-03-D",
+      "workedSolution": "按规则，下排第一格来自上排第三格，下排第二格来自上排第一格。下排第三格因此取上排第二格的实心菱形，再换为空心。",
+      "distractorBasis": {
+        "LGC-03-A": "取对了上排第二格的图形。还需要把实心改为空心。",
+        "LGC-03-B": "这相当于取上排同一列。下排第三格应取上排第二格。",
+        "LGC-03-C": "这相当于取上排第一格。下排第三格应取上排第二格。"
+      }
+    },
+    {
+      "id": "LGC-04",
+      "category": "pattern",
+      "sourceRef": "mindquiz-r03-original",
+      "task": "按筛选、阅读次序、填充替换的三步执行",
+      "uniquenessAndAccessCheck": "将圆标为空心，使其天然被筛掉。四组的顺序和填充在文字中一一列出。",
+      "answerId": "LGC-04-B",
+      "workedSolution": "先从三个图形里留下实心正方形和实心三角形。按从右到左读，顺序是三角形、正方形。把两者都改为空心，得到空心三角形、空心正方形。",
+      "distractorBasis": {
+        "LGC-04-A": "选对了两个形状，也改为了空心。顺序应从右到左，先三角形。",
+        "LGC-04-C": "中间的圆原本就是空心，筛选时应跳过。",
+        "LGC-04-D": "读出次序正确。最后一步需要把两格都改为空心。"
+      }
+    },
+    {
+      "id": "LGC-05",
+      "category": "sequence",
+      "sourceRef": "mindquiz-r03-original",
+      "task": "将交错数列拆成两个等差子列",
+      "uniquenessAndAccessCheck": "明确 1 起始编号和固定差规则。不给开放数列题添加隐含假设。",
+      "answerId": "LGC-05-B",
+      "workedSolution": "第 1、3、5、7 项是 3、7、11、15，每次加 4。第 2、4、6 项是 14、19、24，每次加 5。空位是第 8 项，所以是 24 + 5 = 29。",
+      "distractorBasis": {
+        "LGC-05-A": "这是在第 7 项的 15 上加 5。第 8 项应接在偶数位置的 24 之后。",
+        "LGC-05-C": "从偶数位置的 24 出发对了。加 4 是奇数位置这列的规则。",
+        "LGC-05-D": "这相当于 24 加 6。偶数位置前两次的差都是 5。"
+      }
+    },
+    {
+      "id": "LGC-06",
+      "category": "sequence",
+      "sourceRef": "mindquiz-r03-original",
+      "task": "比较相邻差，再用二阶差续项",
+      "uniquenessAndAccessCheck": "把二阶差恒定写进题干，使末项由给定项和规则决定。",
+      "answerId": "LGC-06-D",
+      "workedSolution": "相邻项相减，得到 5、8、11、14。每个差比前一个差多 3，所以接下来应加 17，得到 47 + 17 = 64。",
+      "distractorBasis": {
+        "LGC-06-A": "从 47 又加了上一次的差 14。相邻的差还需要增加 3。",
+        "LGC-06-B": "从 47 加了 15。这让差只增加了 1，已知各次差都增加 3。",
+        "LGC-06-C": "从 47 加了 20。差 14 的下一项是 17，20 要再往后一步。"
+      }
+    },
+    {
+      "id": "LGC-07",
+      "category": "sequence",
+      "sourceRef": "mindquiz-r03-original",
+      "task": "从已知项确定固定乘数及固定减数",
+      "uniquenessAndAccessCheck": "未将唯一性建立在猜出作者偏好上。两个非零相邻差之比固定乘数，再代一对已知值确定减数。",
+      "answerId": "LGC-07-A",
+      "workedSolution": "相邻项的差是 5、10、20。因为每一步减去同一个数，相邻的差按同一个乘数放大，所以乘数是 2。8 × 2 − 13 = 3，减数因此为 3。代回得到 43 × 2 − 3 = 83。",
+      "distractorBasis": {
+        "LGC-07-B": "这是 43 乘 2，还需要减去固定的 3。",
+        "LGC-07-C": "乘 2 后共减去了 6。前几步确立的是每次只减 3。",
+        "LGC-07-D": "这把最后一个差 20 照搬了一次。按给定的逐项规则，下一个差会继续翻倍。"
+      }
+    },
+    {
+      "id": "LGC-08",
+      "category": "sequence",
+      "sourceRef": "mindquiz-r03-original",
+      "task": "用循环移动步长追踪环形位置",
+      "uniquenessAndAccessCheck": "明确编号回绕、起点不计一步和目标是第五次的最终落点。",
+      "answerId": "LGC-08-C",
+      "workedSolution": "五次分别走 2、3、4、2、3 格。从 9 出发，依次落在 11、2、6、8、11。第二次经过 12 后回到 1，再走到 2。",
+      "distractorBasis": {
+        "LGC-08-A": "第 4 次移动后落在 8，还需再向前走 3 格。",
+        "LGC-08-B": "从 8 加了 4 格。第 5 次移动对应循环里的 3 格。",
+        "LGC-08-D": "这是从 11 向前走 3 格后的第 2 次落点，后面还要移动三次。"
+      }
+    },
+    {
+      "id": "LGC-09",
+      "category": "spatial",
+      "sourceRef": "mindquiz-r03-original",
+      "task": "追踪 2×2 网格位置的顺时针转动",
+      "uniquenessAndAccessCheck": "题干只要求位置转动。图形的方向不是本题条件。新上排需要逐格保持顺序。",
+      "answerId": "LGC-09-A",
+      "workedSolution": "用原来的位置追踪。原左下顺时针转到左上，原左上转到右上，原右上转到右下，原右下转到左下。新上排是空心正方形、实心圆。",
+      "distractorBasis": {
+        "LGC-09-B": "找到了移到上排的两个图形，但它们的左右顺序颠倒了。",
+        "LGC-09-C": "这是把原来右列按原顺序放上来。顺时针 90 度会把原来左列移到上排。",
+        "LGC-09-D": "这是旋转 180 度后上排的次序。题目要求只旋转 90 度。"
+      }
+    },
+    {
+      "id": "LGC-10",
+      "category": "spatial",
+      "sourceRef": "mindquiz-r03-original",
+      "task": "区分左右镜像的位置与箭头方向",
+      "uniquenessAndAccessCheck": "不使用颜色编码。空实、朝向及原始位置在图形说明中逐一给出，未知的是变换后结果。",
+      "answerId": "LGC-10-C",
+      "workedSolution": "右上来自原左上的实心向右箭头。左右镜像让它向左。左下来自原右下的空心向上箭头，它的竖直方向保持向上。",
+      "distractorBasis": {
+        "LGC-10-A": "两个位置交换对了。原来指向右的箭头在镜中应指向左。",
+        "LGC-10-B": "水平箭头的方向正确。竖直镜面不交换上下，向上的箭头仍指向上。",
+        "LGC-10-D": "竖直镜面只交换左右方向。水平箭头不会变成竖直箭头。"
+      }
+    },
+    {
+      "id": "LGC-11",
+      "category": "spatial",
+      "sourceRef": "mindquiz-r03-original",
+      "task": "按边界形状及填充差异筛选",
+      "uniquenessAndAccessCheck": "重复说明仅交换图样位置。选项文字忠实列出三格，第一与第三格具有相同信息量。",
+      "answerId": "LGC-11-A",
+      "workedSolution": "三个位置倒序时只交换第一格和第三格。想让各位置形状不变，两端必须同形。想让填充有变化，两端又必须一实一空。只有两端分别为实心和空心三角形的这组同时满足。",
+      "distractorBasis": {
+        "LGC-11-B": "两端同形同为实心。倒序后所有位置的填充也都一样。",
+        "LGC-11-C": "两端的填充确实会交换，但圆和三角形的位置也变了。",
+        "LGC-11-D": "两端都是空心，填充不会变化，而且两端的形状不同。"
+      }
+    },
+    {
+      "id": "LGC-12",
+      "category": "spatial",
+      "sourceRef": "mindquiz-r03-original",
+      "task": "在小网格中枚举满足两步约束的路线",
+      "uniquenessAndAccessCheck": "上、下排各三格。将起点和落点用位置称呼，文字替代可同等推导相邻与填充规则。",
+      "answerId": "LGC-12-D",
+      "workedSolution": "从上排左格只能先去上排中格或下排左格，两格都是空心。从下排左格只能继续去空心的下排中格。从上排中格可以向右到实心正方形，符合全部条件。",
+      "distractorBasis": {
+        "LGC-12-A": "两步都相邻，但第二步到的是空心圆。",
+        "LGC-12-B": "第一步到空心三角形符合规则，但第二步到的是空心圆。",
+        "LGC-12-C": "第一步需要跨过上排中格，右格距离起点两格。"
+      }
+    },
+    {
+      "id": "LGC-13",
+      "category": "condition",
+      "sourceRef": "mindquiz-r03-original",
+      "task": "按邻接、偏序与位置排除顺序",
+      "uniquenessAndAccessCheck": "甲、乙、丙、丁只作符号标签，无角色、职业或文化常识依赖。",
+      "answerId": "LGC-13-D",
+      "workedSolution": "甲只能在第 2 或第 3 位。若甲在第 3 位，乙在第 2 位，剩下第 1 和第 4 位。要让丙在丁右边，就得让丁在第一位，这与条件冲突。因此甲在第 2 位，乙在第 1 位，丁、丙依次排在第 3、4 位。",
+      "distractorBasis": {
+        "LGC-13-A": "第 3 位的丙在丁左边，题目要求丙在丁右边。",
+        "LGC-13-B": "乙挨着甲且丙在丁右边，但丁在第一位。",
+        "LGC-13-C": "乙在甲的左边，但中间隔了一张丁。"
+      }
+    },
+    {
+      "id": "LGC-14",
+      "category": "condition",
+      "sourceRef": "mindquiz-r03-original",
+      "task": "识别两条互补陈述并验证唯一真值",
+      "uniquenessAndAccessCheck": "在三个实际位置上数真值条数分别为 1、2、2。双问在每项中均完整作答。",
+      "answerId": "LGC-14-B",
+      "workedSolution": "甲盒与乙盒的标签一个说卡片在乙盒，一个说不在乙盒，必有一个为真。丙盒的标签因此必须为假。它说「卡片不在甲盒」，所以卡片实际在甲盒。此时乙盒的标签为真。",
+      "distractorBasis": {
+        "LGC-14-A": "卡片若在乙盒，甲盒和丙盒的标签都为真，共有两条。",
+        "LGC-14-C": "卡片若在丙盒，乙盒和丙盒的标签都会为真。",
+        "LGC-14-D": "卡片位置对了。甲盒的标签却写着卡片在乙盒，因此为假。"
+      }
+    },
+    {
+      "id": "LGC-15",
+      "category": "condition",
+      "sourceRef": "mindquiz-r03-original",
+      "task": "按蕴含和互斥条件选出唯一集合",
+      "uniquenessAndAccessCheck": "明确已经选择圆形。回代所有三条独立条件，缺选与多选都有设计对应项。",
+      "answerId": "LGC-15-C",
+      "workedSolution": "确定要圆形后，选圆形就必须选三角形。正方形与圆形不能同时选，所以正方形不能入选。正方形和菱形恰选一张，最后要选菱形。",
+      "distractorBasis": {
+        "LGC-15-A": "一旦选正方形就不能选圆形。这组同时选了两者。",
+        "LGC-15-B": "选圆形之后必须同时选三角形，这组少了三角形。",
+        "LGC-15-D": "选对了前两张，但正方形和菱形必须恰好选一张。"
+      }
+    },
+    {
+      "id": "LGC-16",
+      "category": "condition",
+      "sourceRef": "mindquiz-r03-original",
+      "task": "通过反证寻找所有合法组合中的必然结论",
+      "uniquenessAndAccessCheck": "实际有两组合法选择。唯一性适用于选项中的命题，不要求恰好一组合规卡片。",
+      "answerId": "LGC-16-A",
+      "workedSolution": "如果选甲，乙因二选一被排除，丙因选甲规则被排除，丁也因无法同时选乙而被排除。这样选不满两张，所以必须选乙。乙和丙、乙和丁都是合法组合，说明丙和丁各自都可以不选。",
+      "distractorBasis": {
+        "LGC-16-B": "乙与丁可以组成符合条件的一对，这一对没有丙。",
+        "LGC-16-C": "和乙同时选时，丁可以入选，而且总数正好是两张。",
+        "LGC-16-D": "题目明确规定选甲时不能选丙，两者不能同时入选。"
+      }
+    }
+  ]
+}

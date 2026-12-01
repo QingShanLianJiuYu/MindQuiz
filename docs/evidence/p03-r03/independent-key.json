@@ -1,0 +1,677 @@
+{
+  "candidateId": "logic-challenge",
+  "versions": {
+    "content": "logic-challenge-p03-r03-content-v1",
+    "scoring": "logic-challenge-p03-r03-scoring-v1",
+    "report": "logic-challenge-p03-r03-report-v1"
+  },
+  "reviewStatus": "independent-content-check-passed",
+  "reviewAgent": "independent blind derivation",
+  "source": {
+    "sourceFile": "js/productLogic.js",
+    "sourceSha256": "09f579371c38159a5ffa49a12c66b1c5d22586139cd12ae660cdf0787ff82547",
+    "authorEvidenceFile": "docs/evidence/p03-r03/item-review.json",
+    "authorEvidenceSha256": "42c27ebfa57c881dab4414171ea8701f0acb5cd5d402877f6430582448dc1ca3",
+    "blindedStructuredSha256": "8af6da5fc219c7e6d5f1aaa15f11ed9b223374442c8f08a971acd90464d4047c",
+    "blindedProjection": "按应用顺序导出题目 id、category、question、visual（无图形时省略）及选项 id、text、visual，隐藏正确项、整题解析与选项反馈。用 UTF-8 JSON 双空格缩进并加结尾换行。",
+    "blindConfirm": "先从无答案题面推导所有结果并保存，随后核对运行题库键、答案解析和作者出处表。"
+  },
+  "reviewMethod": [
+    "按词面规则计算填色与图形位置、比较数列差分与仿射参数，然后将结果和每个选项逐项核对。",
+    "枚举两步网格路径、四卡的 24 种排列、三处卡片位置、四张贴纸的组合与四张卡的 6 种两卡组合。区分存在与必然。",
+    "按行列将原始图形的形状、填色和箭头朝向转成中性词，再核对文字说明和候选内容。不从应用计分函数生成预期。",
+    "复核所有 16 项整题解析与 48 个错误选项的自身反馈。核对作者表与实际文件为相同文字，同一题只有一个可满足的选项。"
+  ],
+  "counts": {
+    "independentlySolved": 16,
+    "uniqueLegalPerItem": 16,
+    "verifiedWrongChoices": 48,
+    "promptDiagramsMatchingText": 7,
+    "optionDiagramsMatchingText": 28,
+    "correctPositionTotals": {
+      "A": 4,
+      "B": 4,
+      "C": 4,
+      "D": 4
+    },
+    "categoryTotals": {
+      "pattern": 4,
+      "sequence": 4,
+      "spatial": 4,
+      "condition": 4
+    }
+  },
+  "positionReview": {
+    "draftBlindedSha256": "db2e33f21ec71464f70bee3fb247b5996ae8b59807fa9104ef8b0229885cde2e",
+    "draftGroupedVector": [
+      "CADB",
+      "BDAC",
+      "ACBD",
+      "DBCA"
+    ],
+    "finalGroupedVector": [
+      "CBDB",
+      "BDAC",
+      "ACAD",
+      "DBCA"
+    ],
+    "affectedQuestionIds": [
+      "LGC-02",
+      "LGC-11"
+    ],
+    "finding": "初稿每组四题恰好占完四个答案位置，相邻两组分别为逆序。这是可减少的作答提示，与题目本身的正确性无关。",
+    "retest": "对 LGC-02 和 LGC-11 各交换 A/B 后重新独立推导。全卷每位置仍有四题，消除所有相邻组逆序关系及每个组占全四个位置的固定规则。题面值、计算和解释保留。",
+    "internalCalibration": "初读曾混淆 LGC-02 上排三角形的实心和空心。冻结题面和图元均为空心三角形，独立比较得到首两格一个实心，第三格实心，符合题设。无题目矛盾。"
+  },
+  "fixedVectors": {
+    "allCorrect": {
+      "optionSuffixes": "CBDBBDACACADDBCA",
+      "correctCount": 16,
+      "total": 16,
+      "accuracyPercent": 100
+    },
+    "allWrong": {
+      "optionSuffixes": "AAAAAABABABAAAAB",
+      "correctCount": 0,
+      "total": 16,
+      "accuracyPercent": 0
+    },
+    "mixed": {
+      "optionSuffixes": "CADBBABCACBDABAA",
+      "correctCount": 10,
+      "total": 16,
+      "accuracyPercent": 63,
+      "correctByCategory": {
+        "pattern": 3,
+        "sequence": 2,
+        "spatial": 3,
+        "condition": 2
+      }
+    }
+  },
+  "languageAndRights": {
+    "scope": "题目仅依赖已写明规则、常见形状、整数及中性标签。甲乙丙丁是标识，题目不要求知道外部文化事实。图形不以颜色连结作答条件。",
+    "sourceVerification": "16 项均链接作者自述的本轮原创来源，其表未记录第三方题目或素材输入。独立评审核对了来源记录的覆盖与一致性，正式权利及发行审批仍待负责人签收。"
+  },
+  "limits": "本记录核验题意、唯一性、说明与键。浏览器渲染、实体设备、完整读屏及真实难度另行验证。答题正确率仅描述这套练习表现。",
+  "items": [
+    {
+      "id": "LGC-01",
+      "categoryId": "pattern",
+      "correctOptionId": "LGC-01-C",
+      "wrongOptionId": "LGC-01-A",
+      "incorrectOptionIds": [
+        "LGC-01-A",
+        "LGC-01-B",
+        "LGC-01-D"
+      ],
+      "deduction": "形状每三格循环，格序 1 至 6 为圆、方、三角、圆、方、三角。第 1 格实心，实空交替令第 6 格空心。",
+      "checkedValues": [
+        "实心圆",
+        "空心正方形",
+        "实心三角形",
+        "空心圆",
+        "实心正方形",
+        "空心三角形"
+      ],
+      "distractorChecks": {
+        "LGC-01-A": "形状正确，填色应为空心。",
+        "LGC-01-B": "填色正确，形状循环到三角形。",
+        "LGC-01-D": "圆出现在第 1、4 格，非第 6 格。"
+      },
+      "promptGraphicEquivalent": [
+        "实心圆",
+        "空心正方形",
+        "实心三角形",
+        "空心圆",
+        "实心正方形",
+        "待补格"
+      ],
+      "optionGraphicsEquivalent": {
+        "LGC-01-A": [
+          "实心三角形"
+        ],
+        "LGC-01-B": [
+          "空心正方形"
+        ],
+        "LGC-01-C": [
+          "空心三角形"
+        ],
+        "LGC-01-D": [
+          "空心圆"
+        ]
+      }
+    },
+    {
+      "id": "LGC-02",
+      "categoryId": "pattern",
+      "correctOptionId": "LGC-02-B",
+      "wrongOptionId": "LGC-02-A",
+      "incorrectOptionIds": [
+        "LGC-02-A",
+        "LGC-02-C",
+        "LGC-02-D"
+      ],
+      "deduction": "上排首两格只有圆实心，第三格实心，符合给定规则。下排首两格都空心，第三格也应空心。该排缺三角形。",
+      "checkedValues": {
+        "prefixSolidCounts": [
+          1,
+          0
+        ],
+        "target": "空心三角形"
+      },
+      "distractorChecks": {
+        "LGC-02-A": "形状正确，但下排前两格零个实心，第三格须空心。",
+        "LGC-02-C": "填色正确，但本排圆已出现。",
+        "LGC-02-D": "本排方形已出现，填色也违背零实心分支。"
+      },
+      "promptGraphicEquivalent": [
+        "实心圆",
+        "空心三角形",
+        "实心正方形",
+        "空心正方形",
+        "空心圆",
+        "待补格"
+      ],
+      "optionGraphicsEquivalent": {
+        "LGC-02-A": [
+          "实心三角形"
+        ],
+        "LGC-02-B": [
+          "空心三角形"
+        ],
+        "LGC-02-C": [
+          "空心圆"
+        ],
+        "LGC-02-D": [
+          "实心正方形"
+        ]
+      }
+    },
+    {
+      "id": "LGC-03",
+      "categoryId": "pattern",
+      "correctOptionId": "LGC-03-D",
+      "wrongOptionId": "LGC-03-A",
+      "incorrectOptionIds": [
+        "LGC-03-A",
+        "LGC-03-B",
+        "LGC-03-C"
+      ],
+      "deduction": "下排第 3 格从上排第 2 格取实心菱形，换为空心菱形。第 1 格环回取上排第 3 格，第 2 格取上排第 1 格，均能核对。",
+      "checkedValues": [
+        "空心正方形",
+        "实心圆",
+        "空心菱形"
+      ],
+      "distractorChecks": {
+        "LGC-03-A": "取对了原图，但漏做填色反转。",
+        "LGC-03-B": "对应下排第 1 格的环回结果，非第 3 格。",
+        "LGC-03-C": "对应下排第 2 格结果，非第 3 格。"
+      },
+      "promptGraphicEquivalent": [
+        "空心圆",
+        "实心菱形",
+        "实心正方形",
+        "空心正方形",
+        "实心圆",
+        "待补格"
+      ],
+      "optionGraphicsEquivalent": {
+        "LGC-03-A": [
+          "实心菱形"
+        ],
+        "LGC-03-B": [
+          "空心正方形"
+        ],
+        "LGC-03-C": [
+          "实心圆"
+        ],
+        "LGC-03-D": [
+          "空心菱形"
+        ]
+      }
+    },
+    {
+      "id": "LGC-04",
+      "categoryId": "pattern",
+      "correctOptionId": "LGC-04-B",
+      "wrongOptionId": "LGC-04-A",
+      "incorrectOptionIds": [
+        "LGC-04-A",
+        "LGC-04-C",
+        "LGC-04-D"
+      ],
+      "deduction": "上排留下实心正方形和实心三角形，倒序后为三角形、正方形，最后两者均置为空心。",
+      "checkedValues": [
+        "空心三角形",
+        "空心正方形"
+      ],
+      "distractorChecks": {
+        "LGC-04-A": "确取两种形状并改色，但仍按从左到右顺序。",
+        "LGC-04-C": "误保留本来空心的圆，漏去本来实心的正方形。",
+        "LGC-04-D": "取形与顺序正确，漏掉改为空心。"
+      },
+      "promptGraphicEquivalent": [
+        "实心正方形",
+        "空心圆",
+        "实心三角形"
+      ],
+      "optionGraphicsEquivalent": {
+        "LGC-04-A": [
+          "空心正方形",
+          "空心三角形"
+        ],
+        "LGC-04-B": [
+          "空心三角形",
+          "空心正方形"
+        ],
+        "LGC-04-C": [
+          "空心三角形",
+          "空心圆"
+        ],
+        "LGC-04-D": [
+          "实心三角形",
+          "实心正方形"
+        ]
+      }
+    },
+    {
+      "id": "LGC-05",
+      "categoryId": "sequence",
+      "correctOptionId": "LGC-05-B",
+      "wrongOptionId": "LGC-05-A",
+      "incorrectOptionIds": [
+        "LGC-05-A",
+        "LGC-05-C",
+        "LGC-05-D"
+      ],
+      "deduction": "奇位 3、7、11、15 固定加 4，偶位 14、19、24 固定加 5。缺第 8 位，24 加 5 得 29。",
+      "checkedValues": {
+        "oddStep": 4,
+        "evenStep": 5,
+        "target": 29
+      },
+      "distractorChecks": {
+        "LGC-05-A": "在偶位分列里不能接到 24 后，相当于倒减 4。",
+        "LGC-05-C": "将奇位的步长 4 错用于偶位。",
+        "LGC-05-D": "24 到 30 需要加 6，与偶位已知的固定加 5 冲突。"
+      },
+      "promptGraphicEquivalent": null,
+      "optionGraphicsEquivalent": {}
+    },
+    {
+      "id": "LGC-06",
+      "categoryId": "sequence",
+      "correctOptionId": "LGC-06-D",
+      "wrongOptionId": "LGC-06-A",
+      "incorrectOptionIds": [
+        "LGC-06-A",
+        "LGC-06-B",
+        "LGC-06-C"
+      ],
+      "deduction": "相邻差依次为 5、8、11、14，每次多 3。下一差 17，47 加 17 得 64。",
+      "checkedValues": {
+        "differences": [
+          5,
+          8,
+          11,
+          14,
+          17
+        ],
+        "target": 64
+      },
+      "distractorChecks": {
+        "LGC-06-A": "继续用 14，差值没增加。",
+        "LGC-06-B": "需要用 15，差值只增加 1。",
+        "LGC-06-C": "需要用 20，差值一下增加了 6。"
+      },
+      "promptGraphicEquivalent": null,
+      "optionGraphicsEquivalent": {}
+    },
+    {
+      "id": "LGC-07",
+      "categoryId": "sequence",
+      "correctOptionId": "LGC-07-A",
+      "wrongOptionId": "LGC-07-B",
+      "incorrectOptionIds": [
+        "LGC-07-B",
+        "LGC-07-C",
+        "LGC-07-D"
+      ],
+      "deduction": "连续输出差 5、10、20，若固定乘 m 减 b，求差消去 b 得 m=2。用 8 到 13 得 b=3，其余各步吻合。43 × 2 − 3 = 83。",
+      "checkedValues": {
+        "multiplier": 2,
+        "subtractor": 3,
+        "target": 83
+      },
+      "distractorChecks": {
+        "LGC-07-B": "只乘 2，漏掉减 3。",
+        "LGC-07-C": "乘 2 后减 6，不是固定减 3。",
+        "LGC-07-D": "重复增加前一步的 20，违背后续差值也按 2 倍变化。"
+      },
+      "promptGraphicEquivalent": null,
+      "optionGraphicsEquivalent": {}
+    },
+    {
+      "id": "LGC-08",
+      "categoryId": "sequence",
+      "correctOptionId": "LGC-08-C",
+      "wrongOptionId": "LGC-08-A",
+      "incorrectOptionIds": [
+        "LGC-08-A",
+        "LGC-08-B",
+        "LGC-08-D"
+      ],
+      "deduction": "从 9 按 2、3、4、2、3 步计算，依次落到 11、2、6、8、11。12 后进入 1。",
+      "checkedValues": [
+        9,
+        11,
+        2,
+        6,
+        8,
+        11
+      ],
+      "distractorChecks": {
+        "LGC-08-A": "是第 4 次的状态，少走一次。",
+        "LGC-08-B": "从第 4 次落点 8 到 12 须走 4 格，第 5 次只走 3 格。",
+        "LGC-08-D": "是第 2 次的状态，少走三次。"
+      },
+      "promptGraphicEquivalent": null,
+      "optionGraphicsEquivalent": {}
+    },
+    {
+      "id": "LGC-09",
+      "categoryId": "spatial",
+      "correctOptionId": "LGC-09-A",
+      "wrongOptionId": "LGC-09-B",
+      "incorrectOptionIds": [
+        "LGC-09-B",
+        "LGC-09-C",
+        "LGC-09-D"
+      ],
+      "deduction": "顺时针旋转坐标时旧左下到新左上，旧左上到新右上，本题不旋转符号本身。两个上排结果依次为空心正方形、实心圆。",
+      "checkedValues": [
+        "空心正方形",
+        "实心圆"
+      ],
+      "distractorChecks": {
+        "LGC-09-B": "取到正确的两种图样，但把新上排顺序写反。",
+        "LGC-09-C": "这两种分别来自旧右上、旧右下，旋后在新下排。",
+        "LGC-09-D": "这两种不能组成要求的上排，旧右下被转到新左下。"
+      },
+      "promptGraphicEquivalent": [
+        "实心圆",
+        "空心三角形",
+        "空心正方形",
+        "实心菱形"
+      ],
+      "optionGraphicsEquivalent": {
+        "LGC-09-A": [
+          "空心正方形",
+          "实心圆"
+        ],
+        "LGC-09-B": [
+          "实心圆",
+          "空心正方形"
+        ],
+        "LGC-09-C": [
+          "空心三角形",
+          "实心菱形"
+        ],
+        "LGC-09-D": [
+          "实心菱形",
+          "空心正方形"
+        ]
+      }
+    },
+    {
+      "id": "LGC-10",
+      "categoryId": "spatial",
+      "correctOptionId": "LGC-10-C",
+      "wrongOptionId": "LGC-10-A",
+      "incorrectOptionIds": [
+        "LGC-10-A",
+        "LGC-10-B",
+        "LGC-10-D"
+      ],
+      "deduction": "竖镜面交换左右位置，左右朝向反转、竖直朝向不变。旧左上朝右实心箭头成新右上朝左实心箭头，旧右下朝上空心箭头成新左下朝上空心箭头。",
+      "checkedValues": [
+        "实心向左箭头",
+        "空心向上箭头"
+      ],
+      "distractorChecks": {
+        "LGC-10-A": "只移位置，漏掉旧右向箭头应换左向。",
+        "LGC-10-B": "错误反转了竖直方向。",
+        "LGC-10-D": "把水平与竖直箭头轴向都互换，非竖镜像。"
+      },
+      "promptGraphicEquivalent": [
+        "实心向右箭头",
+        "空心菱形",
+        "空心圆",
+        "空心向上箭头"
+      ],
+      "optionGraphicsEquivalent": {
+        "LGC-10-A": [
+          "实心向右箭头",
+          "空心向上箭头"
+        ],
+        "LGC-10-B": [
+          "实心向左箭头",
+          "空心向下箭头"
+        ],
+        "LGC-10-C": [
+          "实心向左箭头",
+          "空心向上箭头"
+        ],
+        "LGC-10-D": [
+          "实心向下箭头",
+          "空心向左箭头"
+        ]
+      }
+    },
+    {
+      "id": "LGC-11",
+      "categoryId": "spatial",
+      "correctOptionId": "LGC-11-A",
+      "wrongOptionId": "LGC-11-B",
+      "incorrectOptionIds": [
+        "LGC-11-B",
+        "LGC-11-C",
+        "LGC-11-D"
+      ],
+      "deduction": "倒序后形状不变需要两端同形，填色改变需要两端一实一空。只有两端是不同填色的三角形的选项满足。",
+      "checkedValues": "shape palindrome with at least one unequal opposite fill",
+      "distractorChecks": {
+        "LGC-11-B": "倒序后形状相同，填色也毫无变化。",
+        "LGC-11-C": "圆与三角形互换后两端形状变化。",
+        "LGC-11-D": "菱形与正方形互换后两端形状变化。"
+      },
+      "promptGraphicEquivalent": null,
+      "optionGraphicsEquivalent": {
+        "LGC-11-A": [
+          "实心三角形",
+          "实心正方形",
+          "空心三角形"
+        ],
+        "LGC-11-B": [
+          "实心圆",
+          "空心正方形",
+          "实心圆"
+        ],
+        "LGC-11-C": [
+          "空心圆",
+          "实心正方形",
+          "实心三角形"
+        ],
+        "LGC-11-D": [
+          "空心菱形",
+          "实心圆",
+          "空心正方形"
+        ]
+      }
+    },
+    {
+      "id": "LGC-12",
+      "categoryId": "spatial",
+      "correctOptionId": "LGC-12-D",
+      "wrongOptionId": "LGC-12-A",
+      "incorrectOptionIds": [
+        "LGC-12-A",
+        "LGC-12-B",
+        "LGC-12-C"
+      ],
+      "deduction": "从左上可先到上中或下左，两者均空心。下左继续只可到空心下中。上中可到空心下中或实心右上，故只有上中再右上。",
+      "checkedValues": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "distractorChecks": {
+        "LGC-12-A": "第二步落在空心圆。",
+        "LGC-12-B": "第二步落在空心圆。",
+        "LGC-12-C": "第一步跳过相邻格，且落在实心上右。"
+      },
+      "promptGraphicEquivalent": [
+        "实心圆",
+        "空心三角形",
+        "实心正方形",
+        "空心菱形",
+        "空心圆",
+        "实心菱形"
+      ],
+      "optionGraphicsEquivalent": {}
+    },
+    {
+      "id": "LGC-13",
+      "categoryId": "condition",
+      "correctOptionId": "LGC-13-D",
+      "wrongOptionId": "LGC-13-A",
+      "incorrectOptionIds": [
+        "LGC-13-A",
+        "LGC-13-B",
+        "LGC-13-C"
+      ],
+      "deduction": "甲只能位于第 2 或第 3 位。甲第 2 则乙第 1，最后两位只有丁、丙满足相对顺序。甲第 3 时乙第 2，丁必须在第 1 才能比丙更靠左，这违反丁的条件。",
+      "checkedValues": [
+        [
+          "乙",
+          "甲",
+          "丁",
+          "丙"
+        ]
+      ],
+      "distractorChecks": {
+        "LGC-13-A": "丙在丁左边。",
+        "LGC-13-B": "丁在第 1 位。",
+        "LGC-13-C": "乙没紧挨甲左边。"
+      },
+      "promptGraphicEquivalent": null,
+      "optionGraphicsEquivalent": {}
+    },
+    {
+      "id": "LGC-14",
+      "categoryId": "condition",
+      "correctOptionId": "LGC-14-B",
+      "wrongOptionId": "LGC-14-A",
+      "incorrectOptionIds": [
+        "LGC-14-A",
+        "LGC-14-C",
+        "LGC-14-D"
+      ],
+      "deduction": "卡片在甲时按甲乙丙标签得假真假。片在乙时为真假真，片在丙为假真真。只有甲的放法恰好一个标签真，标签为乙。",
+      "checkedValues": {
+        "feasible": [
+          [
+            "甲",
+            "乙"
+          ]
+        ],
+        "truthTables": {
+          "甲": [
+            false,
+            true,
+            false
+          ],
+          "乙": [
+            true,
+            false,
+            true
+          ],
+          "丙": [
+            false,
+            true,
+            true
+          ]
+        }
+      },
+      "distractorChecks": {
+        "LGC-14-A": "甲标签虽真，丙标签也真，违反恰好一个。",
+        "LGC-14-C": "丙标签虽真，乙标签也真。",
+        "LGC-14-D": "位置正确但甲标签为假，乙标签为真。"
+      },
+      "promptGraphicEquivalent": null,
+      "optionGraphicsEquivalent": {}
+    },
+    {
+      "id": "LGC-15",
+      "categoryId": "condition",
+      "correctOptionId": "LGC-15-C",
+      "wrongOptionId": "LGC-15-A",
+      "incorrectOptionIds": [
+        "LGC-15-A",
+        "LGC-15-B",
+        "LGC-15-D"
+      ],
+      "deduction": "选圆形即选三角形，且排除与圆形互斥的正方形。正方形和菱形必恰选一个，故选菱形。",
+      "checkedValues": [
+        "三角形",
+        "圆形",
+        "菱形"
+      ],
+      "distractorChecks": {
+        "LGC-15-A": "圆形和正方形不能同时选择。",
+        "LGC-15-B": "选圆形后缺强制的三角形。",
+        "LGC-15-D": "正方形、菱形均无，未满足恰好一个。"
+      },
+      "promptGraphicEquivalent": null,
+      "optionGraphicsEquivalent": {}
+    },
+    {
+      "id": "LGC-16",
+      "categoryId": "condition",
+      "correctOptionId": "LGC-16-A",
+      "wrongOptionId": "LGC-16-B",
+      "incorrectOptionIds": [
+        "LGC-16-B",
+        "LGC-16-C",
+        "LGC-16-D"
+      ],
+      "deduction": "枚举两张卡的六种组合，允许的只有乙丙、乙丁；两组公共卡片只有乙。因此必选乙。",
+      "checkedValues": [
+        [
+          "丙",
+          "乙"
+        ],
+        [
+          "丁",
+          "乙"
+        ]
+      ],
+      "distractorChecks": {
+        "LGC-16-B": "反例乙丁没有丙。",
+        "LGC-16-C": "反例乙丁含丁。",
+        "LGC-16-D": "题设禁止同时选甲和丙，两组有效选择也都不含甲。"
+      },
+      "promptGraphicEquivalent": null,
+      "optionGraphicsEquivalent": {}
+    }
+  ]
+}
