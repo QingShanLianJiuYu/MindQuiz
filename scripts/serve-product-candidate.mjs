@@ -7,6 +7,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const productRoot = fileURLToPath(new URL('../', import.meta.url));
 const localhost = '127.0.0.1';
 const marker = '<meta name="mindquiz-product-candidate" content="isolated-guest-v1">';
+const researchMarker = '<meta name="mindquiz-product-research" content="big-five-v1">';
+const researchPage = '/candidate/research/big-five/';
+const researchStyles = '/css/product-scale.css';
 const contentSecurityPolicy = [
   "default-src 'self'",
   "script-src 'self'",
@@ -56,6 +59,14 @@ const publicFiles = new Set([
     'share', 'tests', 'userCenter', 'whimsy',
   ].map(module => `/js/${module}.js`),
 ]);
+const researchFiles = new Set([
+  '/js/productBigFiveItems.js',
+  '/js/productBigFive.js',
+  '/js/productScale.js',
+  '/js/productScaleView.js',
+  researchStyles,
+  '/assets/p03-r02/big-five.webp',
+]);
 
 async function readPublicFile(root, relativePath, encoding) {
   const file = resolve(root, relativePath);
@@ -64,19 +75,21 @@ async function readPublicFile(root, relativePath, encoding) {
   return readFile(file, encoding);
 }
 
-function candidateDocument(index) {
+function candidateDocument(index, research) {
   const localApiScript = /<!-- API 基础地址[^\n]*-->\s*<script>[\s\S]*?<\/script>/;
   const legacyCdn = /[ \t]*<(?:link|script)\b[^>]*(?:https:\/\/cdnjs\.cloudflare\.com|https:\/\/cdn\.tailwindcss\.com)[^>]*>(?:<\/script>)?\r?\n?/g;
   const paidOriginLinks = /<link\b[^>]*rel="canonical"[^>]*>\s*|<meta\b[^>]*property="og:url"[^>]*>\s*/g;
+  const extraMarker = research ? `\n  ${researchMarker}` : '';
+  const extraStyles = research ? `  <link rel="stylesheet" href="${researchStyles}">\n` : '';
   return index
     .replace(localApiScript, '')
     .replace(legacyCdn, '')
     .replace(/((?:src|href)=["'])(js\/|css\/)/g, '$1/$2')
     .replace('href="favicon.svg"', 'href="/assets/p02-r03/brand-favicon.svg"')
     .replace(paidOriginLinks, '')
-    .replace('<head>', `<head>\n  ${marker}\n  <meta name="api-base" content="/">`)
+    .replace('<head>', `<head>\n  ${marker}${extraMarker}\n  <meta name="api-base" content="/">`)
     // Let the document load layout styles before the deferred application opens an intro.
-    .replace('</head>', '  <link rel="stylesheet" href="/css/product-candidate.css">\n</head>');
+    .replace('</head>', `  <link rel="stylesheet" href="/css/product-candidate.css">\n${extraStyles}</head>`);
 }
 
 function reply(response, status, type, body, method) {
@@ -91,12 +104,15 @@ function reply(response, status, type, body, method) {
   response.end(method === 'HEAD' ? undefined : body);
 }
 
-export async function startProductCandidate({ port = 0, root = productRoot } = {}) {
+export async function startProductCandidate({ port = 0, root = productRoot, enableResearch = false } = {}) {
   if (process.env.NODE_ENV === 'production') {
     throw new Error('The product candidate runner is only for local development');
   }
   if (!Number.isInteger(port) || port < 0 || port > 65535) {
     throw new Error('Candidate port must be a whole number from 0 to 65535');
+  }
+  if (typeof enableResearch !== 'boolean') {
+    throw new TypeError('Candidate research flag must be boolean');
   }
   const staticRoot = await realpath(root);
   const serve = async (request, response) => {
@@ -119,12 +135,13 @@ export async function startProductCandidate({ port = 0, root = productRoot } = {
     }
     if (pathname === '/api/health') return json(200, { ok: true, mode: 'isolated-guest-fixture' });
     if (pathname === '/api/user/me') return json(200, { code: 0, data: null });
-    if (candidatePage.test(pathname)) {
+    const research = enableResearch && pathname === researchPage;
+    if (research || candidatePage.test(pathname)) {
       const index = await readPublicFile(staticRoot, 'index.html', 'utf8');
       if (index === null) return plain(404, 'Not found');
-      return send(200, 'text/html; charset=utf-8', candidateDocument(index));
+      return send(200, 'text/html; charset=utf-8', candidateDocument(index, research));
     }
-    if (!publicFiles.has(pathname)) return plain(404, 'Not found');
+    if (!publicFiles.has(pathname) && !(enableResearch && researchFiles.has(pathname))) return plain(404, 'Not found');
     const body = await readPublicFile(staticRoot, '.' + pathname);
     if (body === null) return plain(404, 'Not found');
     return send(200, publicTypes.get(extname(pathname)), body);
@@ -141,17 +158,22 @@ export async function startProductCandidate({ port = 0, root = productRoot } = {
   return {
     origin,
     url: origin + '/candidate/',
+    researchUrl: enableResearch ? origin + researchPage : null,
     close: () => new Promise((done, failed) => server.close(error => error ? failed(error) : done())),
   };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const [port = '0', ...extraArguments] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const enableResearch = args.at(-1) === '--research';
+  if (enableResearch) args.pop();
+  const [port = '0', ...extraArguments] = args;
   if (extraArguments.length || !/^\d+$/.test(port)) {
-    throw new Error('Usage: node scripts/serve-product-candidate.mjs [port]');
+    throw new Error('Usage: node scripts/serve-product-candidate.mjs [port] [--research]');
   }
-  const site = await startProductCandidate({ port: Number(port) });
+  const site = await startProductCandidate({ port: Number(port), enableResearch });
   console.log(`MindQuiz candidate · ${site.url} · isolated guest fixture`);
+  if (site.researchUrl) console.log(`MindQuiz Big Five research candidate · ${site.researchUrl}`);
   const stop = () => site.close().catch(() => { process.exitCode = 1; });
   process.once('SIGINT', stop);
   process.once('SIGTERM', stop);

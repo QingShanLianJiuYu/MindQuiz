@@ -94,7 +94,7 @@ export function renderCandidateCatalog(tests, container) {
   artworkFallback(container);
 }
 
-function stageBar(action = 'close-modal', label = '返回测试目录') {
+export function stageBar(action = 'close-modal', label = '返回测试目录') {
   return `<div class="mq-stage-bar"><div class="mq-shell mq-sitebar">
     <span class="mq-brand">${candidateWordmark()}</span>
     <button class="mq-link" type="button" data-action="${action}">${label}</button>
@@ -142,7 +142,7 @@ export function renderCandidateQuestion(test, index, selectedOption, container, 
     </aside>
     <div class="mq-question-body">
       <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${text(question.question)}</h2>
-      <p id="candidate-question-hint" class="mq-hint">选中一项后继续。你可以返回修改。</p>
+      <p id="candidate-question-hint" class="mq-hint">${text(test.responsePrompt ?? '选中一项后继续。你可以返回修改。')}</p>
       <div class="mq-options" role="group" aria-labelledby="test-modal-title" aria-describedby="candidate-question-hint">
         ${question.options.map((option, optionIndex) => `<button type="button" class="option-btn mq-option${selectedOption === optionIndex ? ' selected' : ''}" data-action="select-option" data-option-index="${optionIndex}" data-option-id="${text(option.id)}" aria-pressed="${selectedOption === optionIndex}">
           <span class="mq-option-marker" aria-hidden="true"></span><span>${text(option.text)}</span>

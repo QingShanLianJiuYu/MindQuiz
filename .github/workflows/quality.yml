@@ -28,6 +28,8 @@ jobs:
           find server -name '*.js' -not -path '*/node_modules/*' -print0 | xargs -0 -r -n 1 node --check
       - name: All registered quiz regression tests
         run: node --experimental-default-type=module --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs
+      - name: Research scale scoring and key contracts
+        run: node --experimental-default-type=module --test tests/ci/product-scale.test.mjs
 
   api:
     name: Isolated SQLite API smoke
@@ -100,3 +102,22 @@ jobs:
         run: npx --no-install prisma generate
       - name: Test accounts with the real API and isolated SQLite
         run: node --experimental-default-type=module tests/ci/account-browser.mjs
+
+  research-browser:
+    name: Opted-in research scale browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test the research scale and memory-only session
+        run: |
+          export QA_BROWSER_DIR="$RUNNER_TEMP/mindquiz-research-browser"
+          mkdir -p "$QA_BROWSER_DIR"
+          npm install --prefix "$QA_BROWSER_DIR" --no-audit --no-fund --no-package-lock playwright@1.56.1
+          "$QA_BROWSER_DIR/node_modules/.bin/playwright" install --with-deps chromium
+          node --experimental-default-type=module tests/ci/product-scale-browser.mjs

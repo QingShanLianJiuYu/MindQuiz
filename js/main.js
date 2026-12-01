@@ -144,9 +144,13 @@ import { pointsApi, createOperationKey, retryNetwork } from './api.js';
 // ===== 全局状态 =====
 const engine = new TestEngine();
 const candidateIntroPath = '/candidate/tests/';
-const candidateRequested = location.hostname === '127.0.0.1' &&
-  (location.pathname === '/candidate/' || location.pathname.startsWith(candidateIntroPath)) &&
+const candidateResearchPath = '/candidate/research/big-five/';
+const candidateHost = location.hostname === '127.0.0.1' &&
   document.querySelector('meta[name="mindquiz-product-candidate"]')?.content === 'isolated-guest-v1';
+const researchRequested = candidateHost && location.pathname === candidateResearchPath &&
+  document.querySelector('meta[name="mindquiz-product-research"]')?.content === 'big-five-v1';
+const candidateRequested = candidateHost &&
+  (location.pathname === '/candidate/' || location.pathname.startsWith(candidateIntroPath) || researchRequested);
 let product;
 let historyNotice = '';
 let currentCategory = 'all';
@@ -257,15 +261,25 @@ function cancelAttempt() {
   engine.reset();
 }
 
+function isResearchTest(test) {
+  return Boolean(product?.research && test === product.research.test);
+}
+
 function closeModal(force = false, returnToCatalog = true) {
   if (currentAttempt?.phase === 'answering' && !force) {
     showConfirmDialog();
     return;
   }
 
+  const clearingResearch = isResearchTest(currentTestData);
   const view = ++modalView;
   cancelAttempt();
   currentTestData = null;
+  if (clearingResearch) {
+    document.querySelector('.confirm-dialog')?.remove();
+    modalContent.replaceChildren();
+    modalContent.removeAttribute('data-scale-research');
+  }
   resetCombo();
   testModal.classList.remove('modal-active', 'modal-enter');
   testModal.classList.add('modal-leave');
@@ -282,6 +296,7 @@ function closeModal(force = false, returnToCatalog = true) {
   }, 350);
   if (product && returnToCatalog && location.pathname !== '/candidate/') {
     history.replaceState(null, '', '/candidate/');
+    if (clearingResearch) refreshHistory();
   }
 }
 
@@ -301,7 +316,7 @@ function showConfirmDialog() {
     <div class="confirm-overlay"></div>
     <div class="confirm-box">
       <h3 id="quiz-exit-title">确定要退出吗？</h3>
-      <p>${currentAttempt?.draftEnabled
+      <p>${isResearchTest(currentTestData) ? '退出会清除这次作答，下次需要重新开始。' : currentAttempt?.draftEnabled
         ? '已保存的本机进度可以在测试介绍页继续。'
         : '本次答题未保存，下次打开时需要重新开始。'}</p>
       <div class="confirm-actions">
@@ -327,6 +342,9 @@ function showConfirmDialog() {
  * 根据测试ID查找测试数据
  */
 function findTestById(testId) {
+  if (product?.research && location.pathname === candidateResearchPath && testId === product.research.test.id) {
+    return product.research.test;
+  }
   return product ? product.content.getCandidateTest(testId)
     : allTests.find(test => test.id === testId);
 }
@@ -341,10 +359,16 @@ function openTestIntro(testId, updateRoute = true) {
   cancelAttempt();
   currentTestData = test;
   if (product) {
-    const { draft, notice } = product.storage.readCandidateDraft(test);
-    product.view.renderCandidateIntro(test, modalContent, { canResume: Boolean(draft), notice });
-    const route = candidateIntroPath + testId;
-    if (updateRoute && location.pathname !== route) history.pushState(null, '', route);
+    const research = isResearchTest(test);
+    modalContent.toggleAttribute('data-scale-research', research);
+    if (research) {
+      product.research.view.renderScaleIntro(test, modalContent, { stageBar: product.view.stageBar });
+    } else {
+      const { draft, notice } = product.storage.readCandidateDraft(test);
+      product.view.renderCandidateIntro(test, modalContent, { canResume: Boolean(draft), notice });
+      const route = candidateIntroPath + testId;
+      if (updateRoute && location.pathname !== route) history.pushState(null, '', route);
+    }
   } else {
     renderTestIntro(test, modalContent);
   }
@@ -353,17 +377,18 @@ function openTestIntro(testId, updateRoute = true) {
 
 function startAnswering(draft = null) {
   if (!currentTestData || ['answering', 'submitting'].includes(currentAttempt?.phase)) return;
+  const research = isResearchTest(currentTestData);
   currentAttempt = {
     id: createOperationKey(),
     phase: 'answering',
     test: currentTestData,
     authRevision: getAuthRevision(),
     questionView: 0,
-    draftEnabled: Boolean(draft),
+    draftEnabled: !research && Boolean(draft),
   };
   if (!product) playSound('success');
   engine.startTest(currentTestData);
-  if (product) {
+  if (product && !research) {
     if (draft) {
       draft.answers.forEach(({ questionIndex, optionIndex }) => engine.selectAnswer(questionIndex, optionIndex));
       engine.currentIndex = draft.index;
@@ -391,7 +416,7 @@ function showCurrentQuestion(message = '') {
       answeredCount: engine.answers.length,
       error: message,
       draftEnabled: attempt.draftEnabled,
-      showDraftControl: true,
+      showDraftControl: !isResearchTest(attempt.test),
       notice: attempt.draftNotice,
     });
   } else {
@@ -539,11 +564,20 @@ async function showResult() {
   const attempt = currentAttempt;
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
   clearTimeout(attempt.advanceTimer);
-  const result = engine.calculateResult();
+  const research = isResearchTest(attempt.test);
+  const result = research ? scoreResearchAttempt(attempt.test) : engine.calculateResult();
   if (!result) {
     const missing = engine.firstUnansweredIndex();
     if (missing !== -1) engine.currentIndex = missing;
     showCurrentQuestion('请完成所有题目后再查看结果。');
+    return;
+  }
+
+  if (research) {
+    attempt.phase = 'complete';
+    engine.reset();
+    product.research.view.renderScaleReport(attempt.test, result, modalContent, { stageBar: product.view.stageBar });
+    focusModalHeading();
     return;
   }
 
@@ -564,6 +598,15 @@ async function showResult() {
     attempt.phase = 'answering';
     showCurrentQuestion('本次未能显示结果，可以重试。');
   }
+}
+
+function scoreResearchAttempt(test) {
+  if (!engine.isComplete()) return null;
+  const responses = engine.answers.map(({ questionIndex, optionIndex }) => ({
+    questionId: test.questions[questionIndex].id,
+    optionId: test.questions[questionIndex].options[optionIndex].id,
+  }));
+  return product.research.scoreScale(test, responses);
 }
 
 async function finishResult(attempt, result) {
@@ -662,7 +705,7 @@ function showDraftNotice(message) {
 
 function setCandidateDraft(enabled) {
   const attempt = currentAttempt;
-  if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
+  if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering' || isResearchTest(attempt.test)) return;
   attempt.draftEnabled = enabled;
   if (enabled) {
     attempt.draftNotice = '';
@@ -968,7 +1011,7 @@ if (modalContent) {
         break;
 
       case 'resume-test': {
-        if (!product || !currentTestData) break;
+        if (!product || !currentTestData || isResearchTest(currentTestData)) break;
         const { draft } = product.storage.readCandidateDraft(currentTestData);
         if (draft) startAnswering(draft);
         else openTestIntro(currentTestData.id, false);
@@ -1286,6 +1329,7 @@ function initBackToTop() {
 // ===== 键盘快捷键 =====
 function initKeyboardShortcuts() {
   const keys = ['1', '2', '3', '4'];
+  const scaleKeys = [...keys, '5'];
   document.addEventListener('keydown', (event) => {
     if (testModal.classList.contains('hidden') || testModal.classList.contains('modal-leave')) return;
     const dialog = document.querySelector('.points-confirm-modal, .points-insufficient-modal, .paywall-modal, .confirm-dialog');
@@ -1313,14 +1357,15 @@ function initKeyboardShortcuts() {
       return;
     }
     if (!isCurrentAttempt(currentAttempt) || currentAttempt.phase !== 'answering') return;
-    if (event.repeat && (event.key === 'Enter' || event.key === ' ' || keys.includes(event.key) ||
+    const optionKeys = isResearchTest(currentAttempt.test) ? scaleKeys : keys;
+    if (event.repeat && (event.key === 'Enter' || event.key === ' ' || optionKeys.includes(event.key) ||
         event.key === 'Backspace' || event.key === 'ArrowLeft')) {
       event.preventDefault();
       return;
     }
-    if (keys.includes(event.key)) {
+    if (optionKeys.includes(event.key)) {
       event.preventDefault();
-      handleOptionSelect(keys.indexOf(event.key));
+      handleOptionSelect(optionKeys.indexOf(event.key));
     } else if (event.key === 'Backspace' || event.key === 'ArrowLeft') {
       event.preventDefault();
       goBack();
@@ -1333,9 +1378,13 @@ function init() {
   if (product) {
     product.view.activateCandidateView();
     refreshCards();
-    refreshHistory();
+    if (!researchRequested) refreshHistory();
     initKeyboardShortcuts();
     const followRoute = () => {
+      if (product.research && location.pathname === candidateResearchPath) {
+        openTestIntro(product.research.test.id, false);
+        return;
+      }
       const id = location.pathname.startsWith(candidateIntroPath)
         ? location.pathname.slice(candidateIntroPath.length) : '';
       if (id && findTestById(id)) openTestIntro(id, false);
@@ -1349,6 +1398,15 @@ function init() {
       }
     };
     window.addEventListener('popstate', followRoute);
+    if (product.research) {
+      window.addEventListener('pagehide', () => {
+        if (!isResearchTest(currentTestData)) return;
+        closeModal(true, false);
+      });
+      window.addEventListener('pageshow', event => {
+        if (event.persisted && location.pathname === candidateResearchPath) followRoute();
+      });
+    }
     followRoute();
     return;
   }
@@ -1438,8 +1496,11 @@ if (candidateRequested) {
   Promise.all([
     import('./productContent.js'), import('./productView.js'),
     import('./productShare.js'), import('./productStorage.js'),
-  ]).then(([content, view, share, storage]) => {
-    product = { content, view, share, storage };
+    researchRequested ? Promise.all([
+      import('./productBigFive.js'), import('./productScale.js'), import('./productScaleView.js'),
+    ]).then(([{ bigFiveTest }, { scoreScale }, view]) => ({ test: bigFiveTest, scoreScale, view })) : null,
+  ]).then(([content, view, share, storage, research]) => {
+    product = { content, view, share, storage, research };
     init();
   }).catch(() => {
     testCardsGrid.textContent = '候选体验未能加载。请刷新或重新启动本地服务。';
