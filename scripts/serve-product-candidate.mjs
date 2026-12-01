@@ -68,7 +68,7 @@ const publicFiles = new Set([
   '/assets/p03-r01/team-contribution.webp',
   ...[
     'api', 'auth', 'authModal', 'components', 'confetti', 'data', 'history',
-    'main', 'payChannel', 'paywall', 'productArt', 'productBrand', 'productContent',
+    'main', 'payChannel', 'paywall', 'productArt', 'productBrand', 'productContent', 'productHistory',
     'productRoutes', 'productShare', 'productSocialContent', 'productStorage', 'productTeamContent', 'productView',
     'quizAttemptLifecycle', 'quizModal', 'share', 'tests', 'userCenter', 'whimsy',
   ].map(module => `/js/${module}.js`),

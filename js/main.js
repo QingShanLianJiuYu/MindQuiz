@@ -170,7 +170,6 @@ const candidateRequested = candidateHost && (
   researchPath !== null || memoryRequested || pairPlanRequested || decisionChecklistRequested
 );
 let product;
-let historyNotice = '';
 let currentCategory = 'all';
 let currentSort = 'hot';
 let currentTestData = null;
@@ -811,18 +810,19 @@ function updateNavActive(category) {
   });
 }
 
+function openCandidateHistoryRecord(record) {
+  cancelAttempt();
+  currentTestData = findTestById(record.testId);
+  product.view.renderCandidateHistoryRecord(record, modalContent);
+  openModal();
+}
+
 /**
  * 刷新历史记录面板
  */
 function refreshHistory() {
   if (product) {
-    const container = document.getElementById('history-container');
-    if (!container) return;
-    const { records, readable } = product.storage.readCandidateHistory();
-    product.view.renderCandidateHistory(records, container, {
-      notice: historyNotice || (readable ? '' : '当前浏览器无法读取本机历史。'),
-    });
-    historyNotice = '';
+    product.refreshHistory();
     return;
   }
   const historyContainer = document.getElementById('history-container');
@@ -1086,31 +1086,8 @@ if (modalContent) {
 
 // 11. 历史记录面板 - 事件委托
 const historyContainer = document.getElementById('history-container');
-if (historyContainer) {
+if (historyContainer && !candidateRequested) {
   historyContainer.addEventListener('click', (e) => {
-    if (product) {
-      if (e.target.closest('[data-action="candidate-clear-history"]')) {
-        historyNotice = product.storage.clearCandidateHistory() ? '已清除本机历史。' : '浏览器未允许清除本机历史。';
-        refreshHistory();
-        const heading = document.querySelector('#history-section h2');
-        if (heading) {
-          heading.tabIndex = -1;
-          heading.focus();
-        }
-      }
-      const saved = e.target.closest('[data-action="candidate-history"]');
-      if (saved) {
-        const { records } = product.storage.readCandidateHistory();
-        const record = records.find(item => item.testId === saved.dataset.recordId);
-        if (record) {
-          cancelAttempt();
-          currentTestData = findTestById(record.testId);
-          product.view.renderCandidateHistoryRecord(record, modalContent);
-          openModal();
-        }
-      }
-      return;
-    }
     // 清除历史记录
     const clearBtn = e.target.closest('[data-action="clear-history"]');
     if (clearBtn) {
@@ -1514,10 +1491,15 @@ if (decisionChecklistRequested) {
 } else if (candidateRequested) {
   Promise.all([
     import('./productContent.js'), import('./productView.js'),
-    import('./productShare.js'), import('./productStorage.js'), import('./productRoutes.js'),
+    import('./productShare.js'), import('./productStorage.js'),
+    import('./productRoutes.js'), import('./productHistory.js'),
     loadCandidateResearch(),
-  ]).then(([content, view, share, storage, { createCandidateRoutes }, research]) => {
-    product = { content, view, share, storage, routes: createCandidateRoutes(candidateIntroPath), research };
+  ]).then(([content, view, share, storage, { createCandidateRoutes }, { mountCandidateHistory }, research]) => {
+    product = {
+      content, view, share, storage, research,
+      routes: createCandidateRoutes(candidateIntroPath),
+      refreshHistory: mountCandidateHistory(historyContainer, openCandidateHistoryRecord),
+    };
     init();
   }).catch(showCandidateLoadFailure);
 } else {
