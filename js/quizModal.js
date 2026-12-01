@@ -51,7 +51,9 @@ export function createQuizModal(panel, content) {
       panel.classList.remove('modal-leave');
       document.body.style.overflow = '';
       content.replaceChildren();
-      returnFocus?.focus({ preventScroll: true });
+      const trigger = returnFocus?.isConnected
+        ? returnFocus : panel.ownerDocument.getElementById(returnFocus?.id || '');
+      trigger?.focus({ preventScroll: true });
       returnFocus = null;
     }, 350);
   }

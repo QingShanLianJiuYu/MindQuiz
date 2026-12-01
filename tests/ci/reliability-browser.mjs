@@ -120,6 +120,7 @@ async function withQuiz(label, settings, run) {
       return routeBrowserAsset(route, origin);
     });
     await page.goto(origin + '/', { waitUntil: 'domcontentloaded' });
+    await settings.beforeQuiz?.({ page, releaseAuth });
     await openQuiz(page, modal, spirit, settings.keyboard);
     const actual = await run({ page, modal, releaseAuth });
     assert.deepEqual(pageErrors, [], 'unexpected uncaught browser errors');
@@ -135,6 +136,36 @@ async function withQuiz(label, settings, run) {
 }
 
 try {
+  await withQuiz('anonymous catalog refresh keeps the focused Start control', {
+    keyboard: true,
+    holdAuth: true,
+    beforeQuiz: async ({ page, releaseAuth }) => {
+      const start = page.locator(`.test-card[data-test-id="${spirit}"] .start-btn`);
+      await start.focus();
+      const previous = await start.elementHandle();
+      releaseAuth();
+      await page.waitForFunction(element => !element.isConnected, previous);
+      assert.equal(await start.evaluate(element => element === document.activeElement), true);
+    },
+  }, async ({ page, modal }) => {
+    const actual = await snapshot(page);
+    assert.equal(actual.question, 1);
+    assertIncomplete(actual);
+    const start = page.locator(`.test-card[data-test-id="${spirit}"] .start-btn`);
+    const previous = await start.elementHandle();
+    await page.evaluate(async () => {
+      const { refreshUser } = await import('/js/auth.js');
+      await refreshUser();
+    });
+    await page.waitForFunction(element => !element.isConnected, previous);
+    assert.equal(await modal.locator('[data-quiz-heading]').evaluate(element => element === document.activeElement), true);
+    await page.keyboard.press('Escape');
+    await page.locator('[data-confirm="exit"]').press('Enter');
+    await page.locator('#test-modal').waitFor({ state: 'hidden' });
+    assert.equal(await start.evaluate(element => element === document.activeElement), true);
+    return 'anonymous refresh retained card and question focus, and exit returned to the equivalent card';
+  });
+
   await withQuiz('keyboard focus and exit cancellation follow question stage', { keyboard: true }, async ({ page, modal }) => {
     assert.equal(await page.locator('#test-modal').getAttribute('role'), 'dialog');
     const focused = () => modal.locator('[data-quiz-heading]').evaluate(heading => heading === document.activeElement);

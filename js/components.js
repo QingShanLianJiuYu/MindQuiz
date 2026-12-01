@@ -50,6 +50,8 @@ function renderCardBadge(test, completed) {
  */
 export function renderTestCards(tests, container) {
   if (!container) return;
+  const active = container.ownerDocument.activeElement;
+  const focusedStartId = active?.matches('.start-btn') && container.contains(active) ? active.id : '';
 
   container.innerHTML = tests.map((test, index) => {
     const catConfig = categoryConfig[test.category] || categoryConfig.fun;
@@ -81,13 +83,17 @@ export function renderTestCards(tests, container) {
             <span><i class="fas fa-list-ol"></i> ${test.questionCount}题</span>
             <span><i class="fas fa-clock"></i> ${test.duration}分钟</span>
           </div>
-          <button class="start-btn" data-test-id="${test.id}">
+          <button class="start-btn" id="legacy-start-${test.id}" data-test-id="${test.id}">
             开始 <i class="fas fa-arrow-right"></i>
           </button>
         </div>
       </div>
     `;
   }).join('');
+
+  if (focusedStartId) {
+    container.ownerDocument.getElementById(focusedStartId)?.focus({ preventScroll: true });
+  }
 }
 
 /**
