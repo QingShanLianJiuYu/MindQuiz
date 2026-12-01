@@ -335,13 +335,30 @@ async function resourceRecovery(browser, site) {
   try {
     await page.route(pattern, request => request.fulfill({ status: 503, body: 'Synthetic candidate module failure' }));
     await page.goto(site.origin + route);
-    const fallback = page.locator('#test-cards-grid[role="alert"]');
+    const fallback = page.getByRole('alert');
     await fallback.waitFor();
     assert.match(await fallback.textContent(), /未能加载|刷新/);
-    assert.equal(await action(page, 'start-test').count(), 0);
+    const heading = fallback.getByRole('heading');
+    assert.equal(await heading.evaluate(node => node === document.activeElement), true);
+    const retry = page.getByRole('button', { name: '刷新页面' });
+    const directory = page.getByRole('link', { name: '返回测试目录' });
+    for (const control of [heading, retry, directory]) {
+      const bounds = await control.boundingBox();
+      assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= 600, 'recovery control is inside the first screen');
+    }
+    assert.equal(await page.locator('#start-random-test, [data-action="start-test"]').count(), 0);
     await capture(page, 'short-touch-resource-failure');
+    await directory.tap();
+    await page.waitForURL(site.url);
+    const cards = page.locator('#test-cards-grid [data-test-id]');
+    await cards.nth(4).waitFor();
+    assert.equal(await cards.count(), 5);
+    await page.goto(site.origin + route);
+    await retry.waitFor();
     await page.unroute(pattern);
-    await page.reload();
+    const navigation = page.waitForNavigation();
+    await retry.tap();
+    await navigation;
     await action(page, 'start-test').tap();
     await state(page, 1, 0);
     passed('logic module failure offers refresh and recovers to the first question', { status: 503, viewport: [320, 600] });

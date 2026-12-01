@@ -1528,6 +1528,25 @@ function loadCandidateResearch() {
   return null;
 }
 
+function showCandidateLoadFailure() {
+  const recovery = document.createElement('main');
+  recovery.className = 'mq-shell mq-candidate-failure';
+  recovery.innerHTML = `
+    <div role="alert">
+      <h1 tabindex="-1">候选体验未能加载</h1>
+      <p>可以刷新重试，或确认本地候选服务正在运行。</p>
+    </div>
+    <div class="mq-actions">
+      <button type="button" class="mq-button mq-primary">刷新页面</button>
+      ${location.pathname === '/candidate/' ? '' : '<a class="mq-button" href="/candidate/">返回测试目录</a>'}
+    </div>`;
+  recovery.querySelector('button').addEventListener('click', () => location.reload());
+  document.body.style.overflow = '';
+  document.body.classList.add('mq-product');
+  document.body.replaceChildren(recovery);
+  recovery.querySelector('h1').focus();
+}
+
 if (candidateRequested) {
   Promise.all([
     import('./productContent.js'), import('./productView.js'),
@@ -1536,10 +1555,7 @@ if (candidateRequested) {
   ]).then(([content, view, share, storage, research]) => {
     product = { content, view, share, storage, research };
     init();
-  }).catch(() => {
-    testCardsGrid.textContent = '候选体验未能加载。请刷新或重新启动本地服务。';
-    testCardsGrid.setAttribute('role', 'alert');
-  });
+  }).catch(showCandidateLoadFailure);
 } else {
   init();
 }
