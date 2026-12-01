@@ -258,6 +258,26 @@ try {
     return actual;
   });
 
+  await withQuiz('locked guest report shows the existing offer without invented statistics', {}, async ({ page, modal }) => {
+    await page.evaluate(() => {
+      localStorage.setItem('quiz_free_count', '2');
+      window.__quizReliabilityWrites.quota = 0;
+    });
+    await answerThrough(page, modal, 1, 10);
+    const offer = modal.locator('.paywall-cta-card');
+    await offer.waitFor({ state: 'visible' });
+    assert.doesNotMatch(await modal.innerText(), /超过了[^。]*测试者|维度[一二三四]|特质标签[一二三四五]|深层心理动机/);
+    assert.equal(await offer.locator('[data-action="open-auth-register"]').innerText(), '注册立得 100 积分，可测 5 次');
+    assert.equal((await offer.locator('[data-action="unlock-test"]').innerText()).trim(), '直接付费解锁 ¥0.5');
+    assert.equal(await action(modal, 'generate-share').count(), 0);
+    assert.equal(await page.locator('.paywall-modal').count(), 0);
+    const actual = await snapshot(page);
+    assert.equal(actual.quota, 2);
+    assert.deepEqual(actual.history, [{ testId: spirit, resultKey: 'owl' }]);
+    assert.deepEqual(actual.writes, { history: 1, quota: 0 });
+    return { ...actual, inventedPreview: false };
+  });
+
   await withQuiz('back edits the answer before one correct completion', {}, async ({ page, modal }) => {
     await option(modal).click();
     await questionIs(page, 2);

@@ -1703,26 +1703,6 @@ body.rainbow-mode {
   50% { background-size: 105% 105%; }
 }
 
-/* ===== 付费墙 - 百分位提示 ===== */
-.paywall-percentile {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 1.2rem;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
-  color: #15803d;
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-bottom: 1.5rem;
-  border: 1px solid rgba(16, 185, 129, 0.15);
-}
-
-.paywall-percentile i {
-  color: #10b981;
-  font-size: 0.75rem;
-}
-
 /* ===== 付费墙 - 渐变分割线 ===== */
 .paywall-divider {
   width: 80%;
@@ -1732,45 +1712,9 @@ body.rainbow-mode {
   border-radius: 1px;
 }
 
-/* ===== 付费墙 - 毛玻璃遮罩区 ===== */
-.paywall-blur-section {
-  position: relative;
-  margin-bottom: 1.5rem;
-  min-height: 380px;
-}
-
-.paywall-blur-content {
-  filter: blur(6px);
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
-  opacity: 0.7;
-}
-
-.paywall-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0.5) 20%,
-    rgba(255, 255, 255, 0.85) 50%,
-    rgba(255, 255, 255, 0.95) 100%
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
 /* ===== 付费墙 - CTA 解锁引导卡片 ===== */
 .paywall-cta-card {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 2;
+  margin: 0 auto;
   width: calc(100% - 3rem);
   max-width: 380px;
   background: white;
@@ -1779,18 +1723,6 @@ body.rainbow-mode {
   text-align: center;
   box-shadow: 0 20px 60px rgba(124, 58, 237, 0.15), 0 4px 20px rgba(0, 0, 0, 0.08);
   border-left: 4px solid #7c3aed;
-  animation: cta-float-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-@keyframes cta-float-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -40%) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
 }
 
 .paywall-cta-icon {
@@ -2239,10 +2171,6 @@ body.rainbow-mode {
 
   .paywall-modal-amount {
     font-size: 2.25rem;
-  }
-
-  .paywall-blur-section {
-    min-height: 320px;
   }
 }
 

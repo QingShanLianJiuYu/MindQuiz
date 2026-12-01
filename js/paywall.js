@@ -241,10 +241,10 @@ export function renderInsufficientPoints({ required, current, onGoEarn }) {
   });
 }
 
-// ===== 付费墙结果页渲染（未登录路径，保持原样） =====
+// ===== 付费墙结果页渲染 =====
 
 /**
- * 渲染付费墙结果页（基础信息 + 毛玻璃遮罩 + CTA）
+ * 渲染付费墙结果页（结果摘要和解锁入口）
  * @param {HTMLElement} container - 模态框内容容器
  * @param {Object} testData - 测试数据
  * @param {Object} result - 计算出的结果
@@ -254,16 +254,6 @@ export function renderPaywall(container, testData, result, recommendedTests) {
   if (!container || !result) return;
 
   const matchPercent = result.matchPercent || 0;
-  const percentile = Math.min(99, Math.max(60, Math.round(matchPercent * 0.85 + Math.random() * 15)));
-
-  const fakeDimensions = [
-    { name: '维度一', percent: 78, emoji: '📊' },
-    { name: '维度二', percent: 65, emoji: '📈' },
-    { name: '维度三', percent: 52, emoji: '📉' },
-    { name: '维度四', percent: 41, emoji: '📋' }
-  ];
-  const fakeTraits = ['特质标签一', '特质标签二', '特质标签三', '特质标签四', '特质标签五'];
-  const fakeProfile = '你的性格特征分析显示，你在多个维度上展现出独特的倾向性。这份详细的解读报告将帮助你更深入地了解自己的性格密码，发现那些隐藏在日常行为背后的深层心理动机。通过解锁完整报告，你将获得针对性的建议和洞察...';
 
   const recommendHTML = recommendedTests && recommendedTests.length > 0 ? `
     <div class="recommend-section visible" style="opacity: 1; transform: none;">
@@ -313,65 +303,21 @@ export function renderPaywall(container, testData, result, recommendedTests) {
         <span class="ring-label">匹配度</span>
       </div>
 
-      <div class="paywall-percentile">
-        <i class="fas fa-chart-line"></i>
-        你的匹配度超过了 <strong>${percentile}%</strong> 的测试者
-      </div>
-
       <div class="paywall-divider"></div>
 
-      <div class="paywall-blur-section">
-        <div class="paywall-blur-content">
-          <div style="margin-bottom: 1.5rem; padding: 1.15rem 1.3rem; background: linear-gradient(135deg, #f5f3ff 0%, #fce7f3 100%); border-radius: 1rem; border-left: 4px solid #7c3aed; text-align: left;">
-            <div style="font-size: 0.82rem; color: #7c3aed; font-weight: 700; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
-              <i class="fas fa-fingerprint"></i> 你的专属解读
-            </div>
-            <div style="font-size: 0.9rem; color: #4b5563; line-height: 1.75;">${fakeProfile}</div>
-          </div>
-
-          <div class="dimension-analysis">
-            <div class="dim-title"><i class="fas fa-chart-bar" style="color: #7c3aed;"></i> 维度分析</div>
-            ${fakeDimensions.map((item, idx) => `
-              <div class="dim-bar-item ${idx === 0 ? 'top-score' : ''}">
-                <span class="dim-label">${item.emoji} ${item.name}</span>
-                <div class="dim-bar-track">
-                  <div class="dim-bar-fill" style="width: ${item.percent}%; animation: none;"></div>
-                </div>
-                <span class="dim-percent">${item.percent}%</span>
-              </div>
-            `).join('')}
-          </div>
-
-          <div class="result-traits" style="margin-top: 1rem;">
-            ${fakeTraits.map((trait, idx) => {
-              const colors = [
-                'background: #ede9fe; color: #7c3aed;',
-                'background: #fce7f3; color: #ec4899;',
-                'background: #dbeafe; color: #3b82f6;',
-                'background: #fef3c7; color: #d97706;',
-                'background: #d1fae5; color: #059669;'
-              ];
-              return `<span class="result-trait" style="${colors[idx % colors.length]}"><i class="fas fa-check-circle" style="font-size: 0.65rem;"></i> ${trait}</span>`;
-            }).join('')}
-          </div>
+      <div class="paywall-cta-card">
+        <div class="paywall-cta-icon">
+          <i class="fas fa-lock"></i>
         </div>
-
-        <div class="paywall-overlay"></div>
-
-        <div class="paywall-cta-card">
-          <div class="paywall-cta-icon">
-            <i class="fas fa-lock"></i>
-          </div>
-          <h3 class="paywall-cta-title">解锁完整测试报告</h3>
-          <div class="paywall-cta-features">
-            <div class="paywall-cta-feature"><i class="fas fa-check-circle"></i><span>维度深度分析</span></div>
-            <div class="paywall-cta-feature"><i class="fas fa-check-circle"></i><span>你的专属人格解读</span></div>
-            <div class="paywall-cta-feature"><i class="fas fa-check-circle"></i><span>性格标签与特质</span></div>
-            <div class="paywall-cta-feature"><i class="fas fa-check-circle"></i><span>精美分享卡片</span></div>
-          </div>
-          ${ctaButton}
-          <div class="paywall-cta-hint">解锁后可永久查看本测试完整报告</div>
+        <h3 class="paywall-cta-title">解锁完整测试报告</h3>
+        <div class="paywall-cta-features">
+          <div class="paywall-cta-feature"><i class="fas fa-check-circle"></i><span>维度深度分析</span></div>
+          <div class="paywall-cta-feature"><i class="fas fa-check-circle"></i><span>你的专属人格解读</span></div>
+          <div class="paywall-cta-feature"><i class="fas fa-check-circle"></i><span>性格标签与特质</span></div>
+          <div class="paywall-cta-feature"><i class="fas fa-check-circle"></i><span>精美分享卡片</span></div>
         </div>
+        ${ctaButton}
+        <div class="paywall-cta-hint">解锁后可永久查看本测试完整报告</div>
       </div>
 
       <div class="result-actions" style="margin-top: 1.5rem;">
