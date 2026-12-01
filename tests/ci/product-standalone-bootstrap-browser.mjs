@@ -75,6 +75,8 @@ try {
     await cards.nth(4).waitFor();
     assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(node => node.dataset.testId)), catalogIds);
     assert.deepEqual(requests.filter(path => controllers.has(path)), []);
+    assert.equal(await page.locator('head meta[name="keywords"]').count(), 0);
+    assert.equal(await page.locator('head link[rel="canonical"], head meta[property="og:url"]').count(), 0);
     pass('ordinary catalog does not load standalone controllers', { cards: catalogIds.length });
   });
 

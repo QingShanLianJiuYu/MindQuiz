@@ -120,6 +120,7 @@ function candidateDocument(index, featureMarker, featureStyles) {
   const localApiScript = /<!-- API 基础地址[^\n]*-->\s*<script>[\s\S]*?<\/script>/;
   const legacyCdn = /[ \t]*<(?:link|script)\b[^>]*(?:https:\/\/cdnjs\.cloudflare\.com|https:\/\/cdn\.tailwindcss\.com)[^>]*>(?:<\/script>)?\r?\n?/g;
   const paidOriginLinks = /<link\b[^>]*rel="canonical"[^>]*>\s*|<meta\b[^>]*property="og:url"[^>]*>\s*/g;
+  const legacyKeywords = /^[ \t]*<meta\s+name\s*=\s*(["'])keywords\1[^>\r\n]*>[ \t]*\r?\n/gim;
   const extraMarker = featureMarker ? `\n  ${featureMarker}` : '';
   const extraStyles = featureStyles ? `  <link rel="stylesheet" href="${featureStyles}">\n` : '';
   return index
@@ -128,6 +129,7 @@ function candidateDocument(index, featureMarker, featureStyles) {
     .replace(/((?:src|href)=["'])(js\/|css\/)/g, '$1/$2')
     .replace('href="favicon.svg"', 'href="/assets/p02-r03/brand-favicon.svg"')
     .replace(paidOriginLinks, '')
+    .replace(legacyKeywords, '')
     .replace('<head>', `<head>\n  ${marker}${extraMarker}\n  <meta name="api-base" content="/">`)
     // Let the document load layout styles before the deferred application opens an intro.
     .replace('</head>', `  <link rel="stylesheet" href="/css/product-candidate.css">\n${extraStyles}</head>`);

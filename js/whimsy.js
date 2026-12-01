@@ -386,15 +386,10 @@ export function animateMatchPercent(element, target, duration = 1500) {
 
   const startTime = performance.now();
 
-  function easeOutElastic(t) {
-    if (t === 0 || t === 1) return t;
-    return Math.pow(2, -10 * t) * Math.sin((t - 0.1) * 5 * Math.PI) + 1;
-  }
-
   function update(currentTime) {
     const elapsed = currentTime - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    const eased = easeOutElastic(progress);
+    const progress = Math.max(0, Math.min(elapsed / duration, 1));
+    const eased = 1 - (1 - progress) ** 3;
     const currentValue = Math.round(eased * target);
 
     element.textContent = currentValue + '%';
