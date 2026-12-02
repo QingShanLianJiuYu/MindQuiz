@@ -117,4 +117,37 @@ try {
       report('native history and editorial related links',{viewport,touch,unknownTopicKeepsAllCards:true});
     } finally {await context.close();}
   }
+  const context = await browser.newContext({
+    viewport:{width:320,height:600}, isMobile:true, hasTouch:true, reducedMotion:'reduce',
+  });
+  try {
+    const page = await context.newPage();
+    page.setDefaultTimeout(7000);
+    await page.goto(catalog);
+    await rail(page).getByRole('link',{name:'关系与协作',exact:true}).tap();
+    await focus(page,'mq-topic-people');
+    const story = tile(page,'twilight-station-story');
+    await story.tap();
+    await action(page,'start-test').tap();
+    for (const option of ['TS-01-A','TS-02-A','TS-03-A','TS-04-B','TS-05-C','TS-06-C','TS-07-D','TS-08-D']) {
+      await page.locator(`[data-option-id="${option}"]`).tap();
+      await action(page,'next-question').tap();
+    }
+    await page.getByRole('heading',{name:'留声盒里的雨',exact:true}).waitFor();
+    await page.goBack();
+    await page.waitForURL(catalog+'#mq-topic-people');
+    await page.locator('#test-modal').waitFor({state:'hidden'});
+    assert.equal(await story.evaluate(node=>node===document.activeElement),true);
+    const rectangle = await story.boundingBox();
+    if (evidence) await page.screenshot({path:join(evidence,`${engine.name()}-320-story-report-back.png`)});
+    assert.ok(rectangle.y >= 0 && rectangle.y + rectangle.height <= 600,
+      `Focused story card must be visible after Back: ${JSON.stringify(rectangle)}`);
+    await page.goForward();
+    await page.waitForURL(catalog+'tests/twilight-station-story');
+    await action(page,'start-test').waitFor();
+    await focus(page,'test-modal-title');
+    assert.equal(await action(page,'resume-test').count(),0);
+    assert.equal(await page.locator('[data-result-key]').count(),0);
+    report('short story report Back and Forward',{viewport:{width:320,height:600},rectangle});
+  } finally {await context.close();}
 } finally {await browser.close();await site.close();}

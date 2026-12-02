@@ -36,6 +36,17 @@ export const catalogDiscoveryExtension = {
       <div class="mq-actions"><a class="mq-button" href="/candidate/research/study-recall-practice/">试试用自己的话复述</a></div>
 ${memoryFooter}`);
 
+    const focusRestore = '      trigger?.focus({ preventScroll: true });';
+    replace(files, 'js/quizModal.js', focusRestore, `${focusRestore}
+      // Native history can restore the topic anchor instead of the originating card.
+      if (panel.ownerDocument.defaultView.location.hash.startsWith('#mq-topic-') &&
+          trigger?.matches('.mq-catalog-topic .mq-test[data-test-id]')) {
+        const { top, bottom } = trigger.getBoundingClientRect();
+        if (bottom <= 0 || top >= panel.ownerDocument.documentElement.clientHeight) {
+          trigger.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        }
+      }`);
+
     const styles = 'css/candidate-shell.css';
     files.set(styles, Buffer.concat([files.get(styles), Buffer.from(css)]));
   },
