@@ -7,6 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { logicTest } from '../js/productLogic.js';
 import { memoryTest } from '../js/productMemoryContent.js';
 import { buildCandidate, candidateManifestFile, verifyCandidateArtifact } from './build-candidate.mjs';
+import { renderCatalogLink } from './internal-candidate/catalog.mjs';
 import {
   parseModule, publicFiles as fiveFiles, routes as fiveRoutes, testIds,
 } from './candidate-build/policy.mjs';
@@ -23,9 +24,20 @@ const exerciseFiles = [
   'css/product-memory.css',
 ];
 const exercises = [
-  { test: logicTest, id: 'logic-challenge', mode: 'correctness', css: 'product-logic', mount: 'logic' },
-  { test: memoryTest, id: 'sequence-memory', mode: 'memory', css: 'product-memory', mount: 'memory' },
+  {
+    test: logicTest, id: 'logic-challenge', mode: 'correctness', css: 'product-logic', mount: 'logic',
+    cover: 'assets/internal-candidate/logic-challenge.webp',
+    summary: '找出图形、数列和条件里的规律，完成后逐题看解法。',
+    facts: `${logicTest.questions.length} 题 · 约 ${logicTest.duration} 分钟`,
+  },
+  {
+    test: memoryTest, id: 'sequence-memory', mode: 'memory', css: 'product-memory', mount: 'memory',
+    cover: 'assets/internal-candidate/sequence-memory.webp',
+    summary: '先看一串数字，准备好后收起，再把数字按原顺序填回。',
+    facts: `${memoryTest.rounds.length} 轮 · 不限时`,
+  },
 ];
+const exerciseCovers = exercises.map(({ cover }) => cover);
 
 const sourceRoot = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const localRoot = fileURLToPath(new URL('./internal-candidate/', import.meta.url));
@@ -41,11 +53,9 @@ const routes = {
   ...Object.fromEntries(exercises.map(({ id }) => [exerciseRoute(id), `candidate/research/${id}/index.html`])),
 };
 const filenames = [
-  ...fiveFiles, ...exerciseFiles, logicEntry, ...exercises.map(({ id }) => routes[exerciseRoute(id)]),
+  ...fiveFiles, ...exerciseFiles, ...exerciseCovers, logicEntry, ...exercises.map(({ id }) => routes[exerciseRoute(id)]),
 ].sort();
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
-const escapeHtml = value => String(value).replace(/[&<>"]/g, char => entities[char]);
 
 function replaceOnce(text, previous, next) {
   assert.equal(text.split(previous).length, 2, 'Unexpected candidate shell source marker.');
@@ -53,20 +63,10 @@ function replaceOnce(text, previous, next) {
 }
 
 function renderExerciseLinks() {
-  const links = exercises.map(({ test, id }) => `
-      <a href="${exerciseRoute(id)}" class="mq-test mq-test-no-cover" data-internal-practice="${id}">
-        <span class="mq-test-text">
-          <strong>${escapeHtml(test.name)}</strong><span>${escapeHtml(test.summary)}</span>
-        </span>
-        <span class="mq-arrow" aria-hidden="true">→</span>
-      </a>`).join('');
-  return `<template id="mq-internal-exercises">
-  <section aria-labelledby="mq-internal-exercises-title" class="mq-internal-exercises">
-    <h2 id="mq-internal-exercises-title">练习 · 内部预览</h2>
-    <div class="mq-directory">${links}
-    </div>
-  </section>
-</template>`;
+  const links = exercises.map(({ test, id, summary, facts, cover }) => renderCatalogLink({
+    id, route: exerciseRoute(id), name: test.name, summary, facts, cover: '/' + cover, kind: '认知练习',
+  }));
+  return `<template id="mq-internal-exercises">\n${links.join('\n')}\n</template>`;
 }
 
 function renderBoot(base) {
@@ -88,7 +88,16 @@ function selectedPractice() {
   assert.ok(start >= 0 && end > start, 'Unexpected candidate mount region.');
   const normalBoot = code.slice(start, end).replace(mountMarker, mountMarker + `
   const links = document.getElementById('mq-internal-exercises');
-  document.getElementById('test-cards-grid').after(links.content);
+  const directory = document.getElementById('tests-section');
+  directory.querySelector('h2').id = 'mq-directory-title';
+  directory.setAttribute('aria-labelledby', 'mq-directory-title');
+  for (const image of links.content.querySelectorAll('.mq-card-art img')) {
+    image.addEventListener('error', () => {
+      image.parentElement.dataset.artUnavailable = '';
+      image.remove();
+    }, { once: true });
+  }
+  document.getElementById('test-cards-grid').append(links.content);
   links.remove();`);
   code = code.slice(0, start) + `  const practice = selectedPractice();
   if (practice === 'logic') {
@@ -123,9 +132,9 @@ function renderHtml(base, exercise = null) {
 }
 
 const displayCss = `
-.mq-internal-exercises { margin-block-start: 28px; }
-.mq-internal-exercises h2 { margin-block-end: 12px; font-size: clamp(1.4rem, 3vw, 2rem); }
-.mq-internal-exercises .mq-test { text-decoration: none; }
+.mq-product a[data-internal-practice] { text-decoration: none; }
+.mq-product [data-topic='logic-challenge'] { --mq-accent: #3e537a; --mq-wash: #e3e8ee; }
+.mq-product [data-topic='sequence-memory'] { --mq-accent: #834b50; --mq-wash: #f0e0df; }
 dialog[data-internal-logic-exit] {
   width: min(90%, 29rem);
   padding: 1.25rem;
@@ -214,7 +223,7 @@ async function deriveInternal(files, baseDigest) {
   }
   files.set(bootEntry, Buffer.from(renderBoot(files.get(bootEntry).toString('utf8'))));
   files.set(shellStyles, Buffer.concat([files.get(shellStyles), Buffer.from(displayCss)]));
-  for (const path of exerciseFiles) files.set(path, await readRegular(sourceRoot, path));
+  for (const path of [...exerciseFiles, ...exerciseCovers]) files.set(path, await readRegular(sourceRoot, path));
   files.set(logicEntry, await readRegular(localRoot, 'logic-entry.js'));
   assert.deepEqual([...files.keys()].sort(), filenames);
   const manifest = {

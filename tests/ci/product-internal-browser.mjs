@@ -90,12 +90,23 @@ async function openReportReview(page, click, mode, selector) {
 async function catalog(page,click,view, network) {
   await page.goto(site.origin+'/candidate/');
   await page.locator('#test-cards-grid [data-test-id]').first().waitFor();
+  const practiceCards = page.locator('#test-cards-grid > a[data-internal-practice]');
+  await practiceCards.last().waitFor();
+  assert.equal(await page.getByRole('region', { name: '选一个想探索的主题', exact: true }).count(), 1);
   const cards=await page.locator('#test-cards-grid [data-test-id]').evaluateAll(nodes=>nodes.map(e=>e.dataset.testId));
   assert.deepEqual(cards,['spirit-animal','communication-style','happiness-source','ei-person','meeting-role']);
-  const extra=await page.locator('a[data-internal-practice]').evaluateAll(nodes=>nodes.map(e=>[e.dataset.internalPractice,new URL(e.href).pathname]));
+  const extra=await practiceCards.evaluateAll(nodes=>nodes.map(e=>[e.dataset.internalPractice,new URL(e.href).pathname]));
   assert.deepEqual(extra,['logic-challenge','sequence-memory'].map(id=>[id,exercisePath(id)]));
+  assert.deepEqual(await practiceCards.locator('.mq-category').allTextContents(), ['认知练习', '认知练习']);
+  assert.deepEqual(await practiceCards.locator('.mq-metadata').allTextContents(), ['16 题 · 约 10 分钟', '5 轮 · 不限时']);
+  const covers = await practiceCards.locator('img').evaluateAll(images => Promise.all(images.map(async image => {
+    await image.decode();
+    return [new URL(image.src).pathname, image.naturalWidth, image.naturalHeight, image.alt];
+  })));
+  assert.deepEqual(covers, extra.map(([id]) => [`/assets/internal-candidate/${id}.webp`, 780, 520, '']));
   assert.equal(network.some(path=>/productMemory|productLogic|internal-logic-entry/.test(path)),false);
   await noOverflow(page,view.viewport.width);
+  await picture(page,view,'integrated-catalog');
   await click(scope(page,'spirit-animal').first());
   await focus(page,'[data-quiz-heading]');
   assert.match(await page.locator('#modal-content [data-quiz-heading]').innerText(),/灵魂动物/);
@@ -103,7 +114,7 @@ async function catalog(page,click,view, network) {
   await page.locator('#test-modal').waitFor({state:'hidden'});
   await page.waitForURL(site.origin+'/candidate/');
   await noLocalData(page);
-  return {weightedCards:cards.length,practiceLinks:extra.length};
+  return {weightedCards:cards.length,practiceLinks:extra.length,namedDirectory:true,covers};
 }
 
 async function logic(page,click,view, network) {
