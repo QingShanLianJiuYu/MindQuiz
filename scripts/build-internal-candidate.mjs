@@ -16,6 +16,7 @@ import { originalPracticesExtension } from './internal-candidate/original-practi
 import { relationshipExtension } from './internal-candidate/relationship-extension.mjs';
 import { catalogDiscoveryExtension } from './internal-candidate/catalog-discovery-extension.mjs';
 import { memoryMaterialsExtension } from './internal-candidate/memory-materials-extension.mjs';
+import { logicSetsExtension } from './internal-candidate/logic-sets-extension.mjs';
 
 const exerciseFiles = [
   'js/productLogic.js',
@@ -71,7 +72,9 @@ function createProfile(id, extensions) {
 const outputProfiles = {
   seven: createProfile(profile, []),
   extension: createProfile('mindquiz-internal-extension-v1', laterExtensions),
-  v3: createProfile('mindquiz-internal-v3-v1', [...laterExtensions, catalogDiscoveryExtension, memoryMaterialsExtension]),
+  v3: createProfile('mindquiz-internal-v3-v1', [
+    ...laterExtensions, catalogDiscoveryExtension, memoryMaterialsExtension, logicSetsExtension,
+  ]),
 };
 
 function outputProfile(name) {

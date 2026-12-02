@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: complete mixed attempt returns version, rounded count ratio, category counts and per-item decisions
+ok 1 - complete mixed attempt returns version, rounded count ratio, category counts and per-item decisions
+  ---
+  duration_ms: 3.815374
+  type: 'test'
+  ...
+# Subtest: all-correct and all-wrong attempts yield the two exact endpoints
+ok 2 - all-correct and all-wrong attempts yield the two exact endpoints
+  ---
+  duration_ms: 1.091015
+  type: 'test'
+  ...
+# Subtest: stable IDs score across question, category, option and submission order changes
+ok 3 - stable IDs score across question, category, option and submission order changes
+  ---
+  duration_ms: 0.495617
+  type: 'test'
+  ...
+# Subtest: an incomplete, repeated, extra or cross-question stable answer is rejected
+ok 4 - an incomplete, repeated, extra or cross-question stable answer is rejected
+  ---
+  duration_ms: 1.201101
+  type: 'test'
+  ...
+# Subtest: scorer rejects invalid mode, versions, category declarations and empty tests
+ok 5 - scorer rejects invalid mode, versions, category declarations and empty tests
+  ---
+  duration_ms: 0.453734
+  type: 'test'
+  ...
+# Subtest: scorer rejects inconsistent question metadata, ambiguous option IDs and invalid keys
+ok 6 - scorer rejects inconsistent question metadata, ambiguous option IDs and invalid keys
+  ---
+  duration_ms: 0.645223
+  type: 'test'
+  ...
+# Subtest: shared lifecycle replaces an answer after going back and reset discards the attempt
+ok 7 - shared lifecycle replaces an answer after going back and reset discards the attempt
+  ---
+  duration_ms: 1.009502
+  type: 'test'
+  ...
+# Subtest: the actual 16-item bank agrees with the independently derived category and answer key
+ok 8 - the actual 16-item bank agrees with the independently derived category and answer key
+  ---
+  duration_ms: 0.917664
+  type: 'test'
+  ...
+# Subtest: logic challenge independently keyed attempt: all correct
+ok 9 - logic challenge independently keyed attempt: all correct
+  ---
+  duration_ms: 2.36077
+  type: 'test'
+  ...
+# Subtest: logic challenge independently keyed attempt: all wrong
+ok 10 - logic challenge independently keyed attempt: all wrong
+  ---
+  duration_ms: 0.767788
+  type: 'test'
+  ...
+# Subtest: logic challenge independently keyed attempt: mixed with exact half-percent rounding
+ok 11 - logic challenge independently keyed attempt: mixed with exact half-percent rounding
+  ---
+  duration_ms: 0.387945
+  type: 'test'
+  ...
+# Subtest: all 64 actual option mappings affect only one answer and its own category
+ok 12 - all 64 actual option mappings affect only one answer and its own category
+  ---
+  duration_ms: 12.126395
+  type: 'test'
+  ...
+# Subtest: two distinct banks preserve ids and versions with balanced four-way placement
+ok 13 - two distinct banks preserve ids and versions with balanced four-way placement
+  ---
+  duration_ms: 2.353399
+  type: 'test'
+  ...
+# Subtest: the two drawing rules independently yield unique choices and every map direction stays on grid
+ok 14 - the two drawing rules independently yield unique choices and every map direction stays on grid
+  ---
+  duration_ms: 0.949161
+  type: 'test'
+  ...
+# Subtest: sequence, silhouette, schedule and lamp constraints independently produce unique picks
+ok 15 - sequence, silhouette, schedule and lamp constraints independently produce unique picks
+  ---
+  duration_ms: 1.268693
+  type: 'test'
+  ...
+# Subtest: fixed vectors score only this set; stale or foreign keys are rejected
+ok 16 - fixed vectors score only this set; stale or foreign keys are rejected
+  ---
+  duration_ms: 0.825375
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 454.400084
