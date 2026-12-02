@@ -143,6 +143,8 @@ jobs:
         run: node tests/ci/product-version-focus-browser.mjs "$RUNNER_TEMP/mindquiz-candidate"
       - name: Test the shared version focus in the guarded candidate
         run: node tests/ci/product-version-focus-browser.mjs --guarded
+      - name: Rehearse static deployment, repair, and rollback
+        run: node tests/ci/candidate-deployment-rehearsal.mjs "$RUNNER_TEMP"
 
   research-browser:
     name: Opted-in research browser
