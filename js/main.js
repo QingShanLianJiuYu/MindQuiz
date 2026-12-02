@@ -264,7 +264,7 @@ function closeModal(force = false, returnToCatalog = true) {
     heading.tabIndex = -1;
     heading.focus();
   } : undefined);
-  if (product && returnToCatalog && product.routes.replaceWithCatalog() && clearingResearch) refreshHistory();
+  if (product && returnToCatalog && product.routes.returnToCatalog() && clearingResearch) refreshHistory();
 }
 
 function forceCloseModal() {
@@ -1259,7 +1259,7 @@ function init() {
       openIntro: openTestIntro,
       showMissing: showMissingCandidateIntro,
       showCatalog() {
-        if (!testModal.classList.contains('hidden')) closeModal(true, false);
+        if (!testModal.classList.contains('hidden') && !testModal.classList.contains('modal-leave')) closeModal(true, false);
       },
       research: research && {
         path: research.path,

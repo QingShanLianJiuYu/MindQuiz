@@ -56,8 +56,8 @@ export function projectCandidateEntry(js, parseModule) {
       ["  const clearingResearch = isResearchTest(currentTestData);\n"],
       [/    if \(clearingResearch\) \{[\s\S]*?    \}\n/],
       ['    resetCombo();\n'],
-      ['  if (product && returnToCatalog && product.routes.replaceWithCatalog() && clearingResearch) refreshHistory();',
-        '  if (returnToCatalog) product.routes.replaceWithCatalog();'],
+      ['  if (product && returnToCatalog && product.routes.returnToCatalog() && clearingResearch) refreshHistory();',
+        '  if (returnToCatalog) product.routes.returnToCatalog();'],
     ]),
     transformed('showConfirmDialog', [[
       "isResearchTest(currentTestData) ? '退出会清除这次作答，下次需要重新开始。' : attemptLifecycle.current?.draftEnabled",
@@ -161,7 +161,7 @@ export function projectCandidateEntry(js, parseModule) {
   assert.match(entry, /mountCandidateHistory\(historyContainer, openCandidateHistoryRecord\)/);
   assert.doesNotMatch(entry, /\bhistoryNotice\b|candidate-clear-history|data-action="candidate-history"|readCandidateHistory|clearCandidateHistory|renderCandidateHistory\(/);
   assert.doesNotMatch(entry, /\b(?:popstate|pagehide|pageshow|followRoute)\b|history\.(?:pushState|replaceState)/);
-  for (const method of ['mount', 'pushIntro', 'replaceWithCatalog']) {
+  for (const method of ['mount', 'pushIntro', 'returnToCatalog']) {
     assert.ok(entry.includes('product.routes.' + method + '('), method);
   }
   for (const method of ['start', 'isCurrent', 'cancel', 'invalidateAdvance']) {

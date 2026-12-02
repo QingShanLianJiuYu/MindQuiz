@@ -321,6 +321,47 @@ async function checkUnfinishedNavigation(page, site) {
   return { uncheckedDraftDiscarded: true, optedInDraftRestored: true, incompleteAttemptCreatedNoHistory: true };
 }
 
+async function checkCatalogHistory(page, site) {
+  const test = ids[1];
+  const previousDocument = site.origin + '/';
+  await page.goto(previousDocument);
+  await assertCatalog(page);
+  await page.goto(site.url);
+  await page.locator(`.mq-test[data-test-id="${test}"]`).tap();
+  await controls(page, 'start-test').waitFor();
+  assert.equal(page.url(), site.origin + detailPath(test));
+
+  await page.reload();
+  await controls(page, 'close-modal').first().tap();
+  await page.locator('#test-modal').waitFor({ state: 'hidden' });
+  assert.equal(page.url(), site.url);
+  await assertFocused(page.locator('#tests-section h2'));
+  await page.goBack();
+  assert.equal(page.url(), previousDocument, 'one Back reaches the actual prior document');
+  await page.goForward();
+  await assertCatalog(page);
+  assert.equal(page.url(), site.url);
+  await page.goForward();
+  await controls(page, 'start-test').waitFor();
+  assert.equal(page.url(), site.origin + detailPath(test));
+
+  await page.goBack();
+  await page.locator('#test-modal').waitFor({ state: 'hidden' });
+  await page.locator('.mq-site-nav a[href="#history-section"]').tap();
+  const historyURL = site.url + '#history-section';
+  await page.waitForURL(historyURL);
+  await page.locator('.mq-site-nav a[href="#tests-section"]').tap();
+  const directoryURL = site.url + '#tests-section';
+  await page.waitForURL(directoryURL);
+  await page.locator(`.mq-test[data-test-id="${test}"]`).tap();
+  await controls(page, 'close-modal').first().tap();
+  await page.waitForURL(directoryURL);
+  await page.locator('#test-modal').waitFor({ state: 'hidden' });
+  await page.goBack();
+  assert.equal(page.url(), historyURL, 'native history preserves the previous section');
+  return { explicitCloseAfterReload: true, firstBack: '/', secondForwardReopensDetail: true, catalogAnchorPreserved: true };
+}
+
 async function checkMalformedDraft(page, site) {
   const id = ids[0];
   const key = 'mindquiz.p02-r01.draft.' + id;
@@ -369,6 +410,8 @@ try {
     page => checkInitialAnchors(page, site)));
   record('standalone Back preserves the existing draft choice', await withNarrowPage(browser, site,
     page => checkUnfinishedNavigation(page, site)));
+  record('standalone explicit return preserves browser history', await withNarrowPage(browser, site,
+    page => checkCatalogHistory(page, site)));
   record('standalone malformed and obsolete drafts', await withNarrowPage(browser, site,
     page => checkMalformedDraft(page, site)));
   await runStandaloneCandidateJourneys(browser, site);
