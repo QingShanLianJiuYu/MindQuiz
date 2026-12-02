@@ -1,0 +1,150 @@
+TAP version 13
+# Subtest: production configuration rejects absent and placeholder signing secrets
+ok 1 - production configuration rejects absent and placeholder signing secrets
+  ---
+  duration_ms: 161.423794
+  type: 'test'
+  ...
+# Subtest: isolated API: health, auth, authorization, points, mock orders
+not ok 2 - isolated API: health, auth, authorization, points, mock orders
+  ---
+  duration_ms: 387.346316
+  type: 'test'
+  location: '/workspace/work/rc02-final-exact/clean-a/source/tests/ci/api.test.cjs:30:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Command failed: /workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node /workspace/work/rc02-final-exact/clean-a/source/server/node_modules/prisma/build/index.js migrate deploy
+    Error: Schema engine error:
+
+
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    genericNodeError (node:internal/errors:983:15)
+    wrappedFn (node:internal/errors:537:14)
+    checkExecSyncError (node:child_process:916:11)
+    execFileSync (node:child_process:952:15)
+    TestContext.<anonymous> (/workspace/work/rc02-final-exact/clean-a/source/tests/ci/api.test.cjs:54:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: admin CSV exports punctuation and leading plus as literal text
+not ok 3 - admin CSV exports punctuation and leading plus as literal text
+  ---
+  duration_ms: 376.061482
+  type: 'test'
+  location: '/workspace/work/rc02-final-exact/clean-a/source/tests/ci/csv.test.cjs:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Command failed: /workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node /workspace/work/rc02-final-exact/clean-a/source/server/node_modules/prisma/build/index.js migrate deploy
+    Error: Schema engine error:
+
+
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    genericNodeError (node:internal/errors:983:15)
+    wrappedFn (node:internal/errors:537:14)
+    checkExecSyncError (node:child_process:916:11)
+    execFileSync (node:child_process:952:15)
+    TestContext.<anonymous> (/workspace/work/rc02-final-exact/clean-a/source/tests/ci/csv.test.cjs:30:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: isolated ledger and order transactions
+not ok 4 - isolated ledger and order transactions
+  ---
+  duration_ms: 371.280435
+  type: 'test'
+  location: '/workspace/work/rc02-final-exact/clean-a/source/tests/ci/ledger.test.cjs:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Command failed: /workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node /workspace/work/rc02-final-exact/clean-a/source/server/node_modules/prisma/build/index.js migrate deploy
+    Error: Schema engine error:
+
+
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    genericNodeError (node:internal/errors:983:15)
+    wrappedFn (node:internal/errors:537:14)
+    checkExecSyncError (node:child_process:916:11)
+    execFileSync (node:child_process:952:15)
+    TestContext.<anonymous> (/workspace/work/rc02-final-exact/clean-a/source/tests/ci/ledger.test.cjs:44:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: history is scoped to the current browser session
+    # Subtest: preserves old entries and separates guest, A and B without importing
+    ok 1 - preserves old entries and separates guest, A and B without importing
+      ---
+      duration_ms: 38.529842
+      type: 'test'
+      ...
+    # Subtest: keeps the confirmed session on failed logout and ignores a late account response
+    ok 2 - keeps the confirmed session on failed logout and ignores a late account response
+      ---
+      duration_ms: 2.218476
+      type: 'test'
+      ...
+    # Subtest: hides the previous account during another tab’s session change
+    ok 3 - hides the previous account during another tab’s session change
+      ---
+      duration_ms: 1.342074
+      type: 'test'
+      ...
+    # Subtest: revalidates account on write mismatch before presenting new account data
+    ok 4 - revalidates account on write mismatch before presenting new account data
+      ---
+      duration_ms: 1.483798
+      type: 'test'
+      ...
+    # Subtest: uses an anonymous storage event if BroadcastChannel is unavailable
+    ok 5 - uses an anonymous storage event if BroadcastChannel is unavailable
+      ---
+      duration_ms: 2.073657
+      type: 'test'
+      ...
+    1..5
+ok 5 - history is scoped to the current browser session
+  ---
+  duration_ms: 57.715243
+  type: 'test'
+  ...
+# Subtest: production configuration, seed entry points and API boundary use isolated settings
+not ok 6 - production configuration, seed entry points and API boundary use isolated settings
+  ---
+  duration_ms: 328.393642
+  type: 'test'
+  location: '/workspace/work/rc02-final-exact/clean-a/source/tests/ci/security.test.cjs:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Command failed: /workspace/scratch/mindquiz-dev/tools/node_modules/node-linux-x64/bin/node /workspace/work/rc02-final-exact/clean-a/source/server/node_modules/prisma/build/index.js migrate deploy --schema /workspace/work/rc02-final-exact/clean-a/source/server/prisma/schema.prisma
+    Error: Schema engine error:
+
+
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    genericNodeError (node:internal/errors:983:15)
+    wrappedFn (node:internal/errors:537:14)
+    checkExecSyncError (node:child_process:916:11)
+    execFileSync (node:child_process:952:15)
+    TestContext.<anonymous> (/workspace/work/rc02-final-exact/clean-a/source/tests/ci/security.test.cjs:40:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..6
+# tests 11
+# suites 0
+# pass 7
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 849.409462

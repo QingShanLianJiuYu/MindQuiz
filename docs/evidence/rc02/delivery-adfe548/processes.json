@@ -1,0 +1,168 @@
+{
+  "tested_commit": "adfe54887211ddc7e355e547ed643ad6234cec44",
+  "manifest_sha256": "1981472dd447b067ff28e62a7bec2c16e76c5f528675f68b9b72282458f9fa07",
+  "clean_clone_status_empty": {
+    "a": true,
+    "b": true
+  },
+  "public_files": 45,
+  "browser": {
+    "checks": 26,
+    "full_journeys": 10,
+    "observed_requests": 1489
+  },
+  "command_exits": {
+    "clean-a/c1-clone": {
+      "command": "git clone --quiet --depth 1 --branch codex/mindquiz-development https://github.com/QingShanLianJiuYu/MindQuiz.git source",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:53:54Z",
+      "finish_utc": "2026-12-02T02:54:03Z",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clean-a/c2-install": {
+      "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:54:04Z",
+      "finish_utc": "2026-12-02T02:54:04Z",
+      "stdout_sha256": "f4fd43b434836c8ba1660c857dee1d24eaa998d181da9d0cbcae645e23e2984a",
+      "stderr_sha256": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c"
+    },
+    "clean-a/c3-build": {
+      "command": "node scripts/build-candidate.mjs ../artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:54:04Z",
+      "finish_utc": "2026-12-02T02:54:05Z",
+      "stdout_sha256": "1981472dd447b067ff28e62a7bec2c16e76c5f528675f68b9b72282458f9fa07",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clean-a/c4-verify": {
+      "command": "node scripts/build-candidate.mjs --verify ../artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:54:05Z",
+      "finish_utc": "2026-12-02T02:54:05Z",
+      "stdout_sha256": "1981472dd447b067ff28e62a7bec2c16e76c5f528675f68b9b72282458f9fa07",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clean-b/c1-clone": {
+      "command": "git clone --quiet --depth 1 --branch codex/mindquiz-development https://github.com/QingShanLianJiuYu/MindQuiz.git source",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:53:54Z",
+      "finish_utc": "2026-12-02T02:54:04Z",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clean-b/c2-install": {
+      "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:54:04Z",
+      "finish_utc": "2026-12-02T02:54:04Z",
+      "stdout_sha256": "2b3bbd634668f3c58992b199e9cce24e71930b3715c0825b9158af015da8ef4f",
+      "stderr_sha256": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c"
+    },
+    "clean-b/c3-build": {
+      "command": "node scripts/build-candidate.mjs ../artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:54:04Z",
+      "finish_utc": "2026-12-02T02:54:05Z",
+      "stdout_sha256": "1981472dd447b067ff28e62a7bec2c16e76c5f528675f68b9b72282458f9fa07",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clean-b/c4-verify": {
+      "command": "node scripts/build-candidate.mjs --verify ../artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:54:05Z",
+      "finish_utc": "2026-12-02T02:54:05Z",
+      "stdout_sha256": "1981472dd447b067ff28e62a7bec2c16e76c5f528675f68b9b72282458f9fa07",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "parity": {
+      "command": "diff -r clean-a/artifact clean-b/artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:54:45Z",
+      "finish_utc": "2026-12-02T02:54:45Z",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "research-exclusion-parity": {
+      "command": "diff -r clean-a/artifact /workspace/work/rc02-boot-layout/exact-artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:54:45Z",
+      "finish_utc": "2026-12-02T02:54:45Z",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifact-contract": {
+      "command": "node --test tests/ci/candidate-build.test.mjs tests/ci/candidate-artifact-http.test.mjs tests/ci/public-files.test.mjs",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:54:45Z",
+      "finish_utc": "2026-12-02T02:54:49Z",
+      "stdout_sha256": "9657580d27874f51de3350bc5a3bd1fc144f9a934af521dc5fdc6220fd002fd7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "quiz-and-content": {
+      "command": "node --experimental-default-type=module --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs tests/ci/product-storage.test.mjs tests/ci/content-contracts.test.mjs tests/ci/legacy-match-display.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:55:23Z",
+      "finish_utc": "2026-12-02T02:55:24Z",
+      "stdout_sha256": "879bcb1165257b2eba9b4e0e3424614d67948e718d47ac00dffc75fbb3634b6f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logic-correctness": {
+      "command": "node --experimental-default-type=module --test tests/ci/product-correctness.test.mjs",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:54:49Z",
+      "finish_utc": "2026-12-02T02:54:49Z",
+      "stdout_sha256": "96401ca13ab1390d42cf16c4bd6943971141db06bb0b12c1f930b770af053697",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "research-logic-browser": {
+      "command": "node --experimental-default-type=module tests/ci/product-logic-browser.mjs",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:54:45Z",
+      "finish_utc": "2026-12-02T02:55:16Z",
+      "stdout_sha256": "8168e303a2a87c5f700139f075f7fde0b53194bc0736690066619bf3d88efce9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full-browser": {
+      "command": "node tests/ci/product-release-browser.mjs ../artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:54:45Z",
+      "finish_utc": "2026-12-02T02:55:53Z",
+      "stdout_sha256": "c70687c0a3fdc548d34ecbfd41d18741931a40c99c5240438f09d61e9960a7de",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "privacy": {
+      "command": "node --experimental-default-type=module ../artifact-privacy.mjs ../artifact scripts/serve-candidate-artifact.mjs adfe54887211ddc7e355e547ed643ad6234cec44",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:55:23Z",
+      "finish_utc": "2026-12-02T02:55:32Z",
+      "stdout_sha256": "1566ee04940270b7c6ae9901cd68a46305ffff7622044d68aba0d103d32da518",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "deployment": {
+      "command": "node tests/ci/candidate-deployment-rehearsal.mjs /workspace/work/rc02-delivery-exact/deployment",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:55:23Z",
+      "finish_utc": "2026-12-02T02:55:31Z",
+      "stdout_sha256": "982e2ce69ddc8473503f99fd5f67c5a8a60d7ca05e75495a7e563bf628468fa7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "version-focus": {
+      "command": "node tests/ci/product-version-focus-browser.mjs ../artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:55:23Z",
+      "finish_utc": "2026-12-02T02:55:34Z",
+      "stdout_sha256": "61e69b505d383092d3a3d6a780136850beaafec66409b1f8e20dd1d57d2632e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "remote-dispatch": {
+      "command": "gh workflow run quality.yml --repo QingShanLianJiuYu/MindQuiz --ref codex/mindquiz-development",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:53:54Z",
+      "finish_utc": "2026-12-02T02:53:56Z",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

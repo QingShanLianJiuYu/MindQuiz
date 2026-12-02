@@ -10,21 +10,184 @@
     "repository": "QingShanLianJiuYu/MindQuiz",
     "candidate_branch": "codex/mindquiz-development",
     "baseline": "6ca3d1fe150cd4d0ce93694ebc40c32c57612a6e",
-    "independent_build_reviewed": true
+    "independent_build_reviewed": true,
+    "tested_delivery": "adfe54887211ddc7e355e547ed643ad6234cec44",
+    "manifest_sha256": "1981472dd447b067ff28e62a7bec2c16e76c5f528675f68b9b72282458f9fa07"
   },
   "findings": [
-    {"id":"MQ-046","task":"MQD-066","priority":"P1","status":"verified","tested_commit":"c5ea6e40385557809f7f16f45d4e1e18bd849c72","files":["js/main.js","scripts/candidate-build/project-entry.mjs","tests/ci/product-version-focus-browser.mjs",".github/workflows/quality.yml"],"decision":"共用模态范围采用原生 summary，保持研究、报告与历史的实际顺序。","evidence":["docs/evidence/rc02/report-version-focus/processes.json","docs/evidence/rc02/report-version-focus/webkit.jsonl","docs/evidence/rc02/report-version-focus/after-mobile.png"]},
-    {"id":"MQ-047","task":"MQD-067","priority":"P1","status":"verified","tested_commit":"264428e7e93db167459ada8db4bda78a983d7947","files":["js/productContent.js","js/productView.js","tests/ci/product-browser.mjs","tests/ci/product-content.test.mjs"],"decision":"把所选真实选项的辅分注明，按本次总分解释并列。仅更改沟通解释版本。","evidence":["docs/evidence/rc02/report-evidence/independent-compare.json","docs/evidence/rc02/report-evidence/processes.json"]},
-    {"id":"MQ-048","task":"MQD-067","priority":"P1","status":"verified","tested_commit":"264428e7e93db167459ada8db4bda78a983d7947","files":["js/productView.js","tests/ci/product-browser.mjs"],"decision":"按本机摘要实际字段披露，由原有用例同时验证界面和存储。","evidence":["docs/evidence/rc02/report-evidence/privacy-before.stderr","docs/evidence/rc02/report-evidence/full-release.jsonl"]},
-    {"id":"MQ-049","task":"MQD-068","priority":"P1","status":"verified","tested_commit":"e8311921e0d52cd1e653558e7643536b014ff9ed","files":["scripts/candidate-build/policy.mjs","tests/ci/candidate-build.test.mjs"],"decision":"复用模块语法树核对实际定义和素材路径，基本容器检查与真实加载各有范围。","evidence":["docs/evidence/rc02/build-contract/independent-before.json","docs/evidence/rc02/build-contract/tests.tap"]},
-    {"id":"MQ-050","task":"MQD-069","priority":"P1","status":"verified","tested_commit":"b4f58cfd57574114b2caf0141156983ff4c5650c","files":["js/main.js","js/quizModal.js","scripts/candidate-build/boot.js","tests/ci/product-release-browser.mjs"],"decision":"直达没有原卡触发者时回到目录标题，独立启动挂载后定位明确的公共段落。","evidence":["docs/evidence/rc02/detail-navigation/return-focus-proof.json","docs/evidence/rc02/detail-navigation/anchor-audit-before-c5.json","docs/evidence/rc02/detail-navigation/processes.json"]},
-    {"id":"MQ-051","task":"MQD-070","priority":"P1","status":"running","decision":"以真实浏览器历史复现并比较显式返回路径。"}
+    {
+      "id": "MQ-046",
+      "task": "MQD-066",
+      "priority": "P1",
+      "status": "verified",
+      "tested_commit": "c5ea6e40385557809f7f16f45d4e1e18bd849c72",
+      "files": [
+        "js/main.js",
+        "scripts/candidate-build/project-entry.mjs",
+        "tests/ci/product-version-focus-browser.mjs",
+        ".github/workflows/quality.yml"
+      ],
+      "decision": "共用模态范围采用原生 summary，保持研究、报告与历史的实际顺序。",
+      "evidence": [
+        "docs/evidence/rc02/report-version-focus/processes.json",
+        "docs/evidence/rc02/report-version-focus/webkit.jsonl",
+        "docs/evidence/rc02/report-version-focus/after-mobile.png"
+      ]
+    },
+    {
+      "id": "MQ-047",
+      "task": "MQD-067",
+      "priority": "P1",
+      "status": "verified",
+      "tested_commit": "264428e7e93db167459ada8db4bda78a983d7947",
+      "files": [
+        "js/productContent.js",
+        "js/productView.js",
+        "tests/ci/product-browser.mjs",
+        "tests/ci/product-content.test.mjs"
+      ],
+      "decision": "把所选真实选项的辅分注明，按本次总分解释并列。仅更改沟通解释版本。",
+      "evidence": [
+        "docs/evidence/rc02/report-evidence/independent-compare.json",
+        "docs/evidence/rc02/report-evidence/processes.json"
+      ]
+    },
+    {
+      "id": "MQ-048",
+      "task": "MQD-067",
+      "priority": "P1",
+      "status": "verified",
+      "tested_commit": "264428e7e93db167459ada8db4bda78a983d7947",
+      "files": [
+        "js/productView.js",
+        "tests/ci/product-browser.mjs"
+      ],
+      "decision": "按本机摘要实际字段披露，由原有用例同时验证界面和存储。",
+      "evidence": [
+        "docs/evidence/rc02/report-evidence/privacy-before.stderr",
+        "docs/evidence/rc02/report-evidence/full-release.jsonl"
+      ]
+    },
+    {
+      "id": "MQ-049",
+      "task": "MQD-068",
+      "priority": "P1",
+      "status": "verified",
+      "tested_commit": "e8311921e0d52cd1e653558e7643536b014ff9ed",
+      "files": [
+        "scripts/candidate-build/policy.mjs",
+        "tests/ci/candidate-build.test.mjs"
+      ],
+      "decision": "复用模块语法树核对实际定义和素材路径，基本容器检查与真实加载各有范围。",
+      "evidence": [
+        "docs/evidence/rc02/build-contract/independent-before.json",
+        "docs/evidence/rc02/build-contract/tests.tap"
+      ]
+    },
+    {
+      "id": "MQ-050",
+      "task": "MQD-069",
+      "priority": "P1",
+      "status": "verified",
+      "tested_commit": "b4f58cfd57574114b2caf0141156983ff4c5650c",
+      "files": [
+        "js/main.js",
+        "js/quizModal.js",
+        "scripts/candidate-build/boot.js",
+        "tests/ci/product-release-browser.mjs"
+      ],
+      "decision": "直达没有原卡触发者时回到目录标题，独立启动挂载后定位明确的公共段落。",
+      "evidence": [
+        "docs/evidence/rc02/detail-navigation/return-focus-proof.json",
+        "docs/evidence/rc02/detail-navigation/anchor-audit-before-c5.json",
+        "docs/evidence/rc02/detail-navigation/processes.json"
+      ]
+    },
+    {
+      "id": "MQ-051",
+      "task": "MQD-070",
+      "priority": "P1",
+      "status": "verified",
+      "decision": "从真实目录进入的详情保留目录的实际历史位置，直接访问时沿用同文档的目录回退。",
+      "tested_commit": "457c075ea29b600bf00a789b8c055068a58e731d",
+      "files": [
+        "js/main.js",
+        "js/productRoutes.js",
+        "scripts/candidate-build/project-entry.mjs",
+        "tests/ci/product-release-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/rc02/browser-history/receipt.json",
+        "docs/evidence/rc02/browser-history/before.stderr",
+        "docs/evidence/rc02/integrated-457c075/processes.json"
+      ]
+    },
+    {
+      "id": "MQ-052",
+      "task": "MQD-071",
+      "priority": "P2",
+      "status": "verified",
+      "tested_commit": "b4236e605724ea49c5086981e7c18393ece970d2",
+      "files": [
+        "scripts/candidate-build/shell.html",
+        "scripts/candidate-build/shell.css",
+        "tests/ci/product-release-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/rc02/boot-wordmark/processes.json",
+        "docs/evidence/rc02/boot-wordmark/before-mobile.png",
+        "docs/evidence/rc02/boot-wordmark/after-mobile.png"
+      ],
+      "decision": "小屏调整启动标题字号并将中文名称保持成词，沿用首屏恢复行为。"
+    },
+    {
+      "id": "MQ-053",
+      "task": "MQD-072",
+      "priority": "P1",
+      "status": "verified",
+      "tested_commit": "adfe54887211ddc7e355e547ed643ad6234cec44",
+      "files": [
+        "js/productLogicView.js",
+        "tests/ci/product-logic-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/rc02/logic-use-boundary/actual-trace.jsonl",
+        "docs/evidence/rc02/logic-use-boundary/release-boundary.json",
+        "docs/evidence/rc02/delivery-adfe548/processes.json"
+      ],
+      "decision": "原样显示已登记的研究使用边界，独立制品继续排除整个研究入口。"
+    }
   ],
-  "remaining_validation": ["真实设备和 Safari，完整辅助技术及真人有同意的使用观察。","正式域名与安全、内容权利和专业测评、支付和账户权益、隐私签收均按原台账。"],
+  "remaining_validation": [
+    "真实设备和 Safari，完整辅助技术及真人有同意的使用观察。",
+    "正式域名与安全、内容权利和专业测评、支付和账户权益、隐私签收均按原台账。"
+  ],
   "release_approval": false,
   "console_sync": {
     "submitted": false,
     "status": "stored_in_repository",
     "reason": "当前评审控制台无 MindQuiz 项目映射。"
+  },
+  "integrated_verification": {
+    "clean_builds": 2,
+    "public_files": 45,
+    "physical_files": 46,
+    "browser_checks": 26,
+    "desktop_mobile_complete_paths": 10,
+    "observed_requests": 1489,
+    "quiz_and_content_tests": 154,
+    "packaging_http_legacy_staging_checks": 21,
+    "privacy_checks": 3,
+    "mock_deployment_checks": 6,
+    "research_logic_browser_checks": 7,
+    "research_logic_correctness_tests": 12,
+    "all_listed_local_processes_exited": 0,
+    "evidence": [
+      "docs/evidence/rc02/delivery-adfe548/processes.json",
+      "docs/evidence/rc02/independent-457c/chromium.json",
+      "docs/evidence/rc02/independent-457c/webkit.json"
+    ],
+    "hosted_actions_run": 46798506918,
+    "hosted_actions_status": "in_progress"
   }
 }

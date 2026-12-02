@@ -1,0 +1,433 @@
+{
+  "commit": "457c075ea29b600bf00a789b8c055068a58e731d",
+  "baseline": "6ca3d1fe150cd4d0ce93694ebc40c32c57612a6e",
+  "manifestSha256": "7e60452ddd023509dbd643e126492257c1df5d7065774e833babad9291ca08de",
+  "mainSha256": "9c65f4d2539f5a3e7942c4e678572a967612a0579126e3d4b4e9dd90ff2a29f5",
+  "publicFiles": 45,
+  "actualFiles": 46,
+  "sourceAssociatedFiles": 44,
+  "generatedProjection": "regenerated directly from Git source and exact pinned projection/parser; exact artifact bytes matched",
+  "directBundleSource": [
+    {
+      "file": "assets/p02-r02/conversation.webp",
+      "source": "assets/p02-r02/conversation.webp",
+      "sha256": "153ec6eb51ebea34a5f2905a26697dcf6164b4d63fc7330484c8a0a6a6c08070",
+      "bytes": 73808
+    },
+    {
+      "file": "assets/p02-r02/everyday.webp",
+      "source": "assets/p02-r02/everyday.webp",
+      "sha256": "488bc7322943466da1c3efa6c8ae49921a1c165f03714b2ca74635bcee426c68",
+      "bytes": 76508
+    },
+    {
+      "file": "assets/p02-r02/fox.webp",
+      "source": "assets/p02-r02/fox.webp",
+      "sha256": "d4f59b759f209ee71417e204f02805f6091d507db17b366b69635cb67d509110",
+      "bytes": 73894
+    },
+    {
+      "file": "assets/p02-r02/lion.webp",
+      "source": "assets/p02-r02/lion.webp",
+      "sha256": "dc958edeb125909ec21597e8c880e1b06c4eb8c4f4c03c73e8b6dc487588d821",
+      "bytes": 64722
+    },
+    {
+      "file": "assets/p02-r02/owl.webp",
+      "source": "assets/p02-r02/owl.webp",
+      "sha256": "ec92771b776063de0cb892e60983d2843781bd45ee2278e381673158f600466c",
+      "bytes": 76604
+    },
+    {
+      "file": "assets/p02-r02/woodland.webp",
+      "source": "assets/p02-r02/woodland.webp",
+      "sha256": "9f9c89eb4f42f8db58180462aef319b29d87ec529ec6b67ca32948ef5d5e5cbf",
+      "bytes": 94684
+    },
+    {
+      "file": "assets/p02-r03/bear.webp",
+      "source": "assets/p02-r03/bear.webp",
+      "sha256": "4db0b88558a60886f1655906cc96229a4f719911c780972e5f8247ff2ceea365",
+      "bytes": 80058
+    },
+    {
+      "file": "assets/p02-r03/brand-favicon.svg",
+      "source": "assets/p02-r03/brand-favicon.svg",
+      "sha256": "4865eb10745306495ffd24ea307ba894756aa0ea549d9ff24f92efae2ef76147",
+      "bytes": 499
+    },
+    {
+      "file": "assets/p02-r03/butterfly.webp",
+      "source": "assets/p02-r03/butterfly.webp",
+      "sha256": "b1dc8006675dae1528f8672af5aedc86bfd27c703f0cedd6a683723c589bfdf0",
+      "bytes": 83920
+    },
+    {
+      "file": "assets/p02-r03/deer.webp",
+      "source": "assets/p02-r03/deer.webp",
+      "sha256": "059d3e3cdfea5b6d09e3befe04f83f64c83f92a2dac0f36db01b0179d8b5cd19",
+      "bytes": 70290
+    },
+    {
+      "file": "assets/p02-r03/dolphin.webp",
+      "source": "assets/p02-r03/dolphin.webp",
+      "sha256": "225388c3ff481abacb9f535df7e8e7c0524fca3df50260af0d4f307dff8930db",
+      "bytes": 85240
+    },
+    {
+      "file": "assets/p02-r03/eagle.webp",
+      "source": "assets/p02-r03/eagle.webp",
+      "sha256": "7a0e64b1a4b3c4b0382898108a1abdf78dd52cfe1f7004549ecd894fc3a0a7a7",
+      "bytes": 83080
+    },
+    {
+      "file": "assets/p02-r03/leopard.webp",
+      "source": "assets/p02-r03/leopard.webp",
+      "sha256": "f334472b4783ad70cb764affc9908e6ddb2aaf32e28a29a6d4067889be161ca3",
+      "bytes": 92488
+    },
+    {
+      "file": "assets/p02-r03/snake.webp",
+      "source": "assets/p02-r03/snake.webp",
+      "sha256": "9600efbc5b369b195473bd5f2d886c823f578e2102cc5c7d2889f7d4c995bbb8",
+      "bytes": 86552
+    },
+    {
+      "file": "assets/p02-r03/turtle.webp",
+      "source": "assets/p02-r03/turtle.webp",
+      "sha256": "8b54e725361779a09f9bd8df43630cdd56e53888f050c15dd96e7587ec47e94d",
+      "bytes": 122142
+    },
+    {
+      "file": "assets/p02-r03/wolf.webp",
+      "source": "assets/p02-r03/wolf.webp",
+      "sha256": "f912410cd3914bb97f32a2a6083a13cb10fe8d3252e664c59cc3fc5356e7e0eb",
+      "bytes": 97566
+    },
+    {
+      "file": "assets/p03-r01/social-recovery.webp",
+      "source": "assets/p03-r01/social-recovery.webp",
+      "sha256": "101fbba261a52c28a67eee642b809543438cc4ce3738282720236c4e4cd701da",
+      "bytes": 75322
+    },
+    {
+      "file": "assets/p03-r01/team-contribution.webp",
+      "source": "assets/p03-r01/team-contribution.webp",
+      "sha256": "edc7e2ea7a54237e9181cac52d4fe42d34b224d0e6c742a20e010a83d6b32435",
+      "bytes": 53186
+    },
+    {
+      "file": "candidate/index.html",
+      "source": "scripts/candidate-build/shell.html",
+      "sha256": "0c963c2e201f0efb4dbcba269c5b99e4f1bc0553528c0abb6c7a6e4760afd8d7",
+      "bytes": 2020
+    },
+    {
+      "file": "candidate/tests/communication-style/index.html",
+      "source": "scripts/candidate-build/shell.html",
+      "sha256": "0c963c2e201f0efb4dbcba269c5b99e4f1bc0553528c0abb6c7a6e4760afd8d7",
+      "bytes": 2020
+    },
+    {
+      "file": "candidate/tests/ei-person/index.html",
+      "source": "scripts/candidate-build/shell.html",
+      "sha256": "0c963c2e201f0efb4dbcba269c5b99e4f1bc0553528c0abb6c7a6e4760afd8d7",
+      "bytes": 2020
+    },
+    {
+      "file": "candidate/tests/happiness-source/index.html",
+      "source": "scripts/candidate-build/shell.html",
+      "sha256": "0c963c2e201f0efb4dbcba269c5b99e4f1bc0553528c0abb6c7a6e4760afd8d7",
+      "bytes": 2020
+    },
+    {
+      "file": "candidate/tests/meeting-role/index.html",
+      "source": "scripts/candidate-build/shell.html",
+      "sha256": "0c963c2e201f0efb4dbcba269c5b99e4f1bc0553528c0abb6c7a6e4760afd8d7",
+      "bytes": 2020
+    },
+    {
+      "file": "candidate/tests/spirit-animal/index.html",
+      "source": "scripts/candidate-build/shell.html",
+      "sha256": "0c963c2e201f0efb4dbcba269c5b99e4f1bc0553528c0abb6c7a6e4760afd8d7",
+      "bytes": 2020
+    },
+    {
+      "file": "css/candidate-shell.css",
+      "source": "scripts/candidate-build/shell.css",
+      "sha256": "22c41955fdad170190f6e64f18d892e257046e9fa52627a1f5ccc1036f4ca515",
+      "bytes": 1374
+    },
+    {
+      "file": "css/product-brand.css",
+      "source": "css/product-brand.css",
+      "sha256": "0839d8a02f80e18ce17c7b982cb0b7aaa5208ed7822630a13dfc13330a01e18a",
+      "bytes": 867
+    },
+    {
+      "file": "css/product-candidate.css",
+      "source": "css/product-candidate.css",
+      "sha256": "be472db095576bd469c7193b490973bee9e1363fd08f188e16906a1f0411d8a9",
+      "bytes": 23801
+    },
+    {
+      "file": "index.html",
+      "source": "scripts/candidate-build/shell.html",
+      "sha256": "0c963c2e201f0efb4dbcba269c5b99e4f1bc0553528c0abb6c7a6e4760afd8d7",
+      "bytes": 2020
+    },
+    {
+      "file": "js/candidate-boot.js",
+      "source": "scripts/candidate-build/boot.js",
+      "sha256": "f908a242db219d6bb0688e3ed9b91cf770b566ab3d048290a200f943a495b387",
+      "bytes": 2488
+    },
+    {
+      "file": "js/productArt.js",
+      "source": "js/productArt.js",
+      "sha256": "78463f21afbe25d7ec668715a5fc93d1f0b451e95b12102b317ab8707dbdefea",
+      "bytes": 1789
+    },
+    {
+      "file": "js/productBrand.js",
+      "source": "js/productBrand.js",
+      "sha256": "2c4c8c18f1d8e3f7db6c474d456a012cfea4871119a3b3a84af22e5c4d0edda2",
+      "bytes": 1531
+    },
+    {
+      "file": "js/productContent.js",
+      "source": "js/productContent.js",
+      "sha256": "632a63cd586ab689f9dc33402b99ee5a65b77e6f1751e54d007b974ae5d37506",
+      "bytes": 29143
+    },
+    {
+      "file": "js/productHistory.js",
+      "source": "js/productHistory.js",
+      "sha256": "a3aebbf5b0abde5126dd405719f000545dc4311f97800a6a0d83c969bdb0f66c",
+      "bytes": 1216
+    },
+    {
+      "file": "js/productReportPresentation.js",
+      "source": "js/productReportPresentation.js",
+      "sha256": "ad027dc1270c84a4d4d9cbe8a84b13738acd907b3ce71a47b619d9a18f45bd84",
+      "bytes": 1337
+    },
+    {
+      "file": "js/productRoutes.js",
+      "source": "js/productRoutes.js",
+      "sha256": "6fb4519c572ba513f64120a1f977742df10eedc33534bd21a29acf15cd3ce013",
+      "bytes": 2115
+    },
+    {
+      "file": "js/productShare.js",
+      "source": "js/productShare.js",
+      "sha256": "af63b2e2e662f8ceefb283ce7c2ff3ddf7ded8a7e8ea6ccfe58da1073e052992",
+      "bytes": 11072
+    },
+    {
+      "file": "js/productShareActions.js",
+      "source": "js/productShareActions.js",
+      "sha256": "146d522e0eff263d2f650327ff865c871b219eeaa628a41e3d63bffbdfa312d5",
+      "bytes": 2905
+    },
+    {
+      "file": "js/productSocialContent.js",
+      "source": "js/productSocialContent.js",
+      "sha256": "be6caf27f63836cdc331e5cd2ad0b2c424f04c614d6718f8ef33f0ead30a3c7b",
+      "bytes": 7943
+    },
+    {
+      "file": "js/productStorage.js",
+      "source": "js/productStorage.js",
+      "sha256": "05bb4da0217bdc9ec43fa7922e0bcae16620f22ba7083f04f6758743ad034963",
+      "bytes": 4278
+    },
+    {
+      "file": "js/productTeamContent.js",
+      "source": "js/productTeamContent.js",
+      "sha256": "561322a5918738bfcb204dc3834f9d1e936fb88709b409a36b9eb31aecdfb0ae",
+      "bytes": 8538
+    },
+    {
+      "file": "js/productView.js",
+      "source": "js/productView.js",
+      "sha256": "f51802873594240cd049abfff4e91f706cbfab2fe1f8ea6f0e4450085a77ed5b",
+      "bytes": 22732
+    },
+    {
+      "file": "js/quizAttemptLifecycle.js",
+      "source": "js/quizAttemptLifecycle.js",
+      "sha256": "1234c6092d4d1a49d4aed14d30859da2038ca2d93d3547bfbb62c833e2abaafe",
+      "bytes": 1065
+    },
+    {
+      "file": "js/quizModal.js",
+      "source": "js/quizModal.js",
+      "sha256": "30e2ac8112073bb4d4f59ffb457b8f6d2f51562bc92fba7a86acba7a89a99032",
+      "bytes": 2449
+    },
+    {
+      "file": "js/tests.js",
+      "source": "js/tests.js",
+      "sha256": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b",
+      "bytes": 18689
+    }
+  ],
+  "assetProvenance": [
+    {
+      "file": "assets/p02-r02/woodland.webp",
+      "ledgers": [
+        "docs/evidence/p02-r02/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p02-r02/conversation.webp",
+      "ledgers": [
+        "docs/evidence/p02-r02/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p02-r02/everyday.webp",
+      "ledgers": [
+        "docs/evidence/p02-r02/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p02-r02/lion.webp",
+      "ledgers": [
+        "docs/evidence/p02-r02/assets.json",
+        "docs/evidence/p02-r03/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p02-r02/fox.webp",
+      "ledgers": [
+        "docs/evidence/p02-r02/assets.json",
+        "docs/evidence/p02-r03/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p02-r02/owl.webp",
+      "ledgers": [
+        "docs/evidence/p02-r02/assets.json",
+        "docs/evidence/p02-r03/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p02-r03/bear.webp",
+      "ledgers": [
+        "docs/evidence/p02-r03/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p02-r03/butterfly.webp",
+      "ledgers": [
+        "docs/evidence/p02-r03/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p02-r03/deer.webp",
+      "ledgers": [
+        "docs/evidence/p02-r03/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p02-r03/dolphin.webp",
+      "ledgers": [
+        "docs/evidence/p02-r03/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p02-r03/eagle.webp",
+      "ledgers": [
+        "docs/evidence/p02-r03/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p02-r03/leopard.webp",
+      "ledgers": [
+        "docs/evidence/p02-r03/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p02-r03/snake.webp",
+      "ledgers": [
+        "docs/evidence/p02-r03/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p02-r03/turtle.webp",
+      "ledgers": [
+        "docs/evidence/p02-r03/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p02-r03/wolf.webp",
+      "ledgers": [
+        "docs/evidence/p02-r03/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p02-r03/brand-favicon.svg",
+      "ledgers": [
+        "docs/evidence/p02-r03/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p03-r01/social-recovery.webp",
+      "ledgers": [
+        "docs/evidence/p03-r01/assets.json"
+      ]
+    },
+    {
+      "file": "assets/p03-r01/team-contribution.webp",
+      "ledgers": [
+        "docs/evidence/p03-r01/assets.json"
+      ]
+    }
+  ],
+  "content": [
+    {
+      "id": "spirit-animal",
+      "questions": 10,
+      "results": 12,
+      "reportBefore": "spirit-animal-p02-r02-report-v1",
+      "reportAfter": "spirit-animal-p02-r02-report-v1",
+      "cover": "assets/p02-r02/woodland.webp"
+    },
+    {
+      "id": "communication-style",
+      "questions": 6,
+      "results": 4,
+      "reportBefore": "communication-style-p02-r02-report-v1",
+      "reportAfter": "communication-style-p02-r02-report-v2",
+      "cover": "assets/p02-r02/conversation.webp"
+    },
+    {
+      "id": "happiness-source",
+      "questions": 6,
+      "results": 4,
+      "reportBefore": "happiness-source-p02-r02-report-v1",
+      "reportAfter": "happiness-source-p02-r02-report-v1",
+      "cover": "assets/p02-r02/everyday.webp"
+    },
+    {
+      "id": "ei-person",
+      "questions": 7,
+      "results": 4,
+      "reportBefore": "ei-person-p03-r01-report-v1",
+      "reportAfter": "ei-person-p03-r01-report-v1",
+      "cover": "assets/p03-r01/social-recovery.webp"
+    },
+    {
+      "id": "meeting-role",
+      "questions": 5,
+      "results": 5,
+      "reportBefore": "meeting-role-p03-r01-report-v1",
+      "reportAfter": "meeting-role-p03-r01-report-v1",
+      "cover": "assets/p03-r01/team-contribution.webp"
+    }
+  ],
+  "selectedExistingAccountAndLegacySourcesUnchanged": true,
+  "formalRightsSignoffEstablished": false
+}

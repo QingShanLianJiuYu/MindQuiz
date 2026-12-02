@@ -313,3 +313,5 @@ Gate 0 在冻结的 `4f54e09` 隔离业务候选记录了真实操作、同条�
 - 报告焦点枚举沿用原生 `summary`，选择和邻接顺序使用同一浏览器行为。单独给报告增加额外 Tab 拦截会重复模态框职责。守卫、独立和研究分别回归。 [键盘证据](evidence/rc02/report-version-focus/processes.json)
 - 沟通报告明确主辅分和并列总分，并为解释建立 v2。按结果名称删掉辅分所对应的真实答卷信号会损失结果依据，改权重则扩大兼容影响。摘要提示按实际留存字段修正，既有数据及主动保存契约继续验证。 [独立对照](evidence/rc02/report-evidence/independent-compare.json)
 - 在发行核验补充实际定义 ID、实际素材系列和容器完整性。重建整套目录和素材注册会扩大维护面。验证器复用已解析的模块树，借 Chromium 实际加载验证图片。 [构建负例](evidence/rc02/build-contract/tests.tap)
+- 目录来源明确的详情用原历史条目恢复目录，直接访问用当前文档的目录回退。统一替换地址会重复目录，直接对所有详情强制 Back 会产生离开产品的路径。真实锚点、滚动和前进状态用于验收。 [前后对照](evidence/rc02/browser-history/receipt.json)
+- 逻辑挑战引用题库已有使用范围，保留研究开关和评分版本。新增独立措辞可能与已有题库口径分叉。五项制品用字节对照验证研究内容继续隔离。 [研究与制品范围](evidence/rc02/logic-use-boundary/release-boundary.json)

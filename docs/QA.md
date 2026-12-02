@@ -592,3 +592,7 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 ### 托管 CI 的真实耗时及分组
 
 `6ca3d1f` 的 GitHub Actions 中，独立制品、评分、隔离 API 和研究作业均成功。原组合浏览器作业的 21 文件旧站步骤托管成功，耗时 8 分 32 秒，依赖安装耗时 3 分 36 秒。守卫及目录步骤也成功，合成账号执行到 15 秒时被组合任务的 15 分钟总上限取消，整组结论为 `cancelled`。`3d63be9` 按实际耗时把旧站与守卫及合成账号分组，留存原 Bash 和全部断言。 [已完成的运行](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/46795549979) · [退出及时间口径](evidence/rc01/remote-ci/46795549979-legacy-timing.json)
+
+`457c075` 显式返回后复用真实目录条目。原制品的新增断言退出 1，第一次 Back 仍停留目录。修订的真实 Chromium 独立路径 14 条和 Linux WebKit 6 条通过，含直接分享、从目录刷新详情、本机草稿、相关测试及片段滚动。独立窄屏分享与报告另有跨引擎 6 条。原生 SQLite 引擎首次在本机初始化失败，改用已锁定适配后合成 API 22 项和真实账户浏览器均退出 0。 [历史证据](evidence/rc02/browser-history/receipt.json) · [本机进程和账号](evidence/rc02/integrated-457c075/processes.json) · [窄屏复核](evidence/rc02/independent-457c/chromium.json)
+
+`b4236e6` 在 320×600 实际扣留关键样式时将完整品牌留在一行，原版本新断言退出 1。当前独立制品全量 26 条通过。`adfe548` 同时复验逻辑挑战已登记的用途说明，七条实际研究浏览器与十二条正确性测试退出 0。逻辑资源仍出现在明示选择的研究入口。两份最新干净克隆的 46 实体文件逐字节相同，逻辑说明修订前后的五项制品完全相同。 [加载对照](evidence/rc02/boot-wordmark/after-mobile.png) · [研究对照](evidence/rc02/logic-use-boundary/actual-trace.jsonl) · [独立复验和命令](evidence/rc02/delivery-adfe548/processes.json)

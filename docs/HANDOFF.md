@@ -4,9 +4,9 @@
 
 RC01 使用 `node scripts/build-candidate.mjs <新目录>` 和 `node scripts/serve-candidate-artifact.mjs <制品>`。`6ca3d1f` 的远端干净克隆、真实独立浏览器、隔离隐私和模拟恢复已验。旧站步骤的本地外层退出 0。GitHub 托管运行 `46795549979` 的独立制品和旧站步骤成功，组合任务在末尾账号回归触及时限。`3d63be9` 拆开旧站及守卫账号作业，需记录分拆后实跑。 [RC01 命令](RC01.md) · [评审回填记录](RC01.review.json) · [旧站退出证据](evidence/rc01/legacy-workflow/verified.json)
 
-RC02 的 `b4f58cf` 通过独立浏览器 25 条。按 [RC02 评审](RC02.review.json) 恢复下一项，验证重复目录历史与来源、前进和草稿。
+RC02 的 `adfe548` 是当前本机已验证功能提交，独立浏览器 26 条、真实导航前进和草稿、窄屏首屏及研究说明均已复验。通过 `gh run view 46798506918` 核对托管分组最终状态。随后按五项 P0 和队列准备正式范围及真实终端证据。 [结构化评审](RC02.review.json) · [实际命令](evidence/rc02/delivery-adfe548/processes.json)
 
-## 当前工作
+## 已验证的历史检查点
 
 - `MQD-002` 复跑接管基线已通过。`MQD-006` 的 `a0f7579` 逻辑新增和全部继承回归已通过。两次早期脚本失败和初版故障提示首屏缺陷均保留。 [原始运行](evidence/p03-r03/README.md) · [最终回归](evidence/p03-r03/final-regression.json)
 - 接管时工作区干净。各功能提交和测试退出均应记录精确版本。未完成的文件以 `git status --short` 为准。

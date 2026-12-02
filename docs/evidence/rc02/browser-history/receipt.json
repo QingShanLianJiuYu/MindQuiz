@@ -1,0 +1,49 @@
+{
+  "exactRevision": "457c075ea29b600bf00a789b8c055068a58e731d",
+  "exactManifestSha256": "7e60452ddd023509dbd643e126492257c1df5d7065774e833babad9291ca08de",
+  "scratchBaselineRevision": "e8311921e0d52cd1e653558e7643536b014ff9ed",
+  "scratchRouteOnlyPatchSha256": "280543327a8801b4f9db8e096c25883b10e046e7ba752146748669efdc0aeeb8",
+  "counts": {
+    "baselineChromium": 12,
+    "correctedChromium": 12,
+    "correctedWebKit": 10,
+    "correctedGuardedChromium": 12,
+    "exactChromium": 12,
+    "exactWebKit": 6,
+    "exactStaticRootChromium": 2
+  },
+  "measuredChanges": {
+    "firstRealNativeBackAfterExplicitClose": {
+      "baseline": "/candidate/",
+      "corrected": "/previous"
+    },
+    "forwardFromRestoredCatalog": {
+      "baseline": "/candidate/",
+      "corrected": "/candidate/tests/happiness-source"
+    },
+    "fullExactNavigationCases": [
+      "closesWithoutDuplicate",
+      "nativeDraft",
+      "directRefresh",
+      "refreshOwnedDetail",
+      "relatedHistory",
+      "anchorsAndScroll"
+    ],
+    "staticRootReturns": [
+      {
+        "width": 1440,
+        "returned": "/#tests-section",
+        "prior": "#history-section",
+        "beforeScroll": 245,
+        "afterScroll": 245
+      },
+      {
+        "width": 390,
+        "returned": "/#tests-section",
+        "prior": "#history-section",
+        "beforeScroll": 199,
+        "afterScroll": 199
+      }
+    ]
+  }
+}

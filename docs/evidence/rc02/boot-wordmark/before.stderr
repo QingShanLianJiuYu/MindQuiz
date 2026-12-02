@@ -1,0 +1,17 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: the complete brand fits on one line while the layout stylesheet loads
+    at checkCriticalDelay (file:///workspace/work/rc02-boot-layout/negative-source/tests/ci/product-release-browser.mjs:179:12)
+    at async withNarrowPage (file:///workspace/work/rc02-boot-layout/negative-source/tests/ci/product-release-browser.mjs:152:21)
+    at async file:///workspace/work/rc02-boot-layout/negative-source/tests/ci/product-release-browser.mjs:406:50 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

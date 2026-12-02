@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "testIds": [
+    "spirit-animal",
+    "communication-style",
+    "happiness-source",
+    "ei-person",
+    "meeting-role"
+  ],
+  "routes": {
+    "/": "index.html",
+    "/candidate/": "candidate/index.html",
+    "/candidate/tests/spirit-animal/": "candidate/tests/spirit-animal/index.html",
+    "/candidate/tests/communication-style/": "candidate/tests/communication-style/index.html",
+    "/candidate/tests/happiness-source/": "candidate/tests/happiness-source/index.html",
+    "/candidate/tests/ei-person/": "candidate/tests/ei-person/index.html",
+    "/candidate/tests/meeting-role/": "candidate/tests/meeting-role/index.html"
+  },
+  "entry": "js/candidate-boot.js",
+  "imports": {
+    "js/candidate-boot.js": [
+      "js/candidate-entry.js"
+    ],
+    "js/candidate-entry.js": [
+      "js/productContent.js",
+      "js/productHistory.js",
+      "js/productReportPresentation.js",
+      "js/productRoutes.js",
+      "js/productShareActions.js",
+      "js/productStorage.js",
+      "js/productView.js",
+      "js/quizAttemptLifecycle.js",
+      "js/quizModal.js",
+      "js/tests.js"
+    ],
+    "js/productArt.js": [],
+    "js/productBrand.js": [],
+    "js/productContent.js": [
+      "js/productSocialContent.js",
+      "js/productTeamContent.js"
+    ],
+    "js/productHistory.js": [
+      "js/productStorage.js",
+      "js/productView.js"
+    ],
+    "js/productReportPresentation.js": [
+      "js/productContent.js",
+      "js/productView.js"
+    ],
+    "js/productRoutes.js": [],
+    "js/productShare.js": [
+      "js/productArt.js",
+      "js/productBrand.js"
+    ],
+    "js/productShareActions.js": [
+      "js/productShare.js",
+      "js/productView.js"
+    ],
+    "js/productSocialContent.js": [],
+    "js/productStorage.js": [],
+    "js/productTeamContent.js": [],
+    "js/productView.js": [
+      "js/productArt.js",
+      "js/productBrand.js",
+      "js/productShare.js"
+    ],
+    "js/quizAttemptLifecycle.js": [],
+    "js/quizModal.js": [],
+    "js/tests.js": []
+  },
+  "source": {
+    "mainSha256": "9c65f4d2539f5a3e7942c4e678572a967612a0579126e3d4b4e9dd90ff2a29f5"
+  },
+  "files": [
+    {
+      "path": "assets/p02-r02/conversation.webp",
+      "bytes": 73808,
+      "sha256": "153ec6eb51ebea34a5f2905a26697dcf6164b4d63fc7330484c8a0a6a6c08070"
+    },
+    {
+      "path": "assets/p02-r02/everyday.webp",
+      "bytes": 76508,
+      "sha256": "488bc7322943466da1c3efa6c8ae49921a1c165f03714b2ca74635bcee426c68"
+    },
+    {
+      "path": "assets/p02-r02/fox.webp",
+      "bytes": 73894,
+      "sha256": "d4f59b759f209ee71417e204f02805f6091d507db17b366b69635cb67d509110"
+    },
+    {
+      "path": "assets/p02-r02/lion.webp",
+      "bytes": 64722,
+      "sha256": "dc958edeb125909ec21597e8c880e1b06c4eb8c4f4c03c73e8b6dc487588d821"
+    },
+    {
+      "path": "assets/p02-r02/owl.webp",
+      "bytes": 76604,
+      "sha256": "ec92771b776063de0cb892e60983d2843781bd45ee2278e381673158f600466c"
+    },
+    {
+      "path": "assets/p02-r02/woodland.webp",
+      "bytes": 94684,
+      "sha256": "9f9c89eb4f42f8db58180462aef319b29d87ec529ec6b67ca32948ef5d5e5cbf"
+    },
+    {
+      "path": "assets/p02-r03/bear.webp",
+      "bytes": 80058,
+      "sha256": "4db0b88558a60886f1655906cc96229a4f719911c780972e5f8247ff2ceea365"
+    },
+    {
+      "path": "assets/p02-r03/brand-favicon.svg",
+      "bytes": 499,
+      "sha256": "4865eb10745306495ffd24ea307ba894756aa0ea549d9ff24f92efae2ef76147"
+    },
+    {
+      "path": "assets/p02-r03/butterfly.webp",
+      "bytes": 83920,
+      "sha256": "b1dc8006675dae1528f8672af5aedc86bfd27c703f0cedd6a683723c589bfdf0"
+    },
+    {
+      "path": "assets/p02-r03/deer.webp",
+      "bytes": 70290,
+      "sha256": "059d3e3cdfea5b6d09e3befe04f83f64c83f92a2dac0f36db01b0179d8b5cd19"
+    },
+    {
+      "path": "assets/p02-r03/dolphin.webp",
+      "bytes": 85240,
+      "sha256": "225388c3ff481abacb9f535df7e8e7c0524fca3df50260af0d4f307dff8930db"
+    },
+    {
+      "path": "assets/p02-r03/eagle.webp",
+      "bytes": 83080,
+      "sha256": "7a0e64b1a4b3c4b0382898108a1abdf78dd52cfe1f7004549ecd894fc3a0a7a7"
+    },
+    {
+      "path": "assets/p02-r03/leopard.webp",
+      "bytes": 92488,
+      "sha256": "f334472b4783ad70cb764affc9908e6ddb2aaf32e28a29a6d4067889be161ca3"
+    },
+    {
+      "path": "assets/p02-r03/snake.webp",
+      "bytes": 86552,
+      "sha256": "9600efbc5b369b195473bd5f2d886c823f578e2102cc5c7d2889f7d4c995bbb8"
+    },
+    {
+      "path": "assets/p02-r03/turtle.webp",
+      "bytes": 122142,
+      "sha256": "8b54e725361779a09f9bd8df43630cdd56e53888f050c15dd96e7587ec47e94d"
+    },
+    {
+      "path": "assets/p02-r03/wolf.webp",
+      "bytes": 97566,
+      "sha256": "f912410cd3914bb97f32a2a6083a13cb10fe8d3252e664c59cc3fc5356e7e0eb"
+    },
+    {
+      "path": "assets/p03-r01/social-recovery.webp",
+      "bytes": 75322,
+      "sha256": "101fbba261a52c28a67eee642b809543438cc4ce3738282720236c4e4cd701da"
+    },
+    {
+      "path": "assets/p03-r01/team-contribution.webp",
+      "bytes": 53186,
+      "sha256": "edc7e2ea7a54237e9181cac52d4fe42d34b224d0e6c742a20e010a83d6b32435"
+    },
+    {
+      "path": "candidate/index.html",
+      "bytes": 2020,
+      "sha256": "0c963c2e201f0efb4dbcba269c5b99e4f1bc0553528c0abb6c7a6e4760afd8d7"
+    },
+    {
+      "path": "candidate/tests/communication-style/index.html",
+      "bytes": 2020,
+      "sha256": "0c963c2e201f0efb4dbcba269c5b99e4f1bc0553528c0abb6c7a6e4760afd8d7"
+    },
+    {
+      "path": "candidate/tests/ei-person/index.html",
+      "bytes": 2020,
+      "sha256": "0c963c2e201f0efb4dbcba269c5b99e4f1bc0553528c0abb6c7a6e4760afd8d7"
+    },
+    {
+      "path": "candidate/tests/happiness-source/index.html",
+      "bytes": 2020,
+      "sha256": "0c963c2e201f0efb4dbcba269c5b99e4f1bc0553528c0abb6c7a6e4760afd8d7"
+    },
+    {
+      "path": "candidate/tests/meeting-role/index.html",
+      "bytes": 2020,
+      "sha256": "0c963c2e201f0efb4dbcba269c5b99e4f1bc0553528c0abb6c7a6e4760afd8d7"
+    },
+    {
+      "path": "candidate/tests/spirit-animal/index.html",
+      "bytes": 2020,
+      "sha256": "0c963c2e201f0efb4dbcba269c5b99e4f1bc0553528c0abb6c7a6e4760afd8d7"
+    },
+    {
+      "path": "css/candidate-shell.css",
+      "bytes": 1374,
+      "sha256": "22c41955fdad170190f6e64f18d892e257046e9fa52627a1f5ccc1036f4ca515"
+    },
+    {
+      "path": "css/product-brand.css",
+      "bytes": 867,
+      "sha256": "0839d8a02f80e18ce17c7b982cb0b7aaa5208ed7822630a13dfc13330a01e18a"
+    },
+    {
+      "path": "css/product-candidate.css",
+      "bytes": 23801,
+      "sha256": "be472db095576bd469c7193b490973bee9e1363fd08f188e16906a1f0411d8a9"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2020,
+      "sha256": "0c963c2e201f0efb4dbcba269c5b99e4f1bc0553528c0abb6c7a6e4760afd8d7"
+    },
+    {
+      "path": "js/candidate-boot.js",
+      "bytes": 2488,
+      "sha256": "f908a242db219d6bb0688e3ed9b91cf770b566ab3d048290a200f943a495b387"
+    },
+    {
+      "path": "js/candidate-entry.js",
+      "bytes": 17197,
+      "sha256": "44eb2f5e9a2b1b46a3a95ac2a8bcf1b15919c318c92d9a0ca155ff92088278d9"
+    },
+    {
+      "path": "js/productArt.js",
+      "bytes": 1789,
+      "sha256": "78463f21afbe25d7ec668715a5fc93d1f0b451e95b12102b317ab8707dbdefea"
+    },
+    {
+      "path": "js/productBrand.js",
+      "bytes": 1531,
+      "sha256": "2c4c8c18f1d8e3f7db6c474d456a012cfea4871119a3b3a84af22e5c4d0edda2"
+    },
+    {
+      "path": "js/productContent.js",
+      "bytes": 29143,
+      "sha256": "632a63cd586ab689f9dc33402b99ee5a65b77e6f1751e54d007b974ae5d37506"
+    },
+    {
+      "path": "js/productHistory.js",
+      "bytes": 1216,
+      "sha256": "a3aebbf5b0abde5126dd405719f000545dc4311f97800a6a0d83c969bdb0f66c"
+    },
+    {
+      "path": "js/productReportPresentation.js",
+      "bytes": 1337,
+      "sha256": "ad027dc1270c84a4d4d9cbe8a84b13738acd907b3ce71a47b619d9a18f45bd84"
+    },
+    {
+      "path": "js/productRoutes.js",
+      "bytes": 2115,
+      "sha256": "6fb4519c572ba513f64120a1f977742df10eedc33534bd21a29acf15cd3ce013"
+    },
+    {
+      "path": "js/productShare.js",
+      "bytes": 11072,
+      "sha256": "af63b2e2e662f8ceefb283ce7c2ff3ddf7ded8a7e8ea6ccfe58da1073e052992"
+    },
+    {
+      "path": "js/productShareActions.js",
+      "bytes": 2905,
+      "sha256": "146d522e0eff263d2f650327ff865c871b219eeaa628a41e3d63bffbdfa312d5"
+    },
+    {
+      "path": "js/productSocialContent.js",
+      "bytes": 7943,
+      "sha256": "be6caf27f63836cdc331e5cd2ad0b2c424f04c614d6718f8ef33f0ead30a3c7b"
+    },
+    {
+      "path": "js/productStorage.js",
+      "bytes": 4278,
+      "sha256": "05bb4da0217bdc9ec43fa7922e0bcae16620f22ba7083f04f6758743ad034963"
+    },
+    {
+      "path": "js/productTeamContent.js",
+      "bytes": 8538,
+      "sha256": "561322a5918738bfcb204dc3834f9d1e936fb88709b409a36b9eb31aecdfb0ae"
+    },
+    {
+      "path": "js/productView.js",
+      "bytes": 22732,
+      "sha256": "f51802873594240cd049abfff4e91f706cbfab2fe1f8ea6f0e4450085a77ed5b"
+    },
+    {
+      "path": "js/quizAttemptLifecycle.js",
+      "bytes": 1065,
+      "sha256": "1234c6092d4d1a49d4aed14d30859da2038ca2d93d3547bfbb62c833e2abaafe"
+    },
+    {
+      "path": "js/quizModal.js",
+      "bytes": 2449,
+      "sha256": "30e2ac8112073bb4d4f59ffb457b8f6d2f51562bc92fba7a86acba7a89a99032"
+    },
+    {
+      "path": "js/tests.js",
+      "bytes": 18689,
+      "sha256": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b"
+    }
+  ]
+}

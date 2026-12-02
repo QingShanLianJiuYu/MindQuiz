@@ -1,0 +1,771 @@
+{
+  "source": "457c075ea29b600bf00a789b8c055068a58e731d",
+  "sha256": "7e60452ddd023509dbd643e126492257c1df5d7065774e833babad9291ca08de",
+  "browser": "26.0",
+  "viewport": [
+    320,
+    600
+  ],
+  "records": [
+    {
+      "name": "malformed detail stays outside apps",
+      "status": "pass",
+      "observations": [
+        {
+          "path": "/candidate/tests/meeting-role%20",
+          "status": 404,
+          "plainBody": "Not found"
+        },
+        {
+          "path": "/candidate/tests/not-an-open-test",
+          "status": 404,
+          "plainBody": "Not found"
+        },
+        {
+          "path": "/candidate/tests/communication-style/bonus",
+          "status": 404,
+          "plainBody": "Not found"
+        }
+      ],
+      "contract": "strict same-host 404 for unknown paths",
+      "requests": [
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/candidate/tests/meeting-role%20",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/candidate/tests/not-an-open-test",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/candidate/tests/communication-style/bonus",
+          "query": "",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "name": "external-link query, report evidence, neutral copy and recipient",
+      "status": "pass",
+      "intro": {
+        "width": 320,
+        "height": 600,
+        "doc": 320,
+        "panel": 320,
+        "focused": "H2",
+        "search": "?source=demo-field&return=https%3A%2F%2Fexample.invalid%2Fdemo",
+        "hash": "#synthetic-note"
+      },
+      "introAX": "- dialog \"你的沟通风格是什么？\":\n  - strong: MindQuiz\n  - text: 心测\n  - button \"返回测试目录\"\n  - paragraph: 沟通反思\n  - heading \"你的沟通风格是什么？\" [level=2]\n  - paragraph: 从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n  - term: 题目\n  - definition: 6 题\n  - term: 时间",
+      "firstPrompt": "群里有伙伴问「这件事怎么处理？」你最先会怎么回应？",
+      "answerAX": "  - button \"退出答题\"\n  - group \"群里有伙伴问「这件事怎么处理？」你最先会怎么回应？\":\n    - button \"先回建议的方案和预计时间\"\n    - button \"看一下相关记录，再列出几个备选\"\n    - button \"先说明自己愿意接手，再讲为什么这样想\"\n    - button \"先问受影响的伙伴怎么看，再回到群里\"\n  - button \"上一题\" [disabled]\n  - button \"下一题\"\n  - checkbox \"在本机保留进度（24 小时）\"\n  - text: 在本机保留进度（24 小时）",
+      "chosen": [
+        "先回建议的方案和预计时间",
+        "核对来源之后再说「这里可能需要确认一下」",
+        "说出自己听到后最明显的感受",
+        "先问对方最担心的影响，一起想怎样调整",
+        "当场感谢，并直接说明自己暂时用不上",
+        "说出自己哪里不认同，再用一个例子解释为什么"
+      ],
+      "tied": [
+        "先讲重点",
+        "先说感受与意图",
+        "先听清彼此需求"
+      ],
+      "auxiliary": "先回建议的方案和预计时间\n群里有伙伴问「这件事怎么处理？」你最先会怎么回应？\n按规则给这一方式加辅分。\n",
+      "disclosure": "本次内容版本\n题目 communication-style-p02-r01-content-v1\n计分 p02-r01-weighted-highest-ties-v1\n解释 communication-style-p02-r02-report-v2\n",
+      "beforeShare": {
+        "width": 320,
+        "height": 600,
+        "doc": 320,
+        "panel": 320,
+        "focused": "SUMMARY",
+        "search": "?source=demo-field&return=https%3A%2F%2Fexample.invalid%2Fdemo",
+        "hash": "#synthetic-note"
+      },
+      "canvasAX": "MindQuiz 心测 · 沟通反思，你的沟通风格是什么？，想一想，下次可以怎样开启一段对话。",
+      "copyMode": "simulated-denial-manual",
+      "copiedPath": "/candidate/tests/communication-style",
+      "recipient": "fresh intro",
+      "storage": {
+        "cookies": "",
+        "local": [],
+        "session": []
+      },
+      "requests": [
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/candidate/tests/communication-style/",
+          "query": "?source=demo-field&return=https%3A%2F%2Fexample.invalid%2Fdemo",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/css/candidate-shell.css",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/css/product-candidate.css",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/css/product-brand.css",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/candidate-boot.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/candidate-entry.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/tests.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/quizModal.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/quizAttemptLifecycle.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productContent.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productView.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productShareActions.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productStorage.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productRoutes.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productReportPresentation.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productHistory.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productSocialContent.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productTeamContent.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productArt.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productBrand.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productShare.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p02-r02/woodland.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p02-r02/conversation.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p02-r02/everyday.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p03-r01/social-recovery.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p03-r01/team-contribution.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/candidate/tests/communication-style",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/css/candidate-shell.css",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/css/product-candidate.css",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/css/product-brand.css",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/candidate-boot.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/candidate-entry.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/tests.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/quizModal.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/quizAttemptLifecycle.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productContent.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productView.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productShareActions.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productStorage.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productRoutes.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productReportPresentation.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productHistory.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productShare.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productArt.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productBrand.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productSocialContent.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productTeamContent.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p02-r02/woodland.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p02-r02/conversation.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p02-r02/everyday.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p03-r01/social-recovery.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p03-r01/team-contribution.webp",
+          "query": "",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "name": "historical character and near profiles, approved opt-in, real PNG",
+      "status": "pass",
+      "owlTitle": "猫头鹰",
+      "defaultAX": "MindQuiz 心测 · 趣味故事，你的灵魂动物是什么？，走进十个故事场景，选出你想走的路线。",
+      "includedAX": "MindQuiz 心测 · 趣味故事，猫头鹰，你的灵魂动物是什么？",
+      "download": {
+        "bytes": 899099,
+        "width": 960,
+        "height": 991
+      },
+      "teamWinner": "明确议题",
+      "near": [
+        "提出备选",
+        "核实信息",
+        "协调需求"
+      ],
+      "frameAtNear": {
+        "width": 320,
+        "height": 600,
+        "doc": 320,
+        "panel": 320,
+        "focused": "H2",
+        "search": "",
+        "hash": ""
+      },
+      "requests": [
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/candidate/tests/spirit-animal",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/css/candidate-shell.css",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/css/product-candidate.css",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/css/product-brand.css",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/candidate-boot.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/candidate-entry.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/tests.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/quizModal.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/quizAttemptLifecycle.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productContent.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productView.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productShareActions.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productStorage.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productRoutes.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productReportPresentation.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productHistory.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productSocialContent.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productTeamContent.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productArt.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productBrand.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productShare.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p02-r02/woodland.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p02-r02/conversation.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p02-r02/everyday.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p03-r01/social-recovery.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p03-r01/team-contribution.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p02-r02/owl.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/candidate/tests/meeting-role",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/css/candidate-shell.css",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/css/product-candidate.css",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/css/product-brand.css",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/candidate-boot.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/candidate-entry.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/tests.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/quizModal.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/quizAttemptLifecycle.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productContent.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productView.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productShareActions.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productStorage.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productRoutes.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productReportPresentation.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productHistory.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productShare.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productArt.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productBrand.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productSocialContent.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/js/productTeamContent.js",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p02-r02/woodland.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p02-r02/conversation.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p02-r02/everyday.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p03-r01/social-recovery.webp",
+          "query": "",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:46847",
+          "path": "/assets/p03-r01/team-contribution.webp",
+          "query": "",
+          "method": "GET"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    "webkit-closed-detail.png",
+    "webkit-query-intro.png",
+    "webkit-communication-auxiliary.png",
+    "webkit-neutral-query-share.png",
+    "webkit-owl-report.png",
+    "webkit-team-near-results.png"
+  ]
+}

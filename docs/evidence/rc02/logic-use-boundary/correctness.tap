@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: complete mixed attempt returns version, rounded count ratio, category counts and per-item decisions
+ok 1 - complete mixed attempt returns version, rounded count ratio, category counts and per-item decisions
+  ---
+  duration_ms: 2.75129
+  type: 'test'
+  ...
+# Subtest: all-correct and all-wrong attempts yield the two exact endpoints
+ok 2 - all-correct and all-wrong attempts yield the two exact endpoints
+  ---
+  duration_ms: 0.541516
+  type: 'test'
+  ...
+# Subtest: stable IDs score across question, category, option and submission order changes
+ok 3 - stable IDs score across question, category, option and submission order changes
+  ---
+  duration_ms: 1.218357
+  type: 'test'
+  ...
+# Subtest: an incomplete, repeated, extra or cross-question stable answer is rejected
+ok 4 - an incomplete, repeated, extra or cross-question stable answer is rejected
+  ---
+  duration_ms: 0.442968
+  type: 'test'
+  ...
+# Subtest: scorer rejects invalid mode, versions, category declarations and empty tests
+ok 5 - scorer rejects invalid mode, versions, category declarations and empty tests
+  ---
+  duration_ms: 0.307083
+  type: 'test'
+  ...
+# Subtest: scorer rejects inconsistent question metadata, ambiguous option IDs and invalid keys
+ok 6 - scorer rejects inconsistent question metadata, ambiguous option IDs and invalid keys
+  ---
+  duration_ms: 0.701148
+  type: 'test'
+  ...
+# Subtest: shared lifecycle replaces an answer after going back and reset discards the attempt
+ok 7 - shared lifecycle replaces an answer after going back and reset discards the attempt
+  ---
+  duration_ms: 0.780578
+  type: 'test'
+  ...
+# Subtest: the actual 16-item bank agrees with the independently derived category and answer key
+ok 8 - the actual 16-item bank agrees with the independently derived category and answer key
+  ---
+  duration_ms: 0.48369
+  type: 'test'
+  ...
+# Subtest: logic challenge independently keyed attempt: all correct
+ok 9 - logic challenge independently keyed attempt: all correct
+  ---
+  duration_ms: 1.145448
+  type: 'test'
+  ...
+# Subtest: logic challenge independently keyed attempt: all wrong
+ok 10 - logic challenge independently keyed attempt: all wrong
+  ---
+  duration_ms: 0.52399
+  type: 'test'
+  ...
+# Subtest: logic challenge independently keyed attempt: mixed with exact half-percent rounding
+ok 11 - logic challenge independently keyed attempt: mixed with exact half-percent rounding
+  ---
+  duration_ms: 0.730342
+  type: 'test'
+  ...
+# Subtest: all 64 actual option mappings affect only one answer and its own category
+ok 12 - all 64 actual option mappings affect only one answer and its own category
+  ---
+  duration_ms: 6.871414
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 162.731039

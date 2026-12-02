@@ -1,0 +1,138 @@
+TAP version 13
+# Subtest: standalone HTTP host serves the verified bytes and only the release paths
+ok 1 - standalone HTTP host serves the verified bytes and only the release paths
+  ---
+  duration_ms: 2134.164459
+  type: 'test'
+  ...
+# Subtest: emits a deterministic standalone artifact from the current source at different paths
+ok 2 - emits a deterministic standalone artifact from the current source at different paths
+  ---
+  duration_ms: 2044.1634
+  type: 'test'
+  ...
+# Subtest: refuses static and dynamic dependencies outside the candidate closure
+    # Subtest: static import
+    ok 1 - static import
+      ---
+      duration_ms: 360.613362
+      type: 'test'
+      ...
+    # Subtest: static re-export
+    ok 2 - static re-export
+      ---
+      duration_ms: 244.089177
+      type: 'test'
+      ...
+    # Subtest: dynamic import
+    ok 3 - dynamic import
+      ---
+      duration_ms: 150.80779
+      type: 'test'
+      ...
+    # Subtest: remote operation
+    ok 4 - remote operation
+      ---
+      duration_ms: 247.864269
+      type: 'test'
+      ...
+    1..4
+ok 3 - refuses static and dynamic dependencies outside the candidate closure
+  ---
+  duration_ms: 1004.692446
+  type: 'test'
+  ...
+# Subtest: fails closed on unexpected content, missing source, projection drift and undeclared resources
+ok 4 - fails closed on unexpected content, missing source, projection drift and undeclared resources
+  ---
+  duration_ms: 336.078683
+  type: 'test'
+  ...
+# Subtest: verification rejects added files, forged route mappings and modified bytes
+ok 5 - verification rejects added files, forged route mappings and modified bytes
+  ---
+  duration_ms: 525.366468
+  type: 'test'
+  ...
+# Subtest: checks released IDs and artwork as used by the copied runtime
+    # Subtest: base definition ID
+    ok 1 - base definition ID
+      ---
+      duration_ms: 169.377376
+      type: 'test'
+      ...
+    # Subtest: imported definition ID
+    ok 2 - imported definition ID
+      ---
+      duration_ms: 52.907648
+      type: 'test'
+      ...
+    # Subtest: default artwork series
+    ok 3 - default artwork series
+      ---
+      duration_ms: 61.85078
+      type: 'test'
+      ...
+    # Subtest: portrait artwork series
+    ok 4 - portrait artwork series
+      ---
+      duration_ms: 93.758456
+      type: 'test'
+      ...
+    # Subtest: truncated WebP
+    ok 5 - truncated WebP
+      ---
+      duration_ms: 131.801846
+      type: 'test'
+      ...
+    1..5
+ok 6 - checks released IDs and artwork as used by the copied runtime
+  ---
+  duration_ms: 874.900788
+  type: 'test'
+  ...
+# Subtest: leaves existing destinations intact and refuses inventory symlinks
+ok 7 - leaves existing destinations intact and refuses inventory symlinks
+  ---
+  duration_ms: 222.741824
+  type: 'test'
+  ...
+# Subtest: reports CLI usage and verification failures with a nonzero status
+ok 8 - reports CLI usage and verification failures with a nonzero status
+  ---
+  duration_ms: 461.735315
+  type: 'test'
+  ...
+# Subtest: homepage artifact includes static module dependencies and only its declared public files
+ok 9 - homepage artifact includes static module dependencies and only its declared public files
+  ---
+  duration_ms: 107.577687
+  type: 'test'
+  ...
+# Subtest: administrator and recharge static files require separate explicit inclusion
+ok 10 - administrator and recharge static files require separate explicit inclusion
+  ---
+  duration_ms: 105.212558
+  type: 'test'
+  ...
+# Subtest: existing output remains intact
+ok 11 - existing output remains intact
+  ---
+  duration_ms: 18.504937
+  type: 'test'
+  ...
+# Subtest: source links are rejected before any output is created
+ok 12 - source links are rejected before any output is created
+  ---
+  duration_ms: 8.773802
+  type: 'test'
+  ...
+1..12
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5982.509908

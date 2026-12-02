@@ -1,0 +1,23 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: one Back reaches the actual prior document
++ actual - expected
+
++ 'http://127.0.0.1:42555/candidate/'
+- 'http://127.0.0.1:42555/'
+                          ^
+
+    at checkCatalogHistory (file:///workspace/MindQuiz/tests/ci/product-release-browser.mjs:340:10)
+    at async withNarrowPage (file:///workspace/MindQuiz/tests/ci/product-release-browser.mjs:152:21)
+    at async file:///workspace/MindQuiz/tests/ci/product-release-browser.mjs:413:66 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'http://127.0.0.1:42555/candidate/',
+  expected: 'http://127.0.0.1:42555/',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

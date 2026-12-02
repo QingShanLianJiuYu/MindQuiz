@@ -1935,7 +1935,7 @@
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "旧分组托管运行在合成账号回归时达到上限。分拆旧站和守卫账号作业，保留旧 Bash 原样及全部断言，验证新分组。"
+      "next": "已按托管时长拆分。457c075 与 adfe548 已触发远端实跑，按最终工作流状态登记。"
     },
     {
       "id": "MQD-064",
@@ -2142,19 +2142,89 @@
         "MQD-062",
         "MQD-069"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "从目录打开再显式返回只遍历一个目录记录",
         "直接分享详情、研究、答题草稿及前进继续按原语义运行",
         "精确制品从真实历史栈实测"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "files": [
+        "js/main.js",
+        "js/productRoutes.js",
+        "scripts/candidate-build/project-entry.mjs",
+        "tests/ci/product-release-browser.mjs"
+      ],
+      "tested_code": "457c075ea29b600bf00a789b8c055068a58e731d",
+      "evidence": [
+        "docs/evidence/rc02/browser-history/receipt.json",
+        "docs/evidence/rc02/browser-history/before.stderr",
+        "docs/evidence/rc02/integrated-457c075/processes.json"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已复现第一次原生返回无变化。独立验证最小 History API 修订。"
+      "next": "实际目录和锚点栈复用原条目，一次 Back 回上一处，Forward 可打开详情。已复验待续草稿、相关测试及刷新后焦点。"
+    },
+    {
+      "id": "MQD-071",
+      "stage": "RC02",
+      "title": "保持窄屏加载页品牌可读",
+      "user_value": "资源慢时能在首屏识别产品并刷新",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-062"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "在 320×600 实际扣留关键 CSS 并检查品牌单行可见",
+        "失败恢复和同一入口路径继续通过"
+      ],
+      "files": [
+        "scripts/candidate-build/shell.html",
+        "scripts/candidate-build/shell.css",
+        "tests/ci/product-release-browser.mjs"
+      ],
+      "tested_code": "b4236e605724ea49c5086981e7c18393ece970d2",
+      "evidence": [
+        "docs/evidence/rc02/boot-wordmark/processes.json",
+        "docs/evidence/rc02/boot-wordmark/before-mobile.png",
+        "docs/evidence/rc02/boot-wordmark/after-mobile.png"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "原窄屏可见分字，修订保持 320px 单行和恢复按钮。独立全量 26 条通过。"
+    },
+    {
+      "id": "MQD-072",
+      "stage": "RC02",
+      "title": "显示逻辑挑战现有结果使用范围",
+      "user_value": "让研究练习评分有明确使用语境",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-062",
+        "MQD-064"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "开始前和 16 题报告显示已审查用途说明",
+        "题目、分数和版本沿用",
+        "逻辑入口及资源仍在五项精品发行之外"
+      ],
+      "files": [
+        "js/productLogicView.js",
+        "tests/ci/product-logic-browser.mjs"
+      ],
+      "tested_code": "adfe54887211ddc7e355e547ed643ad6234cec44",
+      "evidence": [
+        "docs/evidence/rc02/logic-use-boundary/actual-trace.jsonl",
+        "docs/evidence/rc02/logic-use-boundary/release-boundary.json",
+        "docs/evidence/rc02/delivery-adfe548/processes.json"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "准确显示已存在的用途说明。七条研究浏览器与十二条正确性通过，独立制品 SHA 与无研究改动版一致。"
     }
   ]
 }

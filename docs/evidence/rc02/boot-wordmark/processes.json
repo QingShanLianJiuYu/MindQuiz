@@ -1,0 +1,45 @@
+{
+  "tested_commit": "b4236e605724ea49c5086981e7c18393ece970d2",
+  "command_exits": {
+    "negative": {
+      "command": "node tests/ci/product-release-browser.mjs /workspace/work/rc02-final-exact/clean-a/artifact",
+      "exit": 1,
+      "start_utc": "2026-12-02T02:51:57Z",
+      "finish_utc": "2026-12-02T02:51:58Z",
+      "stdout_sha256": "b76e3406df6c30d8ca5d734025eed16fa1a4f74f9f2ae1d705c391d3a032eb44",
+      "stderr_sha256": "fc9ad90ec2b87e90cc8619ffd87131f86b0e259a2d830ec73dcdc389de5d82e7"
+    },
+    "install": {
+      "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:52:26Z",
+      "finish_utc": "2026-12-02T02:52:27Z",
+      "stdout_sha256": "799661ddc3daba4be65687f0799d4f74129561ac1af9ceb27ad68a3934c4c453",
+      "stderr_sha256": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c"
+    },
+    "build": {
+      "command": "node scripts/build-candidate.mjs ../exact-artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:52:27Z",
+      "finish_utc": "2026-12-02T02:52:28Z",
+      "stdout_sha256": "1981472dd447b067ff28e62a7bec2c16e76c5f528675f68b9b72282458f9fa07",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verify": {
+      "command": "node scripts/build-candidate.mjs --verify ../exact-artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:52:28Z",
+      "finish_utc": "2026-12-02T02:52:28Z",
+      "stdout_sha256": "1981472dd447b067ff28e62a7bec2c16e76c5f528675f68b9b72282458f9fa07",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "browser": {
+      "command": "node tests/ci/product-release-browser.mjs ../exact-artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T02:52:28Z",
+      "finish_utc": "2026-12-02T02:53:40Z",
+      "stdout_sha256": "7f8f0d311430260e3dc66e903762695c74de0984fc3b90413e01a0f2e4b8c3e1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

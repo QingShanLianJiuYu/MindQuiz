@@ -1,0 +1,936 @@
+TAP version 13
+# Subtest: source catalog IDs are preserved in two distinct namespaces with their real key strategies
+ok 1 - source catalog IDs are preserved in two distinct namespaces with their real key strategies
+  ---
+  duration_ms: 29.848764
+  type: 'test'
+  ...
+# Subtest: all six research gates, version axes and real input shapes stay separate
+ok 2 - all six research gates, version axes and real input shapes stay separate
+  ---
+  duration_ms: 1.823991
+  type: 'test'
+  ...
+# Subtest: duplicate IDs are rejected within a scope and within an item or bank
+ok 3 - duplicate IDs are rejected within a scope and within an item or bank
+  ---
+  duration_ms: 6.536248
+  type: 'test'
+  ...
+# Subtest: invalid keys, mode and specialized versions fail rather than fabricating contracts
+ok 4 - invalid keys, mode and specialized versions fail rather than fabricating contracts
+  ---
+  duration_ms: 8.517076
+  type: 'test'
+  ...
+# Subtest: inspecting repeatedly does not mutate the imported data or share output references
+ok 5 - inspecting repeatedly does not mutate the imported data or share output references
+  ---
+  duration_ms: 5.460527
+  type: 'test'
+  ...
+# Subtest: legacy percentage display increases to the actual result without overshooting
+ok 6 - legacy percentage display increases to the actual result without overshooting
+  ---
+  duration_ms: 8.953615
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: spirit-animal mixed fox
+ok 7 - candidate score and evidence: spirit-animal mixed fox
+  ---
+  duration_ms: 4.511474
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: spirit-animal four-way tie
+ok 8 - candidate score and evidence: spirit-animal four-way tie
+  ---
+  duration_ms: 0.43742
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: spirit-animal all final choices
+ok 9 - candidate score and evidence: spirit-animal all final choices
+  ---
+  duration_ms: 0.253452
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style mixed analytical
+ok 10 - candidate score and evidence: communication-style mixed analytical
+  ---
+  duration_ms: 0.253443
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style three-way tie
+ok 11 - candidate score and evidence: communication-style three-way tie
+  ---
+  duration_ms: 0.199551
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style every selection prioritizes the same method
+ok 12 - candidate score and evidence: communication-style every selection prioritizes the same method
+  ---
+  duration_ms: 0.260974
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source mixed freedom
+ok 13 - candidate score and evidence: happiness-source mixed freedom
+  ---
+  duration_ms: 0.209666
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source two-way tie
+ok 14 - candidate score and evidence: happiness-source two-way tie
+  ---
+  duration_ms: 0.133602
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source same original option across varied display positions
+ok 15 - candidate score and evidence: happiness-source same original option across varied display positions
+  ---
+  duration_ms: 0.365452
+  type: 'test'
+  ...
+# Subtest: candidate content has stable option IDs and inherits legacy weights without replacing the legacy catalog
+ok 16 - candidate content has stable option IDs and inherits legacy weights without replacing the legacy catalog
+  ---
+  duration_ms: 0.671483
+  type: 'test'
+  ...
+# Subtest: happiness-source rotates displayed positions while keeping stable option IDs
+ok 17 - happiness-source rotates displayed positions while keeping stable option IDs
+  ---
+  duration_ms: 21.924308
+  type: 'test'
+  ...
+# Subtest: new advice has its own report version and preserves completed-record names
+ok 18 - new advice has its own report version and preserves completed-record names
+  ---
+  duration_ms: 1.607614
+  type: 'test'
+  ...
+# Subtest: similar answers keep the result but show different actual responses
+ok 19 - similar answers keep the result but show different actual responses
+  ---
+  duration_ms: 0.334154
+  type: 'test'
+  ...
+# Subtest: ei-person: independent matrix, display order, versions and separate legacy identity
+ok 20 - ei-person: independent matrix, display order, versions and separate legacy identity
+  ---
+  duration_ms: 3.486619
+  type: 'test'
+  ...
+# Subtest: ei-person: fixed score and literal evidence for solo extreme
+ok 21 - ei-person: fixed score and literal evidence for solo extreme
+  ---
+  duration_ms: 6.036956
+  type: 'test'
+  ...
+# Subtest: ei-person: fixed score and literal evidence for familiar extreme
+ok 22 - ei-person: fixed score and literal evidence for familiar extreme
+  ---
+  duration_ms: 0.45753
+  type: 'test'
+  ...
+# Subtest: ei-person: fixed score and literal evidence for open extreme
+ok 23 - ei-person: fixed score and literal evidence for open extreme
+  ---
+  duration_ms: 0.247814
+  type: 'test'
+  ...
+# Subtest: ei-person: fixed score and literal evidence for intentional two-step extreme
+ok 24 - ei-person: fixed score and literal evidence for intentional two-step extreme
+  ---
+  duration_ms: 0.161473
+  type: 'test'
+  ...
+# Subtest: ei-person: fixed score and literal evidence for gap two
+ok 25 - ei-person: fixed score and literal evidence for gap two
+  ---
+  duration_ms: 0.193101
+  type: 'test'
+  ...
+# Subtest: ei-person: fixed score and literal evidence for gap one with one runner-up
+ok 26 - ei-person: fixed score and literal evidence for gap one with one runner-up
+  ---
+  duration_ms: 0.23908
+  type: 'test'
+  ...
+# Subtest: ei-person: fixed score and literal evidence for intentional two-step leads by one
+ok 27 - ei-person: fixed score and literal evidence for intentional two-step leads by one
+  ---
+  duration_ms: 0.188704
+  type: 'test'
+  ...
+# Subtest: ei-person: fixed score and literal evidence for gap one with two runner-ups
+ok 28 - ei-person: fixed score and literal evidence for gap one with two runner-ups
+  ---
+  duration_ms: 0.390328
+  type: 'test'
+  ...
+# Subtest: ei-person: fixed score and literal evidence for two-way tie
+ok 29 - ei-person: fixed score and literal evidence for two-way tie
+  ---
+  duration_ms: 3.531766
+  type: 'test'
+  ...
+# Subtest: ei-person: fixed score and literal evidence for three-way tie
+ok 30 - ei-person: fixed score and literal evidence for three-way tie
+  ---
+  duration_ms: 0.812185
+  type: 'test'
+  ...
+# Subtest: ei-person: option presentation and answer arrival order preserve semantics
+ok 31 - ei-person: option presentation and answer arrival order preserve semantics
+  ---
+  duration_ms: 1.906635
+  type: 'test'
+  ...
+# Subtest: ei-person: incomplete or malformed attempts never produce a report
+ok 32 - ei-person: incomplete or malformed attempts never produce a report
+  ---
+  duration_ms: 0.383218
+  type: 'test'
+  ...
+# Subtest: ei-person: go back, revise and repeat selection without accumulating points
+ok 33 - ei-person: go back, revise and repeat selection without accumulating points
+  ---
+  duration_ms: 0.328496
+  type: 'test'
+  ...
+# Subtest: ei-person: exhaustive independent classification of every legal stable-ID vector
+ok 34 - ei-person: exhaustive independent classification of every legal stable-ID vector
+  ---
+  duration_ms: 594.69794
+  type: 'test'
+  ...
+# ei-person scoring enumeration {"combinations":16384,"clear":4204,"nearWidths":{"1":5460,"2":2520},"tieWidths":{"2":1680,"3":2520},"singleLeader":{"familiar":3046,"solo":3046,"open":3046,"mixed":3046}}
+# Subtest: meeting-role: independent matrix, display order, versions and separate legacy identity
+ok 35 - meeting-role: independent matrix, display order, versions and separate legacy identity
+  ---
+  duration_ms: 0.344609
+  type: 'test'
+  ...
+# Subtest: meeting-role: fixed score and literal evidence for framing extreme
+ok 36 - meeting-role: fixed score and literal evidence for framing extreme
+  ---
+  duration_ms: 0.16547
+  type: 'test'
+  ...
+# Subtest: meeting-role: fixed score and literal evidence for alternatives extreme
+ok 37 - meeting-role: fixed score and literal evidence for alternatives extreme
+  ---
+  duration_ms: 0.228165
+  type: 'test'
+  ...
+# Subtest: meeting-role: fixed score and literal evidence for verification extreme
+ok 38 - meeting-role: fixed score and literal evidence for verification extreme
+  ---
+  duration_ms: 0.087011
+  type: 'test'
+  ...
+# Subtest: meeting-role: fixed score and literal evidence for coordination extreme
+ok 39 - meeting-role: fixed score and literal evidence for coordination extreme
+  ---
+  duration_ms: 0.077928
+  type: 'test'
+  ...
+# Subtest: meeting-role: fixed score and literal evidence for handoff extreme
+ok 40 - meeting-role: fixed score and literal evidence for handoff extreme
+  ---
+  duration_ms: 0.074032
+  type: 'test'
+  ...
+# Subtest: meeting-role: fixed score and literal evidence for gap two
+ok 41 - meeting-role: fixed score and literal evidence for gap two
+  ---
+  duration_ms: 0.195806
+  type: 'test'
+  ...
+# Subtest: meeting-role: fixed score and literal evidence for gap one with one runner-up
+ok 42 - meeting-role: fixed score and literal evidence for gap one with one runner-up
+  ---
+  duration_ms: 0.088294
+  type: 'test'
+  ...
+# Subtest: meeting-role: fixed score and literal evidence for gap one with three runner-ups
+ok 43 - meeting-role: fixed score and literal evidence for gap one with three runner-ups
+  ---
+  duration_ms: 0.093641
+  type: 'test'
+  ...
+# Subtest: meeting-role: fixed score and literal evidence for handoff leads by one
+ok 44 - meeting-role: fixed score and literal evidence for handoff leads by one
+  ---
+  duration_ms: 0.089515
+  type: 'test'
+  ...
+# Subtest: meeting-role: fixed score and literal evidence for two-way tie
+ok 45 - meeting-role: fixed score and literal evidence for two-way tie
+  ---
+  duration_ms: 0.071798
+  type: 'test'
+  ...
+# Subtest: meeting-role: fixed score and literal evidence for five-way tie
+ok 46 - meeting-role: fixed score and literal evidence for five-way tie
+  ---
+  duration_ms: 0.075494
+  type: 'test'
+  ...
+# Subtest: meeting-role: fixed score and literal evidence for first displayed option on every question
+ok 47 - meeting-role: fixed score and literal evidence for first displayed option on every question
+  ---
+  duration_ms: 0.076164
+  type: 'test'
+  ...
+# Subtest: meeting-role: option presentation and answer arrival order preserve semantics
+ok 48 - meeting-role: option presentation and answer arrival order preserve semantics
+  ---
+  duration_ms: 0.777152
+  type: 'test'
+  ...
+# Subtest: meeting-role: incomplete or malformed attempts never produce a report
+ok 49 - meeting-role: incomplete or malformed attempts never produce a report
+  ---
+  duration_ms: 0.112099
+  type: 'test'
+  ...
+# Subtest: meeting-role: go back, revise and repeat selection without accumulating points
+ok 50 - meeting-role: go back, revise and repeat selection without accumulating points
+  ---
+  duration_ms: 0.109164
+  type: 'test'
+  ...
+# Subtest: meeting-role: exhaustive independent classification of every legal stable-ID vector
+ok 51 - meeting-role: exhaustive independent classification of every legal stable-ID vector
+  ---
+  duration_ms: 86.600354
+  type: 'test'
+  ...
+# meeting-role scoring enumeration {"combinations":3125,"clear":705,"nearWidths":{"1":200,"3":1200},"tieWidths":{"2":900,"5":120},"singleLeader":{"framing":421,"alternatives":421,"verification":421,"coordination":421,"handoff":421}}
+# Subtest: meeting-role: repeatedly choosing any one display position cannot privilege one contribution
+ok 52 - meeting-role: repeatedly choosing any one display position cannot privilege one contribution
+  ---
+  duration_ms: 0.479663
+  type: 'test'
+  ...
+# Subtest: rejects a report for another real catalog test before saving it
+ok 53 - rejects a report for another real catalog test before saving it
+  ---
+  duration_ms: 3.158284
+  type: 'test'
+  ...
+# Subtest: rejects a research scale report without a weighted result
+ok 54 - rejects a research scale report without a weighted result
+  ---
+  duration_ms: 22.574098
+  type: 'test'
+  ...
+# Subtest: rejects the legacy definition sharing the same slug
+ok 55 - rejects the legacy definition sharing the same slug
+  ---
+  duration_ms: 0.644062
+  type: 'test'
+  ...
+# Subtest: keeps existing older summaries readable and refuses stale new output
+ok 56 - keeps existing older summaries readable and refuses stale new output
+  ---
+  duration_ms: 1.546172
+  type: 'test'
+  ...
+# Subtest: start keeps the supplied attempt identity and cancel invalidates it
+ok 57 - start keeps the supplied attempt identity and cancel invalidates it
+  ---
+  duration_ms: 0.897904
+  type: 'test'
+  ...
+# Subtest: a newer selection replaces the scheduled advance and only fires once
+ok 58 - a newer selection replaces the scheduled advance and only fires once
+  ---
+  duration_ms: 28.078058
+  type: 'test'
+  ...
+# Subtest: question redraw and cancel prevent callbacks even if an old delivery still arrives
+ok 59 - question redraw and cancel prevent callbacks even if an old delivery still arrives
+  ---
+  duration_ms: 0.318861
+  type: 'test'
+  ...
+# Subtest: a stale attempt cannot replace a new attempt timer
+ok 60 - a stale attempt cannot replace a new attempt timer
+  ---
+  duration_ms: 7.499831
+  type: 'test'
+  ...
+# Subtest: catalog identifiers are unique and no baseline quizzes were silently removed
+ok 61 - catalog identifiers are unique and no baseline quizzes were silently removed
+  ---
+  duration_ms: 1.328013
+  type: 'test'
+  ...
+# Subtest: only a complete set of distinct legal answers can generate a report
+ok 62 - only a complete set of distinct legal answers can generate a report
+  ---
+  duration_ms: 1.312699
+  type: 'test'
+  ...
+# Subtest: legacy explanation reports a unique highest raw score
+ok 63 - legacy explanation reports a unique highest raw score
+  ---
+  duration_ms: 0.42425
+  type: 'test'
+  ...
+# Subtest: legacy explanation includes every tied leader, even past the display chart limit
+ok 64 - legacy explanation includes every tied leader, even past the display chart limit
+  ---
+  duration_ms: 0.92788
+  type: 'test'
+  ...
+# Subtest: spirit-animal / data integrity
+ok 65 - spirit-animal / data integrity
+  ---
+  duration_ms: 1.168763
+  type: 'test'
+  ...
+# Subtest: spirit-animal / deterministic scores and result
+ok 66 - spirit-animal / deterministic scores and result
+  ---
+  duration_ms: 4.968314
+  type: 'test'
+  ...
+# Subtest: spirit-animal / revise, back, invalid input, reset
+ok 67 - spirit-animal / revise, back, invalid input, reset
+  ---
+  duration_ms: 1.460843
+  type: 'test'
+  ...
+# Subtest: color-personality / data integrity
+ok 68 - color-personality / data integrity
+  ---
+  duration_ms: 0.13937
+  type: 'test'
+  ...
+# Subtest: color-personality / deterministic scores and result
+ok 69 - color-personality / deterministic scores and result
+  ---
+  duration_ms: 25.980109
+  type: 'test'
+  ...
+# Subtest: color-personality / revise, back, invalid input, reset
+ok 70 - color-personality / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.393002
+  type: 'test'
+  ...
+# Subtest: love-animal / data integrity
+ok 71 - love-animal / data integrity
+  ---
+  duration_ms: 0.208875
+  type: 'test'
+  ...
+# Subtest: love-animal / deterministic scores and result
+ok 72 - love-animal / deterministic scores and result
+  ---
+  duration_ms: 1.732092
+  type: 'test'
+  ...
+# Subtest: love-animal / revise, back, invalid input, reset
+ok 73 - love-animal / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.08616
+  type: 'test'
+  ...
+# Subtest: career-power / data integrity
+ok 74 - career-power / data integrity
+  ---
+  duration_ms: 0.070496
+  type: 'test'
+  ...
+# Subtest: career-power / deterministic scores and result
+ok 75 - career-power / deterministic scores and result
+  ---
+  duration_ms: 5.799617
+  type: 'test'
+  ...
+# Subtest: career-power / revise, back, invalid input, reset
+ok 76 - career-power / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.093351
+  type: 'test'
+  ...
+# Subtest: mbti-simple / data integrity
+ok 77 - mbti-simple / data integrity
+  ---
+  duration_ms: 0.070266
+  type: 'test'
+  ...
+# Subtest: mbti-simple / deterministic scores and result
+ok 78 - mbti-simple / deterministic scores and result
+  ---
+  duration_ms: 4.32317
+  type: 'test'
+  ...
+# Subtest: mbti-simple / revise, back, invalid input, reset
+ok 79 - mbti-simple / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.153682
+  type: 'test'
+  ...
+# Subtest: emotion-energy / data integrity
+ok 80 - emotion-energy / data integrity
+  ---
+  duration_ms: 0.073611
+  type: 'test'
+  ...
+# Subtest: emotion-energy / deterministic scores and result
+ok 81 - emotion-energy / deterministic scores and result
+  ---
+  duration_ms: 6.009494
+  type: 'test'
+  ...
+# Subtest: emotion-energy / revise, back, invalid input, reset
+ok 82 - emotion-energy / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.186902
+  type: 'test'
+  ...
+# Subtest: dessert-personality / data integrity
+ok 83 - dessert-personality / data integrity
+  ---
+  duration_ms: 0.130386
+  type: 'test'
+  ...
+# Subtest: dessert-personality / deterministic scores and result
+ok 84 - dessert-personality / deterministic scores and result
+  ---
+  duration_ms: 4.762824
+  type: 'test'
+  ...
+# Subtest: dessert-personality / revise, back, invalid input, reset
+ok 85 - dessert-personality / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.096004
+  type: 'test'
+  ...
+# Subtest: social-role / data integrity
+ok 86 - social-role / data integrity
+  ---
+  duration_ms: 0.064578
+  type: 'test'
+  ...
+# Subtest: social-role / deterministic scores and result
+ok 87 - social-role / deterministic scores and result
+  ---
+  duration_ms: 1.001981
+  type: 'test'
+  ...
+# Subtest: social-role / revise, back, invalid input, reset
+ok 88 - social-role / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.079329
+  type: 'test'
+  ...
+# Subtest: mental-age / data integrity
+ok 89 - mental-age / data integrity
+  ---
+  duration_ms: 0.058869
+  type: 'test'
+  ...
+# Subtest: mental-age / deterministic scores and result
+ok 90 - mental-age / deterministic scores and result
+  ---
+  duration_ms: 11.168444
+  type: 'test'
+  ...
+# Subtest: mental-age / revise, back, invalid input, reset
+ok 91 - mental-age / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.084628
+  type: 'test'
+  ...
+# Subtest: attachment-type / data integrity
+ok 92 - attachment-type / data integrity
+  ---
+  duration_ms: 0.083375
+  type: 'test'
+  ...
+# Subtest: attachment-type / deterministic scores and result
+ok 93 - attachment-type / deterministic scores and result
+  ---
+  duration_ms: 1.37242
+  type: 'test'
+  ...
+# Subtest: attachment-type / revise, back, invalid input, reset
+ok 94 - attachment-type / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.075744
+  type: 'test'
+  ...
+# Subtest: past-life / data integrity
+ok 95 - past-life / data integrity
+  ---
+  duration_ms: 0.130607
+  type: 'test'
+  ...
+# Subtest: past-life / deterministic scores and result
+ok 96 - past-life / deterministic scores and result
+  ---
+  duration_ms: 6.186742
+  type: 'test'
+  ...
+# Subtest: past-life / revise, back, invalid input, reset
+ok 97 - past-life / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.155715
+  type: 'test'
+  ...
+# Subtest: enneagram-simple / data integrity
+ok 98 - enneagram-simple / data integrity
+  ---
+  duration_ms: 0.198609
+  type: 'test'
+  ...
+# Subtest: enneagram-simple / deterministic scores and result
+ok 99 - enneagram-simple / deterministic scores and result
+  ---
+  duration_ms: 5.034623
+  type: 'test'
+  ...
+# Subtest: enneagram-simple / revise, back, invalid input, reset
+ok 100 - enneagram-simple / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.074412
+  type: 'test'
+  ...
+# Subtest: ghibli-character / data integrity
+ok 101 - ghibli-character / data integrity
+  ---
+  duration_ms: 0.122965
+  type: 'test'
+  ...
+# Subtest: ghibli-character / deterministic scores and result
+ok 102 - ghibli-character / deterministic scores and result
+  ---
+  duration_ms: 1.496437
+  type: 'test'
+  ...
+# Subtest: ghibli-character / revise, back, invalid input, reset
+ok 103 - ghibli-character / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.108915
+  type: 'test'
+  ...
+# Subtest: ei-person / data integrity
+ok 104 - ei-person / data integrity
+  ---
+  duration_ms: 0.091969
+  type: 'test'
+  ...
+# Subtest: ei-person / deterministic scores and result
+ok 105 - ei-person / deterministic scores and result
+  ---
+  duration_ms: 1.657219
+  type: 'test'
+  ...
+# Subtest: ei-person / revise, back, invalid input, reset
+ok 106 - ei-person / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.064086
+  type: 'test'
+  ...
+# Subtest: love-ideal-type / data integrity
+ok 107 - love-ideal-type / data integrity
+  ---
+  duration_ms: 0.156807
+  type: 'test'
+  ...
+# Subtest: love-ideal-type / deterministic scores and result
+ok 108 - love-ideal-type / deterministic scores and result
+  ---
+  duration_ms: 2.507502
+  type: 'test'
+  ...
+# Subtest: love-ideal-type / revise, back, invalid input, reset
+ok 109 - love-ideal-type / revise, back, invalid input, reset
+  ---
+  duration_ms: 3.085333
+  type: 'test'
+  ...
+# Subtest: thinking-patterns / data integrity
+ok 110 - thinking-patterns / data integrity
+  ---
+  duration_ms: 0.122415
+  type: 'test'
+  ...
+# Subtest: thinking-patterns / deterministic scores and result
+ok 111 - thinking-patterns / deterministic scores and result
+  ---
+  duration_ms: 1.091437
+  type: 'test'
+  ...
+# Subtest: thinking-patterns / revise, back, invalid input, reset
+ok 112 - thinking-patterns / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.061693
+  type: 'test'
+  ...
+# Subtest: decision-style / data integrity
+ok 113 - decision-style / data integrity
+  ---
+  duration_ms: 0.093151
+  type: 'test'
+  ...
+# Subtest: decision-style / deterministic scores and result
+ok 114 - decision-style / deterministic scores and result
+  ---
+  duration_ms: 1.322334
+  type: 'test'
+  ...
+# Subtest: decision-style / revise, back, invalid input, reset
+ok 115 - decision-style / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.062575
+  type: 'test'
+  ...
+# Subtest: learning-style / data integrity
+ok 116 - learning-style / data integrity
+  ---
+  duration_ms: 0.142124
+  type: 'test'
+  ...
+# Subtest: learning-style / deterministic scores and result
+ok 117 - learning-style / deterministic scores and result
+  ---
+  duration_ms: 2.934616
+  type: 'test'
+  ...
+# Subtest: learning-style / revise, back, invalid input, reset
+ok 118 - learning-style / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.083596
+  type: 'test'
+  ...
+# Subtest: stress-coping / data integrity
+ok 119 - stress-coping / data integrity
+  ---
+  duration_ms: 3.405446
+  type: 'test'
+  ...
+# Subtest: stress-coping / deterministic scores and result
+ok 120 - stress-coping / deterministic scores and result
+  ---
+  duration_ms: 4.993131
+  type: 'test'
+  ...
+# Subtest: stress-coping / revise, back, invalid input, reset
+ok 121 - stress-coping / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.06625
+  type: 'test'
+  ...
+# Subtest: inner-animal / data integrity
+ok 122 - inner-animal / data integrity
+  ---
+  duration_ms: 0.105869
+  type: 'test'
+  ...
+# Subtest: inner-animal / deterministic scores and result
+ok 123 - inner-animal / deterministic scores and result
+  ---
+  duration_ms: 1.043914
+  type: 'test'
+  ...
+# Subtest: inner-animal / revise, back, invalid input, reset
+ok 124 - inner-animal / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.102664
+  type: 'test'
+  ...
+# Subtest: work-animal / data integrity
+ok 125 - work-animal / data integrity
+  ---
+  duration_ms: 0.111539
+  type: 'test'
+  ...
+# Subtest: work-animal / deterministic scores and result
+ok 126 - work-animal / deterministic scores and result
+  ---
+  duration_ms: 19.7913
+  type: 'test'
+  ...
+# Subtest: work-animal / revise, back, invalid input, reset
+ok 127 - work-animal / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.138419
+  type: 'test'
+  ...
+# Subtest: company-fit / data integrity
+ok 128 - company-fit / data integrity
+  ---
+  duration_ms: 0.122685
+  type: 'test'
+  ...
+# Subtest: company-fit / deterministic scores and result
+ok 129 - company-fit / deterministic scores and result
+  ---
+  duration_ms: 2.627402
+  type: 'test'
+  ...
+# Subtest: company-fit / revise, back, invalid input, reset
+ok 130 - company-fit / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.068343
+  type: 'test'
+  ...
+# Subtest: meeting-role / data integrity
+ok 131 - meeting-role / data integrity
+  ---
+  duration_ms: 0.098889
+  type: 'test'
+  ...
+# Subtest: meeting-role / deterministic scores and result
+ok 132 - meeting-role / deterministic scores and result
+  ---
+  duration_ms: 0.964134
+  type: 'test'
+  ...
+# Subtest: meeting-role / revise, back, invalid input, reset
+ok 133 - meeting-role / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.060611
+  type: 'test'
+  ...
+# Subtest: love-weakness / data integrity
+ok 134 - love-weakness / data integrity
+  ---
+  duration_ms: 0.1329
+  type: 'test'
+  ...
+# Subtest: love-weakness / deterministic scores and result
+ok 135 - love-weakness / deterministic scores and result
+  ---
+  duration_ms: 1.159339
+  type: 'test'
+  ...
+# Subtest: love-weakness / revise, back, invalid input, reset
+ok 136 - love-weakness / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.05938
+  type: 'test'
+  ...
+# Subtest: love-color / data integrity
+ok 137 - love-color / data integrity
+  ---
+  duration_ms: 0.140221
+  type: 'test'
+  ...
+# Subtest: love-color / deterministic scores and result
+ok 138 - love-color / deterministic scores and result
+  ---
+  duration_ms: 0.98107
+  type: 'test'
+  ...
+# Subtest: love-color / revise, back, invalid input, reset
+ok 139 - love-color / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.05978
+  type: 'test'
+  ...
+# Subtest: life-movie / data integrity
+ok 140 - life-movie / data integrity
+  ---
+  duration_ms: 0.062805
+  type: 'test'
+  ...
+# Subtest: life-movie / deterministic scores and result
+ok 141 - life-movie / deterministic scores and result
+  ---
+  duration_ms: 3.553289
+  type: 'test'
+  ...
+# Subtest: life-movie / revise, back, invalid input, reset
+ok 142 - life-movie / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.067792
+  type: 'test'
+  ...
+# Subtest: breakup-recovery / data integrity
+ok 143 - breakup-recovery / data integrity
+  ---
+  duration_ms: 0.098128
+  type: 'test'
+  ...
+# Subtest: breakup-recovery / deterministic scores and result
+ok 144 - breakup-recovery / deterministic scores and result
+  ---
+  duration_ms: 3.290072
+  type: 'test'
+  ...
+# Subtest: breakup-recovery / revise, back, invalid input, reset
+ok 145 - breakup-recovery / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.062614
+  type: 'test'
+  ...
+# Subtest: communication-style / data integrity
+ok 146 - communication-style / data integrity
+  ---
+  duration_ms: 0.101864
+  type: 'test'
+  ...
+# Subtest: communication-style / deterministic scores and result
+ok 147 - communication-style / deterministic scores and result
+  ---
+  duration_ms: 5.855471
+  type: 'test'
+  ...
+# Subtest: communication-style / revise, back, invalid input, reset
+ok 148 - communication-style / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.060011
+  type: 'test'
+  ...
+# Subtest: happiness-source / data integrity
+ok 149 - happiness-source / data integrity
+  ---
+  duration_ms: 0.11965
+  type: 'test'
+  ...
+# Subtest: happiness-source / deterministic scores and result
+ok 150 - happiness-source / deterministic scores and result
+  ---
+  duration_ms: 2.076031
+  type: 'test'
+  ...
+# Subtest: happiness-source / revise, back, invalid input, reset
+ok 151 - happiness-source / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.060672
+  type: 'test'
+  ...
+# Subtest: inner-child / data integrity
+ok 152 - inner-child / data integrity
+  ---
+  duration_ms: 0.136155
+  type: 'test'
+  ...
+# Subtest: inner-child / deterministic scores and result
+ok 153 - inner-child / deterministic scores and result
+  ---
+  duration_ms: 1.217576
+  type: 'test'
+  ...
+# Subtest: inner-child / revise, back, invalid input, reset
+ok 154 - inner-child / revise, back, invalid input, reset
+  ---
+  duration_ms: 0.057437
+  type: 'test'
+  ...
+1..154
+# tests 154
+# suites 0
+# pass 154
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1053.939643
