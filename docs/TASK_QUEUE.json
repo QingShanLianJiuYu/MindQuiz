@@ -2487,14 +2487,19 @@
       "title": "为候选目录开场区域提供可定位的语义",
       "user_value": "辅助技术可使用原有标题定位开场内容，键盘跳转维持原顺序",
       "priority": "P2",
-      "depends_on": ["MQD-079"],
+      "depends_on": [
+        "MQD-079"
+      ],
       "status": "VERIFIED",
       "acceptance": [
         "基线实际缺少命名区域，修订后能以现有主标题定位",
         "首个 Tab 保留跳到测试，桌面与 320px 外观一致",
         "五项和七项制品保持独立范围"
       ],
-      "files": ["js/productView.js", "tests/ci/product-release-browser.mjs"],
+      "files": [
+        "js/productView.js",
+        "tests/ci/product-release-browser.mjs"
+      ],
       "tested_code": "44306456cd5f063fb28fd729fff316eeef5bbd1d",
       "evidence": [
         "docs/evidence/rc06/landmark/baseline.log",
@@ -2507,6 +2512,225 @@
       "blocker": null,
       "unblock_when": null,
       "next": "本机精确源码和同提交六个托管作业均通过。继续等 MQD-017 的实体测试与完整辅助技术验证。"
+    },
+    {
+      "id": "MQD-081",
+      "stage": "RC07-R01",
+      "title": "七项内部产品实跑与体验审计",
+      "user_value": "核对七章完整流程和产品差异",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-080"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "桌面及移动视口实际答题与报告",
+        "核对分享、历史及认知练习边界",
+        "保存页面证据与可复现发现"
+      ],
+      "files": [
+        "scripts/build-internal-candidate.mjs",
+        "tests/ci/product-internal-browser.mjs",
+        "tests/ci/product-browser.mjs"
+      ],
+      "tested_code": "36333e405f22356d65837f6b42a6f4a8af2f94ed",
+      "evidence": [
+        "docs/evidence/rc07/baseline/processes.json",
+        "docs/evidence/rc07/baseline/catalog.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "基线审计已完成，目录、返回焦点和报告缺陷进入 MQD-082 至 MQD-084。"
+    },
+    {
+      "id": "MQD-082",
+      "stage": "RC07-R02",
+      "title": "统一内部目录卡片和原创主题",
+      "user_value": "同一目录中辨认测试内容和认知练习",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-081"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "共享可扫描的卡片结构与主题标签",
+        "原创逻辑和记忆封面及来源",
+        "七项与扩展规模可读且保持五项发行边界"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "依赖验收后继续，允许独立取证和准备。"
+    },
+    {
+      "id": "MQD-083",
+      "stage": "RC07-R03",
+      "title": "统一候选基本交互",
+      "user_value": "在不同流程中得到一致的退出和返回反馈",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-081",
+        "MQD-082"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "通过实际场景核对标题、退出和焦点",
+        "保留各引擎状态和评分规则"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "依赖验收后继续，允许独立取证和准备。"
+    },
+    {
+      "id": "MQD-084",
+      "stage": "RC07-R04",
+      "title": "认知练习报告与行动",
+      "user_value": "让使用者理解本次表现并复练",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-081",
+        "MQD-083"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "独立复核逻辑答案及记忆流程",
+        "核对练习建议、重复数字和重新开始"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "依赖验收后继续，允许独立取证和准备。"
+    },
+    {
+      "id": "MQD-085",
+      "stage": "RC08-R01",
+      "title": "两个原创练习准入",
+      "user_value": "依据真实任务区别独立项与关联练习",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-081",
+        "MQD-084"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "实际运行旧练习并明确准入处置",
+        "通过候选有可运行入口与独立边界"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "依赖验收后继续，允许独立取证和准备。"
+    },
+    {
+      "id": "MQD-086",
+      "stage": "RC08-R02",
+      "title": "原创关系测试",
+      "user_value": "在低敏情境了解亲密关系的相处需求",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-082",
+        "MQD-085"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "原创题目、固定答卷、可解释报告和主题封面",
+        "独立候选全程验证分享和隐私"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "依赖验收后继续，允许独立取证和准备。"
+    },
+    {
+      "id": "MQD-087",
+      "stage": "RC08-R03",
+      "title": "职业及个人探索",
+      "user_value": "从现有职业活动研究得到可行动信息",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-081",
+        "MQD-086"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "实际复核职业研究并保留专业准入",
+        "验证结果解释与行动价值"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "依赖验收后继续，允许独立取证和准备。"
+    },
+    {
+      "id": "MQD-088",
+      "stage": "RC09",
+      "title": "存量题库兼容与内容扩展",
+      "user_value": "以独立候选改善已知内容错配",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-085",
+        "MQD-087"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "继承人生电影与决策同文控制",
+        "对有证据的改动核对原始权重或版本隔离"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "依赖验收后继续，允许独立取证和准备。"
+    },
+    {
+      "id": "MQD-089",
+      "stage": "RC10",
+      "title": "综合精确验收与发布准备",
+      "user_value": "提供可复验的候选和外部签收资料",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-082",
+        "MQD-083",
+        "MQD-084",
+        "MQD-085",
+        "MQD-086",
+        "MQD-087",
+        "MQD-088"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "精确五项、七项和扩展范围的回归",
+        "保留真机、读屏、真人与发行签收分界"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "依赖验收后继续，允许独立取证和准备。"
     }
   ]
 }

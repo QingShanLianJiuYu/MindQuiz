@@ -1,0 +1,11 @@
+file:///workspace/MindQuiz/tests/ci/product-browser.mjs:275
+    ...site.manifest.files.map(file => '/' + file.path),
+                     ^
+
+TypeError: Cannot read properties of undefined (reading 'files')
+    at observeArtifactTraffic (file:///workspace/MindQuiz/tests/ci/product-browser.mjs:275:22)
+    at observePage (file:///workspace/MindQuiz/tests/ci/product-browser.mjs:309:51)
+    at async runStandaloneCandidateJourneys (file:///workspace/MindQuiz/tests/ci/product-browser.mjs:1277:22)
+    at async file:///workspace/work/mq-v29/baseline/run-weighted.mjs:7:7
+
+Node.js v22.23.5

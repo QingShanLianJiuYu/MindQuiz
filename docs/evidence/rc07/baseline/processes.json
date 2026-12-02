@@ -1,0 +1,36 @@
+{
+  "gitCommit": "36333e405f22356d65837f6b42a6f4a8af2f94ed",
+  "artifact": "verified internal seven only",
+  "desktopAndMobileStandardFullPaths": 10,
+  "commands": {
+    "weighted-retry": "runStandaloneCandidateJourneys(chromium, verifiedInternalSevenListenerWithManifest)",
+    "exercises": "node tests/ci/product-internal-browser.mjs <verified seven>",
+    "discovery": "Chromium browser capture and semantic directory measurement at 375×812, 768×1024, 1280×800"
+  },
+  "steps": {
+    "weighted": {
+      "startedUtc": "2026-12-02T13:24:48Z",
+      "finishedUtc": "2026-12-02T13:24:49Z",
+      "exit": 1,
+      "scenariosPassed": 0
+    },
+    "weighted-retry": {
+      "startedUtc": "2026-12-02T13:25:53Z",
+      "finishedUtc": "2026-12-02T13:26:53Z",
+      "exit": 0,
+      "scenariosPassed": 17
+    },
+    "exercises": {
+      "startedUtc": "2026-12-02T13:24:48Z",
+      "finishedUtc": "2026-12-02T13:25:04Z",
+      "exit": 0,
+      "scenariosPassed": 7
+    },
+    "discovery": {
+      "startedUtc": "2026-12-02T13:26:21Z",
+      "finishedUtc": "2026-12-02T13:26:24Z",
+      "exit": 0,
+      "scenariosPassed": 0
+    }
+  }
+}
