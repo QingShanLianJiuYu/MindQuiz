@@ -53,6 +53,7 @@ export function renderLogicIntro(test, container, { stageBar }) {
       <p class="mq-category">研究候选</p>
       <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${text(test.name)}</h2>
       <p class="mq-lead">${text(test.purpose)}</p>
+      <p>${text(test.limitations)}</p>
       <ul class="mq-logic-facts"><li>${test.questions.length} 题</li><li>不限时</li><li>免登录</li><li>仅当前会话</li></ul>
     </header>
     <div class="mq-logic-intro-grid">
@@ -105,7 +106,8 @@ export function renderLogicReport(test, result, container, { stageBar }) {
     <header class="mq-logic-result-head">
       <div><p class="mq-category">${text(test.name)} · 本次结果</p>
       <h2 id="test-modal-title" data-quiz-heading tabindex="-1">本次挑战报告</h2>
-      <p class="mq-lead">正确率是本套答对的比例，四舍五入为整数。可以逐题查看选择和解法。</p></div>
+      <p class="mq-lead">正确率是本套答对的比例，四舍五入为整数。可以逐题查看选择和解法。</p>
+      <p>${text(test.limitations)}</p></div>
       <dl class="mq-logic-raw"><div><dt>答对题数</dt><dd><strong data-logic-correct-count>${result.correctCount}</strong> / <span data-logic-total>${result.total}</span> 题</dd></div>
       <div><dt>本套正确率</dt><dd><strong data-logic-accuracy>${result.accuracyPercent}%</strong></dd></div></dl>
     </header>

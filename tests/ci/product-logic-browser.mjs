@@ -36,6 +36,14 @@ const modal = page => page.locator('#modal-content');
 const action = (page, name) => modal(page).locator(`[data-action="${name}"]`).first();
 const option = (page, id) => modal(page).locator(`[data-option-id="${id}"]`);
 const reportScore = page => modal(page).locator('[data-logic-correct-count]');
+const limits = '完成时间因人而异。结果仅描述这 16 道练习题的作答表现，不用于 IQ、常模排名、诊断或选拔。';
+
+async function assertUseBoundary(page, section) {
+  const limit = modal(page).locator(section).getByText(limits, { exact: true });
+  assert.equal(await limit.count(), 1, `${section} contains the reviewed research-use boundary`);
+  assert.equal(await limit.isVisible(), true, `${section} makes the boundary readable without opening a disclosure`);
+}
+
 const questionHeading = page => modal(page).locator('[data-quiz-heading]');
 
 function passed(check, details) {
@@ -139,6 +147,7 @@ async function readReport(page, chosen, name) {
   await number(reportScore(page), count);
   await number(modal(page).locator('[data-logic-total]'), questions.length);
   await number(modal(page).locator('[data-logic-accuracy]'), accuracy);
+  await assertUseBoundary(page, '.mq-logic-result-head');
   const categories = {};
   questions.forEach(({ category }, index) => {
     categories[category] ??= [0, 0];
@@ -227,6 +236,7 @@ async function journey(browser, site, testCase) {
     assert.equal((await page.goto(site.origin + route))?.status(), 200);
     await action(page, 'start-test').waitFor();
     assert.match(await modal(page).innerText(), /不计时|不限时/);
+    await assertUseBoundary(page, '.mq-logic-intro');
     await inspectPrivacy(page);
     await checkWidth(page);
     await capture(page, `${name}-intro`);
