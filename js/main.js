@@ -248,6 +248,7 @@ function closeModal(force = false, returnToCatalog = true) {
   }
 
   const clearingResearch = isResearchTest(currentTestData);
+  const returnsFromCandidateDetail = product && returnToCatalog && location.pathname.startsWith(candidateIntroPath);
   quizModal.close(() => {
     cancelAttempt();
     currentTestData = null;
@@ -257,7 +258,12 @@ function closeModal(force = false, returnToCatalog = true) {
       modalContent.removeAttribute(product.research.attribute);
     }
     resetCombo();
-  });
+  }, returnsFromCandidateDetail ? () => {
+    const heading = document.querySelector('#tests-section h2');
+    if (!heading) return;
+    heading.tabIndex = -1;
+    heading.focus();
+  } : undefined);
   if (product && returnToCatalog && product.routes.replaceWithCatalog() && clearingResearch) refreshHistory();
 }
 

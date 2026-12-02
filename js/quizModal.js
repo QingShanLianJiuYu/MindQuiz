@@ -38,7 +38,7 @@ export function createQuizModal(panel, content) {
     });
   }
 
-  function close(prepare) {
+  function close(prepare, focusFallback) {
     const view = ++revision;
     prepare?.();
     panel.classList.remove('modal-active', 'modal-enter');
@@ -54,6 +54,7 @@ export function createQuizModal(panel, content) {
       const trigger = returnFocus?.isConnected
         ? returnFocus : panel.ownerDocument.getElementById(returnFocus?.id || '');
       trigger?.focus({ preventScroll: true });
+      if (panel.ownerDocument.activeElement === panel.ownerDocument.body) focusFallback?.();
       returnFocus = null;
     }, 350);
   }

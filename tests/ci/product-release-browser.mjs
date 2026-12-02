@@ -251,10 +251,74 @@ async function checkNavigation(page, site) {
   await page.goto(site.origin + detailPath(test) + '/');
   await controls(page, 'start-test').waitFor();
   assert.match(await heading(page).innerText(), /沟通风格/);
+  const close = controls(page, 'close-modal').first();
+  for (let tabs = 0; tabs < 6 && !await close.evaluate(node => node === document.activeElement); tabs++) {
+    await page.keyboard.press('Tab');
+  }
+  await assertFocused(close);
+  await page.keyboard.press('Enter');
+  await page.locator('#test-modal').waitFor({ state: 'hidden' });
+  const directoryHeading = page.locator('#tests-section h2');
+  await assertFocused(directoryHeading);
+  assert.ok(await directoryHeading.evaluate(node => node.getBoundingClientRect().bottom <= innerHeight));
+  await capture(page, 'release-direct-detail-return-focus-320');
   const missing = await page.goto(site.origin + missingDetail);
   assert.equal(missing.status(), 404);
   assert.equal(await cards(page).count(), 0);
-  return { canonicalPath: detailPath(test), nativeHistory: ['back', 'forward', 'refresh'], trailingSlashDirect: true, unknownStatus: 404 };
+  return { canonicalPath: detailPath(test), nativeHistory: ['back', 'forward', 'refresh'],
+    trailingSlashDirect: true, directCloseFocus: 'catalog heading', unknownStatus: 404 };
+}
+
+async function checkInitialAnchors(page, site) {
+  const sections = ['history-section', 'candidate-privacy'];
+  for (const id of sections) {
+    const section = page.locator(`#${id} h2`);
+    const destination = site.url + '#' + id;
+    await page.goto('about:blank');
+    await page.goto(destination);
+    await section.waitFor();
+    await page.waitForFunction(sectionId => {
+      const rect = document.querySelector(`#${sectionId} h2`)?.getBoundingClientRect();
+      return rect && rect.top >= 0 && rect.bottom <= innerHeight;
+    }, id);
+    await capture(page, `release-initial-${id}-320`);
+    await page.reload();
+    await page.waitForFunction(sectionId => {
+      const rect = document.querySelector(`#${sectionId} h2`)?.getBoundingClientRect();
+      return rect && rect.top >= 0 && rect.bottom <= innerHeight;
+    }, id);
+  }
+  return { sections, directLinksReachHeading: true, reloadRestoresHeading: true };
+}
+
+async function checkUnfinishedNavigation(page, site) {
+  const id = 'communication-style';
+  const draftKey = 'mindquiz.p02-r01.draft.' + id;
+  for (const retain of [false, true]) {
+    await page.goto(site.url);
+    await page.locator(`.mq-test[data-test-id="${id}"]`).tap();
+    await controls(page, 'start-test').tap();
+    if (retain) await controls(page, 'candidate-draft').check();
+    await modal(page).locator('[data-option-id="C-01-A"]').tap();
+    await controls(page, 'next-question').tap();
+    await page.goBack();
+    await page.locator('#test-modal').waitFor({ state: 'hidden' });
+    const stored = await page.evaluate(key => localStorage.getItem(key), draftKey);
+    assert.equal(Boolean(stored), retain);
+    assert.equal(await page.locator('#history-container [data-action="candidate-history"]').count(), 0);
+    await page.goForward();
+    if (retain) {
+      await controls(page, 'resume-test').tap();
+      assert.equal(await modal(page).locator('[data-quiz-current]').innerText(), '2');
+      assert.equal(await modal(page).locator('[data-quiz-answered]').innerText(), '1');
+      await controls(page, 'candidate-draft').uncheck();
+    } else {
+      await controls(page, 'start-test').waitFor();
+      assert.equal(await controls(page, 'resume-test').count(), 0);
+    }
+  }
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), []);
+  return { uncheckedDraftDiscarded: true, optedInDraftRestored: true, incompleteAttemptCreatedNoHistory: true };
 }
 
 async function checkMalformedDraft(page, site) {
@@ -301,6 +365,10 @@ try {
     page => checkInitialFailure(page, site, criticalStylesheet, 'keyboard')));
   record('standalone native navigation and strict missing route', await withNarrowPage(browser, site,
     page => checkNavigation(page, site), { expectedMissing: [missingDetail] }));
+  record('standalone initial links reach rendered sections', await withNarrowPage(browser, site,
+    page => checkInitialAnchors(page, site)));
+  record('standalone Back preserves the existing draft choice', await withNarrowPage(browser, site,
+    page => checkUnfinishedNavigation(page, site)));
   record('standalone malformed and obsolete drafts', await withNarrowPage(browser, site,
     page => checkMalformedDraft(page, site)));
   await runStandaloneCandidateJourneys(browser, site);

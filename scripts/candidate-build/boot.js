@@ -26,6 +26,12 @@ function normalizeStaticPath() {
   }
 }
 
+function findInitialSection() {
+  if (location.pathname !== '/' && location.pathname !== '/candidate/') return null;
+  const id = location.hash.slice(1);
+  return ['tests-section', 'history-section', 'candidate-privacy'].includes(id) ? document.getElementById(id) : null;
+}
+
 try {
   if (!document.querySelector('link[data-candidate-shell]')?.sheet) throw new Error('Candidate shell styles unavailable.');
   await Promise.all([...document.querySelectorAll('link[data-candidate-style]')].map(activateStyle));
@@ -34,13 +40,15 @@ try {
   mountCandidate();
   const restoreFocus = boot.contains(document.activeElement);
   boot.remove();
+  const initialSection = findInitialSection();
   if (restoreFocus && document.getElementById('test-modal').classList.contains('hidden')) {
-    const heading = document.querySelector('.mq-hero h1');
+    const heading = initialSection?.querySelector('h2') ?? document.querySelector('.mq-hero h1');
     if (heading) {
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
     }
   }
+  if (!scrollY) initialSection?.scrollIntoView();
 } catch {
   const heading = document.getElementById('mq-boot-heading');
   heading.textContent = '候选体验未能加载';
