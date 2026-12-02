@@ -75,6 +75,11 @@ function renderBoot(base) {
   const scrollMarker = '  if (!scrollY) initialSection?.scrollIntoView();';
   let code = replaceOnce(base, bootMarker, bootMarker + `
 const internalPractice = document.documentElement.dataset.internalPractice;
+function returnFromPractice(id, replace) {
+  const destination = '/candidate/#mq-practice-' + id;
+  if (replace) location.replace(destination);
+  else location.assign(destination);
+}
 function selectedPractice() {
   const path = location.pathname.replace(/\\/index\\.html$/, '/').replace(/\\/$/, '');
   if (internalPractice === 'logic' && path === '/candidate/research/logic-challenge') return 'logic';
@@ -98,17 +103,24 @@ function selectedPractice() {
     }, { once: true });
   }
   document.getElementById('test-cards-grid').append(links.content);
-  links.remove();`);
+  links.remove();`).replace(scrollMarker, scrollMarker + `
+  if (location.pathname === '/candidate/' || location.pathname === '/') {
+    const returnLink = document.getElementById(location.hash.slice(1));
+    if (returnLink?.matches('a[data-internal-practice]')) {
+      returnLink.focus({ preventScroll: true });
+      returnLink.scrollIntoView({ block: 'nearest' });
+    }
+  }`);
   code = code.slice(0, start) + `  const practice = selectedPractice();
   if (practice === 'logic') {
     const { mountInternalLogic } = await import('./internal-logic-entry.js');
-    mountInternalLogic();
+    mountInternalLogic({ returnToCatalog: () => returnFromPractice('logic-challenge', true) });
   } else if (practice === 'memory') {
     const [{ mountMemoryPractice }, { stageBar }] = await Promise.all([
       import('./productMemoryController.js'),
       import('./productView.js'),
     ]);
-    mountMemoryPractice({ stageBar });
+    mountMemoryPractice({ stageBar, returnToCatalog: () => returnFromPractice('sequence-memory', false) });
   } else {
 ${normalBoot.split('\n').map(line => '  ' + line).join('\n')}
   }` + code.slice(end);

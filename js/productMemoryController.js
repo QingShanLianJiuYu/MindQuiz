@@ -10,7 +10,7 @@ const controls = new Map([
   ['clear', 'clear'], ['submit', 'submit'], ['next', 'next'],
 ]);
 
-export function mountMemoryPractice({ stageBar }) {
+export function mountMemoryPractice({ stageBar, returnToCatalog = () => location.assign(catalog) }) {
   const root = document.createElement('main');
   root.setAttribute('data-memory-research', '');
   const exit = document.createElement('dialog');
@@ -82,7 +82,7 @@ export function mountMemoryPractice({ stageBar }) {
 
   function leave() {
     clearPage();
-    location.assign(catalog);
+    returnToCatalog();
   }
 
   function askToLeave(trigger) {

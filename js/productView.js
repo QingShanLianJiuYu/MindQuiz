@@ -333,7 +333,7 @@ function historyResultName(record) {
 
 export function renderCandidateHistoryRecord(record, container) {
   useTopic(container, record.testId);
-  container.innerHTML = `${stageBar()}
+  container.innerHTML = `${stageBar('close-modal', '返回本机历史')}
   <div class="mq-shell mq-stage">
     <article class="mq-aside mq-history-reader"><p class="mq-category">本机结果摘要</p>
       <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${text(historyResultName(record))}</h2>

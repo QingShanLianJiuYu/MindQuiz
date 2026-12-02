@@ -79,6 +79,15 @@ async function noOverflow(page,width) {
 }
 function clicker(view) { return control=>view.hasTouch?control.tap():control.click(); }
 
+async function returnedToPracticeCard(page, id) {
+  const anchor = `mq-practice-${id}`;
+  await page.waitForURL(site.origin + '/candidate/#' + anchor);
+  await focus(page, '#' + anchor);
+  const bounds = await page.locator('#' + anchor).boundingBox();
+  assert.ok(bounds && bounds.y >= -1 && bounds.y + bounds.height <= page.viewportSize().height + 1,
+    'the originating practice card is fully visible');
+}
+
 async function openReportReview(page, click, mode, selector) {
   const button = page.locator(`[data-${mode}-review-start]`);
   if (!await button.count()) return false;
@@ -152,7 +161,7 @@ async function logic(page,click,view, network) {
   await action(page,'start-test').waitFor();
   assert.equal(await page.locator('[data-logic-correct-count]').count(),0);
   await click(action(page,'close-modal'));
-  await page.waitForURL(site.origin+'/candidate/');
+  await returnedToPracticeCard(page, 'logic-challenge');
   return {picked:picked.length,correct:4,reviewFocused,reloadedIntro:true,returned:true};
 }
 
@@ -185,7 +194,7 @@ async function memory(page,click,view,network) {
   await picture(page,view,'memory-report');
   const reviewFocused = await openReportReview(page, click, 'memory', '[data-memory-review]');
   await click(action(page,'memory-exit'));
-  await page.waitForURL(site.origin+'/candidate/');
+  await returnedToPracticeCard(page, 'sequence-memory');
   await page.goBack().catch(()=>null);
   await state(page,'memory','intro');
   assert.equal(await page.locator('[data-memory-exact-rounds]').count(),0);

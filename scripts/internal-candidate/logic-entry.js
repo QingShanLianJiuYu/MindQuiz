@@ -7,7 +7,7 @@ import { createQuizAttemptLifecycle } from './quizAttemptLifecycle.js';
 import { createQuizModal } from './quizModal.js';
 import { TestEngine } from './tests.js';
 
-export function mountInternalLogic() {
+export function mountInternalLogic({ returnToCatalog = () => location.replace('/candidate/') } = {}) {
   const panel = document.getElementById('test-modal');
   const content = document.getElementById('modal-content');
   const modal = createQuizModal(panel, content);
@@ -50,7 +50,7 @@ export function mountInternalLogic() {
   }
   function leave() {
     clear();
-    location.replace('/candidate/');
+    returnToCatalog();
   }
   function close() {
     if (attempt.current?.phase !== 'answering') return leave();

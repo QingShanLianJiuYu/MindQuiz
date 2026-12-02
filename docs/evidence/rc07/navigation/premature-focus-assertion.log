@@ -1,0 +1,22 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(await entries.first().evaluate(node => node === document.activeElement))
+
+    at verifyHistory (file:///workspace/MindQuiz/tests/ci/product-browser.mjs:727:10)
+    at async exercisePath (file:///workspace/MindQuiz/tests/ci/product-browser.mjs:803:3)
+    at async observePage (file:///workspace/MindQuiz/tests/ci/product-browser.mjs:357:20)
+    at async runStandaloneCandidateJourneys (file:///workspace/MindQuiz/tests/ci/product-browser.mjs:1278:22)
+    at async file:///workspace/MindQuiz/tests/ci/product-release-browser.mjs:477:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

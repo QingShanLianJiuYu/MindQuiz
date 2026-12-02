@@ -723,7 +723,9 @@ async function verifyHistory(page, site, filename, id, expected) {
   await history.waitFor();
   assert.match(await history.innerText(), /测试名称、最高分结果、完成时间和版本/);
   assert.equal(await history.locator('[data-action="candidate-share"]').count(), 0);
-  await action(page, 'close-modal').first().click();
+  await modal(page).getByRole('button', { name: '返回本机历史', exact: true }).click();
+  await history.waitFor({ state: 'hidden' });
+  assert.ok(await entries.first().evaluate(node => node === document.activeElement));
   await page.locator('#history-container [data-action="candidate-clear-history"]').click();
   const confirm = page.getByRole('button', { name: /确认清除/ });
   if (await confirm.isVisible()) await confirm.click();
