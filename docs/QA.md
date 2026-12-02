@@ -654,3 +654,5 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 精确远端干净检出完成 18 个本机进程，均退出 0。包含五项浏览器 32 条，七项 Chromium 与 Linux WebKit 各七条，扩展各五条，关系桌面键盘和 320px 触控各引擎两条，内容及计分 200 项，发行合同 24 项。三个实际 CLI 以允许路径 200、排除路径 404 和正常关闭通过。额外用真实浏览器扣留一幅练习图并返回 503，320px Chromium 和 Linux WebKit 仍可找到入口并到达介绍。 [命令与退出](evidence/v29/final/processes.json) · [制品版本和范围](evidence/v29/final/profiles.json) · [503 封面回退](evidence/v29/final/cover-fallback.jsonl) · [实际下载](evidence/v29/final/relationship-invitation.png)
 
 本机同提交补跑真实 Nginx 默认和合成 HTTPS，三个相关进程均退出 0。托管第一轮有五个作业成功。独立制品已生成与本机相同的来源收据，但系统软件包仍在下载时到达 15 分钟上限。托管监控退出 1，已只复跑该作业，功能源保持 `1d4fb34`。 [Nginx 命令及退出](evidence/v29/final/nginx-processes.json) · [首轮托管](evidence/v29/final/hosted-attempt1.json) · [取消前依赖日志](evidence/v29/final/hosted-attempt1-dependencies.log) · [托管来源收据](evidence/v29/final/provenance-hosted.json)
+
+同一提交的定向复跑在 37 秒装完固定浏览器及依赖。独立作业完成五项、七项及九项范围的实际浏览器和部署回归。其余五项沿用第一次运行的同源成功记录。最终六项均成功，监控退出 0。两次托管的五项清单摘要和本机一致。 [复跑作业](evidence/v29/final/hosted-artifact-retry.json) · [最终托管结果](evidence/v29/final/hosted-final.json) · [命令与退出](evidence/v29/final/hosted-processes.json)

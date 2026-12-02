@@ -2785,7 +2785,7 @@
         "MQD-087",
         "MQD-088"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "精确五项、七项和扩展范围的回归",
         "保留真机、读屏、真人与发行签收分界"
@@ -2800,12 +2800,15 @@
         "docs/RC10-EXTERNAL-ACCEPTANCE.md",
         "docs/evidence/v29/final/processes.json",
         "docs/evidence/v29/final/profiles.json",
-        "docs/evidence/v29/final/hosted-attempt1.json"
+        "docs/evidence/v29/final/hosted-attempt1.json",
+        "docs/evidence/v29/final/hosted-final.json",
+        "docs/evidence/v29/final/hosted-processes.json",
+        "docs/evidence/v29/final/provenance-hosted-retry.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "本机精确复验退出 0；首轮托管五项成功，独立作业在系统依赖下载时取消。已重跑该作业。"
+      "next": "精确本机和同提交六项托管通过。真实设备、辅助技术、参与者和正式签收各自推进。"
     }
   ]
 }

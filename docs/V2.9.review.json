@@ -173,7 +173,7 @@
       "task": "MQD-089",
       "stage": "RC10",
       "title": "综合精确验收与发布准备",
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "tested_commit": "1d4fb3497f2acd126cdf3b097e21d2feeb862b6b",
       "files": [
         ".github/workflows/quality.yml",
@@ -184,9 +184,12 @@
         "RC10-EXTERNAL-ACCEPTANCE.md",
         "evidence/v29/final/processes.json",
         "evidence/v29/final/profiles.json",
-        "evidence/v29/final/hosted-attempt1.json"
+        "evidence/v29/final/hosted-attempt1.json",
+        "evidence/v29/final/hosted-final.json",
+        "evidence/v29/final/hosted-processes.json",
+        "evidence/v29/final/provenance-hosted-retry.json"
       ],
-      "next": "本机精确复验退出 0；首轮托管五项成功，独立作业在系统依赖下载时取消。已重跑该作业。"
+      "next": "精确本机和同提交六项托管通过。真实设备、辅助技术、参与者和正式签收各自推进。"
     }
   ],
   "decisions": [
@@ -214,7 +217,7 @@
   ],
   "quality": {
     "hosted_run": 46894727443,
-    "status": "retrying_artifact_job",
+    "status": "success",
     "source_receipt": "evidence/rc10/independent/http-boundaries.json",
     "local_exit": 0,
     "local_processes": 18,
@@ -232,8 +235,13 @@
     "first_attempt_passed_jobs": 5,
     "first_attempt_evidence": "evidence/v29/final/hosted-attempt1.json",
     "apt_excerpt": "evidence/v29/final/hosted-attempt1-dependencies.log",
-    "hosted_source_receipt": "evidence/v29/final/provenance-hosted.json",
-    "local_nginx": "evidence/v29/final/nginx-processes.json"
+    "hosted_source_receipt": "evidence/v29/final/provenance-hosted-retry.json",
+    "local_nginx": "evidence/v29/final/nginx-processes.json",
+    "hosted_final_effective_passed_jobs": 6,
+    "hosted_monitor_exit": 0,
+    "exact_attempts": 2,
+    "hosted_final_evidence": "evidence/v29/final/hosted-final.json",
+    "monitor_evidence": "evidence/v29/final/hosted-processes.json"
   },
   "release": {
     "approved": false,

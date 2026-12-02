@@ -1,0 +1,32 @@
+{
+  "source_commit": "1d4fb3497f2acd126cdf3b097e21d2feeb862b6b",
+  "run_id": 46894727443,
+  "rerun_jobs": [
+    "Standalone candidate build and browser"
+  ],
+  "preserved_attempt1_successes": 5,
+  "effective_passed_jobs": 6,
+  "commands": {
+    "initial_watch": {
+      "command": "gh run watch 46894727443 --repo QingShanLianJiuYu/MindQuiz --interval 25 --exit-status",
+      "exit": 1,
+      "started_utc": "2026-12-02T13:44:52Z",
+      "finished_utc": "2026-12-02T14:00:04Z",
+      "stdout_sha256": "3e8314b5fef82615f53c979ba0000dfd7a91ee1d3769b00a8e16652e52fe5e7a"
+    },
+    "targeted_rerun": {
+      "command": "gh run rerun --repo QingShanLianJiuYu/MindQuiz --job 143507942438",
+      "exit": 0,
+      "started_utc": "2026-12-02T14:00:37Z",
+      "finished_utc": "2026-12-02T14:00:39Z",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "final_watch": {
+      "command": "gh run watch 46894727443 --repo QingShanLianJiuYu/MindQuiz --interval 25 --exit-status",
+      "exit": 0,
+      "started_utc": "2026-12-02T14:01:14Z",
+      "finished_utc": "2026-12-02T14:04:00Z",
+      "stdout_sha256": "a6a50c9dca15fbd05881c6d7e3bc60606d8f9d31fa115cd11ec322651e9abfa9"
+    }
+  }
+}
