@@ -1,0 +1,92 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "V2.8-2026-12-02",
+  "project": "MindQuiz",
+  "title": "邀请地址、候选制品、静态部署和精品内容",
+  "reviewed_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "source": {
+    "repository": "QingShanLianJiuYu/MindQuiz",
+    "candidate_branch": "codex/mindquiz-development",
+    "baseline": "bfd75ffe9ea3a7a33f6268c51607c1f4ba8b47a2",
+    "start_checkout_clean": true,
+    "tested_product": "44306456cd5f063fb28fd729fff316eeef5bbd1d",
+    "manifest_sha256": "e9111d8de71be5626fdbea2d86ccbbb5f4a45427a590ed21cdc296b1dd247745",
+    "archive_sha256": "7e91c65c215b3250c2ef2a2acef55408c00dadfa5d42b0e9873643d8ebcf924d",
+    "evidence": ["evidence/v28/final/processes.json", "evidence/v28/final/provenance-local.json", "evidence/v28/final/provenance-hosted.json"]
+  },
+  "findings": [
+    {
+      "id": "MQ-055",
+      "task": "MQD-074",
+      "status": "verified",
+      "tested_commit": "8d665acfbf3c23c3f0e585a1b0095d0662fe78f5",
+      "decision": "显式构建 HTTPS 地址并核对当前源。隐式使用浏览器来源会复制环回或内部地址。图片功能独立保留。",
+      "evidence": ["evidence/rc03/share/baseline-loopback.json", "evidence/rc03/share/processes.json", "evidence/rc03/hosted/46872806262.json"]
+    },
+    {
+      "id": "MQ-056",
+      "task": "MQD-075",
+      "status": "verified",
+      "tested_commit": "d8b31843dfd9fa8ef89c2afc96bc049f71fc20ca",
+      "decision": "复用独立构建器，从指定 Git 对象重新构建并逐字节比对。仅检查制品内哈希无法识别自洽的错误来源。",
+      "evidence": ["evidence/rc03/provenance/tests.tap", "evidence/rc03/provenance/d8b3184-hosted.json", "evidence/v28/final/processes.json"]
+    },
+    {
+      "id": "MQ-057",
+      "task": "MQD-076",
+      "status": "verified_isolated",
+      "tested_commit": "782a0ec240a00601922f4f5f103c3a7f7eeb22ea",
+      "decision": "用真实 Nginx 验证允许路径、CSP、直接访问和资源恢复。发行文件名当前固定，关闭缓存和条件响应以可靠切换版本。",
+      "evidence": ["evidence/rc03/nginx/processes.json", "evidence/rc03/nginx/configured.jsonl", "evidence/rc03/hosted/46873690745.json"]
+    },
+    {
+      "id": "MQ-058",
+      "task": "MQD-077",
+      "status": "verified_internal",
+      "tested_commit": "9b30eefb5afa4d9eddda0d854087664eb502e4ef",
+      "decision": "使用独立七项合同，复用原逻辑题、记忆控制器、答案和报告。两个练习解释本次结果与同材料重试。",
+      "evidence": ["evidence/rc04/practice/comparison.json", "evidence/rc04/seven/processes.json", "evidence/rc03/hosted/46874802965.json"]
+    },
+    {
+      "id": "MQ-059/MQ-060",
+      "task": "MQD-078",
+      "status": "verified_isolated",
+      "tested_commit": "431e25b93f80fb71cb201cff3f5cbf44eb024642",
+      "decision": "保持旧题、旧结果和权益。两个独立原创练习聚焦可撤回的具体动作与本次可解释的对错。人生电影及决策两组复用既有同文观察控制。",
+      "evidence": ["evidence/rc05/legacy-bank/audit.json", "evidence/rc05/practice/browser.jsonl", "evidence/rc05/practice/profiles-boundary.jsonl"]
+    },
+    {
+      "id": "MQ-061",
+      "task": "MQD-079",
+      "status": "verified",
+      "tested_commit": "ceffbde434048b3d212fe3919ec4b8b1c5a9591e",
+      "decision": "路由跟随后退及前进前清除旧退出确认。保持显式保存的草稿及原卡焦点。用目录真实任务验证搜索的当前必要性。",
+      "evidence": ["evidence/rc06/base-chromium.json", "evidence/rc06/exact-ceffbde.json", "evidence/rc06/seven-discovery.json"]
+    },
+    {
+      "id": "MQ-062",
+      "task": "MQD-078",
+      "status": "verified_local_and_hosted_step",
+      "tested_commit": "1b9c86afe18f9337fdc428729ac66a165cd8a4b0",
+      "decision": "分别验证浏览器标签站标和应用请求。保留完整的源、请求、写入与资源白名单断言。",
+      "evidence": ["evidence/v28/final/ceffbde-hosted-research-failure.log", "evidence/v28/final/1b9c86a-hosted-practice.log"]
+    },
+    {
+      "id": "MQ-063",
+      "task": "MQD-080",
+      "status": "verified",
+      "tested_commit": "44306456cd5f063fb28fd729fff316eeef5bbd1d",
+      "decision": "为目录开场的现有区段关联主标题。保留视觉布局、原生跳转和两种制品范围。完整读屏验收另行执行。",
+      "evidence": ["evidence/rc06/landmark/baseline.log", "evidence/rc06/landmark/paired-visual.json", "evidence/rc06/landmark/candidate-axe.json", "evidence/v28/final/five-browser.jsonl"]
+    }
+  ],
+  "release": {
+    "approved": false,
+    "review_console": "仓库留档，尚无 MindQuiz 控制台项目映射",
+    "unresolved": ["MQ-001", "MQ-002", "MQ-003", "MQ-004", "MQ-005"],
+    "external_acceptance": ["MQD-017 实体手机、真实 Safari 和完整辅助技术", "真实参与者的受控观察", "正式域名、证书和部署审批"],
+    "next": "恢复时按队列检查外部条件。原写作及决策题的对照在获准观察后，依据用户任务完成情况取舍。"
+  }
+}

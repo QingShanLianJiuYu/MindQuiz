@@ -1,0 +1,8 @@
+2026-12-02T12:02:19.2156950Z ##[group]Run node tests/ci/product-content-practice-browser.mjs
+2026-12-02T12:02:19.6423087Z {"scenario":"profile allowlists and loopback boundary","result":"pass"}
+2026-12-02T12:02:20.5469746Z {"scenario":"desktop study practice","result":"pass","checks":["mixed 1/2","all correct 2/2"],"keyboard":true,"browser":"141.0.7390.37","browserFaviconRequests":0}
+2026-12-02T12:02:20.9428984Z {"scenario":"desktop daily reset","result":"pass","compared":["pause-return","ask-with-consent"],"keyboard":true,"browser":"141.0.7390.37","browserFaviconRequests":0}
+2026-12-02T12:02:22.0649524Z {"scenario":"phone study practice","result":"pass","checks":["mixed 1/2","all correct 2/2"],"keyboard":false,"browser":"141.0.7390.37","browserFaviconRequests":0}
+2026-12-02T12:02:22.6242634Z {"scenario":"phone daily reset","result":"pass","compared":["pause-return","ask-with-consent"],"keyboard":false,"browser":"141.0.7390.37","browserFaviconRequests":0}
+2026-12-02T12:02:23.7097335Z {"scenario":"short study practice","result":"pass","checks":["mixed 1/2","all correct 2/2"],"keyboard":false,"browser":"141.0.7390.37","browserFaviconRequests":0}
+2026-12-02T12:02:24.2923998Z {"scenario":"short daily reset","result":"pass","compared":["pause-return","ask-with-consent"],"keyboard":false,"browser":"141.0.7390.37","browserFaviconRequests":0}

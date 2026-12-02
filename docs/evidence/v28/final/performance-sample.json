@@ -1,0 +1,167 @@
+{
+  "commit": "44306456cd5f063fb28fd729fff316eeef5bbd1d",
+  "browser": "156.0.8078.79",
+  "fixture": {
+    "width": 320,
+    "height": 600,
+    "cpuRate": 4,
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750,
+    "coldCache": true,
+    "origin": "loopback",
+    "realDevice": false
+  },
+  "results": [
+    {
+      "view": "catalog",
+      "sample": 1,
+      "readyMs": 2201,
+      "requests": 27,
+      "firstPaintMs": 444,
+      "byKind": {
+        "css": {
+          "count": 3,
+          "encodedBytes": 26150
+        },
+        "js": {
+          "count": 17,
+          "encodedBytes": 138473
+        },
+        "svg": {
+          "count": 1,
+          "encodedBytes": 499
+        },
+        "webp": {
+          "count": 5,
+          "encodedBytes": 373508
+        }
+      }
+    },
+    {
+      "view": "catalog",
+      "sample": 2,
+      "readyMs": 2162,
+      "requests": 27,
+      "firstPaintMs": 432,
+      "byKind": {
+        "css": {
+          "count": 3,
+          "encodedBytes": 26150
+        },
+        "js": {
+          "count": 17,
+          "encodedBytes": 138473
+        },
+        "svg": {
+          "count": 1,
+          "encodedBytes": 499
+        },
+        "webp": {
+          "count": 5,
+          "encodedBytes": 373508
+        }
+      }
+    },
+    {
+      "view": "catalog",
+      "sample": 3,
+      "readyMs": 2140,
+      "requests": 27,
+      "firstPaintMs": 416,
+      "byKind": {
+        "css": {
+          "count": 3,
+          "encodedBytes": 26150
+        },
+        "js": {
+          "count": 17,
+          "encodedBytes": 138473
+        },
+        "svg": {
+          "count": 1,
+          "encodedBytes": 499
+        },
+        "webp": {
+          "count": 5,
+          "encodedBytes": 373508
+        }
+      }
+    },
+    {
+      "view": "detail",
+      "sample": 1,
+      "readyMs": 2127,
+      "requests": 27,
+      "firstPaintMs": 424,
+      "byKind": {
+        "css": {
+          "count": 3,
+          "encodedBytes": 26150
+        },
+        "js": {
+          "count": 17,
+          "encodedBytes": 138473
+        },
+        "svg": {
+          "count": 1,
+          "encodedBytes": 499
+        },
+        "webp": {
+          "count": 5,
+          "encodedBytes": 373508
+        }
+      }
+    },
+    {
+      "view": "detail",
+      "sample": 2,
+      "readyMs": 2192,
+      "requests": 27,
+      "firstPaintMs": 424,
+      "byKind": {
+        "css": {
+          "count": 3,
+          "encodedBytes": 26150
+        },
+        "js": {
+          "count": 17,
+          "encodedBytes": 138473
+        },
+        "svg": {
+          "count": 1,
+          "encodedBytes": 499
+        },
+        "webp": {
+          "count": 5,
+          "encodedBytes": 373508
+        }
+      }
+    },
+    {
+      "view": "detail",
+      "sample": 3,
+      "readyMs": 2196,
+      "requests": 27,
+      "firstPaintMs": 436,
+      "byKind": {
+        "css": {
+          "count": 3,
+          "encodedBytes": 26150
+        },
+        "js": {
+          "count": 17,
+          "encodedBytes": 138473
+        },
+        "svg": {
+          "count": 1,
+          "encodedBytes": 499
+        },
+        "webp": {
+          "count": 5,
+          "encodedBytes": 373508
+        }
+      }
+    }
+  ]
+}

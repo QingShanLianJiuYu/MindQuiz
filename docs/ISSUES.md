@@ -216,9 +216,11 @@ RC01 在独立 HTTP、实际请求、主动保存、合成账号及静态服务�
 | --- | --- | --- |
 | MQ-059 | P1，隔离候选 | 压力旧项存在把休整与回避合写以及在报告推断未问行为的问题。先用虚构小事提供可撤回的动作比较。旧报告权利和专业层面继续归 MQ-003、MQ-028。 [RC05 内容范围](RC05.md) |
 | MQ-060 | P2，隔离候选 | 学习风格七题重复同一权重位置，四种固定位置组合可直接产出四种旧类型。独立新练习核对短文中两个可验证事实，给出本次题目级理由。 [全量旧库复核](evidence/rc05/legacy-bank/audit.json) |
+| MQ-062 | P2，验收脚本已修订 | 托管无头浏览器可略过浏览器标签站标请求，旧测试等待该响应后超时。改为单独验证站标的 HTML 引用、HTTP 与 MIME，同时逐项检查实际应用请求、方法和存储。 [托管原始失败](evidence/v28/final/ceffbde-hosted-research-failure.log) |
 
 ## RC06 实际发现与路由清理
 
 | ID | 状态 | 实测与改动 |
 | --- | --- | --- |
-| MQ-061 | P1，修复待精确合并回归 | 原生后退使目录恢复，但旧退出确认留在页面并阻断点击，前进到新详情也残留。候选路由跟随前移除旧答题确认，保留原卡焦点和显式草稿。 [移动前后](evidence/rc06/base-chromium-04-after-back.png) · [修复后](evidence/rc06/fixed-chromium-04-after-back.png) |
+| MQ-061 | P1，候选已验证 | 原生后退使目录恢复，但旧退出确认留在页面并阻断点击，前进到新详情也残留。候选路由跟随前移除旧答题确认，保留原卡焦点和显式草稿。 [移动前后](evidence/rc06/base-chromium-04-after-back.png) · [修复后](evidence/rc06/fixed-chromium-04-after-back.png) · [精确双引擎复验](evidence/rc06/exact-ceffbde.json) |
+| MQ-063 | P2，候选已验证 | 目录开场在主地标之外且没有区域名称。用现有一级标题命名该区域，保留首个 Tab 跳到测试。桌面及 320px 像素一致，真正辅助技术操作继续归 MQD-017。 [基线](evidence/rc06/landmark/baseline.log) · [配对对照](evidence/rc06/landmark/paired-catalog.jsonl) · [320px 截图](evidence/rc06/landmark/catalog-320.png) |

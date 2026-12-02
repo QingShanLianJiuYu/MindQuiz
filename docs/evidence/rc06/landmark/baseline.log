@@ -1,0 +1,20 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: the catalog hero is a landmark named by its primary heading
+
+0 !== 1
+
+    at checkNavigation (file:///workspace/MindQuiz/tests/ci/product-release-browser.mjs:240:10)
+    at async withNarrowPage (file:///workspace/MindQuiz/tests/ci/product-release-browser.mjs:154:21)
+    at async file:///workspace/MindQuiz/tests/ci/product-release-browser.mjs:465:67 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

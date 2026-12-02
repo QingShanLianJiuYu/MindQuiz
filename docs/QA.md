@@ -621,4 +621,12 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 
 ## RC06 真实目录导航与退出确认
 
-桌面和短屏的 Chromium 与 Linux WebKit 在五项及七项候选复核真实返回。答题退出确认开启时，旧版浏览器返回后仍覆盖目录，前进也遮挡新详情。新条件在旧制品实际退出 1。修订使离开路线的确认清除，保留焦点、合法显式退出和原草稿值。七项从原目录依次用键盘打开逻辑和记忆入口，标题获得焦点。 [原始前后](evidence/rc06/base-chromium.json) · [独立 WebKit](evidence/rc06/fixed-webkit.json) · [七项发现](evidence/rc06/seven-discovery.json)
+桌面和短屏的 Chromium 与 Linux WebKit 在五项及七项候选复核真实返回。答题退出确认开启时，旧版浏览器返回后仍覆盖目录，前进也遮挡新详情。新条件在旧制品实际退出 1。修订使离开路线的确认清除，保留焦点、合法显式退出和原草稿值。七项目录可用 Tab 到达两个入口，用键盘打开逻辑，用触控打开记忆，两者的标题均获得焦点。 [原始前后](evidence/rc06/base-chromium.json) · [独立 WebKit](evidence/rc06/fixed-webkit.json) · [精确独立复验](evidence/rc06/exact-ceffbde.json) · [七项发现](evidence/rc06/seven-discovery.json)
+
+`ceffbde` 的精确本机全量通过。该提交托管研究作业在等待非必需站标响应时退出 1。`1b9c86a` 修订后，选定站标仍须通过 HTTP、类型和 HTML 引用检查。两组实际 Chromium 对照中，本机 156 各有一次站标请求，托管 141 各无请求，两者均通过三种视口、两个练习与隔离边界。 [本机旧版本回归](evidence/v28/final/ceffbde-local-processes.json) · [托管原失败](evidence/v28/final/ceffbde-hosted-research-failure.log) · [托管修复通过](evidence/v28/final/1b9c86a-hosted-practice.log)
+
+`4430645` 为目录开场补上已有标题对应的区域名称。实际角色定位回归在旧制品退出 1。新候选在 320×600 与 1440×900 均可定位区域，首个 Tab 仍到「跳到测试」，两组配对截图像素一致。axe 八个取样无自动规则违规，箭头装饰对比项仍由工具标为人工检查。完整辅助技术和真实设备待 MQD-017。 [原断言](evidence/rc06/landmark/baseline.log) · [语义前后](evidence/rc06/landmark/paired-catalog.jsonl) · [画面比对](evidence/rc06/landmark/paired-visual.json) · [axe 样本](evidence/rc06/landmark/candidate-axe.json)
+
+`4430645` 的远端干净克隆中，五项独立浏览器 32 条，七项 Chromium 与 Linux WebKit 各七条，原创练习七条，发行与内部边界单元 24 条，来源验证七条，均退出 0。默认 Nginx、本机合成 TLS 和静态包解包也通过。最新托管制品与本机收据的 SHA、Git 树、依赖和 46 文件摘要一致。 [实际命令及退出](evidence/v28/final/processes.json) · [本机源码收据](evidence/v28/final/provenance-local.json) · [托管源码收据](evidence/v28/final/provenance-hosted.json)
+
+320×600 Chromium 的环回性能抽样使用冷缓存、150ms 延迟、1.6Mbps 下载及 4 倍 CPU 降速。目录和沟通详情各跑三次，首次内容绘制为 416–444ms，目录卡片或开始按钮可见为 2.13–2.20 秒。该候选总请求 27 条，资源响应约 539kB，含 374kB 的五张封面。抽样仅反映该模拟配置，正式网络和手机另验。 [六次原始记录](evidence/v28/final/performance-sample.json)

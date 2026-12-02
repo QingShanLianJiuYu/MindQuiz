@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: independently checks candidate bytes against the caller-approved checkout commit
+    # Subtest: records the clean source commit, actual package lock and all public bytes
+    ok 1 - records the clean source commit, actual package lock and all public bytes
+      ---
+      duration_ms: 5338.698698
+      type: 'test'
+      ...
+    # Subtest: requires a full SHA and refuses a different real commit in the object store
+    ok 2 - requires a full SHA and refuses a different real commit in the object store
+      ---
+      duration_ms: 41.388702
+      type: 'test'
+      ...
+    # Subtest: uses the separately supplied public origin for configured artifacts
+    ok 3 - uses the separately supplied public origin for configured artifacts
+      ---
+      duration_ms: 11040.675737
+      type: 'test'
+      ...
+    # Subtest: rejects missing files and altered assets with unchanged manifests
+    ok 4 - rejects missing files and altered assets with unchanged manifests
+      ---
+      duration_ms: 4642.979022
+      type: 'test'
+      ...
+    # Subtest: records dirty checkouts yet rejects internally valid artifacts from modified source
+    ok 5 - records dirty checkouts yet rejects internally valid artifacts from modified source
+      ---
+      duration_ms: 5189.212396
+      type: 'test'
+      ...
+    # Subtest: compares the manifest bytes even when its parsed contents pass structural verification
+    ok 6 - compares the manifest bytes even when its parsed contents pass structural verification
+      ---
+      duration_ms: 2114.573704
+      type: 'test'
+      ...
+    1..6
+ok 1 - independently checks candidate bytes against the caller-approved checkout commit
+  ---
+  duration_ms: 44171.641912
+  type: 'test'
+  ...
+1..1
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44554.455446

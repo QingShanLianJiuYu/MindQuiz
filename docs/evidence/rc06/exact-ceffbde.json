@@ -1,0 +1,64 @@
+{
+  "commit": "ceffbde434048b3d212fe3919ec4b8b1c5a9591e",
+  "successes": 10,
+  "runs": [
+    {
+      "run": "five-chromium",
+      "browser": "156.0.8078.79",
+      "proofSha256": "1c1d04528d4e05dca7c38cb6b7c528089b704f4e1ae6cdb993bd9cfdf2f7f182",
+      "exit": 0,
+      "stderrBytes": 0,
+      "successes": 2
+    },
+    {
+      "run": "five-webkit",
+      "browser": "26.0",
+      "proofSha256": "1c1d04528d4e05dca7c38cb6b7c528089b704f4e1ae6cdb993bd9cfdf2f7f182",
+      "exit": 0,
+      "stderrBytes": 0,
+      "successes": 2
+    },
+    {
+      "run": "seven-chromium",
+      "browser": "156.0.8078.79",
+      "proofSha256": "e7f0d8251e7ded9d4f4140ddd58eacfd7c9d1cbec869410fa447f3ad30646731",
+      "exit": 0,
+      "stderrBytes": 0,
+      "successes": 2
+    },
+    {
+      "run": "seven-webkit",
+      "browser": "26.0",
+      "proofSha256": "e7f0d8251e7ded9d4f4140ddd58eacfd7c9d1cbec869410fa447f3ad30646731",
+      "exit": 0,
+      "stderrBytes": 0,
+      "successes": 2
+    },
+    {
+      "run": "guarded-chromium",
+      "browser": "156.0.8078.79",
+      "proofSha256": "18f25deecce0d0f8fe4b9dade4c402f04979882938fe6a9972bd99c65911f135",
+      "exit": 0,
+      "stderrBytes": 0,
+      "successes": 2
+    }
+  ],
+  "byteComparison": {
+    "five": {
+      "totalFiles": 46,
+      "equalFiles": 46
+    },
+    "seven": {
+      "totalFiles": 58,
+      "equalFiles": 58
+    },
+    "narrowSourceAndTestFilesEqual": 3
+  },
+  "nativeCheck": [
+    "back-dismisses-prompt-restores-card",
+    "forward-opens-fresh-intro",
+    "save-opt-in-or-out",
+    "confirm-exit",
+    "cancel-exit"
+  ]
+}

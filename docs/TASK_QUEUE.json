@@ -2362,7 +2362,8 @@
       "evidence": [
         "docs/evidence/rc03/nginx/default.jsonl",
         "docs/evidence/rc03/nginx/configured.jsonl",
-        "docs/evidence/rc03/nginx/processes.json"
+        "docs/evidence/rc03/nginx/processes.json",
+        "docs/evidence/rc03/hosted/46873690745.json"
       ],
       "attempts": 1,
       "blocker": null,
@@ -2399,7 +2400,8 @@
       "tested_code": "9b30eefb5afa4d9eddda0d854087664eb502e4ef",
       "evidence": [
         "docs/evidence/rc04/practice/comparison.json",
-        "docs/evidence/rc04/seven/processes.json"
+        "docs/evidence/rc04/seven/processes.json",
+        "docs/evidence/rc03/hosted/46874802965.json"
       ],
       "attempts": 1,
       "blocker": null,
@@ -2436,9 +2438,12 @@
       "evidence": [
         "docs/evidence/rc05/legacy-bank/audit.json",
         "docs/evidence/rc05/practice/browser.jsonl",
-        "docs/evidence/rc05/practice/profiles-boundary.jsonl"
+        "docs/evidence/rc05/practice/profiles-boundary.jsonl",
+        "docs/evidence/v28/final/authored-practice.jsonl",
+        "docs/evidence/v28/final/ceffbde-hosted-research-failure.log",
+        "docs/evidence/v28/final/1b9c86a-hosted-practice.log"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
       "next": "已完成旧库全量复核、压力与学习两个隔离练习。原人生电影与决策同文对照留待真实任务验证。"
@@ -2453,7 +2458,7 @@
         "MQD-077",
         "MQD-078"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "执行实际路径审计",
         "对可复现的问题修复和回归",
@@ -2464,15 +2469,43 @@
         "js/productRoutes.js",
         "tests/ci/product-release-browser.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "ceffbde434048b3d212fe3919ec4b8b1c5a9591e",
       "evidence": [
         "docs/evidence/rc06/base-chromium.json",
-        "docs/evidence/rc06/fixed-webkit.json"
+        "docs/evidence/rc06/fixed-webkit.json",
+        "docs/evidence/rc06/exact-ceffbde.json",
+        "docs/evidence/v28/final/processes.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "实测退出浮层跨原生后退及前进残留。补浏览器回归及最终实际托管验收。"
+      "next": "精确本机和独立双引擎通过。后续测试修订已托管验证研究。目录实际键盘任务可达，未添搜索；新增目录语义改善归 MQD-080。"
+    },
+    {
+      "id": "MQD-080",
+      "stage": "RC06",
+      "title": "为候选目录开场区域提供可定位的语义",
+      "user_value": "辅助技术可使用原有标题定位开场内容，键盘跳转维持原顺序",
+      "priority": "P2",
+      "depends_on": ["MQD-079"],
+      "status": "VERIFIED",
+      "acceptance": [
+        "基线实际缺少命名区域，修订后能以现有主标题定位",
+        "首个 Tab 保留跳到测试，桌面与 320px 外观一致",
+        "五项和七项制品保持独立范围"
+      ],
+      "files": ["js/productView.js", "tests/ci/product-release-browser.mjs"],
+      "tested_code": "44306456cd5f063fb28fd729fff316eeef5bbd1d",
+      "evidence": [
+        "docs/evidence/rc06/landmark/baseline.log",
+        "docs/evidence/rc06/landmark/paired-catalog.jsonl",
+        "docs/evidence/rc06/landmark/paired-visual.json",
+        "docs/evidence/rc06/landmark/candidate-axe.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "继续等 MQD-017 的实体测试与完整辅助技术验证，自动检查只覆盖已列场景。"
     }
   ]
 }

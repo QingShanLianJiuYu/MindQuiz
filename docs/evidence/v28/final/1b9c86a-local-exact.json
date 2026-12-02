@@ -1,0 +1,96 @@
+{
+  "tested_commit": "1b9c86afe18f9337fdc428729ac66a165cd8a4b0",
+  "localBrowserPasses": {
+    "five-browser": 32,
+    "seven-chromium": 7,
+    "seven-webkit": 7,
+    "practice": 7
+  },
+  "outer": {
+    "command": "bash rebuild-final-1b9c86a.sh",
+    "exit": 0,
+    "startedUtc": "2026-12-02T12:02:18Z",
+    "finishedUtc": "2026-12-02T12:03:58Z",
+    "stdoutSha256": "4458eb3ef96c921dd09f66f8a4e110ffc0b471ba87c88649698f1e340d81824e",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "artifactByteIdenticalToCeffbde": true,
+  "archiveSha256": "cb5be232abbf87f72fcb579ef5f473adaa897b214f2043f4e7b12374117cfa16",
+  "proof": {
+    "version": 1,
+    "source": {
+      "commit": "1b9c86afe18f9337fdc428729ac66a165cd8a4b0",
+      "tree": "c1cf619164528c90ee141fafbe18a26f993548cc",
+      "checkoutDirty": false
+    },
+    "build": {
+      "node": "v22.23.5",
+      "npm": "11.19.1",
+      "publicOrigin": null,
+      "lockPath": "scripts/candidate-build/package-lock.json",
+      "lockSha256": "90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258",
+      "packages": [
+        {
+          "path": "node_modules/acorn",
+          "version": "8.15.0",
+          "integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg=="
+        }
+      ]
+    },
+    "artifact": {
+      "comparedFiles": 46,
+      "manifestSha256": "1c1d04528d4e05dca7c38cb6b7c528089b704f4e1ae6cdb993bd9cfdf2f7f182"
+    }
+  },
+  "initialInstall": {
+    "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+    "exit": 254,
+    "startedUtc": "2026-12-02T12:00:59Z",
+    "finishedUtc": "2026-12-02T12:01:00Z",
+    "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSha256": "3eabfe89a98327d7c71e262867adf7c4e63c600ed0bdbf8ee849b09da07e37b3"
+  },
+  "initialInstallRetry": "Set npm cache to a writable scratch directory and retried successfully.",
+  "steps": {
+    "install": {
+      "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "exit": 0,
+      "startedUtc": "2026-12-02T12:02:19Z",
+      "finishedUtc": "2026-12-02T12:02:19Z",
+      "stdoutSha256": "13400895ba5cdd073c71b1f1ef52fb7f8368d1e1d7d66e7c04e70de391608af3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compare-five": {
+      "command": "diff -r /workspace/work/mq-v28/final-ceffbde/five ../five",
+      "exit": 0,
+      "startedUtc": "2026-12-02T12:02:20Z",
+      "finishedUtc": "2026-12-02T12:02:20Z",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compare-seven": {
+      "command": "diff -r /workspace/work/mq-v28/final-ceffbde/seven ../seven",
+      "exit": 0,
+      "startedUtc": "2026-12-02T12:02:20Z",
+      "finishedUtc": "2026-12-02T12:02:20Z",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compare-package": {
+      "command": "cmp /workspace/work/mq-v28/final-ceffbde/mindquiz-internal-five-ceffbde.tar.gz ../mindquiz-internal-five-1b9c86a.tar.gz",
+      "exit": 0,
+      "startedUtc": "2026-12-02T12:02:20Z",
+      "finishedUtc": "2026-12-02T12:02:20Z",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "practice": {
+      "command": "node tests/ci/product-content-practice-browser.mjs",
+      "exit": 0,
+      "startedUtc": "2026-12-02T12:02:20Z",
+      "finishedUtc": "2026-12-02T12:02:48Z",
+      "stdoutSha256": "6308b6c50823dddd0e4709aff6f1539798a25e0482da0ff9baacf91a0bd1db79",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
