@@ -133,6 +133,52 @@ test('verification rejects added files, forged route mappings and modified bytes
   await verifyCandidateArtifact(output);
 });
 
+test('checks released IDs and artwork as used by the copied runtime', async t => {
+  const parent = await workspace(t);
+  const source = await sourceCopy(parent);
+  const artifact = join(parent, 'artifact');
+  const rejected = join(parent, 'rejected');
+  await buildCandidate(artifact, { source });
+
+  function replaceText(before, after) {
+    return original => {
+      const sourceText = original.toString('utf8');
+      assert.equal(sourceText.split(before).length, 2);
+      return Buffer.from(sourceText.replace(before, after));
+    };
+  }
+
+  const definitions = /Candidate definition ID disagrees with registry entry/;
+  const artwork = /Candidate artwork references do not match the released assets/;
+  const cases = [
+    ['base definition ID', 'js/productContent.js', replaceText("id: 'spirit-animal',", "id: 'spirit-animall',"), definitions],
+    ['imported definition ID', 'js/productSocialContent.js', replaceText("id: 'ei-person',", "id: 'ei-personn',"), definitions],
+    ['default artwork series', 'js/productArt.js', replaceText("series = 'p02-r02'", "series = 'p02-r03'"), artwork],
+    ['portrait artwork series', 'js/productArt.js', replaceText("artUrl(key, 'p02-r03')", "artUrl(key, 'p02-r02')"), artwork],
+    ['truncated WebP', 'assets/p02-r02/woodland.webp', original => original.subarray(0, 12), /Incomplete WebP container/],
+  ];
+  for (const [name, path, change, diagnostic] of cases) {
+    await t.test(name, async () => {
+      const sourceFile = join(source, path);
+      const artifactFile = join(artifact, path);
+      const original = await readFile(sourceFile);
+      const modified = change(original);
+      try {
+        await writeFile(sourceFile, modified);
+        await assert.rejects(buildCandidate(rejected, { source }), diagnostic);
+        await assert.rejects(lstat(rejected), { code: 'ENOENT' });
+
+        await writeFile(artifactFile, modified);
+        await assert.rejects(verifyCandidateArtifact(artifact), diagnostic);
+      } finally {
+        await writeFile(sourceFile, original);
+        await writeFile(artifactFile, original);
+      }
+    });
+  }
+  await verifyCandidateArtifact(artifact);
+});
+
 test('leaves existing destinations intact and refuses inventory symlinks', async t => {
   const dir = await workspace(t);
   const output = join(dir, 'artifact');

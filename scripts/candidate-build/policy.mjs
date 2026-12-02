@@ -70,14 +70,58 @@ function keyOf(property) {
   return property.key.value ?? property.key.name;
 }
 
+function exportedFunction(tree, name) {
+  return tree?.body.find(node => node.type === 'ExportNamedDeclaration' &&
+    node.declaration?.type === 'FunctionDeclaration' && node.declaration.id.name === name)?.declaration;
+}
+
+function inspectCatalog(trees) {
+  const tree = trees.get('js/productContent.js');
+  const registry = initializer(tree, 'candidateTests');
+  assert.equal(registry?.type, 'ObjectExpression', 'Expected a literal candidate test registry.');
+  assert.deepEqual(registry.properties.map(keyOf), testIds, 'Unexpected candidate test IDs.');
+
+  for (const property of registry.properties) {
+    const id = keyOf(property);
+    const binding = property.value;
+    let metadata;
+    if (binding.type === 'Identifier') {
+      const definition = initializer(tree, binding.name);
+      assert.ok(definition?.type === 'CallExpression' && definition.callee.name === 'defineCandidate',
+        `Expected candidate definition for ${id}.`);
+      metadata = definition.arguments[0];
+    } else {
+      const callee = binding.type === 'CallExpression' && binding.callee.name;
+      const statement = tree.body.find(node => node.type === 'ImportDeclaration' &&
+        node.specifiers.some(specifier => specifier.type === 'ImportSpecifier' && specifier.local.name === callee));
+      const specifier = statement?.specifiers.find(item => item.local.name === callee);
+      const provider = statement && trees.get('js/' + statement.source.value.slice(2));
+      const factory = specifier && exportedFunction(provider, specifier.imported.name);
+      const returns = factory?.body.body.filter(node => node.type === 'ReturnStatement');
+      assert.equal(returns?.length, 1, `Expected a candidate factory with one returned definition for ${id}.`);
+      metadata = returns[0].argument;
+    }
+    assert.equal(metadata?.type, 'ObjectExpression', `Expected literal candidate metadata for ${id}.`);
+    const ids = metadata.properties.filter(item => keyOf(item) === 'id');
+    assert.ok(ids.length === 1 && ids[0].value.type === 'Literal' && ids[0].value.value === id,
+      `Candidate definition ID disagrees with registry entry ${id}.`);
+  }
+}
+
 function inspectArt(tree) {
+  const resolver = tree.body.find(node => node.type === 'FunctionDeclaration' && node.id.name === 'artUrl');
+  const defaultParam = resolver?.params[1];
+  assert.ok(defaultParam?.type === 'AssignmentPattern' && defaultParam.left.name === 'series' &&
+    typeof defaultParam.right.value === 'string', 'Expected a literal candidate artwork default series.');
+  const defaultSeries = defaultParam.right.value;
+
   const topics = initializer(tree, 'topics');
   assert.equal(topics?.type, 'ObjectExpression', 'Expected a literal candidate artwork registry.');
   assert.deepEqual(topics.properties.map(keyOf), testIds, 'Unexpected candidate artwork topics.');
   const coverFiles = topics.properties.map(topic => {
     assert.equal(topic.value.type, 'ObjectExpression', 'Expected explicit candidate cover metadata.');
     const properties = Object.fromEntries(topic.value.properties.map(property => [keyOf(property), property.value.value]));
-    return `assets/${properties.series ?? 'p02-r02'}/${properties.file}.webp`;
+    return `assets/${properties.series ?? defaultSeries}/${properties.file}.webp`;
   });
   function portraits(name, series) {
     const set = initializer(tree, name);
@@ -86,7 +130,20 @@ function inspectArt(tree) {
       `Expected explicit candidate character artwork: ${name}`);
     return names.elements.map(element => `assets/${series}/${element?.value}.webp`);
   }
-  const characterFiles = [...portraits('existingPortraits', 'p02-r02'), ...portraits('addedPortraits', 'p02-r03')];
+  const choices = exportedFunction(tree, 'candidateCharacterArt')?.body.body;
+  const [existing, added] = choices ?? [];
+  const later = added?.argument;
+  assert.ok(choices?.length === 2 && existing.type === 'IfStatement' && existing.consequent.type === 'ReturnStatement' &&
+    added.type === 'ReturnStatement' && later?.type === 'ConditionalExpression', 'Expected two candidate portrait branches.');
+  function branchFiles(test, call) {
+    const set = test?.callee?.object?.name;
+    assert.ok(test?.type === 'CallExpression' && test.callee.property?.name === 'has' &&
+      call?.type === 'CallExpression' && call.callee.name === 'artUrl' &&
+      call.arguments.length >= 1 && call.arguments.length <= 2 &&
+      (call.arguments.length === 1 || typeof call.arguments[1].value === 'string'), 'Expected a candidate portrait set and artwork series.');
+    return portraits(set, call.arguments[1]?.value ?? defaultSeries);
+  }
+  const characterFiles = [...branchFiles(existing.test, existing.consequent.argument), ...branchFiles(later.test, later.consequent)];
   assert.deepEqual([...coverFiles, ...characterFiles].sort(), art.filter(path => path.endsWith('.webp')).sort(),
     'Candidate artwork references do not match the released assets.');
 }
@@ -94,16 +151,13 @@ function inspectArt(tree) {
 function inspectModules(files) {
   const moduleSet = new Set(modules);
   const imports = new Map();
+  const trees = new Map();
   for (const path of modules) {
     const dependencies = new Set();
     const urls = [];
     const source = files.get(path).toString('utf8');
     const tree = parseModule(source);
-    if (path === 'js/productContent.js') {
-      const registry = initializer(tree, 'candidateTests');
-      assert.equal(registry?.type, 'ObjectExpression', 'Expected a literal candidate test registry.');
-      assert.deepEqual(registry.properties.map(keyOf), testIds, 'Unexpected candidate test IDs.');
-    }
+    trees.set(path, tree);
     if (path === 'js/productArt.js') inspectArt(tree);
     let dynamicCount = 0;
     visit(tree, node => {
@@ -130,6 +184,7 @@ function inspectModules(files) {
     assert.deepEqual(urls.sort(), resourceExpressions[path] ?? [], `Undeclared URL expressions in ${path}.`);
     imports.set(path, [...dependencies].sort());
   }
+  inspectCatalog(trees);
 
   const seen = new Set();
   function follow(path) {
@@ -149,6 +204,8 @@ export function inspectPublicFiles(files) {
     if (path.endsWith('.webp')) {
       assert.equal(bytes.subarray(0, 4).toString('ascii'), 'RIFF', `Invalid WebP header in ${path}.`);
       assert.equal(bytes.subarray(8, 12).toString('ascii'), 'WEBP', `Invalid WebP header in ${path}.`);
+      // A complete container needs at least one chunk header as well as the RIFF header.
+      assert.ok(bytes.length >= 20 && bytes.readUInt32LE(4) + 8 === bytes.length, `Incomplete WebP container in ${path}.`);
       continue;
     }
     const source = bytes.toString('utf8');
