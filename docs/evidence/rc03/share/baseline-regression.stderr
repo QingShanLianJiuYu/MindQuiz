@@ -1,0 +1,21 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: request origin and URL input cannot enable invitations
+
+1 !== 0
+
+    at verifyCopySuppression (file:///workspace/work/rc03-share-independent/bfd75ff-source/tests/ci/product-browser.mjs:1199:10)
+    at async observePage (file:///workspace/work/rc03-share-independent/bfd75ff-source/tests/ci/product-browser.mjs:357:20)
+    at async runStandaloneShareOriginChecks (file:///workspace/work/rc03-share-independent/bfd75ff-source/tests/ci/product-browser.mjs:1243:86)
+    at async file:///workspace/work/rc03-share-independent/baseline-browser-contract.mjs:9:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

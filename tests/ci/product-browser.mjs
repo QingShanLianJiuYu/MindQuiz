@@ -295,7 +295,9 @@ export function observeArtifactTraffic(context, site, { expectedMissing = [] } =
   };
 }
 
-async function observePage(browser, site, viewport, run, { intentionalOffline = false, staticArtifact = false } = {}) {
+async function observePage(browser, site, viewport, run, {
+  intentionalOffline = false, staticArtifact = false, relayOrigin, denyClipboard = false,
+} = {}) {
   const context = await browser.newContext({
     viewport: { width: viewport.width, height: viewport.height },
     hasTouch: viewport.touch,
@@ -315,10 +317,23 @@ async function observePage(browser, site, viewport, run, { intentionalOffline = 
         apiWrites.push(request.method() + ' ' + url.pathname);
       }
     });
-    await context.route('**/*', route => {
-      if (new URL(route.request().url()).origin === site.origin) return route.continue();
-      faults.push('external request: ' + new URL(route.request().url()).hostname);
-      return route.abort();
+    await context.route('**/*', async route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== site.origin) {
+        faults.push('external request: ' + url.hostname);
+        return route.abort();
+      }
+      if (!relayOrigin) return route.continue();
+      // Serve a reserved synthetic HTTPS browser origin entirely from the verified loopback artifact.
+      const upstreamUrl = new URL(relayOrigin);
+      upstreamUrl.pathname = url.pathname;
+      upstreamUrl.search = url.search;
+      const upstream = await fetch(upstreamUrl, { redirect: 'manual' });
+      const headers = Object.fromEntries(upstream.headers);
+      if (denyClipboard && route.request().resourceType() === 'document') {
+        headers['permissions-policy'] = 'clipboard-write=()';
+      }
+      return route.fulfill({ status: upstream.status, headers, body: Buffer.from(await upstream.arrayBuffer()) });
     });
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
@@ -340,8 +355,10 @@ async function observePage(browser, site, viewport, run, { intentionalOffline = 
       if (message.type() === 'error') consoleErrors.push({ text: message.text(), url: message.location().url });
     });
     const actual = await run(page, context);
-    const unexpectedLog = consoleErrors.filter(({ text, url }) =>
-      !text.includes('net::ERR_INTERNET_DISCONNECTED') || !offlineArtwork.has(url));
+    const unexpectedLog = consoleErrors.filter(({ text, url }) => {
+      if (denyClipboard && /permissions policy.*clipboard|clipboard.*permissions policy/i.test(text)) return false;
+      return !text.includes('net::ERR_INTERNET_DISCONNECTED') || !offlineArtwork.has(url);
+    });
     assert.deepEqual(apiWrites, [], 'candidate issued a commercial/auth write');
     assert.deepEqual([...faults, ...unexpectedLog], [], 'unexpected browser, resource, or console errors');
     const traffic = checkArtifactTraffic ? await checkArtifactTraffic() : null;
@@ -635,11 +652,9 @@ async function verifyShare(page, site, id, filename, expected, {
   }
   await assertLayout(page, 'share');
   await capture(page, filename + '-share');
+  assert.equal(await action(page, 'candidate-copy-link').count(), 0, 'a preview does not offer a local URL');
+  assert.match(await modal(page).locator('.mq-share-grid .mq-lead').innerText(), /本机预览.*下载卡片.*正式地址/);
   if (testFailure) {
-    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: site.origin });
-    await action(page, 'candidate-copy-link').click();
-    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), site.url + 'tests/' + id,
-      'shared link is only the public test introduction');
     await page.evaluate(() => {
       const original = HTMLCanvasElement.prototype.toBlob;
       HTMLCanvasElement.prototype.toBlob = function (callback) {
@@ -1057,7 +1072,9 @@ async function verifyCoverFailure(browser, site, { staticArtifact = false } = {}
     await answerQuestions(page, fixture, fixture.ordinary.answers, 'click');
     await action(page, 'candidate-share').click();
     await action(page, 'candidate-download').click();
-    await modal(page).getByText('这次未能生成图片，可以重试或复制测试链接。').waitFor();
+    const feedback = modal(page).locator('[data-candidate-download-feedback]');
+    await feedback.getByText(/未能生成图片|无法生成图片/).waitFor();
+    assert.doesNotMatch(await feedback.innerText(), /复制测试链接/, 'preview failure offers only available recovery');
     assert.ok(coverRequests > 0, 'same-origin asset was actually requested and denied');
     assert.equal(await action(page, 'candidate-download').isEnabled(), true);
     assert.equal(failedDownloads, 0, 'failed cover does not claim successful PNG download');
@@ -1071,22 +1088,24 @@ async function verifyCoverFailure(browser, site, { staticArtifact = false } = {}
   }
 }
 
-async function verifyShareReentry(page, context, site) {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: site.origin });
-  await page.addInitScript(() => {
+async function verifyShareReentry(page, context, site, expectedLink = null) {
+  if (expectedLink) await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: site.origin });
+  await page.addInitScript(copyEnabled => {
     // Run the real browser operations, then hold delivery to the application.
-    const copy = navigator.clipboard.writeText.bind(navigator.clipboard);
     const encode = HTMLCanvasElement.prototype.toBlob;
     const copies = [];
     const encodes = [];
     window.candidateShareQueue = { copies, encodes };
-    navigator.clipboard.writeText = text => new Promise((resolve, reject) => {
-      copy(text).then(() => copies.push(resolve), error => copies.push(() => reject(error)));
-    });
     HTMLCanvasElement.prototype.toBlob = function (callback, ...args) {
       encode.call(this, blob => encodes.push(() => callback(blob)), ...args);
     };
-  });
+    if (copyEnabled) {
+      const copy = navigator.clipboard.writeText.bind(navigator.clipboard);
+      navigator.clipboard.writeText = text => new Promise((resolve, reject) => {
+        copy(text).then(() => copies.push({ resolve, reject }), error => copies.push({ resolve: () => reject(error), reject }));
+      });
+    }
+  }, Boolean(expectedLink));
   const downloads = [];
   page.on('download', download => downloads.push(download));
   const id = 'spirit-animal';
@@ -1096,8 +1115,13 @@ async function verifyShareReentry(page, context, site) {
   await action(page, 'candidate-share').click();
   await action(page, 'candidate-share-toggle').check();
   await cardPreview(page, id, 'role');
-  await action(page, 'candidate-copy-link').click();
-  await page.waitForFunction(() => window.candidateShareQueue.copies.length === 1);
+  const copyButton = action(page, 'candidate-copy-link');
+  if (expectedLink) {
+    await copyButton.click();
+    await page.waitForFunction(() => window.candidateShareQueue.copies.length === 1);
+  } else {
+    assert.equal(await copyButton.count(), 0, 'role opt-in does not enable portable links in preview');
+  }
   await action(page, 'candidate-download').click();
   await page.waitForFunction(() => window.candidateShareQueue.encodes.length === 1);
   await action(page, 'candidate-share-back').click();
@@ -1111,24 +1135,30 @@ async function verifyShareReentry(page, context, site) {
   const back = action(page, 'candidate-share-back');
   await back.focus();
   await page.evaluate(() => {
-    window.candidateShareQueue.copies[0]();
+    window.candidateShareQueue.copies[0]?.resolve();
     window.candidateShareQueue.encodes[0]();
   });
   assert.equal(await downloadButton.isEnabled(), false, 'old completions cannot end the new download');
   await assertFocused(back);
   assert.equal(await modal(page).getByText(/已复制测试介绍链接|手动复制测试链接/).count(), 0);
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), site.url + 'tests/' + id);
+  if (expectedLink) {
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expectedLink,
+      'the opted-in role does not enter the invitation URL');
+  } else {
+    assert.equal(await copyButton.count(), 0, 're-entry cannot enable portable links in preview');
+  }
   const pending = page.waitForEvent('download');
   await page.evaluate(() => window.candidateShareQueue.encodes[1]());
   const png = await verifyPng(await pending, null, currentPreview.png);
   await modal(page).getByText('图片已交给浏览器下载。').waitFor();
   assert.equal(downloads.length, 1, 'only the current invite is downloaded');
+  if (!expectedLink) return { freshInvitePng: png, staleDownloadIgnored: true, copyUnavailable: true };
 
   await downloadButton.click();
   await page.waitForFunction(() => window.candidateShareQueue.encodes.length === 3);
-  await action(page, 'candidate-copy-link').click();
+  await copyButton.click();
   await page.waitForFunction(() => window.candidateShareQueue.copies.length === 2);
-  await page.evaluate(() => window.candidateShareQueue.copies[1]());
+  await page.evaluate(() => window.candidateShareQueue.copies[1].resolve());
   await modal(page).getByText('已复制测试介绍链接。').waitFor();
   assert.equal(await downloadButton.isEnabled(), false, 'copy feedback leaves the current PNG pending');
   const pendingConcurrent = page.waitForEvent('download');
@@ -1136,9 +1166,105 @@ async function verifyShareReentry(page, context, site) {
   await verifyPng(await pendingConcurrent, null, currentPreview.png);
   await modal(page).getByText('图片已交给浏览器下载。').waitFor();
   assert.equal(await modal(page).getByText('已复制测试介绍链接。').count(), 1);
-  await assertFocused(action(page, 'candidate-copy-link'));
+  await assertFocused(copyButton);
   assert.equal(downloads.length, 2, 'concurrent copy and download still deliver only one more invite');
-  return { freshInvitePng: png, staleCopyAndDownloadIgnored: true, concurrentFeedbackRetained: true };
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expectedLink,
+    'default and opted-in previews use the same canonical introduction URL');
+  await copyButton.click();
+  await page.waitForFunction(() => window.candidateShareQueue.copies.length === 3);
+  await copyButton.click();
+  await page.waitForFunction(() => window.candidateShareQueue.copies.length === 4);
+  await page.evaluate(async () => {
+    const { copies } = window.candidateShareQueue;
+    copies[3].resolve();
+    await Promise.resolve();
+    copies[2].reject(new DOMException('Delayed clipboard failure', 'NotAllowedError'));
+  });
+  assert.equal(await modal(page).getByText('已复制测试介绍链接。').count(), 1);
+  assert.equal(await modal(page).getByRole('textbox', { name: /手动复制/ }).count(), 0,
+    'an older copy cannot overwrite the latest copy in the same share view');
+  const recipient = await context.newPage();
+  try {
+    const response = await recipient.goto(expectedLink);
+    assert.equal(response.status(), 200);
+    assert.match(response.headers()['content-security-policy'], /connect-src 'none'/);
+    await action(recipient, 'start-test').waitFor();
+    assert.equal(await action(recipient, 'resume-test').count(), 0);
+    assert.equal(await recipient.locator('[data-option-id], [data-result-key]').count(), 0);
+    const url = new URL(recipient.url());
+    assert.equal(url.origin + url.pathname + '/', expectedLink, 'recipient opens its matching introduction');
+    assert.equal(url.search + url.hash, '');
+  } finally {
+    await recipient.close();
+  }
+  return { freshInvitePng: png, staleCopyAndDownloadIgnored: true, concurrentFeedbackRetained: true,
+    olderCopyInSameViewIgnored: true, canonicalInvitation: expectedLink, recipientOpenedIntro: true };
+}
+
+async function verifyCopySuppression(page, site) {
+  const id = 'communication-style';
+  const misleadingQuery = '?publicOrigin=https%3A%2F%2Fmindquiz.example&share=1#synthetic';
+  await page.goto(site.url + 'tests/' + id + misleadingQuery);
+  await action(page, 'start-test').click();
+  await answerQuestions(page, fixtures[id], fixtures[id].ordinary.answers, 'click');
+  await action(page, 'candidate-share').click();
+  const preview = await cardPreview(page, id, 'invite');
+  assert.equal(await action(page, 'candidate-copy-link').count(), 0, 'request origin and URL input cannot enable invitations');
+  assert.equal(await modal(page).getByRole('textbox', { name: /手动复制/ }).count(), 0);
+  const guidance = await modal(page).locator('.mq-share-grid .mq-lead').innerText();
+  assert.match(guidance, /下载卡片.*公开邀请链接将在正式地址启用/);
+  assert.match(guidance, site.origin.startsWith('https:') ? /内部体验/ : /本机预览/);
+  const png = await downloadPreview(page, null, preview);
+  return { copyUnavailable: true, origin: site.origin, queryCannotEnableCopy: true, png };
+}
+
+async function verifyManualCopy(page, site, expectedLink) {
+  const id = 'spirit-animal';
+  await page.goto(site.url + 'tests/' + id + '?campaign=synthetic#sample');
+  await action(page, 'start-test').tap();
+  await answerQuestions(page, fixtures[id], fixtures[id].tie.answers, 'tap');
+  await action(page, 'candidate-share').tap();
+  await action(page, 'candidate-share-toggle').check();
+  const preview = await cardPreview(page, id, 'tie');
+  for (const key of fixtures[id].tie.keys) assert.ok(preview.label.includes(animalNames[key]));
+  await action(page, 'candidate-copy-link').tap();
+  const manual = modal(page).getByRole('textbox', { name: '手动复制测试链接', exact: true });
+  await manual.waitFor();
+  assert.equal(await manual.inputValue(), expectedLink);
+  assert.equal(await manual.getAttribute('readonly'), '');
+  await assertFocused(manual);
+  assert.equal(await modal(page).getByText('已复制测试介绍链接。').count(), 0);
+  assert.equal(await manual.evaluate(input => input.selectionEnd - input.selectionStart), expectedLink.length);
+  const png = await downloadPreview(page, 'standalone-explicit-public-tie', preview);
+  await capture(page, 'standalone-explicit-public-manual-link');
+  await action(page, 'candidate-share-back').tap();
+  await action(page, 'candidate-share').tap();
+  assert.equal(await manual.count(), 0, 'manual feedback does not survive re-entry');
+  assert.equal(await action(page, 'candidate-share-toggle').isChecked(), false);
+  await cardPreview(page, id, 'invite');
+  return { clipboardDeniedByBrowser: true, canonicalInvitation: expectedLink, optedInTie: fixtures[id].tie.keys, png };
+}
+
+export async function runStandaloneShareOriginChecks(browser, defaultSite, configuredSite, publicOrigin) {
+  const staticArtifact = { staticArtifact: true };
+  const previewAt = (site, origin) => ({ ...site, origin, url: origin + '/candidate/' });
+  const expectedLink = publicOrigin + '/candidate/tests/spirit-animal/';
+  const shortScreen = viewports.at(-1);
+  const publicSite = previewAt(configuredSite, publicOrigin);
+  const unconfiguredHttps = previewAt(defaultSite, publicOrigin);
+  const relay = { ...staticArtifact, relayOrigin: configuredSite.origin };
+  record('HTTPS alone does not enable copy for an unconfigured standalone artifact', await observePage(browser,
+    unconfiguredHttps, shortScreen, page => verifyCopySuppression(page, unconfiguredHttps),
+    { ...staticArtifact, relayOrigin: defaultSite.origin }));
+  for (const site of [configuredSite, previewAt(configuredSite, 'https://preview.mindquiz.example')]) {
+    const network = site.origin === configuredSite.origin ? staticArtifact : relay;
+    record('configured standalone sharing requires the exact origin', await observePage(browser, site, shortScreen,
+      page => verifyCopySuppression(page, site), network));
+  }
+  record('configured standalone canonical clipboard, fresh recipient and asynchronous re-entry', await observePage(
+    browser, publicSite, shortScreen, (page, context) => verifyShareReentry(page, context, publicSite, expectedLink), relay));
+  record('configured standalone browser clipboard denial, named manual link and explicit tied PNG', await observePage(
+    browser, publicSite, shortScreen, page => verifyManualCopy(page, publicSite, expectedLink), { ...relay, denyClipboard: true }));
 }
 
 export async function runStandaloneCandidateJourneys(browser, site) {
@@ -1239,7 +1365,7 @@ async function runGuardedCandidateJourneys() {
       page => verifyCardLayouts(page, site)));
     record('missing role portrait scope and PNG', await verifyRoleArtworkFailure(browser, site));
     record('cover asset HTTP failure', await verifyCoverFailure(browser, site));
-    record('share reentry ignores old copy and PNG', await observePage(browser, site, viewports[0],
+    record('preview share re-entry ignores old PNG and offers no link', await observePage(browser, site, viewports[0],
       (page, context) => verifyShareReentry(page, context, site)));
   } finally {
     await browser?.close();

@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
+import { buildCandidate } from '../../scripts/build-candidate.mjs';
 import { startCandidateArtifact } from '../../scripts/serve-candidate-artifact.mjs';
-import { observeArtifactTraffic, runStandaloneCandidateJourneys } from './product-browser.mjs';
+import { observeArtifactTraffic, runStandaloneCandidateJourneys, runStandaloneShareOriginChecks } from './product-browser.mjs';
 
 const ids = ['spirit-animal', 'communication-style', 'happiness-source', 'ei-person', 'meeting-role'];
 const candidatePath = '/candidate/';
@@ -419,6 +421,18 @@ try {
   record('standalone malformed and obsolete drafts', await withNarrowPage(browser, site,
     page => checkMalformedDraft(page, site)));
   await runStandaloneCandidateJourneys(browser, site);
+  const configured = await mkdtemp(join(tmpdir(), 'mindquiz-share-origin-'));
+  let configuredSite;
+  try {
+    const publicOrigin = 'https://mindquiz.example';
+    const root = join(configured, 'artifact');
+    await buildCandidate(root, { publicOrigin });
+    configuredSite = await startCandidateArtifact({ root, publicOrigin });
+    await runStandaloneShareOriginChecks(browser, site, configuredSite, publicOrigin);
+  } finally {
+    await configuredSite?.close();
+    await rm(configured, { recursive: true, force: true });
+  }
 } finally {
   await browser?.close();
   await site.close();

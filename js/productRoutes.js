@@ -1,5 +1,20 @@
 const catalogPath = '/candidate/';
 
+export function candidateDetailPath(testId) {
+  return `${catalogPath}tests/${encodeURIComponent(testId)}/`;
+}
+
+export function normalizeCandidatePublicOrigin(value) {
+  if (value == null || value === '') return null;
+  const hostnamePattern = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$/i;
+  const match = typeof value === 'string' && /^https:\/\/([a-z0-9.-]+)\/?$/i.exec(value);
+  if (!match || match[0] !== value || match[1].length > 253 || !hostnamePattern.test(match[1]) ||
+      /\.(?:localhost|local|localdomain|internal|lan|home|corp|arpa)$/i.test(match[1])) {
+    throw new TypeError('The public candidate origin must be a bare HTTPS domain without a port.');
+  }
+  return `https://${match[1].toLowerCase()}`;
+}
+
 export function createCandidateRoutes(introPath) {
   let returningToCatalog = false;
 

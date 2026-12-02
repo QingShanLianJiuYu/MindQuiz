@@ -20,7 +20,7 @@ RC02 当前本机和托管已验证功能提交为 `0b520de`。独立 Chromium 2
 - `fbb5324` 的 21 个进程退出 0，223 单元及 13 可靠性通过。WebKit 的两处旧目录焦点亦通过。旧 30 项 1,943,817 组合逐组验证分数和旧结果。 [精确全量](evidence/mq-v2/attempt-slice/final/final-regression.json) · [焦点](evidence/mq-v2/catalog-focus/README.md) · [全组合](evidence/p03-r07/exhaustive-compatibility/README.md)
 - `fbb5324` 的 34 文件独立制品已通过 70 HTTP、10 个精品流程和 2 条独立时序。默认旧版 19 文件另验。后续只在隔离条件验证共享候选路由，保持当前本地产品门控和发行审核。 [制品](evidence/mq-v2/candidate-closure-attempt/README.md)
 - `0ee77fa` 的 22 个进程全部退出 0。35 文件独立制品和 19 文件旧版分别验证，实跑短屏 503 恢复和四种未初始化会话事件。 [账户](evidence/mq-v2/auth-isolation/README.md) · [路由](evidence/mq-v2/candidate-route/README.md) · [精确全量](evidence/mq-v2/candidate-route/final/final-regression.json)
-- `1b55a5d` 是最近完成全量的功能提交。22 个进程、精确四条历史和一条研究边界已通过。独立制品更新为 36 文件。 [本机历史](evidence/mq-v2/candidate-history/README.md) · [精确全量](evidence/mq-v2/candidate-history/final/final-regression.json)
+- 历史提交 `1b55a5d` 完成当时的全量验收。22 个进程、精确四条历史和一条研究边界已通过。独立制品更新为 36 文件。 [本机历史](evidence/mq-v2/candidate-history/README.md) · [精确全量](evidence/mq-v2/candidate-history/final/final-regression.json)
 - `a1cfb5e` 的 Chromium 与 Linux WebKit 独立 16 条及精确 22 个继承进程通过。包括 64 条精品和原 38 份 PNG。 [分享夹具](evidence/mq-v2/share-visit/README.md) · [精确全量](evidence/mq-v2/share-visit/final/final-regression.json)
 - `7858a43` 管理端只变更汇总标签。`e8964f7` 提高新增说明对比，精确文件两种窄屏、服务器上海日和合成台账复验通过。后续运营指标缺少漏斗分母，保持待研究。 [运营指标复验](evidence/mq-v2/ops-metrics/README.md)
 - `194bb26` 已合入候选首屏恢复及永久断言。Chromium 及独立 WebKit 通过。旧静态站、真实 Safari 和设备验收继续单独对照。 [首屏证据](evidence/mq-v2/initial-bootstrap/README.md)
@@ -29,7 +29,7 @@ RC02 当前本机和托管已验证功能提交为 `0b520de`。独立 Chromium 2
 - 用报告证据目录的 `reproduce.sh` 从 Git 重建 38 文件候选。旧阶段的恢复脚本与自己的固定输入绑定。新脚本两次实际通过。 [恢复步骤](evidence/mq-v2/candidate-report/README.md#从干净克隆复建)
 - `1991daf` 改工作流旧站浏览器的暂存范围，保留原三项命令。`c3bb1db` 业务源码的 21 文件实跑记录 30 游客、13 可靠性和管理端通过。原终端无法读取外层退出码，完整日志留存。 [CI 制品与命令](evidence/mq-v2/ci-public-stage/README.md)
 
-当前被验证的研发代码为 `c3bb1db`，工作流另有 `1991daf`。恢复时检查发布范围、实际设备、真实参与者与原生入口是否有新增条件，避免用同一夹具重做已有验证。正式签收与后台工作状态以实际工具和仓库记录为准。 [项目状态](PROJECT_STATE.md) · [议题](ISSUES.md)
+`c3bb1db` 与 `1991daf` 是 P05 的历史受测提交。V2.8 以 `bfd75ffe9ea3a7a33f6268c51607c1f4ba8b47a2` 开工，开工时最近一次完整功能受测提交为 `0b520de`。恢复时检查发布范围、实际设备、真实参与者与原生入口是否有新增条件，避免用同一夹具重做已有验证。正式签收与后台工作状态以实际工具和仓库记录为准。 [项目状态](PROJECT_STATE.md) · [议题](ISSUES.md)
 - P03-R07 独立决策对照已固定为同文和同字段，键盘、触控、无脚本实际复验通过。该原型供之后受批的真实观察使用。 [同文对照](evidence/p03-r07/checklist/equivalent-control/README.md)
 
 ```sh

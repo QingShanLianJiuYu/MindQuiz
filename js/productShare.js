@@ -1,6 +1,8 @@
 /** The preview and export use the same private-by-default card model and renderer. */
 import { candidateCharacterArt, candidateTopic } from './productArt.js';
 import { candidateBrand } from './productBrand.js';
+import { getCandidateTest } from './productContent.js';
+import { candidateDetailPath, normalizeCandidatePublicOrigin } from './productRoutes.js';
 
 const roleMarks = {
   lion: { symbol: 'M50 8l9 9 13-2 3 12 12 6-4 13 6 12-10 9-2 13-13 3-10 10-11-8-13-1-3-13-11-8 5-13-4-13 12-6 3-13 13 2zM37 47h3m20 0h3m-22 14q9 9 18 0', accent: '#873c29', tone: '#f2e1d6' },
@@ -24,7 +26,15 @@ function roleArtwork(key) {
 }
 
 export function candidatePublicUrl(testId) {
-  return new URL(`/candidate/tests/${encodeURIComponent(testId)}`, location.origin).href;
+  if (typeof testId !== 'string' || !getCandidateTest(testId)) return null;
+  const configured = document.querySelector('meta[name="mindquiz-candidate-public-origin"]')?.content;
+  let origin;
+  try {
+    origin = normalizeCandidatePublicOrigin(configured);
+  } catch {
+    return null;
+  }
+  return origin && origin === location.origin ? origin + candidateDetailPath(testId) : null;
 }
 
 export function candidateCardFields(test, report, includeResult = false) {

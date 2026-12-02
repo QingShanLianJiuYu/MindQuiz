@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { lstat, mkdir, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { normalizeCandidatePublicOrigin } from '../js/productRoutes.js';
 import { projectCandidateEntry } from './candidate-build/project-entry.mjs';
 
 export const candidateManifestFile = 'artifact-manifest.json';
@@ -35,29 +36,42 @@ async function readRegular(root, file) {
   return readFile(path);
 }
 
-async function readTemplates(policy) {
+async function readTemplates(policy, publicOrigin) {
   const cache = new Map();
   const files = new Map();
   for (const [path, template] of Object.entries(policy.templates)) {
-    if (!cache.has(template)) cache.set(template, await readRegular(templatesPath, template));
+    if (!cache.has(template)) {
+      const source = await readRegular(templatesPath, template);
+      if (template === 'shell.html') {
+        const originMarker = 'name="mindquiz-candidate-public-origin" content=""';
+        const html = source.toString('utf8');
+        assert.equal(html.split(originMarker).length, 2, 'Expected one candidate public origin declaration.');
+        cache.set(template, Buffer.from(html.replace(originMarker,
+          `name="mindquiz-candidate-public-origin" content="${publicOrigin ?? ''}"`)));
+      } else {
+        cache.set(template, source);
+      }
+    }
     files.set(path, cache.get(template));
   }
   return files;
 }
 
-function makeManifest(policy, files, imports, mainSha256) {
+function makeManifest(policy, files, imports, mainSha256, publicOrigin) {
   return {
     version: 1,
     testIds: [...policy.testIds],
     routes: { ...policy.routes },
     entry: policy.entry,
+    publicOrigin,
     imports,
     source: { mainSha256 },
     files: policy.publicFiles.map(path => ({ path, bytes: files.get(path).length, sha256: sha256(files.get(path)) })),
   };
 }
 
-export async function buildCandidate(destination, { source = repository } = {}) {
+export async function buildCandidate(destination, { source = repository, publicOrigin } = {}) {
+  const origin = normalizeCandidatePublicOrigin(publicOrigin);
   const target = requiredPath(destination);
   const root = await realpath(source);
   const parent = await realpath(dirname(target));
@@ -66,13 +80,13 @@ export async function buildCandidate(destination, { source = repository } = {}) 
   }
 
   const policy = await loadPolicy();
-  const files = await readTemplates(policy);
+  const files = await readTemplates(policy, origin);
   for (const path of policy.sourceFiles) files.set(path, await readRegular(root, path));
   const main = await readRegular(root, 'js/main.js');
   const projected = projectCandidateEntry(main.toString('utf8'), policy.parseModule);
   files.set(policy.projectedEntry, Buffer.from(projected));
   const imports = policy.inspectPublicFiles(files);
-  const manifest = makeManifest(policy, files, imports, sha256(main));
+  const manifest = makeManifest(policy, files, imports, sha256(main), origin);
 
   // Only clean up directories created by this invocation. Existing output always fails.
   await mkdir(target);
@@ -90,7 +104,8 @@ export async function buildCandidate(destination, { source = repository } = {}) 
   return manifest;
 }
 
-export async function verifyCandidateArtifact(directory) {
+export async function verifyCandidateArtifact(directory, { publicOrigin } = {}) {
+  const origin = normalizeCandidatePublicOrigin(publicOrigin);
   const root = requiredPath(directory);
   if (await realpath(root) !== root || !(await lstat(root)).isDirectory()) {
     throw new Error('Use a real candidate artifact directory.');
@@ -114,16 +129,17 @@ export async function verifyCandidateArtifact(directory) {
   await list();
   assert.deepEqual(actualFiles.sort(), expectedFiles, 'Candidate artifact contains missing or unexpected files.');
   const manifest = JSON.parse(await readRegular(root, candidateManifestFile));
+  assert.equal(manifest.publicOrigin, origin, 'Candidate artifact does not match the expected public origin.');
   const mainSha256 = manifest?.source?.mainSha256;
   assert.ok(typeof mainSha256 === 'string' && hashFormat.test(mainSha256), 'Invalid candidate source checksum.');
 
   const files = new Map();
   for (const path of policy.publicFiles) files.set(path, await readRegular(root, path));
-  for (const [path, expected] of await readTemplates(policy)) {
+  for (const [path, expected] of await readTemplates(policy, origin)) {
     assert.ok(expected.equals(files.get(path)), `Unexpected candidate shell file: ${path}`);
   }
   const imports = policy.inspectPublicFiles(files);
-  const expected = makeManifest(policy, files, imports, mainSha256);
+  const expected = makeManifest(policy, files, imports, mainSha256, origin);
   assert.deepEqual(manifest, expected, 'Candidate manifest disagrees with the routes, dependency closure, or on-disk checksums.');
   return expected;
 }
@@ -136,7 +152,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (args.length !== 1 + Number(verify) || !destination || destination.startsWith('-')) {
       throw new Error('Usage: node scripts/build-candidate.mjs [--verify] /path/to/candidate-output');
     }
-    const manifest = await (verify ? verifyCandidateArtifact(destination) : buildCandidate(destination));
+    const configuration = { publicOrigin: process.env.MQ_CANDIDATE_PUBLIC_ORIGIN };
+    const manifest = await (verify ? verifyCandidateArtifact(destination, configuration) : buildCandidate(destination, configuration));
     console.log(JSON.stringify(manifest, null, 2));
   } catch (error) {
     console.error(`Candidate artifact: ${error.message}`);

@@ -200,3 +200,9 @@ RC01 在独立 HTTP、实际请求、主动保存、合成账号及静态服务�
 | MQ-052 | P2，候选通过 | 320px 等待关键样式时「心测」被拆开。`b4236e6` 真实扣留样式后完整显示且重试仍可用。 [原失败及实际修订](evidence/rc02/boot-wordmark/processes.json) |
 | MQ-053 | P1，研究候选通过 | 逻辑挑战题库已有用途说明，介绍和报告漏用。`adfe548` 两处展示同一既有文案，保留题目、评分与用途审批。 [前后取证](evidence/rc02/logic-use-boundary/actual-trace.jsonl) |
 | MQ-054 | P1，候选通过 | WebKit 中失败的关键样式预加载可跨重新请求的文档保留。`0b520de` 用惰性模板和非阻塞加载恢复实际 CSS 503→200，保留无模块时可触达的静态刷新入口。 [相同真实 HTTP 用例](evidence/rc02/webkit-retry/exact-webkit.jsonl) |
+
+## RC03 邀请与独立发行
+
+| ID | 状态 | 实测与改动 |
+| --- | --- | --- |
+| MQ-055 | P1，修复待精确回归 | 独立及守卫预览均能复制环回地址并提示成功。公开链接改为仅在明示发行域名匹配时提供。PNG 下载及原报告保留。 [基线真实剪贴板](evidence/rc03/share/baseline-loopback.json) |

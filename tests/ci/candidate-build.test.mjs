@@ -61,6 +61,31 @@ test('emits a deterministic standalone artifact from the current source at diffe
   assert.deepEqual(await readFile(join(alpha, 'js/productReportPresentation.js')), await readFile(join(repository, 'js/productReportPresentation.js')));
 });
 
+test('binds the optional HTTPS invitation origin to the explicitly expected artifact configuration', async t => {
+  const dir = await workspace(t);
+  const output = join(dir, 'public-fixture');
+  const publicOrigin = 'https://mindquiz.example';
+  const manifest = await buildCandidate(output, { publicOrigin: 'HTTPS://MindQuiz.EXAMPLE/' });
+  assert.equal(manifest.publicOrigin, publicOrigin);
+  for (const path of Object.values(manifest.routes)) {
+    const html = await readFile(join(output, path), 'utf8');
+    assert.match(html, /name="mindquiz-candidate-public-origin" content="https:\/\/mindquiz\.example"/);
+  }
+  await assert.rejects(verifyCandidateArtifact(output), /expected public origin/);
+  await assert.rejects(verifyCandidateArtifact(output, { publicOrigin: 'https://other.example' }), /expected public origin/);
+  assert.deepEqual(await verifyCandidateArtifact(output, { publicOrigin }), manifest);
+
+  const excluded = ['http://mindquiz.example', 'https://localhost', 'https://app.localhost', 'https://127.0.0.1',
+    'https://[::1]', 'https://app.local', 'https://app.internal', 'https://10.0.0.10',
+    'https://mindquiz.example:443', 'https://mindquiz.example/candidate/', 'https://mindquiz.example/?answer=1',
+    'https://mindquiz.example/#result', 'https://user@mindquiz.example', 'https://mindquiz.example\\evil.example',
+    ' https://mindquiz.example', 'https://mindquiz.example\n', 'https://bad_label.example'];
+  for (const invalid of excluded) {
+    await assert.rejects(buildCandidate(join(dir, 'rejected'), { publicOrigin: invalid }), /bare HTTPS domain/, invalid);
+  }
+  await assert.rejects(lstat(join(dir, 'rejected')), { code: 'ENOENT' });
+});
+
 test('refuses static and dynamic dependencies outside the candidate closure', async t => {
   for (const [name, statement, rejection] of [
     ['static import', "import './data.js';", /Forbidden candidate dependency.*\.\/data\.js/],

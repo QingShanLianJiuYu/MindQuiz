@@ -22,13 +22,13 @@ const headers = {
   'X-Robots-Tag': 'noindex, nofollow',
 };
 
-export async function startCandidateArtifact({ root, port = 0 } = {}) {
+export async function startCandidateArtifact({ root, port = 0, publicOrigin } = {}) {
   if (!root || !Number.isInteger(port) || port < 0 || port > 65535) {
     throw new Error('An artifact directory and a valid loopback port are required.');
   }
 
   const directory = await realpath(root);
-  const manifest = await verifyCandidateArtifact(directory);
+  const manifest = await verifyCandidateArtifact(directory, { publicOrigin });
   const files = new Map();
   // Keep the verified release immutable for this listener, including during a local cutover.
   for (const { path, bytes, sha256 } of manifest.files) {
@@ -85,7 +85,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   if (!root || !/^\d+$/.test(port) || extra.length) {
     throw new Error('Usage: node scripts/serve-candidate-artifact.mjs <artifact-directory> [port]');
   }
-  const site = await startCandidateArtifact({ root, port: Number(port) });
+  const site = await startCandidateArtifact({ root, port: Number(port), publicOrigin: process.env.MQ_CANDIDATE_PUBLIC_ORIGIN });
   console.log(`MindQuiz isolated artifact: ${site.url}`);
   const stop = () => site.close().catch(() => { process.exitCode = 1; });
   process.once('SIGINT', stop);

@@ -2,6 +2,8 @@ import { candidatePublicUrl, downloadCandidateCard } from './productShare.js';
 import { renderCandidateCopyFeedback, renderCandidateDownloadFeedback, renderCandidateShare } from './productView.js';
 
 export function createCandidateShareActions(modalContent, { isCurrentAttempt, focusHeading, renderReport }) {
+  let latestCopy;
+
   function renderCurrentCandidateShare(attempt) {
     attempt.screen = 'share';
     renderCandidateShare(attempt.test, attempt.report, modalContent, {
@@ -29,16 +31,20 @@ export function createCandidateShareActions(modalContent, { isCurrentAttempt, fo
         renderReport(attempt, '[data-action="candidate-share"]');
         break;
       case 'candidate-copy-link': {
+        const url = candidatePublicUrl(attempt.test.id);
+        if (!url) return;
         const copyView = modalContent.firstElementChild;
+        const request = {};
+        latestCopy = request;
         let copied = false;
         try {
-          await navigator.clipboard.writeText(candidatePublicUrl(attempt.test.id));
+          await navigator.clipboard.writeText(url);
           copied = true;
         } catch {
           // Manual copying remains available in restricted browser contexts.
         }
-        if (!isCurrentShareView(attempt, copyView)) return;
-        const focus = renderCandidateCopyFeedback(attempt.test.id, modalContent, copied);
+        if (latestCopy !== request || !isCurrentShareView(attempt, copyView)) return;
+        const focus = renderCandidateCopyFeedback(url, modalContent, copied);
         focus?.focus();
         if (!copied) focus?.select();
         break;
@@ -57,7 +63,7 @@ export function createCandidateShareActions(modalContent, { isCurrentAttempt, fo
         });
         if (!stillSharing()) return;
         renderCandidateDownloadFeedback(modalContent, { message: downloaded
-          ? '图片已交给浏览器下载。' : '这次未能生成图片，可以重试或复制测试链接。' });
+          ? '图片已交给浏览器下载。' : '这次未能生成图片，请重试下载。' });
         const { activeElement, body } = modalContent.ownerDocument;
         if (activeElement === body || activeElement === target) target.focus();
         break;

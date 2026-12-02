@@ -345,15 +345,19 @@ export function renderCandidateHistoryRecord(record, container) {
 
 export function renderCandidateShare(test, report, container, { includeResult = false } = {}) {
   const fields = candidateCardFields(test, report, includeResult);
+  const publicUrl = candidatePublicUrl(test.id);
+  const localPreview = /(?:^|\.)localhost$|^(?:\[::1\]|127(?:\.\d{1,3}){3})$/.test(location.hostname);
+  const shareNote = publicUrl ? '邀请链接打开测试介绍。卡片内容以预览为准。'
+    : `${localPreview ? '本机预览' : '内部体验'}可下载卡片。公开邀请链接将在正式地址启用。`;
   useTopic(container, test.id);
   container.innerHTML = `${stageBar('candidate-share-back', '返回结果')}
   <div class="mq-shell mq-stage mq-share-grid">
     <div><h2 id="test-modal-title" data-quiz-heading tabindex="-1">预览分享</h2>
-      <p class="mq-lead">卡片只包含预览里的内容。候选链接仅在当前预览环境打开。</p>
+      <p class="mq-lead">${shareNote}</p>
       ${test.reportKind === 'character' ? `<label class="mq-share-select"><input type="checkbox" data-action="candidate-share-toggle"${includeResult ? ' checked' : ''}> 在卡片中加入角色结果</label>` : ''}
       <div class="mq-actions">
         <button type="button" class="mq-button mq-primary" data-action="candidate-download">下载卡片</button>
-        <button type="button" class="mq-button" data-action="candidate-copy-link">复制测试链接</button>
+        ${publicUrl ? '<button type="button" class="mq-button" data-action="candidate-copy-link">复制测试链接</button>' : ''}
       </div>
       <div data-candidate-copy-feedback></div>
       <div data-candidate-download-feedback></div>
@@ -374,18 +378,18 @@ export function renderCandidateShare(test, report, container, { includeResult = 
       preview.insertAdjacentHTML('beforeend', '<p class="mq-save-hint" role="status">部分插画未能加载。卡片保留角色名称和对应图符。</p>');
     }
   }).catch(() => {
-    if (preview.isConnected) preview.firstElementChild.textContent = '图片预览暂时不可用。你可以重试下载或复制测试链接。';
+    if (preview.isConnected) preview.firstElementChild.textContent = '图片预览暂时不可用。你可以重试下载。';
   });
 }
 
-export function renderCandidateCopyFeedback(testId, container, copied) {
+export function renderCandidateCopyFeedback(url, container, copied) {
   const feedback = container.querySelector('[data-candidate-copy-feedback]');
   if (copied) {
     feedback.innerHTML = notice('已复制测试介绍链接。');
     return container.querySelector('[data-action="candidate-copy-link"]');
   }
-  feedback.innerHTML = `<label class="mq-copy-field">手动复制测试链接 <input type="url" data-candidate-copy-value readonly value="${text(candidatePublicUrl(testId))}"></label>
-    ${notice('浏览器无法复制，可复制下面的链接。')}`;
+  feedback.innerHTML = `${notice('浏览器无法复制，可手动复制下方链接。')}
+    <label class="mq-copy-field">手动复制测试链接 <input type="url" data-candidate-copy-value readonly value="${text(url)}"></label>`;
   return feedback.querySelector('input');
 }
 

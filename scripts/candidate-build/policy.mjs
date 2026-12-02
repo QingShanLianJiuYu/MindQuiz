@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { parse } from 'acorn';
+import { candidateDetailPath } from '../../js/productRoutes.js';
 
 export const testIds = ['spirit-animal', 'communication-style', 'happiness-source', 'ei-person', 'meeting-role'];
 export const routes = {
   '/': 'index.html',
   '/candidate/': 'candidate/index.html',
-  ...Object.fromEntries(testIds.map(id => [`/candidate/tests/${id}/`, `candidate/tests/${id}/index.html`])),
+  ...Object.fromEntries(testIds.map(id => [candidateDetailPath(id), `candidate/tests/${id}/index.html`])),
 };
 
 export const entry = 'js/candidate-boot.js';
@@ -41,7 +42,6 @@ const shellResources = ['', '/assets/p02-r03/brand-favicon.svg', '/css/candidate
 const resourceExpressions = {
   'js/productArt.js': ['`../assets/${series}/${file}.webp`'],
   'js/productBrand.js': ['../assets/p02-r03/brand-favicon.svg', '../css/product-brand.css'],
-  'js/productShare.js': ['`/candidate/tests/${encodeURIComponent(testId)}`'],
 };
 
 export function parseModule(source) {

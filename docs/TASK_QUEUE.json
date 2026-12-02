@@ -12,7 +12,7 @@
     "VERIFIED",
     "DEFERRED"
   ],
-  "ordering_note": "先评估 P0。依赖满足时首个产品阶段为 P03-R03。为真实风险开任务，不为数量拆分。",
+  "ordering_note": "持续评估 P0；V2.8 首项实施为 RC03-R01。满足依赖的隔离准备和验证可并行。按实际用户价值建立任务。",
   "tasks": [
     {
       "id": "MQD-001",
@@ -2266,6 +2266,145 @@
       "blocker": null,
       "unblock_when": null,
       "next": "本机与同 SHA 托管的真实 WebKit 503→200 均通过，保留原复现与普通静态演练。"
+    },
+    {
+      "id": "MQD-074",
+      "stage": "RC03-R01",
+      "title": "修复邀请链接和图片分享边界",
+      "user_value": "分享时只在获准地址中提供可打开的详情链接",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-073"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "复现环回复制缺陷并记录",
+        "区分预览、验收与配置后的地址",
+        "覆盖 PNG、手动复制和异步重开"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "V2.8 从 bfd75ffe9ea3a7a33f6268c51607c1f4ba8b47a2 开工。"
+    },
+    {
+      "id": "MQD-075",
+      "stage": "RC03-R02",
+      "title": "独立复验指定提交的交付制品",
+      "user_value": "确认交给体验者的是与 CI 同源的五项制品",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-074"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "从指定可信提交重新构建并逐文件比对",
+        "验证错误提交、缺失文件和篡改",
+        "提供可重现体验包"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "V2.8 从 bfd75ffe9ea3a7a33f6268c51607c1f4ba8b47a2 开工。"
+    },
+    {
+      "id": "MQD-076",
+      "stage": "RC03-R03",
+      "title": "验证静态部署响应与资源边界",
+      "user_value": "真实静态部署也保持发行边界和恢复能力",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-074",
+        "MQD-075"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "隔离静态服务器验证 CSP、安全头和缓存",
+        "验证详情直达、未知路由、资源失败及恢复"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "V2.8 从 bfd75ffe9ea3a7a33f6268c51607c1f4ba8b47a2 开工。"
+    },
+    {
+      "id": "MQD-077",
+      "stage": "RC04",
+      "title": "产品化逻辑挑战与数字顺序练习",
+      "user_value": "在独立七项版本中完整体验两个已有研究成果",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-076"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "完善任务说明、答题、评分、解析和重试",
+        "验证手机、键盘、隐私和七项边界",
+        "保留五项制品及回退"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "V2.8 从 bfd75ffe9ea3a7a33f6268c51607c1f4ba8b47a2 开工。"
+    },
+    {
+      "id": "MQD-078",
+      "stage": "RC05",
+      "title": "复核旧题库并选择原创升级",
+      "user_value": "以明确用途改善旧题问题并保持兼容",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-077"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "逐类复核旧题和结果依据",
+        "保留旧 ID、记录和权益",
+        "提交独立新候选和浏览器证据"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "V2.8 从 bfd75ffe9ea3a7a33f6268c51607c1f4ba8b47a2 开工。"
+    },
+    {
+      "id": "MQD-079",
+      "stage": "RC06",
+      "title": "持续实际体验与验证",
+      "user_value": "按真实发现改善发现、答题、报告及维护",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-077",
+        "MQD-078"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "执行实际路径审计",
+        "对可复现的问题修复和回归",
+        "延续安全、隐私、可访问性检查"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "V2.8 从 bfd75ffe9ea3a7a33f6268c51607c1f4ba8b47a2 开工。"
     }
   ]
 }
