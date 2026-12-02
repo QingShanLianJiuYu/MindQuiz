@@ -181,6 +181,29 @@ async function readReport(page, chosen, name, keyboard) {
   assert.equal(page.url(), reportUrl, 'report review leaves the visitor URL untouched');
   assert.equal(await action(page, 'restart-test').innerText(), '用同一套题再练');
   await capture(page, `${name}-suggested-review`);
+  const filter = modal(page).locator('[data-logic-missed-filter]');
+  const missed = questions.length - count;
+  assert.equal(await filter.count(), missed > 0 && missed < questions.length ? 1 : 0,
+    'only reports with both correct and missed answers offer an abbreviated review');
+  if (await filter.count()) {
+    assert.equal(await filter.getAttribute('aria-pressed'), 'false');
+    await filter.focus();
+    await page.keyboard.press('Space');
+    assert.equal(await filter.getAttribute('aria-pressed'), 'true');
+    assert.match(await modal(page).locator('[data-logic-review-count]').innerText(), new RegExp(`显示 ${missed} 道未答对的题`));
+    const visible = reviews.filter({ visible: true });
+    const ids = await visible.evaluateAll(nodes => nodes.map(node => node.dataset.logicQuestion));
+    assert.deepEqual(ids, questions.filter((item, index) => !result[index]).map(item => item.id));
+    await page.keyboard.press('Tab');
+    assert.ok(await visible.first().locator(':scope > summary').evaluate(node => document.activeElement === node));
+    await capture(page, `${name}-missed-only`);
+    await filter.click();
+    assert.equal(await filter.getAttribute('aria-pressed'), 'false');
+    assert.equal(await visible.count(), questions.length);
+    assert.equal(page.url(), reportUrl);
+    await number(reportScore(page), count);
+  }
+
   for (const [index, question] of questions.entries()) {
     const row = modal(page).locator(`[data-logic-question="${question.id}"]`);
     const summary = row.locator(':scope > summary');

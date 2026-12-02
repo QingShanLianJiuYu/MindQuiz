@@ -60,7 +60,7 @@ function recallMarkup(view) {
     ${strip(view.length, view.entered)}
     <p class="mq-memory-status" data-memory-status role="status" aria-atomic="true">${text(recallText(view))}</p>
     <div class="mq-memory-keypad" role="group" aria-label="输入数字">
-      ${view.tokens.map(token => `<button type="button" class="mq-button" data-action="memory-digit" data-digit="${text(token.id)}" aria-label="输入 ${text(token.text)}" aria-disabled="${complete}">${text(token.text)}</button>`).join('')}
+      ${view.tokens.map(token => `<button type="button" class="mq-button" data-action="memory-digit" data-digit="${text(token.id)}" aria-label="输入 ${text(token.text)}" aria-disabled="${complete}"${complete ? ' tabindex="-1"' : ''}>${text(token.text)}</button>`).join('')}
     </div>
     <div class="mq-actions mq-memory-recall-actions">
       ${button('memory-backspace', '删除末位', false, !view.entered.length)}
@@ -75,7 +75,9 @@ function flags(feedback) {
 }
 
 function feedbackTable(feedback, ordinal) {
-  return `<table class="mq-memory-comparison" data-memory-feedback="${text(feedback.roundId)}">
+  const differences = feedback.positions.flatMap((position, index) => position.isCorrect ? [] : [index + 1]);
+  return `${differences.length ? `<p class="mq-memory-microcopy" data-memory-differences>与原顺序不同的位置是第 ${differences.join('、')} 位。</p>` : ''}
+  <table class="mq-memory-comparison" data-memory-feedback="${text(feedback.roundId)}">
     <caption class="mq-memory-visually-hidden">第 ${ordinal} 轮逐位核对</caption>
     <thead><tr><th scope="col">位置</th><th scope="col">原顺序</th><th scope="col">你的输入</th><th scope="col">核对</th></tr></thead>
     <tbody>${feedback.positions.map((position, index) => `<tr data-memory-position-match="${position.isCorrect}">
@@ -130,7 +132,10 @@ export function updateMemoryRecall(view, root) {
   root.querySelector('[data-action="memory-backspace"]').disabled = !entered.length;
   root.querySelector('[data-action="memory-clear"]').disabled = !entered.length;
   root.querySelector('[data-action="memory-submit"]').disabled = !complete;
-  root.querySelectorAll('[data-digit]').forEach(key => key.setAttribute('aria-disabled', String(complete)));
+  root.querySelectorAll('[data-digit]').forEach(key => {
+    key.setAttribute('aria-disabled', String(complete));
+    key.tabIndex = complete ? -1 : 0;
+  });
 }
 
 export function renderMemoryReport(test, result, root, { stageBar }) {
@@ -154,6 +159,7 @@ export function renderMemoryReport(test, result, root, { stageBar }) {
     </section>
     <section class="mq-memory-practice" aria-labelledby="mq-memory-practice-title">
       <h2 id="mq-memory-practice-title">下次可以试试</h2>
+      ${result.exactRounds < result.totalRounds ? `<p>先核对第 ${firstDifference + 1} 轮的不同位置，再挑下面一种记法试试。</p>` : ''}
       <p>四五位数字可以分成两小段，先复原前两位，再接后面。遇到同一个数字连续出现，可以一起记住出现的次数。</p>
       <p>${text(test.limitations)}</p>
     </section>

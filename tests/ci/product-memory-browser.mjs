@@ -109,6 +109,13 @@ async function checkCovered(page, keyboard, expected) {
 async function checkFeedback(scope, expected, supplied) {
   const flags = await scope.locator('[data-memory-position-match]').evaluateAll(rows => rows.map(row => row.dataset.memoryPositionMatch));
   assert.deepEqual(flags, [...expected].map((number, index) => String(number === supplied[index])));
+  const differences = [...expected].flatMap((number, index) => number === supplied[index] ? [] : [index + 1]);
+  const summary = scope.locator('..').locator('[data-memory-differences]');
+  assert.equal(await summary.count(), differences.length > 0 ? 1 : 0, 'different positions are named before the table');
+  if (differences.length) {
+    assert.equal(await summary.innerText(), `与原顺序不同的位置是第 ${differences.join('、')} 位。`);
+  }
+
   const rows = await scope.locator('tbody tr').evaluateAll(nodes => nodes.map(node => [...node.querySelectorAll('td')].map(cell => cell.textContent.trim())));
   for (const [index, cells] of rows.entries()) {
     assert.ok(cells.includes(expected[index]) && cells.includes(supplied[index]), 'the row explains the expected and entered digit');
@@ -230,6 +237,18 @@ async function journey(browser, site, testCase) {
         else await digit(page, id).tap();
       }
       assert.equal(await positions(page), answer);
+      if (keyboard && index === 0) {
+        for (const nextAction of ['backspace', 'clear', 'submit']) {
+          await page.keyboard.press('Tab');
+          assert.ok(await action(page, nextAction).evaluate(node => node === document.activeElement),
+            'the filled keypad stays out of the sequential tab order');
+        }
+        await page.keyboard.press('Backspace');
+        assert.ok(await action(page, 'submit').isDisabled());
+        assert.ok(await root(page).locator('[data-digit]').evaluateAll(keys => keys.every(key => key.tabIndex === 0)));
+        await page.keyboard.press(answer.at(-1));
+        assert.equal(await positions(page), answer);
+      }
       if (index === 4 && (label === 'short' || keyboard)) {
         if (keyboard) await page.keyboard.press('1');
         else await digit(page, '1').tap({ force: true });
@@ -269,6 +288,7 @@ async function journey(browser, site, testCase) {
     assert.ok(await heading.evaluate(node => node === document.activeElement));
     assert.equal(page.url(), reportUrl, 'report review leaves the visitor URL untouched');
     assert.equal(await action(page, 'restart').innerText(), '用同一组数字再练');
+    await checkFeedback(review.locator('[data-memory-feedback]'), targets[reviewIndex], answers[reviewIndex]);
     await picture(page, label + '-suggested-review');
     assert.match(intro, /把原来的数字和你的输入逐位对照/);
     assert.equal(await report.locator('input,textarea,[contenteditable],[data-action*="share"],[data-action*="save"]').count(), 0);

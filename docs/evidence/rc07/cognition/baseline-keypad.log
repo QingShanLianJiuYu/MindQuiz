@@ -1,0 +1,16 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: the filled keypad stays out of the sequential tab order
+    at journey (file:///workspace/work/rc07-cognition/red-suites/tests/ci/product-memory-browser.mjs:243:18)
+    at async file:///workspace/work/rc07-cognition/red-suites/tests/ci/product-memory-browser.mjs:374:33 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

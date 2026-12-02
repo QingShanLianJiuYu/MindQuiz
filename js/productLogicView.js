@@ -102,6 +102,7 @@ export function renderLogicReport(test, result, container, { stageBar }) {
   const questions = new Map(test.questions.map(question => [question.id, question]));
   const firstMiss = result.questions.findIndex(outcome => !outcome.isCorrect);
   const firstReview = Math.max(0, firstMiss);
+  const missed = result.total - result.correctCount;
   container.innerHTML = `${stageBar('close-modal', '退出并清除')}
   <div class="mq-shell mq-stage mq-logic-stage">
     <header class="mq-logic-result-head">
@@ -120,6 +121,10 @@ export function renderLogicReport(test, result, container, { stageBar }) {
     <section class="mq-logic-review" aria-labelledby="mq-logic-review-title">
       <h3 id="mq-logic-review-title">逐题解析</h3>
       <p>${firstMiss < 0 ? '可以先想一遍推导，再对照解法。' : '可以先看这次未答对的题，核对推导经过。'}</p>
+      ${missed > 0 && missed < result.total ? `<div class="mq-actions">
+        <button type="button" class="mq-button" aria-pressed="false" data-logic-missed-filter>只看未答对的 ${missed} 题</button>
+        <p role="status" data-logic-review-count>显示全部 ${result.total} 题</p>
+      </div>` : ''}
       <div class="mq-logic-review-list">${result.questions.map((outcome, index) => {
         const question = questions.get(outcome.questionId);
         return reviewQuestion(question, outcome, categories.get(question.category), index, index === firstReview);
@@ -139,7 +144,16 @@ export function renderLogicReport(test, result, container, { stageBar }) {
       <div class="mq-actions"><button type="button" class="mq-button" data-action="restart-test">用同一套题再练</button><button type="button" class="mq-button mq-primary" data-action="close-modal">退出并清除</button></div>
     </footer>
   </div>`;
-  const review = container.querySelectorAll('[data-logic-question]')[firstReview];
+  const reviews = container.querySelectorAll('[data-logic-question]');
+  const filter = container.querySelector('[data-logic-missed-filter]');
+  filter?.addEventListener('click', () => {
+    const missedOnly = filter.getAttribute('aria-pressed') !== 'true';
+    filter.setAttribute('aria-pressed', String(missedOnly));
+    reviews.forEach((review, index) => { review.hidden = missedOnly && result.questions[index].isCorrect; });
+    container.querySelector('[data-logic-review-count]').textContent = missedOnly
+      ? `显示 ${missed} 道未答对的题` : `显示全部 ${result.total} 题`;
+  });
+  const review = reviews[firstReview];
   container.querySelector('[data-logic-review-start]').addEventListener('click', () => {
     review.open = true;
     review.querySelector('summary').focus();
