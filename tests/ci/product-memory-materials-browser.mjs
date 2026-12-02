@@ -214,7 +214,13 @@ try {
     await click(control(page, 'original'));
     await exercise(page, sets[0], 'original', click);
     assert.equal(await control(page, 'new').count(), 0, 'a fixed-set replay does not rewind the new-material cursor');
-    return { completed: 6, scores: [20,16,16,0,20,20], newSetsExhausted: true };
+    await click(page.getByRole('link', { name: '试试用自己的话复述', exact: true }));
+    await page.waitForURL(url => url.pathname === '/candidate/research/study-recall-practice/');
+    await page.locator('main[data-study-phase="study"]').waitFor();
+    await page.goBack();
+    await stage(page, 'intro');
+    assert.equal(await root(page).locator('[data-memory-positions], [data-memory-stimulus]').count(), 0);
+    return { completed: 6, scores: [20,16,16,0,20,20], newSetsExhausted: true, relatedPracticeAndCleanHistory: true };
   });
 
   await run('short', { width: 320, height: 600 }, async (page, click) => {

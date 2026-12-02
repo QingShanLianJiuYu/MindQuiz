@@ -62,6 +62,9 @@ try {
         nodes.map(node=>node.dataset.testId??node.dataset.internalPractice));
       assert.deepEqual([...cards].sort(),[...testIds].sort());
       assert.equal(await page.evaluate(width=>document.documentElement.scrollWidth===width,viewport.width),true);
+      if (touch && engine === chromium) {
+        assert.equal(await tile(page,'spirit-animal').evaluate(node => getComputedStyle(node).webkitTapHighlightColor), 'rgba(0, 0, 0, 0)');
+      }
       for (const name of groupNames) {
         const region=page.getByRole('region',{name,exact:true});
         assert.ok(await region.locator('.mq-test').count(), 'A topic must contain at least one card');

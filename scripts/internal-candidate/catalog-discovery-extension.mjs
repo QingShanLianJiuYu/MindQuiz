@@ -12,6 +12,8 @@ const css = `
 .mq-product .mq-catalog-topic + .mq-catalog-topic { margin-top: clamp(24px, 4vw, 42px); }
 .mq-product .mq-catalog-topic h3 { margin: 0 0 10px; font-size: 1.18rem; scroll-margin-block-start: 12px; }
 .mq-product .mq-catalog-topic h3:focus { outline: 2px solid var(--mq-accent); outline-offset: 3px; }
+.mq-product .mq-catalog-topic .mq-test { -webkit-tap-highlight-color: transparent; }
+.mq-product .mq-catalog-topic .mq-test:active { border-color: var(--mq-accent); background: var(--mq-wash); }
 `;
 
 export const catalogDiscoveryExtension = {
@@ -28,6 +30,11 @@ export const catalogDiscoveryExtension = {
     const view = 'js/productView.js';
     replace(files, view, related, 'const related = selectCatalogRelated(test.id, relatedTests);');
     files.set(view, Buffer.concat([Buffer.from("import { selectCatalogRelated } from './productCatalogDiscovery.js';\n"), files.get(view)]));
+
+    const memoryFooter = '    </section>\n    <footer class="mq-memory-footer">';
+    replace(files, 'js/productMemoryView.js', memoryFooter, `      <p>刚才记的是数字顺序。还可以练习说出一段说明的结论和适用条件。</p>
+      <div class="mq-actions"><a class="mq-button" href="/candidate/research/study-recall-practice/">试试用自己的话复述</a></div>
+${memoryFooter}`);
 
     const styles = 'css/candidate-shell.css';
     files.set(styles, Buffer.concat([files.get(styles), Buffer.from(css)]));
