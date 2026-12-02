@@ -64,10 +64,10 @@ jobs:
         run: node --test tests/ci/api.test.cjs tests/ci/security.test.cjs tests/ci/csv.test.cjs tests/ci/ledger.test.cjs tests/ci/privacy.test.cjs
 
   browser:
-    name: Desktop and mobile guest browser smoke
+    name: Legacy staged desktop and mobile browser
     # Pin an OS supported by the pinned Playwright browser version.
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -98,6 +98,24 @@ jobs:
           QA_ALL_QUIZZES=1 node --experimental-default-type=module tests/ci/browser.mjs
           node --experimental-default-type=module tests/ci/reliability-browser.mjs
           node --experimental-default-type=module tests/ci/admin-browser.mjs
+
+  guarded-browser:
+    name: Guarded candidate and isolated accounts browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned guarded browser dependency
+        run: |
+          QA_BROWSER_DIR="$RUNNER_TEMP/mindquiz-guarded-browser"
+          npm install --prefix "$QA_BROWSER_DIR" --no-audit --no-fund --no-package-lock playwright@1.56.1
+          "$QA_BROWSER_DIR/node_modules/.bin/playwright" install --with-deps chromium
+          echo "QA_BROWSER_DIR=$QA_BROWSER_DIR" >> "$GITHUB_ENV"
       - name: Test the five-content isolated product candidate
         run: MQ_CANDIDATE_PHASE=5 node --experimental-default-type=module tests/ci/product-browser.mjs
       - name: Test candidate catalog layouts with isolated fixtures
