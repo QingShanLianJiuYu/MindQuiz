@@ -602,3 +602,7 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 `adfe548` 在 Linux WebKit 26 上原生刷新、程序刷新及浏览器刷新都发出第二份文档请求但沿用失败的预加载。`0b520de` 实际扣留样式，首屏仍可读，同一触控刷新使服务器记录样式 `503→200` 和目录五项。精确本机新回归退出 0，基线退出 1。独立四组实际故障还包括品牌样式、入口模块和启动模块，从直达页恢复仍带原始合成查询。最新功能源码的干净构建逐字节一致，独立 Chromium 26 条、保护合同 21 条及静态演练 6 条均退出 0。 [WebKit 前后](evidence/rc02/webkit-retry/independent-receipt.json) · [原始回归](evidence/rc02/webkit-retry/exact-webkit.jsonl) · [精确受测](evidence/rc02/delivery-0b520de/processes.json)
 
 `0b520de` 的 GitHub Actions 六项均成功，真实 WebKit 恢复新增步骤通过。`gh run watch 46800086384 --exit-status` 退出 0。最终制品的实际移动下载样本 348,691 字节，原文件经 PNG 解码匹配同一合成答卷的 960×614 下载记录。 [托管六项](evidence/rc01/remote-ci/46800086384-completed.json) · [真实下载](evidence/rc02/delivery-0b520de/share-downloaded-mobile.png) · [本机和托管的命令退出](evidence/rc02/delivery-0b520de/processes.json)
+
+## V2.8 RC03 网页邀请与可追溯体验包
+
+在精确开工提交 `bfd75ff` 的守卫与独立制品实际复制，剪贴板写入环回地址，界面显示复制成功。新合同在基线退出 1。`8d665ac` 的精确归档重新构建后，31 条 Chromium 检查、22 项制品合同测试外层退出 0。覆盖未配置 HTTPS、环回、验收地址不匹配、合成公开地址、真实剪贴板许可拒绝、手动选择、当前视图较旧回调、重新开启及实际 PNG。 [基线](evidence/rc03/share/baseline-loopback.json) · [精确命令与退出](evidence/rc03/share/processes.json) · [合成公开地址手动复制](evidence/rc03/share/manual-link-fixture.png)

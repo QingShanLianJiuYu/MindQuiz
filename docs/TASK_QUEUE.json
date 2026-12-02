@@ -2276,19 +2276,34 @@
       "depends_on": [
         "MQD-073"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "复现环回复制缺陷并记录",
         "区分预览、验收与配置后的地址",
         "覆盖 PNG、手动复制和异步重开"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
+      "files": [
+        "js/productRoutes.js",
+        "js/productShare.js",
+        "js/productShareActions.js",
+        "js/productView.js",
+        "scripts/build-candidate.mjs",
+        "scripts/candidate-build/policy.mjs",
+        "scripts/candidate-build/shell.html",
+        "scripts/serve-candidate-artifact.mjs",
+        "tests/ci/candidate-build.test.mjs",
+        "tests/ci/product-browser.mjs",
+        "tests/ci/product-release-browser.mjs"
+      ],
+      "tested_code": "8d665acfbf3c23c3f0e585a1b0095d0662fe78f5",
+      "evidence": [
+        "docs/evidence/rc03/share/baseline-loopback.json",
+        "docs/evidence/rc03/share/processes.json"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "V2.8 从 bfd75ffe9ea3a7a33f6268c51607c1f4ba8b47a2 开工。"
+      "next": "合成域名测试、本机预览和异常已通过。托管运行 46872806262 单独记录。"
     },
     {
       "id": "MQD-075",
@@ -2299,19 +2314,23 @@
       "depends_on": [
         "MQD-074"
       ],
-      "status": "READY",
+      "status": "RUNNING",
       "acceptance": [
         "从指定可信提交重新构建并逐文件比对",
         "验证错误提交、缺失文件和篡改",
         "提供可重现体验包"
       ],
-      "files": [],
+      "files": [
+        "scripts/provenance/candidate.mjs",
+        "tests/ci/candidate-provenance.test.mjs",
+        ".github/workflows/quality.yml"
+      ],
       "tested_code": null,
       "evidence": [],
-      "attempts": 0,
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "V2.8 从 bfd75ffe9ea3a7a33f6268c51607c1f4ba8b47a2 开工。"
+      "next": "独立八位候选的干净克隆已输出默认与合成公开配置收据。准备精确发行提交、内部压缩包和 CI 绑定。"
     },
     {
       "id": "MQD-076",

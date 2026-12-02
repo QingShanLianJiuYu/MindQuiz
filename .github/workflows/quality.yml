@@ -144,11 +144,26 @@ jobs:
         run: npm ci --prefix scripts/candidate-build --no-audit --no-fund
       - name: Test the build contract and isolated HTTP boundary
         run: node --test tests/ci/candidate-build.test.mjs tests/ci/candidate-artifact-http.test.mjs
+      - name: Test exact-source candidate provenance and mismatch rejection
+        run: node --test tests/ci/candidate-provenance.test.mjs
       - name: Build and verify the standalone candidate from the checkout
         run: |
           artifact="$RUNNER_TEMP/mindquiz-candidate"
           node scripts/build-candidate.mjs "$artifact"
           node scripts/build-candidate.mjs --verify "$artifact"
+      - name: Independently rebuild from the exact workflow commit
+        run: |
+          test -z "$(git status --porcelain)"
+          receipt="$RUNNER_TEMP/mindquiz-candidate-provenance.json"
+          node scripts/provenance/candidate.mjs "$GITHUB_SHA" "$RUNNER_TEMP/mindquiz-candidate" > "$receipt"
+          cat "$receipt"
+      - name: Archive the digest receipt for this workflow commit
+        uses: actions/upload-artifact@v4
+        with:
+          name: mindquiz-candidate-provenance
+          path: ${{ runner.temp }}/mindquiz-candidate-provenance.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Install pinned candidate browser dependency
         run: |
           QA_BROWSER_DIR="$RUNNER_TEMP/mindquiz-candidate-browser"

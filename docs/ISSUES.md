@@ -205,4 +205,4 @@ RC01 在独立 HTTP、实际请求、主动保存、合成账号及静态服务�
 
 | ID | 状态 | 实测与改动 |
 | --- | --- | --- |
-| MQ-055 | P1，修复待精确回归 | 独立及守卫预览均能复制环回地址并提示成功。公开链接改为仅在明示发行域名匹配时提供。PNG 下载及原报告保留。 [基线真实剪贴板](evidence/rc03/share/baseline-loopback.json) |
+| MQ-055 | P1，候选已验证 | 独立及守卫预览均能复制环回地址并提示成功。公开链接改为仅在明示发行域名匹配时提供。PNG 下载及原报告保留。`8d665ac` 的独立浏览器 31 条和构建合同 22 条退出 0。 [基线真实剪贴板](evidence/rc03/share/baseline-loopback.json) · [精确进程](evidence/rc03/share/processes.json) |

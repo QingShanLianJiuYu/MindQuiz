@@ -1,0 +1,37 @@
+{
+  "tested_commit": "8d665acfbf3c23c3f0e585a1b0095d0662fe78f5",
+  "steps": {
+    "install": {
+      "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "exit": 0,
+      "stdoutSha256": "d8c84657e2dab67a6d666587f03a9df05037bead3470fd29ed8e566ea90d8be8",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "contract": {
+      "command": "node --test tests/ci/candidate-build.test.mjs tests/ci/candidate-artifact-http.test.mjs tests/ci/public-files.test.mjs",
+      "exit": 0,
+      "stdoutSha256": "bc6d5a11e413017fb64a7ca3bd296fa41c20fbce0b950dffe6657e3303a71b8d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build": {
+      "command": "node scripts/build-candidate.mjs ../artifact",
+      "exit": 0,
+      "stdoutSha256": "988ba0984028589d700a00b0754ffed97db6934d5c5d920069b4a2004ecc222a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verify": {
+      "command": "node scripts/build-candidate.mjs --verify ../artifact",
+      "exit": 0,
+      "stdoutSha256": "988ba0984028589d700a00b0754ffed97db6934d5c5d920069b4a2004ecc222a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "browser": {
+      "command": "node tests/ci/product-release-browser.mjs ../artifact",
+      "exit": 0,
+      "stdoutSha256": "d3e97c225a7632c9054b1ba0c53c121e41bac2acfd30eb0b3dcbeea2a676b916",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "browserPassed": 31,
+  "contractPassed": 22
+}
