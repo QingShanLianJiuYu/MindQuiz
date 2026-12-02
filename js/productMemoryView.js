@@ -19,20 +19,33 @@ function button(action, label, primary = false, disabled = false) {
   return `<button type="button" class="mq-button${primary ? ' mq-primary' : ''}" data-action="${action}"${disabled ? ' disabled' : ''}>${label}</button>`;
 }
 
-export function renderMemoryIntro(test, root, { stageBar }) {
+function newMaterialButton(material) {
+  return material.remaining ? button('memory-new', '用新材料练习') : '';
+}
+
+function materialLabel(material) {
+  const modes = { original: '原材料复练', new: '新材料练习', repeat: '本组复练' };
+  return `<p class="mq-category" data-memory-material-id="${text(material.id)}" data-memory-material-mode="${text(material.mode)}">${modes[material.mode]} · ${text(material.label)}</p>`;
+}
+
+export function renderMemoryIntro(test, root, { stageBar, material }) {
   phaseMarkup(root, 'intro', stageBar, '返回测试目录', `
     <header class="mq-memory-intro">
       <p class="mq-category">研究候选</p>
       ${title(test.name)}
       <p class="mq-lead">${text(test.summary)}</p>
     </header>
+    ${material ? `
+      <p class="mq-memory-microcopy">${privacy}</p>
+      <p>这个页面有 ${material.remaining} 组新材料，按顺序选择。退出或刷新后重新从第一组开始。</p>
+      <div class="mq-actions">${button('memory-begin', '用原材料复练', true)}${newMaterialButton(material)}</div>` : ''}
     <section class="mq-memory-instructions" aria-labelledby="mq-memory-how">
       <h2 id="mq-memory-how">怎样练习</h2>
       <ol><li>从左到右观察一排数字，准备好后收起。</li><li>按看到的顺序填回数字，每次填一位。</li><li>填满后核对，再选择下一轮。</li></ol>
       <p>每轮 3 到 5 位。数字可以重复。核对时把原来的数字和你的输入逐位对照。</p>
     </section>
-    <p class="mq-memory-microcopy">${privacy}</p>
-    <div class="mq-actions">${button('memory-begin', '开始练习', true)}</div>`);
+    ${!material ? `<p class="mq-memory-microcopy">${privacy}</p>
+    <div class="mq-actions">${button('memory-begin', '开始练习', true)}</div>` : ''}`);
 }
 
 function roundLabel({ roundIndex, roundCount }) {
@@ -86,7 +99,7 @@ function feedbackTable(feedback, ordinal) {
   </table>`;
 }
 
-export function renderMemoryStage(view, root, { stageBar }) {
+export function renderMemoryStage(view, root, { stageBar, material }) {
   let markup;
   switch (view.phase) {
     case 'study':
@@ -114,7 +127,7 @@ export function renderMemoryStage(view, root, { stageBar }) {
     default:
       return;
   }
-  phaseMarkup(root, view.phase, stageBar, '退出练习', markup);
+  phaseMarkup(root, view.phase, stageBar, '退出练习', material ? materialLabel(material) + markup : markup);
 }
 
 /** Update the entered values without replacing the focused keypad or its controls. */
@@ -138,11 +151,11 @@ export function updateMemoryRecall(view, root) {
   });
 }
 
-export function renderMemoryReport(test, result, root, { stageBar }) {
+export function renderMemoryReport(test, result, root, { stageBar, material }) {
   const firstDifference = Math.max(0, result.rounds.findIndex(round => !round.exactMatch));
   phaseMarkup(root, 'summary', stageBar, '退出并清除', `
     <header class="mq-memory-summary">
-      <p class="mq-category">${text(test.name)}</p>
+      ${material ? materialLabel(material) : `<p class="mq-category">${text(test.name)}</p>`}
       ${title('本次练习总结')}
       <dl class="mq-memory-totals">
         <div><dt>完整复原</dt><dd><strong data-memory-exact-rounds>${result.exactRounds}</strong> / <span data-memory-total-rounds>${result.totalRounds}</span> 轮</dd></div>
@@ -162,10 +175,23 @@ export function renderMemoryReport(test, result, root, { stageBar }) {
       ${result.exactRounds < result.totalRounds ? `<p>先核对第 ${firstDifference + 1} 轮的不同位置，再挑下面一种记法试试。</p>` : ''}
       <p>四五位数字可以分成两小段，先复原前两位，再接后面。遇到同一个数字连续出现，可以一起记住出现的次数。</p>
       <p>${text(test.limitations)}</p>
+      ${material ? '<p>每组分数只描述当次作答。想比较记法时，可以留意自己用了哪些步骤。</p>' : ''}
     </section>
     <footer class="mq-memory-footer">
       <p>${privacy}</p>
-      <div class="mq-actions">${button('memory-restart', '用同一组数字再练')}${button('memory-exit', '退出并清除', true)}</div>
+      ${material ? `<details>
+        <summary>材料与计分版本</summary>
+        <dl><div><dt>材料</dt><dd>${text(result.version.content)}</dd></div>
+          <div><dt>计分</dt><dd>${text(result.version.scoring)}</dd></div>
+          <div><dt>报告</dt><dd>${text(result.version.report)}</dd></div></dl>
+      </details>` : ''}
+      ${material?.remaining === 0 ? '<p>这个页面的新材料都已使用，可以复练当前组或原材料。</p>' : ''}
+      <div class="mq-actions">
+        ${button('memory-restart', '用同一组数字再练')}
+        ${material ? newMaterialButton(material) : ''}
+        ${material && material.mode !== 'original' ? button('memory-original', '用原材料复练') : ''}
+        ${button('memory-exit', '退出并清除', true)}
+      </div>
     </footer>`);
   const review = root.querySelectorAll('[data-memory-review]')[firstDifference];
   root.querySelector('[data-memory-review-start]').addEventListener('click', () => {

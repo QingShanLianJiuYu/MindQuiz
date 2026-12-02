@@ -1,0 +1,16 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('main[data-memory-stage="study"]') to be visible[22m
+
+    at stage (/workspace/MindQuiz/tests/ci/product-memory-materials-browser.mjs:84:60)
+    at /workspace/MindQuiz/tests/ci/product-memory-materials-browser.mjs:239:11
+    at async run (/workspace/MindQuiz/tests/ci/product-memory-materials-browser.mjs:181:20)
+    at async file:///workspace/MindQuiz/tests/ci/product-memory-materials-browser.mjs:220:3 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5

@@ -1,7 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFile } from 'node:fs/promises';
 import { createMemoryAttempt, getMemoryReport, reduceMemoryAttempt } from '../../js/productMemory.js';
 import { memoryTest } from '../../js/productMemoryContent.js';
+import { memoryPracticeMaterials } from '../../js/productMemoryMaterials.js';
+
+const materialKeyFile = new URL('../../docs/evidence/rc12/memory-materials/answer-key.json', import.meta.url);
+const { sets: materialKeys } = JSON.parse(await readFile(materialKeyFile, 'utf8'));
+const definitions = [{ id: 'SM-ORIGINAL', test: memoryTest }, ...memoryPracticeMaterials];
 
 const fixture = {
   id: 'recall-fixture',
@@ -249,5 +255,56 @@ for (const [label, guesses, flags, counts, correctPositions, exactRounds] of vec
         })),
       })),
     });
+  });
+}
+
+
+test('four material groups have independent key, unique versions and distinct fixed rounds', () => {
+  assert.deepEqual(definitions.map(set => set.id), materialKeys.map(key => key.id));
+  const contents = new Set();
+  const sequences = new Set();
+  for (const [index, set] of definitions.entries()) {
+    const key = materialKeys[index];
+    const { tokens, rounds, versions, id } = set.test;
+    assert.equal(id, 'sequence-memory');
+    assert.equal(versions.scoring, memoryTest.versions.scoring);
+    assert.ok(!contents.has(versions.content));
+    contents.add(versions.content);
+    assert.deepEqual(tokens.map(token => token.id).join(''), '123456789');
+    assert.deepEqual(rounds.map(round => round.id), key.roundIds);
+    assert.deepEqual(rounds.map(round => round.sequence.length), [3, 3, 4, 5, 5]);
+    assert.deepEqual(rounds.map(round => round.sequence.join('')), key.targets);
+    for (const round of rounds) {
+      const digits = round.sequence.join('');
+      assert.match(digits, /^[1-9]{3,5}$/);
+      assert.ok(!sequences.has(digits));
+      sequences.add(digits);
+      if (index > 0) {
+        assert.ok(Object.isFrozen(set.test) && Object.isFrozen(round.sequence));
+      }
+    }
+    assert.match(key.targets.at(-1), /(\d)\1/);
+  }
+  assert.equal(sequences.size, 20);
+});
+
+for (const [index, key] of materialKeys.entries()) {
+  test(`independent positional and full-round outcomes, ${key.id}`, () => {
+    const definition = definitions[index].test;
+    let state = createMemoryAttempt(definition, 'rc12-' + key.id);
+    for (const [roundIndex, answer] of key.answers.entries()) {
+      const next = confirm(state, answer);
+      const round = next.roundResults.at(-1);
+      assert.equal(round.roundId, key.roundIds[roundIndex]);
+      assert.equal(round.positions.map(position => position.expectedTokenId).join(''), key.targets[roundIndex]);
+      assert.equal(round.correctPositions, key.positionCounts[roundIndex]);
+      state = act(next, 'next');
+    }
+    const report = getMemoryReport(state);
+    assert.equal(report.totalPositions, 20);
+    assert.equal(report.totalRounds, 5);
+    assert.equal(report.correctPositions, key.correctPositions);
+    assert.equal(report.exactRounds, key.exactRounds);
+    assert.deepEqual(report.version, definition.versions);
   });
 }

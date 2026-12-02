@@ -4,13 +4,14 @@ import { memoryTest } from './productMemoryContent.js';
 import { renderMemoryIntro, renderMemoryReport, renderMemoryStage, updateMemoryRecall } from './productMemoryView.js';
 
 const catalog = '/candidate/';
+const originalMaterial = Object.freeze({ id: 'SM-ORIGINAL', label: '原固定组', test: memoryTest });
 const prefix = 'memory-';
 const controls = new Map([
   ['cover', 'cover'], ['resume', 'resume'], ['digit', 'choose'], ['backspace', 'backspace'],
   ['clear', 'clear'], ['submit', 'submit'], ['next', 'next'],
 ]);
 
-export function mountMemoryPractice({ stageBar, returnToCatalog = () => location.assign(catalog) }) {
+export function mountMemoryPractice({ stageBar, returnToCatalog = () => location.assign(catalog), materials = [] }) {
   const root = document.createElement('main');
   root.setAttribute('data-memory-research', '');
   const exit = document.createElement('dialog');
@@ -29,10 +30,13 @@ export function mountMemoryPractice({ stageBar, returnToCatalog = () => location
   installCandidateBrand(document);
   document.body.replaceChildren(root, exit);
 
-  const context = { stageBar };
   let state = null;
+  let activeMaterial = originalMaterial;
+  let practiceMode = 'original';
+  let nextMaterialIndex = 0;
   let serial = 0;
   let lastPointer;
+  let pendingTouch;
   let exitTrigger = null;
 
   function focusHeading() {
@@ -40,10 +44,11 @@ export function mountMemoryPractice({ stageBar, returnToCatalog = () => location
   }
 
   function view(message) {
-    const round = memoryTest.rounds[state.roundIndex];
+    const { rounds, tokens } = activeMaterial.test;
+    const round = rounds[state.roundIndex];
     const visible = {
-      phase: state.phase, roundIndex: state.roundIndex, roundCount: memoryTest.rounds.length,
-      length: round.sequence.length, entered: state.input, tokens: memoryTest.tokens, message,
+      phase: state.phase, roundIndex: state.roundIndex, roundCount: rounds.length,
+      length: round.sequence.length, entered: state.input, tokens, message,
     };
     if (state.phase === 'study') visible.studySequence = round.sequence;
     if (state.phase === 'feedback') visible.feedback = state.roundResults.at(-1);
@@ -51,8 +56,14 @@ export function mountMemoryPractice({ stageBar, returnToCatalog = () => location
   }
 
   function render() {
-    if (!state) renderMemoryIntro(memoryTest, root, context);
-    else if (state.phase === 'summary') renderMemoryReport(memoryTest, getMemoryReport(state), root, context);
+    const test = activeMaterial.test;
+    const material = materials.length ? {
+      id: activeMaterial.id, label: activeMaterial.label, mode: practiceMode,
+      remaining: materials.length - nextMaterialIndex,
+    } : null;
+    const context = { stageBar, material };
+    if (!state) renderMemoryIntro(test, root, context);
+    else if (state.phase === 'summary') renderMemoryReport(test, getMemoryReport(state), root, context);
     else renderMemoryStage(view(), root, context);
     focusHeading();
   }
@@ -76,7 +87,11 @@ export function mountMemoryPractice({ stageBar, returnToCatalog = () => location
     if (exit.open) exit.close();
     exitTrigger = null;
     lastPointer = undefined;
+    pendingTouch = undefined;
     state = null;
+    activeMaterial = originalMaterial;
+    practiceMode = 'original';
+    nextMaterialIndex = 0;
     render();
   }
 
@@ -101,13 +116,26 @@ export function mountMemoryPractice({ stageBar, returnToCatalog = () => location
     exitTrigger = null;
   }
 
+  function start(material, mode) {
+    const attempt = createMemoryAttempt(material.test, ++serial);
+    if (!attempt) return;
+    state = attempt;
+    activeMaterial = material;
+    practiceMode = mode;
+    if (mode === 'new') nextMaterialIndex++;
+    render();
+  }
+
   function handle(name, token, trigger) {
     if (document.hidden || exit.open) return;
-    if (name === 'begin' || name === 'restart') {
-      if (name === 'begin' ? state !== null : state?.phase !== 'summary') return;
-      state = createMemoryAttempt(memoryTest, ++serial);
-      render();
-      return;
+    const completed = state?.phase === 'summary';
+    if (name === 'begin' && !state) return start(originalMaterial, 'original');
+    if (name === 'restart' && completed) {
+      return start(activeMaterial, activeMaterial === originalMaterial ? 'original' : 'repeat');
+    }
+    if (name === 'original' && completed && materials.length) return start(originalMaterial, 'original');
+    if (name === 'new' && (!state || completed) && materials[nextMaterialIndex]) {
+      return start(materials[nextMaterialIndex], 'new');
     }
     if (name === 'exit') {
       askToLeave(trigger);
@@ -117,17 +145,33 @@ export function mountMemoryPractice({ stageBar, returnToCatalog = () => location
     if (type) dispatch(type, token);
   }
 
+  if (materials.length) {
+    root.addEventListener('pointerdown', event => {
+      pendingTouch = event.isTrusted && event.pointerType === 'touch'
+        ? { x: event.clientX, y: event.clientY } : undefined;
+    });
+    root.addEventListener('pointercancel', () => { pendingTouch = undefined; });
+  }
+
   root.addEventListener('click', event => {
     const button = event.target.closest('[data-action^="memory-"]');
-    if (!button) return;
+    const { clientX: x, clientY: y, detail, timeStamp } = event;
+    // WebKit can use detail 1 for two consecutive touches. Check the
+    // physical press in the material-choice experience without blocking keys.
+    const fromTouch = detail > 0 && pendingTouch && Math.hypot(x - pendingTouch.x, y - pendingTouch.y) <= 6;
+    pendingTouch = undefined;
+    if (!button) {
+      if (materials.length) lastPointer = undefined;
+      return;
+    }
     const name = button.dataset.action.slice(prefix.length);
     const phase = state?.phase ?? 'intro';
-    // Chromium can cluster different nearby touch targets into the same click count.
-    // Only suppress a repeat near the point of the previous phase's activation.
-    const { clientX: x, clientY: y, detail } = event;
-    if (detail > 1 && lastPointer && lastPointer.phase !== phase &&
+    const repeatedCover = fromTouch && name === 'digit' && lastPointer?.touch && lastPointer.action === 'cover' &&
+      timeStamp - lastPointer.at <= 350;
+    const repeated = detail > 1 || repeatedCover;
+    if (repeated && lastPointer && lastPointer.phase !== phase &&
         Math.hypot(x - lastPointer.x, y - lastPointer.y) <= 6) return;
-    lastPointer = detail > 0 ? { x, y, phase } : undefined;
+    lastPointer = detail > 0 ? { x, y, phase, action: name, at: timeStamp, touch: Boolean(fromTouch) } : undefined;
     handle(name, button.dataset.digit, button);
   });
 

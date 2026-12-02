@@ -1,0 +1,42 @@
+{
+  "selection": "按明确选择取下一组，原组或同组复练不消耗新组游标。刷新或离开后清空页内游标。",
+  "scoring": "逐位比较，整轮每位相同才算完整复原。数字可重复。",
+  "sets": [
+    {
+      "id": "SM-ORIGINAL",
+      "roundIds": ["SMR-01", "SMR-02", "SMR-03", "SMR-04", "SMR-05"],
+      "targets": ["649", "397", "5817", "75213", "86624"],
+      "answers": ["649", "397", "5817", "75213", "86624"],
+      "positionCounts": [3, 3, 4, 5, 5],
+      "correctPositions": 20,
+      "exactRounds": 5
+    },
+    {
+      "id": "SM-NEW-01",
+      "roundIds": ["SM-NEW-01-01", "SM-NEW-01-02", "SM-NEW-01-03", "SM-NEW-01-04", "SM-NEW-01-05"],
+      "targets": ["274", "918", "5362", "94175", "72258"],
+      "answers": ["274", "981", "5362", "94175", "72528"],
+      "positionCounts": [3, 1, 4, 5, 3],
+      "correctPositions": 16,
+      "exactRounds": 3
+    },
+    {
+      "id": "SM-NEW-02",
+      "roundIds": ["SM-NEW-02-01", "SM-NEW-02-02", "SM-NEW-02-03", "SM-NEW-02-04", "SM-NEW-02-05"],
+      "targets": ["853", "261", "3479", "68425", "19553"],
+      "answers": ["111", "999", "1111", "33333", "22222"],
+      "positionCounts": [0, 0, 0, 0, 0],
+      "correctPositions": 0,
+      "exactRounds": 0
+    },
+    {
+      "id": "SM-NEW-03",
+      "roundIds": ["SM-NEW-03-01", "SM-NEW-03-02", "SM-NEW-03-03", "SM-NEW-03-04", "SM-NEW-03-05"],
+      "targets": ["491", "638", "2517", "83642", "77496"],
+      "answers": ["491", "638", "2517", "83642", "77496"],
+      "positionCounts": [3, 3, 4, 5, 5],
+      "correctPositions": 20,
+      "exactRounds": 5
+    }
+  ]
+}
