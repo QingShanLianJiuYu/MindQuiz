@@ -1,0 +1,310 @@
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { join, resolve } from 'node:path';
+import { startCandidateArtifact } from '../../scripts/serve-candidate-artifact.mjs';
+import { observeArtifactTraffic, runStandaloneCandidateJourneys } from './product-browser.mjs';
+
+const ids = ['spirit-animal', 'communication-style', 'happiness-source', 'ei-person', 'meeting-role'];
+const candidatePath = '/candidate/';
+const criticalStylesheet = '/css/product-candidate.css';
+const missingDetail = '/candidate/tests/not-an-open-test';
+const detailPath = id => candidatePath + 'tests/' + id;
+const modal = page => page.locator('#modal-content');
+const controls = (page, action) => modal(page).locator(`[data-action="${action}"]`);
+const heading = page => modal(page).locator('[data-quiz-heading]');
+const cards = page => page.locator('.mq-test[data-test-id]');
+const retryControl = page => page.getByRole('link', { name: /刷新页面|重新加载|重试/ }).or(
+  page.getByRole('button', { name: /刷新页面|重新加载|重试/ }),
+);
+
+assert.equal(process.argv.length, 3, 'Usage: node tests/ci/product-release-browser.mjs <generated candidate artifact>');
+const artifact = resolve(process.argv[2]);
+const requireBrowser = createRequire(process.env.QA_BROWSER_DIR
+  ? join(resolve(process.env.QA_BROWSER_DIR), 'package.json') : import.meta.url);
+const { chromium } = requireBrowser('playwright');
+const evidenceDir = process.env.MQ_CANDIDATE_EVIDENCE_DIR ? resolve(process.env.MQ_CANDIDATE_EVIDENCE_DIR) : null;
+if (evidenceDir) await mkdir(evidenceDir, { recursive: true });
+
+function record(check, actual) {
+  console.log(JSON.stringify({ check, result: 'pass', ...actual }));
+}
+
+async function capture(page, name) {
+  if (evidenceDir) await page.screenshot({ path: join(evidenceDir, name + '.png'), animations: 'disabled' });
+}
+
+async function capturePendingPaint(page, bounds) {
+  // Capture the actual pending paint without waiting for the held stylesheet's font readiness.
+  const tools = await page.context().newCDPSession(page);
+  let timer;
+  try {
+    const captureDeadline = new Promise((resolve, reject) => {
+      timer = setTimeout(() => reject(new Error('No first-screen raster while critical styles are pending')), 4000);
+    });
+    const { data } = await Promise.race([tools.send('Page.captureScreenshot', { format: 'png' }), captureDeadline]);
+    if (evidenceDir) {
+      await writeFile(join(evidenceDir, 'release-critical-style-pending-320.png'), Buffer.from(data, 'base64'));
+    }
+    const tones = await page.evaluate(async ({ encoded, rect }) => {
+      const picture = new Image();
+      picture.src = 'data:image/png;base64,' + encoded;
+      await picture.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = picture.width;
+      canvas.height = picture.height;
+      const graphics = canvas.getContext('2d');
+      graphics.drawImage(picture, 0, 0);
+      const scale = picture.width / innerWidth;
+      const { data: pixels } = graphics.getImageData(
+        Math.floor(rect.x * scale), Math.floor(rect.y * scale),
+        Math.floor(rect.width * scale), Math.floor(rect.height * scale),
+      );
+      let darkest = 255;
+      let lightest = 0;
+      for (let index = 0; index < pixels.length; index += 4) {
+        const tone = (pixels[index] + pixels[index + 1] + pixels[index + 2]) / 3;
+        darkest = Math.min(darkest, tone);
+        lightest = Math.max(lightest, tone);
+      }
+      return { darkest, lightest };
+    }, { encoded: data, rect: bounds });
+    assert.ok(tones.lightest - tones.darkest >= 45, 'pending retry text must actually paint on screen');
+    return tones;
+  } finally {
+    clearTimeout(timer);
+    await tools.detach();
+  }
+}
+
+async function assertCatalog(page) {
+  await cards(page).nth(4).waitFor();
+  assert.deepEqual(await cards(page).evaluateAll(nodes => nodes.map(node => node.dataset.testId)), ids);
+}
+
+async function assertFocused(locator) {
+  assert.ok(await locator.evaluate(node => node === document.activeElement));
+}
+
+async function firstScreen(locator) {
+  const bounds = await locator.boundingBox();
+  assert.ok(bounds && bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= 321 &&
+    bounds.y + bounds.height <= 601, 'recovery remains within the 320×600 first viewport');
+  return bounds;
+}
+
+async function assertNoOldScreen(page) {
+  assert.equal(await page.locator('#start-random-test, #auth-modal, #points-badge-slot, .paywall-modal').count(), 0);
+  assert.equal(await cards(page).count(), 0, 'candidate controls have not mounted while startup is incomplete');
+  assert.equal(await controls(page, 'start-test').count(), 0);
+}
+
+async function artifactEndpoints(site) {
+  const sharedPaths = ['/', candidatePath, ...ids.flatMap(id => [detailPath(id), detailPath(id) + '/'])];
+  const found = {};
+  for (const path of sharedPaths) {
+    const response = await fetch(site.origin + path);
+    assert.equal(response.status, 200, path);
+    assert.match(response.headers.get('content-type'), /text\/html/, path);
+    assert.match(response.headers.get('x-robots-tag'), /noindex/, path);
+    assert.match(response.headers.get('content-security-policy'), /connect-src 'none'/, path);
+    const document = await response.text();
+    assert.match(document, /MindQuiz/, path);
+    assert.doesNotMatch(document, /cdn\.tailwindcss|cdnjs|localhost:3001|吉卜力|宫崎骏|ghibli-character|recharge\.html/, path);
+    found[path] = document;
+  }
+  const excluded = [
+    '/js/data.js', '/js/main.js', '/js/auth.js', '/js/api.js', '/js/paywall.js',
+    '/js/userCenter.js', '/admin.html', '/recharge.html', '/api/health', '/api/user/me',
+    missingDetail, '/candidate/tests/ghibli-character',
+    '/candidate/research/big-five/', '/candidate/research/logic-challenge/', '/candidate/research/pair-planning/',
+    '/js/productBigFive.js', '/js/productLogic.js', '/js/productPairPlanController.js',
+  ];
+  for (const path of excluded) {
+    assert.equal((await fetch(site.origin + path, { redirect: 'manual' })).status, 404, path);
+  }
+  const markup = found[candidatePath];
+  const entry = markup.match(/<script\b(?=[^>]*\btype=["']module["'])[^>]*\bsrc=["']([^"']+)["']/i)?.[1];
+  assert.ok(entry, 'artifact HTML provides a static module entry');
+  const modulePath = new URL(entry, site.url).pathname;
+  assert.equal((await fetch(site.origin + modulePath)).status, 200);
+  assert.equal((await fetch(site.origin + criticalStylesheet)).status, 200);
+  record('standalone static HTTP bounds', { documents: sharedPaths.length, excluded404: excluded.length, modulePath });
+  return modulePath;
+}
+
+async function withNarrowPage(browser, site, work, { expectedMissing = [] } = {}) {
+  const context = await browser.newContext({
+    viewport: { width: 320, height: 600 },
+    hasTouch: true,
+    isMobile: true,
+    reducedMotion: 'reduce',
+    acceptDownloads: true,
+  });
+  try {
+    const verifyTraffic = observeArtifactTraffic(context, site, { expectedMissing });
+    await context.route('**/*', route => new URL(route.request().url()).origin === site.origin
+      ? route.continue() : route.abort());
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const details = await work(page);
+    assert.deepEqual(errors, []);
+    assert.deepEqual(await page.evaluate(() => Object.keys(sessionStorage)), []);
+    return { ...details, ...await verifyTraffic(), viewport: [320, 600] };
+  } finally {
+    await context.close();
+  }
+}
+
+async function checkCriticalDelay(page, site) {
+  const intro = detailPath('ei-person');
+  let pendingPaint;
+  let finish;
+  const pending = new Promise(resolve => { finish = resolve; });
+  await page.route(site.origin + criticalStylesheet, async route => {
+    await pending;
+    await route.continue();
+  });
+  try {
+    await Promise.all([
+      page.waitForRequest(site.origin + criticalStylesheet),
+      page.goto(site.origin + intro, { waitUntil: 'commit' }),
+    ]);
+    const retry = retryControl(page);
+    await retry.waitFor();
+    const bounds = await firstScreen(retry);
+    await assertNoOldScreen(page);
+    pendingPaint = await capturePendingPaint(page, bounds);
+  } finally {
+    finish();
+  }
+  await controls(page, 'start-test').waitFor();
+  assert.match(await heading(page).innerText(), /恢复精力/);
+  await assertFocused(heading(page));
+  return { path: intro, readableStaticRetry: true, paintedRetryTones: pendingPaint, introAppearedAfterLayout: true };
+}
+
+async function checkInitialFailure(page, site, resource, gesture) {
+  const target = site.origin + resource;
+  let unavailable = true;
+  const responses = [];
+  let documents = 0;
+  page.on('response', response => { if (response.url() === target) responses.push(response.status()); });
+  page.on('request', request => {
+    if (request.isNavigationRequest() && new URL(request.url()).pathname === candidatePath) documents++;
+  });
+  await page.route(target, route => unavailable
+    ? route.fulfill({ status: 503, contentType: 'text/plain', body: 'Temporary release-browser fixture' })
+    : route.continue());
+
+  const failed = page.waitForResponse(response => response.url() === target && response.status() === 503);
+  await page.goto(site.url);
+  await failed;
+  const retry = retryControl(page);
+  await retry.waitFor();
+  await firstScreen(retry);
+  await assertNoOldScreen(page);
+  await capture(page, gesture === 'touch' ? 'release-entry-503-320' : 'release-style-503-320');
+  unavailable = false;
+  const recovered = page.waitForResponse(response => response.url() === target && response.status() === 200);
+  if (gesture === 'touch') {
+    await retry.tap();
+  } else {
+    for (let attempts = 0; attempts < 6; attempts++) {
+      if (await retry.evaluate(node => document.activeElement === node)) break;
+      await page.keyboard.press('Tab');
+    }
+    await assertFocused(retry);
+    await page.keyboard.press('Enter');
+  }
+  await recovered;
+  await assertCatalog(page);
+  assert.ok(responses.includes(503) && responses.at(-1) === 200);
+  assert.equal(documents, 2, 'retry made a new same-path document request');
+  return { resource, gesture, responses, documents, recoveredDirectory: true };
+}
+
+async function checkNavigation(page, site) {
+  const test = ids[1];
+  await page.goto(site.url);
+  await assertCatalog(page);
+  await page.locator(`.mq-test[data-test-id="${test}"]`).tap();
+  await controls(page, 'start-test').waitFor();
+  assert.equal(new URL(page.url()).pathname, detailPath(test));
+  await assertFocused(heading(page));
+  await page.goBack();
+  await page.locator('#test-modal').waitFor({ state: 'hidden' });
+  assert.equal(new URL(page.url()).pathname, candidatePath);
+  await page.goForward();
+  await controls(page, 'start-test').waitFor();
+  assert.equal(new URL(page.url()).pathname, detailPath(test));
+  await assertFocused(heading(page));
+  await controls(page, 'start-test').tap();
+  await modal(page).locator('[data-option-id="C-01-A"]').tap();
+  await controls(page, 'next-question').tap();
+  await page.reload();
+  await controls(page, 'start-test').waitFor();
+  assert.equal(await controls(page, 'resume-test').count(), 0, 'refresh does not turn an unconsented answer into a draft');
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), []);
+  await page.goto(site.origin + detailPath(test) + '/');
+  await controls(page, 'start-test').waitFor();
+  assert.match(await heading(page).innerText(), /沟通风格/);
+  const missing = await page.goto(site.origin + missingDetail);
+  assert.equal(missing.status(), 404);
+  assert.equal(await cards(page).count(), 0);
+  return { canonicalPath: detailPath(test), nativeHistory: ['back', 'forward', 'refresh'], trailingSlashDirect: true, unknownStatus: 404 };
+}
+
+async function checkMalformedDraft(page, site) {
+  const id = ids[0];
+  const key = 'mindquiz.p02-r01.draft.' + id;
+  await page.goto(site.url);
+  await assertCatalog(page);
+  // Positive resume and expiry are verified by the full suite. Here only damage to the persisted record is injected.
+  const valid = {
+    contentVersion: 'spirit-animal-p02-r01-content-v1',
+    scoringVersion: 'p02-r01-weighted-highest-ties-v1',
+    questionId: 'A-02',
+    expiresAt: Date.now() + 3_600_000,
+    choices: { 'A-01': 'A-01-A' },
+  };
+  const cases = [
+    ['invalid JSON', '{truncated'],
+    ['obsolete content', JSON.stringify({ ...valid, contentVersion: 'obsolete-v1' })],
+    ['unknown option', JSON.stringify({ ...valid, choices: { 'A-01': 'A-01-NOT-AN-OPTION' } })],
+  ];
+  for (const [name, value] of cases) {
+    await page.evaluate(([storageKey, raw]) => localStorage.setItem(storageKey, raw), [key, value]);
+    await page.goto(site.origin + detailPath(id));
+    await controls(page, 'start-test').waitFor();
+    assert.equal(await controls(page, 'resume-test').count(), 0, name);
+    await modal(page).getByText(/草稿已过期或与当前版本不符/).waitFor();
+    assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), [], name);
+  }
+  return { id, rejectedCases: cases.map(([label]) => label), noHistoryOrDraftPersisted: true };
+}
+
+const site = await startCandidateArtifact({ root: artifact, port: 0 });
+let browser;
+try {
+  const entry = await artifactEndpoints(site);
+  browser = await chromium.launch({
+    headless: true,
+    ...(process.env.MQ_CHROMIUM_EXECUTABLE ? { executablePath: process.env.MQ_CHROMIUM_EXECUTABLE } : {}),
+  });
+  record('standalone narrow critical CSS delay', await withNarrowPage(browser, site, page => checkCriticalDelay(page, site)));
+  record('standalone module failure and native touch recovery', await withNarrowPage(browser, site,
+    page => checkInitialFailure(page, site, entry, 'touch')));
+  record('standalone critical CSS failure and keyboard recovery', await withNarrowPage(browser, site,
+    page => checkInitialFailure(page, site, criticalStylesheet, 'keyboard')));
+  record('standalone native navigation and strict missing route', await withNarrowPage(browser, site,
+    page => checkNavigation(page, site), { expectedMissing: [missingDetail] }));
+  record('standalone malformed and obsolete drafts', await withNarrowPage(browser, site,
+    page => checkMalformedDraft(page, site)));
+  await runStandaloneCandidateJourneys(browser, site);
+} finally {
+  await browser?.close();
+  await site.close();
+}

@@ -111,6 +111,35 @@ jobs:
       - name: Test accounts with the real API and isolated SQLite
         run: node --experimental-default-type=module tests/ci/account-browser.mjs
 
+  candidate-artifact:
+    name: Standalone candidate build and browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked artifact build dependencies
+        run: npm ci --prefix scripts/candidate-build --no-audit --no-fund
+      - name: Test the build contract and isolated HTTP boundary
+        run: node --test tests/ci/candidate-build.test.mjs tests/ci/candidate-artifact-http.test.mjs
+      - name: Build and verify the standalone candidate from the checkout
+        run: |
+          artifact="$RUNNER_TEMP/mindquiz-candidate"
+          node scripts/build-candidate.mjs "$artifact"
+          node scripts/build-candidate.mjs --verify "$artifact"
+      - name: Install pinned candidate browser dependency
+        run: |
+          QA_BROWSER_DIR="$RUNNER_TEMP/mindquiz-candidate-browser"
+          npm install --prefix "$QA_BROWSER_DIR" --no-audit --no-fund --no-package-lock playwright@1.56.1
+          "$QA_BROWSER_DIR/node_modules/.bin/playwright" install --with-deps chromium
+          echo "QA_BROWSER_DIR=$QA_BROWSER_DIR" >> "$GITHUB_ENV"
+      - name: Test all five candidates against the standalone artifact
+        run: node tests/ci/product-release-browser.mjs "$RUNNER_TEMP/mindquiz-candidate"
+
   research-browser:
     name: Opted-in research browser
     runs-on: ubuntu-24.04

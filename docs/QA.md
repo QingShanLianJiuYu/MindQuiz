@@ -568,3 +568,7 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 ## P05 白名单上的旧站 CI
 
 此前完整归档的旧站浏览器使用继承的整目录夹具，另有实际默认暂存范围和首页冒烟。`1991daf` 将旧站工作流直接切到现有白名单，并显式包含管理端。21 文件上的指定 404、30 游客、13 可靠性和管理端均记录通过。环境切换造成外层 Bash 退出码缺失，定向管理冒烟独立退出 0。GitHub Actions 仍未触发。 [范围及实际步骤](evidence/mq-v2/ci-public-stage/README.md) · [最后通过日志和限制](evidence/mq-v2/ci-public-stage/result.json)
+
+## RC01 独立精品构建
+
+工作从 `890faad` 继续。本地与远端 SHA 相同，工作区无未提交内容。`890faad` 的旧站 21 文件工作流 Bash 原样提取，上海时间 10:18 至 10:26 完整执行，30 游客、13 可靠性、1 管理均通过，外层退出 0。使用隔离的系统 Chromium 和声明的工具路径。GitHub 托管运行另行记录。 [源与命令](RC01.md) · [完整退出与序列](evidence/rc01/legacy-workflow/verified.json) · [原始日志](evidence/rc01/legacy-workflow/browser-step.stdout)

@@ -1,6 +1,8 @@
 # MindQuiz 研发恢复
 
-使用 `codex/mindquiz-development`。接管固定基线 `07a1718`，上一轮运行代码 `6f9d2d5`。收到中断后的第一步是检查 Git 分支、工作区和队列中 `RUNNING` 项。项目状态文件与 QA 记录决定最后实际验证的范围。 [状态](PROJECT_STATE.md) · [队列](TASK_QUEUE.json) · [回归记录](QA.md)
+使用 `codex/mindquiz-development`。V2.4 的本地和远端起点是 `890faad7e58ef9b71d2dbbabdc354e7349e5f53b`。恢复时检查 Git 分支、工作区和 `RUNNING` 条目，按项目状态和 QA 记录选择最后实际受测版本。 [状态](PROJECT_STATE.md) · [队列](TASK_QUEUE.json) · [回归记录](QA.md)
+
+RC01 使用 `node scripts/build-candidate.mjs <新目录>` 和 `node scripts/serve-candidate-artifact.mjs <制品>`。旧站步骤的本地外层退出码已经补证。完成 RC01 后复验并修复报告版本区反向键盘跳转。 [RC01 命令](RC01.md) · [旧站退出证据](evidence/rc01/legacy-workflow/verified.json)
 
 ## 当前工作
 

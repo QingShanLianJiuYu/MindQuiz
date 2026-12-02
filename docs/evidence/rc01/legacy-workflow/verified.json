@@ -1,0 +1,29 @@
+{
+  "commit": "890faad7e58ef9b71d2dbbabdc354e7349e5f53b",
+  "workflowBodySha256": "452de092c7c20b6a2c430a3c07d5877ddbd8ae045a72be6397e13033e86d31ca",
+  "exactBashExit": 0,
+  "startedUtc": "2026-12-02T02:18:00.377536192Z",
+  "finishedUtc": "2026-12-02T02:26:56.650633660Z",
+  "stagedFiles": 21,
+  "guestCases": 30,
+  "reliabilityCases": 13,
+  "adminCases": 1,
+  "failedCaseRows": 0,
+  "githubActionsDispatched": false,
+  "localRunner": {
+    "node": "v22.23.5",
+    "playwright": "1.56.1",
+    "chromium": "156.0.8078.79",
+    "listen": "127.0.0.1:5500",
+    "adaptations": [
+      "local tool PATH and QA_BROWSER_DIR",
+      "fresh RUNNER_TEMP",
+      "system Chromium public launch option shim",
+      "public CDN assets via configured cloud network proxy"
+    ]
+  },
+  "raw": {
+    "stdout": "10e1d3205e7112ad6fd2f004765c11d16fd9ab2de5d5314f2bbef86e2996c979",
+    "stderr": "ca2436e8f924c60593a6cfe66f5fc441a315b86c84d325f663476fc2bb474f18"
+  }
+}

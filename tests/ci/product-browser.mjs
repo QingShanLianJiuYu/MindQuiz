@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { get } from 'node:http';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { startProductCandidate } from '../../scripts/serve-product-candidate.mjs';
 
 // Fixed numerical expectations were worked out from CONTENT.md's frozen
@@ -268,7 +269,33 @@ async function verifyPng(download, filename, previewData) {
   return { width, height, bytes: bytes.length };
 }
 
-async function observePage(browser, site, viewport, run, { intentionalOffline = false } = {}) {
+/** Candidate release networking and browser data checks also used by its startup/navigation tests. */
+export function observeArtifactTraffic(context, site, { expectedMissing = [] } = {}) {
+  const allowed = new Set([
+    ...site.manifest.files.map(file => '/' + file.path),
+    ...Object.keys(site.manifest.routes),
+    ...site.manifest.testIds.flatMap(id => [`/candidate/tests/${id}`, `/candidate/tests/${id}/`]),
+    '/candidate',
+    ...expectedMissing,
+  ]);
+  const requests = [];
+  context.on('request', request => {
+    const url = new URL(request.url());
+    if (url.protocol !== 'blob:' && url.protocol !== 'data:') {
+      requests.push({ origin: url.origin, pathname: url.pathname, method: request.method() });
+    }
+  });
+  return async () => {
+    assert.deepEqual(requests.filter(({ origin, pathname, method }) =>
+      origin !== site.origin || method !== 'GET' || !allowed.has(pathname)), [],
+    'standalone browser should only request same-origin candidate files');
+    assert.deepEqual(await context.cookies(), [], 'no cookie is set by the standalone candidate');
+    assert.equal(context.serviceWorkers().length, 0, 'no service worker participates in candidate delivery');
+    return { staticRequests: requests.length, distinctPaths: [...new Set(requests.map(item => item.pathname))].sort() };
+  };
+}
+
+async function observePage(browser, site, viewport, run, { intentionalOffline = false, staticArtifact = false } = {}) {
   const context = await browser.newContext({
     viewport: { width: viewport.width, height: viewport.height },
     hasTouch: viewport.touch,
@@ -277,6 +304,7 @@ async function observePage(browser, site, viewport, run, { intentionalOffline = 
     reducedMotion: 'reduce',
   });
   try {
+    const checkArtifactTraffic = staticArtifact ? observeArtifactTraffic(context, site) : null;
     const faults = [];
     const consoleErrors = [];
     const offlineArtwork = new Set();
@@ -316,12 +344,18 @@ async function observePage(browser, site, viewport, run, { intentionalOffline = 
       !text.includes('net::ERR_INTERNET_DISCONNECTED') || !offlineArtwork.has(url));
     assert.deepEqual(apiWrites, [], 'candidate issued a commercial/auth write');
     assert.deepEqual([...faults, ...unexpectedLog], [], 'unexpected browser, resource, or console errors');
+    const traffic = checkArtifactTraffic ? await checkArtifactTraffic() : null;
+    if (staticArtifact) {
+      assert.deepEqual(await page.evaluate(() => Object.keys(sessionStorage)), []);
+      const leftovers = await page.evaluate(() => Object.keys(localStorage));
+      assert.ok(leftovers.every(key => key === 'quiz_site_history:guest'), 'no residual candidate state after the scenario');
+    }
     if (offlineArtwork.size) {
       await page.waitForFunction(() => !document.querySelector('#modal-content .mq-result-art img'));
       assert.ok(await page.locator('#modal-content [data-art-unavailable]').count() > 0, 'failed art is replaced safely');
-      return { ...actual, offlineArtwork: [...offlineArtwork].map(url => new URL(url).pathname) };
+      return { ...actual, ...traffic, offlineArtwork: [...offlineArtwork].map(url => new URL(url).pathname) };
     }
-    return actual;
+    return staticArtifact ? { ...actual, ...traffic } : actual;
   } finally {
     await context.close();
   }
@@ -339,10 +373,12 @@ const assertFocused = (locator) => locator.evaluate(node => {
   if (node !== document.activeElement) throw new Error('Focus was not moved to the current step heading');
 });
 
-async function openIntro(page, site, id, viaCatalog = false) {
+async function openIntro(page, site, id, viaCatalog = false, touch = false) {
   if (viaCatalog) {
     await visiblePage(page, id);
-    await page.locator(`.test-card[data-test-id="${id}"]`).click();
+    const card = page.locator(`.test-card[data-test-id="${id}"]`);
+    if (touch) await card.tap();
+    else await card.click();
   } else {
     await page.goto(site.url + 'tests/' + id);
   }
@@ -657,12 +693,13 @@ async function verifyHistory(page, site, filename, id, expected) {
   if (await confirm.isVisible()) await confirm.click();
   await entries.first().waitFor({ state: 'hidden' });
   await page.reload();
+  await visiblePage(page, id);
   assert.equal(await entries.count(), 0, 'cleared history does not return after refresh');
   assert.equal(await page.evaluate(() => localStorage.getItem('quiz_site_history:guest')), legacyRecord,
     'candidate history actions preserve existing guest data');
 }
 
-async function exercisePath(page, site, viewport, id, fixture) {
+async function exercisePath(page, site, viewport, id, fixture, { staticArtifact = false } = {}) {
   const desktop = viewport.name === 'desktop';
   const filename = id + '-' + viewport.name;
   const expected = ({
@@ -678,9 +715,11 @@ async function exercisePath(page, site, viewport, id, fixture) {
     cards => cards.map(card => card.dataset.testId)), testIds);
   await assertLayout(page, 'home');
   if (id === testIds[0]) await capture(page, 'catalog-' + viewport.name);
-  await openIntro(page, site, id, true);
+  const touchEntry = staticArtifact && viewport.touch;
+  await openIntro(page, site, id, true, touchEntry);
   await capture(page, filename + '-intro');
-  await action(page, 'start-test').click();
+  if (touchEntry) await action(page, 'start-test').tap();
+  else await action(page, 'start-test').click();
   await currentQuestion(page, 0);
   await assertFocused(modal(page).locator('[data-quiz-heading]'));
   await assertLayout(page, 'question');
@@ -720,6 +759,10 @@ async function exercisePath(page, site, viewport, id, fixture) {
   await capture(page, filename + '-report');
   if (expected.keys.length > 1) await verifyTieNavigation(page, expected.keys);
   const png = await verifyShare(page, site, id, filename, expected, { testFailure: desktop });
+  if (staticArtifact) {
+    assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), [],
+      'taking a quiz and sharing it creates no implicit durable browser storage');
+  }
   await verifyHistory(page, site, filename, id, expected);
   return { id, viewport: [viewport.width, viewport.height], winners: expected.keys, independentScore: expected.topScore, png };
 }
@@ -967,9 +1010,14 @@ async function verifyRoleArtworkFailure(browser, site) {
   }
 }
 
-async function verifyCoverFailure(browser, site) {
+async function verifyCoverFailure(browser, site, { staticArtifact = false } = {}) {
   const context = await browser.newContext();
   try {
+    const checkArtifactTraffic = staticArtifact ? observeArtifactTraffic(context, site) : null;
+    if (staticArtifact) {
+      await context.route('**/*', route => new URL(route.request().url()).origin === site.origin
+        ? route.continue() : route.abort());
+    }
     const page = await context.newPage();
     const coverUrl = site.origin + '/assets/p02-r02/woodland.webp';
     const runtimeErrors = [];
@@ -995,7 +1043,8 @@ async function verifyCoverFailure(browser, site) {
     await action(page, 'candidate-share-back').click();
     await assertResult(page, site, id, fixture.ordinary);
     assert.deepEqual(runtimeErrors, [], 'asset failure avoids uncaught JS errors');
-    return { id, simulatedStatus: 503, coverRequests, failedDownloads, reportRetained: true };
+    const traffic = checkArtifactTraffic ? await checkArtifactTraffic() : null;
+    return { id, simulatedStatus: 503, coverRequests, failedDownloads, reportRetained: true, ...traffic };
   } finally {
     await context.close();
   }
@@ -1071,70 +1120,108 @@ async function verifyShareReentry(page, context, site) {
   return { freshInvitePng: png, staleCopyAndDownloadIgnored: true, concurrentFeedbackRetained: true };
 }
 
-const site = await startProductCandidate();
-let browser;
-try {
-  await verifyBoundary(site);
-  browser = await chromium.launch({
-    headless: true,
-    ...(process.env.MQ_CHROMIUM_EXECUTABLE ? { executablePath: process.env.MQ_CHROMIUM_EXECUTABLE } : {}),
-  });
-  const queryGuard = await observePage(browser, site, viewports[0], async page => {
-    const path = site.url + '?candidate=1';
-    await page.route(path, async route => {
-      const response = await route.fetch();
-      const html = (await response.text()).replace('<meta name="mindquiz-product-candidate" content="isolated-guest-v1">', '');
-      await route.fulfill({ response, body: html });
-    });
-    await page.goto(path);
-    await page.locator('.test-card[data-test-id]').first().waitFor();
-    assert.equal(await page.locator('body.mq-product').count(), 0, 'URL flags cannot enable isolated mode');
-    return { unmarkedQueryRejected: true };
-  });
-  record('candidate marker guard', queryGuard);
-  record('short-screen brand and favicon', await observePage(browser, site, viewports.at(-1),
-    page => verifyShortScreenBrand(page, site)));
-  record('direct mobile intro waits for layout CSS', await observePage(browser, site, viewports[1],
-    page => verifyCandidateStylesBeforeIntro(page, site, testIds.includes('ei-person') ? 'ei-person' : testIds[0])));
+export async function runStandaloneCandidateJourneys(browser, site) {
+  assert.equal(testIds.length, 5, 'the standalone release suite covers all five candidates');
+  const staticArtifact = { staticArtifact: true };
   const invitationHashes = new Set();
   for (const id of testIds) {
-    const hashesForTest = new Set();
-    for (const viewport of viewports) {
-      let actual;
-      try {
-        actual = await observePage(browser, site, viewport, page => exercisePath(page, site, viewport, id, fixtures[id]));
-      } catch (error) {
-        console.error(JSON.stringify({ check: 'core candidate path', result: 'fail', id, viewport: viewport.name, message: error.message }));
-        throw error;
+    const hashes = new Set();
+    for (const viewport of viewports.slice(0, 2)) {
+      const actual = await observePage(browser, site, viewport,
+        page => exercisePath(page, site, viewport, id, fixtures[id], staticArtifact), staticArtifact);
+      hashes.add(actual.png.invitationHash);
+      record('standalone desktop/mobile full path', actual);
+    }
+    assert.equal(hashes.size, 1, 'the default invitation bitmap is identical across each test’s different results');
+    invitationHashes.add([...hashes][0]);
+  }
+  assert.equal(invitationHashes.size, testIds.length, 'default images stay distinct between test introductions');
+  record('standalone invitation privacy', { distinctPublicImages: invitationHashes.size });
+  for (const [id, name] of [['ei-person', 'near-two'], ['meeting-role', 'three-near-directions']]) {
+    record('standalone close scores keep distinct result evidence', await observePage(browser, site, viewports[1],
+      page => verifyAdditionalOutcome(page, site, id, name, fixtures[id].otherOutcomes[name]), staticArtifact));
+  }
+  const id = 'spirit-animal';
+  record('standalone draft, expiry and loaded offline flow', await observePage(browser, site, viewports[0],
+    (page, context) => verifyInterruptedSessions(page, context, site, id, fixtures[id]),
+    { ...staticArtifact, intentionalOffline: true }));
+  record('standalone storage refusal', await observePage(browser, site, viewports[0],
+    page => checkUnavailableStorage(page, site, id, fixtures[id]), staticArtifact));
+  record('standalone cover resource failure', await verifyCoverFailure(browser, site, staticArtifact));
+  record('standalone share reentry and actual device-local PNG', await observePage(browser, site, viewports[0],
+    (page, context) => verifyShareReentry(page, context, site), staticArtifact));
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  await runGuardedCandidateJourneys();
+}
+
+async function runGuardedCandidateJourneys() {
+  const site = await startProductCandidate();
+  let browser;
+  try {
+    await verifyBoundary(site);
+    browser = await chromium.launch({
+      headless: true,
+      ...(process.env.MQ_CHROMIUM_EXECUTABLE ? { executablePath: process.env.MQ_CHROMIUM_EXECUTABLE } : {}),
+    });
+    const queryGuard = await observePage(browser, site, viewports[0], async page => {
+      const path = site.url + '?candidate=1';
+      await page.route(path, async route => {
+        const response = await route.fetch();
+        const html = (await response.text()).replace('<meta name="mindquiz-product-candidate" content="isolated-guest-v1">', '');
+        await route.fulfill({ response, body: html });
+      });
+      await page.goto(path);
+      await page.locator('.test-card[data-test-id]').first().waitFor();
+      assert.equal(await page.locator('body.mq-product').count(), 0, 'URL flags cannot enable isolated mode');
+      return { unmarkedQueryRejected: true };
+    });
+    record('candidate marker guard', queryGuard);
+    record('short-screen brand and favicon', await observePage(browser, site, viewports.at(-1),
+      page => verifyShortScreenBrand(page, site)));
+    record('direct mobile intro waits for layout CSS', await observePage(browser, site, viewports[1],
+      page => verifyCandidateStylesBeforeIntro(page, site, testIds.includes('ei-person') ? 'ei-person' : testIds[0])));
+    const invitationHashes = new Set();
+    for (const id of testIds) {
+      const hashesForTest = new Set();
+      for (const viewport of viewports) {
+        let actual;
+        try {
+          actual = await observePage(browser, site, viewport, page => exercisePath(page, site, viewport, id, fixtures[id]));
+        } catch (error) {
+          console.error(JSON.stringify({ check: 'core candidate path', result: 'fail', id, viewport: viewport.name, message: error.message }));
+          throw error;
+        }
+        hashesForTest.add(actual.png.invitationHash);
+        record('core candidate path', actual);
       }
-      hashesForTest.add(actual.png.invitationHash);
-      record('core candidate path', actual);
+      assert.equal(hashesForTest.size, 1, 'invitation pixels are independent of answers, results and viewport');
+      invitationHashes.add([...hashesForTest][0]);
+      record('refresh, exit, resume, offline', await observePage(browser, site, viewports[0],
+        (page, context) => verifyInterruptedSessions(page, context, site, id, fixtures[id]), { intentionalOffline: true }));
+      record('storage failure', await observePage(browser, site, viewports[0],
+        page => checkUnavailableStorage(page, site, id, fixtures[id])));
+      for (const [name, expected] of Object.entries(fixtures[id].otherOutcomes ?? {})) {
+        record('independent additional outcome', await observePage(browser, site, viewports[1],
+          page => verifyAdditionalOutcome(page, site, id, name, expected)));
+      }
     }
-    assert.equal(hashesForTest.size, 1, 'invitation pixels are independent of answers, results and viewport');
-    invitationHashes.add([...hashesForTest][0]);
-    record('refresh, exit, resume, offline', await observePage(browser, site, viewports[0],
-      (page, context) => verifyInterruptedSessions(page, context, site, id, fixtures[id]), { intentionalOffline: true }));
-    record('storage failure', await observePage(browser, site, viewports[0],
-      page => checkUnavailableStorage(page, site, id, fixtures[id])));
-    for (const [name, expected] of Object.entries(fixtures[id].otherOutcomes ?? {})) {
-      record('independent additional outcome', await observePage(browser, site, viewports[1],
-        page => verifyAdditionalOutcome(page, site, id, name, expected)));
+    assert.equal(invitationHashes.size, testIds.length, 'each test uses visually distinct invitation output');
+    record('default invitation privacy', { tests: testIds.length, goal: 'same pixels across distinct results, different pixels across themes' });
+    const existingRoles = new Set(['lion', 'owl', 'bear']);
+    for (const key of Object.keys(roleFixtures).filter(key => !existingRoles.has(key))) {
+      record('illustrated role report and PNG', await observePage(browser, site, viewports[0],
+        page => verifyIllustratedRole(page, site, key)));
     }
+    record('card privacy and export typography stress', await observePage(browser, site, viewports[3],
+      page => verifyCardLayouts(page, site)));
+    record('missing role portrait scope and PNG', await verifyRoleArtworkFailure(browser, site));
+    record('cover asset HTTP failure', await verifyCoverFailure(browser, site));
+    record('share reentry ignores old copy and PNG', await observePage(browser, site, viewports[0],
+      (page, context) => verifyShareReentry(page, context, site)));
+  } finally {
+    await browser?.close();
+    await site.close();
   }
-  assert.equal(invitationHashes.size, testIds.length, 'each test uses visually distinct invitation output');
-  record('default invitation privacy', { tests: testIds.length, goal: 'same pixels across distinct results, different pixels across themes' });
-  const existingRoles = new Set(['lion', 'owl', 'bear']);
-  for (const key of Object.keys(roleFixtures).filter(key => !existingRoles.has(key))) {
-    record('illustrated role report and PNG', await observePage(browser, site, viewports[0],
-      page => verifyIllustratedRole(page, site, key)));
-  }
-  record('card privacy and export typography stress', await observePage(browser, site, viewports[3],
-    page => verifyCardLayouts(page, site)));
-  record('missing role portrait scope and PNG', await verifyRoleArtworkFailure(browser, site));
-  record('cover asset HTTP failure', await verifyCoverFailure(browser, site));
-  record('share reentry ignores old copy and PNG', await observePage(browser, site, viewports[0],
-    (page, context) => verifyShareReentry(page, context, site)));
-} finally {
-  await browser?.close();
-  await site.close();
 }
