@@ -153,10 +153,12 @@ jobs:
         run: |
           QA_BROWSER_DIR="$RUNNER_TEMP/mindquiz-candidate-browser"
           npm install --prefix "$QA_BROWSER_DIR" --no-audit --no-fund --no-package-lock playwright@1.56.1
-          "$QA_BROWSER_DIR/node_modules/.bin/playwright" install --with-deps chromium
+          "$QA_BROWSER_DIR/node_modules/.bin/playwright" install --with-deps chromium webkit
           echo "QA_BROWSER_DIR=$QA_BROWSER_DIR" >> "$GITHUB_ENV"
       - name: Test all five candidates against the standalone artifact
         run: node tests/ci/product-release-browser.mjs "$RUNNER_TEMP/mindquiz-candidate"
+      - name: Test WebKit recovery after a real stylesheet HTTP failure
+        run: node tests/ci/candidate-recovery-http-browser.mjs "$RUNNER_TEMP/mindquiz-candidate"
       - name: Test report and history version focus in the standalone artifact
         run: node tests/ci/product-version-focus-browser.mjs "$RUNNER_TEMP/mindquiz-candidate"
       - name: Test the shared version focus in the guarded candidate

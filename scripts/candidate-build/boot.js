@@ -1,12 +1,12 @@
 const boot = document.getElementById('mq-candidate-boot');
 
-function activateStyle(preload) {
+function activateStyle(source) {
   return new Promise((resolve, reject) => {
     const style = document.createElement('link');
     style.rel = 'stylesheet';
-    style.href = preload.href;
+    style.href = source.getAttribute('href');
     style.media = 'print';
-    if (preload.hasAttribute('data-candidate-brand')) style.dataset.mqProductBrand = '';
+    if (source.hasAttribute('data-candidate-brand')) style.dataset.mqProductBrand = '';
     style.addEventListener('load', () => {
       style.media = 'all';
       resolve();
@@ -34,7 +34,9 @@ function findInitialSection() {
 
 try {
   if (!document.querySelector('link[data-candidate-shell]')?.sheet) throw new Error('Candidate shell styles unavailable.');
-  await Promise.all([...document.querySelectorAll('link[data-candidate-style]')].map(activateStyle));
+  // WebKit can retain a failed speculative stylesheet preload across reloads.
+  const styles = document.getElementById('mq-candidate-styles').content.querySelectorAll('link');
+  await Promise.all(Array.from(styles, activateStyle));
   normalizeStaticPath();
   const { mountCandidate } = await import('./candidate-entry.js');
   mountCandidate();
