@@ -1,0 +1,1246 @@
+{
+  "source": "0f4f2581087ac178024afec0a3104b6990b04808",
+  "browser": "156.0.8078.79",
+  "results": [
+    {
+      "mode": "touch",
+      "task": "logic-challenge",
+      "status": "pass",
+      "pageTop": 1345,
+      "anchorTop": 1124,
+      "gestures": 1,
+      "taps": 2,
+      "scrollDelta": 464,
+      "first": {
+        "titleTop": 1159.203125,
+        "titleBottom": 1181.28125,
+        "cardTop": 1124,
+        "cardBottom": 1263.984375,
+        "left": 124.921875,
+        "right": 345.25,
+        "viewport": 812,
+        "documentY": 221,
+        "active": "选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→\n生活反思\n你的幸"
+      },
+      "swipes": [
+        {
+          "from": 221,
+          "to": 685,
+          "titleTop": 695.203125
+        }
+      ],
+      "position": {
+        "titleTop": 695.203125,
+        "titleBottom": 717.28125,
+        "cardTop": 660,
+        "cardBottom": 799.984375,
+        "left": 124.921875,
+        "right": 345.25,
+        "viewport": 812,
+        "documentY": 685,
+        "active": "选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→\n生活反思\n你的幸"
+      },
+      "image": "evidence/screens/touch-target-logic-challenge.png",
+      "title": "逻辑推理挑战",
+      "actualPath": "/candidate/research/logic-challenge/"
+    },
+    {
+      "mode": "keyboard",
+      "viewport": [
+        1280,
+        800
+      ],
+      "task": "logic-challenge",
+      "status": "pass",
+      "keyCount": 10,
+      "targetTabs": 7,
+      "keys": [
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "A",
+            "id": null,
+            "testId": null,
+            "label": "跳到测试",
+            "y": 0
+          }
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "tag": "SECTION",
+            "id": "tests-section",
+            "testId": null,
+            "label": "选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "spirit-animal",
+            "label": "趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "communication-style",
+            "label": "沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "happiness-source",
+            "label": "生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。\n6 题 · 约 2 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "ei-person",
+            "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。\n7 题 · 约 3 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "meeting-role",
+            "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。\n5 题 · 约 2 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "relationship-plans",
+            "label": "关系反思\n和亲近的人约时间，你想先确认什么？\n在八个虚构的相处场景里，选出你想先确认的一件事，带走一项双方都能修改的小约定。\n8 题 · 约 3 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "A",
+            "id": "mq-practice-logic-challenge",
+            "testId": "logic-challenge",
+            "label": "认知练习\n逻辑推理挑战\n找出图形、数列和条件里的规律，完成后逐题看解法。\n16 题 · 约 10 分钟\n→",
+            "y": 836
+          }
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "tag": "H2",
+            "id": "test-modal-title",
+            "testId": null,
+            "label": "逻辑推理挑战",
+            "y": 0
+          }
+        }
+      ],
+      "image": "evidence/screens/keyboard-1280-logic-challenge.png",
+      "title": "逻辑推理挑战"
+    },
+    {
+      "mode": "keyboard",
+      "viewport": [
+        375,
+        812
+      ],
+      "task": "logic-challenge",
+      "status": "pass",
+      "keyCount": 10,
+      "targetTabs": 7,
+      "keys": [
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "A",
+            "id": null,
+            "testId": null,
+            "label": "跳到测试",
+            "y": 0
+          }
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "tag": "SECTION",
+            "id": "tests-section",
+            "testId": null,
+            "label": "选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "spirit-animal",
+            "label": "趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "communication-style",
+            "label": "沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "happiness-source",
+            "label": "生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。\n6 题 · 约 2 分钟\n→",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "ei-person",
+            "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。\n7 题 · 约 3 分钟\n→",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "meeting-role",
+            "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。\n5 题 · 约 2 分钟\n→",
+            "y": 329
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "relationship-plans",
+            "label": "关系反思\n和亲近的人约时间，你想先确认什么？\n在八个虚构的相处场景里，选出你想先确认的一件事，带走一项双方都能修改的小约定。\n8 题 · 约 3 分钟\n→",
+            "y": 837
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "A",
+            "id": "mq-practice-logic-challenge",
+            "testId": "logic-challenge",
+            "label": "认知练习\n逻辑推理挑战\n找出图形、数列和条件里的规律，完成后逐题看解法。\n16 题 · 约 10 分钟\n→",
+            "y": 837
+          }
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "tag": "H2",
+            "id": "test-modal-title",
+            "testId": null,
+            "label": "逻辑推理挑战",
+            "y": 0
+          }
+        }
+      ],
+      "image": "evidence/screens/keyboard-375-logic-challenge.png",
+      "title": "逻辑推理挑战"
+    },
+    {
+      "mode": "touch",
+      "task": "relationship-plans",
+      "status": "pass",
+      "pageTop": 1151.265625,
+      "anchorTop": 930.265625,
+      "gestures": 1,
+      "taps": 2,
+      "scrollDelta": 464,
+      "first": {
+        "titleTop": 965.46875,
+        "titleBottom": 1009.625,
+        "cardTop": 930.265625,
+        "cardBottom": 1114,
+        "left": 124.921875,
+        "right": 345.25,
+        "viewport": 812,
+        "documentY": 221,
+        "active": "选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→\n生活反思\n你的幸"
+      },
+      "swipes": [
+        {
+          "from": 221,
+          "to": 685,
+          "titleTop": 501.46875
+        }
+      ],
+      "position": {
+        "titleTop": 501.46875,
+        "titleBottom": 545.625,
+        "cardTop": 466.265625,
+        "cardBottom": 650,
+        "left": 124.921875,
+        "right": 345.25,
+        "viewport": 812,
+        "documentY": 685,
+        "active": "选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→\n生活反思\n你的幸"
+      },
+      "image": "evidence/screens/touch-target-relationship-plans.png",
+      "title": "和亲近的人约时间，你想先确认什么？",
+      "actualPath": "/candidate/tests/relationship-plans"
+    },
+    {
+      "mode": "keyboard",
+      "viewport": [
+        1280,
+        800
+      ],
+      "task": "relationship-plans",
+      "status": "pass",
+      "keyCount": 9,
+      "targetTabs": 6,
+      "keys": [
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "A",
+            "id": null,
+            "testId": null,
+            "label": "跳到测试",
+            "y": 0
+          }
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "tag": "SECTION",
+            "id": "tests-section",
+            "testId": null,
+            "label": "选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "spirit-animal",
+            "label": "趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "communication-style",
+            "label": "沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "happiness-source",
+            "label": "生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。\n6 题 · 约 2 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "ei-person",
+            "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。\n7 题 · 约 3 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "meeting-role",
+            "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。\n5 题 · 约 2 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "relationship-plans",
+            "label": "关系反思\n和亲近的人约时间，你想先确认什么？\n在八个虚构的相处场景里，选出你想先确认的一件事，带走一项双方都能修改的小约定。\n8 题 · 约 3 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "tag": "H2",
+            "id": "test-modal-title",
+            "testId": null,
+            "label": "和亲近的人约时间，你想先确认什么？",
+            "y": 245
+          }
+        }
+      ],
+      "image": "evidence/screens/keyboard-1280-relationship-plans.png",
+      "title": "和亲近的人约时间，你想先确认什么？"
+    },
+    {
+      "mode": "keyboard",
+      "viewport": [
+        375,
+        812
+      ],
+      "task": "relationship-plans",
+      "status": "pass",
+      "keyCount": 9,
+      "targetTabs": 6,
+      "keys": [
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "A",
+            "id": null,
+            "testId": null,
+            "label": "跳到测试",
+            "y": 0
+          }
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "tag": "SECTION",
+            "id": "tests-section",
+            "testId": null,
+            "label": "选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "spirit-animal",
+            "label": "趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "communication-style",
+            "label": "沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "happiness-source",
+            "label": "生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。\n6 题 · 约 2 分钟\n→",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "ei-person",
+            "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。\n7 题 · 约 3 分钟\n→",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "meeting-role",
+            "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。\n5 题 · 约 2 分钟\n→",
+            "y": 329
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "relationship-plans",
+            "label": "关系反思\n和亲近的人约时间，你想先确认什么？\n在八个虚构的相处场景里，选出你想先确认的一件事，带走一项双方都能修改的小约定。\n8 题 · 约 3 分钟\n→",
+            "y": 837
+          }
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "tag": "H2",
+            "id": "test-modal-title",
+            "testId": null,
+            "label": "和亲近的人约时间，你想先确认什么？",
+            "y": 837
+          }
+        }
+      ],
+      "image": "evidence/screens/keyboard-375-relationship-plans.png",
+      "title": "和亲近的人约时间，你想先确认什么？"
+    },
+    {
+      "mode": "touch",
+      "task": "study-recall-practice",
+      "status": "pass",
+      "pageTop": 1644.96875,
+      "anchorTop": 1423.96875,
+      "gestures": 2,
+      "taps": 2,
+      "scrollDelta": 928,
+      "first": {
+        "titleTop": 1459.171875,
+        "titleBottom": 1481.25,
+        "cardTop": 1423.96875,
+        "cardBottom": 1585.625,
+        "left": 124.921875,
+        "right": 345.25,
+        "viewport": 812,
+        "documentY": 221,
+        "active": "选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→\n生活反思\n你的幸"
+      },
+      "swipes": [
+        {
+          "from": 221,
+          "to": 685,
+          "titleTop": 995.171875
+        },
+        {
+          "from": 685,
+          "to": 1149,
+          "titleTop": 531.171875
+        }
+      ],
+      "position": {
+        "titleTop": 531.171875,
+        "titleBottom": 553.25,
+        "cardTop": 495.96875,
+        "cardBottom": 657.625,
+        "left": 124.921875,
+        "right": 345.25,
+        "viewport": 812,
+        "documentY": 1149,
+        "active": "选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→\n生活反思\n你的幸"
+      },
+      "image": "evidence/screens/touch-target-study-recall-practice.png",
+      "title": "读完一小段，试着讲出来",
+      "actualPath": "/candidate/research/study-recall-practice/"
+    },
+    {
+      "mode": "keyboard",
+      "viewport": [
+        1280,
+        800
+      ],
+      "task": "study-recall-practice",
+      "status": "pass",
+      "keyCount": 12,
+      "targetTabs": 9,
+      "keys": [
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "A",
+            "id": null,
+            "testId": null,
+            "label": "跳到测试",
+            "y": 0
+          }
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "tag": "SECTION",
+            "id": "tests-section",
+            "testId": null,
+            "label": "选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "spirit-animal",
+            "label": "趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "communication-style",
+            "label": "沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "happiness-source",
+            "label": "生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。\n6 题 · 约 2 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "ei-person",
+            "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。\n7 题 · 约 3 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "meeting-role",
+            "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。\n5 题 · 约 2 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "relationship-plans",
+            "label": "关系反思\n和亲近的人约时间，你想先确认什么？\n在八个虚构的相处场景里，选出你想先确认的一件事，带走一项双方都能修改的小约定。\n8 题 · 约 3 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "A",
+            "id": "mq-practice-logic-challenge",
+            "testId": "logic-challenge",
+            "label": "认知练习\n逻辑推理挑战\n找出图形、数列和条件里的规律，完成后逐题看解法。\n16 题 · 约 10 分钟\n→",
+            "y": 836
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "A",
+            "id": "mq-practice-sequence-memory",
+            "testId": "sequence-memory",
+            "label": "认知练习\n数字顺序练习\n先看一串数字，准备好后收起，再把数字按原顺序填回。\n5 轮 · 不限时\n→",
+            "y": 836
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "A",
+            "id": "mq-practice-study-recall-practice",
+            "testId": "study-recall-practice",
+            "label": "学习练习\n读完一小段，试着讲出来\n读一段短说明，再用自己的话回想结论和条件。可以直接看对照，也可核对两题。\n不限时 · 可跳过核对\n→",
+            "y": 836
+          }
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "tag": "H1",
+            "id": null,
+            "testId": null,
+            "label": "读完一小段，试着讲出来",
+            "y": 0
+          }
+        }
+      ],
+      "image": "evidence/screens/keyboard-1280-study-recall-practice.png",
+      "title": "读完一小段，试着讲出来"
+    },
+    {
+      "mode": "keyboard",
+      "viewport": [
+        375,
+        812
+      ],
+      "task": "study-recall-practice",
+      "status": "pass",
+      "keyCount": 12,
+      "targetTabs": 9,
+      "keys": [
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "A",
+            "id": null,
+            "testId": null,
+            "label": "跳到测试",
+            "y": 0
+          }
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "tag": "SECTION",
+            "id": "tests-section",
+            "testId": null,
+            "label": "选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "spirit-animal",
+            "label": "趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "communication-style",
+            "label": "沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "happiness-source",
+            "label": "生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。\n6 题 · 约 2 分钟\n→",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "ei-person",
+            "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。\n7 题 · 约 3 分钟\n→",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "meeting-role",
+            "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。\n5 题 · 约 2 分钟\n→",
+            "y": 329
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "relationship-plans",
+            "label": "关系反思\n和亲近的人约时间，你想先确认什么？\n在八个虚构的相处场景里，选出你想先确认的一件事，带走一项双方都能修改的小约定。\n8 题 · 约 3 分钟\n→",
+            "y": 837
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "A",
+            "id": "mq-practice-logic-challenge",
+            "testId": "logic-challenge",
+            "label": "认知练习\n逻辑推理挑战\n找出图形、数列和条件里的规律，完成后逐题看解法。\n16 题 · 约 10 分钟\n→",
+            "y": 837
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "A",
+            "id": "mq-practice-sequence-memory",
+            "testId": "sequence-memory",
+            "label": "认知练习\n数字顺序练习\n先看一串数字，准备好后收起，再把数字按原顺序填回。\n5 轮 · 不限时\n→",
+            "y": 837
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "A",
+            "id": "mq-practice-study-recall-practice",
+            "testId": "study-recall-practice",
+            "label": "学习练习\n读完一小段，试着讲出来\n读一段短说明，再用自己的话回想结论和条件。可以直接看对照，也可核对两题。\n不限时 · 可跳过核对\n→",
+            "y": 995
+          }
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "tag": "H1",
+            "id": null,
+            "testId": null,
+            "label": "读完一小段，试着讲出来",
+            "y": 0
+          }
+        }
+      ],
+      "image": "evidence/screens/keyboard-375-study-recall-practice.png",
+      "title": "读完一小段，试着讲出来"
+    },
+    {
+      "mode": "touch",
+      "task": "meeting-role",
+      "status": "pass",
+      "pageTop": 957.53125,
+      "anchorTop": 736.53125,
+      "gestures": 1,
+      "taps": 2,
+      "scrollDelta": 464,
+      "first": {
+        "titleTop": 771.734375,
+        "titleBottom": 815.890625,
+        "cardTop": 736.53125,
+        "cardBottom": 920.265625,
+        "left": 124.921875,
+        "right": 345.25,
+        "viewport": 812,
+        "documentY": 221,
+        "active": "选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→\n生活反思\n你的幸"
+      },
+      "swipes": [
+        {
+          "from": 221,
+          "to": 685,
+          "titleTop": 307.734375
+        }
+      ],
+      "position": {
+        "titleTop": 307.734375,
+        "titleBottom": 351.890625,
+        "cardTop": 272.53125,
+        "cardBottom": 456.265625,
+        "left": 124.921875,
+        "right": 345.25,
+        "viewport": 812,
+        "documentY": 685,
+        "active": "选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→\n生活反思\n你的幸"
+      },
+      "image": "evidence/screens/touch-target-meeting-role.png",
+      "title": "团队协作时，你愿意先做什么？",
+      "actualPath": "/candidate/tests/meeting-role"
+    },
+    {
+      "mode": "keyboard",
+      "viewport": [
+        1280,
+        800
+      ],
+      "task": "meeting-role",
+      "status": "pass",
+      "keyCount": 8,
+      "targetTabs": 5,
+      "keys": [
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "A",
+            "id": null,
+            "testId": null,
+            "label": "跳到测试",
+            "y": 0
+          }
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "tag": "SECTION",
+            "id": "tests-section",
+            "testId": null,
+            "label": "选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "spirit-animal",
+            "label": "趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "communication-style",
+            "label": "沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "happiness-source",
+            "label": "生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。\n6 题 · 约 2 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "ei-person",
+            "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。\n7 题 · 约 3 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "meeting-role",
+            "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。\n5 题 · 约 2 分钟\n→",
+            "y": 245
+          }
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "tag": "H2",
+            "id": "test-modal-title",
+            "testId": null,
+            "label": "团队协作时，你愿意先做什么？",
+            "y": 245
+          }
+        }
+      ],
+      "image": "evidence/screens/keyboard-1280-meeting-role.png",
+      "title": "团队协作时，你愿意先做什么？"
+    },
+    {
+      "mode": "keyboard",
+      "viewport": [
+        375,
+        812
+      ],
+      "task": "meeting-role",
+      "status": "pass",
+      "keyCount": 8,
+      "targetTabs": 5,
+      "keys": [
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "A",
+            "id": null,
+            "testId": null,
+            "label": "跳到测试",
+            "y": 0
+          }
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "tag": "SECTION",
+            "id": "tests-section",
+            "testId": null,
+            "label": "选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "spirit-animal",
+            "label": "趣味故事\n你的灵魂动物是什么？\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n10 题 · 约 3 分钟\n→",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "communication-style",
+            "label": "沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "happiness-source",
+            "label": "生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。\n6 题 · 约 2 分钟\n→",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "ei-person",
+            "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。\n7 题 · 约 3 分钟\n→",
+            "y": 221
+          }
+        },
+        {
+          "key": "Tab",
+          "focus": {
+            "tag": "BUTTON",
+            "id": null,
+            "testId": "meeting-role",
+            "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。\n5 题 · 约 2 分钟\n→",
+            "y": 329
+          }
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "tag": "H2",
+            "id": "test-modal-title",
+            "testId": null,
+            "label": "团队协作时，你愿意先做什么？",
+            "y": 329
+          }
+        }
+      ],
+      "image": "evidence/screens/keyboard-375-meeting-role.png",
+      "title": "团队协作时，你愿意先做什么？"
+    }
+  ],
+  "reports": [
+    {
+      "mode": "touch",
+      "source": "communication-style",
+      "task": "return-to-directory-then-open-logic",
+      "related": {
+        "top": 3408.703125,
+        "links": [
+          {
+            "id": "spirit-animal",
+            "label": "你的灵魂动物是什么？"
+          },
+          {
+            "id": "happiness-source",
+            "label": "你的幸福感来源于什么？"
+          },
+          {
+            "id": "ei-person",
+            "label": "什么样的社交方式让你恢复精力？"
+          },
+          {
+            "id": "meeting-role",
+            "label": "团队协作时，你愿意先做什么？"
+          },
+          {
+            "id": "relationship-plans",
+            "label": "和亲近的人约时间，你想先确认什么？"
+          }
+        ]
+      },
+      "buttonsTapped": 2,
+      "additionalSwipes": 2,
+      "afterReturnScroll": 0,
+      "next": {
+        "first": {
+          "titleTop": 1380.203125,
+          "titleBottom": 1402.28125,
+          "cardTop": 1345,
+          "cardBottom": 1484.984375,
+          "left": 124.921875,
+          "right": 345.25,
+          "viewport": 812,
+          "documentY": 0,
+          "active": "沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→"
+        },
+        "swipes": [
+          {
+            "from": 0,
+            "to": 464,
+            "titleTop": 916.203125
+          },
+          {
+            "from": 464,
+            "to": 928,
+            "titleTop": 452.203125
+          }
+        ],
+        "position": {
+          "titleTop": 452.203125,
+          "titleBottom": 474.28125,
+          "cardTop": 417,
+          "cardBottom": 556.984375,
+          "left": 124.921875,
+          "right": 345.25,
+          "viewport": 812,
+          "documentY": 928,
+          "active": "沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→"
+        },
+        "image": "evidence/screens/touch-target-logic-challenge.png",
+        "title": "逻辑推理挑战",
+        "actualPath": "/candidate/research/logic-challenge/"
+      },
+      "reportScreenshot": "evidence/screens/report-communication-touch.png"
+    },
+    {
+      "mode": "keyboard",
+      "source": "meeting-role",
+      "task": "follow-related-relationship",
+      "related": {
+        "top": 1618.765625,
+        "links": [
+          {
+            "id": "spirit-animal",
+            "label": "你的灵魂动物是什么？"
+          },
+          {
+            "id": "communication-style",
+            "label": "你的沟通风格是什么？"
+          },
+          {
+            "id": "happiness-source",
+            "label": "你的幸福感来源于什么？"
+          },
+          {
+            "id": "ei-person",
+            "label": "什么样的社交方式让你恢复精力？"
+          },
+          {
+            "id": "relationship-plans",
+            "label": "和亲近的人约时间，你想先确认什么？"
+          }
+        ]
+      },
+      "traversal": [
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "testId": null,
+          "label": "预览分享",
+          "y": 242
+        },
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "testId": null,
+          "label": "保存结果摘要",
+          "y": 242
+        },
+        {
+          "tag": "SUMMARY",
+          "id": null,
+          "testId": null,
+          "label": "本次内容版本",
+          "y": 242
+        },
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "testId": "spirit-animal",
+          "label": "你的灵魂动物是什么？",
+          "y": 242
+        },
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "testId": "communication-style",
+          "label": "你的沟通风格是什么？",
+          "y": 242
+        },
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "testId": "happiness-source",
+          "label": "你的幸福感来源于什么？",
+          "y": 242
+        },
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "testId": "ei-person",
+          "label": "什么样的社交方式让你恢复精力？",
+          "y": 242
+        },
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "testId": "relationship-plans",
+          "label": "和亲近的人约时间，你想先确认什么？",
+          "y": 242
+        }
+      ],
+      "totalKeys": 9,
+      "relatedActualPage": "/candidate/tests/relationship-plans",
+      "backReturnsToFreshIntro": true
+    }
+  ],
+  "manifest": "1b1c432beca6b931700cc44dc48a6203f69c301f434ea65b1ac5b0f911513f5a"
+}

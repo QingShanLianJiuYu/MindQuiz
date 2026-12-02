@@ -14,6 +14,7 @@ import {
 } from './candidate-build/policy.mjs';
 import { originalPracticesExtension } from './internal-candidate/original-practices-extension.mjs';
 import { relationshipExtension } from './internal-candidate/relationship-extension.mjs';
+import { catalogDiscoveryExtension } from './internal-candidate/catalog-discovery-extension.mjs';
 
 const exerciseFiles = [
   'js/productLogic.js',
@@ -59,18 +60,21 @@ const filenames = [
   ...fiveFiles, ...exerciseFiles, ...exerciseCovers, logicEntry, ...exercises.map(({ id }) => routes[exerciseRoute(id)]),
 ].sort();
 const laterExtensions = [originalPracticesExtension, relationshipExtension];
-const extensionRoutes = Object.assign({}, ...laterExtensions.map(extension => extension.routes));
-const extensionSourceFiles = laterExtensions.flatMap(extension => extension.sourceFiles);
+
+function createProfile(id, extensions) {
+  const routes = Object.assign({}, ...extensions.map(extension => extension.routes));
+  const sourceFiles = extensions.flatMap(extension => extension.sourceFiles);
+  return { id, extensions, routes, sourceFiles, files: [...filenames, ...sourceFiles, ...Object.values(routes)].sort() };
+}
+
 const outputProfiles = {
-  seven: { id: profile, files: filenames },
-  extension: {
-    id: 'mindquiz-internal-extension-v1',
-    files: [...filenames, ...extensionSourceFiles, ...Object.values(extensionRoutes)].sort(),
-  },
+  seven: createProfile(profile, []),
+  extension: createProfile('mindquiz-internal-extension-v1', laterExtensions),
+  v3: createProfile('mindquiz-internal-v3-v1', [...laterExtensions, catalogDiscoveryExtension]),
 };
 
 function outputProfile(name) {
-  assert.ok(Object.hasOwn(outputProfiles, name), 'Choose the seven or extension internal profile.');
+  assert.ok(Object.hasOwn(outputProfiles, name), 'Choose the seven, extension or v3 internal profile.');
   return outputProfiles[name];
 }
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -255,18 +259,19 @@ async function deriveInternal(files, baseDigest, variant) {
   files.set(shellStyles, Buffer.concat([files.get(shellStyles), Buffer.from(displayCss)]));
   for (const path of [...exerciseFiles, ...exerciseCovers]) files.set(path, await readRegular(sourceRoot, path));
   files.set(logicEntry, await readRegular(localRoot, 'logic-entry.js'));
-  const expanded = variant === outputProfiles.extension;
+  const expanded = variant.extensions.length > 0;
   const catalogIds = [...testIds, ...exercises.map(({ id }) => id)];
   const routeMap = { ...routes };
   const relatedPracticeIds = [];
   if (expanded) {
-    const extraIds = laterExtensions.flatMap(extension => extension.catalogIds);
+    const extensionRoutes = variant.routes;
+    const extraIds = variant.extensions.flatMap(extension => extension.catalogIds);
     const weightedIds = extraIds.filter(id => Object.hasOwn(extensionRoutes, candidateDetailPath(id)));
     catalogIds.splice(testIds.length, 0, ...weightedIds);
     catalogIds.push(...extraIds.filter(id => !weightedIds.includes(id)));
     for (const path of Object.values(extensionRoutes)) files.set(path, files.get(fiveRoutes['/']));
-    for (const path of extensionSourceFiles) files.set(path, await readRegular(sourceRoot, path));
-    for (const extension of laterExtensions) {
+    for (const path of variant.sourceFiles) files.set(path, await readRegular(sourceRoot, path));
+    for (const extension of variant.extensions) {
       extension.adaptFiles(files, [...Object.values(fiveRoutes), ...Object.values(extensionRoutes)
         .filter(path => !path.startsWith('candidate/research/'))]);
       relatedPracticeIds.push(...(extension.relatedPracticeIds ?? []));
@@ -374,9 +379,9 @@ export async function verifyInternalCandidate(directory, { profile: name = 'seve
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
     const [flag, destination, ...extra] = process.argv.slice(2);
-    const match = /^--(verify-)?internal-(seven|extension)$/.exec(flag ?? '');
+    const match = /^--(verify-)?internal-(seven|extension|v3)$/.exec(flag ?? '');
     if (!destination || extra.length || !match) {
-      throw new Error('Usage: node scripts/build-internal-candidate.mjs --[verify-]internal-{seven|extension} <output>');
+      throw new Error('Usage: node scripts/build-internal-candidate.mjs --[verify-]internal-{seven|extension|v3} <output>');
     }
     const options = { profile: match[2] };
     if (!match[1]) await buildInternalCandidate(destination, options);
