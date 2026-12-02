@@ -1,0 +1,43 @@
+{
+  "source": "0cefa4b59ac6dc07076eeac41e87fca72cbf7a59",
+  "baseEvidenceSource": "36333e405f22356d65837f6b42a6f4a8af2f94ed",
+  "mode": "Exact selected Git tree exported to a disposable directory",
+  "command": "MQ_WRITING_WEBKIT=1 bash run.sh check 0cefa4b59ac6dc07076eeac41e87fca72cbf7a59 <verified-checkout>",
+  "startUtc": "2026-12-02T13:36:31Z",
+  "finishUtc": "2026-12-02T13:37:00Z",
+  "node": "v22.23.5",
+  "playwright": "1.56.1",
+  "Chromium": "156.0.8078.79",
+  "WebKit": "26.0",
+  "checkExit": 0,
+  "traceCounts": {
+    "original-writing": 4,
+    "explicit-writing-task": 4,
+    "decision-comparison": 3,
+    "current-intro-entries": 11,
+    "legacy-contract": 1,
+    "actual-back-chromium": 1,
+    "actual-back-webkit": 1
+  },
+  "serveSmokeExit": 0,
+  "serve": {
+    "source": "0cefa4b59ac6dc07076eeac41e87fca72cbf7a59",
+    "loopback": "127.0.0.1",
+    "allowed": [
+      {
+        "path": "/static/",
+        "status": 200
+      },
+      {
+        "path": "/switch/",
+        "status": 200
+      }
+    ],
+    "doesNotServeCandidateDirectory": true
+  },
+  "patchSha256": "e4b1abd12973af5a5c997cbab3c2e05a85aea3811a743983db0fe3e535de22a2",
+  "screenshotsFromBaseEvidence": {
+    "screens/static-320.png": "68e1df2938bd360c395785098c496a82b8acf2180a2188aff4dc22acfa7ba78d",
+    "screens/switch-320.png": "8d2fec0126827fb3d373290a98f9ca0bb7b0f95c564d539be26c724be77164fd"
+  }
+}

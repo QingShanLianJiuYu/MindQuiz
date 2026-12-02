@@ -1,0 +1,101 @@
+--- a/scene.mjs
++++ b/scene.mjs
+@@ -1,9 +1,11 @@
+ export const scene = Object.freeze({
+   id: 'return-box',
+-  version: 'return-box-r09-discovery-2',
++  version: 'return-box-rc09-task-v1',
+   title: '同一声响，两个人',
+   scene: '闭馆前，还书箱响了一声。读者站在投口前，值班员在箱后拉抽屉。',
+-  instruction: '选一个人，用「我」写三句。先写声响，再写一个眼前细节和一个动作。',
++  taskTitle: '各写三句',
++  perspectiveTitle: '两人的视角',
++  instruction: '先写读者，再写值班员。各用「我」写三句，依次写同一声响、一个眼前细节和接下来的动作。',
+   writingPlace: '写在纸上或自己的文档里。',
+   perspectives: Object.freeze([
+     Object.freeze({
+--- a/preview.mjs
++++ b/preview.mjs
+@@ -37,10 +37,10 @@
+       <main class="mq-shell writing-sheet" data-writing${interactive ? ' data-interactive' : ''}>
+         <header><h1>${text(scene.title)}</h1><p data-common-scene>${text(scene.scene)}</p></header>
+         <section class="writing-task" aria-labelledby="writing-task">
+-          <h2 id="writing-task">试写三句</h2><p>${text(scene.instruction)} ${text(scene.writingPlace)}</p>
++          <h2 id="writing-task">${text(scene.taskTitle)}</h2><p data-writing-instruction>${text(scene.instruction)} ${text(scene.writingPlace)}</p>
+         </section>
+         <section aria-labelledby="writing-perspectives">
+-          <h2 id="writing-perspectives">从谁的眼里写</h2>
++          <h2 id="writing-perspectives">${text(scene.perspectiveTitle)}</h2>
+           ${interactive ? `<div class="writing-controls" role="group" aria-labelledby="writing-perspectives" hidden>${choices}</div>
+             <p class="writing-sr-only" role="status" data-writing-status></p>` : ''}
+           <div class="writing-perspectives">${prompts}</div>
+--- a/browser.mjs
++++ b/browser.mjs
+@@ -3,6 +3,7 @@
+ import { createRequire } from 'node:module';
+ import { fileURLToPath } from 'node:url';
+ import { scene } from './scene.mjs';
++import { scene as historicalScene } from '../writing-before/scene.mjs';
+ import { startWritingPreview } from './preview.mjs';
+
+ const requireBrowser = createRequire(process.env.QA_BROWSER_DIR
+@@ -11,6 +12,19 @@
+ const browser=await chromium.launch({headless:true,executablePath:process.env.MQ_CHROMIUM_EXECUTABLE});
+ const site=await startWritingPreview();
+ const [reader,attendant]=scene.perspectives;
++assert.equal(scene.id,historicalScene.id);
++assert.notEqual(scene.version,historicalScene.version);
++assert.equal(scene.scene,historicalScene.scene);
++assert.deepEqual(scene.perspectives,historicalScene.perspectives);
++const expectedTask = '先写读者，再写值班员。各用「我」写三句，依次写同一声响、一个眼前细节和接下来的动作。 写在纸上或自己的文档里。';
++async function assertTask(page, height) {
++  const sequence = page.locator('[data-writing-instruction]');
++  assert.equal(await page.locator('#writing-task').innerText(),'各写三句');
++  assert.equal(await page.locator('#writing-perspectives').innerText(),'两人的视角');
++  assert.equal(await sequence.innerText(),expectedTask);
++  assert.ok((await sequence.boundingBox()).y+(await sequence.boundingBox()).height<=height);
++}
++
+ const print=row=>console.log(JSON.stringify(row));
+ const shot=(page,filename)=>page.screenshot({path:fileURLToPath(new URL(filename+'.png',import.meta.url))});
+
+@@ -38,6 +52,7 @@
+     // Static route must work with browser JavaScript disabled.
+     const staticPage=await browser.newPage({viewport,isMobile:touch,hasTouch:touch,javaScriptEnabled:false});
+     await staticPage.goto(site.origin+'/static/');
++    await assertTask(staticPage,height);
+     assert.equal(await staticPage.locator('[data-perspective]:visible').count(),2);
+     assert.equal(await staticPage.locator('[data-select-perspective]').count(),0);
+     await assertPerspective(staticPage.locator('[data-perspective="reader"]'),reader);
+@@ -56,6 +71,7 @@
+     page.on('request',request=>requests.push(request.url()));
+     await page.goto(site.origin+'/switch/');
+     await page.locator('[data-writing][data-enhanced]').waitFor();
++    await assertTask(page,height);
+     const beforeSelectionRequests=requests.length;
+     assert.equal(await page.locator('[data-common-scene]').innerText(),staticBody);
+     assert.equal(await page.locator('[data-perspective]:visible').count(),1);
+@@ -90,6 +106,7 @@
+     assert.equal(requests.length,beforeSelectionRequests);
+     const switchBox=await attendantPanel.boundingBox();
+     const switchNeedScrollForSecond=Math.max(0,Math.round(switchBox.y+switchBox.height-height));
++    assert.equal(await page.locator('[data-writing-instruction]').innerText(),expectedTask);
+     await assertBodyIsolated(page);
+     await shot(page,width+'x'+height+'-switch');
+     await page.reload();
+@@ -104,13 +121,14 @@
+     assert.deepEqual(errors,[]);
+     print({width,height,touch,nativeKeyboardTested:!touch,staticNoScript:true,sameScenarioAndPerspectiveCopy:true,
+       initiallyVisibleStatic:2,initiallyVisibleSwitch:1,staticNeedScrollForBoth,switchNeedScrollForSecond,
+-      selectionStateAndFocus:true,reloadReset:true,emulatedPagehideReset:true,noPageErrors:true,noStoredOrOffOriginData:true});
++      bothPerspectivesTask:true,unchangedOriginalSceneAndOptions:true,selectionStateAndFocus:true,reloadReset:true,emulatedPagehideReset:true,noPageErrors:true,noStoredOrOffOriginData:true});
+     await page.close();
+   }
+   const fallback = await browser.newPage({
+     viewport:{width:320,height:600},isMobile:true,hasTouch:true,javaScriptEnabled:false,
+   });
+   await fallback.goto(site.origin+'/switch/');
++  await assertTask(fallback,600);
+   assert.equal(await fallback.locator('[data-perspective]:visible').count(),2);
+   assert.equal(await fallback.locator('[data-select-perspective]:visible').count(),0);
+   await assertBodyIsolated(fallback);

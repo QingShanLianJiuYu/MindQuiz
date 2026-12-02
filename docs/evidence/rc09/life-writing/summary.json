@@ -1,0 +1,31 @@
+{
+  "source": "36333e405f22356d65837f6b42a6f4a8af2f94ed",
+  "isolatedTrialVersion": "return-box-rc09-task-v1",
+  "patchSha256": "e4b1abd12973af5a5c997cbab3c2e05a85aea3811a743983db0fe3e535de22a2",
+  "counts": {
+    "writingBefore": 4,
+    "writingWithExplicitTask": 4,
+    "decisionSameText": 3,
+    "currentExistingIntroEntries": 11,
+    "actualBackChromium": 1,
+    "actualBackWebKit": 1
+  },
+  "paths": {
+    "writingBefore": "writing-before-run.jsonl",
+    "writingWithExplicitTask": "study-compact-chromium.jsonl",
+    "decisionSameText": "decision-current-run.jsonl",
+    "currentExistingIntroEntries": "current-existing-entries-complete.jsonl",
+    "actualBackChromium": "native-chromium.jsonl",
+    "actualBackWebKit": "native-webkit.jsonl"
+  },
+  "comparedLegacyContracts": [
+    "life-movie",
+    "decision-style",
+    "thinking-patterns"
+  ],
+  "legacyQ2Q3MappingsVerified": 8,
+  "verifiedFixedLifeMovieVectors": 5,
+  "decisionThinkingEquivalentPositions": 24,
+  "humanParticipants": 0,
+  "productionRoutesUpdated": 0
+}

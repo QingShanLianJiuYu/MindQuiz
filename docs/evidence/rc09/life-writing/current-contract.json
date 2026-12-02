@@ -1,0 +1,93 @@
+{
+  "baseline": "36333e405f22356d65837f6b42a6f4a8af2f94ed",
+  "compatibility": [
+    {
+      "id": "life-movie",
+      "questions": 7,
+      "options": 28,
+      "priorQuestionAndResultBytesDigest": "83d07fa56287ae173edaf106a9a48745dc9e3de2b0c4875b86126782bdf646dd",
+      "currentQuestionAndResultBytesDigest": "83d07fa56287ae173edaf106a9a48745dc9e3de2b0c4875b86126782bdf646dd"
+    },
+    {
+      "id": "decision-style",
+      "questions": 6,
+      "options": 24,
+      "priorQuestionAndResultBytesDigest": "7b944c2ebdf7c588b2bc885cfbe01fdfcb3fbf6c80074d8ed97a04574d864a05",
+      "currentQuestionAndResultBytesDigest": "7b944c2ebdf7c588b2bc885cfbe01fdfcb3fbf6c80074d8ed97a04574d864a05"
+    },
+    {
+      "id": "thinking-patterns",
+      "questions": 6,
+      "options": 24,
+      "priorQuestionAndResultBytesDigest": "acbcaa4d82a73b6a62b9a21a4fafac6d29b3f0b44fd3a862f533b34a4c3489d0",
+      "currentQuestionAndResultBytesDigest": "acbcaa4d82a73b6a62b9a21a4fafac6d29b3f0b44fd3a862f533b34a4c3489d0"
+    }
+  ],
+  "lifeMovie": {
+    "fixed": [
+      {
+        "label": "similar-action A",
+        "choices": "AAADDAA",
+        "scores": [
+          8,
+          10,
+          7,
+          0,
+          3
+        ],
+        "winner": "romance"
+      },
+      {
+        "label": "similar-action C",
+        "choices": "ACADDAA",
+        "scores": [
+          10,
+          7,
+          8,
+          0,
+          3
+        ],
+        "winner": "adventure"
+      },
+      {
+        "label": "record feelings",
+        "choices": "BBBABAD",
+        "scores": [
+          3,
+          8,
+          5,
+          10,
+          2
+        ],
+        "winner": "mystery"
+      },
+      {
+        "label": "compound entertainment choice D",
+        "choices": "BCDABAA",
+        "scores": [
+          4,
+          9,
+          3,
+          7,
+          5
+        ],
+        "winner": "romance"
+      },
+      {
+        "label": "alternative entertainment choice C",
+        "choices": "BCCABAA",
+        "scores": [
+          4,
+          6,
+          3,
+          7,
+          8
+        ],
+        "winner": "fantasy"
+      }
+    ]
+  },
+  "decisionThinking": {
+    "equivalentPositions": 24
+  }
+}
