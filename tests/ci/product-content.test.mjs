@@ -150,7 +150,7 @@ test('new advice has its own report version and preserves completed-record names
     assert.deepEqual(quiz.versions, {
       content: `${quiz.id}-p02-r01-content-v1`,
       scoring: 'p02-r01-weighted-highest-ties-v1',
-      report: `${quiz.id}-p02-r02-report-v1`,
+      report: `${quiz.id}-p02-r02-report-v${id === 'communication-style' ? 2 : 1}`,
     });
 
     const results = Object.values(quiz.results);

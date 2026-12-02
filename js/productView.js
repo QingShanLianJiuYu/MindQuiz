@@ -182,7 +182,7 @@ const reportFormats = {
     heading: '试着开口',
     sections: [
       ['action', '下一次怎么开口'],
-      ['evidence', '支持这种开场的选择'],
+      ['evidence', '计入这一开场方式的选择'],
       ['example', '放进一段真实对话'],
       ['strength', '这样回应能帮上什么忙'],
       ['limitation', '什么时候可以换个说法'],
@@ -223,10 +223,16 @@ const reportFormats = {
   },
 };
 
-function reportEvidence(questions, evidence) {
-  return `<ul class="mq-evidence-list">${evidence.map(signal => `<li>
-    <strong>${text(signal.text)}</strong><span>${text(questions.find(question => question.id === signal.questionId)?.question)}</span>
-  </li>`).join('')}</ul>`;
+function reportEvidence(test, evidence) {
+  return `<ul class="mq-evidence-list">${evidence.map(signal => {
+    const question = test.questions.find(question => question.id === signal.questionId);
+    const option = test.reportKind === 'communication' && question?.options.find(option => option.id === signal.optionId);
+    const auxiliary = option && Object.values(option.scores).some(weight => weight > signal.weight);
+    return `<li>
+      <strong>${text(signal.text)}</strong><span>${text(question?.question)}</span>
+      ${auxiliary ? '<span>按规则给这一方式加辅分。</span>' : ''}
+    </li>`;
+  }).join('')}</ul>`;
 }
 
 function reportArtwork(winner) {
@@ -245,7 +251,7 @@ function reportEntry(test, winner, format, tied) {
     ${tied && test.reportKind === 'character' ? reportArtwork(winner) : ''}
     ${format.sections.map(([key, heading]) => {
       if (key === 'evidence' && !winner.evidence.length) return '';
-      const content = key === 'evidence' ? reportEvidence(test.questions, winner.evidence) : `<p>${text(winner[key])}</p>`;
+      const content = key === 'evidence' ? reportEvidence(test, winner.evidence) : `<p>${text(winner[key])}</p>`;
       return `<section class="mq-report-block${key === 'action' ? ' mq-action-note' : ''}" data-report-block="${key}">
         <h4>${heading}</h4>${content}
       </section>`;
@@ -262,7 +268,7 @@ function reportNear(test, near) {
     ${near.map(result => `<article data-near-key="${text(result.key)}">
       <h4>${text(result.name)}</h4>
       <p>${text(result.action)}</p>
-      ${reportEvidence(test.questions, result.evidence)}
+      ${reportEvidence(test, result.evidence)}
     </article>`).join('')}
   </section>`;
 }
@@ -291,7 +297,7 @@ export function renderCandidateResult(test, report, container, { saved = false, 
         ${reportNear(test, near)}
         <div class="mq-report-tools">
           <div class="mq-actions"><button type="button" class="mq-button" data-action="candidate-share">预览分享</button><button type="button" class="mq-button" data-action="candidate-save"${saved ? ' disabled' : ''}>${saved ? '已保存摘要' : '保存结果摘要'}</button></div>
-          <p class="mq-save-hint">${near.length ? '本机历史只保留最高分结果的名称、完成时间和版本。' : '本机历史只保留结果名称、完成时间和版本。'}</p>
+          <p class="mq-save-hint">本机只保存测试和最高分结果的名称与标识、完成时间，以及题目、计分和解释版本。</p>
           ${notice(message)}
         </div>
       </div>
@@ -330,7 +336,7 @@ export function renderCandidateHistoryRecord(record, container) {
     <article class="mq-aside mq-history-reader"><p class="mq-category">本机结果摘要</p>
       <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${text(historyResultName(record))}</h2>
       <p>${text(record.testName)} · ${text(completedDate(record))}</p>
-      <p>这条摘要包含结果名称、完成时间和内容版本。你可以重新开始测试，生成一份新报告。</p>
+      <p>这条摘要显示测试名称、最高分结果、完成时间和版本。你可以查看测试介绍并重新开始。</p>
       <details class="mq-versions"><summary>记录版本</summary><p>题目 ${text(record.version?.content || '未知')}<br>计分 ${text(record.version?.scoring || '未知')}<br>解释 ${text(record.version?.report || '未知')}</p></details>
       <div class="mq-actions"><button type="button" class="mq-button mq-primary" data-action="open-recommend" data-test-id="${text(record.testId)}">查看测试介绍</button></div>
     </article>

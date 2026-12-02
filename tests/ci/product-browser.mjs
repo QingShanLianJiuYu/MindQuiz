@@ -506,6 +506,20 @@ async function assertResult(page, site, id, expected, { assertArtwork = true } =
   await method.getByRole('heading', { name: '使用范围', exact: true }).waitFor();
   assert.match(await method.innerText(), reportLimits[id],
     'the report discloses a concrete limit for this test type');
+  if (id === 'communication-style' && expected.answers === 'AAAAAB') {
+    const direct = keys.and(modal(page).locator('[data-result-key="direct"]'));
+    const amiable = keys.and(modal(page).locator('[data-result-key="amiable"]'));
+    const quotedChoice = '先回建议的方案和预计时间';
+    const auxiliaryNote = '按规则给这一方式加辅分。';
+    const evidenceFor = entry => entry.locator('.mq-evidence-list li').filter({ hasText: quotedChoice });
+    assert.equal(await amiable.getByRole('heading', { name: '计入这一开场方式的选择', exact: true }).count(), 1);
+    assert.equal(await evidenceFor(amiable).getByText(auxiliaryNote, { exact: true }).count(), 1,
+      'the direct choice is identified as auxiliary when shown for the listening result');
+    assert.equal(await evidenceFor(direct).count(), 1);
+    assert.equal(await evidenceFor(direct).getByText(auxiliaryNote, { exact: true }).count(), 0,
+      'the same selected choice remains primary evidence for the direct result');
+    assert.match(await method.innerText(), /并列表示总分相同/);
+  }
   assert.doesNotMatch(report, /匹配度|稀有度|超过全国|参与人数|准确率/);
   if (expected.keys.length > 1) assert.match(report, /相同|并列/);
   if (id === 'spirit-animal' && assertArtwork) await verifyReportArtwork(page, expected.keys);
@@ -656,6 +670,9 @@ async function verifyHistory(page, site, filename, id, expected) {
   await page.evaluate(record => localStorage.setItem('quiz_site_history:guest', record), legacyRecord);
   assert.equal(await entries.count(), 0, 'report and PNG download did not silently save history');
   assert.ok(!(await stored()) || JSON.parse(await stored()).length === 0, 'no implicit record in storage');
+  assert.match(await modal(page).locator('.mq-report-tools .mq-save-hint').innerText(),
+    /测试和最高分结果的名称与标识、完成时间，以及题目、计分和解释版本/);
+  const testName = await page.locator(`.mq-test[data-test-id="${id}"] strong`).textContent();
   await action(page, 'candidate-save').click();
   const status = modal(page).locator('.mq-report-tools [role="status"]');
   assert.match(await status.innerText(), /已保存结果摘要/);
@@ -671,6 +688,10 @@ async function verifyHistory(page, site, filename, id, expected) {
   const [summary] = JSON.parse(storedResult);
   assert.deepEqual(Object.keys(summary).sort(), ['completedAt', 'testId', 'testName', 'version', 'winners']);
   assert.equal(summary.testId, id);
+  assert.equal(summary.testName, testName);
+  assert.deepEqual(Object.keys(summary.version).sort(), ['content', 'report', 'scoring']);
+  assert.ok(summary.winners.every(winner => Object.keys(winner).sort().join(',') === 'key,name'));
+  if (id === 'communication-style') assert.equal(summary.version.report, 'communication-style-p02-r02-report-v2');
   assert.deepEqual(summary.winners.map(winner => winner.key).sort(), expected.keys, 'only the exact winner summaries are saved');
   if (id === 'ei-person' || id === 'meeting-role') {
     for (const version of ['content', 'scoring', 'report']) {
@@ -685,7 +706,7 @@ async function verifyHistory(page, site, filename, id, expected) {
   await entries.first().click();
   const history = modal(page).locator('.mq-history-reader');
   await history.waitFor();
-  assert.match(await history.innerText(), /版本|旧版/);
+  assert.match(await history.innerText(), /测试名称、最高分结果、完成时间和版本/);
   assert.equal(await history.locator('[data-action="candidate-share"]').count(), 0);
   await action(page, 'close-modal').first().click();
   await page.locator('#history-container [data-action="candidate-clear-history"]').click();

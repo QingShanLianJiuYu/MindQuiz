@@ -16,14 +16,14 @@ function question(id, title, options) {
   };
 }
 
-function defineCandidate(metadata, questions, results) {
+function defineCandidate(metadata, questions, results, { reportRevision = 1 } = {}) {
   return {
     ...metadata,
     questionCount: questions.length,
     versions: {
       content: `${metadata.id}-p02-r01-content-v1`,
       scoring: 'p02-r01-weighted-highest-ties-v1',
-      report: `${metadata.id}-p02-r02-report-v1`,
+      report: `${metadata.id}-p02-r02-report-v${reportRevision}`,
     },
     questions,
     results,
@@ -223,7 +223,7 @@ const communicationStyle = defineCandidate({
   audience: '想为同伴协调、朋友倾诉、分歧表达或边界沟通找到一个起点的人。',
   duration: 2,
   category: 'personality',
-  method: '每个选项给一个开场方式主权重和另一个方式辅权重。报告展示本次最高分的全部方式，并列表示这些开场同样贴近本次题目选择。',
+  method: '每个选项给两种开场方式分别加主分和辅分。报告列出本次总分最高的所有方式。并列表示总分相同。',
   limitations: '结论只覆盖这些题目里的自选开场。对不同人或场合可以有不同说法。结果不用于评价沟通能力、关系质量或工作表现。',
   claimStatus: '沟通反思',
   reportKind: 'communication',
@@ -301,7 +301,7 @@ const communicationStyle = defineCandidate({
     limitation: '当安排也影响到你时，听完之后给出你能接受的选项。',
     action: '可以问「现在你想我先听一会儿，还是一起想一个下一步？」',
   },
-});
+}, { reportRevision: 2 });
 
 const happinessSource = defineCandidate({
   id: 'happiness-source',
