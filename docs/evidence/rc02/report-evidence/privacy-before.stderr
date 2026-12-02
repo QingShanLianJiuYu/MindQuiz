@@ -1,0 +1,22 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /测试和最高分结果的名称与标识、完成时间，以及题目、计分和解释版本/. Input:
+
+'本机历史只保留结果名称、完成时间和版本。'
+
+    at verifyHistory (file:///workspace/MindQuiz/tests/ci/product-browser.mjs:673:10)
+    at async exercisePath (file:///workspace/MindQuiz/tests/ci/product-browser.mjs:787:3)
+    at async observePage (file:///workspace/MindQuiz/tests/ci/product-browser.mjs:342:20)
+    at async runStandaloneCandidateJourneys (file:///workspace/MindQuiz/tests/ci/product-browser.mjs:1151:22)
+    at async file:///workspace/MindQuiz/tests/ci/product-release-browser.mjs:306:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '本机历史只保留结果名称、完成时间和版本。',
+  expected: /测试和最高分结果的名称与标识、完成时间，以及题目、计分和解释版本/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

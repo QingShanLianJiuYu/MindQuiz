@@ -1,0 +1,40 @@
+{
+  "reference": "6ca3d1fe150cd4d0ce93694ebc40c32c57612a6e",
+  "referenceManifestTestIds": [
+    "spirit-animal",
+    "communication-style",
+    "happiness-source",
+    "ei-person",
+    "meeting-role"
+  ],
+  "builtinImageCountConformingToRiffLength": 17,
+  "tests": {
+    "definition-id-typo": {
+      "buildAccepted": true,
+      "verifyAccepted": true,
+      "manifestFirstId": "spirit-animal",
+      "catalogFirstId": "spirit-animall",
+      "detailLookupTestId": "spirit-animall",
+      "catalogIdResolves": false,
+      "shareModelAccepts": false,
+      "correspondingArtAvailable": false,
+      "correspondingDetailAvailable": false
+    },
+    "art-default-series-typo": {
+      "buildAccepted": true,
+      "verifyAccepted": true,
+      "coverPath": "assets/p02-r03/woodland.webp",
+      "coverExists": false,
+      "portraitPath": "assets/p02-r03/lion.webp",
+      "portraitExists": false
+    },
+    "truncated-source-image": {
+      "buildAccepted": true,
+      "verifyAccepted": true,
+      "file": "assets/p02-r02/woodland.webp",
+      "declaredWebpBytes": 94684,
+      "actualWebpBytes": 12,
+      "manifestListedBytes": 12
+    }
+  }
+}

@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: source catalog IDs are preserved in two distinct namespaces with their real key strategies
+ok 1 - source catalog IDs are preserved in two distinct namespaces with their real key strategies
+  ---
+  duration_ms: 9.693885
+  type: 'test'
+  ...
+# Subtest: all six research gates, version axes and real input shapes stay separate
+ok 2 - all six research gates, version axes and real input shapes stay separate
+  ---
+  duration_ms: 7.15554
+  type: 'test'
+  ...
+# Subtest: duplicate IDs are rejected within a scope and within an item or bank
+ok 3 - duplicate IDs are rejected within a scope and within an item or bank
+  ---
+  duration_ms: 6.673014
+  type: 'test'
+  ...
+# Subtest: invalid keys, mode and specialized versions fail rather than fabricating contracts
+ok 4 - invalid keys, mode and specialized versions fail rather than fabricating contracts
+  ---
+  duration_ms: 8.928833
+  type: 'test'
+  ...
+# Subtest: inspecting repeatedly does not mutate the imported data or share output references
+ok 5 - inspecting repeatedly does not mutate the imported data or share output references
+  ---
+  duration_ms: 6.965154
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: spirit-animal mixed fox
+ok 6 - candidate score and evidence: spirit-animal mixed fox
+  ---
+  duration_ms: 28.992421
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: spirit-animal four-way tie
+ok 7 - candidate score and evidence: spirit-animal four-way tie
+  ---
+  duration_ms: 0.795399
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: spirit-animal all final choices
+ok 8 - candidate score and evidence: spirit-animal all final choices
+  ---
+  duration_ms: 0.389146
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style mixed analytical
+ok 9 - candidate score and evidence: communication-style mixed analytical
+  ---
+  duration_ms: 0.55758
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style three-way tie
+ok 10 - candidate score and evidence: communication-style three-way tie
+  ---
+  duration_ms: 0.394554
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style every selection prioritizes the same method
+ok 11 - candidate score and evidence: communication-style every selection prioritizes the same method
+  ---
+  duration_ms: 0.450208
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source mixed freedom
+ok 12 - candidate score and evidence: happiness-source mixed freedom
+  ---
+  duration_ms: 0.268334
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source two-way tie
+ok 13 - candidate score and evidence: happiness-source two-way tie
+  ---
+  duration_ms: 0.268665
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source same original option across varied display positions
+ok 14 - candidate score and evidence: happiness-source same original option across varied display positions
+  ---
+  duration_ms: 0.805744
+  type: 'test'
+  ...
+# Subtest: candidate content has stable option IDs and inherits legacy weights without replacing the legacy catalog
+ok 15 - candidate content has stable option IDs and inherits legacy weights without replacing the legacy catalog
+  ---
+  duration_ms: 2.33643
+  type: 'test'
+  ...
+# Subtest: happiness-source rotates displayed positions while keeping stable option IDs
+ok 16 - happiness-source rotates displayed positions while keeping stable option IDs
+  ---
+  duration_ms: 0.401245
+  type: 'test'
+  ...
+# Subtest: new advice has its own report version and preserves completed-record names
+ok 17 - new advice has its own report version and preserves completed-record names
+  ---
+  duration_ms: 0.752053
+  type: 'test'
+  ...
+# Subtest: similar answers keep the result but show different actual responses
+ok 18 - similar answers keep the result but show different actual responses
+  ---
+  duration_ms: 2.379906
+  type: 'test'
+  ...
+# Subtest: rejects a report for another real catalog test before saving it
+ok 19 - rejects a report for another real catalog test before saving it
+  ---
+  duration_ms: 3.523578
+  type: 'test'
+  ...
+# Subtest: rejects a research scale report without a weighted result
+ok 20 - rejects a research scale report without a weighted result
+  ---
+  duration_ms: 1.028049
+  type: 'test'
+  ...
+# Subtest: rejects the legacy definition sharing the same slug
+ok 21 - rejects the legacy definition sharing the same slug
+  ---
+  duration_ms: 0.864743
+  type: 'test'
+  ...
+# Subtest: keeps existing older summaries readable and refuses stale new output
+ok 22 - keeps existing older summaries readable and refuses stale new output
+  ---
+  duration_ms: 2.194537
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 355.269485

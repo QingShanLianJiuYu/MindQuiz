@@ -1,0 +1,22 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at assertResult (file:///workspace/work/rc02-editorial/fix/source/tests/ci/product-browser.mjs:515:12)
+    at async exercisePath (file:///workspace/work/rc02-editorial/fix/source/tests/ci/product-browser.mjs:772:3)
+    at async observePage (file:///workspace/work/rc02-editorial/fix/source/tests/ci/product-browser.mjs:342:20)
+    at async runStandaloneCandidateJourneys (file:///workspace/work/rc02-editorial/fix/source/tests/ci/product-browser.mjs:1144:22)
+    at async file:///workspace/work/rc02-editorial/fix/source/tests/ci/product-release-browser.mjs:306:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

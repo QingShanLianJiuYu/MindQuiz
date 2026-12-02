@@ -1,0 +1,34 @@
+{
+  "install": {
+    "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:44:42Z",
+    "finish_utc": "2026-12-02T02:44:42Z",
+    "stdout_sha256": "e584b575449ded8333d03c32db68ec72404ed2fb8beb99f0062ccd2f72739b26",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "build": {
+    "command": "node scripts/build-candidate.mjs ../artifact",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:44:42Z",
+    "finish_utc": "2026-12-02T02:44:42Z",
+    "stdout_sha256": "2faa62e68f5b3872de9770027a17973394fff55652630b82342fed6eca542a11",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verify": {
+    "command": "node scripts/build-candidate.mjs --verify ../artifact",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:44:42Z",
+    "finish_utc": "2026-12-02T02:44:42Z",
+    "stdout_sha256": "2faa62e68f5b3872de9770027a17973394fff55652630b82342fed6eca542a11",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "browser": {
+    "command": "node tests/ci/product-release-browser.mjs ../artifact",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:44:42Z",
+    "finish_utc": "2026-12-02T02:45:44Z",
+    "stdout_sha256": "a283cb40eb171e8b4227613ae1edb4b233f16aa7f615d3cadd6f9e60d498f4f6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

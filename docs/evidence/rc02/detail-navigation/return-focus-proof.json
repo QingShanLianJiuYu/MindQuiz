@@ -1,0 +1,122 @@
+[
+  {
+    "variant": "base",
+    "width": 1440,
+    "height": 900,
+    "directClose": {
+      "tag": "BODY",
+      "text": null,
+      "testId": null,
+      "visible": false,
+      "hash": "",
+      "path": "/candidate/"
+    },
+    "nextTab": {
+      "tag": "A",
+      "text": "跳到测试",
+      "testId": null,
+      "visible": true,
+      "hash": "",
+      "path": "/candidate/"
+    },
+    "ordinaryTriggerRestored": {
+      "tag": "BUTTON",
+      "text": "生活反思你的幸福感来源于什么？回顾过去两周让你觉得满足的片段，从中挑一个小行动。\n      6 题",
+      "testId": "happiness-source",
+      "visible": true,
+      "hash": "",
+      "path": "/candidate/"
+    },
+    "screenshot": "screens/base-1440-direct-return-focus.png"
+  },
+  {
+    "variant": "base",
+    "width": 320,
+    "height": 600,
+    "directClose": {
+      "tag": "BODY",
+      "text": null,
+      "testId": null,
+      "visible": false,
+      "hash": "",
+      "path": "/candidate/"
+    },
+    "nextTab": {
+      "tag": "A",
+      "text": "跳到测试",
+      "testId": null,
+      "visible": true,
+      "hash": "",
+      "path": "/candidate/"
+    },
+    "ordinaryTriggerRestored": {
+      "tag": "BUTTON",
+      "text": "生活反思你的幸福感来源于什么？回顾过去两周让你觉得满足的片段，从中挑一个小行动。\n      6 题",
+      "testId": "happiness-source",
+      "visible": true,
+      "hash": "",
+      "path": "/candidate/"
+    },
+    "screenshot": "screens/base-320-direct-return-focus.png"
+  },
+  {
+    "variant": "next",
+    "width": 1440,
+    "height": 900,
+    "directClose": {
+      "tag": "H2",
+      "text": "选一个想探索的主题",
+      "testId": null,
+      "visible": true,
+      "hash": "",
+      "path": "/candidate/"
+    },
+    "nextTab": {
+      "tag": "BUTTON",
+      "text": "趣味故事你的灵魂动物是什么？在十个故事情境里做选择，找到这一次最贴近的动物角色。\n      10 ",
+      "testId": "spirit-animal",
+      "visible": true,
+      "hash": "",
+      "path": "/candidate/"
+    },
+    "ordinaryTriggerRestored": {
+      "tag": "BUTTON",
+      "text": "生活反思你的幸福感来源于什么？回顾过去两周让你觉得满足的片段，从中挑一个小行动。\n      6 题",
+      "testId": "happiness-source",
+      "visible": true,
+      "hash": "",
+      "path": "/candidate/"
+    },
+    "screenshot": "screens/next-1440-direct-return-focus.png"
+  },
+  {
+    "variant": "next",
+    "width": 320,
+    "height": 600,
+    "directClose": {
+      "tag": "H2",
+      "text": "选一个想探索的主题",
+      "testId": null,
+      "visible": true,
+      "hash": "",
+      "path": "/candidate/"
+    },
+    "nextTab": {
+      "tag": "BUTTON",
+      "text": "趣味故事你的灵魂动物是什么？在十个故事情境里做选择，找到这一次最贴近的动物角色。\n      10 ",
+      "testId": "spirit-animal",
+      "visible": true,
+      "hash": "",
+      "path": "/candidate/"
+    },
+    "ordinaryTriggerRestored": {
+      "tag": "BUTTON",
+      "text": "生活反思你的幸福感来源于什么？回顾过去两周让你觉得满足的片段，从中挑一个小行动。\n      6 题",
+      "testId": "happiness-source",
+      "visible": true,
+      "hash": "",
+      "path": "/candidate/"
+    },
+    "screenshot": "screens/next-320-direct-return-focus.png"
+  }
+]

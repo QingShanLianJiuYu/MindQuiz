@@ -1,0 +1,17 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: desktop report versions, closed Shift+Tab returns to Save: focus landed on "返回目录"
+    at assertFocus (file:///workspace/work/rc02-focus-exact/source/tests/ci/product-version-focus-browser.mjs:33:10)
+    at async verifyReport (file:///workspace/work/rc02-focus-exact/source/tests/ci/product-version-focus-browser.mjs:75:3)
+    at async file:///workspace/work/rc02-focus-exact/source/tests/ci/product-version-focus-browser.mjs:149:7 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

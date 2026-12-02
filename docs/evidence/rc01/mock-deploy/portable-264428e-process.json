@@ -1,0 +1,10 @@
+{
+  "deployment-rehearsal": {
+    "command": "node tests/ci/candidate-deployment-rehearsal.mjs ../deployment-rehearsal",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:40:25Z",
+    "finish_utc": "2026-12-02T02:40:34Z",
+    "stdout_sha256": "00658cffe67b196e6bfa25c7e26be1e5233effe2738bf211e32ab47efbb9733b",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

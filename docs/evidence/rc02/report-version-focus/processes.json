@@ -1,0 +1,90 @@
+{
+  "install": {
+    "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+    "exit": 254,
+    "start_utc": "2026-12-02T02:36:16Z",
+    "finish_utc": "2026-12-02T02:36:16Z",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "3eabfe89a98327d7c71e262867adf7c4e63c600ed0bdbf8ee849b09da07e37b3"
+  },
+  "install-workspace-cache": {
+    "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:36:45Z",
+    "finish_utc": "2026-12-02T02:36:45Z",
+    "stdout_sha256": "ba055103a2c9409f805791c3189e59561dbdac62a25894a0bf3b336cfddf4795",
+    "stderr_sha256": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c"
+  },
+  "build": {
+    "command": "node scripts/build-candidate.mjs ../from-clean/artifact",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:36:45Z",
+    "finish_utc": "2026-12-02T02:36:46Z",
+    "stdout_sha256": "4747e0b7aeb3fc63c29c8ffba045fcbd2017146e2ee233b6426960e517143c2e",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verify": {
+    "command": "node scripts/build-candidate.mjs --verify ../from-clean/artifact",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:36:46Z",
+    "finish_utc": "2026-12-02T02:36:46Z",
+    "stdout_sha256": "4747e0b7aeb3fc63c29c8ffba045fcbd2017146e2ee233b6426960e517143c2e",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "build-and-http": {
+    "command": "node --test tests/ci/candidate-build.test.mjs tests/ci/candidate-artifact-http.test.mjs",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:37:00Z",
+    "finish_utc": "2026-12-02T02:37:05Z",
+    "stdout_sha256": "29024292666e0414aebfad79bea127964bd8ddec4aa38b23cf1ec939a264bdfa",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "original-negative": {
+    "command": "node tests/ci/product-version-focus-browser.mjs /workspace/work/mq-v24-build/clean-6ca3d1f/artifact-a",
+    "exit": 1,
+    "start_utc": "2026-12-02T02:37:00Z",
+    "finish_utc": "2026-12-02T02:37:05Z",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "ccae22bf0c233d1d9448cf5306513a64eec5c8c5e4e535efcc7e65a6c6f91181"
+  },
+  "fixed-standalone": {
+    "command": "node tests/ci/product-version-focus-browser.mjs ../from-clean/artifact",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:37:00Z",
+    "finish_utc": "2026-12-02T02:37:13Z",
+    "stdout_sha256": "61e69b505d383092d3a3d6a780136850beaafec66409b1f8e20dd1d57d2632e9",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fixed-guarded": {
+    "command": "node tests/ci/product-version-focus-browser.mjs --guarded",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:37:13Z",
+    "finish_utc": "2026-12-02T02:37:22Z",
+    "stdout_sha256": "61e69b505d383092d3a3d6a780136850beaafec66409b1f8e20dd1d57d2632e9",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fixed-research": {
+    "command": "node tests/ci/product-research-focus-browser.mjs",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:37:22Z",
+    "finish_utc": "2026-12-02T02:37:30Z",
+    "stdout_sha256": "bdcf2a63039b79c0040f1a58f9804aa0c16dece70142600d0bfe0b1993f733db",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "webkit-version-focus": {
+    "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/scratch-version-focus-webkit.mjs ../from-clean/artifact",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:37:19Z",
+    "finish_utc": "2026-12-02T02:37:30Z",
+    "stdout_sha256": "daccdc42537e2d8497b4b1f3e4c76a2e2f6566e9f870f2813bf9b1e3e6c7059c",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "full-standalone": {
+    "command": "node tests/ci/product-release-browser.mjs ../from-clean/artifact",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:37:00Z",
+    "finish_utc": "2026-12-02T02:38:04Z",
+    "stdout_sha256": "151aca75fdc9874bf4ceee4985608b8aa06fc02c8045b9546ade638a56f7be68",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

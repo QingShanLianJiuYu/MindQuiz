@@ -578,3 +578,17 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 精确同一制品通过 23 条 Chromium 检查，其中五项各有桌面和手机完整流程。记录实际 PNG 下载、修改答案、刷新、错误输入、历史和恢复。观测 1,196 个请求，均遵守请求合同，含一条明确测试的 404。旧守卫入口单独通过 64 条，两个进程均退出 0。 [原始范围与截图索引](evidence/rc01/browser/browser-evidence-summary.json) · [手机报告](evidence/rc01/browser/standalone/screens/spirit-animal-phone-report.png) · [样式加载中的首屏](evidence/rc01/browser/standalone/screens/release-critical-style-pending-320.png)
 
 独立隐私复验确认五项从源文件进入制品、主动保存范围、邀请地址及排除项。旧默认暂存 19 文件字节一致，合成账号和隔离 SQLite 继续通过。实际普通静态服务重启和版本切换通过 6 条，故障样本缺文件时校验按合同退出 1。 [隐私](evidence/rc01/privacy/privacy.jsonl) · [来源清册](evidence/rc01/privacy/content-provenance.json) · [模拟发布](evidence/rc01/mock-deploy/mock-deploy-summary.json) · [结构化评审](RC01.review.json)
+
+## RC02 产品任务回归
+
+`c5ea6e4` 中，报告和本机摘要的原生版本详情进入共用键盘焦点范围。旧制品同一断言退出 1，焦点实际跳到底部「返回目录」。修订后的独立与守卫三视口各通过 3 条，Linux WebKit 独立另通过 3 条，研究焦点四条及独立制品全量 23 条均退出 0。独立取证为桌面、平板与模拟触控。 [过程退出](evidence/rc02/report-version-focus/processes.json) · [修复前](evidence/rc02/report-version-focus/before-mobile.png) · [修复后](evidence/rc02/report-version-focus/after-mobile.png)
+
+`264428e` 的沟通报告区分主分与辅分，并列按总分说明。保存前提示和摘要页覆盖真实字段。原有表述的两条定向失败已保留。22 条内容与存储测试及 23 条独立浏览器检查实际退出 0。本轮主动保存的沟通报告为解释 v2，原题库和计分版本继续复用。常设部署演练六条也退出 0，记录真实缺文件、原端口恢复与版本切换。 [真实退出](evidence/rc02/report-evidence/processes.json) · [辅分截图](evidence/rc02/report-evidence/after-copy-only-mobile.png) · [部署演练](evidence/rc01/mock-deploy/portable-264428e.jsonl)
+
+`e831192` 复核实际注册定义和素材引用。在源文件或制品里分别放入五类错误，构建与验证皆按同一合同拒绝。21 条构建、HTTP 及原发布暂存检查退出 0，正常制品与 `264428e` 逐字节相同。 [负例和结构化记录](evidence/rc02/build-contract/independent-receipt.json) · [实际退出](evidence/rc02/build-contract/processes.json)
+
+`b4f58cf` 校正直达详情关闭的键盘落点，也恢复冷启动时本机历史和隐私段落。Chromium 的实际直达在桌面及 320px 返回可见目录标题，下一次 Tab 到首项。由目录卡进入再关闭仍回到原卡。新版独立制品覆盖 25 条并退出 0。真实 Back 与 Forward 保留已明示的草稿选择，未开启时不保存草稿。 [焦点对照](evidence/rc02/detail-navigation/return-focus-proof.json) · [冷启动对照](evidence/rc02/detail-navigation/anchor-audit-after.json) · [实际退出](evidence/rc02/detail-navigation/processes.json)
+
+### 托管 CI 的真实耗时及分组
+
+`6ca3d1f` 的 GitHub Actions 中，独立制品、评分、隔离 API 和研究作业均成功。原组合浏览器作业的 21 文件旧站步骤托管成功，耗时 8 分 32 秒，依赖安装耗时 3 分 36 秒。守卫及目录步骤也成功，合成账号执行到 15 秒时被组合任务的 15 分钟总上限取消，整组结论为 `cancelled`。`3d63be9` 按实际耗时把旧站与守卫及合成账号分组，留存原 Bash 和全部断言。 [已完成的运行](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/46795549979) · [退出及时间口径](evidence/rc01/remote-ci/46795549979-legacy-timing.json)

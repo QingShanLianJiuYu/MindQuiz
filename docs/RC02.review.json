@@ -1,0 +1,30 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "RC02-2026-12-02",
+  "project": "MindQuiz",
+  "title": "独立制品的键盘、报告、存储说明及直达导航",
+  "reviewed_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "source": {
+    "repository": "QingShanLianJiuYu/MindQuiz",
+    "candidate_branch": "codex/mindquiz-development",
+    "baseline": "6ca3d1fe150cd4d0ce93694ebc40c32c57612a6e",
+    "independent_build_reviewed": true
+  },
+  "findings": [
+    {"id":"MQ-046","task":"MQD-066","priority":"P1","status":"verified","tested_commit":"c5ea6e40385557809f7f16f45d4e1e18bd849c72","files":["js/main.js","scripts/candidate-build/project-entry.mjs","tests/ci/product-version-focus-browser.mjs",".github/workflows/quality.yml"],"decision":"共用模态范围采用原生 summary，保持研究、报告与历史的实际顺序。","evidence":["docs/evidence/rc02/report-version-focus/processes.json","docs/evidence/rc02/report-version-focus/webkit.jsonl","docs/evidence/rc02/report-version-focus/after-mobile.png"]},
+    {"id":"MQ-047","task":"MQD-067","priority":"P1","status":"verified","tested_commit":"264428e7e93db167459ada8db4bda78a983d7947","files":["js/productContent.js","js/productView.js","tests/ci/product-browser.mjs","tests/ci/product-content.test.mjs"],"decision":"把所选真实选项的辅分注明，按本次总分解释并列。仅更改沟通解释版本。","evidence":["docs/evidence/rc02/report-evidence/independent-compare.json","docs/evidence/rc02/report-evidence/processes.json"]},
+    {"id":"MQ-048","task":"MQD-067","priority":"P1","status":"verified","tested_commit":"264428e7e93db167459ada8db4bda78a983d7947","files":["js/productView.js","tests/ci/product-browser.mjs"],"decision":"按本机摘要实际字段披露，由原有用例同时验证界面和存储。","evidence":["docs/evidence/rc02/report-evidence/privacy-before.stderr","docs/evidence/rc02/report-evidence/full-release.jsonl"]},
+    {"id":"MQ-049","task":"MQD-068","priority":"P1","status":"verified","tested_commit":"e8311921e0d52cd1e653558e7643536b014ff9ed","files":["scripts/candidate-build/policy.mjs","tests/ci/candidate-build.test.mjs"],"decision":"复用模块语法树核对实际定义和素材路径，基本容器检查与真实加载各有范围。","evidence":["docs/evidence/rc02/build-contract/independent-before.json","docs/evidence/rc02/build-contract/tests.tap"]},
+    {"id":"MQ-050","task":"MQD-069","priority":"P1","status":"verified","tested_commit":"b4f58cfd57574114b2caf0141156983ff4c5650c","files":["js/main.js","js/quizModal.js","scripts/candidate-build/boot.js","tests/ci/product-release-browser.mjs"],"decision":"直达没有原卡触发者时回到目录标题，独立启动挂载后定位明确的公共段落。","evidence":["docs/evidence/rc02/detail-navigation/return-focus-proof.json","docs/evidence/rc02/detail-navigation/anchor-audit-before-c5.json","docs/evidence/rc02/detail-navigation/processes.json"]},
+    {"id":"MQ-051","task":"MQD-070","priority":"P1","status":"running","decision":"以真实浏览器历史复现并比较显式返回路径。"}
+  ],
+  "remaining_validation": ["真实设备和 Safari，完整辅助技术及真人有同意的使用观察。","正式域名与安全、内容权利和专业测评、支付和账户权益、隐私签收均按原台账。"],
+  "release_approval": false,
+  "console_sync": {
+    "submitted": false,
+    "status": "stored_in_repository",
+    "reason": "当前评审控制台无 MindQuiz 项目映射。"
+  }
+}

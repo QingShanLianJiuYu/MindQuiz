@@ -1,0 +1,42 @@
+{
+  "install": {
+    "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:40:41Z",
+    "finish_utc": "2026-12-02T02:40:42Z",
+    "stdout_sha256": "741cdec8b90dbdb2d0a8e15b731333305fd908e46502b11f8f74cca50f1c5ab4",
+    "stderr_sha256": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c"
+  },
+  "gates": {
+    "command": "node --test tests/ci/candidate-build.test.mjs tests/ci/candidate-artifact-http.test.mjs tests/ci/public-files.test.mjs",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:40:42Z",
+    "finish_utc": "2026-12-02T02:40:44Z",
+    "stdout_sha256": "bb326ebc9fc8b07ae7acfbe3a62ae6c40b814919651409f2d7d3485fe0f3c4fc",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "build": {
+    "command": "node scripts/build-candidate.mjs ../artifact",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:40:44Z",
+    "finish_utc": "2026-12-02T02:40:44Z",
+    "stdout_sha256": "37d0cc95e2698606315ce24967a71cc13a52597205f74f790dcb84615322a7a3",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verify": {
+    "command": "node scripts/build-candidate.mjs --verify ../artifact",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:40:44Z",
+    "finish_utc": "2026-12-02T02:40:44Z",
+    "stdout_sha256": "37d0cc95e2698606315ce24967a71cc13a52597205f74f790dcb84615322a7a3",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "independent-parity": {
+    "command": "diff -r ../artifact /workspace/work/rc02-editorial-main/exact/artifact",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:40:44Z",
+    "finish_utc": "2026-12-02T02:40:44Z",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

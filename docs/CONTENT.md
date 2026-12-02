@@ -501,3 +501,7 @@ O*NET Interest Profiler 的纸笔短版、网页短版和 Mini-IP 计分合同�
 ## P03-R09 待研究的原创写作练习
 
 用一个原创虚构事件给两个人物各三句的写作提示，静态和互动版使用同文。桌面和普通手机同时读两份提示更直接；极窄屏切换少滚动但多一次选择。两版均可在隔离环境运行。建议以静态为基础验证，是否新增交互取决于真实创作者能否更快写出两个不同视角。 [实验与研究口径](evidence/p03-r09/discovery/README.md)
+
+### RC02 沟通解释复核
+
+全量权重和选项 ID 沿用当前五项候选。对沟通测试的合成选择 `AAAAAB`，直接选项 `C-01-A` 给直接开场主分，也给倾听辅分。报告在倾听结果中明确显示「按规则给这一方式加辅分」，同一选项在直接结果中保持原有引用。并列按本次总分相同解释。沟通解释版本单独更新为 `communication-style-p02-r02-report-v2`，题目版、计分版、邀请语、既有摘要及摘要结构沿用。 [桌面与窄屏对照](evidence/rc02/report-evidence/independent-compare.json) · [内容与存储测试](evidence/rc02/report-evidence/tests.tap)

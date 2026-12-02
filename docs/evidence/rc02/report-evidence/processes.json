@@ -1,0 +1,58 @@
+{
+  "install": {
+    "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:40:07Z",
+    "finish_utc": "2026-12-02T02:40:08Z",
+    "stdout_sha256": "3fc59cb36e8fca34c6ffb301925d9529d3126e7421762b68a5a21fcecd2dc3d6",
+    "stderr_sha256": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c"
+  },
+  "build": {
+    "command": "node scripts/build-candidate.mjs ../artifact",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:40:08Z",
+    "finish_utc": "2026-12-02T02:40:08Z",
+    "stdout_sha256": "37d0cc95e2698606315ce24967a71cc13a52597205f74f790dcb84615322a7a3",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verify": {
+    "command": "node scripts/build-candidate.mjs --verify ../artifact",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:40:08Z",
+    "finish_utc": "2026-12-02T02:40:08Z",
+    "stdout_sha256": "37d0cc95e2698606315ce24967a71cc13a52597205f74f790dcb84615322a7a3",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content-and-storage": {
+    "command": "node --experimental-default-type=module --test tests/ci/product-content.test.mjs tests/ci/product-storage.test.mjs tests/ci/content-contracts.test.mjs",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:40:25Z",
+    "finish_utc": "2026-12-02T02:40:26Z",
+    "stdout_sha256": "46161ef34f1a3f58dc853489df6839b0ff89f9ee5a61b7ea4e585aec53ce43f2",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "product-release": {
+    "command": "node tests/ci/product-release-browser.mjs ../artifact",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:40:25Z",
+    "finish_utc": "2026-12-02T02:41:20Z",
+    "stdout_sha256": "151aca75fdc9874bf4ceee4985608b8aa06fc02c8045b9546ade638a56f7be68",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "version-focus": {
+    "command": "node tests/ci/product-version-focus-browser.mjs ../artifact",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:40:25Z",
+    "finish_utc": "2026-12-02T02:40:36Z",
+    "stdout_sha256": "61e69b505d383092d3a3d6a780136850beaafec66409b1f8e20dd1d57d2632e9",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "deployment-rehearsal": {
+    "command": "node tests/ci/candidate-deployment-rehearsal.mjs ../deployment-rehearsal",
+    "exit": 0,
+    "start_utc": "2026-12-02T02:40:25Z",
+    "finish_utc": "2026-12-02T02:40:34Z",
+    "stdout_sha256": "00658cffe67b196e6bfa25c7e26be1e5233effe2738bf211e32ab47efbb9733b",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

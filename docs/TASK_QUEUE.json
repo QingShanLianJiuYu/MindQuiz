@@ -1928,12 +1928,14 @@
       "tested_code": "6ca3d1fe150cd4d0ce93694ebc40c32c57612a6e",
       "evidence": [
         "docs/evidence/rc01/legacy-workflow/verified.json",
-        "docs/evidence/rc01/remote-ci/46795549979-observed.json"
+        "docs/evidence/rc01/remote-ci/46795549979-observed.json",
+        "docs/evidence/rc01/remote-ci/46795549979-completed.json",
+        "docs/evidence/rc01/remote-ci/46795549979-legacy-timing.json"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "本地旧站外层退出 0。GitHub Actions 独立制品任务成功，记录同次其余实际任务的最终结果。"
+      "next": "旧分组托管运行在合成账号回归时达到上限。分拆旧站和守卫账号作业，保留旧 Bash 原样及全部断言，验证新分组。"
     },
     {
       "id": "MQD-064",
@@ -1985,22 +1987,25 @@
       ],
       "files": [
         "scripts/build-candidate.mjs",
-        "scripts/serve-candidate-artifact.mjs"
+        "scripts/serve-candidate-artifact.mjs",
+        "tests/ci/candidate-deployment-rehearsal.mjs"
       ],
       "tested_code": "6ca3d1fe150cd4d0ce93694ebc40c32c57612a6e",
       "evidence": [
         "docs/evidence/rc01/mock-deploy/mock-deploy-summary.json",
-        "docs/evidence/rc01/mock-deploy/exits.jsonl"
+        "docs/evidence/rc01/mock-deploy/exits.jsonl",
+        "docs/evidence/rc01/mock-deploy/portable-264428e.jsonl",
+        "docs/evidence/rc01/mock-deploy/portable-264428e-process.json"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "独立目录普通静态服务、实际缺文件、重启和版本切换回滚均通过。"
+      "next": "模拟发布在 6ca3d1f 验证，常设演练在含 d94ce92 的 264428e 实跑六条，外层退出 0。"
     },
     {
       "id": "MQD-066",
       "stage": "RC02",
-      "title": "从新制品查实并修复用户体验问题",
+      "title": "恢复报告及本机历史版本控件的反向键盘焦点",
       "user_value": "把发布验证接续为可观察的产品改进",
       "priority": "P1",
       "depends_on": [
@@ -2008,11 +2013,140 @@
         "MQD-064",
         "MQD-065"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "用实际新制品进行桌面和窄屏用户任务审查",
         "优先真实复现的交互、无障碍、文案或性能缺陷",
         "从复现到修复回归和独立评审留证"
+      ],
+      "files": [
+        "js/main.js",
+        "scripts/candidate-build/project-entry.mjs",
+        "tests/ci/product-version-focus-browser.mjs",
+        ".github/workflows/quality.yml"
+      ],
+      "tested_code": "c5ea6e40385557809f7f16f45d4e1e18bd849c72",
+      "evidence": [
+        "docs/evidence/rc02/report-version-focus/processes.json",
+        "docs/evidence/rc02/report-version-focus/standalone.jsonl",
+        "docs/evidence/rc02/report-version-focus/webkit.jsonl"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "真实反向焦点已恢复。继续审查报告解释、保存告知、资源合同和导航。"
+    },
+    {
+      "id": "MQD-067",
+      "stage": "RC02",
+      "title": "准确解释沟通辅分与本机摘要",
+      "user_value": "让报告依据和实际数据处理可理解",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-062",
+        "MQD-064"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "同一个真实选项在不同结果中主辅解释准确",
+        "前后分值、选项和存量摘要可读",
+        "保存前提示覆盖实际字段并重放完整制品路径"
+      ],
+      "files": [
+        "js/productContent.js",
+        "js/productView.js",
+        "tests/ci/product-browser.mjs",
+        "tests/ci/product-content.test.mjs"
+      ],
+      "tested_code": "264428e7e93db167459ada8db4bda78a983d7947",
+      "evidence": [
+        "docs/evidence/rc02/report-evidence/processes.json",
+        "docs/evidence/rc02/report-evidence/independent-compare.json",
+        "docs/evidence/rc02/report-evidence/full-release.jsonl"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "沟通解释版本升级为 v2，题目和计分版本沿用。实际独立报告全量和存量兼容已通过。"
+    },
+    {
+      "id": "MQD-068",
+      "stage": "RC02",
+      "title": "捕获静态候选 ID 与插画实际引用漂移",
+      "user_value": "防止可以构建但无法访问或渲染的制品",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-061"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "按实际定义验证五个注册 ID",
+        "按运行时配置验证封面和角色资源",
+        "拒绝截断的 WebP，正常制品字节一致"
+      ],
+      "files": [
+        "scripts/candidate-build/policy.mjs",
+        "tests/ci/candidate-build.test.mjs"
+      ],
+      "tested_code": "e8311921e0d52cd1e653558e7643536b014ff9ed",
+      "evidence": [
+        "docs/evidence/rc02/build-contract/processes.json",
+        "docs/evidence/rc02/build-contract/tests.tap",
+        "docs/evidence/rc02/build-contract/independent-before.json"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "五个负例在构建与校验均失败，原发布文件和当前有效负载逐字节一致。"
+    },
+    {
+      "id": "MQD-069",
+      "stage": "RC02",
+      "title": "修复候选直达与返回目录的落点",
+      "user_value": "让分享直达和本机历史有可见及可接续的导航",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-062",
+        "MQD-066"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "直达详情键盘返回目录有可见焦点和合理下一步",
+        "冷启动片段定位与在页点击一致",
+        "保留答题草稿和既有返回前进"
+      ],
+      "files": [
+        "js/main.js",
+        "js/quizModal.js",
+        "scripts/candidate-build/boot.js",
+        "tests/ci/product-release-browser.mjs"
+      ],
+      "tested_code": "b4f58cfd57574114b2caf0141156983ff4c5650c",
+      "evidence": [
+        "docs/evidence/rc02/detail-navigation/processes.json",
+        "docs/evidence/rc02/detail-navigation/return-focus-proof.json",
+        "docs/evidence/rc02/detail-navigation/exact-browser.jsonl"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "直达关闭回到目录标题，冷启动片段保留，原生返前及草稿意愿通过。继续处理重复历史记录。"
+    },
+    {
+      "id": "MQD-070",
+      "stage": "RC02",
+      "title": "消除显式返回后的重复目录记录",
+      "user_value": "浏览器返回到真实上一处页面",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-062",
+        "MQD-069"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "从目录打开再显式返回只遍历一个目录记录",
+        "直接分享详情、研究、答题草稿及前进继续按原语义运行",
+        "精确制品从真实历史栈实测"
       ],
       "files": [],
       "tested_code": null,
@@ -2020,7 +2154,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "实际制品中复现 MQ-046 的内容版本区反向焦点跳转，修复并运行同一路径。"
+      "next": "已复现第一次原生返回无变化。独立验证最小 History API 修订。"
     }
   ]
 }

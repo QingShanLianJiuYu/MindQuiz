@@ -1,0 +1,28 @@
+{
+  "baseline": "6ca3d1fe150cd4d0ce93694ebc40c32c57612a6e",
+  "patchFile": "contract-drift.patch",
+  "patchSha256": "a92e5687c25b30be0052b9f3af72b6314269b5726e2a38c452712a1cf0f4cead",
+  "changedPaths": [
+    "scripts/candidate-build/policy.mjs",
+    "tests/ci/candidate-build.test.mjs"
+  ],
+  "baselineAcceptedInvalidCases": [
+    "definition-id-typo",
+    "art-default-series-typo",
+    "truncated-source-image"
+  ],
+  "correctedRejectedAtBuildAndVerification": [
+    "base definition ID",
+    "imported definition ID",
+    "default artwork series",
+    "portrait artwork series",
+    "truncated WebP"
+  ],
+  "tests": {
+    "exitCode": 0,
+    "passed": 21,
+    "failed": 0
+  },
+  "publicArtifactMatchesBaselineByteForByte": true,
+  "unchangedManifestSha256": "6cfbe6020a52519eb7b3fe52b093da5d2355f9200cf827e9054bf30448a29285"
+}
