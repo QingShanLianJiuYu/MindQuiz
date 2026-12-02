@@ -13,7 +13,8 @@ export const pairPlanningContent = {
   },
   consentCopy: '请轮流拿着设备作答，给对方留一点空间。每人可以提出一个想一起谈的办法，也可以先不提议。两人都同意查看后，一起看一句讨论提示。你可以随时退出。',
   offerCopy: '从你刚才选的办法里，挑一个愿意一起讨论的提议，也可以先不提议。交给对方后，这一轮的其他选择会清除。',
-  revealCopy: '两人提出同一个办法，并分别允许显示时，提示才会提到该办法。你也可以只同意查看通用提示。',
+  revealCopy: '两位都同意后才会打开共同页。只有两位提出同一办法且都允许显示，提示才会提到它。任何一位结束练习都会清除这次内容。',
+  sharedGuide: '你们可以各说一步愿意试的做法。任何一位都可以退出并清除这次提示。',
   neutralPrompt: {
     id: 'pair-plan-neutral',
     text: '看着手边的拼图，各提一个随时能换的小步骤。你们愿意先一起试哪一个？',
@@ -21,7 +22,7 @@ export const pairPlanningContent = {
   versions: {
     content: 'pair-plan-p03-r06-content-v1',
     selection: 'pair-plan-p03-r06-selection-v1',
-    report: 'pair-plan-p03-r06-report-v1',
+    report: 'pair-plan-rc13-r02-report-v2',
   },
   questions: [
     {

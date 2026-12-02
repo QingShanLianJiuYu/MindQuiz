@@ -165,6 +165,8 @@ async function runPair(browser, site, profile) {
     await activate(page, control(page, 'take-device'), keyboard);
     await phase(page, 'confirm');
     assert.equal(await root(page).locator('[data-option-id]').count(), 0);
+    assert.match(await root(page).locator('.mq-pair-confirm .mq-lead').innerText(),
+      /两位都同意后才会打开共同页.*两位提出同一办法且都允许显示.*任何一位结束练习都会清除/);
     const approve = control(page, 'ack-theme');
     if (name === 'short') await samePointTwice(page, approve);
     else await activate(page, approve, keyboard);
@@ -176,6 +178,7 @@ async function runPair(browser, site, profile) {
     await phase(page, 'shared');
     assert.equal(await prompt(page).count(), 1);
     assert.equal(await prompt(page).innerText(), mode === 'same' ? shared : neutral);
+    assert.ok(await root(page).getByText('你们可以各说一步愿意试的做法。任何一位都可以退出并清除这次提示。', { exact: true }).isVisible());
     assert.equal(await root(page).locator('[data-option-id],input,textarea,[data-action*="share"],[data-action*="save"]').count(), 0);
     assert.doesNotMatch(await root(page).innerText(), /\d+\s*%|匹配分|对方选择了/);
     await picture(page, `${name}-shared`);
@@ -229,7 +232,32 @@ async function expiryAndWithdrawal(browser, site) {
     assert.equal(await root(page).locator('[data-option-id]').count(), 0);
     await page.reload();
     await phase(page, 'intro');
-    passed('idle expiry and withdrawal erase the same private view', { simulatedIdleMs: 300001, sameEndedCopy: true });
+    await control(page, 'begin').tap();
+    await fillSeat(page, { answers: first, offer: first[0], name: 'veto-first' });
+    await fillSeat(page, { answers: first, offer: first[0], name: 'veto-second' });
+    await control(page, 'take-device').tap();
+    await phase(page, 'confirm');
+    await control(page, 'ack-theme').tap();
+    await phase(page, 'handoff');
+    await control(page, 'take-device').tap();
+    await phase(page, 'confirm');
+    assert.equal(await root(page).locator('[data-option-id]').count(), 0);
+    await picture(page, 'short-second-reveal-confirmation');
+    await control(page, 'withdraw').tap();
+    await phase(page, 'ended');
+    assert.equal(await root(page).innerText(), expired);
+    assert.equal(await root(page).locator('[data-option-id]').count(), 0);
+    await picture(page, 'short-second-reveal-withdrawal');
+    await control(page, 'restart').tap();
+    await phase(page, 'handoff');
+    await control(page, 'take-device').tap();
+    await phase(page, 'consent');
+    await control(page, 'consent').tap();
+    await phase(page, 'answer');
+    assert.equal(await root(page).locator('input:checked').count(), 0);
+    passed('idle expiry and withdrawal erase the same private view', {
+      simulatedIdleMs: 300001, sameEndedCopy: true, secondRevealVeto: true, restartedAnswers: 0,
+    });
   } finally {
     await page.close();
   }

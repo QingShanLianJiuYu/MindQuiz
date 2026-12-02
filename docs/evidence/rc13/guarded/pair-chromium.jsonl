@@ -1,0 +1,7 @@
+{"check":"pair activity remains separately gated from the five-item directory","result":"pass","defaultItems":5,"protectedResources":5}
+{"check":"complete independently confirmed pair activity","result":"pass","viewport":[1440,900],"input":"keyboard","independentAnswers":8,"confirmations":2,"prompt":"common","scenario":"same","sameOriginGets":76,"apiRequests":0,"storageWrites":0}
+{"check":"complete independently confirmed pair activity","result":"pass","viewport":[768,1024],"input":"touch","independentAnswers":8,"confirmations":2,"prompt":"neutral","scenario":"different","sameOriginGets":90,"apiRequests":0,"storageWrites":0}
+{"check":"complete independently confirmed pair activity","result":"pass","viewport":[390,844],"input":"touch","independentAnswers":8,"confirmations":2,"prompt":"neutral","scenario":"withhold","sameOriginGets":90,"apiRequests":0,"storageWrites":0}
+{"check":"complete independently confirmed pair activity","result":"pass","viewport":[320,780],"input":"touch","independentAnswers":8,"confirmations":2,"prompt":"neutral","scenario":"neutral-permission","sameOriginGets":90,"apiRequests":0,"storageWrites":0}
+{"check":"complete independently confirmed pair activity","result":"pass","viewport":[320,600],"input":"touch","independentAnswers":8,"confirmations":2,"prompt":"common","scenario":"same","sameOriginGets":76,"apiRequests":0,"storageWrites":0}
+{"check":"idle expiry and withdrawal erase the same private view","result":"pass","simulatedIdleMs":300001,"sameEndedCopy":true,"secondRevealVeto":true,"restartedAnswers":0}

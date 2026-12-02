@@ -120,6 +120,7 @@ export function renderPairPlan(view, root, { stageBar, definition }) {
     case 'shared':
       content = `<p class="mq-category">一起看</p>${title('从这一句开始聊')}
         <p class="mq-pair-prompt" data-pair-prompt>${text(view.prompt.text)}</p>
+        <p>${text(definition.sharedGuide)}</p>
         <div class="mq-actions">${button('exit', '退出并清除', { primary: true })}</div>`;
       break;
     case 'expired':

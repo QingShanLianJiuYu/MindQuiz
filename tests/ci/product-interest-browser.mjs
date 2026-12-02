@@ -135,7 +135,9 @@ async function readReport(page, expected) {
   assert.match(await trial.innerText(), /试十分钟.*哪一步还想接着做/);
   assert.ok(await trial.evaluate(node => node.getBoundingClientRect().bottom <= innerHeight), 'the short trial is visible above the fold');
   assert.match(await modal(page).locator('.mq-scale-results > p').innerText(), /可试可不试.*9 分.*不同的作答组合.*9 分/);
-  assert.match(await modal(page).locator('.mq-scale-reading > p').innerText(), /两个方向.*分别做十分钟/);
+  const nextStep = await modal(page).locator('.mq-scale-reading > p').innerText();
+  assert.match(nextStep, /两个方向.*分别做十分钟/);
+  assert.match(nextStep, /问做过的人平时有哪些具体任务.*试其中一步/);
   const copy = await modal(page).innerText();
   assert.match(copy, /原始分/);
   assert.match(copy, /(?:行业|招聘|录用|胜任|能力)/);
@@ -184,6 +186,9 @@ async function journey(browser, site, config) {
     assert.equal((await page.goto(site.origin + route))?.status(), 200);
     await action(page, 'start-test').waitFor();
     assert.match(await modal(page).innerText(), /18\s*题/);
+    assert.match(await modal(page).locator('.mq-scale-intro-head .mq-lead').innerText(),
+      /课程项目、志愿任务.*了解一类工作/);
+    assert.ok(await modal(page).getByText('报告分别说明你对六类活动的尝试意愿，并给出每类活动的试做建议。', { exact: true }).isVisible());
     assert.doesNotMatch(await modal(page).innerText(), /IPIP|大五|从官方英文独立翻译/);
     assert.doesNotMatch(await modal(page).innerText(), /预计用时/);
     await privacy(page);
@@ -193,7 +198,17 @@ async function journey(browser, site, config) {
     await position(page, 1, 0);
     assert.deepEqual((await modal(page).locator('[data-option-id]').allTextContents()).map(label => label.trim()),
       ['很不想尝试', '不太想尝试', '可试可不试', '比较想尝试', '很想尝试']);
-    if (name === 'phone') await changeAndValidate(page);
+    if (name === 'phone') {
+      await option(page, 1, 5).tap();
+      await action(page, 'close-modal').tap();
+      await page.getByRole('alertdialog').locator('[data-confirm="exit"]').tap();
+      await page.waitForURL(site.url);
+      await page.goto(site.origin + route);
+      await action(page, 'start-test').tap();
+      await position(page, 1, 0);
+      assert.equal(await modal(page).locator('[aria-pressed="true"]').count(), 0);
+      await changeAndValidate(page);
+    }
     if (name === 'short') await rapidAndCanceledExit(page);
 
     for (const [index, value] of answers.entries()) {
