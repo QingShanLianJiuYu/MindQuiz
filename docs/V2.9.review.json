@@ -181,9 +181,12 @@
       ],
       "evidence": [
         "evidence/rc10/independent/http-boundaries.json",
-        "RC10-EXTERNAL-ACCEPTANCE.md"
+        "RC10-EXTERNAL-ACCEPTANCE.md",
+        "evidence/v29/final/processes.json",
+        "evidence/v29/final/profiles.json",
+        "evidence/v29/final/hosted-attempt1.json"
       ],
-      "next": "精确功能版和六项托管已启动，按实际结论归档。"
+      "next": "本机精确复验退出 0；首轮托管五项成功，独立作业在系统依赖下载时取消。已重跑该作业。"
     }
   ],
   "decisions": [
@@ -211,7 +214,7 @@
   ],
   "quality": {
     "hosted_run": 46894727443,
-    "status": "running",
+    "status": "retrying_artifact_job",
     "source_receipt": "evidence/rc10/independent/http-boundaries.json",
     "local_exit": 0,
     "local_processes": 18,
@@ -224,7 +227,13 @@
     "content_tests": 200,
     "contract_tests": 24,
     "local_evidence": "evidence/v29/final/processes.json",
-    "profiles": "evidence/v29/final/profiles.json"
+    "profiles": "evidence/v29/final/profiles.json",
+    "first_attempt": "cancelled",
+    "first_attempt_passed_jobs": 5,
+    "first_attempt_evidence": "evidence/v29/final/hosted-attempt1.json",
+    "apt_excerpt": "evidence/v29/final/hosted-attempt1-dependencies.log",
+    "hosted_source_receipt": "evidence/v29/final/provenance-hosted.json",
+    "local_nginx": "evidence/v29/final/nginx-processes.json"
   },
   "release": {
     "approved": false,

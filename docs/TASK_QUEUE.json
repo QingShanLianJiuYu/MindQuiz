@@ -2797,12 +2797,15 @@
       "tested_code": "1d4fb3497f2acd126cdf3b097e21d2feeb862b6b",
       "evidence": [
         "docs/evidence/rc10/independent/http-boundaries.json",
-        "docs/RC10-EXTERNAL-ACCEPTANCE.md"
+        "docs/RC10-EXTERNAL-ACCEPTANCE.md",
+        "docs/evidence/v29/final/processes.json",
+        "docs/evidence/v29/final/profiles.json",
+        "docs/evidence/v29/final/hosted-attempt1.json"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "精确功能版和六项托管已启动，按实际结论归档。"
+      "next": "本机精确复验退出 0；首轮托管五项成功，独立作业在系统依赖下载时取消。已重跑该作业。"
     }
   ]
 }

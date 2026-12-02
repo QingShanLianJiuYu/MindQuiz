@@ -1,0 +1,21 @@
+{
+  "tested_commit": "1d4fb3497f2acd126cdf3b097e21d2feeb862b6b",
+  "synthetic_domain_only": true,
+  "steps": {
+    "nginx-fixture-build": {
+      "command": "node scripts/build-candidate.mjs /workspace/work/mq-v29/final-1d4fb34/five-fixture",
+      "exit": 0,
+      "stdout_sha256": "f67dd6f17a108d398a24c3cc0fadd71a5446328fb4fbaf54b72a7c309119f9f8"
+    },
+    "nginx-default": {
+      "command": "node tests/ci/candidate-nginx-browser.mjs /workspace/work/mq-v29/final-1d4fb34/five /workspace/work/mq-v29/final-1d4fb34",
+      "exit": 0,
+      "stdout_sha256": "da0744c56c2690cfd06a9b218a4e578f008f45edf3d1c5efcb45a21343440822"
+    },
+    "nginx-fixture": {
+      "command": "node tests/ci/candidate-nginx-browser.mjs /workspace/work/mq-v29/final-1d4fb34/five-fixture /workspace/work/mq-v29/final-1d4fb34 https://mindquiz.example",
+      "exit": 0,
+      "stdout_sha256": "c1865b2e53ec52b5b8bf523976f195e661071bac1f79a0a5f68989c4683cfb07"
+    }
+  }
+}
