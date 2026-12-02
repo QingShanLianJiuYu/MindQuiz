@@ -236,6 +236,11 @@ async function checkNavigation(page, site) {
   const test = ids[1];
   await page.goto(site.url);
   await assertCatalog(page);
+  const hero = page.getByRole('region', { name: '慢一点，认识自己。', exact: true });
+  assert.equal(await hero.getByRole('heading', { level: 1 }).count(), 1,
+    'the catalog hero is a landmark named by its primary heading');
+  await page.keyboard.press('Tab');
+  await assertFocused(page.getByRole('link', { name: '跳到测试', exact: true }));
   await page.locator(`.mq-test[data-test-id="${test}"]`).tap();
   await controls(page, 'start-test').waitFor();
   assert.equal(new URL(page.url()).pathname, detailPath(test));
@@ -271,7 +276,8 @@ async function checkNavigation(page, site) {
   const missing = await page.goto(site.origin + missingDetail);
   assert.equal(missing.status(), 404);
   assert.equal(await cards(page).count(), 0);
-  return { canonicalPath: detailPath(test), nativeHistory: ['back', 'forward', 'refresh'],
+  return { namedHeroLandmark: true, skipLinkFirst: true, canonicalPath: detailPath(test),
+    nativeHistory: ['back', 'forward', 'refresh'],
     trailingSlashDirect: true, directCloseFocus: 'catalog heading', unknownStatus: 404 };
 }
 

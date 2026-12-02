@@ -56,9 +56,11 @@ export function activateCandidateView() {
   banner.id = 'candidate-home';
   banner.className = 'mq-shell mq-hero';
   banner.parentElement.className = '';
-  banner.closest('section').className = 'mq-hero-section';
+  const hero = banner.closest('section');
+  hero.className = 'mq-hero-section';
+  hero.setAttribute('aria-labelledby', 'candidate-hero-heading');
   banner.innerHTML = `<div>
-    <h1>慢一点，认识自己。</h1>
+    <h1 id="candidate-hero-heading">慢一点，认识自己。</h1>
     <p>用几分钟探索故事里的自己，或想一想日常里的沟通、休息和选择。做完就能看到依据和一个小建议。</p>
   </div>`;
 
