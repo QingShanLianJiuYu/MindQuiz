@@ -2809,6 +2809,214 @@
       "blocker": null,
       "unblock_when": null,
       "next": "精确本机和同提交六项托管通过。真实设备、辅助技术、参与者和正式签收各自推进。"
+    },
+    {
+      "id": "MQD-090",
+      "stage": "RC11-R01",
+      "title": "测量九项目录的实际找题流程",
+      "user_value": "测量九项目录的实际找题流程",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-089"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "用同一组件比较平铺、快捷导航、筛选和搜索",
+        "核对触控、键盘、滚动与报告后的去向"
+      ],
+      "files": [
+        "docs/evidence/rc11/discovery/compare.mjs"
+      ],
+      "tested_code": "0f4f2581087ac178024afec0a3104b6990b04808",
+      "evidence": [
+        "docs/evidence/rc11/discovery/tasks.jsonl",
+        "docs/evidence/rc11/discovery/process.json"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "保留选择和内容可见性，落地三个可直接跳转的最小锚点。"
+    },
+    {
+      "id": "MQD-091",
+      "stage": "RC11-R02",
+      "title": "基于实测改进分类与相关入口",
+      "user_value": "基于实测改进分类与相关入口",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-090"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "保持同一批内容与旧制品",
+        "实测焦点、前进后退及有效相关入口"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "执行独立取证，按实际依赖整合。"
+    },
+    {
+      "id": "MQD-092",
+      "stage": "RC12-R01",
+      "title": "增加明确区分的记忆材料和复练",
+      "user_value": "增加明确区分的记忆材料和复练",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-090"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "原五轮与评分冻结",
+        "新材料、同组重试与隐私均实测"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "执行独立取证，按实际依赖整合。"
+    },
+    {
+      "id": "MQD-093",
+      "stage": "RC12-R02",
+      "title": "原创第二套逻辑挑战",
+      "user_value": "原创第二套逻辑挑战",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-090"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "独立推导并保持原 16 题",
+        "浏览器练习及题组切换"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "执行独立取证，按实际依赖整合。"
+    },
+    {
+      "id": "MQD-094",
+      "stage": "RC13-R01",
+      "title": "制作独立原创趣味关系故事",
+      "user_value": "制作独立原创趣味关系故事",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-091"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "固定答卷验证与原创题图",
+        "真实分享与零隐私写入"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "执行独立取证，按实际依赖整合。"
+    },
+    {
+      "id": "MQD-095",
+      "stage": "RC13-R02",
+      "title": "评估职业活动和同设备双人计划准入",
+      "user_value": "评估职业活动和同设备双人计划准入",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-090"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "分别实际跑通原研究",
+        "用真实价值和隐私决定处置"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "执行独立取证，按实际依赖整合。"
+    },
+    {
+      "id": "MQD-096",
+      "stage": "RC14",
+      "title": "推进精品内容及多类型目录",
+      "user_value": "推进精品内容及多类型目录",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-091",
+        "MQD-092",
+        "MQD-093",
+        "MQD-094",
+        "MQD-095"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "实跑组合候选并验证内容差异",
+        "保持旧题、权益、版本和独立制品"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "执行独立取证，按实际依赖整合。"
+    },
+    {
+      "id": "MQD-097",
+      "stage": "RC15",
+      "title": "验证可交付的内部体验与发布边界",
+      "user_value": "验证可交付的内部体验与发布边界",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-096"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "精确制品具备普通用户启动方式",
+        "真机、参与者及正式签收保持各自条件"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "执行独立取证，按实际依赖整合。"
+    },
+    {
+      "id": "MQD-098",
+      "stage": "RC16",
+      "title": "综合回归与实测问题修订",
+      "user_value": "综合回归与实测问题修订",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-096",
+        "MQD-097"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "使用六项托管质量门",
+        "核对所有制品和新增点的实际回归"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "执行独立取证，按实际依赖整合。"
     }
   ]
 }
