@@ -1,0 +1,247 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "V2.9-2026-12-02",
+  "project": "MindQuiz",
+  "title": "统一目录、认知练习、关系和发布准备",
+  "reviewed_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "source": {
+    "repository": "QingShanLianJiuYu/MindQuiz",
+    "branch": "codex/mindquiz-development",
+    "baseline": "36333e405f22356d65837f6b42a6f4a8af2f94ed",
+    "baseline_checkout_clean": true,
+    "exact_candidate": "1d4fb3497f2acd126cdf3b097e21d2feeb862b6b"
+  },
+  "stages": [
+    {
+      "task": "MQD-081",
+      "stage": "RC07-R01",
+      "title": "七项内部产品实跑与体验审计",
+      "status": "VERIFIED",
+      "tested_commit": "36333e405f22356d65837f6b42a6f4a8af2f94ed",
+      "files": [
+        "scripts/build-internal-candidate.mjs",
+        "tests/ci/product-internal-browser.mjs",
+        "tests/ci/product-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/rc07/baseline/processes.json",
+        "evidence/rc07/baseline/catalog.jsonl"
+      ],
+      "next": "已实跑，进入目录、返回和报告改进。"
+    },
+    {
+      "task": "MQD-082",
+      "stage": "RC07-R02",
+      "title": "统一内部目录卡片和原创主题",
+      "status": "VERIFIED",
+      "tested_commit": "e1a6de07dd6fa86f91436aecc16686a9075fdb25",
+      "files": [
+        "scripts/build-internal-candidate.mjs",
+        "scripts/internal-candidate/catalog.mjs",
+        "tests/ci/product-internal-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/rc07/catalog/responsive.jsonl",
+        "evidence/rc07/catalog/artwork.json",
+        "evidence/rc07/catalog/chromium.jsonl",
+        "evidence/rc07/catalog/webkit.jsonl"
+      ],
+      "next": "真实九项目录复核归 MQD-086，找题观察继续用 MQD-018。"
+    },
+    {
+      "task": "MQD-083",
+      "stage": "RC07-R03",
+      "title": "统一候选基本交互",
+      "status": "VERIFIED",
+      "tested_commit": "0cefa4b59ac6dc07076eeac41e87fca72cbf7a59",
+      "files": [
+        "js/productView.js",
+        "js/productMemoryController.js",
+        "scripts/internal-candidate/logic-entry.js",
+        "scripts/build-internal-candidate.mjs",
+        "tests/ci/product-browser.mjs",
+        "tests/ci/product-internal-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/rc07/navigation/baseline-return.json",
+        "evidence/rc07/navigation/focused-chromium.jsonl",
+        "evidence/rc07/navigation/focused-webkit.jsonl",
+        "evidence/rc07/navigation/five-browser-confirmed.jsonl"
+      ],
+      "next": "保留浏览器与原流程合同，外部辅助技术由 MQD-017 验收。"
+    },
+    {
+      "task": "MQD-084",
+      "stage": "RC07-R04",
+      "title": "认知练习报告与行动",
+      "status": "VERIFIED",
+      "tested_commit": "95f38db16f038dae493b6ed67a230926732797f0",
+      "files": [
+        "js/productLogicView.js",
+        "js/productMemoryView.js",
+        "tests/ci/product-logic-browser.mjs",
+        "tests/ci/product-memory-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/rc07/cognition/content-audit.json",
+        "evidence/rc07/cognition/logic-chromium.jsonl",
+        "evidence/rc07/cognition/memory-chromium.jsonl",
+        "evidence/rc07/cognition/keypad-webkit.jsonl"
+      ],
+      "next": "冻结原题和评分，后续从实际解释与复练任务观察收益。"
+    },
+    {
+      "task": "MQD-085",
+      "stage": "RC08-R01",
+      "title": "两个原创练习准入",
+      "status": "VERIFIED",
+      "tested_commit": "1e134eee15c3b6a97172a9ded9c38915d13cf83f",
+      "files": [
+        "js/productStudyRecall.js",
+        "js/productDailyReset.js",
+        "scripts/build-internal-candidate.mjs",
+        "scripts/internal-candidate/original-practices-extension.mjs",
+        "tests/ci/product-internal-extension-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/rc08/original-practices/chromium.jsonl",
+        "evidence/rc08/original-practices/webkit.jsonl",
+        "evidence/rc08/original-practices/standalone.jsonl"
+      ],
+      "next": "学习进入扩展目录，日常应对从社交恢复当前报告打开。"
+    },
+    {
+      "task": "MQD-086",
+      "stage": "RC08-R02",
+      "title": "原创关系测试",
+      "status": "VERIFIED",
+      "tested_commit": "88f773093d2f8a687f4b09c8be4c91c36c53b2e4",
+      "files": [
+        "js/productRelationshipContent.js",
+        "scripts/internal-candidate/relationship-extension.mjs",
+        "tests/ci/product-relationship.test.mjs",
+        "tests/ci/product-relationship-browser.mjs",
+        "assets/internal-candidate/relationship-plans.webp"
+      ],
+      "evidence": [
+        "evidence/rc08/relationship/spec.md",
+        "evidence/rc08/relationship/crosswalk.json",
+        "evidence/rc08/relationship/chromium.tap",
+        "evidence/rc08/relationship/webkit.tap",
+        "evidence/rc08/relationship/directory-nine.jsonl"
+      ],
+      "next": "仅内部扩展，获准真人任务和正式内容权利分别签收。"
+    },
+    {
+      "task": "MQD-087",
+      "stage": "RC08-R03",
+      "title": "职业及个人探索",
+      "status": "VERIFIED",
+      "tested_commit": "5140bc8caa5e4fce4adf1da4dfc38e5de7be7949",
+      "files": [
+        "js/productCareerInterests.js",
+        "tests/ci/product-interest-browser.mjs",
+        "tests/ci/product-interest.test.mjs"
+      ],
+      "evidence": [
+        "evidence/rc08/career/browser.jsonl",
+        "evidence/rc08/career/units.tap",
+        "evidence/rc08/career/contract-parity.json"
+      ],
+      "next": "继续独立研究，保留专业准入。"
+    },
+    {
+      "task": "MQD-088",
+      "stage": "RC09",
+      "title": "存量题库兼容与内容扩展",
+      "status": "VERIFIED",
+      "tested_commit": "49de24cbfd432ed43883125c2090657e7a1360ee",
+      "files": [
+        "docs/evidence/rc09/life-writing/run.sh",
+        "docs/evidence/rc09/life-writing/study-task.patch",
+        "docs/evidence/rc09/life-writing/native-navigation.mjs"
+      ],
+      "evidence": [
+        "evidence/rc09/life-writing/launcher-result.json",
+        "evidence/rc09/life-writing/current-check.jsonl"
+      ],
+      "next": "等获同意的观察，再按真实使用决定旧题用途和上线范围。"
+    },
+    {
+      "task": "MQD-089",
+      "stage": "RC10",
+      "title": "综合精确验收与发布准备",
+      "status": "RUNNING",
+      "tested_commit": "1d4fb3497f2acd126cdf3b097e21d2feeb862b6b",
+      "files": [
+        ".github/workflows/quality.yml",
+        "docs/RC10-EXTERNAL-ACCEPTANCE.md"
+      ],
+      "evidence": [
+        "evidence/rc10/independent/http-boundaries.json",
+        "RC10-EXTERNAL-ACCEPTANCE.md"
+      ],
+      "next": "精确功能版和六项托管已启动，按实际结论归档。"
+    }
+  ],
+  "decisions": [
+    {
+      "topic": "目录",
+      "choice": "统一图文卡及真实类型，保持平铺",
+      "basis": "三个视口真实测量及九个实际入口。",
+      "deferred": "通过真实发现任务验证筛选需求"
+    },
+    {
+      "topic": "原创练习",
+      "choice": "学习是独立入口，日常应对是社交恢复的关联练习",
+      "basis": "语义回想与顺序记忆的任务不同。日常应对提供可撤回动作。"
+    },
+    {
+      "topic": "关系",
+      "choice": "虚构共同行程的最小约定",
+      "basis": "32 个固定方向交叉审读和两种浏览器全程。关系预测等不进入候选。"
+    },
+    {
+      "topic": "职业与存量",
+      "choice": "原职业研究先给试做，原人生电影保持历史合同",
+      "basis": "职业与团队协作在实际报告交付不同任务；修正写作对照的观察条件。"
+    }
+  ],
+  "quality": {
+    "hosted_run": 46894727443,
+    "status": "running",
+    "source_receipt": "evidence/rc10/independent/http-boundaries.json",
+    "local_exit": 0,
+    "local_processes": 18,
+    "browser_paths": {
+      "five": 32,
+      "seven_each_engine": 7,
+      "extension_each_engine": 5,
+      "relationship_each_engine": 2
+    },
+    "content_tests": 200,
+    "contract_tests": 24,
+    "local_evidence": "evidence/v29/final/processes.json",
+    "profiles": "evidence/v29/final/profiles.json"
+  },
+  "release": {
+    "approved": false,
+    "open": [
+      "MQ-001",
+      "MQ-002",
+      "MQ-003",
+      "MQ-004",
+      "MQ-005"
+    ],
+    "external": [
+      "MQD-017",
+      "MQD-018",
+      "MQD-019"
+    ],
+    "review_console": "无 MindQuiz 项目映射，保留仓库记录",
+    "access": "只有 SSH 门户，构建工具和三个本机候选按各自范围提供。",
+    "evidence": "RC10-EXTERNAL-ACCEPTANCE.md"
+  }
+}

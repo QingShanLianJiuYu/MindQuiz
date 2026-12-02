@@ -1,5 +1,9 @@
 # MindQuiz 研发恢复
 
+## V2.9 恢复入口
+
+开工 `36333e4`，精确功能源 `1d4fb34`。优先按任务队列的 MQD-081 至 MQD-089 和质量记录恢复。五项与七项继续沿原有构建入口。扩展构建要显式选 `--internal-extension`，启动器打印本机地址。当前环境只提供 SSH 门户，体验路径以本地复建为准。真实手机、真实 Safari、完整辅助技术和真人观察按独立清单，其他可独立任务照常推进。 [产品入口与回退](RC04.md) · [本轮评审](V2.9.review.json) · [真实设备及发行签收](RC10-EXTERNAL-ACCEPTANCE.md)
+
 使用 `codex/mindquiz-development`。V2.4 的本地和远端起点是 `890faad7e58ef9b71d2dbbabdc354e7349e5f53b`。恢复时检查 Git 分支、工作区和 `RUNNING` 条目，按项目状态和 QA 记录选择最后实际受测版本。 [状态](PROJECT_STATE.md) · [队列](TASK_QUEUE.json) · [回归记录](QA.md)
 
 V2.8 从 `bfd75ff` 开工。`4430645` 是本轮最终功能受测提交，包含目录语义修订。该源码的托管运行 `46877543760` 六项均通过。`ceffbde` 的历史站标超时和 `1b9c86a` 的测试复验另存。五项可本地复建体验压缩包，七项和两个单项原创练习使用各自的环回入口。外部验收先推进 MQD-017 实体手机、真实 Safari 和完整辅助技术。人生电影及决策同文对照等待获准的真实任务观察。 [五项及 Nginx](RC03.md) · [七项](RC04.md) · [原创练习](RC05.md) · [本机退出](evidence/v28/final/processes.json) · [托管退出](evidence/v28/final/hosted-monitor.json)

@@ -2538,10 +2538,10 @@
         "docs/evidence/rc07/baseline/processes.json",
         "docs/evidence/rc07/baseline/catalog.jsonl"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "基线审计已完成，目录、返回焦点和报告缺陷进入 MQD-082 至 MQD-084。"
+      "next": "已实跑，进入目录、返回和报告改进。"
     },
     {
       "id": "MQD-082",
@@ -2552,19 +2552,28 @@
       "depends_on": [
         "MQD-081"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "共享可扫描的卡片结构与主题标签",
         "原创逻辑和记忆封面及来源",
         "七项与扩展规模可读且保持五项发行边界"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "scripts/build-internal-candidate.mjs",
+        "scripts/internal-candidate/catalog.mjs",
+        "tests/ci/product-internal-browser.mjs"
+      ],
+      "tested_code": "e1a6de07dd6fa86f91436aecc16686a9075fdb25",
+      "evidence": [
+        "docs/evidence/rc07/catalog/responsive.jsonl",
+        "docs/evidence/rc07/catalog/artwork.json",
+        "docs/evidence/rc07/catalog/chromium.jsonl",
+        "docs/evidence/rc07/catalog/webkit.jsonl"
+      ],
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "依赖验收后继续，允许独立取证和准备。"
+      "next": "真实九项目录复核归 MQD-086，找题观察继续用 MQD-018。"
     },
     {
       "id": "MQD-083",
@@ -2576,18 +2585,30 @@
         "MQD-081",
         "MQD-082"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "通过实际场景核对标题、退出和焦点",
         "保留各引擎状态和评分规则"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "js/productView.js",
+        "js/productMemoryController.js",
+        "scripts/internal-candidate/logic-entry.js",
+        "scripts/build-internal-candidate.mjs",
+        "tests/ci/product-browser.mjs",
+        "tests/ci/product-internal-browser.mjs"
+      ],
+      "tested_code": "0cefa4b59ac6dc07076eeac41e87fca72cbf7a59",
+      "evidence": [
+        "docs/evidence/rc07/navigation/baseline-return.json",
+        "docs/evidence/rc07/navigation/focused-chromium.jsonl",
+        "docs/evidence/rc07/navigation/focused-webkit.jsonl",
+        "docs/evidence/rc07/navigation/five-browser-confirmed.jsonl"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "依赖验收后继续，允许独立取证和准备。"
+      "next": "保留浏览器与原流程合同，外部辅助技术由 MQD-017 验收。"
     },
     {
       "id": "MQD-084",
@@ -2599,18 +2620,28 @@
         "MQD-081",
         "MQD-083"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "独立复核逻辑答案及记忆流程",
         "核对练习建议、重复数字和重新开始"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "js/productLogicView.js",
+        "js/productMemoryView.js",
+        "tests/ci/product-logic-browser.mjs",
+        "tests/ci/product-memory-browser.mjs"
+      ],
+      "tested_code": "95f38db16f038dae493b6ed67a230926732797f0",
+      "evidence": [
+        "docs/evidence/rc07/cognition/content-audit.json",
+        "docs/evidence/rc07/cognition/logic-chromium.jsonl",
+        "docs/evidence/rc07/cognition/memory-chromium.jsonl",
+        "docs/evidence/rc07/cognition/keypad-webkit.jsonl"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "依赖验收后继续，允许独立取证和准备。"
+      "next": "冻结原题和评分，后续从实际解释与复练任务观察收益。"
     },
     {
       "id": "MQD-085",
@@ -2619,21 +2650,31 @@
       "user_value": "依据真实任务区别独立项与关联练习",
       "priority": "P2",
       "depends_on": [
-        "MQD-081",
-        "MQD-084"
+        "MQD-082",
+        "MQD-083"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "实际运行旧练习并明确准入处置",
         "通过候选有可运行入口与独立边界"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "js/productStudyRecall.js",
+        "js/productDailyReset.js",
+        "scripts/build-internal-candidate.mjs",
+        "scripts/internal-candidate/original-practices-extension.mjs",
+        "tests/ci/product-internal-extension-browser.mjs"
+      ],
+      "tested_code": "1e134eee15c3b6a97172a9ded9c38915d13cf83f",
+      "evidence": [
+        "docs/evidence/rc08/original-practices/chromium.jsonl",
+        "docs/evidence/rc08/original-practices/webkit.jsonl",
+        "docs/evidence/rc08/original-practices/standalone.jsonl"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "依赖验收后继续，允许独立取证和准备。"
+      "next": "学习进入扩展目录，日常应对从社交恢复当前报告打开。"
     },
     {
       "id": "MQD-086",
@@ -2645,18 +2686,30 @@
         "MQD-082",
         "MQD-085"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "原创题目、固定答卷、可解释报告和主题封面",
         "独立候选全程验证分享和隐私"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "js/productRelationshipContent.js",
+        "scripts/internal-candidate/relationship-extension.mjs",
+        "tests/ci/product-relationship.test.mjs",
+        "tests/ci/product-relationship-browser.mjs",
+        "assets/internal-candidate/relationship-plans.webp"
+      ],
+      "tested_code": "88f773093d2f8a687f4b09c8be4c91c36c53b2e4",
+      "evidence": [
+        "docs/evidence/rc08/relationship/spec.md",
+        "docs/evidence/rc08/relationship/crosswalk.json",
+        "docs/evidence/rc08/relationship/chromium.tap",
+        "docs/evidence/rc08/relationship/webkit.tap",
+        "docs/evidence/rc08/relationship/directory-nine.jsonl"
+      ],
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "依赖验收后继续，允许独立取证和准备。"
+      "next": "仅内部扩展，获准真人任务和正式内容权利分别签收。"
     },
     {
       "id": "MQD-087",
@@ -2665,21 +2718,28 @@
       "user_value": "从现有职业活动研究得到可行动信息",
       "priority": "P2",
       "depends_on": [
-        "MQD-081",
-        "MQD-086"
+        "MQD-081"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "实际复核职业研究并保留专业准入",
         "验证结果解释与行动价值"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "js/productCareerInterests.js",
+        "tests/ci/product-interest-browser.mjs",
+        "tests/ci/product-interest.test.mjs"
+      ],
+      "tested_code": "5140bc8caa5e4fce4adf1da4dfc38e5de7be7949",
+      "evidence": [
+        "docs/evidence/rc08/career/browser.jsonl",
+        "docs/evidence/rc08/career/units.tap",
+        "docs/evidence/rc08/career/contract-parity.json"
+      ],
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "依赖验收后继续，允许独立取证和准备。"
+      "next": "继续独立研究，保留专业准入。"
     },
     {
       "id": "MQD-088",
@@ -2688,21 +2748,27 @@
       "user_value": "以独立候选改善已知内容错配",
       "priority": "P2",
       "depends_on": [
-        "MQD-085",
-        "MQD-087"
+        "MQD-081"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "继承人生电影与决策同文控制",
         "对有证据的改动核对原始权重或版本隔离"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "docs/evidence/rc09/life-writing/run.sh",
+        "docs/evidence/rc09/life-writing/study-task.patch",
+        "docs/evidence/rc09/life-writing/native-navigation.mjs"
+      ],
+      "tested_code": "49de24cbfd432ed43883125c2090657e7a1360ee",
+      "evidence": [
+        "docs/evidence/rc09/life-writing/launcher-result.json",
+        "docs/evidence/rc09/life-writing/current-check.jsonl"
+      ],
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "依赖验收后继续，允许独立取证和准备。"
+      "next": "等获同意的观察，再按真实使用决定旧题用途和上线范围。"
     },
     {
       "id": "MQD-089",
@@ -2719,18 +2785,24 @@
         "MQD-087",
         "MQD-088"
       ],
-      "status": "READY",
+      "status": "RUNNING",
       "acceptance": [
         "精确五项、七项和扩展范围的回归",
         "保留真机、读屏、真人与发行签收分界"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        ".github/workflows/quality.yml",
+        "docs/RC10-EXTERNAL-ACCEPTANCE.md"
+      ],
+      "tested_code": "1d4fb3497f2acd126cdf3b097e21d2feeb862b6b",
+      "evidence": [
+        "docs/evidence/rc10/independent/http-boundaries.json",
+        "docs/RC10-EXTERNAL-ACCEPTANCE.md"
+      ],
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "依赖验收后继续，允许独立取证和准备。"
+      "next": "精确功能版和六项托管已启动，按实际结论归档。"
     }
   ]
 }

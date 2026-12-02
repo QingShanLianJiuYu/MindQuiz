@@ -1,0 +1,779 @@
+{
+  "engine": "chromium",
+  "version": "156.0.8078.79",
+  "requests": [
+    {
+      "url": "http://127.0.0.1:33663/candidate/tests/relationship-plans/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/candidate-shell.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/candidate-boot.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/product-candidate.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/product-brand.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/candidate-entry.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r03/brand-favicon.svg",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/tests.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/quizModal.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/quizAttemptLifecycle.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productView.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productShareActions.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productStorage.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productRoutes.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productReportPresentation.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productHistory.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productShare.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productArt.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productBrand.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productSocialContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productTeamContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productRelationshipContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r02/woodland.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r02/conversation.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r02/everyday.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p03-r01/social-recovery.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p03-r01/team-contribution.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/internal-candidate/relationship-plans.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/internal-candidate/logic-challenge.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/internal-candidate/sequence-memory.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/internal-candidate/study-recall-practice.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/candidate/research/sequence-memory/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/candidate-shell.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/candidate-boot.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/product-candidate.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/product-brand.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/product-memory.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productMemoryController.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productView.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productBrand.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productMemory.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productMemoryContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productMemoryView.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productArt.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productShare.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r03/brand-favicon.svg",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productRoutes.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productSocialContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productTeamContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productRelationshipContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/candidate/tests/relationship-plans",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/candidate-shell.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/candidate-boot.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/product-candidate.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/product-brand.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/candidate-entry.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r03/brand-favicon.svg",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/tests.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/quizModal.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/quizAttemptLifecycle.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productView.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productShareActions.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productStorage.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productRoutes.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productReportPresentation.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productHistory.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productShare.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productArt.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productBrand.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productSocialContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productTeamContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productRelationshipContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r02/woodland.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r02/conversation.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r02/everyday.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p03-r01/social-recovery.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p03-r01/team-contribution.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/internal-candidate/relationship-plans.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/internal-candidate/logic-challenge.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/internal-candidate/sequence-memory.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/internal-candidate/study-recall-practice.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/candidate/tests/relationship-plans",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/candidate-shell.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/candidate-boot.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/product-candidate.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/product-brand.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/candidate-entry.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/tests.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/quizModal.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/quizAttemptLifecycle.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productView.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productShareActions.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productStorage.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productRoutes.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productReportPresentation.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productHistory.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r03/brand-favicon.svg",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productShare.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productSocialContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productTeamContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productRelationshipContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productArt.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productBrand.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r02/woodland.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r02/conversation.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r02/everyday.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p03-r01/social-recovery.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p03-r01/team-contribution.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/internal-candidate/relationship-plans.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/internal-candidate/logic-challenge.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/internal-candidate/sequence-memory.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/internal-candidate/study-recall-practice.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/candidate/research/sequence-memory/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/candidate-shell.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/candidate-boot.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/product-candidate.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/product-brand.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/product-memory.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productMemoryController.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productView.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r03/brand-favicon.svg",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productBrand.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productMemory.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productMemoryContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productMemoryView.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productArt.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productShare.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productRoutes.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productSocialContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productTeamContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productRelationshipContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/candidate/tests/relationship-plans",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/candidate-shell.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/candidate-boot.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/product-candidate.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/css/product-brand.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/candidate-entry.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r03/brand-favicon.svg",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/tests.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/quizModal.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/quizAttemptLifecycle.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productView.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productShareActions.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productStorage.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productRoutes.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productReportPresentation.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productHistory.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productShare.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productArt.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productBrand.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productSocialContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productTeamContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/js/productRelationshipContent.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r02/woodland.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r02/conversation.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p02-r02/everyday.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p03-r01/social-recovery.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/p03-r01/team-contribution.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/internal-candidate/relationship-plans.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/internal-candidate/logic-challenge.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/internal-candidate/sequence-memory.webp",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:33663/assets/internal-candidate/study-recall-practice.webp",
+      "method": "GET"
+    }
+  ],
+  "faults": [],
+  "cases": [
+    {
+      "kind": "completed",
+      "before": {
+        "probe": {
+          "fingerprint": "3eb6c96f-30e5-4c7a-b884-eb13ce2c5307",
+          "events": [
+            {
+              "type": "pageshow",
+              "persisted": false,
+              "path": "/candidate/tests/relationship-plans",
+              "resultCount": 0,
+              "selected": 0
+            }
+          ]
+        },
+        "path": "/candidate/tests/relationship-plans",
+        "hash": "",
+        "navigationType": "navigate",
+        "intro": false,
+        "resultCount": 1,
+        "selected": 0,
+        "localKeys": [],
+        "sessionKeys": []
+      },
+      "after": {
+        "probe": {
+          "fingerprint": "531aa6c3-3232-4e36-96b5-14dd0731c995",
+          "events": [
+            {
+              "type": "pageshow",
+              "persisted": false,
+              "path": "/candidate/tests/relationship-plans",
+              "resultCount": 0,
+              "selected": 0
+            }
+          ]
+        },
+        "path": "/candidate/tests/relationship-plans",
+        "hash": "",
+        "navigationType": "back_forward",
+        "intro": true,
+        "resultCount": 0,
+        "selected": 0,
+        "localKeys": [],
+        "sessionKeys": []
+      },
+      "sameDocument": false
+    },
+    {
+      "kind": "partial",
+      "before": {
+        "probe": {
+          "fingerprint": "1fec68e3-4706-4f54-ac06-e68efcbd6340",
+          "events": [
+            {
+              "type": "pageshow",
+              "persisted": false,
+              "path": "/candidate/tests/relationship-plans",
+              "resultCount": 0,
+              "selected": 0
+            }
+          ]
+        },
+        "path": "/candidate/tests/relationship-plans",
+        "hash": "",
+        "navigationType": "reload",
+        "intro": false,
+        "resultCount": 0,
+        "selected": 1,
+        "localKeys": [],
+        "sessionKeys": []
+      },
+      "after": {
+        "probe": {
+          "fingerprint": "3d0ba854-d036-4f53-934c-0f865eb6cf24",
+          "events": [
+            {
+              "type": "pageshow",
+              "persisted": false,
+              "path": "/candidate/tests/relationship-plans",
+              "resultCount": 0,
+              "selected": 0
+            }
+          ]
+        },
+        "path": "/candidate/tests/relationship-plans",
+        "hash": "",
+        "navigationType": "back_forward",
+        "intro": true,
+        "resultCount": 0,
+        "selected": 0,
+        "localKeys": [],
+        "sessionKeys": []
+      },
+      "sameDocument": false,
+      "screenshot": "/workspace/work/mq-v29/review/rc10/chromium-after-private-return.png"
+    }
+  ],
+  "entryCacheControl": "no-store"
+}

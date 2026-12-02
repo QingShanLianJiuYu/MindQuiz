@@ -632,3 +632,23 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 320×600 Chromium 的环回性能抽样使用冷缓存、150ms 延迟、1.6Mbps 下载及 4 倍 CPU 降速。目录和沟通详情各跑三次，首次内容绘制为 416–444ms，目录卡片或开始按钮可见为 2.13–2.20 秒。该候选总请求 27 条，资源响应约 539kB，含 374kB 的五张封面。抽样仅反映该模拟配置，正式网络和手机另验。 [六次原始记录](evidence/v28/final/performance-sample.json)
 
 五项包解包后的实际 CLI、七项以及两个原创单项的环回启动均返回 200，排除路径返回 404，四个服务正常退出。`4430645` 的 GitHub Actions 六个作业通过，包含旧站、守卫与实际合成账号、独立构建及 Nginx、隔离研究、计分和 SQLite API。监控进程退出 0。早期失败和测试修订的完整托管状态各自保留。 [实际启动](evidence/v28/final/local-launch.txt) · [最终六项](evidence/v28/final/46877543760.json) · [托管监控命令与退出](evidence/v28/final/hosted-monitor.json)
+
+## V2.9 · 从实际七项到九项扩展
+
+开工 `36333e4`，七项内部制品运行五项各桌面和手机全程，另测逻辑和记忆。临时脚本首次遗漏监听的制品清单，补齐后五项完整旅程和异常用例通过。目录在 375、768、1280 像素重新查看。 [精确基线及失败](evidence/rc07/baseline/README.md)
+
+`e1a6de0` 统一内部目录。Chromium 和 Linux WebKit 各七条，制品合同 19 条通过，五项全文件与前功能版逐字节一致。练习区域名、内容类别、真题量和封面有永久断言。 [目录复验](evidence/rc07/catalog)
+
+`0cefa4b` 从实际详情、答题和记忆返回验证两个浏览器各八条聚焦用例。历史摘要用新名称关闭后焦点回原条目。首轮测试在离场动画完成前读焦点，等实际关闭后五项 32 条通过。 [独立导航与原失败](evidence/rc07/navigation)
+
+`95f38db` 逻辑及记忆各七条，计分 25 项通过。同一混合答卷为逻辑 4/16 与记忆 13/20。逻辑可筛到 12 道错题，记忆指出重复数字轮的第 3、4 位。满位后键盘从 12 个 Tab 降为 3 个，删除后重新可选数字。 [报告与评分](evidence/rc07/cognition)
+
+`1e134ee` 学习与日常应对原独立用例七条，扩展 Chromium 与 Linux WebKit 各五条。首次内部入口在新返回链接用错了变量名，根视图没有画出。改用原内容别名后实际重建通过。 [扩展与失败证据](evidence/rc08/original-practices)
+
+`88f7730` 三个横向尺寸看到九项。同一扩展的两个引擎各完整完成关系桌面键盘和 320px 触屏。两组不同结果的通用 PNG 字节相同，实际下载匹配 Canvas。新话题部件的固定答卷和存量相关单元 147 项通过。独立观察员另测实际新文档 Back 四条，返回新的介绍。观察中的两个引擎都没有恢复旧缓存文档。 [关系与目录](evidence/rc08/relationship) · [独立边界与返回](evidence/rc10/independent)
+
+`5140bc8` 职业研究浏览器六条及职业和五维单元 28 项通过。旧报告首屏动作的新增断言首次实际失败，改进说明后通过。双视角写作的独立复验再沿用此可信源，四条旧版、四条改写、三条决策及原兼容入口复跑退出 0。 [职业报告](evidence/rc08/career) · [写作复建](evidence/rc09/life-writing)
+
+最终源 `1d4fb34` 启动同提交质量门 `46894727443`。真机、Safari、完整读屏与真人观察另记。 [质量门](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/46894727443) · [外部验收](RC10-EXTERNAL-ACCEPTANCE.md)
+
+精确远端干净检出完成 18 个本机进程，均退出 0。包含五项浏览器 32 条，七项 Chromium 与 Linux WebKit 各七条，扩展各五条，关系桌面键盘和 320px 触控各引擎两条，内容及计分 200 项，发行合同 24 项。三个实际 CLI 以允许路径 200、排除路径 404 和正常关闭通过。额外用真实浏览器扣留一幅练习图并返回 503，320px Chromium 和 Linux WebKit 仍可找到入口并到达介绍。 [命令与退出](evidence/v29/final/processes.json) · [制品版本和范围](evidence/v29/final/profiles.json) · [503 封面回退](evidence/v29/final/cover-fallback.jsonl) · [实际下载](evidence/v29/final/relationship-invitation.png)

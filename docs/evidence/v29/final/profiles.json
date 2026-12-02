@@ -1,0 +1,89 @@
+{
+  "source_commit": "1d4fb3497f2acd126cdf3b097e21d2feeb862b6b",
+  "profiles": {
+    "five": {
+      "test_ids": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "routes": {
+        "/": "index.html",
+        "/candidate/": "candidate/index.html",
+        "/candidate/tests/spirit-animal/": "candidate/tests/spirit-animal/index.html",
+        "/candidate/tests/communication-style/": "candidate/tests/communication-style/index.html",
+        "/candidate/tests/happiness-source/": "candidate/tests/happiness-source/index.html",
+        "/candidate/tests/ei-person/": "candidate/tests/ei-person/index.html",
+        "/candidate/tests/meeting-role/": "candidate/tests/meeting-role/index.html"
+      },
+      "served_file_count": 45,
+      "actual_file_count_with_manifest": 46,
+      "manifest_sha256": "73739d9b670a0c8c8e6ec9c86d0cac0ed2f5e604cd985173cd307c538edcd083",
+      "report_only_practice_ids": [],
+      "public_origin": null
+    },
+    "seven": {
+      "test_ids": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "logic-challenge",
+        "sequence-memory"
+      ],
+      "routes": {
+        "/": "index.html",
+        "/candidate/": "candidate/index.html",
+        "/candidate/tests/spirit-animal/": "candidate/tests/spirit-animal/index.html",
+        "/candidate/tests/communication-style/": "candidate/tests/communication-style/index.html",
+        "/candidate/tests/happiness-source/": "candidate/tests/happiness-source/index.html",
+        "/candidate/tests/ei-person/": "candidate/tests/ei-person/index.html",
+        "/candidate/tests/meeting-role/": "candidate/tests/meeting-role/index.html",
+        "/candidate/research/logic-challenge/": "candidate/research/logic-challenge/index.html",
+        "/candidate/research/sequence-memory/": "candidate/research/sequence-memory/index.html"
+      },
+      "served_file_count": 59,
+      "actual_file_count_with_manifest": 60,
+      "manifest_sha256": "6f066fba49fe17e05bcb6a7fb973cd2b49a9d27641a95064b1a729c37c47a997",
+      "report_only_practice_ids": [],
+      "public_origin": null
+    },
+    "extension": {
+      "test_ids": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice"
+      ],
+      "routes": {
+        "/": "index.html",
+        "/candidate/": "candidate/index.html",
+        "/candidate/tests/spirit-animal/": "candidate/tests/spirit-animal/index.html",
+        "/candidate/tests/communication-style/": "candidate/tests/communication-style/index.html",
+        "/candidate/tests/happiness-source/": "candidate/tests/happiness-source/index.html",
+        "/candidate/tests/ei-person/": "candidate/tests/ei-person/index.html",
+        "/candidate/tests/meeting-role/": "candidate/tests/meeting-role/index.html",
+        "/candidate/research/logic-challenge/": "candidate/research/logic-challenge/index.html",
+        "/candidate/research/sequence-memory/": "candidate/research/sequence-memory/index.html",
+        "/candidate/research/study-recall-practice/": "candidate/research/study-recall-practice/index.html",
+        "/candidate/research/daily-reset-reflection/": "candidate/research/daily-reset-reflection/index.html",
+        "/candidate/tests/relationship-plans/": "candidate/tests/relationship-plans/index.html"
+      },
+      "served_file_count": 71,
+      "actual_file_count_with_manifest": 72,
+      "manifest_sha256": "1b1c432beca6b931700cc44dc48a6203f69c301f434ea65b1ac5b0f911513f5a",
+      "report_only_practice_ids": [
+        "daily-reset-reflection"
+      ],
+      "public_origin": null
+    }
+  }
+}

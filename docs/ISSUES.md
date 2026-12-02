@@ -224,3 +224,13 @@ RC01 在独立 HTTP、实际请求、主动保存、合成账号及静态服务�
 | --- | --- | --- |
 | MQ-061 | P1，候选已验证 | 原生后退使目录恢复，但旧退出确认留在页面并阻断点击，前进到新详情也残留。候选路由跟随前移除旧答题确认，保留原卡焦点和显式草稿。 [移动前后](evidence/rc06/base-chromium-04-after-back.png) · [修复后](evidence/rc06/fixed-chromium-04-after-back.png) · [精确双引擎复验](evidence/rc06/exact-ceffbde.json) |
 | MQ-063 | P2，候选已验证 | 目录开场在主地标之外且没有区域名称。用现有一级标题命名该区域，保留首个 Tab 跳到测试。桌面及 320px 像素一致，真正辅助技术操作继续归 MQD-017。 [基线](evidence/rc06/landmark/baseline.log) · [配对对照](evidence/rc06/landmark/paired-catalog.jsonl) · [320px 截图](evidence/rc06/landmark/catalog-320.png) |
+
+## V2.9 · 七项体验与扩展
+
+| ID | 状态 | 实测与处置 |
+| --- | --- | --- |
+| MQ-064 | P2，候选已验证 | 两个练习原为独立文本区。加入同一命名目录和真实主题卡，并以三个视口核对。 [基线](evidence/rc07/baseline/catalog.jsonl) · [新目录](evidence/rc07/catalog/responsive.jsonl) |
+| MQ-065 | P1，候选已验证 | 显式练习退出焦点落到页面顶部；历史摘要标成返回目录。练习返回原卡片，历史文案指向实际位置。 [前后证据](evidence/rc07/navigation) |
+| MQ-066 | P2，候选已验证 | 逻辑错题需跨全部题目查找，记忆满位键仍占 Tab 位置。补本次过滤、差异位置和键盘跳过，保留材料和计分。 [原失败与修订](evidence/rc07/cognition) |
+| MQ-067 | P2，候选已验证 | 职业报告首屏缺少足够具体的行动。加一项约十分钟的试做及两个方向的比较方法。正式专业门槛继续独立。 [首屏实证](evidence/rc08/career/short-report.png) |
+| MQ-068 | P2，原型已验证 | 写作对照要求一人三句，原观察终点要求两人各三句。独立同文原型修正任务，真人人选及同意条件沿用。 [可复跑比较](evidence/rc09/life-writing/README.md) |

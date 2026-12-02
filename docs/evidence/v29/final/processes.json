@@ -1,0 +1,182 @@
+{
+  "source_commit": "1d4fb3497f2acd126cdf3b097e21d2feeb862b6b",
+  "node": "v22.23.5",
+  "npm": "11.19.1",
+  "clean_checkout": true,
+  "outer": {
+    "command": "bash /workspace/work/mq-v29/run-exact.sh 1d4fb3497f2acd126cdf3b097e21d2feeb862b6b",
+    "exit": 0,
+    "started_utc": "2026-12-02T13:44:52Z",
+    "finished_utc": "2026-12-02T13:46:47Z",
+    "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "browser_passes": {
+    "five-browser": 32,
+    "seven-chromium": 7,
+    "seven-webkit": 7,
+    "nine-chromium": 5,
+    "nine-webkit": 5
+  },
+  "unit_and_browser_tap_passes": {
+    "content": 200,
+    "contracts": 24,
+    "relationship-chromium": 2,
+    "relationship-webkit": 2
+  },
+  "steps": {
+    "build-five": {
+      "command": "node scripts/build-candidate.mjs ../five",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:45:03Z",
+      "finished_utc": "2026-12-02T13:45:03Z",
+      "output_sha256": "73739d9b670a0c8c8e6ec9c86d0cac0ed2f5e604cd985173cd307c538edcd083",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-nine": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-extension ../extension",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:45:04Z",
+      "finished_utc": "2026-12-02T13:45:05Z",
+      "output_sha256": "1b1c432beca6b931700cc44dc48a6203f69c301f434ea65b1ac5b0f911513f5a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-seven": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-seven ../seven",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:45:03Z",
+      "finished_utc": "2026-12-02T13:45:04Z",
+      "output_sha256": "6f066fba49fe17e05bcb6a7fb973cd2b49a9d27641a95064b1a729c37c47a997",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clone": {
+      "command": "git clone --quiet --depth 1 --branch codex/mindquiz-development https://github.com/QingShanLianJiuYu/MindQuiz.git source",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:44:52Z",
+      "finished_utc": "2026-12-02T13:45:02Z",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "content": {
+      "command": "node --experimental-default-type=module --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs tests/ci/product-storage.test.mjs tests/ci/product-relationship.test.mjs tests/ci/product-correctness.test.mjs tests/ci/product-memory.test.mjs tests/ci/product-interest.test.mjs tests/ci/product-scale.test.mjs",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:45:05Z",
+      "finished_utc": "2026-12-02T13:45:08Z",
+      "output_sha256": "671a679335e6ddf1d58077711127b73fcaab172c7387e0e58e0358950dac08fa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "contracts": {
+      "command": "node --test tests/ci/candidate-build.test.mjs tests/ci/candidate-artifact-http.test.mjs tests/ci/public-files.test.mjs tests/ci/internal-candidate.test.mjs",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:45:05Z",
+      "finished_utc": "2026-12-02T13:45:12Z",
+      "output_sha256": "29dc988f01949658407613b6e6a615de8bc3e38d5035ec7007e3f37f55611d9c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "five-browser": {
+      "command": "node tests/ci/product-release-browser.mjs ../five",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:45:05Z",
+      "finished_utc": "2026-12-02T13:46:27Z",
+      "output_sha256": "acc2e3d790b7510dff0b9f831ba7e1e2ab03b3ea8ecada81341a28cad7563fe6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "install": {
+      "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:45:02Z",
+      "finished_utc": "2026-12-02T13:45:03Z",
+      "output_sha256": "461751affc0eea4ca12a3e402d395006f513b224088c33c1ff9fd6840a74f6c3",
+      "stderr_sha256": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c"
+    },
+    "nine-chromium": {
+      "command": "node tests/ci/product-internal-extension-browser.mjs ../extension",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:45:05Z",
+      "finished_utc": "2026-12-02T13:45:23Z",
+      "output_sha256": "efd12a89ebd74519246955fccbc98f6fe3389a0111fe412025f3190a9fc736d1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "nine-webkit": {
+      "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/product-internal-extension-browser.mjs ../extension",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:46:27Z",
+      "finished_utc": "2026-12-02T13:46:40Z",
+      "output_sha256": "8fe07d08a9bf53d1725387bd762ae217a13ec591c45f6ac1434c4d2776836292",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "provenance": {
+      "command": "node scripts/provenance/candidate.mjs 1d4fb3497f2acd126cdf3b097e21d2feeb862b6b ../five",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:45:05Z",
+      "finished_utc": "2026-12-02T13:45:14Z",
+      "output_sha256": "2af59fc67fce2dd178c25dcf5ee3f4db3dfa9f3bda6714a0e6059884c5f4c0fa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "relationship-chromium": {
+      "command": "node --test tests/ci/product-relationship-browser.mjs",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:45:05Z",
+      "finished_utc": "2026-12-02T13:45:32Z",
+      "output_sha256": "276c93f5b81be3939e3e5c33975442a39cdf98bf2578dfb86109e9afa19d844c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "relationship-webkit": {
+      "command": "/workspace/work/c5-webkit/with-runtime node --test tests/ci/product-relationship-browser.mjs",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:46:27Z",
+      "finished_utc": "2026-12-02T13:46:44Z",
+      "output_sha256": "07674d915837fc1a1e073c2c5e2564a1e37ac70b12d3d0a8b4ccb1f6383cb7f4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "seven-chromium": {
+      "command": "node tests/ci/product-internal-browser.mjs ../seven",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:45:05Z",
+      "finished_utc": "2026-12-02T13:45:29Z",
+      "output_sha256": "2b90719daefe25d6f3f414599d6caa0cf88feaccf3a3357eaeacb56853b4cdb2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "seven-webkit": {
+      "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/product-internal-browser.mjs ../seven",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:46:27Z",
+      "finished_utc": "2026-12-02T13:46:47Z",
+      "output_sha256": "1ad71a2d1fa4a4ca5849931e8731ff0a05f7094fcfc8ced000868eb3aa196074",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verify-five": {
+      "command": "node scripts/build-candidate.mjs --verify ../five",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:45:03Z",
+      "finished_utc": "2026-12-02T13:45:03Z",
+      "output_sha256": "73739d9b670a0c8c8e6ec9c86d0cac0ed2f5e604cd985173cd307c538edcd083",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verify-nine": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-extension ../extension",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:45:05Z",
+      "finished_utc": "2026-12-02T13:45:05Z",
+      "output_sha256": "1b1c432beca6b931700cc44dc48a6203f69c301f434ea65b1ac5b0f911513f5a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verify-seven": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-seven ../seven",
+      "exit": 0,
+      "started_utc": "2026-12-02T13:45:04Z",
+      "finished_utc": "2026-12-02T13:45:04Z",
+      "output_sha256": "6f066fba49fe17e05bcb6a7fb973cd2b49a9d27641a95064b1a729c37c47a997",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "actual_cli": {
+    "command": "bash /workspace/work/mq-v29/launch-profile-check.sh",
+    "exit": 0,
+    "started_utc": "2026-12-02T13:48:01Z",
+    "finished_utc": "2026-12-02T13:48:02Z",
+    "output_sha256": "76e359b2b9b04c2e0421c8d59b09cdbff8105e140f3a515c5b40398fd0f4249c",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "legacy_scoring_source_unchanged": true
+}
