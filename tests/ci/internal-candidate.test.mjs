@@ -7,6 +7,7 @@ import test from 'node:test';
 import { buildCandidate, candidateManifestFile, verifyCandidateArtifact } from '../../scripts/build-candidate.mjs';
 import { buildInternalCandidate, internalManifestFile, verifyInternalCandidate } from '../../scripts/build-internal-candidate.mjs';
 import { startInternalCandidate } from '../../scripts/serve-internal-candidate.mjs';
+import { startCandidateArtifact } from '../../scripts/serve-candidate-artifact.mjs';
 
 test('the internal seven-topic artifact is separate from the verified five-topic profile', async t => {
   const temp = await mkdtemp(join(tmpdir(), 'mindquiz-internal-boundary-'));
@@ -71,4 +72,34 @@ test('the internal builder rejects a base artifact with a configured public orig
   await buildCandidate(five, { publicOrigin: 'https://mindquiz.example' });
   await assert.rejects(() => buildInternalCandidate(seven, { baseArtifact: five }), /expected public origin/);
   await assert.rejects(() => readFile(join(seven, internalManifestFile)), { code: 'ENOENT' });
+});
+
+test('V3 topics, new materials and story stay within the explicitly opted-in profile', async t => {
+  const temp = await mkdtemp(join(tmpdir(), 'mindquiz-v3-boundary-'));
+  t.after(() => rm(temp, { recursive: true, force: true }));
+  const v3Only = [
+    '/js/productCatalogDiscovery.js', '/js/productMemoryMaterials.js', '/js/productLogicSecondSet.js',
+    '/candidate/research/logic-challenge-set-2/', '/candidate/tests/twilight-station-story/',
+    '/js/productTwilightStoryContent.js', '/assets/internal-candidate/twilight-station-story.webp',
+  ];
+  const neverServed = ['/api/orders', '/admin.html', '/recharge.html', '/js/data.js',
+    '/candidate/research/career-interests/', '/candidate/research/pair-planning/'];
+  for (const profile of ['five', 'seven', 'extension', 'v3']) {
+    const root = join(temp, profile);
+    const manifest = profile === 'five' ? await buildCandidate(root) : await buildInternalCandidate(root, { profile });
+    const site = profile === 'five' ? await startCandidateArtifact({ root }) : await startInternalCandidate(root, { profile });
+    try {
+      assert.equal(manifest.testIds.length, { five:5, seven:7, extension:9, v3:10 }[profile]);
+      assert.equal(manifest.testIds.includes('twilight-station-story'), profile === 'v3');
+      assert.equal(manifest.testIds.includes('logic-challenge-set-2'), false);
+      for (const path of v3Only) assert.equal((await fetch(site.origin + path)).status, profile === 'v3' ? 200 : 404, `${profile} ${path}`);
+      for (const path of neverServed) assert.equal((await fetch(site.origin + path)).status, 404, `${profile} ${path}`);
+      if (profile === 'v3') {
+        assert.deepEqual(manifest.relatedPracticeIds, ['daily-reset-reflection']);
+        await assert.rejects(() => verifyInternalCandidate(root, { profile:'extension' }),
+          /Unexpected internal artifact entry: candidate\/(?:research\/logic-challenge-set-2|tests\/twilight-station-story)/);
+        await assert.rejects(() => verifyCandidateArtifact(root));
+      }
+    } finally {await site.close();}
+  }
 });

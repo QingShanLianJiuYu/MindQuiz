@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: relationship source preserves base catalog and legacy, with stable balanced one-point directions
+ok 1 - relationship source preserves base catalog and legacy, with stable balanced one-point directions
+  ---
+  duration_ms: 2.051293
+  type: 'test'
+  ...
+# Subtest: relationship fixed vectors preserve highest ties, relevant evidence and near results
+ok 2 - relationship fixed vectors preserve highest ties, relevant evidence and near results
+  ---
+  duration_ms: 8.315079
+  type: 'test'
+  ...
+# Subtest: relationship refuses report output for incomplete, duplicate and inconsistent attempts
+ok 3 - relationship refuses report output for incomplete, duplicate and inconsistent attempts
+  ---
+  duration_ms: 0.250298
+  type: 'test'
+  ...
+# Subtest: twilight story is separate from old bank, with equal motif placements and distinct endings
+ok 4 - twilight story is separate from old bank, with equal motif placements and distinct endings
+  ---
+  duration_ms: 2.000036
+  type: 'test'
+  ...
+# Subtest: twilight independent vectors preserve ties, evidence and a revised choice
+ok 5 - twilight independent vectors preserve ties, evidence and a revised choice
+  ---
+  duration_ms: 17.974349
+  type: 'test'
+  ...
+# Subtest: twilight story refuses incomplete, duplicate and inconsistent attempts
+ok 6 - twilight story refuses incomplete, duplicate and inconsistent attempts
+  ---
+  duration_ms: 0.383979
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 228.656579
