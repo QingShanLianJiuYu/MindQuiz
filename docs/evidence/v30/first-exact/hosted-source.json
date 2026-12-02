@@ -1,0 +1,30 @@
+{
+  "workflow_run": 46904089627,
+  "workflow_job": 143541380664,
+  "receipt": {
+    "version": 1,
+    "source": {
+      "commit": "ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393",
+      "tree": "f0482b8120c0c34355f0096fbbeb4bbc4e0ea808",
+      "checkoutDirty": false
+    },
+    "build": {
+      "node": "v22.23.5",
+      "npm": "10.9.9",
+      "publicOrigin": null,
+      "lockPath": "scripts/candidate-build/package-lock.json",
+      "lockSha256": "90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258",
+      "packages": [
+        {
+          "path": "node_modules/acorn",
+          "version": "8.15.0",
+          "integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg=="
+        }
+      ]
+    },
+    "artifact": {
+      "comparedFiles": 46,
+      "manifestSha256": "73739d9b670a0c8c8e6ec9c86d0cac0ed2f5e604cd985173cd307c538edcd083"
+    }
+  }
+}

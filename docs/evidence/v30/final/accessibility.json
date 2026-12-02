@@ -1,0 +1,300 @@
+{
+  "source": "3c4ff0f76b47a219784c4a9740080a2425819e53",
+  "browser": "desktop Chromium with isolated viewport",
+  "evidence": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 600
+      },
+      "state": "catalog",
+      "version": "4.11.1",
+      "violation": [],
+      "manual": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "button[data-topic=\"spirit-animal\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"happiness-source\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"ei-person\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"communication-style\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"meeting-role\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"relationship-plans\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"twilight-station-story\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-logic-challenge > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-sequence-memory > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-study-recall-practice > .mq-arrow[aria-hidden=\"true\"]"
+            ]
+          ]
+        }
+      ],
+      "pass": 18
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 600
+      },
+      "state": "story-intro",
+      "version": "4.11.1",
+      "violation": [],
+      "manual": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "button[data-topic=\"spirit-animal\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"happiness-source\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"ei-person\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"communication-style\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"meeting-role\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"relationship-plans\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-test-id=\"twilight-station-story\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-logic-challenge > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-sequence-memory > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-study-recall-practice > .mq-arrow[aria-hidden=\"true\"]"
+            ]
+          ]
+        }
+      ],
+      "pass": 25
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 600
+      },
+      "state": "story-question",
+      "version": "4.11.1",
+      "violation": [],
+      "manual": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "button[data-topic=\"spirit-animal\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"happiness-source\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"ei-person\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"communication-style\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"meeting-role\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"relationship-plans\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-test-id=\"twilight-station-story\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-logic-challenge > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-sequence-memory > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-study-recall-practice > .mq-arrow[aria-hidden=\"true\"]"
+            ]
+          ]
+        }
+      ],
+      "pass": 23
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "state": "catalog",
+      "version": "4.11.1",
+      "violation": [],
+      "manual": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "button[data-topic=\"spirit-animal\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"happiness-source\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"ei-person\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"communication-style\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"meeting-role\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"relationship-plans\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"twilight-station-story\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-logic-challenge > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-sequence-memory > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-study-recall-practice > .mq-arrow[aria-hidden=\"true\"]"
+            ]
+          ]
+        }
+      ],
+      "pass": 18
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "state": "story-intro",
+      "version": "4.11.1",
+      "violation": [],
+      "manual": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "button[data-topic=\"spirit-animal\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"happiness-source\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"ei-person\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"communication-style\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"meeting-role\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"relationship-plans\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-test-id=\"twilight-station-story\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-logic-challenge > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-sequence-memory > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-study-recall-practice > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#test-modal-title"
+            ],
+            [
+              "p:nth-child(4)"
+            ],
+            [
+              "aside > p:nth-child(2)"
+            ],
+            [
+              "aside > p:nth-child(3)"
+            ]
+          ]
+        }
+      ],
+      "pass": 24
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "state": "story-question",
+      "version": "4.11.1",
+      "violation": [],
+      "manual": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "button[data-topic=\"spirit-animal\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"happiness-source\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"ei-person\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"communication-style\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"meeting-role\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"relationship-plans\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-test-id=\"twilight-station-story\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-logic-challenge > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-sequence-memory > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-study-recall-practice > .mq-arrow[aria-hidden=\"true\"]"
+            ]
+          ]
+        }
+      ],
+      "pass": 22
+    }
+  ]
+}

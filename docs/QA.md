@@ -663,4 +663,12 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 
 精确源 `ee0a3f2` 的两份远端干净检出均以锁定依赖构建。V3 79 个文件、解包后 83 个成员两份逐字节一致，五项 46 个文件与 V2.9 也逐字节一致。各生成 ZIP 的时间戳随打包时刻变化。真实 Chromium 用 390×844 触控仿真下载包，验证 SHA-256 后解包并运行 `node start.mjs --check`、`node start.mjs`，显示 10 张卡、走完故事八幕和第二套逻辑、完成新记忆首轮。零 API、答卷持久化和 Cookie。首次探针在页面导航完成前检查地址而退出 1，等待相同地址后完整复跑退出 0，保留两份记录。 [独立构建](evidence/rc15/final/independent-rebuild.json) · [首次探针](evidence/rc15/final/first-probe/) · [真实下载](evidence/rc15/final/browser/smoke.jsonl)
 
-同提交的 GitHub Actions 运行 `46904089627`。生产候选、真机、真实 Safari、读屏和真人验收分别参照原签收条件。 [精确托管运行](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/46904089627) · [外部验收](RC10-EXTERNAL-ACCEPTANCE.md)
+首份功能候选 `ee0a3f2` 的 GitHub Actions `46904089627` 六项通过，监控退出 0。同一提交的本机内容与计分 238 项、发行及公开暂存合同 32 项、隔离 SQLite 22 项通过。五项 Chromium 32 条及恢复通过，原七项和九项有两引擎实际回归，五项 Nginx 默认、合成 HTTPS 和部署回退均退出 0。 [首份托管运行](evidence/v30/first-exact/hosted.json) · [CI 来源收据](evidence/v30/first-exact/hosted-source.json)
+
+首份本机兼容检查的 30 个旧测试、13 条答题可靠性、管理端及隔离账号均有退出 0 的运行。原 Prisma 工作目录参数、本机无预装固定 Chromium、旧站账号加载公开 CDN 样式的三次环境或命令失败均保留。后续分别在 `server` 运行 Prisma、用系统 Chromium 执行相同旧站断言，以及用仓库已有允许列表代理加载公开样式后复跑账号。 [命令和退出码](evidence/v30/first-exact/processes.json) · [原失败](evidence/v30/first-exact/initial-local-errors/)
+
+独立追加验收对 320×600 的报告返回建立失败断言。Chromium 在主题片段下恢复正确焦点，但卡片位于 y=629.17 至 834.58。只忽略主题片段事件仍离屏。末次源 `3c4ff0f` 在 V3 分组离屏时按最近位置滚动，Chromium 恢复到 y=394.17 至 599.58，Linux WebKit 维持 y=199 至 401；两引擎前进均打开干净介绍，另用解包版验证 Tab 与 Return。九项等原范围的三个制品与 `ee0a3f2` 逐字节一致。末次 V3 79 文件经第二个远端干净检出逐字节比对。 [前后证据](evidence/rc16/return-focus/) · [实包键盘](evidence/v30/final/delivery/keyboard-green.jsonl) · [末次复建](evidence/v30/final/delivery/independent-rebuild.json)
+
+末次源两引擎各走目录五条、记忆两条、逻辑三条、故事两条。Chromium 用 axe 在 320 和 1280 像素各抽查目录、故事介绍与答题，共六次无自动规则违规，对比度留有人工检查节点。前一源的 375 像素模拟慢网冷测中，九项到十项的目录资源正文由 856,589 增至 975,130 字节，三次样本中卡片可操作时间范围相近。两个结果都属于本机受控抽样。 [可访问性抽样](evidence/v30/final/accessibility.json) · [模拟冷加载](evidence/v30/final/directory-cold-load.json)
+
+末次 `3c4ff0f` 的 GitHub Actions `46906412580` 六项通过，`gh run watch` 退出 0。托管源码、Git 树、依赖锁和五项摘要与本机交付收据一致，托管双引擎通过真实故事返回与前进和 V3 压缩包解包启动。末次本机 25 个进程均退出 0。生产候选、真机、真实 Safari、读屏和真人验收按原签收条件。 [命令和退出](evidence/v30/final/processes.json) · [托管摘要](evidence/v30/final/hosted.json) · [托管来源与抽样](evidence/v30/final/hosted-source.json) · [外部验收](RC10-EXTERNAL-ACCEPTANCE.md)

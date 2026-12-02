@@ -1,0 +1,86 @@
+{
+  "source": "ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393",
+  "method": "Loopback Chromium touch emulation, isolated browser context per sample, disabled cache; bodyBytes includes navigation and completed subresources. Local concurrent workloads were not isolated.",
+  "viewport": [
+    375,
+    812
+  ],
+  "latencyMs": 150,
+  "downloadBytesPerSecond": 200000,
+  "uploadBytesPerSecond": 90000,
+  "cpuSlowdown": 4,
+  "samples": [
+    {
+      "profile": "nine",
+      "repeat": 1,
+      "cards": 9,
+      "renderedCardsMs": 2547,
+      "firstContentfulPaintMs": 480,
+      "totalRequests": 32,
+      "bodyBytes": 856589,
+      "imageRequests": 9,
+      "imageBytes": 671928,
+      "onlyOwnOrigin": true
+    },
+    {
+      "profile": "nine",
+      "repeat": 2,
+      "cards": 9,
+      "renderedCardsMs": 2450,
+      "firstContentfulPaintMs": 476,
+      "totalRequests": 32,
+      "bodyBytes": 856589,
+      "imageRequests": 9,
+      "imageBytes": 671928,
+      "onlyOwnOrigin": true
+    },
+    {
+      "profile": "nine",
+      "repeat": 3,
+      "cards": 9,
+      "renderedCardsMs": 2468,
+      "firstContentfulPaintMs": 460,
+      "totalRequests": 32,
+      "bodyBytes": 856589,
+      "imageRequests": 9,
+      "imageBytes": 671928,
+      "onlyOwnOrigin": true
+    },
+    {
+      "profile": "v3",
+      "repeat": 1,
+      "cards": 10,
+      "renderedCardsMs": 2438,
+      "firstContentfulPaintMs": 464,
+      "totalRequests": 35,
+      "bodyBytes": 975130,
+      "imageRequests": 10,
+      "imageBytes": 774836,
+      "onlyOwnOrigin": true
+    },
+    {
+      "profile": "v3",
+      "repeat": 2,
+      "cards": 10,
+      "renderedCardsMs": 2436,
+      "firstContentfulPaintMs": 452,
+      "totalRequests": 35,
+      "bodyBytes": 975130,
+      "imageRequests": 10,
+      "imageBytes": 774836,
+      "onlyOwnOrigin": true
+    },
+    {
+      "profile": "v3",
+      "repeat": 3,
+      "cards": 10,
+      "renderedCardsMs": 2403,
+      "firstContentfulPaintMs": 448,
+      "totalRequests": 35,
+      "bodyBytes": 975130,
+      "imageRequests": 10,
+      "imageBytes": 774836,
+      "onlyOwnOrigin": true
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "source_commit": "3c4ff0f76b47a219784c4a9740080a2425819e53",
+  "profiles": [
+    {
+      "name": "five",
+      "test_ids": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "files_including_manifest": 46,
+      "served_paths": 7,
+      "javascript_nodes": 17,
+      "sha256": "73739d9b670a0c8c8e6ec9c86d0cac0ed2f5e604cd985173cd307c538edcd083"
+    },
+    {
+      "name": "seven",
+      "test_ids": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "logic-challenge",
+        "sequence-memory"
+      ],
+      "files_including_manifest": 60,
+      "served_paths": 9,
+      "javascript_nodes": 25,
+      "sha256": "1f7fad350bf7f60b8b6a758df302602b0534be93a581c7908adba36e03c6d007"
+    },
+    {
+      "name": "nine",
+      "test_ids": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice"
+      ],
+      "files_including_manifest": 72,
+      "served_paths": 12,
+      "javascript_nodes": 30,
+      "sha256": "7a9f33fe507d5a0334a0313b80242bc91890ba4c7e76b0adeb8c19dc2bff0484"
+    },
+    {
+      "name": "v3",
+      "test_ids": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice"
+      ],
+      "files_including_manifest": 79,
+      "served_paths": 14,
+      "javascript_nodes": 34,
+      "sha256": "a16320e4d9cb4fc66bf90463c04d15f72ea02c41b7ede41294cf863f3942b776"
+    }
+  ]
+}

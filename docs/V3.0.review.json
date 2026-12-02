@@ -11,8 +11,10 @@
     "branch": "codex/mindquiz-development",
     "baseline": "0f4f2581087ac178024afec0a3104b6990b04808",
     "baseline_checkout_clean": true,
-    "exact_candidate": "ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393",
-    "hosted_run_id": 46904089627
+    "exact_candidate": "3c4ff0f76b47a219784c4a9740080a2425819e53",
+    "hosted_run_id": 46906412580,
+    "first_exact_candidate": "ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393",
+    "first_hosted_run_id": 46904089627
   },
   "stages": [
     {
@@ -301,7 +303,7 @@
       "stage": "RC15",
       "title": "精确源码与本机体验包交付",
       "status": "VERIFIED",
-      "tested_commit": "ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393",
+      "tested_commit": "3c4ff0f76b47a219784c4a9740080a2425819e53",
       "implementation_commit": "a3db15acef0bef011c7a15fa03c1a61180e93812",
       "files": [
         "scripts/package-candidate.mjs",
@@ -312,18 +314,18 @@
         "docs/RC15.md"
       ],
       "evidence": [
-        "evidence/rc15/final/producer.json",
-        "evidence/rc15/final/independent-rebuild.json",
-        "evidence/rc15/final/independent-launch.json",
-        "evidence/rc15/final/browser/smoke.jsonl"
+        "evidence/v30/final/delivery/producer.json",
+        "evidence/v30/final/delivery/independent-rebuild.json",
+        "evidence/v30/final/delivery/browser.jsonl",
+        "evidence/v30/final/delivery/keyboard-green.jsonl"
       ],
       "observations": {
         "clean_remote_checkouts": 2,
         "v3_static_files_including_manifest": 79,
         "v3_zip_members": 83,
         "five_baseline_byte_identical_files": 46,
-        "archive_bytes": 1938349,
-        "packaged_zip_sha256": "b7761ac637e10495edceb4eb8d2d111fbf62eb89cf2c63a04675a51eb863c14c",
+        "archive_bytes": 1938589,
+        "packaged_zip_sha256": "84642cd40aae9776059ef8c71adb59adda183d00640e40601a1e1c877baa0133",
         "browser_download_exit": 0,
         "independent_zip_container_time_metadata_differs": true,
         "delivery": "verified local loopback only"
@@ -334,18 +336,28 @@
       "task": "MQD-098",
       "stage": "RC16",
       "title": "窄屏重复触控修复与精确质量门",
-      "status": "RUNNING",
-      "tested_commit": "ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393",
+      "status": "VERIFIED",
+      "tested_commit": "3c4ff0f76b47a219784c4a9740080a2425819e53",
       "files": [
         "js/productScaleView.js",
         "tests/ci/product-interest-browser.mjs",
-        ".github/workflows/quality.yml"
+        ".github/workflows/quality.yml",
+        "scripts/internal-candidate/catalog-discovery-extension.mjs",
+        "tests/ci/product-v3-browser.mjs"
       ],
       "evidence": [
         "evidence/rc16/scale-touch/touch-baseline.jsonl",
         "evidence/rc16/scale-touch/touch-fixed.jsonl",
         "evidence/rc16/scale-touch/guard-interest-webkit.jsonl",
-        "evidence/rc16/scale-touch/guard-ipip-webkit.jsonl"
+        "evidence/rc16/scale-touch/guard-ipip-webkit.jsonl",
+        "evidence/rc16/return-focus/exact-red.jsonl",
+        "evidence/rc16/return-focus/skip.jsonl",
+        "evidence/rc16/return-focus/final-chromium.jsonl",
+        "evidence/rc16/return-focus/final-webkit.jsonl",
+        "evidence/v30/final/accessibility.json",
+        "evidence/v30/final/processes.json",
+        "evidence/v30/final/hosted.json",
+        "evidence/v30/final/hosted-source.json"
       ],
       "observations": {
         "viewport": [
@@ -355,9 +367,42 @@
         "first_tap_after_transition_answered_before": 2,
         "first_tap_after_transition_answered_after": 1,
         "deliberate_answered_after": 2,
-        "hosted_run_id": 46904089627
+        "hosted_run_id": 46906412580,
+        "first_hosted_run_id": 46904089627,
+        "first_hosted_monitor_exit": 0,
+        "back_card_bounds_chromium": {
+          "before": [
+            629.17,
+            834.58
+          ],
+          "after": [
+            394.17,
+            599.58
+          ]
+        },
+        "back_card_bounds_linux_webkit": {
+          "before": [
+            199,
+            401
+          ],
+          "after": [
+            199,
+            401
+          ]
+        },
+        "first_card_visibility_exit": 1,
+        "browser_catalog_records": {
+          "chromium": 5,
+          "linux_webkit": 5
+        },
+        "automated_accessibility_samples": 6,
+        "automated_accessibility_violations": 0,
+        "hosted_conclusion": "success",
+        "hosted_successful_jobs": 6,
+        "hosted_monitor_exit": 0,
+        "successful_local_processes": 25
       },
-      "next": "核对同源 GitHub Actions 六项及完整进程退出，归档首次环境异常。"
+      "next": "按 MQD-017 的实体手机、真实 Safari 和完整读屏清单验收，真实参与者与正式审批各按现有条件。"
     }
   ],
   "decisions": [
@@ -396,6 +441,12 @@
       "choice": "十张目录卡与用户主动选择的关联练习",
       "basis": "第二套逻辑和记忆材料共用目录身份；原九项可回退，避免把变体数量当进度。",
       "deferred": "旧题继续现有历史范围；逐项依用户用途、权利、独立复算及隐私决定新准入。"
+    },
+    {
+      "topic": "窄屏主题目录返回",
+      "choice": "V3 恢复旧卡焦点后，仅在整张卡离屏时按最近位置滚动",
+      "basis": "跳过 hash 处理仍出现原生锚点跳转。按实际焦点和离屏位置处理通过双引擎，并验证前进时介绍是干净状态。",
+      "deferred": "实体设备真实历史、Safari 及完整读屏归 MQD-017。"
     }
   ],
   "open_conditions": {
@@ -412,5 +463,14 @@
     "synced": false,
     "reason": "现有项目映射不含 MindQuiz"
   },
-  "release_approved": false
+  "release_approved": false,
+  "task_queue": {
+    "total": 98,
+    "by_status": {
+      "VERIFIED": 90,
+      "NEEDS_APPROVAL": 5,
+      "BLOCKED": 2,
+      "DEFERRED": 1
+    }
+  }
 }

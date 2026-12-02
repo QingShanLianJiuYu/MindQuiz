@@ -2,7 +2,9 @@
 
 ## V3.0 恢复入口
 
-统一研发线为 `codex/mindquiz-development`，开工提交 `0f4f258`，精确功能受测提交 `ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393`。按队列 MQD-090 至 MQD-098、QA 及评审恢复。V3 体验包用获准的本机交付方式，五项、七项及九项回退各有独立命令。真实设备、参与者观察、控制台映射、正式发行及五项 P0 风险按各自条件验收。 [打包和启动](RC15.md) · [四种候选与回退](RC04.md) · [任务队列](TASK_QUEUE.json) · [外部验收](RC10-EXTERNAL-ACCEPTANCE.md)
+统一研发线为 `codex/mindquiz-development`，开工提交 `0f4f258`，末次功能受测提交 `3c4ff0f76b47a219784c4a9740080a2425819e53`。按队列 MQD-090 至 MQD-098、QA 及评审恢复。V3 体验包用获准的本机交付方式，五项、七项及九项回退各有独立命令。真实设备、参与者观察、控制台映射、正式发行及五项 P0 风险按各自条件验收。 [打包和启动](RC15.md) · [四种候选与回退](RC04.md) · [任务队列](TASK_QUEUE.json) · [精确托管运行](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/46906412580) · [外部验收](RC10-EXTERNAL-ACCEPTANCE.md)
+
+V3 本轮新增九项均验证，末次本机 25 个进程及托管六个作业完成。报告返回修订前 `ee0a3f2` 的较宽本机回归和首次失败另存。当前队列没有可启动条目，恢复时先按 MQD-017 核实真实手机、Safari 及读屏能力，有获准真人条件时按 MQD-018 跑同任务目录对照。 [精确回归](QA.md#v30--rc11rc16-精确验证) · [首份本机收据](evidence/v30/first-exact/processes.json) · [末次本机收据](evidence/v30/final/processes.json)
 
 ## V2.9 恢复记录
 

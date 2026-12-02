@@ -532,12 +532,13 @@
       ],
       "tested_code": null,
       "evidence": [
-        "docs/ROADMAP.md"
+        "docs/ROADMAP.md",
+        "docs/evidence/rc11/discovery/README.md"
       ],
       "attempts": 0,
       "blocker": "五项首发候选仍为现行目录，缺真人找题证据。",
-      "unblock_when": "获准真实观察或候选目录具有新的可测查找难点。",
-      "next": "取当前目录测试和既有参与者方案作基线。"
+      "unblock_when": "获准真实参与者、知情同意和同一任务观察条件。",
+      "next": "用同内容样本比较九项平铺和主题锚点，记录找题成功、键盘成本和任务反馈。"
     },
     {
       "id": "MQD-019",
@@ -3068,14 +3069,14 @@
         "tests/ci/candidate-delivery.test.mjs",
         "docs/RC15.md"
       ],
-      "tested_code": "ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393",
+      "tested_code": "3c4ff0f76b47a219784c4a9740080a2425819e53",
       "evidence": [
-        "docs/evidence/rc15/final/producer.json",
-        "docs/evidence/rc15/final/independent-rebuild.json",
-        "docs/evidence/rc15/final/independent-launch.json",
-        "docs/evidence/rc15/final/browser/smoke.jsonl"
+        "docs/evidence/v30/final/delivery/producer.json",
+        "docs/evidence/v30/final/delivery/independent-rebuild.json",
+        "docs/evidence/v30/final/delivery/browser.jsonl",
+        "docs/evidence/v30/final/delivery/keyboard-green.jsonl"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
       "next": "按现有 RC10 验收步骤签收正式范围；私有对外传输依赖获准渠道。"
@@ -3090,7 +3091,7 @@
         "MQD-096",
         "MQD-097"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "使用六项托管质量门",
         "核对所有制品和新增点的实际回归"
@@ -3098,19 +3099,29 @@
       "files": [
         "js/productScaleView.js",
         "tests/ci/product-interest-browser.mjs",
-        ".github/workflows/quality.yml"
+        ".github/workflows/quality.yml",
+        "scripts/internal-candidate/catalog-discovery-extension.mjs",
+        "tests/ci/product-v3-browser.mjs"
       ],
-      "tested_code": "ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393",
+      "tested_code": "3c4ff0f76b47a219784c4a9740080a2425819e53",
       "evidence": [
         "docs/evidence/rc16/scale-touch/touch-baseline.jsonl",
         "docs/evidence/rc16/scale-touch/touch-fixed.jsonl",
         "docs/evidence/rc16/scale-touch/guard-interest-webkit.jsonl",
-        "docs/evidence/rc16/scale-touch/guard-ipip-webkit.jsonl"
+        "docs/evidence/rc16/scale-touch/guard-ipip-webkit.jsonl",
+        "docs/evidence/rc16/return-focus/exact-red.jsonl",
+        "docs/evidence/rc16/return-focus/skip.jsonl",
+        "docs/evidence/rc16/return-focus/final-chromium.jsonl",
+        "docs/evidence/rc16/return-focus/final-webkit.jsonl",
+        "docs/evidence/v30/final/accessibility.json",
+        "docs/evidence/v30/final/processes.json",
+        "docs/evidence/v30/final/hosted.json",
+        "docs/evidence/v30/final/hosted-source.json"
       ],
-      "attempts": 1,
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "核对同源 GitHub Actions 六项及完整进程退出，归档首次环境异常。"
+      "next": "按 MQD-017 的实体手机、真实 Safari 和完整读屏清单验收，真实参与者与正式审批各按现有条件。"
     }
   ]
 }

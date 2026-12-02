@@ -1,0 +1,4 @@
+. /workspace/scratch/mindquiz-dev/activate
+MQ_CHROMIUM_EXECUTABLE=/usr/bin/chromium MQ_DELIVERY_SCREEN_DIR=/workspace/work/mq-v30-rc15/final-3c4ff0f/screens node /workspace/work/mq-v30-rc15/browser-download-final.mjs /workspace/work/mq-v30/latest/receipts/v3-zip/stdout 3c4ff0f76b47a219784c4a9740080a2425819e53
+MQ_CHROMIUM_EXECUTABLE=/usr/bin/chromium MQ_EXPECT_VISIBLE=1 node /workspace/work/mq-v30-rc15/keyboard-return-smoke.mjs /workspace/work/mq-v30-rc15/receiver-final-qN9YgX/unpacked /workspace/work/mq-v30-rc15/final-3c4ff0f/keyboard-screens
+MQ_CHROMIUM_EXECUTABLE=/usr/bin/chromium MQ_EXPECT_VISIBLE=1 node /workspace/work/mq-v30-rc15/keyboard-return-smoke.mjs /workspace/work/mq-v30-rc15/receiver-final-Z4z7NG/unpacked /workspace/work/mq-v30-rc15/final-ee0a3f2/keyboard-screens

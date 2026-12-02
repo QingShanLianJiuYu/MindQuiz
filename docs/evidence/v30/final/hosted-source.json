@@ -1,0 +1,36 @@
+{
+  "workflow_run": 46906412580,
+  "workflow_job": 143549692328,
+  "receipt": {
+    "version": 1,
+    "source": {
+      "commit": "3c4ff0f76b47a219784c4a9740080a2425819e53",
+      "tree": "ca358ef11ccd6992690c3fa52b8cc3e925beb38b",
+      "checkoutDirty": false
+    },
+    "build": {
+      "node": "v22.23.5",
+      "npm": "10.9.9",
+      "publicOrigin": null,
+      "lockPath": "scripts/candidate-build/package-lock.json",
+      "lockSha256": "90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258",
+      "packages": [
+        {
+          "path": "node_modules/acorn",
+          "version": "8.15.0",
+          "integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg=="
+        }
+      ]
+    },
+    "artifact": {
+      "comparedFiles": 46,
+      "manifestSha256": "73739d9b670a0c8c8e6ec9c86d0cac0ed2f5e604cd985173cd307c538edcd083"
+    }
+  },
+  "selected_step_output": [
+    "2026-12-02T14:49:45.7238068Z {\"name\":\"short story report Back and Forward\",\"engine\":\"chromium\",\"viewport\":{\"width\":320,\"height\":600},\"rectangle\":{\"x\":18,\"y\":394.171875,\"width\":284,\"height\":205.40625},\"result\":\"pass\"}",
+    "2026-12-02T14:49:51.4338156Z {\"name\":\"short story report Back and Forward\",\"engine\":\"webkit\",\"viewport\":{\"width\":320,\"height\":600},\"rectangle\":{\"x\":18,\"y\":199,\"width\":284,\"height\":202},\"result\":\"pass\"}",
+    "2026-12-02T14:50:35.3826279Z # Subtest: downloads and opens a verified self-contained candidate ZIP on loopback",
+    "2026-12-02T14:50:35.3829771Z ok 1 - downloads and opens a verified self-contained candidate ZIP on loopback"
+  ]
+}

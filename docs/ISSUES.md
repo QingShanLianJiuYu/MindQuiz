@@ -243,5 +243,6 @@ RC01 在独立 HTTP、实际请求、主动保存、合成账号及静态服务�
 | MQ-070 | P1，内部候选已验证 | Linux WebKit 记忆流程的同点二连触能把收起材料后的第二次点击变成数字输入。限制守卫只作用于跨观察与输入阶段的同点连触，宽泛修复误挡新材料的原失败保留。 [证据及回归](evidence/rc12/memory-materials/README.md) |
 | MQ-071 | P2，内部候选已验证 | Chromium 375px 触控切换目录卡时，默认颜色会遮住新介绍页。V3 使用当前主题的按压颜色，三张卡相同像素取样均消除遮罩。 [同点屏幕比较](evidence/rc14/touch-feedback.json) |
 | MQ-072 | P1，守卫候选已验证 | Linux WebKit 320×600 的职业研究同点二连触把下一题自动计为已答。守卫限制为短间隔「下一题」到新题选项，快速重复后进度仍为 1/18，随后主动点击可到 2/18。保留职业与大五回归，设备验收仍归 MQD-017。 [修前](evidence/rc16/scale-touch/touch-baseline.jsonl) · [修后](evidence/rc16/scale-touch/touch-fixed.jsonl) |
+| MQ-073 | P1，内部候选已验证 | Chromium 320×600 从带主题片段的《黄昏车站》详情或报告原生返回后，焦点在正确卡片，但卡片完全离屏。单独跳过主题事件仍失败。V3 仅在焦点已恢复至离屏分组卡时按最近位置将卡带入视口。键盘和两引擎触控复验，浏览器前进打开干净介绍。 [前后截图](evidence/rc16/return-focus/) · [实包键盘](evidence/v30/final/delivery/keyboard-green.jsonl) |
 
 MQ-001 至 MQ-005 的关闭条件保持开放。本轮的精确构建、限本机体验包、技术版 Nginx 与隔离 SQLite 证据补到相应技术准备，正式部署、首发权利、权益及隐私规则仍按台账验收。 [体验及收据](RC15.md) · [QA](QA.md)

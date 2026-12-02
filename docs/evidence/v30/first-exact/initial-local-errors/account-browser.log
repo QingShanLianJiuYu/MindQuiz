@@ -1,0 +1,14 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Error: strict mode violation: locator('[data-action="open-login"]:visible') resolved to 2 elements:
+    1) <button aria-label="打开登录窗口" class="login-btn-ghost" data-action="open-login">↵        登录↵      </button> aka locator('#points-badge-slot').getByRole('button', { name: '打开登录窗口' })
+    2) <button aria-label="打开登录窗口" class="login-btn-ghost" data-action="open-login">↵        登录↵      </button> aka locator('#points-badge-slot-mobile').getByRole('button', { name: '打开登录窗口' })
+
+Call log:
+  - waiting for locator('[data-action="open-login"]:visible') to be visible
+
+    at /workspace/work/mq-v30/exact/source/tests/ci/account-browser.mjs:140:27
+
+Node.js v22.23.5
