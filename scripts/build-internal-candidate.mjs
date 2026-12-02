@@ -6,12 +6,14 @@ import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { logicTest } from '../js/productLogic.js';
 import { memoryTest } from '../js/productMemoryContent.js';
+import { candidateDetailPath } from '../js/productRoutes.js';
 import { buildCandidate, candidateManifestFile, verifyCandidateArtifact } from './build-candidate.mjs';
 import { renderCatalogLink } from './internal-candidate/catalog.mjs';
 import {
   parseModule, publicFiles as fiveFiles, routes as fiveRoutes, testIds,
 } from './candidate-build/policy.mjs';
 import { originalPracticesExtension } from './internal-candidate/original-practices-extension.mjs';
+import { relationshipExtension } from './internal-candidate/relationship-extension.mjs';
 
 const exerciseFiles = [
   'js/productLogic.js',
@@ -56,7 +58,7 @@ const routes = {
 const filenames = [
   ...fiveFiles, ...exerciseFiles, ...exerciseCovers, logicEntry, ...exercises.map(({ id }) => routes[exerciseRoute(id)]),
 ].sort();
-const laterExtensions = [originalPracticesExtension];
+const laterExtensions = [originalPracticesExtension, relationshipExtension];
 const extensionRoutes = Object.assign({}, ...laterExtensions.map(extension => extension.routes));
 const extensionSourceFiles = laterExtensions.flatMap(extension => extension.sourceFiles);
 const outputProfiles = {
@@ -258,12 +260,15 @@ async function deriveInternal(files, baseDigest, variant) {
   const routeMap = { ...routes };
   const relatedPracticeIds = [];
   if (expanded) {
+    const extraIds = laterExtensions.flatMap(extension => extension.catalogIds);
+    const weightedIds = extraIds.filter(id => Object.hasOwn(extensionRoutes, candidateDetailPath(id)));
+    catalogIds.splice(testIds.length, 0, ...weightedIds);
+    catalogIds.push(...extraIds.filter(id => !weightedIds.includes(id)));
     for (const path of Object.values(extensionRoutes)) files.set(path, files.get(fiveRoutes['/']));
     for (const path of extensionSourceFiles) files.set(path, await readRegular(sourceRoot, path));
     for (const extension of laterExtensions) {
       extension.adaptFiles(files, [...Object.values(fiveRoutes), ...Object.values(extensionRoutes)
         .filter(path => !path.startsWith('candidate/research/'))]);
-      catalogIds.push(...extension.catalogIds);
       relatedPracticeIds.push(...(extension.relatedPracticeIds ?? []));
     }
     Object.assign(routeMap, extensionRoutes);

@@ -1,0 +1,392 @@
+{
+  "sourceSha256": "d224a8d526cb7dd256fe11dee74e642ef2016be235dd3e1110491373e3038fa4",
+  "total": 32,
+  "rows": [
+    {
+      "questionId": "RP-01",
+      "letter": "A",
+      "copyMatchesBeforeReveal": true,
+      "independent": "confirm-time",
+      "authored": [
+        "confirm-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-01",
+      "letter": "B",
+      "copyMatchesBeforeReveal": false,
+      "independent": "shared-time",
+      "authored": [
+        "shared-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-01",
+      "letter": "C",
+      "copyMatchesBeforeReveal": true,
+      "independent": "personal-time",
+      "authored": [
+        "personal-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-01",
+      "letter": "D",
+      "copyMatchesBeforeReveal": true,
+      "independent": "fallback",
+      "authored": [
+        "fallback"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-02",
+      "letter": "C",
+      "copyMatchesBeforeReveal": false,
+      "independent": "personal-time",
+      "authored": [
+        "personal-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-02",
+      "letter": "D",
+      "copyMatchesBeforeReveal": true,
+      "independent": "fallback",
+      "authored": [
+        "fallback"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-02",
+      "letter": "A",
+      "copyMatchesBeforeReveal": true,
+      "independent": "confirm-time",
+      "authored": [
+        "confirm-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-02",
+      "letter": "B",
+      "copyMatchesBeforeReveal": true,
+      "independent": "shared-time",
+      "authored": [
+        "shared-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-03",
+      "letter": "B",
+      "copyMatchesBeforeReveal": true,
+      "independent": "shared-time",
+      "authored": [
+        "shared-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-03",
+      "letter": "C",
+      "copyMatchesBeforeReveal": true,
+      "independent": "personal-time",
+      "authored": [
+        "personal-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-03",
+      "letter": "D",
+      "copyMatchesBeforeReveal": false,
+      "independent": "fallback",
+      "authored": [
+        "fallback"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-03",
+      "letter": "A",
+      "copyMatchesBeforeReveal": true,
+      "independent": "confirm-time",
+      "authored": [
+        "confirm-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-04",
+      "letter": "D",
+      "copyMatchesBeforeReveal": true,
+      "independent": "fallback",
+      "authored": [
+        "fallback"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-04",
+      "letter": "A",
+      "copyMatchesBeforeReveal": true,
+      "independent": "confirm-time",
+      "authored": [
+        "confirm-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-04",
+      "letter": "B",
+      "copyMatchesBeforeReveal": true,
+      "independent": "shared-time",
+      "authored": [
+        "shared-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-04",
+      "letter": "C",
+      "copyMatchesBeforeReveal": true,
+      "independent": "personal-time",
+      "authored": [
+        "personal-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-05",
+      "letter": "B",
+      "copyMatchesBeforeReveal": true,
+      "independent": "shared-time",
+      "authored": [
+        "shared-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-05",
+      "letter": "C",
+      "copyMatchesBeforeReveal": true,
+      "independent": "personal-time",
+      "authored": [
+        "personal-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-05",
+      "letter": "D",
+      "copyMatchesBeforeReveal": true,
+      "independent": "fallback",
+      "authored": [
+        "fallback"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-05",
+      "letter": "A",
+      "copyMatchesBeforeReveal": true,
+      "independent": "confirm-time",
+      "authored": [
+        "confirm-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-06",
+      "letter": "D",
+      "copyMatchesBeforeReveal": true,
+      "independent": "fallback",
+      "authored": [
+        "fallback"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-06",
+      "letter": "A",
+      "copyMatchesBeforeReveal": true,
+      "independent": "confirm-time",
+      "authored": [
+        "confirm-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-06",
+      "letter": "B",
+      "copyMatchesBeforeReveal": true,
+      "independent": "shared-time",
+      "authored": [
+        "shared-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-06",
+      "letter": "C",
+      "copyMatchesBeforeReveal": true,
+      "independent": "personal-time",
+      "authored": [
+        "personal-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-07",
+      "letter": "A",
+      "copyMatchesBeforeReveal": true,
+      "independent": "confirm-time",
+      "authored": [
+        "confirm-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-07",
+      "letter": "B",
+      "copyMatchesBeforeReveal": true,
+      "independent": "shared-time",
+      "authored": [
+        "shared-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-07",
+      "letter": "C",
+      "copyMatchesBeforeReveal": true,
+      "independent": "personal-time",
+      "authored": [
+        "personal-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-07",
+      "letter": "D",
+      "copyMatchesBeforeReveal": false,
+      "independent": "fallback",
+      "authored": [
+        "fallback"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-08",
+      "letter": "C",
+      "copyMatchesBeforeReveal": true,
+      "independent": "personal-time",
+      "authored": [
+        "personal-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-08",
+      "letter": "D",
+      "copyMatchesBeforeReveal": true,
+      "independent": "fallback",
+      "authored": [
+        "fallback"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-08",
+      "letter": "A",
+      "copyMatchesBeforeReveal": true,
+      "independent": "confirm-time",
+      "authored": [
+        "confirm-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    },
+    {
+      "questionId": "RP-08",
+      "letter": "B",
+      "copyMatchesBeforeReveal": true,
+      "independent": "shared-time",
+      "authored": [
+        "shared-time"
+      ],
+      "weightedValues": [
+        1
+      ]
+    }
+  ],
+  "matchingDirectionAndWeight": 32,
+  "matchingExactInitialCopy": 28
+}

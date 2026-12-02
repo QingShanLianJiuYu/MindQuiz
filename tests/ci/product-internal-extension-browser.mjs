@@ -17,6 +17,7 @@ const evidence = process.env.MQ_INTERNAL_CANDIDATE_EVIDENCE_DIR;
 const directory = '/candidate/';
 const studyId = 'study-recall-practice';
 const resetId = 'daily-reset-reflection';
+const relationshipId = 'relationship-plans';
 const studyCover = `/assets/internal-candidate/${studyId}.webp`;
 const practicePath = id => directory + 'research/' + id + '/';
 const testPath = id => directory + 'tests/' + id;
@@ -28,6 +29,8 @@ const report = (test, fields = {}) => console.log(JSON.stringify({ test, engine:
 async function checkBoundary(five, seven, extension) {
   const extensionOnly = [
     practicePath(studyId), practicePath(resetId), studyCover,
+    testPath(relationshipId), testPath(relationshipId) + '/', '/js/productRelationshipContent.js',
+    `/assets/internal-candidate/${relationshipId}.webp`,
     '/js/productStudyRecall.js', '/js/productStudyRecallContent.js', '/css/product-study-recall.css',
     '/js/productDailyReset.js', '/js/productDailyResetContent.js', '/css/product-daily-reset.css',
   ];
@@ -147,7 +150,8 @@ try {
   await assert.rejects(() => verifyInternalCandidate(extensionDir), /unexpected/i);
   await assert.rejects(() => verifyInternalCandidate(sevenDir, options), /missing/);
   const { manifest } = await verifyInternalCandidate(extensionDir, options);
-  assert.ok(manifest.testIds.includes(studyId) && !manifest.testIds.includes(resetId));
+  assert.deepEqual(manifest.testIds, ['spirit-animal', 'communication-style', 'happiness-source', 'ei-person',
+    'meeting-role', relationshipId, 'logic-challenge', 'sequence-memory', studyId]);
   assert.deepEqual(manifest.relatedPracticeIds, [resetId]);
   five = await startCandidateArtifact({ root: fiveDir });
   seven = await startInternalCandidate(sevenDir);
