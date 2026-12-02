@@ -139,6 +139,10 @@ jobs:
           echo "QA_BROWSER_DIR=$QA_BROWSER_DIR" >> "$GITHUB_ENV"
       - name: Test all five candidates against the standalone artifact
         run: node tests/ci/product-release-browser.mjs "$RUNNER_TEMP/mindquiz-candidate"
+      - name: Test report and history version focus in the standalone artifact
+        run: node tests/ci/product-version-focus-browser.mjs "$RUNNER_TEMP/mindquiz-candidate"
+      - name: Test the shared version focus in the guarded candidate
+        run: node tests/ci/product-version-focus-browser.mjs --guarded
 
   research-browser:
     name: Opted-in research browser

@@ -140,8 +140,6 @@ export function projectCandidateEntry(js, parseModule) {
     ["  const researchKeys = [...keys, '5'];\n"],
     ['.points-confirm-modal, .points-insufficient-modal, .paywall-modal, .confirm-dialog', '.confirm-dialog'],
     ["event.key === 'Tab' && (!dialog || dialog.classList.contains('confirm-dialog'))", "event.key === 'Tab'"],
-    [/      const hasResearchDetails = [\s\S]*?(?=      const focusable)/],
-    ["hasResearchDetails ? controls + ',details > summary' : controls", 'controls'],
     ['[data-act="cancel"], [data-confirm="cancel"]', '[data-confirm="cancel"]'],
     [/const optionKeys = isResearchTest[\s\S]*?\n      : keys;/, 'const optionKeys = keys;'],
   ]));
