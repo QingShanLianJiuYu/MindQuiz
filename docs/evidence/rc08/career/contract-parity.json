@@ -1,0 +1,31 @@
+{
+  "questionCount": 18,
+  "optionCount": 90,
+  "bodySourceAndLimitationsExact": true,
+  "beforeVersion": {
+    "content": "career-interests-p03-r05-content-v1",
+    "scoring": "career-interests-p03-r05-scoring-v1",
+    "report": "career-interests-p03-r05-report-v1"
+  },
+  "afterVersion": {
+    "content": "career-interests-p03-r05-content-v1",
+    "scoring": "career-interests-p03-r05-scoring-v1",
+    "report": "career-interests-rc08-r03-report-v2"
+  },
+  "changedPresentationFields": [
+    "reportLead",
+    "scoreGuide",
+    "readingHeading",
+    "readingGuide"
+  ],
+  "unchanged": [
+    "js/productScale.js",
+    "js/productScaleView.js",
+    "js/productBigFive.js",
+    "js/productBigFiveItems.js",
+    "js/productTeamContent.js",
+    "scripts/serve-product-candidate.mjs",
+    "scripts/build-candidate.mjs",
+    "scripts/build-internal-candidate.mjs"
+  ]
+}

@@ -18,7 +18,7 @@ const independentKey = [
 const versions = {
   content: 'career-interests-p03-r05-content-v1',
   scoring: 'career-interests-p03-r05-scoring-v1',
-  report: 'career-interests-p03-r05-report-v1',
+  report: 'career-interests-rc08-r03-report-v2',
 };
 const sourceItems = independentKey.flatMap(({ id, items }) => items.map(number => ({
   number, id: `CI18-${String(number).padStart(2, '0')}`, dimension: id,

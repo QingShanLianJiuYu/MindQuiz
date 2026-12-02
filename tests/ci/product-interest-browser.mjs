@@ -131,6 +131,11 @@ async function readReport(page, expected) {
     assert.deepEqual(await row.locator('meter').evaluate(node => [node.min, node.max, node.value]), [3, 15, expectedScore]);
   }
   assert.equal(await modal(page).locator('.mq-scale-dimension-text').count(), 6);
+  const trial = modal(page).locator('.mq-scale-intro-head .mq-lead');
+  assert.match(await trial.innerText(), /试十分钟.*哪一步还想接着做/);
+  assert.ok(await trial.evaluate(node => node.getBoundingClientRect().bottom <= innerHeight), 'the short trial is visible above the fold');
+  assert.match(await modal(page).locator('.mq-scale-results > p').innerText(), /可试可不试.*9 分.*不同的作答组合.*9 分/);
+  assert.match(await modal(page).locator('.mq-scale-reading > p').innerText(), /两个方向.*分别做十分钟/);
   const copy = await modal(page).innerText();
   assert.match(copy, /原始分/);
   assert.match(copy, /(?:行业|招聘|录用|胜任|能力)/);

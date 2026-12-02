@@ -1,0 +1,179 @@
+TAP version 13
+# Subtest: the actual 18-item interest bank matches its independent key, stable choices and active version
+ok 1 - the actual 18-item interest bank matches its independent key, stable choices and active version
+  ---
+  duration_ms: 2.988055
+  type: 'test'
+  ...
+# Subtest: career interests fixed vector: lower endpoint
+ok 2 - career interests fixed vector: lower endpoint
+  ---
+  duration_ms: 0.96836
+  type: 'test'
+  ...
+# Subtest: career interests fixed vector: neutral midpoint
+ok 3 - career interests fixed vector: neutral midpoint
+  ---
+  duration_ms: 0.328836
+  type: 'test'
+  ...
+# Subtest: career interests fixed vector: upper endpoint
+ok 4 - career interests fixed vector: upper endpoint
+  ---
+  duration_ms: 0.306622
+  type: 'test'
+  ...
+# Subtest: career interests fixed vector: manually summed mixed vector
+ok 5 - career interests fixed vector: manually summed mixed vector
+  ---
+  duration_ms: 2.244835
+  type: 'test'
+  ...
+# Subtest: each of the 90 item-value mappings affects exactly its keyed dimension
+ok 6 - each of the 90 item-value mappings affects exactly its keyed dimension
+  ---
+  duration_ms: 10.034291
+  type: 'test'
+  ...
+# Subtest: scoring joins stable IDs across reordered dimensions, questions, options and responses
+ok 7 - scoring joins stable IDs across reordered dimensions, questions, options and responses
+  ---
+  duration_ms: 0.243938
+  type: 'test'
+  ...
+# Subtest: shared question lifecycle updates an interest response once and discards it on reset
+ok 8 - shared question lifecycle updates an interest response once and discards it on reset
+  ---
+  duration_ms: 0.967949
+  type: 'test'
+  ...
+# Subtest: incomplete, duplicate and malformed requests fail before any interest report is scored
+ok 9 - incomplete, duplicate and malformed requests fail before any interest report is scored
+  ---
+  duration_ms: 0.899616
+  type: 'test'
+  ...
+# Subtest: the same scorer rejects valid IDs from the other scale bank in either direction
+ok 10 - the same scorer rejects valid IDs from the other scale bank in either direction
+  ---
+  duration_ms: 1.562506
+  type: 'test'
+  ...
+# Subtest: inconsistent dimension coverage, keys, and version metadata fail closed
+ok 11 - inconsistent dimension coverage, keys, and version metadata fail closed
+  ---
+  duration_ms: 0.738614
+  type: 'test'
+  ...
+# Subtest: IPIP source identity and polarity match all 50 official numbered items
+ok 12 - IPIP source identity and polarity match all 50 official numbered items
+  ---
+  duration_ms: 7.587316
+  type: 'test'
+  ...
+# Subtest: each live scale question preserves official ID and key with five stable numeric response choices
+ok 13 - each live scale question preserves official ID and key with five stable numeric response choices
+  ---
+  duration_ms: 3.210582
+  type: 'test'
+  ...
+# Subtest: extraversion: all ten items accept 1–5 with exact polarity and affect no other factor
+ok 14 - extraversion: all ten items accept 1–5 with exact polarity and affect no other factor
+  ---
+  duration_ms: 20.977543
+  type: 'test'
+  ...
+# Subtest: agreeableness: all ten items accept 1–5 with exact polarity and affect no other factor
+ok 15 - agreeableness: all ten items accept 1–5 with exact polarity and affect no other factor
+  ---
+  duration_ms: 12.489443
+  type: 'test'
+  ...
+# Subtest: conscientiousness: all ten items accept 1–5 with exact polarity and affect no other factor
+ok 16 - conscientiousness: all ten items accept 1–5 with exact polarity and affect no other factor
+  ---
+  duration_ms: 7.505208
+  type: 'test'
+  ...
+# Subtest: emotionalStability: all ten items accept 1–5 with exact polarity and affect no other factor
+ok 17 - emotionalStability: all ten items accept 1–5 with exact polarity and affect no other factor
+  ---
+  duration_ms: 7.129611
+  type: 'test'
+  ...
+# Subtest: intellectImagination: all ten items accept 1–5 with exact polarity and affect no other factor
+ok 18 - intellectImagination: all ten items accept 1–5 with exact polarity and affect no other factor
+  ---
+  duration_ms: 2.995036
+  type: 'test'
+  ...
+# Subtest: IPIP fixed vector: neutral raw 3
+ok 19 - IPIP fixed vector: neutral raw 3
+  ---
+  duration_ms: 0.263487
+  type: 'test'
+  ...
+# Subtest: IPIP fixed vector: direction-keyed minimum
+ok 20 - IPIP fixed vector: direction-keyed minimum
+  ---
+  duration_ms: 0.279992
+  type: 'test'
+  ...
+# Subtest: IPIP fixed vector: direction-keyed maximum
+ok 21 - IPIP fixed vector: direction-keyed maximum
+  ---
+  duration_ms: 0.312672
+  type: 'test'
+  ...
+# Subtest: IPIP fixed vector: all raw 1
+ok 22 - IPIP fixed vector: all raw 1
+  ---
+  duration_ms: 0.239862
+  type: 'test'
+  ...
+# Subtest: IPIP fixed vector: all raw 5
+ok 23 - IPIP fixed vector: all raw 5
+  ---
+  duration_ms: 0.092159
+  type: 'test'
+  ...
+# Subtest: IPIP fixed vector: mixed manually totalled
+ok 24 - IPIP fixed vector: mixed manually totalled
+  ---
+  duration_ms: 0.091648
+  type: 'test'
+  ...
+# Subtest: stable response IDs survive reordered questions, options and response arrival
+ok 25 - stable response IDs survive reordered questions, options and response arrival
+  ---
+  duration_ms: 0.40442
+  type: 'test'
+  ...
+# Subtest: shared answer lifecycle replaces positive and negative responses without accumulating and resets cleanly
+ok 26 - shared answer lifecycle replaces positive and negative responses without accumulating and resets cleanly
+  ---
+  duration_ms: 0.880348
+  type: 'test'
+  ...
+# Subtest: score rejects incomplete, duplicated, extra, foreign, ambiguous and malformed responses
+ok 27 - score rejects incomplete, duplicated, extra, foreign, ambiguous and malformed responses
+  ---
+  duration_ms: 1.024835
+  type: 'test'
+  ...
+# Subtest: 256 fixed-seed full vectors agree with independent table and replay deterministically
+ok 28 - 256 fixed-seed full vectors agree with independent table and replay deterministically
+  ---
+  duration_ms: 33.925326
+  type: 'test'
+  ...
+# independent scalar response lookup for 256 fixed-seed vectors (seed=0x50495031)
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 216.371806
