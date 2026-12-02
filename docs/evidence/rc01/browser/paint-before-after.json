@@ -1,0 +1,32 @@
+[
+  {
+    "name": "blocking",
+    "artifact": "/workspace/work/mq-v24-build/first",
+    "heldResource": "/css/product-candidate.css",
+    "viewport": [
+      320,
+      600
+    ],
+    "retryHasDomBox": true,
+    "captureBeforeTransfer": "no raster before deadline",
+    "elapsed": 4000,
+    "contrast": null,
+    "preReleaseEntryRequests": 0,
+    "correctIntroAfterTransfer": true
+  },
+  {
+    "name": "nonblocking",
+    "artifact": "/workspace/work/mq-v24-build/nonblocking",
+    "heldResource": "/css/product-candidate.css",
+    "viewport": [
+      320,
+      600
+    ],
+    "retryHasDomBox": true,
+    "captureBeforeTransfer": "capture",
+    "elapsed": 23,
+    "contrast": 163,
+    "preReleaseEntryRequests": 0,
+    "correctIntroAfterTransfer": true
+  }
+]

@@ -1,0 +1,132 @@
+{
+  "functional_commit": "6ca3d1fe150cd4d0ce93694ebc40c32c57612a6e",
+  "exact_archive_builder": true,
+  "static_host": "unmodified Python http.server on localhost with a disposable directory pointer",
+  "browser_passed": 6,
+  "actual_checks": [
+    {
+      "label": "generic-static-physical-direct-and-refresh",
+      "utc": "2026-12-02T02:30:20.352Z",
+      "result": "pass",
+      "physicalRoutes": {
+        "/": 200,
+        "/candidate/": 200,
+        "/candidate/tests/spirit-animal/": 200,
+        "/candidate/tests/communication-style/": 200,
+        "/candidate/tests/happiness-source/": 200,
+        "/candidate/tests/ei-person/": 200,
+        "/candidate/tests/meeting-role/": 200
+      },
+      "slashRedirect": 301,
+      "browserRefresh": 200,
+      "browserRoute": "/candidate/tests/spirit-animal",
+      "restricted": {
+        "/api/user/me": 404,
+        "/admin.html": 404,
+        "/recharge.html": 404,
+        "/js/auth.js": 404,
+        "/candidate/research/big-five/": 404
+      },
+      "baselinePayload": "4865eb10745306495ffd24ea307ba894756aa0ea549d9ff24f92efae2ef76147"
+    },
+    {
+      "label": "save-one-synthetic-local-summary",
+      "utc": "2026-12-02T02:30:21.704Z",
+      "result": "pass",
+      "savedSummaryCount": 1,
+      "optIn": true,
+      "answerFieldsAbsent": true,
+      "fixtureScoredKey": "owl"
+    },
+    {
+      "label": "actual-missing-entry-file-and-user-reload",
+      "utc": "2026-12-02T02:30:22.625Z",
+      "result": "pass",
+      "resource": "/js/candidate-entry.js",
+      "actualMissing": 404,
+      "repaired": 200,
+      "userReload": true,
+      "sameDeepLink": true,
+      "viewport": [
+        320,
+        600
+      ]
+    },
+    {
+      "label": "static-server-restart-same-port-and-session",
+      "utc": "2026-12-02T02:30:22.898Z",
+      "result": "pass",
+      "pidBefore": 587855,
+      "pidAfter": 588285,
+      "offlineCode": "ECONNREFUSED",
+      "port": 40277,
+      "savedSummaryRetained": true,
+      "releasePayload": "4865eb10745306495ffd24ea307ba894756aa0ea549d9ff24f92efae2ef76147"
+    },
+    {
+      "label": "vnext-live-cutover-and-rollback",
+      "utc": "2026-12-02T02:30:23.568Z",
+      "result": "pass",
+      "baselinePayload": "4865eb10745306495ffd24ea307ba894756aa0ea549d9ff24f92efae2ef76147",
+      "nextPayload": "2a52cd8821fca2df8207777c4b135d39c95acd5544c3e2cce50402fb59d59943",
+      "rolledBack": "4865eb10745306495ffd24ea307ba894756aa0ea549d9ff24f92efae2ef76147",
+      "serverPid": 588285,
+      "sameOrigin": "http://127.0.0.1:40277",
+      "browserSummaryRetainedBothWays": true,
+      "switchMechanism": "atomic local symlink rename between completed navigations"
+    },
+    {
+      "label": "observed-browser-network-isolation",
+      "utc": "2026-12-02T02:30:23.568Z",
+      "result": "pass",
+      "monitoredContexts": 2,
+      "observedRequests": 311,
+      "foreignOrigin": 0,
+      "api": 0,
+      "writeMethods": 0,
+      "pageErrors": 0
+    }
+  ],
+  "diagnostic_rejection": {
+    "verify-fault-mirror-rejected": 1
+  },
+  "processes_ran": 11,
+  "raw": {
+    "exits.jsonl": {
+      "bytes": 4213,
+      "sha256": "caf9a3243473fddd7d799ad24451d9dae7f7998be16d67c281722bc1743a4932"
+    },
+    "browser.stdout": {
+      "bytes": 3554,
+      "sha256": "e6a9eac1039bbd8665a8e0aca7d4eee518358958d6c393013d1e72233db3a080"
+    },
+    "build-parity.json": {
+      "bytes": 1367,
+      "sha256": "c9c97ae86b08bbf66f70691b54023f3faf8889752505d43114c551e2beca6223"
+    },
+    "immutable-release-proof.json": {
+      "bytes": 119,
+      "sha256": "9744ce53d6b24b714a0d358f25939ee9e031c5eed976847cdb3df8466c1d4c99"
+    },
+    "verify-fault-mirror-rejected.stderr": {
+      "bytes": 464,
+      "sha256": "6f5630d0451c9cda253a9e4a4999ca43de6740d66ca5e59cc5fc84acea4d6e33"
+    },
+    "python-static-1.stderr": {
+      "bytes": 16119,
+      "sha256": "7a6ca3c9ab5b516a08a49ccbfb8ec17952b4789fb8a8e2d9120c528fb13ec97a"
+    },
+    "python-static-2.stderr": {
+      "bytes": 11678,
+      "sha256": "65369fed710b7573863e10f555d5d70bf1fd054dd72a384447e3496a8d73939e"
+    },
+    "entry-missing-320x600.png": {
+      "bytes": 16208,
+      "sha256": "3b41a4819af556ec93555c4699a962f63fd9c4eb0b1eb511802fb217f3fa45db"
+    },
+    "entry-repaired-320x600.png": {
+      "bytes": 53462,
+      "sha256": "f5b185ae4b56aecffb6e88576cf31dbcd2c3a2f77e893a947459c47528a470d4"
+    }
+  }
+}

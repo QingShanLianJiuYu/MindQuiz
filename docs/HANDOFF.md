@@ -2,7 +2,7 @@
 
 使用 `codex/mindquiz-development`。V2.4 的本地和远端起点是 `890faad7e58ef9b71d2dbbabdc354e7349e5f53b`。恢复时检查 Git 分支、工作区和 `RUNNING` 条目，按项目状态和 QA 记录选择最后实际受测版本。 [状态](PROJECT_STATE.md) · [队列](TASK_QUEUE.json) · [回归记录](QA.md)
 
-RC01 使用 `node scripts/build-candidate.mjs <新目录>` 和 `node scripts/serve-candidate-artifact.mjs <制品>`。旧站步骤的本地外层退出码已经补证。完成 RC01 后复验并修复报告版本区反向键盘跳转。 [RC01 命令](RC01.md) · [旧站退出证据](evidence/rc01/legacy-workflow/verified.json)
+RC01 使用 `node scripts/build-candidate.mjs <新目录>` 和 `node scripts/serve-candidate-artifact.mjs <制品>`。`6ca3d1f` 的远端干净克隆、真实独立浏览器、隔离隐私和模拟恢复已验。旧站步骤的本地外层退出 0。GitHub 托管运行 `46795549979` 的独立制品任务成功，整体仍在运行。RC02 首项修复已定位报告版本区的反向键盘跳转。 [RC01 命令](RC01.md) · [评审回填记录](RC01.review.json) · [旧站退出证据](evidence/rc01/legacy-workflow/verified.json)
 
 ## 当前工作
 

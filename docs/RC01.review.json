@@ -1,0 +1,48 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "RC01-2026-12-02",
+  "project": "MindQuiz",
+  "title": "独立精品制品构建与候选发行验证",
+  "reviewed_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "source": {
+    "repository": "QingShanLianJiuYu/MindQuiz",
+    "candidate_branch": "codex/mindquiz-development",
+    "baseline": "890faad7e58ef9b71d2dbbabdc354e9e5f53b",
+    "baseline_clean": true,
+    "baseline_remote_ahead_behind": [0, 0],
+    "main_at_start": "7e929d526633607d5d44b3e834f3cec807f18334",
+    "tested_candidate": "6ca3d1fe150cd4d0ce93694ebc40c32c57612a6e",
+    "manifest_sha256": "6cfbe6020a52519eb7b3fe52b093da5d2355f9200cf827e9054bf30448a29285"
+  },
+  "environment": {
+    "node": "22.23.5",
+    "playwright": "1.56.1",
+    "browser": "Chromium 156.0.8078.79，本机桌面及模拟触控",
+    "static_hosts": ["verifyCandidateArtifact 环回服务", "Python http.server 环回服务"],
+    "data": "合成访客、合成账号与临时 SQLite",
+    "production_used": false
+  },
+  "gate_results": [
+    {"id":"MQD-060","status":"verified","exit":0,"observed":{"remote_clean_clones":2,"bytewise_equal":true,"files_including_manifest":46},"evidence":["docs/evidence/rc01/build/reproducibility.json","docs/evidence/rc01/build/artifact-manifest.json"]},
+    {"id":"MQD-061","status":"verified","exit":0,"observed":{"build_and_http_cases":11,"modules":17,"physical_html":7},"evidence":["docs/evidence/rc01/build/packaging-tests.tap","docs/evidence/rc01/browser/browser-evidence-summary.json"]},
+    {"id":"MQD-062","status":"verified","exit":0,"observed":{"standalone":23,"five_desktop_and_phone_paths":10,"guarded":64,"standalone_requests":1196},"evidence":["docs/evidence/rc01/browser/browser-evidence-summary.json","docs/evidence/rc01/browser/paint-before-after.json"]},
+    {"id":"MQD-063","status":"remote_in_progress","legacy_local_exit":0,"run_id":46795549979,"observed_new_job":"success","evidence":["docs/evidence/rc01/legacy-workflow/verified.json","docs/evidence/rc01/remote-ci/46795549979-observed.json"]},
+    {"id":"MQD-064","status":"technical_candidate_verified","exit":0,"observed":{"isolated_artifact_checks":3,"inherited_test_banks":5,"questions":34,"outcomes":29,"assets":18,"unchanged_default_legacy_files":19},"evidence":["docs/evidence/rc01/privacy/source-binding.json","docs/evidence/rc01/privacy/privacy.jsonl","docs/evidence/rc01/privacy/content-provenance.json"]},
+    {"id":"MQD-065","status":"verified","exit":0,"observed":{"browser_checks":6,"commands":11,"expected_fault_verification_exit":1},"evidence":["docs/evidence/rc01/mock-deploy/mock-deploy-summary.json","docs/evidence/rc01/mock-deploy/exits.jsonl"]}
+  ],
+  "decisions": [
+    {"area":"构建","selected":"维护受约束投影与闭包验证","alternative":"继续固定历史提交及六个补丁","reason":"当前源码可从干净克隆直接构建，构建与边界失配时直接失败。"},
+    {"area":"首屏","selected":"预加载关键样式并保留首屏重试入口","alternative":"渲染阻塞样式标签","reason":"实际扣留样式时可见恢复入口，模块和样式 503 都可重试。"},
+    {"area":"浏览器","selected":"独立制品作业与既有守卫、研究、旧站作业并行","alternative":"将所有入口铺在同一范围","reason":"各作业保留独立入口、制品、断言及退出口径。"}
+  ],
+  "release_approval": false,
+  "open_issues": ["MQ-001","MQ-002","MQ-003","MQ-004","MQ-005"],
+  "next_actions": ["归档相同功能提交的实际 GitHub Actions 全部作业结论。","修复并回归 MQ-046，继续从独立制品验证真实任务。","正式权利、安全、商业及隐私签收、真实设备与使用观察各自保持原门槛。"],
+  "console_sync": {
+    "submitted": false,
+    "status": "stored_in_repository",
+    "reason": "当前评审控制台无 MindQuiz 项目映射。"
+  }
+}

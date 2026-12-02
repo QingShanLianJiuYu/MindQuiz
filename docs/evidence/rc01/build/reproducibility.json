@@ -1,0 +1,47 @@
+{
+  "clones": [
+    {
+      "commit": "6ca3d1fe150cd4d0ce93694ebc40c32c57612a6e",
+      "remote": "6ca3d1fe150cd4d0ce93694ebc40c32c57612a6e",
+      "node": "v22.23.5",
+      "cleanBeforeAndAfter": true,
+      "startedAt": "2026-12-02T02:30:23Z",
+      "verifiedAt": "2026-12-02T02:30:38Z",
+      "manifestSha256": "6cfbe6020a52519eb7b3fe52b093da5d2355f9200cf827e9054bf30448a29285"
+    },
+    {
+      "commit": "6ca3d1fe150cd4d0ce93694ebc40c32c57612a6e",
+      "remote": "6ca3d1fe150cd4d0ce93694ebc40c32c57612a6e",
+      "node": "v22.23.5",
+      "cleanBeforeAndAfter": true,
+      "startedAt": "2026-12-02T02:30:23Z",
+      "verifiedAt": "2026-12-02T02:30:37Z",
+      "manifestSha256": "6cfbe6020a52519eb7b3fe52b093da5d2355f9200cf827e9054bf30448a29285"
+    }
+  ],
+  "gitRef": "refs/heads/codex/mindquiz-development",
+  "appliesHistoricalPatches": false,
+  "independentlyLockedBuildPackage": {
+    "name": "acorn",
+    "version": "8.15.0"
+  },
+  "verifiedByteIdenticalTrees": true,
+  "unchangedSourcePaths": [
+    "js/main.js",
+    "js/productRoutes.js",
+    "server/"
+  ],
+  "publicFiles": 45,
+  "artifactFiles": 46,
+  "publicBytes": 1565091,
+  "modules": 17,
+  "routes": 7,
+  "testIds": [
+    "spirit-animal",
+    "communication-style",
+    "happiness-source",
+    "ei-person",
+    "meeting-role"
+  ],
+  "sourceEntrySha256": "28d154c9b118e7addd47c9b62fea07caede9305b7ab7e62abbdc6400ac984caa"
+}

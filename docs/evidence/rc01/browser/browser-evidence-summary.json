@@ -1,0 +1,214 @@
+{
+  "source": "6ca3d1fe150cd4d0ce93694ebc40c32c57612a6e",
+  "node": "v22.23.5",
+  "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "artifactManifestSha256": "6cfbe6020a52519eb7b3fe52b093da5d2355f9200cf827e9054bf30448a29285",
+  "standalone": {
+    "passed": 23,
+    "fullProductPaths": 10,
+    "observedBrowserRequests": 1196,
+    "pathGate": "verified manifest and finite URL aliases plus one deliberate unknown path that returns 404",
+    "rawSha256": "151aca75fdc9874bf4ceee4985608b8aa06fc02c8045b9546ade638a56f7be68",
+    "byTest": {
+      "spirit-animal": [
+        {
+          "viewport": [
+            1440,
+            900
+          ],
+          "winners": [
+            "lion"
+          ],
+          "independentScore": 12,
+          "pngBytes": 1028537
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "winners": [
+            "dolphin",
+            "lion",
+            "owl"
+          ],
+          "independentScore": 8,
+          "pngBytes": 348691
+        }
+      ],
+      "communication-style": [
+        {
+          "viewport": [
+            1440,
+            900
+          ],
+          "winners": [
+            "analytical"
+          ],
+          "independentScore": 9,
+          "pngBytes": 977939
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "winners": [
+            "amiable",
+            "direct",
+            "expressive"
+          ],
+          "independentScore": 7,
+          "pngBytes": 977939
+        }
+      ],
+      "happiness-source": [
+        {
+          "viewport": [
+            1440,
+            900
+          ],
+          "winners": [
+            "relational"
+          ],
+          "independentScore": 15,
+          "pngBytes": 1067688
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "winners": [
+            "achievement",
+            "relational"
+          ],
+          "independentScore": 9,
+          "pngBytes": 1067688
+        }
+      ],
+      "ei-person": [
+        {
+          "viewport": [
+            1440,
+            900
+          ],
+          "winners": [
+            "familiar"
+          ],
+          "independentScore": 7,
+          "pngBytes": 1043881
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "winners": [
+            "familiar",
+            "solo"
+          ],
+          "independentScore": 3,
+          "pngBytes": 1043881
+        }
+      ],
+      "meeting-role": [
+        {
+          "viewport": [
+            1440,
+            900
+          ],
+          "winners": [
+            "handoff"
+          ],
+          "independentScore": 5,
+          "pngBytes": 895019
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "winners": [
+            "alternatives",
+            "framing"
+          ],
+          "independentScore": 2,
+          "pngBytes": 895019
+        }
+      ]
+    }
+  },
+  "guarded": {
+    "passed": 64,
+    "fullProductPaths": 25,
+    "rawSha256": "e9901a70fa0c6c4c4b835603e55ef84f40da1f818fb153e4ac4272af7beedce1",
+    "separateDefaultEntry": true
+  },
+  "screenshots": [
+    {
+      "file": "standalone/screens/catalog-phone.png",
+      "bytes": 248746,
+      "sha256": "f49d040addba42d17010152f9eed589e34f116b53997e5022aaae1a94eb2906f",
+      "width": 390,
+      "height": 1427
+    },
+    {
+      "file": "standalone/screens/catalog-desktop.png",
+      "bytes": 780383,
+      "sha256": "59156eaea68084ac23543239d3527a2319ab4dfa5baa33d9392cd6e02ae495d9",
+      "width": 1440,
+      "height": 1426
+    },
+    {
+      "file": "standalone/screens/meeting-role-desktop-answer.png",
+      "bytes": 105153,
+      "sha256": "b19c3bc26401b97bdee96ae9b58b302de0a391c25ff160ed3f7fc692cba5f85b",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "standalone/screens/spirit-animal-phone-report.png",
+      "bytes": 87588,
+      "sha256": "9d74aa82483951ea2a61526d137eaa35150e64f013750006627b261ea01395bd",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "standalone/screens/spirit-animal-phone-share.png",
+      "bytes": 65464,
+      "sha256": "7e81bc1d879fea8ca7b88a4a07599158cee025a9837b6ebd9ce9be546d595bbf",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "standalone/screens/communication-style-phone-history.png",
+      "bytes": 130451,
+      "sha256": "98218740094fc1f591ccc78e1f70f59b217abe2c4cbbb966d88de0a91f2f4cfc",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "standalone/screens/release-critical-style-pending-320.png",
+      "bytes": 19216,
+      "sha256": "974e8d179c7400f46469e864ca5f1fa16ac48ff61eb8d8869dc421e7e4c68b72",
+      "width": 320,
+      "height": 600
+    },
+    {
+      "file": "standalone/screens/release-style-503-320.png",
+      "bytes": 16208,
+      "sha256": "3b41a4819af556ec93555c4699a962f63fd9c4eb0b1eb511802fb217f3fa45db",
+      "width": 320,
+      "height": 600
+    },
+    {
+      "file": "standalone/screens/release-entry-503-320.png",
+      "bytes": 19216,
+      "sha256": "974e8d179c7400f46469e864ca5f1fa16ac48ff61eb8d8869dc421e7e4c68b72",
+      "width": 320,
+      "height": 600
+    }
+  ],
+  "scope": "Static candidate artifact from exact clean clone; separate mixed guarded runner verification retained. No repository root, production, actual accounts, external network or physical mobile devices in standalone."
+}

@@ -1,0 +1,77 @@
+TAP version 13
+# Subtest: standalone HTTP host serves the verified bytes and only the release paths
+ok 1 - standalone HTTP host serves the verified bytes and only the release paths
+  ---
+  duration_ms: 1568.262015
+  type: 'test'
+  ...
+# Subtest: emits a deterministic standalone artifact from the current source at different paths
+ok 2 - emits a deterministic standalone artifact from the current source at different paths
+  ---
+  duration_ms: 1548.367082
+  type: 'test'
+  ...
+# Subtest: refuses static and dynamic dependencies outside the candidate closure
+    # Subtest: static import
+    ok 1 - static import
+      ---
+      duration_ms: 98.813252
+      type: 'test'
+      ...
+    # Subtest: static re-export
+    ok 2 - static re-export
+      ---
+      duration_ms: 58.888516
+      type: 'test'
+      ...
+    # Subtest: dynamic import
+    ok 3 - dynamic import
+      ---
+      duration_ms: 63.958591
+      type: 'test'
+      ...
+    # Subtest: remote operation
+    ok 4 - remote operation
+      ---
+      duration_ms: 61.200702
+      type: 'test'
+      ...
+    1..4
+ok 3 - refuses static and dynamic dependencies outside the candidate closure
+  ---
+  duration_ms: 284.450669
+  type: 'test'
+  ...
+# Subtest: fails closed on unexpected content, missing source, projection drift and undeclared resources
+ok 4 - fails closed on unexpected content, missing source, projection drift and undeclared resources
+  ---
+  duration_ms: 175.676401
+  type: 'test'
+  ...
+# Subtest: verification rejects added files, forged route mappings and modified bytes
+ok 5 - verification rejects added files, forged route mappings and modified bytes
+  ---
+  duration_ms: 150.791644
+  type: 'test'
+  ...
+# Subtest: leaves existing destinations intact and refuses inventory symlinks
+ok 6 - leaves existing destinations intact and refuses inventory symlinks
+  ---
+  duration_ms: 93.694659
+  type: 'test'
+  ...
+# Subtest: reports CLI usage and verification failures with a nonzero status
+ok 7 - reports CLI usage and verification failures with a nonzero status
+  ---
+  duration_ms: 146.670921
+  type: 'test'
+  ...
+1..7
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2505.650123

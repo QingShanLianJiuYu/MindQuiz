@@ -1,0 +1,416 @@
+{
+  "frozen": "890faad7e58ef9b71d2dbbabdc354e7349e5f53b",
+  "bundleCompared": true,
+  "rightsApprovalFound": false,
+  "content": [
+    {
+      "id": "spirit-animal",
+      "name": "你的灵魂动物是什么？",
+      "reportKind": "character",
+      "questions": 10,
+      "entries": 40,
+      "results": 12,
+      "versions": {
+        "content": "spirit-animal-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "spirit-animal-p02-r02-report-v1"
+      },
+      "source": "js/productContent.js",
+      "sourceSha256": "0cb74d5ddac62589ec98b64005471778c3fcc713ce013fb52b9a8457fe07ce1c",
+      "testPayloadSha256": "03802c1e4310bdae09d576702acfd0c11f5e74fd5abee8360c198c82521ca935",
+      "cover": "assets/p02-r02/woodland.webp",
+      "rights": {
+        "state": "candidate-only, release signoff pending",
+        "provenance": "P01-R02 frozen candidate question and weight inputs were adapted from the prior repo. P02 report and wording changes documented separately.",
+        "releaseGap": "Sign the origin and scope of any inherited question, option, weight and framework. Report/editor attribution and formal release signoff remain pending.",
+        "evidence": [
+          "docs/CONTENT.md",
+          "prototypes/p01-r02/README.md",
+          "docs/evidence/p02-r02/assets.json"
+        ]
+      }
+    },
+    {
+      "id": "communication-style",
+      "name": "你的沟通风格是什么？",
+      "reportKind": "communication",
+      "questions": 6,
+      "entries": 24,
+      "results": 4,
+      "versions": {
+        "content": "communication-style-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "communication-style-p02-r02-report-v1"
+      },
+      "source": "js/productContent.js",
+      "sourceSha256": "0cb74d5ddac62589ec98b64005471778c3fcc713ce013fb52b9a8457fe07ce1c",
+      "testPayloadSha256": "ce2395ca6211cd01ef0819d544d28d6b5920c840913f98252edc0404b65e95c4",
+      "cover": "assets/p02-r02/conversation.webp",
+      "rights": {
+        "state": "candidate-only, release signoff pending",
+        "provenance": "P01-R02 frozen candidate question and weight inputs were adapted from the prior repo. P02 report and wording changes documented separately.",
+        "releaseGap": "Sign the origin and scope of any inherited question, option, weight and framework. Report/editor attribution and formal release signoff remain pending.",
+        "evidence": [
+          "docs/CONTENT.md",
+          "prototypes/p01-r02/README.md",
+          "docs/evidence/p02-r02/assets.json"
+        ]
+      }
+    },
+    {
+      "id": "happiness-source",
+      "name": "你的幸福感来源于什么？",
+      "reportKind": "reflection",
+      "questions": 6,
+      "entries": 24,
+      "results": 4,
+      "versions": {
+        "content": "happiness-source-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "happiness-source-p02-r02-report-v1"
+      },
+      "source": "js/productContent.js",
+      "sourceSha256": "0cb74d5ddac62589ec98b64005471778c3fcc713ce013fb52b9a8457fe07ce1c",
+      "testPayloadSha256": "272d2cae1230da0ee7752a9548c25855664183112c5f5e345d79988553d64046",
+      "cover": "assets/p02-r02/everyday.webp",
+      "rights": {
+        "state": "candidate-only, release signoff pending",
+        "provenance": "P01-R02 frozen candidate question and weight inputs were adapted from the prior repo. P02 report and wording changes documented separately.",
+        "releaseGap": "Sign the origin and scope of any inherited question, option, weight and framework. Report/editor attribution and formal release signoff remain pending.",
+        "evidence": [
+          "docs/CONTENT.md",
+          "prototypes/p01-r02/README.md",
+          "docs/evidence/p02-r02/assets.json"
+        ]
+      }
+    },
+    {
+      "id": "ei-person",
+      "name": "什么样的社交方式让你恢复精力？",
+      "reportKind": "social-recovery",
+      "questions": 7,
+      "entries": 28,
+      "results": 4,
+      "versions": {
+        "content": "ei-person-p03-r01-content-v1",
+        "scoring": "ei-person-p03-r01-scoring-v1",
+        "report": "ei-person-p03-r01-report-v1"
+      },
+      "source": "js/productSocialContent.js",
+      "sourceSha256": "be6caf27f63836cdc331e5cd2ad0b2c424f04c614d6718f8ef33f0ead30a3c7b",
+      "testPayloadSha256": "ea8a8331f1b2b711ff9e1e674f523106c17f2dc68b146d089b6ef15e494b227e",
+      "cover": "assets/p03-r01/social-recovery.webp",
+      "rights": {
+        "state": "candidate-only, release signoff pending",
+        "provenance": "重新定义用户任务后原创问题、选项、行文及行动。旧样本只作争议问题审查与兼容对照。",
+        "releaseGap": "正式作品归属及发行签收、真实用户理解度、实测用时及长期场景价值。",
+        "evidence": [
+          "docs/evidence/p03-r01/assets.json",
+          "docs/CONTENT.md"
+        ]
+      }
+    },
+    {
+      "id": "meeting-role",
+      "name": "团队协作时，你愿意先做什么？",
+      "reportKind": "team-contribution",
+      "questions": 5,
+      "entries": 25,
+      "results": 5,
+      "versions": {
+        "content": "meeting-role-p03-r01-content-v1",
+        "scoring": "meeting-role-p03-r01-scoring-v1",
+        "report": "meeting-role-p03-r01-report-v1"
+      },
+      "source": "js/productTeamContent.js",
+      "sourceSha256": "561322a5918738bfcb204dc3834f9d1e936fb88709b409a36b9eb31aecdfb0ae",
+      "testPayloadSha256": "4832db0480730507493b0d015e26bf262b71612dfeb52fb7a497378c42bbee28",
+      "cover": "assets/p03-r01/team-contribution.webp",
+      "rights": {
+        "state": "candidate-only, release signoff pending",
+        "provenance": "重新定义用户任务后原创问题、选项、行文及行动。旧样本只作争议问题审查与兼容对照。",
+        "releaseGap": "正式作品归属及发行签收、真实用户理解度、实测用时及长期场景价值。",
+        "evidence": [
+          "docs/evidence/p03-r01/assets.json",
+          "docs/CONTENT.md"
+        ]
+      }
+    }
+  ],
+  "assets": [
+    {
+      "file": "assets/p02-r02/woodland.webp",
+      "sha256": "9f9c89eb4f42f8db58180462aef319b29d87ec529ec6b67ca32948ef5d5e5cbf",
+      "bytes": 94684,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p02-r02/assets.json",
+          "provenance": "OpenAI ImageGen 根据本轮独立编写的主题提示生成，无参考图；手工选图，用 Pillow 缩放并转码 WebP。",
+          "recordedScope": "负责人待复核生成条款、权利及发布范围；目前仅供隔离候选验证。",
+          "originalNamedInLedger": "exec-4abe6ad7-229d-4138-abd1-a7d3902e7f5b.png",
+          "usage": "趣味故事目录、详情及默认邀请"
+        }
+      ]
+    },
+    {
+      "file": "assets/p02-r02/conversation.webp",
+      "sha256": "153ec6eb51ebea34a5f2905a26697dcf6164b4d63fc7330484c8a0a6a6c08070",
+      "bytes": 73808,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p02-r02/assets.json",
+          "provenance": "OpenAI ImageGen 根据本轮独立编写的主题提示生成，无参考图；手工选图，用 Pillow 缩放并转码 WebP。",
+          "recordedScope": "负责人待复核生成条款、权利及发布范围；目前仅供隔离候选验证。",
+          "originalNamedInLedger": "exec-b7f35ccd-f39f-43a9-96cb-5c3c8b8bedfc.png",
+          "usage": "沟通反思目录、详情及公共邀请"
+        }
+      ]
+    },
+    {
+      "file": "assets/p02-r02/everyday.webp",
+      "sha256": "488bc7322943466da1c3efa6c8ae49921a1c165f03714b2ca74635bcee426c68",
+      "bytes": 76508,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p02-r02/assets.json",
+          "provenance": "OpenAI ImageGen 根据本轮独立编写的主题提示生成，无参考图；手工选图，用 Pillow 缩放并转码 WebP。",
+          "recordedScope": "负责人待复核生成条款、权利及发布范围；目前仅供隔离候选验证。",
+          "originalNamedInLedger": "exec-def880fd-a426-4fbb-a940-66b11fd49ca3.png",
+          "usage": "生活反思目录、详情及公共邀请"
+        }
+      ]
+    },
+    {
+      "file": "assets/p02-r02/lion.webp",
+      "sha256": "dc958edeb125909ec21597e8c880e1b06c4eb8c4f4c03c73e8b6dc487588d821",
+      "bytes": 64722,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p02-r02/assets.json",
+          "provenance": "OpenAI ImageGen 根据本轮独立编写的主题提示生成，无参考图；手工选图，用 Pillow 缩放并转码 WebP。",
+          "recordedScope": "负责人待复核生成条款、权利及发布范围；目前仅供隔离候选验证。",
+          "originalNamedInLedger": "exec-cd3bbddd-5d6a-418d-b327-e2a4e53615b2.png",
+          "usage": "狮子报告及主动加入角色的卡片"
+        },
+        {
+          "evidence": "docs/evidence/p02-r03/assets.json",
+          "recordedScope": "延用 P02-R02 内部候选，正式发行待项目负责人复核。",
+          "originalNamedInLedger": "exec-cd3bbddd-5d6a-418d-b327-e2a4e53615b2.png",
+          "usage": "狮子报告及主动加入角色的卡片"
+        }
+      ]
+    },
+    {
+      "file": "assets/p02-r02/fox.webp",
+      "sha256": "d4f59b759f209ee71417e204f02805f6091d507db17b366b69635cb67d509110",
+      "bytes": 73894,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p02-r02/assets.json",
+          "provenance": "OpenAI ImageGen 根据本轮独立编写的主题提示生成，无参考图；手工选图，用 Pillow 缩放并转码 WebP。",
+          "recordedScope": "负责人待复核生成条款、权利及发布范围；目前仅供隔离候选验证。",
+          "originalNamedInLedger": "exec-a6c5eb7f-05c5-453e-8a75-754bcf8b66b8.png",
+          "usage": "狐狸报告及主动加入角色的卡片"
+        },
+        {
+          "evidence": "docs/evidence/p02-r03/assets.json",
+          "recordedScope": "延用 P02-R02 内部候选，正式发行待项目负责人复核。",
+          "originalNamedInLedger": "exec-a6c5eb7f-05c5-453e-8a75-754bcf8b66b8.png",
+          "usage": "狐狸报告及主动加入角色的卡片"
+        }
+      ]
+    },
+    {
+      "file": "assets/p02-r02/owl.webp",
+      "sha256": "ec92771b776063de0cb892e60983d2843781bd45ee2278e381673158f600466c",
+      "bytes": 76604,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p02-r02/assets.json",
+          "provenance": "OpenAI ImageGen 根据本轮独立编写的主题提示生成，无参考图；手工选图，用 Pillow 缩放并转码 WebP。",
+          "recordedScope": "负责人待复核生成条款、权利及发布范围；目前仅供隔离候选验证。",
+          "originalNamedInLedger": "exec-a405c341-6c85-4a71-9188-734275de12d2.png",
+          "usage": "猫头鹰报告及主动加入角色的卡片"
+        },
+        {
+          "evidence": "docs/evidence/p02-r03/assets.json",
+          "recordedScope": "延用 P02-R02 内部候选，正式发行待项目负责人复核。",
+          "originalNamedInLedger": "exec-a405c341-6c85-4a71-9188-734275de12d2.png",
+          "usage": "猫头鹰报告及主动加入角色的卡片"
+        }
+      ]
+    },
+    {
+      "file": "assets/p02-r03/bear.webp",
+      "sha256": "4db0b88558a60886f1655906cc96229a4f719911c780972e5f8247ff2ceea365",
+      "bytes": 80058,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p02-r03/assets.json",
+          "provenance": "OpenAI ImageGen 合成，原创文字提示、无参考图；人工检查后缩放为 WebP。",
+          "recordedScope": "内部候选，生成条款及正式发行待项目负责人复核。",
+          "originalNamedInLedger": "exec-6b4307ba-a834-4ec8-88cf-fe456a91ac89.png",
+          "usage": "对应角色报告和访客明确勾选角色后的 PNG。"
+        }
+      ]
+    },
+    {
+      "file": "assets/p02-r03/butterfly.webp",
+      "sha256": "b1dc8006675dae1528f8672af5aedc86bfd27c703f0cedd6a683723c589bfdf0",
+      "bytes": 83920,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p02-r03/assets.json",
+          "provenance": "OpenAI ImageGen 合成，原创文字提示、无参考图；人工检查后缩放为 WebP。",
+          "recordedScope": "内部候选，生成条款及正式发行待项目负责人复核。",
+          "originalNamedInLedger": "exec-1b673ffb-c092-4f70-8a3a-9ee9fe74e638.png",
+          "usage": "对应角色报告和访客明确勾选角色后的 PNG。"
+        }
+      ]
+    },
+    {
+      "file": "assets/p02-r03/deer.webp",
+      "sha256": "059d3e3cdfea5b6d09e3befe04f83f64c83f92a2dac0f36db01b0179d8b5cd19",
+      "bytes": 70290,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p02-r03/assets.json",
+          "provenance": "OpenAI ImageGen 合成，原创文字提示、无参考图；人工检查后缩放为 WebP。",
+          "recordedScope": "内部候选，生成条款及正式发行待项目负责人复核。",
+          "originalNamedInLedger": "exec-cfc96598-d211-4d87-a662-55504fdb7da5.png",
+          "usage": "对应角色报告和访客明确勾选角色后的 PNG。"
+        }
+      ]
+    },
+    {
+      "file": "assets/p02-r03/dolphin.webp",
+      "sha256": "225388c3ff481abacb9f535df7e8e7c0524fca3df50260af0d4f307dff8930db",
+      "bytes": 85240,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p02-r03/assets.json",
+          "provenance": "OpenAI ImageGen 合成，原创文字提示、无参考图；人工检查后缩放为 WebP。",
+          "recordedScope": "内部候选，生成条款及正式发行待项目负责人复核。",
+          "originalNamedInLedger": "exec-2e4b1cb3-7614-4d25-badd-bec6b8a11537.png",
+          "usage": "对应角色报告和访客明确勾选角色后的 PNG。"
+        }
+      ]
+    },
+    {
+      "file": "assets/p02-r03/eagle.webp",
+      "sha256": "7a0e64b1a4b3c4b0382898108a1abdf78dd52cfe1f7004549ecd894fc3a0a7a7",
+      "bytes": 83080,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p02-r03/assets.json",
+          "provenance": "OpenAI ImageGen 合成，原创文字提示、无参考图；人工检查后缩放为 WebP。",
+          "recordedScope": "内部候选，生成条款及正式发行待项目负责人复核。",
+          "originalNamedInLedger": "exec-d9e54697-30bc-4fcf-b33a-829a772d471f.png",
+          "usage": "对应角色报告和访客明确勾选角色后的 PNG。"
+        }
+      ]
+    },
+    {
+      "file": "assets/p02-r03/leopard.webp",
+      "sha256": "f334472b4783ad70cb764affc9908e6ddb2aaf32e28a29a6d4067889be161ca3",
+      "bytes": 92488,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p02-r03/assets.json",
+          "provenance": "OpenAI ImageGen 合成，原创文字提示、无参考图；人工检查后缩放为 WebP。",
+          "recordedScope": "内部候选，生成条款及正式发行待项目负责人复核。",
+          "originalNamedInLedger": "exec-d536fa6c-dd29-49c7-b342-71912ad6567d.png",
+          "usage": "对应角色报告和访客明确勾选角色后的 PNG。"
+        }
+      ]
+    },
+    {
+      "file": "assets/p02-r03/snake.webp",
+      "sha256": "9600efbc5b369b195473bd5f2d886c823f578e2102cc5c7d2889f7d4c995bbb8",
+      "bytes": 86552,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p02-r03/assets.json",
+          "provenance": "OpenAI ImageGen 合成，原创文字提示、无参考图；人工检查后缩放为 WebP。",
+          "recordedScope": "内部候选，生成条款及正式发行待项目负责人复核。",
+          "originalNamedInLedger": "exec-3b4cd2a7-8226-49a5-aab4-3d4b97203e00.png",
+          "usage": "对应角色报告和访客明确勾选角色后的 PNG。"
+        }
+      ]
+    },
+    {
+      "file": "assets/p02-r03/turtle.webp",
+      "sha256": "8b54e725361779a09f9bd8df43630cdd56e53888f050c15dd96e7587ec47e94d",
+      "bytes": 122142,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p02-r03/assets.json",
+          "provenance": "OpenAI ImageGen 合成，原创文字提示、无参考图；人工检查后缩放为 WebP。",
+          "recordedScope": "内部候选，生成条款及正式发行待项目负责人复核。",
+          "originalNamedInLedger": "exec-dcb8a369-ef42-4d14-b70a-283de51260fc.png",
+          "usage": "对应角色报告和访客明确勾选角色后的 PNG。"
+        }
+      ]
+    },
+    {
+      "file": "assets/p02-r03/wolf.webp",
+      "sha256": "f912410cd3914bb97f32a2a6083a13cb10fe8d3252e664c59cc3fc5356e7e0eb",
+      "bytes": 97566,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p02-r03/assets.json",
+          "provenance": "OpenAI ImageGen 合成，原创文字提示、无参考图；人工检查后缩放为 WebP。",
+          "recordedScope": "内部候选，生成条款及正式发行待项目负责人复核。",
+          "originalNamedInLedger": "exec-a22f81e0-6612-4911-845f-fcc55bec94fe.png",
+          "usage": "对应角色报告和访客明确勾选角色后的 PNG。"
+        }
+      ]
+    },
+    {
+      "file": "assets/p02-r03/brand-favicon.svg",
+      "sha256": "4865eb10745306495ffd24ea307ba894756aa0ea549d9ff24f92efae2ef76147",
+      "bytes": 499,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p02-r03/assets.json",
+          "provenance": "候选字标和纸页路径的原创手工几何，未引用第三方素材。",
+          "recordedScope": "候选，正式命名、商标近似核查和发行待确认。",
+          "originalNamedInLedger": null,
+          "usage": "候选浏览器 favicon；与候选导航和 PNG 共用符号轮廓。"
+        }
+      ]
+    },
+    {
+      "file": "assets/p03-r01/social-recovery.webp",
+      "sha256": "101fbba261a52c28a67eee642b809543438cc4ce3738282720236c4e4cd701da",
+      "bytes": 75322,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p03-r01/assets.json",
+          "provenance": "OpenAI ImageGen，从本轮独立编写的场景简报生成，无参考图。人工检视，缩放压缩为 WebP。",
+          "recordedScope": "内部候选允许审阅，发布之前负责人复核生成条款、归属和使用范围。",
+          "originalNamedInLedger": "exec-156e27ad-2760-4df6-a6c9-dee399a1dde7.png",
+          "usage": "环回候选目录、独立详情和公开邀请 PNG。"
+        }
+      ]
+    },
+    {
+      "file": "assets/p03-r01/team-contribution.webp",
+      "sha256": "edc7e2ea7a54237e9181cac52d4fe42d34b224d0e6c742a20e010a83d6b32435",
+      "bytes": 53186,
+      "ledgers": [
+        {
+          "evidence": "docs/evidence/p03-r01/assets.json",
+          "provenance": "OpenAI ImageGen，从本轮独立编写的场景简报生成，无参考图。人工检视，缩放压缩为 WebP。",
+          "recordedScope": "内部候选允许审阅，发布之前负责人复核生成条款、归属和使用范围。",
+          "originalNamedInLedger": "exec-3a934032-1a1b-42ca-9f1d-af789a83709e.png",
+          "usage": "环回候选目录、独立详情和公开邀请 PNG。"
+        }
+      ]
+    }
+  ],
+  "imageCount": 17,
+  "logoAsset": "assets/p02-r03/brand-favicon.svg",
+  "rightsNotice": "Repository provenance and candidate use records do not establish external release permission. Owners, origin and exact usage terms require approval before distribution.",
+  "fontPolicy": "候选沿用设备中文字体和系统字体，未新增远程字体。"
+}

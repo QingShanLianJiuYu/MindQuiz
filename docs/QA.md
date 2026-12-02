@@ -572,3 +572,9 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 ## RC01 独立精品构建
 
 工作从 `890faad` 继续。本地与远端 SHA 相同，工作区无未提交内容。`890faad` 的旧站 21 文件工作流 Bash 原样提取，上海时间 10:18 至 10:26 完整执行，30 游客、13 可靠性、1 管理均通过，外层退出 0。使用隔离的系统 Chromium 和声明的工具路径。GitHub 托管运行另行记录。 [源与命令](RC01.md) · [完整退出与序列](evidence/rc01/legacy-workflow/verified.json) · [原始日志](evidence/rc01/legacy-workflow/browser-step.stdout)
+
+`6ca3d1f` 从两份远端干净克隆分别锁定安装和构建。46 个实体文件逐字节一致，含 45 个校验文件、17 个可达模块和 7 个独立 HTML。构建与实际 HTTP 检查 11 项，外层退出 0。 [构建对照](evidence/rc01/build/reproducibility.json) · [原始测试](evidence/rc01/build/packaging-tests.tap) · [清单](evidence/rc01/build/artifact-manifest.json)
+
+精确同一制品通过 23 条 Chromium 检查，其中五项各有桌面和手机完整流程。记录实际 PNG 下载、修改答案、刷新、错误输入、历史和恢复。观测 1,196 个请求，均遵守请求合同，含一条明确测试的 404。旧守卫入口单独通过 64 条，两个进程均退出 0。 [原始范围与截图索引](evidence/rc01/browser/browser-evidence-summary.json) · [手机报告](evidence/rc01/browser/standalone/screens/spirit-animal-phone-report.png) · [样式加载中的首屏](evidence/rc01/browser/standalone/screens/release-critical-style-pending-320.png)
+
+独立隐私复验确认五项从源文件进入制品、主动保存范围、邀请地址及排除项。旧默认暂存 19 文件字节一致，合成账号和隔离 SQLite 继续通过。实际普通静态服务重启和版本切换通过 6 条，故障样本缺文件时校验按合同退出 1。 [隐私](evidence/rc01/privacy/privacy.jsonl) · [来源清册](evidence/rc01/privacy/content-provenance.json) · [模拟发布](evidence/rc01/mock-deploy/mock-deploy-summary.json) · [结构化评审](RC01.review.json)
