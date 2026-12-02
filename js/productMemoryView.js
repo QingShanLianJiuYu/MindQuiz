@@ -29,7 +29,7 @@ export function renderMemoryIntro(test, root, { stageBar }) {
     <section class="mq-memory-instructions" aria-labelledby="mq-memory-how">
       <h2 id="mq-memory-how">怎样练习</h2>
       <ol><li>从左到右观察一排数字，准备好后收起。</li><li>按看到的顺序填回数字，每次填一位。</li><li>填满后核对，再选择下一轮。</li></ol>
-      <p>每轮 3 到 5 位。相同数字可以连续输入。</p>
+      <p>每轮 3 到 5 位。数字可以重复。核对时把原来的数字和你的输入逐位对照。</p>
     </section>
     <p class="mq-memory-microcopy">${privacy}</p>
     <div class="mq-actions">${button('memory-begin', '开始练习', true)}</div>`);
@@ -144,6 +144,7 @@ export function renderMemoryReport(test, result, root, { stageBar }) {
         <div><dt>位置相同</dt><dd><strong data-memory-correct-positions>${result.correctPositions}</strong> / <span data-memory-total-positions>${result.totalPositions}</span> 位</dd></div>
       </dl>
       <p>整轮每一位都相同，才计为完整复原。位置数按同一位置上的数字核对。</p>
+      <div class="mq-actions"><button type="button" class="mq-button" data-memory-review-start>核对第 ${firstDifference + 1} 轮</button></div>
     </header>
     <section class="mq-memory-reviews" aria-labelledby="mq-memory-rounds-title">
       <h2 id="mq-memory-rounds-title">逐轮核对</h2>
@@ -158,6 +159,11 @@ export function renderMemoryReport(test, result, root, { stageBar }) {
     </section>
     <footer class="mq-memory-footer">
       <p>${privacy}</p>
-      <div class="mq-actions">${button('memory-restart', '重新开始')}${button('memory-exit', '退出并清除', true)}</div>
+      <div class="mq-actions">${button('memory-restart', '用同一组数字再练')}${button('memory-exit', '退出并清除', true)}</div>
     </footer>`);
+  const review = root.querySelectorAll('[data-memory-review]')[firstDifference];
+  root.querySelector('[data-memory-review-start]').addEventListener('click', () => {
+    review.open = true;
+    review.querySelector('summary').focus();
+  });
 }

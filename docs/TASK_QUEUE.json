@@ -2345,7 +2345,7 @@
         "MQD-074",
         "MQD-075"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "隔离静态服务器验证 CSP、安全头和缓存",
         "验证详情直达、未知路由、资源失败及恢复"
@@ -2356,15 +2356,16 @@
         "tests/ci/candidate-nginx-browser.mjs",
         ".github/workflows/quality.yml"
       ],
-      "tested_code": null,
+      "tested_code": "782a0ec240a00601922f4f5f103c3a7f7eeb22ea",
       "evidence": [
         "docs/evidence/rc03/nginx/default.jsonl",
-        "docs/evidence/rc03/nginx/configured.jsonl"
+        "docs/evidence/rc03/nginx/configured.jsonl",
+        "docs/evidence/rc03/nginx/processes.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "独立组合运行的本机 HTTP 和合成 TLS 均退出 0。继续固化 exact Git 构建、CI 与安全边界证据。"
+      "next": "精确源码的本机 HTTP 和合成 TLS 均退出 0。托管运行 46873690745 独立记录。"
     },
     {
       "id": "MQD-077",
@@ -2375,19 +2376,27 @@
       "depends_on": [
         "MQD-076"
       ],
-      "status": "READY",
+      "status": "RUNNING",
       "acceptance": [
         "完善任务说明、答题、评分、解析和重试",
         "验证手机、键盘、隐私和七项边界",
         "保留五项制品及回退"
       ],
-      "files": [],
+      "files": [
+        "css/product-logic.css",
+        "js/productLogicView.js",
+        "js/productMemoryView.js",
+        "tests/ci/product-logic-browser.mjs",
+        "tests/ci/product-memory-browser.mjs"
+      ],
       "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "evidence": [
+        "docs/evidence/rc04/practice/comparison.json"
+      ],
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "V2.8 从 bfd75ffe9ea3a7a33f6268c51607c1f4ba8b47a2 开工。"
+      "next": "开始逻辑和记忆练习的首屏用途、报告解析及七项独立制品。"
     },
     {
       "id": "MQD-078",

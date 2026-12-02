@@ -1,0 +1,35 @@
+{
+  "commit": "782a0ec240a00601922f4f5f103c3a7f7eeb22ea",
+  "steps": {
+    "install": {
+      "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "exit": 0,
+      "stdoutSha256": "6e2c53a83f88bb0d785fbe083a1c88f9f4b79cdc241e657f70956a099019cea7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build": {
+      "command": "node scripts/build-candidate.mjs ../default-artifact",
+      "exit": 0,
+      "stdoutSha256": "988ba0984028589d700a00b0754ffed97db6934d5c5d920069b4a2004ecc222a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "configured-build": {
+      "command": "node scripts/build-candidate.mjs ../configured-artifact",
+      "exit": 0,
+      "stdoutSha256": "e392d09f2d31296da6a5079f732a1a79671a713018a5d055b989a8f855c5e13f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "nginx-default": {
+      "command": "node tests/ci/candidate-nginx-browser.mjs ../default-artifact ..",
+      "exit": 0,
+      "stdoutSha256": "00d6067519f6a87882d33d37e214251be8367e52cef324285c00f676200a2891",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "nginx-configured": {
+      "command": "node tests/ci/candidate-nginx-browser.mjs ../configured-artifact .. https://mindquiz.example",
+      "exit": 0,
+      "stdoutSha256": "0e13a34c9db214414c7108125e0114bf42dabb779a6885bb340891881b4b61e6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

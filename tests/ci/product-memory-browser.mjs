@@ -179,6 +179,7 @@ async function journey(browser, site, testCase) {
     assert.match(await root(page).innerText(), /不限时/);
     await fit(page);
     await picture(page, label + '-intro');
+    const intro = await root(page).innerText();
     await operate(page, action(page, 'begin'), keyboard);
     let visibility = null;
 
@@ -249,6 +250,27 @@ async function journey(browser, site, testCase) {
     assert.equal(await readCount(report, 'total-positions'), 20);
     assert.equal(await readCount(report, 'total-rounds'), 5);
     assert.equal(await report.locator('[data-memory-review]').count(), 5);
+    const reviewIndex = Math.max(0, answers.findIndex((answer, index) => answer !== targets[index]));
+    const quickReview = root(page).getByRole('button', { name: `核对第 ${reviewIndex + 1} 轮`, exact: true });
+    assert.equal(await quickReview.count(), 1, 'report gives the reader a direct path to the suggested round review');
+    const bounds = await quickReview.boundingBox();
+    assert.ok(bounds?.height >= 44 && bounds.y >= 0 && bounds.y + bounds.height <= height,
+      'the suggested round review has a first-screen touch target');
+    const review = report.locator('[data-memory-review]').nth(reviewIndex);
+    const heading = review.locator(':scope > summary');
+    const reportUrl = page.url();
+    await operate(page, quickReview, keyboard);
+    assert.ok(await heading.evaluate(node => node === document.activeElement));
+    assert.equal(await review.getAttribute('open'), '');
+    await heading.press('Enter');
+    assert.equal(await review.getAttribute('open'), null);
+    await quickReview.click();
+    assert.equal(await review.getAttribute('open'), '');
+    assert.ok(await heading.evaluate(node => node === document.activeElement));
+    assert.equal(page.url(), reportUrl, 'report review leaves the visitor URL untouched');
+    assert.equal(await action(page, 'restart').innerText(), '用同一组数字再练');
+    await picture(page, label + '-suggested-review');
+    assert.match(intro, /把原来的数字和你的输入逐位对照/);
     assert.equal(await report.locator('input,textarea,[contenteditable],[data-action*="share"],[data-action*="save"]').count(), 0);
     const url = new URL(page.url());
     assert.equal(url.search + url.hash, '');

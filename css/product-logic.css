@@ -110,6 +110,8 @@
   gap: 14px 24px;
 }
 
+#modal-content[data-logic-research] .mq-logic-review-start { grid-column: 1 / -1; }
+
 #modal-content[data-logic-research] .mq-logic-raw {
   display: flex;
   flex-wrap: wrap;

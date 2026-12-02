@@ -140,7 +140,7 @@ async function number(locator, expected) {
   assert.equal(Number((await locator.innerText()).match(/\d+/)?.[0]), expected);
 }
 
-async function readReport(page, chosen, name) {
+async function readReport(page, chosen, name, keyboard) {
   const result = questions.map((item, index) => item.correct === chosen[index]);
   const count = result.filter(Boolean).length;
   const accuracy = Math.round(100 * count / questions.length);
@@ -161,6 +161,26 @@ async function readReport(page, chosen, name) {
   const reviews = modal(page).locator('[data-logic-question]');
   assert.deepEqual(await reviews.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-logic-question'))),
     questions.map(item => item.id));
+  const firstReview = Math.max(0, result.indexOf(false));
+  const quickReview = modal(page).getByRole('button', { name: `查看第 ${firstReview + 1} 题解析`, exact: true });
+  assert.equal(await quickReview.count(), 1, 'report gives the reader a direct path to the suggested exercise review');
+  const bounds = await quickReview.boundingBox();
+  assert.ok(bounds?.height >= 44 && bounds.y >= 0 && bounds.y + bounds.height <= page.viewportSize().height,
+    'the suggested review has a first-screen touch target');
+  const review = reviews.nth(firstReview);
+  const heading = review.locator(':scope > summary');
+  const reportUrl = page.url();
+  await operate(page, quickReview, keyboard);
+  assert.ok(await heading.evaluate(node => node === document.activeElement));
+  assert.equal(await review.getAttribute('open'), '');
+  await heading.press('Enter');
+  assert.equal(await review.getAttribute('open'), null);
+  await quickReview.click();
+  assert.equal(await review.getAttribute('open'), '');
+  assert.ok(await heading.evaluate(node => node === document.activeElement));
+  assert.equal(page.url(), reportUrl, 'report review leaves the visitor URL untouched');
+  assert.equal(await action(page, 'restart-test').innerText(), '用同一套题再练');
+  await capture(page, `${name}-suggested-review`);
   for (const [index, question] of questions.entries()) {
     const row = modal(page).locator(`[data-logic-question="${question.id}"]`);
     const summary = row.locator(':scope > summary');
@@ -237,6 +257,7 @@ async function journey(browser, site, testCase) {
     await action(page, 'start-test').waitFor();
     assert.match(await modal(page).innerText(), /不计时|不限时/);
     await assertUseBoundary(page, '.mq-logic-intro');
+    const intro = await modal(page).innerText();
     await inspectPrivacy(page);
     await checkWidth(page);
     await capture(page, `${name}-intro`);
@@ -276,7 +297,8 @@ async function journey(browser, site, testCase) {
     await reportScore(page).waitFor();
     await checkWidth(page);
     await capture(page, `${name}-report`);
-    const result = await readReport(page, answers, name);
+    const result = await readReport(page, answers, name, keyboard);
+    assert.match(intro, /把你的选择和解法对照着看/);
     await inspectPrivacy(page);
     if (name === 'tablet') {
       await page.goBack();

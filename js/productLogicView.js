@@ -64,7 +64,7 @@ export function renderLogicIntro(test, container, { stageBar }) {
       </section>
       <section aria-labelledby="mq-logic-boundary-title">
         <h3 id="mq-logic-boundary-title">这次会看到什么</h3>
-        <p>做完可查看本套题的答对题数、正确率和逐题解法。</p>
+        <p>做完会看到这组题的答对题数。挑一道题，把你的选择和解法对照着看。</p>
         <h3>答卷怎样处理</h3>
         <p>${privacy}</p>
       </section>
@@ -101,6 +101,7 @@ export function renderLogicReport(test, result, container, { stageBar }) {
   const categories = new Map(test.categories.map(category => [category.id, category]));
   const questions = new Map(test.questions.map(question => [question.id, question]));
   const firstMiss = result.questions.findIndex(outcome => !outcome.isCorrect);
+  const firstReview = Math.max(0, firstMiss);
   container.innerHTML = `${stageBar('close-modal', '退出并清除')}
   <div class="mq-shell mq-stage mq-logic-stage">
     <header class="mq-logic-result-head">
@@ -110,6 +111,7 @@ export function renderLogicReport(test, result, container, { stageBar }) {
       <p>${text(test.limitations)}</p></div>
       <dl class="mq-logic-raw"><div><dt>答对题数</dt><dd><strong data-logic-correct-count>${result.correctCount}</strong> / <span data-logic-total>${result.total}</span> 题</dd></div>
       <div><dt>本套正确率</dt><dd><strong data-logic-accuracy>${result.accuracyPercent}%</strong></dd></div></dl>
+      <div class="mq-logic-review-start"><button type="button" class="mq-button" data-logic-review-start>查看第 ${firstReview + 1} 题解析</button></div>
     </header>
     <section class="mq-logic-categories" aria-labelledby="mq-logic-categories-title">
       <h3 id="mq-logic-categories-title">各题型答对情况</h3>
@@ -120,7 +122,7 @@ export function renderLogicReport(test, result, container, { stageBar }) {
       <p>${firstMiss < 0 ? '可以先想一遍推导，再对照解法。' : '可以先看这次未答对的题，核对推导经过。'}</p>
       <div class="mq-logic-review-list">${result.questions.map((outcome, index) => {
         const question = questions.get(outcome.questionId);
-        return reviewQuestion(question, outcome, categories.get(question.category), index, index === Math.max(0, firstMiss));
+        return reviewQuestion(question, outcome, categories.get(question.category), index, index === firstReview);
       }).join('')}</div>
     </section>
     <section class="mq-logic-practice" aria-labelledby="mq-logic-practice-title">
@@ -134,7 +136,12 @@ export function renderLogicReport(test, result, container, { stageBar }) {
         <div><dt>计分</dt><dd>${text(result.version.scoring)}</dd></div>
         <div><dt>报告</dt><dd>${text(result.version.report)}</dd></div>
       </dl></details>
-      <div class="mq-actions"><button type="button" class="mq-button" data-action="restart-test">重新开始</button><button type="button" class="mq-button mq-primary" data-action="close-modal">退出并清除</button></div>
+      <div class="mq-actions"><button type="button" class="mq-button" data-action="restart-test">用同一套题再练</button><button type="button" class="mq-button mq-primary" data-action="close-modal">退出并清除</button></div>
     </footer>
   </div>`;
+  const review = container.querySelectorAll('[data-logic-question]')[firstReview];
+  container.querySelector('[data-logic-review-start]').addEventListener('click', () => {
+    review.open = true;
+    review.querySelector('summary').focus();
+  });
 }

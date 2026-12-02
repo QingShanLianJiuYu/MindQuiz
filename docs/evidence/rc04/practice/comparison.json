@@ -1,0 +1,245 @@
+{
+  "source": "bfd75ffe9ea3a7a33f6268c51607c1f4ba8b47a2",
+  "guards": {
+    "logic": {
+      "sameScoreAndPrivacy": [
+        {
+          "viewport": [
+            1440,
+            900
+          ],
+          "input": "keyboard",
+          "questions": 16,
+          "count": 16,
+          "accuracy": 100,
+          "categories": {
+            "pattern": [
+              4,
+              4
+            ],
+            "sequence": [
+              4,
+              4
+            ],
+            "spatial": [
+              4,
+              4
+            ],
+            "condition": [
+              4,
+              4
+            ]
+          },
+          "figures": 7,
+          "storageWrites": 0,
+          "apiRequests": 0
+        },
+        {
+          "viewport": [
+            768,
+            1024
+          ],
+          "input": "touch",
+          "questions": 16,
+          "count": 0,
+          "accuracy": 0,
+          "categories": {
+            "pattern": [
+              0,
+              4
+            ],
+            "sequence": [
+              0,
+              4
+            ],
+            "spatial": [
+              0,
+              4
+            ],
+            "condition": [
+              0,
+              4
+            ]
+          },
+          "figures": 7,
+          "storageWrites": 0,
+          "apiRequests": 0
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "input": "touch",
+          "questions": 16,
+          "count": 8,
+          "accuracy": 50,
+          "categories": {
+            "pattern": [
+              2,
+              4
+            ],
+            "sequence": [
+              2,
+              4
+            ],
+            "spatial": [
+              2,
+              4
+            ],
+            "condition": [
+              2,
+              4
+            ]
+          },
+          "figures": 7,
+          "storageWrites": 0,
+          "apiRequests": 0
+        },
+        {
+          "viewport": [
+            320,
+            780
+          ],
+          "input": "touch",
+          "questions": 16,
+          "count": 3,
+          "accuracy": 19,
+          "categories": {
+            "pattern": [
+              3,
+              4
+            ],
+            "sequence": [
+              0,
+              4
+            ],
+            "spatial": [
+              0,
+              4
+            ],
+            "condition": [
+              0,
+              4
+            ]
+          },
+          "figures": 7,
+          "storageWrites": 0,
+          "apiRequests": 0
+        },
+        {
+          "viewport": [
+            320,
+            600
+          ],
+          "input": "touch",
+          "questions": 16,
+          "count": 6,
+          "accuracy": 38,
+          "categories": {
+            "pattern": [
+              2,
+              4
+            ],
+            "sequence": [
+              1,
+              4
+            ],
+            "spatial": [
+              1,
+              4
+            ],
+            "condition": [
+              2,
+              4
+            ]
+          },
+          "figures": 7,
+          "storageWrites": 0,
+          "apiRequests": 0
+        }
+      ],
+      "baselineBrowserExit": 0,
+      "negativeBrowserExit": 1,
+      "newBrowserExit": 0
+    },
+    "memory": {
+      "sameScoreAndPrivacy": [
+        {
+          "viewport": [
+            1440,
+            900
+          ],
+          "input": "keyboard",
+          "rounds": 5,
+          "correctPositions": 20,
+          "exactRounds": 5,
+          "storageWrites": 0,
+          "apiRequests": 0
+        },
+        {
+          "viewport": [
+            768,
+            1024
+          ],
+          "input": "touch",
+          "rounds": 5,
+          "correctPositions": 0,
+          "exactRounds": 0,
+          "storageWrites": 0,
+          "apiRequests": 0
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "input": "touch",
+          "rounds": 5,
+          "correctPositions": 13,
+          "exactRounds": 2,
+          "storageWrites": 0,
+          "apiRequests": 0
+        },
+        {
+          "viewport": [
+            320,
+            780
+          ],
+          "input": "touch",
+          "rounds": 5,
+          "correctPositions": 13,
+          "exactRounds": 2,
+          "storageWrites": 0,
+          "apiRequests": 0
+        },
+        {
+          "viewport": [
+            320,
+            600
+          ],
+          "input": "touch",
+          "rounds": 5,
+          "correctPositions": 20,
+          "exactRounds": 5,
+          "storageWrites": 0,
+          "apiRequests": 0
+        }
+      ],
+      "baselineBrowserExit": 0,
+      "negativeBrowserExit": 1,
+      "newBrowserExit": 0
+    }
+  },
+  "unchanged": {
+    "js/productLogic.js": "09f579371c38159a5ffa49a12c66b1c5d22586139cd12ae660cdf0787ff82547",
+    "js/productCorrectness.js": "f016078d181b206dc87a5933daa7ddac527d78b654ca9bd7ba31049fa3a34bd7",
+    "js/productMemory.js": "5fe1dcf42f667046c12917763af0fe9a053918f65665e0b5fa2549aa4f8d8337",
+    "js/productMemoryContent.js": "4a4c87857069a753312b9f478d6770163b68c971ea486207450fd5ecca8778af",
+    "js/productMemoryController.js": "6b10ab111fcea049972921e5cb37514bbd63f9d1ae62b0c24cc23375c273706f",
+    "js/main.js": "9c65f4d2539f5a3e7942c4e678572a967612a0579126e3d4b4e9dd90ff2a29f5",
+    "js/productContent.js": "632a63cd586ab689f9dc33402b99ee5a65b77e6f1751e54d007b974ae5d37506",
+    "js/productView.js": "f51802873594240cd049abfff4e91f706cbfab2fe1f8ea6f0e4450085a77ed5b",
+    "js/productStorage.js": "05bb4da0217bdc9ec43fa7922e0bcae16620f22ba7083f04f6758743ad034963"
+  }
+}
