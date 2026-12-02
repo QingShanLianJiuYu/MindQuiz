@@ -7,7 +7,7 @@
 - `6ca3d1f` 从两份远端干净克隆生成 46 个逐字节一致的文件，独立制品、隐私和模拟回滚通过。原托管组合任务的旧站步骤成功，组合任务在后续账号回归达到时限。`3d63be9` 按实际耗时分组，`457c075` 与 `adfe548` 的分拆后托管各六项通过。 [构建与启动](RC01.md) · [托管计时](evidence/rc01/remote-ci/46795549979-legacy-timing.json)
 - 精确 `890faad` 的旧站 21 文件 CI 浏览器步骤已重新在本地实际运行，整个 Bash 退出 0，包含 30 条游客、13 条可靠性和一条管理端检查。 [新退出记录](evidence/rc01/legacy-workflow/verified.json)
 
-- 最新本机功能验收为 `0b520de`。两份干净构建逐字节一致，独立 Chromium 检查 26 条、真实 WebKit 503 与触摸重试、隐私和静态演练通过。最新托管运行 46800086384 已触发。 [RC02 评审](RC02.review.json) · [精确本机证据](evidence/rc02/delivery-0b520de/processes.json)
+- 最新本机及托管完整功能验收为 `0b520de`。两份干净构建逐字节一致，独立 Chromium 检查 26 条、真实 WebKit 503 与触摸重试、隐私和静态演练通过。同一提交的托管运行 46800086384 六项全过。 [RC02 评审](RC02.review.json) · [精确本机证据](evidence/rc02/delivery-0b520de/processes.json) · [托管六项](evidence/rc01/remote-ci/46800086384-completed.json)
 
 ## 当前检查点
 
@@ -42,7 +42,7 @@
 
 MQ-001 至 MQ-005 均开放。技术工作集中在准确候选版本回归、隔离保护、内容和报告口径；正式部署及资产处置、内容权利及测评、支付与权益、数据处理政策各按批准范围签收。PR 创建沿用既有拦截，当前云环境只配置 SSH 门户。 [问题台账](ISSUES.md) · [候选门槛](ROADMAP.md)
 
-V2.4 开工队列 59 项，51 项已验证。当前 73 项，65 项已验证，五项待签收，两项受外部条件阻塞，一项真实使用观察暂缓。当前功能提交的托管补验与已通过的前一分拆组分别记录。继续推进所需的发布范围、实体设备与辅助技术、真实参与者条件及原生独立入口设计已在相应证据说明。结构化评审保留在仓库。 [任务与依赖](TASK_QUEUE.json) · [入口设计边界](evidence/mq-v2/candidate-report/native-entry/README.md)
+V2.4 开工队列 59 项，51 项已验证。当前 73 项，65 项已验证，五项待签收，两项受外部条件阻塞，一项真实使用观察暂缓。当前功能提交和此前两轮分拆运行分别留存。继续推进所需的发布范围、实体设备与辅助技术、真实参与者条件及原生独立入口设计已在相应证据说明。结构化评审保留在仓库。 [任务与依赖](TASK_QUEUE.json) · [入口设计边界](evidence/mq-v2/candidate-report/native-entry/README.md)
 
 已核实旧 30 项的选项位置和重复权重。默认老站暂存仍交付完整旧库。P03-R07 决策清单的两种呈现已使用完全相同的四项内容做浏览器对照，P03-R09 原创写作仍待观察真实使用价值。 [存量复核](evidence/p03-r07/position-audit/README.md) · [决策同文对照](evidence/p03-r07/checklist/equivalent-control/README.md) · [写作原型](evidence/p03-r09/discovery/README.md) · [队列](TASK_QUEUE.json) · [恢复](HANDOFF.md)
 

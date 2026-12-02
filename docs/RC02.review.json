@@ -173,7 +173,8 @@
         "docs/evidence/rc02/webkit-retry/baseline.stderr",
         "docs/evidence/rc02/webkit-retry/exact-webkit.jsonl",
         "docs/evidence/rc02/webkit-retry/independent-receipt.json",
-        "docs/evidence/rc02/delivery-0b520de/processes.json"
+        "docs/evidence/rc02/delivery-0b520de/processes.json",
+        "docs/evidence/rc01/remote-ci/46800086384-completed.json"
       ],
       "decision": "两个样式在首页以惰性模板声明，由启动模块用非阻塞样式链接加载。原生刷新链接仍能在模块尚未执行时使用。"
     }
@@ -209,12 +210,15 @@
       "docs/evidence/rc02/independent-457c/webkit.json"
     ],
     "hosted_actions_run": 46800086384,
-    "hosted_actions_status": "in_progress",
+    "hosted_actions_status": "success",
     "webkit_real_http_cases": 1,
     "independent_webkit_fault_cases": 4,
     "preceding_full_hosted_runs": [
       46797887166,
       46798506918
-    ]
+    ],
+    "hosted_actions_jobs": 6,
+    "hosted_watch_exit": 0,
+    "hosted_actions_evidence": "docs/evidence/rc01/remote-ci/46800086384-completed.json"
   }
 }

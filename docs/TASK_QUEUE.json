@@ -1925,19 +1925,20 @@
         ".github/workflows/quality.yml",
         "tests/ci/product-release-browser.mjs"
       ],
-      "tested_code": "adfe54887211ddc7e355e547ed643ad6234cec44",
+      "tested_code": "0b520de109478db22a74b3a06831c1fa829c048f",
       "evidence": [
         "docs/evidence/rc01/legacy-workflow/verified.json",
         "docs/evidence/rc01/remote-ci/46795549979-observed.json",
         "docs/evidence/rc01/remote-ci/46795549979-completed.json",
         "docs/evidence/rc01/remote-ci/46795549979-legacy-timing.json",
         "docs/evidence/rc01/remote-ci/46797887166-completed.json",
-        "docs/evidence/rc01/remote-ci/46798506918-completed.json"
+        "docs/evidence/rc01/remote-ci/46798506918-completed.json",
+        "docs/evidence/rc01/remote-ci/46800086384-completed.json"
       ],
       "attempts": 4,
       "blocker": null,
       "unblock_when": null,
-      "next": "原组合浏览器达到时限；按实测时长拆分后，457c075 和 adfe548 各六项托管通过。另验最新 WebKit 回归。"
+      "next": "原组合超时及三轮分拆通过均已归档。最终 0b520de 的六项托管作业全过，监控退出 0。"
     },
     {
       "id": "MQD-064",
@@ -2258,12 +2259,13 @@
         "docs/evidence/rc02/webkit-retry/baseline.stderr",
         "docs/evidence/rc02/webkit-retry/exact-webkit.jsonl",
         "docs/evidence/rc02/webkit-retry/independent-receipt.json",
-        "docs/evidence/rc02/delivery-0b520de/processes.json"
+        "docs/evidence/rc02/delivery-0b520de/processes.json",
+        "docs/evidence/rc01/remote-ci/46800086384-completed.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "本机精确制品真实 HTTP 503→200 已通过。持续记录同一 SHA 的托管运行 46800086384。"
+      "next": "本机与同 SHA 托管的真实 WebKit 503→200 均通过，保留原复现与普通静态演练。"
     }
   ]
 }

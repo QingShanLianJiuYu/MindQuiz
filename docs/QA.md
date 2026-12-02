@@ -600,3 +600,5 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 分拆后的 `457c075`、`adfe548` 托管作业各六项成功，两个旧组合的真实取消状态另存。 `0b520de` 之后单独增加真实 WebKit HTTP 恢复用例。 [首轮分拆](evidence/rc01/remote-ci/46797887166-completed.json) · [后续分拆](evidence/rc01/remote-ci/46798506918-completed.json)
 
 `adfe548` 在 Linux WebKit 26 上原生刷新、程序刷新及浏览器刷新都发出第二份文档请求但沿用失败的预加载。`0b520de` 实际扣留样式，首屏仍可读，同一触控刷新使服务器记录样式 `503→200` 和目录五项。精确本机新回归退出 0，基线退出 1。独立四组实际故障还包括品牌样式、入口模块和启动模块，从直达页恢复仍带原始合成查询。最新功能源码的干净构建逐字节一致，独立 Chromium 26 条、保护合同 21 条及静态演练 6 条均退出 0。 [WebKit 前后](evidence/rc02/webkit-retry/independent-receipt.json) · [原始回归](evidence/rc02/webkit-retry/exact-webkit.jsonl) · [精确受测](evidence/rc02/delivery-0b520de/processes.json)
+
+`0b520de` 的 GitHub Actions 六项均成功，真实 WebKit 恢复新增步骤通过。`gh run watch 46800086384 --exit-status` 退出 0。最终制品的实际移动下载样本 348,691 字节，原文件经 PNG 解码匹配同一合成答卷的 960×614 下载记录。 [托管六项](evidence/rc01/remote-ci/46800086384-completed.json) · [真实下载](evidence/rc02/delivery-0b520de/share-downloaded-mobile.png) · [本机和托管的命令退出](evidence/rc02/delivery-0b520de/processes.json)

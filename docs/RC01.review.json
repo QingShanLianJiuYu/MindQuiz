@@ -86,7 +86,8 @@
         "docs/evidence/rc01/remote-ci/46795549979-completed.json",
         "docs/evidence/rc01/remote-ci/46795549979-legacy-timing.json",
         "docs/evidence/rc01/remote-ci/46797887166-completed.json",
-        "docs/evidence/rc01/remote-ci/46798506918-completed.json"
+        "docs/evidence/rc01/remote-ci/46798506918-completed.json",
+        "docs/evidence/rc01/remote-ci/46800086384-completed.json"
       ],
       "observed_workflow_conclusion": "cancelled",
       "legacy_hosted_step": "success",
@@ -94,10 +95,12 @@
       "split_commit": "3d63be92c19accde4241f903a1ff3dea91689447",
       "successful_runs": [
         46797887166,
-        46798506918
+        46798506918,
+        46800086384
       ],
-      "split_verified_at": "adfe54887211ddc7e355e547ed643ad6234cec44",
-      "confirmed_successful_jobs": 6
+      "split_verified_at": "0b520de109478db22a74b3a06831c1fa829c048f",
+      "confirmed_successful_jobs": 6,
+      "remote_watch_exit": 0
     },
     {
       "id": "MQD-064",

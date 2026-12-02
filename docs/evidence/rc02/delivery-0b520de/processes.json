@@ -156,6 +156,52 @@
       "finish_utc": "2026-12-02T03:06:27Z",
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "remote-watch": {
+      "command": "gh run watch 46800086384 --repo QingShanLianJiuYu/MindQuiz --interval 25 --exit-status",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:06:57Z",
+      "finish_utc": "2026-12-02T03:15:53Z",
+      "stdout_sha256": "af3f713125ed0d2174555990f64a7c26ed0d632f083b22edcafdf4b94b4a0fff",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "remote-final": {
+      "command": "gh run view 46800086384 --repo QingShanLianJiuYu/MindQuiz --json status\\,conclusion\\,headSha\\,event\\,createdAt\\,updatedAt\\,jobs\\,url",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:15:58Z",
+      "finish_utc": "2026-12-02T03:15:59Z",
+      "stdout_sha256": "3c5931499cc60254abe92716ac8b3f45415cb49059b2864be65be90a4d2c279f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
+  },
+  "sample_download": {
+    "file": "share-downloaded-mobile.png",
+    "test_id": "spirit-animal",
+    "viewport": [
+      390,
+      844
+    ],
+    "fixture": "synthetic",
+    "sha256": "244af495e9a872f73403b0326a8b82ff5561eb773214b0780cfe8410e7061de8",
+    "png": {
+      "width": 960,
+      "height": 614,
+      "bytes": 348691,
+      "variant": "tie",
+      "artwork": [
+        "/assets/p02-r02/owl.webp",
+        "/assets/p02-r03/dolphin.webp",
+        "/assets/p02-r02/lion.webp"
+      ],
+      "invitationHash": "85f87566953f7d727cd591ce7c72cb527b9a8d93434d0d0da2b4452dec8872f1"
+    }
+  },
+  "remote_workflow": {
+    "id": 46800086384,
+    "conclusion": "success",
+    "job_count": 6,
+    "tested_commit": "0b520de109478db22a74b3a06831c1fa829c048f",
+    "run_record": "docs/evidence/rc01/remote-ci/46800086384-completed.json",
+    "webkit_recovery_step": "success"
   }
 }
