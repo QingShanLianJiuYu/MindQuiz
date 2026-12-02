@@ -11,8 +11,8 @@
     "candidate_branch": "codex/mindquiz-development",
     "baseline": "6ca3d1fe150cd4d0ce93694ebc40c32c57612a6e",
     "independent_build_reviewed": true,
-    "tested_delivery": "adfe54887211ddc7e355e547ed643ad6234cec44",
-    "manifest_sha256": "1981472dd447b067ff28e62a7bec2c16e76c5f528675f68b9b72282458f9fa07"
+    "tested_delivery": "0b520de109478db22a74b3a06831c1fa829c048f",
+    "manifest_sha256": "1d8c338fe9ac700eea8075c4e46c1fbbf18a829127efdc730406d7e64bb5d0d9"
   },
   "findings": [
     {
@@ -156,6 +156,26 @@
         "docs/evidence/rc02/delivery-adfe548/processes.json"
       ],
       "decision": "原样显示已登记的研究使用边界，独立制品继续排除整个研究入口。"
+    },
+    {
+      "id": "MQ-054",
+      "task": "MQD-073",
+      "priority": "P1",
+      "status": "verified",
+      "tested_commit": "0b520de109478db22a74b3a06831c1fa829c048f",
+      "files": [
+        "scripts/candidate-build/boot.js",
+        "scripts/candidate-build/shell.html",
+        "tests/ci/candidate-recovery-http-browser.mjs",
+        ".github/workflows/quality.yml"
+      ],
+      "evidence": [
+        "docs/evidence/rc02/webkit-retry/baseline.stderr",
+        "docs/evidence/rc02/webkit-retry/exact-webkit.jsonl",
+        "docs/evidence/rc02/webkit-retry/independent-receipt.json",
+        "docs/evidence/rc02/delivery-0b520de/processes.json"
+      ],
+      "decision": "两个样式在首页以惰性模板声明，由启动模块用非阻塞样式链接加载。原生刷新链接仍能在模块尚未执行时使用。"
     }
   ],
   "remaining_validation": [
@@ -174,7 +194,7 @@
     "physical_files": 46,
     "browser_checks": 26,
     "desktop_mobile_complete_paths": 10,
-    "observed_requests": 1489,
+    "observed_requests": 1497,
     "quiz_and_content_tests": 154,
     "packaging_http_legacy_staging_checks": 21,
     "privacy_checks": 3,
@@ -183,11 +203,18 @@
     "research_logic_correctness_tests": 12,
     "all_listed_local_processes_exited": 0,
     "evidence": [
-      "docs/evidence/rc02/delivery-adfe548/processes.json",
+      "docs/evidence/rc02/delivery-0b520de/processes.json",
+      "docs/evidence/rc02/webkit-retry/exact-webkit.jsonl",
       "docs/evidence/rc02/independent-457c/chromium.json",
       "docs/evidence/rc02/independent-457c/webkit.json"
     ],
-    "hosted_actions_run": 46798506918,
-    "hosted_actions_status": "in_progress"
+    "hosted_actions_run": 46800086384,
+    "hosted_actions_status": "in_progress",
+    "webkit_real_http_cases": 1,
+    "independent_webkit_fault_cases": 4,
+    "preceding_full_hosted_runs": [
+      46797887166,
+      46798506918
+    ]
   }
 }

@@ -199,3 +199,4 @@ RC01 在独立 HTTP、实际请求、主动保存、合成账号及静态服务�
 | MQ-051 | P1，候选通过 | 目录打开详情再显式返回曾出现重复目录。`457c075` 复用原条目，跨引擎复验返回、前进、片段、滚动和草稿。 [前后记录](evidence/rc02/browser-history/receipt.json) |
 | MQ-052 | P2，候选通过 | 320px 等待关键样式时「心测」被拆开。`b4236e6` 真实扣留样式后完整显示且重试仍可用。 [原失败及实际修订](evidence/rc02/boot-wordmark/processes.json) |
 | MQ-053 | P1，研究候选通过 | 逻辑挑战题库已有用途说明，介绍和报告漏用。`adfe548` 两处展示同一既有文案，保留题目、评分与用途审批。 [前后取证](evidence/rc02/logic-use-boundary/actual-trace.jsonl) |
+| MQ-054 | P1，候选通过 | WebKit 中失败的关键样式预加载可跨重新请求的文档保留。`0b520de` 用惰性模板和非阻塞加载恢复实际 CSS 503→200，保留无模块时可触达的静态刷新入口。 [相同真实 HTTP 用例](evidence/rc02/webkit-retry/exact-webkit.jsonl) |

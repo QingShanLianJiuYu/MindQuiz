@@ -76,7 +76,7 @@
     },
     {
       "id": "MQD-063",
-      "status": "hosted_browser_job_timeout_rerun_pending",
+      "status": "verified_after_job_split",
       "legacy_local_exit": 0,
       "run_id": 46795549979,
       "observed_new_job": "success",
@@ -84,12 +84,20 @@
         "docs/evidence/rc01/legacy-workflow/verified.json",
         "docs/evidence/rc01/remote-ci/46795549979-observed.json",
         "docs/evidence/rc01/remote-ci/46795549979-completed.json",
-        "docs/evidence/rc01/remote-ci/46795549979-legacy-timing.json"
+        "docs/evidence/rc01/remote-ci/46795549979-legacy-timing.json",
+        "docs/evidence/rc01/remote-ci/46797887166-completed.json",
+        "docs/evidence/rc01/remote-ci/46798506918-completed.json"
       ],
       "observed_workflow_conclusion": "cancelled",
       "legacy_hosted_step": "success",
       "isolated_account_hosted_before_split": "cancelled",
-      "split_commit": "3d63be92c19accde4241f903a1ff3dea91689447"
+      "split_commit": "3d63be92c19accde4241f903a1ff3dea91689447",
+      "successful_runs": [
+        46797887166,
+        46798506918
+      ],
+      "split_verified_at": "adfe54887211ddc7e355e547ed643ad6234cec44",
+      "confirmed_successful_jobs": 6
     },
     {
       "id": "MQD-064",
@@ -155,7 +163,7 @@
     "MQ-005"
   ],
   "next_actions": [
-    "在独立旧站与守卫账号分组复验托管工作流。",
+    "保留旧组合取消和新分组完整通过的独立证据。",
     "修复并回归 MQ-046，继续从独立制品验证真实任务。",
     "正式权利、安全、商业及隐私签收、真实设备与使用观察各自保持原门槛。"
   ],

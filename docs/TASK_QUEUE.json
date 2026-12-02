@@ -1915,7 +1915,7 @@
         "MQD-059",
         "MQD-061"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "21 文件旧站三套命令的完整退出证据",
         "拆分独立构建、隔离和真实浏览器质量门",
@@ -1925,17 +1925,19 @@
         ".github/workflows/quality.yml",
         "tests/ci/product-release-browser.mjs"
       ],
-      "tested_code": "6ca3d1fe150cd4d0ce93694ebc40c32c57612a6e",
+      "tested_code": "adfe54887211ddc7e355e547ed643ad6234cec44",
       "evidence": [
         "docs/evidence/rc01/legacy-workflow/verified.json",
         "docs/evidence/rc01/remote-ci/46795549979-observed.json",
         "docs/evidence/rc01/remote-ci/46795549979-completed.json",
-        "docs/evidence/rc01/remote-ci/46795549979-legacy-timing.json"
+        "docs/evidence/rc01/remote-ci/46795549979-legacy-timing.json",
+        "docs/evidence/rc01/remote-ci/46797887166-completed.json",
+        "docs/evidence/rc01/remote-ci/46798506918-completed.json"
       ],
-      "attempts": 2,
+      "attempts": 4,
       "blocker": null,
       "unblock_when": null,
-      "next": "已按托管时长拆分。457c075 与 adfe548 已触发远端实跑，按最终工作流状态登记。"
+      "next": "原组合浏览器达到时限；按实测时长拆分后，457c075 和 adfe548 各六项托管通过。另验最新 WebKit 回归。"
     },
     {
       "id": "MQD-064",
@@ -2225,6 +2227,43 @@
       "blocker": null,
       "unblock_when": null,
       "next": "准确显示已存在的用途说明。七条研究浏览器与十二条正确性通过，独立制品 SHA 与无研究改动版一致。"
+    },
+    {
+      "id": "MQD-073",
+      "stage": "RC02",
+      "title": "恢复 WebKit 的真实启动样式重试",
+      "user_value": "网络恢复后仍能从现有刷新入口打开产品",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-061",
+        "MQD-062",
+        "MQD-063",
+        "MQD-071"
+      ],
+      "status": "VERIFIED",
+      "acceptance": [
+        "旧制品在真实 503 后复现第二份文档无法加载样式",
+        "相同静态链接使用真实触控重试后取到 200，呈现五项",
+        "保留首屏淡入、有限公开文件、HTTP 首次恢复及 Chromium 完整流程",
+        "WebKit 用例进入托管独立制品作业"
+      ],
+      "files": [
+        "scripts/candidate-build/boot.js",
+        "scripts/candidate-build/shell.html",
+        "tests/ci/candidate-recovery-http-browser.mjs",
+        ".github/workflows/quality.yml"
+      ],
+      "tested_code": "0b520de109478db22a74b3a06831c1fa829c048f",
+      "evidence": [
+        "docs/evidence/rc02/webkit-retry/baseline.stderr",
+        "docs/evidence/rc02/webkit-retry/exact-webkit.jsonl",
+        "docs/evidence/rc02/webkit-retry/independent-receipt.json",
+        "docs/evidence/rc02/delivery-0b520de/processes.json"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "本机精确制品真实 HTTP 503→200 已通过。持续记录同一 SHA 的托管运行 46800086384。"
     }
   ]
 }

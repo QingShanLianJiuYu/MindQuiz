@@ -1,0 +1,130 @@
+{
+  "baseline": {
+    "revision": "adfe54887211ddc7e355e547ed643ad6234cec44",
+    "outcome": "real 503 retry failed after second document",
+    "transport": [
+      [
+        "/candidate/",
+        200
+      ],
+      [
+        "/css/candidate-shell.css",
+        200
+      ],
+      [
+        "/css/product-brand.css",
+        200
+      ],
+      [
+        "/js/candidate-boot.js",
+        200
+      ],
+      [
+        "/css/product-candidate.css",
+        503
+      ],
+      [
+        "/candidate/",
+        200
+      ],
+      [
+        "/css/candidate-shell.css",
+        200
+      ],
+      [
+        "/js/candidate-boot.js",
+        200
+      ]
+    ]
+  },
+  "correctedCommit": {
+    "revision": "0b520de109478db22a74b3a06831c1fa829c048f",
+    "manifestSha256": "1d8c338fe9ac700eea8075c4e46c1fbbf18a829127efdc730406d7e64bb5d0d9",
+    "webkit": {
+      "check": "WebKit real 503 and touch recovery",
+      "browser": "26.0",
+      "viewport": [
+        320,
+        600
+      ],
+      "geometry": {
+        "width": 240,
+        "scrollWidth": 240,
+        "height": 42,
+        "lineHeight": 42
+      },
+      "responses": [
+        [
+          "/candidate/",
+          200
+        ],
+        [
+          "/css/product-candidate.css",
+          503
+        ],
+        [
+          "/candidate/",
+          200
+        ],
+        [
+          "/css/product-candidate.css",
+          200
+        ],
+        [
+          "/css/product-candidate.css",
+          200
+        ]
+      ],
+      "staticRequests": 34,
+      "distinctPaths": [
+        "/assets/p02-r02/conversation.webp",
+        "/assets/p02-r02/everyday.webp",
+        "/assets/p02-r02/woodland.webp",
+        "/assets/p03-r01/social-recovery.webp",
+        "/assets/p03-r01/team-contribution.webp",
+        "/candidate/",
+        "/css/candidate-shell.css",
+        "/css/product-brand.css",
+        "/css/product-candidate.css",
+        "/js/candidate-boot.js",
+        "/js/candidate-entry.js",
+        "/js/productArt.js",
+        "/js/productBrand.js",
+        "/js/productContent.js",
+        "/js/productHistory.js",
+        "/js/productReportPresentation.js",
+        "/js/productRoutes.js",
+        "/js/productShare.js",
+        "/js/productShareActions.js",
+        "/js/productSocialContent.js",
+        "/js/productStorage.js",
+        "/js/productTeamContent.js",
+        "/js/productView.js",
+        "/js/quizAttemptLifecycle.js",
+        "/js/quizModal.js",
+        "/js/tests.js"
+      ]
+    }
+  },
+  "scratchPatch": {
+    "sha256": "d1561dfa5a4f73b35c7908b1fada12179841e9af0de90aaadfee569ed37e4689",
+    "manifestSha256": "ea44719cd2ab23a7942bdd6fc412b1c5ed7ad1b32e6e1fcf6cc1d6a9366b3b74",
+    "buildAndHttpTests": 21,
+    "chromiumAcceptanceRecords": 26,
+    "chromiumPhysicalPendingPaint": {
+      "darkest": 77,
+      "lightest": 240.33333333333334
+    },
+    "genericHost": {
+      "staticServer": "Python SimpleHTTPRequestHandler",
+      "loadedCatalog": true,
+      "loadedDetails": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ]
+    }
+  }
+}

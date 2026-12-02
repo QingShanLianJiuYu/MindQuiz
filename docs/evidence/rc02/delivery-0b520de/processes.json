@@ -1,0 +1,161 @@
+{
+  "tested_commit": "0b520de109478db22a74b3a06831c1fa829c048f",
+  "manifest_sha256": "1d8c338fe9ac700eea8075c4e46c1fbbf18a829127efdc730406d7e64bb5d0d9",
+  "clean_clone_status_empty": {
+    "a": true,
+    "b": true
+  },
+  "public_files": 45,
+  "browser": {
+    "chromium_checks": 26,
+    "full_journeys": 10,
+    "observed_requests": 1497,
+    "webkit_real_http_checks": 1
+  },
+  "command_exits": {
+    "clean-a/c1-clone": {
+      "command": "git clone --quiet --depth 1 --branch codex/mindquiz-development https://github.com/QingShanLianJiuYu/MindQuiz.git source",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:06:25Z",
+      "finish_utc": "2026-12-02T03:06:35Z",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clean-a/c2-install": {
+      "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:06:35Z",
+      "finish_utc": "2026-12-02T03:06:35Z",
+      "stdout_sha256": "4134f30c8d61aa275f1bed3396c3e87b65e29cb040ca3b3361d54831f3ce1fca",
+      "stderr_sha256": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c"
+    },
+    "clean-a/c3-build": {
+      "command": "node scripts/build-candidate.mjs ../artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:06:35Z",
+      "finish_utc": "2026-12-02T03:06:35Z",
+      "stdout_sha256": "1d8c338fe9ac700eea8075c4e46c1fbbf18a829127efdc730406d7e64bb5d0d9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clean-a/c4-verify": {
+      "command": "node scripts/build-candidate.mjs --verify ../artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:06:35Z",
+      "finish_utc": "2026-12-02T03:06:35Z",
+      "stdout_sha256": "1d8c338fe9ac700eea8075c4e46c1fbbf18a829127efdc730406d7e64bb5d0d9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clean-b/c1-clone": {
+      "command": "git clone --quiet --depth 1 --branch codex/mindquiz-development https://github.com/QingShanLianJiuYu/MindQuiz.git source",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:06:25Z",
+      "finish_utc": "2026-12-02T03:06:32Z",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clean-b/c2-install": {
+      "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:06:33Z",
+      "finish_utc": "2026-12-02T03:06:33Z",
+      "stdout_sha256": "2b3bbd634668f3c58992b199e9cce24e71930b3715c0825b9158af015da8ef4f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clean-b/c3-build": {
+      "command": "node scripts/build-candidate.mjs ../artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:06:33Z",
+      "finish_utc": "2026-12-02T03:06:33Z",
+      "stdout_sha256": "1d8c338fe9ac700eea8075c4e46c1fbbf18a829127efdc730406d7e64bb5d0d9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clean-b/c4-verify": {
+      "command": "node scripts/build-candidate.mjs --verify ../artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:06:33Z",
+      "finish_utc": "2026-12-02T03:06:34Z",
+      "stdout_sha256": "1d8c338fe9ac700eea8075c4e46c1fbbf18a829127efdc730406d7e64bb5d0d9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "parity": {
+      "command": "diff -r clean-a/artifact clean-b/artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:06:57Z",
+      "finish_utc": "2026-12-02T03:06:57Z",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifact-contract": {
+      "command": "node --test tests/ci/candidate-build.test.mjs tests/ci/candidate-artifact-http.test.mjs tests/ci/public-files.test.mjs",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:06:57Z",
+      "finish_utc": "2026-12-02T03:07:02Z",
+      "stdout_sha256": "ac5b72f447fa97e60b1014c3e60bfff9f6d6addea51c0111906b01660010c92d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "quiz-and-content": {
+      "command": "node --experimental-default-type=module --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs tests/ci/product-storage.test.mjs tests/ci/content-contracts.test.mjs tests/ci/legacy-match-display.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:07:33Z",
+      "finish_utc": "2026-12-02T03:07:34Z",
+      "stdout_sha256": "53a25abc4c227f317ebe4d8f6bcd8b6bf47ae18e90dfc2c2f4fa11218e3cd331",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full-browser": {
+      "command": "node tests/ci/product-release-browser.mjs ../artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:06:57Z",
+      "finish_utc": "2026-12-02T03:08:05Z",
+      "stdout_sha256": "a23e76ef668f7716909ba1536bcdba77912702419e2ad7910d107fa83912c53c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "webkit-exact-baseline": {
+      "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/candidate-recovery-http-browser.mjs ../artifact",
+      "exit": 1,
+      "start_utc": "2026-12-02T03:06:25Z",
+      "finish_utc": "2026-12-02T03:06:37Z",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "25458fce39b341f97c03b511ee8ab9a6776ed5b2ba22dce27054bb070be3e0d2"
+    },
+    "webkit": {
+      "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/candidate-recovery-http-browser.mjs ../artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:06:57Z",
+      "finish_utc": "2026-12-02T03:07:01Z",
+      "stdout_sha256": "16fdd937d986d8a085aadb82c9a6c8e3ed4aeff9d00d6bc3a92755fc6feb9ce2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "privacy": {
+      "command": "node --experimental-default-type=module ../artifact-privacy.mjs ../artifact scripts/serve-candidate-artifact.mjs 0b520de109478db22a74b3a06831c1fa829c048f",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:06:57Z",
+      "finish_utc": "2026-12-02T03:07:07Z",
+      "stdout_sha256": "5bd5101e63aff9bf3f04dc7ae5abc06cbf325ec8a40ce49ffd5d129f725c8c81",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "deployment": {
+      "command": "node tests/ci/candidate-deployment-rehearsal.mjs /workspace/work/rc02-webkit-final/deployment",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:06:57Z",
+      "finish_utc": "2026-12-02T03:07:06Z",
+      "stdout_sha256": "2168131ba2332c3be9bc6cc11a3e26c4985cac5553d03deb4383b397ae2e68a5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "version-focus": {
+      "command": "node tests/ci/product-version-focus-browser.mjs ../artifact",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:07:34Z",
+      "finish_utc": "2026-12-02T03:07:42Z",
+      "stdout_sha256": "61e69b505d383092d3a3d6a780136850beaafec66409b1f8e20dd1d57d2632e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "remote-dispatch": {
+      "command": "gh workflow run quality.yml --repo QingShanLianJiuYu/MindQuiz --ref codex/mindquiz-development",
+      "exit": 0,
+      "start_utc": "2026-12-02T03:06:25Z",
+      "finish_utc": "2026-12-02T03:06:27Z",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

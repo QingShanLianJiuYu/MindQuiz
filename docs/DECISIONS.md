@@ -315,3 +315,4 @@ Gate 0 在冻结的 `4f54e09` 隔离业务候选记录了真实操作、同条�
 - 在发行核验补充实际定义 ID、实际素材系列和容器完整性。重建整套目录和素材注册会扩大维护面。验证器复用已解析的模块树，借 Chromium 实际加载验证图片。 [构建负例](evidence/rc02/build-contract/tests.tap)
 - 目录来源明确的详情用原历史条目恢复目录，直接访问用当前文档的目录回退。统一替换地址会重复目录，直接对所有详情强制 Back 会产生离开产品的路径。真实锚点、滚动和前进状态用于验收。 [前后对照](evidence/rc02/browser-history/receipt.json)
 - 逻辑挑战引用题库已有使用范围，保留研究开关和评分版本。新增独立措辞可能与已有题库口径分叉。五项制品用字节对照验证研究内容继续隔离。 [研究与制品范围](evidence/rc02/logic-use-boundary/release-boundary.json)
+- 样式通过惰性模板声明，启动时由挂载模块启动两条非阻塞样式请求。保留原生链接，冷样式仍允许看到恢复提示。用实际 HTTP 错误对比原生刷新、程序刷新和浏览器刷新后，选择移除失败的预加载引用。 [真实 WebKit 对照](evidence/rc02/webkit-retry/independent-receipt.json)

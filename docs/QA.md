@@ -596,3 +596,7 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 `457c075` 显式返回后复用真实目录条目。原制品的新增断言退出 1，第一次 Back 仍停留目录。修订的真实 Chromium 独立路径 14 条和 Linux WebKit 6 条通过，含直接分享、从目录刷新详情、本机草稿、相关测试及片段滚动。独立窄屏分享与报告另有跨引擎 6 条。原生 SQLite 引擎首次在本机初始化失败，改用已锁定适配后合成 API 22 项和真实账户浏览器均退出 0。 [历史证据](evidence/rc02/browser-history/receipt.json) · [本机进程和账号](evidence/rc02/integrated-457c075/processes.json) · [窄屏复核](evidence/rc02/independent-457c/chromium.json)
 
 `b4236e6` 在 320×600 实际扣留关键样式时将完整品牌留在一行，原版本新断言退出 1。当前独立制品全量 26 条通过。`adfe548` 同时复验逻辑挑战已登记的用途说明，七条实际研究浏览器与十二条正确性测试退出 0。逻辑资源仍出现在明示选择的研究入口。两份最新干净克隆的 46 实体文件逐字节相同，逻辑说明修订前后的五项制品完全相同。 [加载对照](evidence/rc02/boot-wordmark/after-mobile.png) · [研究对照](evidence/rc02/logic-use-boundary/actual-trace.jsonl) · [独立复验和命令](evidence/rc02/delivery-adfe548/processes.json)
+
+分拆后的 `457c075`、`adfe548` 托管作业各六项成功，两个旧组合的真实取消状态另存。 `0b520de` 之后单独增加真实 WebKit HTTP 恢复用例。 [首轮分拆](evidence/rc01/remote-ci/46797887166-completed.json) · [后续分拆](evidence/rc01/remote-ci/46798506918-completed.json)
+
+`adfe548` 在 Linux WebKit 26 上原生刷新、程序刷新及浏览器刷新都发出第二份文档请求但沿用失败的预加载。`0b520de` 实际扣留样式，首屏仍可读，同一触控刷新使服务器记录样式 `503→200` 和目录五项。精确本机新回归退出 0，基线退出 1。独立四组实际故障还包括品牌样式、入口模块和启动模块，从直达页恢复仍带原始合成查询。最新功能源码的干净构建逐字节一致，独立 Chromium 26 条、保护合同 21 条及静态演练 6 条均退出 0。 [WebKit 前后](evidence/rc02/webkit-retry/independent-receipt.json) · [原始回归](evidence/rc02/webkit-retry/exact-webkit.jsonl) · [精确受测](evidence/rc02/delivery-0b520de/processes.json)

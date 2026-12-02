@@ -1,0 +1,173 @@
+{
+  "resource": "/css/product-candidate.css",
+  "action": "window-reload",
+  "root": "/workspace/work/rc02-delivery-exact/clean-a/artifact",
+  "browser": "26.0",
+  "entry": "/candidate/",
+  "trace": [
+    {
+      "path": "/candidate/",
+      "search": "",
+      "status": 200,
+      "startTime": 1129,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/css/candidate-shell.css",
+      "search": "",
+      "status": 200,
+      "startTime": 1198,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/js/candidate-boot.js",
+      "search": "",
+      "status": 200,
+      "startTime": 1216,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/css/product-brand.css",
+      "search": "",
+      "status": 200,
+      "startTime": 1219,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/css/product-candidate.css",
+      "search": "",
+      "status": 503,
+      "startTime": 1210
+    },
+    {
+      "path": "/candidate/",
+      "search": "",
+      "status": 200,
+      "startTime": 1649,
+      "cacheControl": "no-store",
+      "requestCacheControl": "max-age=0"
+    },
+    {
+      "path": "/css/candidate-shell.css",
+      "search": "",
+      "status": 200,
+      "startTime": 1667,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/js/candidate-boot.js",
+      "search": "",
+      "status": 200,
+      "startTime": 1686,
+      "cacheControl": "no-store"
+    }
+  ],
+  "browserTrace": [
+    {
+      "event": "request",
+      "path": "/candidate/",
+      "resource": "document"
+    },
+    {
+      "event": "response",
+      "path": "/candidate/",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/css/candidate-shell.css",
+      "resource": "stylesheet"
+    },
+    {
+      "event": "request",
+      "path": "/css/product-candidate.css",
+      "resource": "stylesheet"
+    },
+    {
+      "event": "request",
+      "path": "/css/product-brand.css",
+      "resource": "stylesheet"
+    },
+    {
+      "event": "request",
+      "path": "/js/candidate-boot.js",
+      "resource": "script"
+    },
+    {
+      "event": "response",
+      "path": "/css/candidate-shell.css",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "path": "/js/candidate-boot.js",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "path": "/css/product-brand.css",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "path": "/css/product-candidate.css",
+      "status": 503
+    },
+    {
+      "event": "requestfailed",
+      "path": "/css/product-candidate.css",
+      "error": "Load request cancelled"
+    },
+    {
+      "event": "request",
+      "path": "/candidate/",
+      "resource": "document"
+    },
+    {
+      "event": "response",
+      "path": "/candidate/",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/css/candidate-shell.css",
+      "resource": "stylesheet"
+    },
+    {
+      "event": "request",
+      "path": "/css/product-brand.css",
+      "resource": "stylesheet"
+    },
+    {
+      "event": "response",
+      "path": "/css/product-brand.css",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/js/candidate-boot.js",
+      "resource": "script"
+    },
+    {
+      "event": "response",
+      "path": "/css/candidate-shell.css",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "path": "/js/candidate-boot.js",
+      "status": 200
+    }
+  ],
+  "early": {
+    "shell": true,
+    "viewport": [
+      320,
+      600
+    ],
+    "text": "MindQuiz 心测"
+  },
+  "stockRetry": "",
+  "result": "failed",
+  "error": "locator.waitFor: Timeout 4400ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.mq-test').nth(4) to be visible\u001b[22m\n\u001b[2m    - waiting for navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:43855/candidate/\"\u001b[22m\n"
+}

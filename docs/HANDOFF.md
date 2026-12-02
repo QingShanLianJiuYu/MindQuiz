@@ -2,9 +2,9 @@
 
 使用 `codex/mindquiz-development`。V2.4 的本地和远端起点是 `890faad7e58ef9b71d2dbbabdc354e7349e5f53b`。恢复时检查 Git 分支、工作区和 `RUNNING` 条目，按项目状态和 QA 记录选择最后实际受测版本。 [状态](PROJECT_STATE.md) · [队列](TASK_QUEUE.json) · [回归记录](QA.md)
 
-RC01 使用 `node scripts/build-candidate.mjs <新目录>` 和 `node scripts/serve-candidate-artifact.mjs <制品>`。`6ca3d1f` 的远端干净克隆、真实独立浏览器、隔离隐私和模拟恢复已验。旧站步骤的本地外层退出 0。GitHub 托管运行 `46795549979` 的独立制品和旧站步骤成功，组合任务在末尾账号回归触及时限。`3d63be9` 拆开旧站及守卫账号作业，需记录分拆后实跑。 [RC01 命令](RC01.md) · [评审回填记录](RC01.review.json) · [旧站退出证据](evidence/rc01/legacy-workflow/verified.json)
+RC01 使用 `node scripts/build-candidate.mjs <新目录>` 和 `node scripts/serve-candidate-artifact.mjs <制品>`。`6ca3d1f` 的远端干净克隆、真实独立浏览器、隔离隐私和模拟恢复已验。旧站步骤的本地外层退出 0。GitHub 托管运行 `46795549979` 的独立制品和旧站步骤成功，组合任务在末尾账号回归触及时限。`3d63be9` 拆开旧站及守卫账号作业。`457c075`、`adfe548` 的分组各六项托管成功。 [RC01 命令](RC01.md) · [评审回填记录](RC01.review.json) · [旧站退出证据](evidence/rc01/legacy-workflow/verified.json)
 
-RC02 的 `adfe548` 是当前本机已验证功能提交，独立浏览器 26 条、真实导航前进和草稿、窄屏首屏及研究说明均已复验。通过 `gh run view 46798506918` 核对托管分组最终状态。随后按五项 P0 和队列准备正式范围及真实终端证据。 [结构化评审](RC02.review.json) · [实际命令](evidence/rc02/delivery-adfe548/processes.json)
+RC02 当前本机已验证功能提交为 `0b520de`。独立 Chromium 26 条、真实 WebKit 503 触控重试、隐私和静态恢复均已复验。用 `gh run view 46800086384` 核对最新托管结果，旧组合与两次分拆通过已存档。随后按五项 P0 和队列准备正式范围及真实终端证据。 [结构化评审](RC02.review.json) · [实际命令](evidence/rc02/delivery-0b520de/processes.json)
 
 ## 已验证的历史检查点
 
