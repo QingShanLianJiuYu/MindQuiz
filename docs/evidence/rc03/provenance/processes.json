@@ -1,0 +1,49 @@
+{
+  "commit": "d8b31843dfd9fa8ef89c2afc96bc049f71fc20ca",
+  "steps": {
+    "clone": {
+      "command": "git clone --quiet --depth 1 --branch codex/mindquiz-development https://github.com/QingShanLianJiuYu/MindQuiz.git source",
+      "exit": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "install": {
+      "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "exit": 0,
+      "stdoutSha256": "49762081f0f7efe17aed60464545c7be83946a087b681d9fc847cf9ec165422f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build": {
+      "command": "node scripts/build-candidate.mjs ../artifact",
+      "exit": 0,
+      "stdoutSha256": "988ba0984028589d700a00b0754ffed97db6934d5c5d920069b4a2004ecc222a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "provenance": {
+      "command": "node scripts/provenance/candidate.mjs d8b31843dfd9fa8ef89c2afc96bc049f71fc20ca ../artifact",
+      "exit": 0,
+      "stdoutSha256": "826ab65022b378049093f090c954c69487e4ce89e4a3f6ad53bbc3e7f4ee635f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "package": {
+      "command": "tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner --mode=u=rwX\\,go=rX -C ../artifact -czf ../mindquiz-internal-five-d8b3184.tar.gz .",
+      "exit": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unpack": {
+      "command": "tar -C ../unpacked -xzf ../mindquiz-internal-five-d8b3184.tar.gz",
+      "exit": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verify-unpacked": {
+      "command": "node scripts/provenance/candidate.mjs d8b31843dfd9fa8ef89c2afc96bc049f71fc20ca ../unpacked",
+      "exit": 0,
+      "stdoutSha256": "826ab65022b378049093f090c954c69487e4ce89e4a3f6ad53bbc3e7f4ee635f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "packagedBytes": 1450012,
+  "unpackedReceiptEqual": true
+}

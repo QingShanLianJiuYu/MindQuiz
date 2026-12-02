@@ -180,6 +180,16 @@ jobs:
         run: node tests/ci/product-version-focus-browser.mjs --guarded
       - name: Rehearse static deployment, repair, and rollback
         run: node tests/ci/candidate-deployment-rehearsal.mjs "$RUNNER_TEMP"
+      - name: Verify the candidate Nginx deployment shape
+        run: |
+          if ! command -v nginx >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install --no-install-recommends -y nginx
+          fi
+          node tests/ci/candidate-nginx-browser.mjs "$RUNNER_TEMP/mindquiz-candidate" "$RUNNER_TEMP"
+          fixture_origin=https://mindquiz.example
+          MQ_CANDIDATE_PUBLIC_ORIGIN="$fixture_origin" node scripts/build-candidate.mjs "$RUNNER_TEMP/mindquiz-nginx-configured"
+          node tests/ci/candidate-nginx-browser.mjs "$RUNNER_TEMP/mindquiz-nginx-configured" "$RUNNER_TEMP" "$fixture_origin"
 
   research-browser:
     name: Opted-in research browser

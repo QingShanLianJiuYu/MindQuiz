@@ -206,3 +206,5 @@ RC01 在独立 HTTP、实际请求、主动保存、合成账号及静态服务�
 | ID | 状态 | 实测与改动 |
 | --- | --- | --- |
 | MQ-055 | P1，候选已验证 | 独立及守卫预览均能复制环回地址并提示成功。公开链接改为仅在明示发行域名匹配时提供。PNG 下载及原报告保留。`8d665ac` 的独立浏览器 31 条和构建合同 22 条退出 0。 [基线真实剪贴板](evidence/rc03/share/baseline-loopback.json) · [精确进程](evidence/rc03/share/processes.json) |
+| MQ-056 | P1，候选通过 | 旧校验主要证明清单自洽。独立工具从预期提交重建，拒绝内部摘要正确但不属于该提交的制品。 [精确独立收据](evidence/rc03/provenance/d8b3184.json) |
+| MQ-057 | P1，隔离验收通过 | 以真实 Nginx 在本机验证安全头、缓存、允许路径与加载失败恢复。生产拓扑按 MQ-001 单列审批。 [合成 TLS 实测](evidence/rc03/nginx/configured.jsonl) |

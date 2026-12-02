@@ -606,3 +606,7 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 ## V2.8 RC03 网页邀请与可追溯体验包
 
 在精确开工提交 `bfd75ff` 的守卫与独立制品实际复制，剪贴板写入环回地址，界面显示复制成功。新合同在基线退出 1。`8d665ac` 的精确归档重新构建后，31 条 Chromium 检查、22 项制品合同测试外层退出 0。覆盖未配置 HTTPS、环回、验收地址不匹配、合成公开地址、真实剪贴板许可拒绝、手动选择、当前视图较旧回调、重新开启及实际 PNG。 [基线](evidence/rc03/share/baseline-loopback.json) · [精确命令与退出](evidence/rc03/share/processes.json) · [合成公开地址手动复制](evidence/rc03/share/manual-link-fixture.png)
+
+`d8b3184` 从远端干净检出完成 Node 22 锁定安装、独立复建和 46 个文件逐字节比对。实际生成内部五项 tar.gz，解包后独立收据相同。7 项复核覆盖正确提交、另一真实提交、缺失及篡改、内部哈希自洽但来自脏源码、清单字节改变、配置地址错配。 [制品与收据](evidence/rc03/provenance/processes.json) · [负向用例](evidence/rc03/provenance/tests.tap)
+
+隔离 Nginx 1.26.3 验收覆盖 45 文件及 12 条路由、缓存条件响应、同 URL 切换回滚、320×600 首屏遇到模块 404 后真实恢复。实际合成 TLS 复制规范详情并打开；默认运行只提供卡片。两次运行及服务进程退出 0。 [Nginx 默认](evidence/rc03/nginx/default.jsonl) · [Nginx 合成 TLS](evidence/rc03/nginx/configured.jsonl)
