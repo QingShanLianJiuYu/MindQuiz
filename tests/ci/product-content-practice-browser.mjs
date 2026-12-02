@@ -17,8 +17,9 @@ const resetId = 'daily-reset-reflection';
 const studyFiles = ['/js/productStudyRecall.js', '/js/productStudyRecallContent.js', '/css/product-study-recall.css'];
 const resetFiles = ['/js/productDailyReset.js', '/js/productDailyResetContent.js', '/css/product-daily-reset.css'];
 const researchPath = profile => '/candidate/research/' + profile + '/';
+const faviconPath = '/assets/p02-r03/brand-favicon.svg';
 const sharedFiles = ['/js/content-practice-entry.js', '/js/productBrand.js', '/css/style.css',
-  '/css/product-candidate.css', '/css/product-brand.css', '/assets/p02-r03/brand-favicon.svg'];
+  '/css/product-candidate.css', '/css/product-brand.css'];
 const cases = [
   { name: 'desktop', width: 1440, height: 900, keyboard: true },
   { name: 'phone', width: 390, height: 844, keyboard: false },
@@ -27,12 +28,13 @@ const cases = [
 const print = (scenario, details = {}) => console.log(JSON.stringify({ scenario, result: 'pass', ...details }));
 
 async function boundary(site, ownFiles, otherProfile, otherFiles) {
-  const successPaths = [new URL(site.url).pathname, ...sharedFiles, ...ownFiles];
+  const successPaths = [new URL(site.url).pathname, ...sharedFiles, faviconPath, ...ownFiles];
   for (const path of successPaths) {
     const response = await fetch(site.origin + path);
     assert.equal(response.status, 200, path);
     assert.match(response.headers.get('content-security-policy'), /connect-src 'none'/);
     assert.match(response.headers.get('x-robots-tag'), /noindex/);
+    if (path === faviconPath) assert.match(response.headers.get('content-type'), /^image\/svg\+xml(?:;|$)/);
     await response.arrayBuffer();
   }
   const head = await fetch(site.url, { method: 'HEAD' });
@@ -141,17 +143,18 @@ async function inspectSession(browser, site, files, config, exercise) {
     page.on('pageerror', error => errors.push(error.message));
     page.on('request', request => requests.push({ url: request.url(), method: request.method() }));
     page.on('download', () => errors.push('Unexpected download'));
-    // Chromium may fetch the declared favicon after the document load event.
-    const faviconReady = page.waitForResponse(response =>
-      new URL(response.url()).pathname === '/assets/p02-r03/brand-favicon.svg');
     assert.equal((await page.goto(site.url))?.status(), 200);
-    assert.equal((await faviconReady).status(), 200);
-    const initialCount = requests.length;
+    assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'), faviconPath);
+    // The browser can fetch its tab icon after load or skip it in headless mode.
+    const faviconUrl = site.origin + faviconPath;
+    const appUrls = () => requests.map(item => item.url).filter(url => url !== faviconUrl);
+    const initialCount = appUrls().length;
     await exercise(page, config);
-    assert.deepEqual(requests.slice(initialCount), [], JSON.stringify(requests));
+    assert.deepEqual(appUrls().slice(initialCount), [], JSON.stringify(requests));
     assert.ok(requests.every(item => item.method === 'GET' && new URL(item.url).origin === site.origin));
-    assert.deepEqual(requests.map(item => new URL(item.url).pathname).sort(),
-      [new URL(site.url).pathname, ...sharedFiles, ...files].sort());
+    assert.deepEqual(appUrls().sort(), [site.url, ...[...sharedFiles, ...files].map(path => site.origin + path)].sort());
+    const faviconRequests = requests.length - appUrls().length;
+    assert.ok(faviconRequests <= 1, JSON.stringify(requests));
     assert.deepEqual(await page.evaluate(async () => ({
       local: Object.entries(localStorage), session: Object.entries(sessionStorage),
       databases: await indexedDB.databases(), caches: await caches.keys(),
@@ -162,6 +165,7 @@ async function inspectSession(browser, site, files, config, exercise) {
     assert.deepEqual(await context.cookies(), []);
     assert.deepEqual(writes, []);
     assert.deepEqual(errors, []);
+    return faviconRequests;
   } finally {
     await context.close();
   }
@@ -273,10 +277,12 @@ try {
   print('profile allowlists and loopback boundary');
   browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
   for (const config of cases) {
-    await inspectSession(browser, study, studyFiles, config, exerciseStudy);
-    print(config.name + ' study practice', { checks: ['mixed 1/2', 'all correct 2/2'], keyboard: config.keyboard, browser: browser.version() });
-    await inspectSession(browser, reset, resetFiles, config, exerciseReset);
-    print(config.name + ' daily reset', { compared: ['pause-return', 'ask-with-consent'], keyboard: config.keyboard, browser: browser.version() });
+    const studyFavicon = await inspectSession(browser, study, studyFiles, config, exerciseStudy);
+    print(config.name + ' study practice', { checks: ['mixed 1/2', 'all correct 2/2'], keyboard: config.keyboard,
+      browser: browser.version(), browserFaviconRequests: studyFavicon });
+    const resetFavicon = await inspectSession(browser, reset, resetFiles, config, exerciseReset);
+    print(config.name + ' daily reset', { compared: ['pause-return', 'ask-with-consent'], keyboard: config.keyboard,
+      browser: browser.version(), browserFaviconRequests: resetFavicon });
   }
 } finally {
   await browser?.close();

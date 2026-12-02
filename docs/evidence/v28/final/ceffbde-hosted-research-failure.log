@@ -1,0 +1,19 @@
+2026-12-02T11:55:42.8678874Z ##[group]Run node tests/ci/product-content-practice-browser.mjs
+2026-12-02T11:55:42.8679335Z node tests/ci/product-content-practice-browser.mjs
+2026-12-02T11:55:42.8702488Z shell: /usr/bin/bash -e {0}
+2026-12-02T11:55:42.8702819Z env:
+2026-12-02T11:55:42.8703123Z   QA_BROWSER_DIR: /home/runner/work/_temp/mindquiz-research-browser
+2026-12-02T11:55:42.8703575Z ##[endgroup]
+2026-12-02T11:55:43.1539442Z {"scenario":"profile allowlists and loopback boundary","result":"pass"}
+2026-12-02T11:56:13.2589901Z node:internal/modules/run_main:123
+2026-12-02T11:56:13.2590580Z     triggerUncaughtException(
+2026-12-02T11:56:13.2590927Z     ^
+2026-12-02T11:56:13.2591056Z
+2026-12-02T11:56:13.2591442Z page.waitForResponse: Timeout 30000ms exceeded while waiting for event "response"
+2026-12-02T11:56:13.2592251Z     at inspectSession (/home/runner/work/MindQuiz/MindQuiz/tests/ci/product-content-practice-browser.mjs:145:31)
+2026-12-02T11:56:13.2594016Z     at async file:///home/runner/work/MindQuiz/MindQuiz/tests/ci/product-content-practice-browser.mjs:276:5 {
+2026-12-02T11:56:13.2594618Z   name: 'TimeoutError'
+2026-12-02T11:56:13.2594900Z }
+2026-12-02T11:56:13.2595041Z
+2026-12-02T11:56:13.2595196Z Node.js v22.23.5
+2026-12-02T11:56:13.2648694Z ##[error]Process completed with exit code 1.
