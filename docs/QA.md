@@ -618,3 +618,7 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 ## RC05 原创内容的隔离试作
 
 旧库从当前源码重新枚举 30 项、199 题、802 选项，保留位置和权重矩阵结果。两项隔离候选复用品牌、无登录及当前会话。短屏真实点按最初暴露从结果返回说明的误拦截，改为仅防止覆盖后同点双触误露原文。最终桌面键盘、390px 与 320px 触控的两个练习和隔离允许列表全部通过。学习核对以合成输入分别取得 1／2 和 2／2，说明正确项和所选错项理由。压力候选两种观点使用同一作者材料并验无存储。五项和七项均拒绝试作资源及入口。 [旧库复核](evidence/rc05/legacy-bank/audit.json) · [真实浏览器](evidence/rc05/practice/browser.jsonl) · [原短屏失败](evidence/rc05/practice/touch-red.stderr)
+
+## RC06 真实目录导航与退出确认
+
+桌面和短屏的 Chromium 与 Linux WebKit 在五项及七项候选复核真实返回。答题退出确认开启时，旧版浏览器返回后仍覆盖目录，前进也遮挡新详情。新条件在旧制品实际退出 1。修订使离开路线的确认清除，保留焦点、合法显式退出和原草稿值。七项从原目录依次用键盘打开逻辑和记忆入口，标题获得焦点。 [原始前后](evidence/rc06/base-chromium.json) · [独立 WebKit](evidence/rc06/fixed-webkit.json) · [七项发现](evidence/rc06/seven-discovery.json)

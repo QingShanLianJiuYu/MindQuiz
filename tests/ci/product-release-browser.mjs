@@ -327,6 +327,52 @@ async function checkUnfinishedNavigation(page, site) {
   return { uncheckedDraftDiscarded: true, optedInDraftRestored: true, incompleteAttemptCreatedNoHistory: true };
 }
 
+async function checkExitPromptHistory(page, site) {
+  const id = 'communication-style';
+  const draftKey = 'mindquiz.p02-r01.draft.' + id;
+  const directory = site.url + '#tests-section';
+  const prompt = page.getByRole('alertdialog', { name: '确定要退出吗？' });
+  for (const retain of [false, true]) {
+    await page.goto(directory);
+    const card = page.locator(`.mq-test[data-test-id="${id}"]`);
+    await card.focus();
+    await page.keyboard.press('Enter');
+    await controls(page, 'start-test').tap();
+    if (retain) await controls(page, 'candidate-draft').check();
+    await modal(page).locator('[data-option-id="C-01-A"]').tap();
+    await controls(page, 'next-question').tap();
+    await page.keyboard.press('Escape');
+    await prompt.waitFor();
+    await assertFocused(prompt.getByRole('button', { name: '继续答题' }));
+    assert.match(await prompt.innerText(), retain ? /已保存的本机进度/ : /本次答题未保存/);
+    const previousDraft = await page.evaluate(key => localStorage.getItem(key), draftKey);
+    assert.equal(Boolean(previousDraft), retain);
+    await page.goBack();
+    await page.locator('#test-modal').waitFor({ state: 'hidden' });
+    assert.equal(page.url(), directory);
+    assert.equal(await prompt.count(), 0, 'native Back dismisses the abandoned answer exit prompt');
+    await assertFocused(card);
+    await capture(page, `release-dismissed-exit-prompt-back-320-${retain ? 'draft' : 'no-draft'}`);
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), draftKey), previousDraft);
+    await page.goForward();
+    const intro = controls(page, retain ? 'resume-test' : 'start-test');
+    await intro.waitFor();
+    assert.equal(await prompt.count(), 0, 'native Forward opens a fresh introduction without the old exit prompt');
+    await assertFocused(heading(page));
+    await intro.tap();
+    assert.equal(await modal(page).locator('[data-quiz-current]').innerText(), retain ? '2' : '1');
+    assert.equal(await modal(page).locator('[data-quiz-answered]').innerText(), retain ? '1' : '0');
+    if (retain) await controls(page, 'candidate-draft').uncheck();
+    await page.keyboard.press('Escape');
+    await prompt.waitFor();
+    await page.keyboard.press('Escape');
+    assert.equal(await prompt.count(), 0, 'normal Escape still cancels the active exit prompt');
+    assert.equal(await modal(page).locator('[data-quiz-current]').innerText(), retain ? '2' : '1');
+  }
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), []);
+  return { backDismissesOldPrompt: true, originalCardFocused: true, forwardRestoresDraftPolicy: true };
+}
+
 async function checkCatalogHistory(page, site) {
   const test = ids[1];
   const previousDocument = site.origin + '/';
@@ -416,6 +462,8 @@ try {
     page => checkInitialAnchors(page, site)));
   record('standalone Back preserves the existing draft choice', await withNarrowPage(browser, site,
     page => checkUnfinishedNavigation(page, site)));
+  record('standalone native Back dismisses an abandoned answer exit prompt', await withNarrowPage(browser, site,
+    page => checkExitPromptHistory(page, site)));
   record('standalone explicit return preserves browser history', await withNarrowPage(browser, site,
     page => checkCatalogHistory(page, site)));
   record('standalone malformed and obsolete drafts', await withNarrowPage(browser, site,

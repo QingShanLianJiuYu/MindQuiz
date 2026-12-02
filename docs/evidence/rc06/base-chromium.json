@@ -1,0 +1,301 @@
+{
+  "source": "/workspace/work/rc03-share-independent/exact-8d665ac/source",
+  "root": "/workspace/work/rc03-share-independent/exact-8d665ac/default-artifact",
+  "hashFile": "/workspace/work/rc03-share-independent/exact-8d665ac/default-artifact/artifact-manifest.json",
+  "sha256": "988ba0984028589d700a00b0754ffed97db6934d5c5d920069b4a2004ecc222a",
+  "browser": "156.0.8078.79",
+  "raw": [
+    {
+      "scenario": {
+        "name": "narrow-keyboard-reduce-no-draft",
+        "width": 320,
+        "height": 600,
+        "touch": true,
+        "reduce": true,
+        "draft": false
+      },
+      "steps": [
+        {
+          "step": "01 directory",
+          "state": {
+            "path": "/candidate/",
+            "hash": "#tests-section",
+            "modalClass": "hidden",
+            "scroll": 253,
+            "reducedMotion": true,
+            "bodyOverflow": "",
+            "confirmation": null,
+            "coversCatalog": false,
+            "active": {
+              "tag": "BUTTON",
+              "testId": "communication-style",
+              "confirm": null,
+              "action": "open-intro",
+              "id": null
+            }
+          },
+          "screenshot": "/workspace/work/rc06-exit-history/evidence/screens/base-chromium-01-catalog.png"
+        },
+        {
+          "step": "02 answering Q2",
+          "state": {
+            "path": "/candidate/tests/communication-style",
+            "hash": "",
+            "modalClass": "modal-active",
+            "scroll": 253,
+            "reducedMotion": true,
+            "bodyOverflow": "hidden",
+            "confirmation": null,
+            "coversCatalog": false,
+            "active": {
+              "tag": "H2",
+              "testId": null,
+              "confirm": null,
+              "action": null,
+              "id": "test-modal-title"
+            }
+          },
+          "screenshot": "/workspace/work/rc06-exit-history/evidence/screens/base-chromium-02-question.png"
+        },
+        {
+          "step": "03 exit prompt",
+          "state": {
+            "path": "/candidate/tests/communication-style",
+            "hash": "",
+            "modalClass": "modal-active",
+            "scroll": 253,
+            "reducedMotion": true,
+            "bodyOverflow": "hidden",
+            "confirmation": "确定要退出吗？\n\n本次答题未保存，下次打开时需要重新开始。\n\n继续答题\n确定退出",
+            "coversCatalog": true,
+            "overlayWidth": 320,
+            "overlayHeight": 600,
+            "active": {
+              "tag": "BUTTON",
+              "testId": null,
+              "confirm": "cancel",
+              "action": null,
+              "id": null
+            }
+          },
+          "screenshot": "/workspace/work/rc06-exit-history/evidence/screens/base-chromium-03-exit-dialog.png"
+        },
+        {
+          "step": "04 native Back",
+          "state": {
+            "path": "/candidate/",
+            "hash": "#tests-section",
+            "modalClass": "hidden",
+            "scroll": 253,
+            "reducedMotion": true,
+            "bodyOverflow": "",
+            "confirmation": "确定要退出吗？\n\n本次答题未保存，下次打开时需要重新开始。\n\n继续答题\n确定退出",
+            "coversCatalog": true,
+            "overlayWidth": 320,
+            "overlayHeight": 600,
+            "active": {
+              "tag": "BUTTON",
+              "testId": "communication-style",
+              "confirm": null,
+              "action": "open-intro",
+              "id": null
+            }
+          },
+          "screenshot": "/workspace/work/rc06-exit-history/evidence/screens/base-chromium-04-after-back.png"
+        },
+        {
+          "step": "05 actual Escape after Back",
+          "state": {
+            "path": "/candidate/",
+            "hash": "#tests-section",
+            "modalClass": "hidden",
+            "scroll": 253,
+            "reducedMotion": true,
+            "bodyOverflow": "",
+            "confirmation": "确定要退出吗？\n\n本次答题未保存，下次打开时需要重新开始。\n\n继续答题\n确定退出",
+            "coversCatalog": true,
+            "overlayWidth": 320,
+            "overlayHeight": 600,
+            "active": {
+              "tag": "BUTTON",
+              "testId": "communication-style",
+              "confirm": null,
+              "action": "open-intro",
+              "id": null
+            }
+          }
+        },
+        {
+          "step": "06 native Forward",
+          "state": {
+            "path": "/candidate/tests/communication-style",
+            "hash": "",
+            "modalClass": "modal-active",
+            "scroll": 253,
+            "reducedMotion": true,
+            "bodyOverflow": "hidden",
+            "confirmation": "确定要退出吗？\n\n本次答题未保存，下次打开时需要重新开始。\n\n继续答题\n确定退出",
+            "coversCatalog": true,
+            "overlayWidth": 320,
+            "overlayHeight": 600,
+            "active": {
+              "tag": "H2",
+              "testId": null,
+              "confirm": null,
+              "action": null,
+              "id": "test-modal-title"
+            }
+          },
+          "screenshot": "/workspace/work/rc06-exit-history/evidence/screens/base-chromium-06-after-forward.png"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "scenario": {
+        "name": "desktop-keyboard-default-with-draft",
+        "width": 1440,
+        "height": 900,
+        "touch": false,
+        "reduce": false,
+        "draft": true
+      },
+      "steps": [
+        {
+          "step": "01 directory",
+          "state": {
+            "path": "/candidate/",
+            "hash": "#tests-section",
+            "modalClass": "hidden",
+            "scroll": 245,
+            "reducedMotion": false,
+            "bodyOverflow": "",
+            "confirmation": null,
+            "coversCatalog": false,
+            "active": {
+              "tag": "BUTTON",
+              "testId": "communication-style",
+              "confirm": null,
+              "action": "open-intro",
+              "id": null
+            }
+          },
+          "screenshot": null
+        },
+        {
+          "step": "02 answering Q2",
+          "state": {
+            "path": "/candidate/tests/communication-style",
+            "hash": "",
+            "modalClass": "modal-active",
+            "scroll": 245,
+            "reducedMotion": false,
+            "bodyOverflow": "hidden",
+            "confirmation": null,
+            "coversCatalog": false,
+            "active": {
+              "tag": "H2",
+              "testId": null,
+              "confirm": null,
+              "action": null,
+              "id": "test-modal-title"
+            }
+          },
+          "screenshot": null
+        },
+        {
+          "step": "03 exit prompt",
+          "state": {
+            "path": "/candidate/tests/communication-style",
+            "hash": "",
+            "modalClass": "modal-active",
+            "scroll": 245,
+            "reducedMotion": false,
+            "bodyOverflow": "hidden",
+            "confirmation": "确定要退出吗？\n\n已保存的本机进度可以在测试介绍页继续。\n\n继续答题\n确定退出",
+            "coversCatalog": true,
+            "overlayWidth": 1440,
+            "overlayHeight": 900,
+            "active": {
+              "tag": "BUTTON",
+              "testId": null,
+              "confirm": "cancel",
+              "action": null,
+              "id": null
+            }
+          },
+          "screenshot": "/workspace/work/rc06-exit-history/evidence/screens/base-chromium-13-exit-dialog.png"
+        },
+        {
+          "step": "04 native Back",
+          "state": {
+            "path": "/candidate/",
+            "hash": "#tests-section",
+            "modalClass": "hidden",
+            "scroll": 245,
+            "reducedMotion": false,
+            "bodyOverflow": "",
+            "confirmation": "确定要退出吗？\n\n已保存的本机进度可以在测试介绍页继续。\n\n继续答题\n确定退出",
+            "coversCatalog": true,
+            "overlayWidth": 1440,
+            "overlayHeight": 900,
+            "active": {
+              "tag": "BUTTON",
+              "testId": "communication-style",
+              "confirm": null,
+              "action": "open-intro",
+              "id": null
+            }
+          },
+          "screenshot": "/workspace/work/rc06-exit-history/evidence/screens/base-chromium-14-after-back.png"
+        },
+        {
+          "step": "05 actual Escape after Back",
+          "state": {
+            "path": "/candidate/",
+            "hash": "#tests-section",
+            "modalClass": "hidden",
+            "scroll": 245,
+            "reducedMotion": false,
+            "bodyOverflow": "",
+            "confirmation": "确定要退出吗？\n\n已保存的本机进度可以在测试介绍页继续。\n\n继续答题\n确定退出",
+            "coversCatalog": true,
+            "overlayWidth": 1440,
+            "overlayHeight": 900,
+            "active": {
+              "tag": "BUTTON",
+              "testId": "communication-style",
+              "confirm": null,
+              "action": "open-intro",
+              "id": null
+            }
+          }
+        },
+        {
+          "step": "06 native Forward",
+          "state": {
+            "path": "/candidate/tests/communication-style",
+            "hash": "",
+            "modalClass": "modal-active",
+            "scroll": 245,
+            "reducedMotion": false,
+            "bodyOverflow": "hidden",
+            "confirmation": "确定要退出吗？\n\n已保存的本机进度可以在测试介绍页继续。\n\n继续答题\n确定退出",
+            "coversCatalog": true,
+            "overlayWidth": 1440,
+            "overlayHeight": 900,
+            "active": {
+              "tag": "H2",
+              "testId": null,
+              "confirm": null,
+              "action": null,
+              "id": "test-modal-title"
+            }
+          },
+          "screenshot": "/workspace/work/rc06-exit-history/evidence/screens/base-chromium-16-after-forward.png"
+        }
+      ],
+      "status": "pass"
+    }
+  ]
+}

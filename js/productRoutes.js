@@ -29,9 +29,10 @@ export function createCandidateRoutes(introPath) {
     return null;
   }
 
-  function mount({ openIntro, showMissing, showCatalog, research }) {
+  function mount({ openIntro, showMissing, showCatalog, beforeNavigation, research }) {
     function followRoute() {
       returningToCatalog = false;
+      beforeNavigation?.();
       const path = location.pathname;
       if (path === research?.path) {
         openIntro(research.testId, false);

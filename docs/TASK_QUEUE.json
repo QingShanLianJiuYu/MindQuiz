@@ -2415,21 +2415,33 @@
       "depends_on": [
         "MQD-077"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "逐类复核旧题和结果依据",
         "保留旧 ID、记录和权益",
         "提交独立新候选和浏览器证据"
       ],
-      "files": [],
-      "tested_code": null,
+      "files": [
+        "js/productDailyReset.js",
+        "js/productDailyResetContent.js",
+        "js/productStudyRecall.js",
+        "js/productStudyRecallContent.js",
+        "css/product-daily-reset.css",
+        "css/product-study-recall.css",
+        "scripts/content-practice/shell.html",
+        "scripts/serve-content-practice.mjs",
+        "tests/ci/product-content-practice-browser.mjs"
+      ],
+      "tested_code": "431e25b93f80fb71cb201cff3f5cbf44eb024642",
       "evidence": [
-        "docs/evidence/rc05/legacy-bank/audit.json"
+        "docs/evidence/rc05/legacy-bank/audit.json",
+        "docs/evidence/rc05/practice/browser.jsonl",
+        "docs/evidence/rc05/practice/profiles-boundary.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "复核全量 30 项并优先处理压力应对。两个原创练习使用各自独立的环回入口。"
+      "next": "已完成旧库全量复核、压力与学习两个隔离练习。原人生电影与决策同文对照留待真实任务验证。"
     },
     {
       "id": "MQD-079",
@@ -2441,19 +2453,26 @@
         "MQD-077",
         "MQD-078"
       ],
-      "status": "READY",
+      "status": "RUNNING",
       "acceptance": [
         "执行实际路径审计",
         "对可复现的问题修复和回归",
         "延续安全、隐私、可访问性检查"
       ],
-      "files": [],
+      "files": [
+        "js/main.js",
+        "js/productRoutes.js",
+        "tests/ci/product-release-browser.mjs"
+      ],
       "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "evidence": [
+        "docs/evidence/rc06/base-chromium.json",
+        "docs/evidence/rc06/fixed-webkit.json"
+      ],
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "V2.8 从 bfd75ffe9ea3a7a33f6268c51607c1f4ba8b47a2 开工。"
+      "next": "实测退出浮层跨原生后退及前进残留。补浏览器回归及最终实际托管验收。"
     }
   ]
 }

@@ -1,0 +1,20 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: native Back dismisses the abandoned answer exit prompt
+
+1 !== 0
+
+    at checkExitPromptHistory (file:///workspace/work/rc06-exit-history/base-red/tests/ci/product-release-browser.mjs:353:12)
+    at async withNarrowPage (file:///workspace/work/rc06-exit-history/base-red/tests/ci/product-release-browser.mjs:154:21)
+    at async file:///workspace/work/rc06-exit-history/base-red/tests/ci/product-release-browser.mjs:465:78 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

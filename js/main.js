@@ -1256,6 +1256,7 @@ function init() {
     initKeyboardShortcuts();
     const research = product.research;
     product.routes.mount({
+      beforeNavigation() { document.querySelector('.confirm-dialog')?.remove(); },
       openIntro: openTestIntro,
       showMissing: showMissingCandidateIntro,
       showCatalog() {
