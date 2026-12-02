@@ -2830,12 +2830,13 @@
       "tested_code": "0f4f2581087ac178024afec0a3104b6990b04808",
       "evidence": [
         "docs/evidence/rc11/discovery/tasks.jsonl",
-        "docs/evidence/rc11/discovery/process.json"
+        "docs/evidence/rc11/discovery/process.json",
+        "docs/evidence/rc11/discovery/first-run.log"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "保留选择和内容可见性，落地三个可直接跳转的最小锚点。"
+      "next": "主题导航进入内部组合；真人效率按 MQD-018 观察。"
     },
     {
       "id": "MQD-091",
@@ -2846,18 +2847,28 @@
       "depends_on": [
         "MQD-090"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "保持同一批内容与旧制品",
         "实测焦点、前进后退及有效相关入口"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "js/productCatalogDiscovery.js",
+        "scripts/internal-candidate/catalog-discovery-extension.mjs",
+        "scripts/build-internal-candidate.mjs",
+        "scripts/serve-internal-candidate.mjs",
+        "tests/ci/product-v3-browser.mjs"
+      ],
+      "tested_code": "0a3c96fc5756210c356f36777d5dbabb79e1e3e6",
+      "evidence": [
+        "docs/evidence/rc11/navigation/chromium.jsonl",
+        "docs/evidence/rc11/navigation/webkit.jsonl",
+        "docs/evidence/rc11/navigation/old-profile-byte-comparison.txt"
+      ],
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "执行独立取证，按实际依赖整合。"
+      "next": "保留分类可逆组合及平铺对照。未知锚点保留全部卡片。"
     },
     {
       "id": "MQD-092",
@@ -2868,18 +2879,31 @@
       "depends_on": [
         "MQD-090"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "原五轮与评分冻结",
         "新材料、同组重试与隐私均实测"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "js/productMemoryMaterials.js",
+        "js/productMemoryController.js",
+        "js/productMemoryView.js",
+        "scripts/internal-candidate/memory-materials-extension.mjs",
+        "tests/ci/product-memory.test.mjs",
+        "tests/ci/product-memory-materials-browser.mjs"
+      ],
+      "tested_code": "78a94a01ef4de05d2e98e3e1a762ef482ceb23c9",
+      "evidence": [
+        "docs/evidence/rc12/memory-materials/README.md",
+        "docs/evidence/rc12/memory-materials/answer-key.json",
+        "docs/evidence/rc12/memory-materials/overbroad-touch-guard.log",
+        "docs/evidence/rc12/memory-materials/chromium.jsonl",
+        "docs/evidence/rc12/memory-materials/webkit.jsonl"
+      ],
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "执行独立取证，按实际依赖整合。"
+      "next": "固定原材料及原得分合同，材料使用标记限当前页；不据此推断跨组等值。"
     },
     {
       "id": "MQD-093",
@@ -2890,18 +2914,30 @@
       "depends_on": [
         "MQD-090"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "独立推导并保持原 16 题",
         "浏览器练习及题组切换"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "js/productLogicSecondSet.js",
+        "scripts/internal-candidate/logic-sets-extension.mjs",
+        "tests/ci/product-logic-second-set.test.mjs",
+        "tests/ci/product-logic-second-set-browser.mjs"
+      ],
+      "tested_code": "9ceb150fec4d69c8446061bfa252b8ec16fb8434",
+      "evidence": [
+        "docs/evidence/rc12/logic-sets/README.md",
+        "docs/evidence/rc12/logic-sets/independent-review.md",
+        "docs/evidence/rc12/logic-sets/blind-worksheet-revised.md",
+        "docs/evidence/rc12/logic-sets/units.tap",
+        "docs/evidence/rc12/logic-sets/chromium.jsonl",
+        "docs/evidence/rc12/logic-sets/webkit.jsonl"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "执行独立取证，按实际依赖整合。"
+      "next": "各组报告按当次题组解释，无 IQ、常模或组间换算。"
     },
     {
       "id": "MQD-094",
@@ -2912,18 +2948,33 @@
       "depends_on": [
         "MQD-091"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "固定答卷验证与原创题图",
         "真实分享与零隐私写入"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "js/productTwilightStoryContent.js",
+        "scripts/internal-candidate/twilight-story-extension.mjs",
+        "assets/internal-candidate/twilight-station-story.webp",
+        "tests/ci/product-twilight-story.test.mjs",
+        "tests/ci/product-twilight-story-browser.mjs",
+        "tests/ci/internal-candidate.test.mjs"
+      ],
+      "tested_code": "5aa2aa39125a48c977f934fc5116dc5fbcf30458",
+      "evidence": [
+        "docs/evidence/rc13/twilight-story/spec.md",
+        "docs/evidence/rc13/twilight-story/independent-story-review.md",
+        "docs/evidence/rc13/twilight-story/units.tap",
+        "docs/evidence/rc13/twilight-story/chromium.tap",
+        "docs/evidence/rc13/twilight-story/webkit.tap",
+        "docs/evidence/rc13/twilight-story/first-verifier-assertion.tap",
+        "docs/evidence/rc13/twilight-story/four-profile-boundary.tap"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "执行独立取证，按实际依赖整合。"
+      "next": "只内部体验；故事理解、主动分享和正式素材签收仍按各自验收。"
     },
     {
       "id": "MQD-095",
@@ -2934,18 +2985,30 @@
       "depends_on": [
         "MQD-090"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "分别实际跑通原研究",
         "用真实价值和隐私决定处置"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "js/productCareerInterests.js",
+        "js/productPairPlanContent.js",
+        "js/productPairPlanView.js",
+        "tests/ci/product-interest-browser.mjs",
+        "tests/ci/product-pair-plan-browser.mjs"
+      ],
+      "tested_code": "335089b1f783485578389b824b488b9363b33a75",
+      "evidence": [
+        "docs/evidence/rc13/guarded/README.md",
+        "docs/evidence/rc13/guarded/career-chromium.jsonl",
+        "docs/evidence/rc13/guarded/pair-chromium.jsonl",
+        "docs/evidence/rc13/guarded/team-comparison.jsonl",
+        "docs/evidence/rc13/guarded/relationship-comparison.tap"
+      ],
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "执行独立取证，按实际依赖整合。"
+      "next": "两个守卫入口继续独立研究；候选目录纳入须有真人任务与知情同意证据。"
     },
     {
       "id": "MQD-096",
@@ -2960,18 +3023,28 @@
         "MQD-094",
         "MQD-095"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "实跑组合候选并验证内容差异",
         "保持旧题、权益、版本和独立制品"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "scripts/internal-candidate/catalog-discovery-extension.mjs",
+        "tests/ci/product-v3-browser.mjs",
+        "tests/ci/product-memory-materials-browser.mjs"
+      ],
+      "tested_code": "1d01eebbaafa7fd5217d615a5f31e5508cb5c613",
+      "evidence": [
+        "docs/evidence/rc14/product-v3-browser-chromium/stdout",
+        "docs/evidence/rc14/product-v3-browser-webkit/stdout",
+        "docs/evidence/rc14/product-memory-materials-browser-chromium/stdout",
+        "docs/evidence/rc14/product-memory-materials-browser-webkit/stdout",
+        "docs/evidence/rc14/touch-feedback.json"
+      ],
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "执行独立取证，按实际依赖整合。"
+      "next": "保持可逆的 V3 制品、原五／七／九项及独立研究边界；RC15 交付和 RC16 整体验证单独记录。"
     },
     {
       "id": "MQD-097",
@@ -2982,18 +3055,30 @@
       "depends_on": [
         "MQD-096"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "精确制品具备普通用户启动方式",
         "真机、参与者及正式签收保持各自条件"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "scripts/package-candidate.mjs",
+        "scripts/candidate-delivery/start.mjs",
+        "scripts/candidate-delivery/loopback.mjs",
+        "scripts/serve-internal-candidate.mjs",
+        "tests/ci/candidate-delivery.test.mjs",
+        "docs/RC15.md"
+      ],
+      "tested_code": "ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393",
+      "evidence": [
+        "docs/evidence/rc15/final/producer.json",
+        "docs/evidence/rc15/final/independent-rebuild.json",
+        "docs/evidence/rc15/final/independent-launch.json",
+        "docs/evidence/rc15/final/browser/smoke.jsonl"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "执行独立取证，按实际依赖整合。"
+      "next": "按现有 RC10 验收步骤签收正式范围；私有对外传输依赖获准渠道。"
     },
     {
       "id": "MQD-098",
@@ -3005,18 +3090,27 @@
         "MQD-096",
         "MQD-097"
       ],
-      "status": "READY",
+      "status": "RUNNING",
       "acceptance": [
         "使用六项托管质量门",
         "核对所有制品和新增点的实际回归"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "js/productScaleView.js",
+        "tests/ci/product-interest-browser.mjs",
+        ".github/workflows/quality.yml"
+      ],
+      "tested_code": "ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393",
+      "evidence": [
+        "docs/evidence/rc16/scale-touch/touch-baseline.jsonl",
+        "docs/evidence/rc16/scale-touch/touch-fixed.jsonl",
+        "docs/evidence/rc16/scale-touch/guard-interest-webkit.jsonl",
+        "docs/evidence/rc16/scale-touch/guard-ipip-webkit.jsonl"
+      ],
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "执行独立取证，按实际依赖整合。"
+      "next": "核对同源 GitHub Actions 六项及完整进程退出，归档首次环境异常。"
     }
   ]
 }

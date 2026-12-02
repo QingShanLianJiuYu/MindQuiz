@@ -1,0 +1,416 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "V3.0-2026-12-02",
+  "project": "MindQuiz",
+  "title": "目录发现、原创内容及本机体验包",
+  "reviewed_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "source": {
+    "repository": "QingShanLianJiuYu/MindQuiz",
+    "branch": "codex/mindquiz-development",
+    "baseline": "0f4f2581087ac178024afec0a3104b6990b04808",
+    "baseline_checkout_clean": true,
+    "exact_candidate": "ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393",
+    "hosted_run_id": 46904089627
+  },
+  "stages": [
+    {
+      "task": "MQD-090",
+      "stage": "RC11-R01",
+      "title": "用同一九项制品对比发现方式",
+      "status": "VERIFIED",
+      "tested_commit": "0f4f2581087ac178024afec0a3104b6990b04808",
+      "evidence_commit": "5cc6a11752bfa1948b5946403abdff28d6ad3539",
+      "files": [
+        "docs/evidence/rc11/discovery/compare.mjs"
+      ],
+      "evidence": [
+        "evidence/rc11/discovery/tasks.jsonl",
+        "evidence/rc11/discovery/process.json",
+        "evidence/rc11/discovery/first-run.log"
+      ],
+      "observations": {
+        "comparison_trials": 40,
+        "arrivals": 40,
+        "wrong_routes": 0,
+        "first_exit": 1,
+        "repeat_exit": 0,
+        "scope": "同九项、同任务、合成触控和键盘；记录机械路径"
+      },
+      "next": "主题导航进入内部组合；真人效率按 MQD-018 观察。"
+    },
+    {
+      "task": "MQD-091",
+      "stage": "RC11-R02",
+      "title": "主题锚点及基于用途的相关入口",
+      "status": "VERIFIED",
+      "tested_commit": "0a3c96fc5756210c356f36777d5dbabb79e1e3e6",
+      "files": [
+        "js/productCatalogDiscovery.js",
+        "scripts/internal-candidate/catalog-discovery-extension.mjs",
+        "scripts/build-internal-candidate.mjs",
+        "scripts/serve-internal-candidate.mjs",
+        "tests/ci/product-v3-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/rc11/navigation/chromium.jsonl",
+        "evidence/rc11/navigation/webkit.jsonl",
+        "evidence/rc11/navigation/old-profile-byte-comparison.txt"
+      ],
+      "observations": {
+        "names": [
+          "日常与自我",
+          "关系与协作",
+          "认知与学习"
+        ],
+        "browser_records": {
+          "chromium": 4,
+          "linux_webkit": 4
+        },
+        "unchanged_at_this_checkpoint": [
+          "five",
+          "seven",
+          "nine"
+        ]
+      },
+      "next": "保留分类可逆组合及平铺对照。未知锚点保留全部卡片。"
+    },
+    {
+      "task": "MQD-092",
+      "stage": "RC12-R01",
+      "title": "数字记忆原组复练和新材料",
+      "status": "VERIFIED",
+      "tested_commit": "78a94a01ef4de05d2e98e3e1a762ef482ceb23c9",
+      "files": [
+        "js/productMemoryMaterials.js",
+        "js/productMemoryController.js",
+        "js/productMemoryView.js",
+        "scripts/internal-candidate/memory-materials-extension.mjs",
+        "tests/ci/product-memory.test.mjs",
+        "tests/ci/product-memory-materials-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/rc12/memory-materials/README.md",
+        "evidence/rc12/memory-materials/answer-key.json",
+        "evidence/rc12/memory-materials/overbroad-touch-guard.log",
+        "evidence/rc12/memory-materials/chromium.jsonl",
+        "evidence/rc12/memory-materials/webkit.jsonl"
+      ],
+      "observations": {
+        "test_id": "sequence-memory",
+        "materials": [
+          "SM-NEW-01",
+          "SM-NEW-02",
+          "SM-NEW-03"
+        ],
+        "round_lengths": [
+          3,
+          3,
+          4,
+          5,
+          5
+        ],
+        "content_and_score_units": 18,
+        "browser_records": {
+          "chromium": 2,
+          "linux_webkit": 2
+        },
+        "each_browser_completed_attempts": 8
+      },
+      "next": "固定原材料及原得分合同，材料使用标记限当前页；不据此推断跨组等值。"
+    },
+    {
+      "task": "MQD-093",
+      "stage": "RC12-R02",
+      "title": "独立核对第二套原创逻辑题",
+      "status": "VERIFIED",
+      "tested_commit": "9ceb150fec4d69c8446061bfa252b8ec16fb8434",
+      "files": [
+        "js/productLogicSecondSet.js",
+        "scripts/internal-candidate/logic-sets-extension.mjs",
+        "tests/ci/product-logic-second-set.test.mjs",
+        "tests/ci/product-logic-second-set-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/rc12/logic-sets/README.md",
+        "evidence/rc12/logic-sets/independent-review.md",
+        "evidence/rc12/logic-sets/blind-worksheet-revised.md",
+        "evidence/rc12/logic-sets/units.tap",
+        "evidence/rc12/logic-sets/chromium.jsonl",
+        "evidence/rc12/logic-sets/webkit.jsonl"
+      ],
+      "observations": {
+        "test_id": "logic-challenge-set-2",
+        "items": 8,
+        "first_set_items_retained": 16,
+        "correct_position_sequence": "BACDADCB",
+        "fixed_tests": 16,
+        "browser_records": {
+          "chromium": 3,
+          "linux_webkit": 3
+        }
+      },
+      "next": "各组报告按当次题组解释，无 IQ、常模或组间换算。"
+    },
+    {
+      "task": "MQD-094",
+      "stage": "RC13-R01",
+      "title": "黄昏车站原创虚构故事",
+      "status": "VERIFIED",
+      "tested_commit": "5aa2aa39125a48c977f934fc5116dc5fbcf30458",
+      "files": [
+        "js/productTwilightStoryContent.js",
+        "scripts/internal-candidate/twilight-story-extension.mjs",
+        "assets/internal-candidate/twilight-station-story.webp",
+        "tests/ci/product-twilight-story.test.mjs",
+        "tests/ci/product-twilight-story-browser.mjs",
+        "tests/ci/internal-candidate.test.mjs"
+      ],
+      "evidence": [
+        "evidence/rc13/twilight-story/spec.md",
+        "evidence/rc13/twilight-story/independent-story-review.md",
+        "evidence/rc13/twilight-story/units.tap",
+        "evidence/rc13/twilight-story/chromium.tap",
+        "evidence/rc13/twilight-story/webkit.tap",
+        "evidence/rc13/twilight-story/first-verifier-assertion.tap",
+        "evidence/rc13/twilight-story/four-profile-boundary.tap"
+      ],
+      "observations": {
+        "test_id": "twilight-station-story",
+        "question_ids": [
+          "TS-01",
+          "TS-02",
+          "TS-03",
+          "TS-04",
+          "TS-05",
+          "TS-06",
+          "TS-07",
+          "TS-08"
+        ],
+        "motifs": [
+          "sound",
+          "shadow",
+          "paper",
+          "trail"
+        ],
+        "cover_sha256": "7048dc42771e219576b6333617353a43930f77d11ea006204509d728370fca2e",
+        "combined_unit_cases": 6,
+        "story_unit_cases": 3,
+        "browser_records": {
+          "chromium": 2,
+          "linux_webkit": 2
+        },
+        "initial_boundary_assertion_exit": 1,
+        "adjusted_boundary_assertion_exit": 0
+      },
+      "next": "只内部体验；故事理解、主动分享和正式素材签收仍按各自验收。"
+    },
+    {
+      "task": "MQD-095",
+      "stage": "RC13-R02",
+      "title": "职业兴趣和同设备双人研究的准入评估",
+      "status": "VERIFIED",
+      "tested_commit": "335089b1f783485578389b824b488b9363b33a75",
+      "files": [
+        "js/productCareerInterests.js",
+        "js/productPairPlanContent.js",
+        "js/productPairPlanView.js",
+        "tests/ci/product-interest-browser.mjs",
+        "tests/ci/product-pair-plan-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/rc13/guarded/README.md",
+        "evidence/rc13/guarded/career-chromium.jsonl",
+        "evidence/rc13/guarded/pair-chromium.jsonl",
+        "evidence/rc13/guarded/team-comparison.jsonl",
+        "evidence/rc13/guarded/relationship-comparison.tap"
+      ],
+      "observations": {
+        "test_ids": [
+          "career-interests",
+          "pair-planning"
+        ],
+        "career_report_version": "career-interests-rc13-r02-report-v3",
+        "pair_report_version": "pair-plan-rc13-r02-report-v2",
+        "browser_career_records": 6,
+        "browser_pair_records": 7,
+        "admitted_to_internal_directory": false
+      },
+      "next": "两个守卫入口继续独立研究；候选目录纳入须有真人任务与知情同意证据。"
+    },
+    {
+      "task": "MQD-096",
+      "stage": "RC14",
+      "title": "十项内部组合、触控反馈及记忆关联练习",
+      "status": "VERIFIED",
+      "tested_commit": "1d01eebbaafa7fd5217d615a5f31e5508cb5c613",
+      "files": [
+        "scripts/internal-candidate/catalog-discovery-extension.mjs",
+        "tests/ci/product-v3-browser.mjs",
+        "tests/ci/product-memory-materials-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/rc14/product-v3-browser-chromium/stdout",
+        "evidence/rc14/product-v3-browser-webkit/stdout",
+        "evidence/rc14/product-memory-materials-browser-chromium/stdout",
+        "evidence/rc14/product-memory-materials-browser-webkit/stdout",
+        "evidence/rc14/touch-feedback.json"
+      ],
+      "observations": {
+        "profile": "mindquiz-internal-v3-v1",
+        "test_ids": [
+          "spirit-animal",
+          "communication-style",
+          "happiness-source",
+          "ei-person",
+          "meeting-role",
+          "relationship-plans",
+          "twilight-station-story",
+          "logic-challenge",
+          "sequence-memory",
+          "study-recall-practice"
+        ],
+        "related_practice_ids": [
+          "daily-reset-reflection"
+        ],
+        "new_routes": [
+          "/candidate/tests/twilight-station-story/",
+          "/candidate/research/logic-challenge-set-2/"
+        ],
+        "routes_count": 14,
+        "manifest_sha256": "c4a1c6f3f5bb415b8d1016a82158e39aea8c47741449b79d061ded3f95b791c5",
+        "browser_catalog_records": {
+          "chromium": 4,
+          "linux_webkit": 4
+        },
+        "browser_memory_records": {
+          "chromium": 2,
+          "linux_webkit": 2
+        },
+        "touch_visual_samples": [
+          "twilight-station-story",
+          "relationship-plans",
+          "spirit-animal"
+        ]
+      },
+      "next": "保持可逆的 V3 制品、原五／七／九项及独立研究边界；RC15 交付和 RC16 整体验证单独记录。"
+    },
+    {
+      "task": "MQD-097",
+      "stage": "RC15",
+      "title": "精确源码与本机体验包交付",
+      "status": "VERIFIED",
+      "tested_commit": "ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393",
+      "implementation_commit": "a3db15acef0bef011c7a15fa03c1a61180e93812",
+      "files": [
+        "scripts/package-candidate.mjs",
+        "scripts/candidate-delivery/start.mjs",
+        "scripts/candidate-delivery/loopback.mjs",
+        "scripts/serve-internal-candidate.mjs",
+        "tests/ci/candidate-delivery.test.mjs",
+        "docs/RC15.md"
+      ],
+      "evidence": [
+        "evidence/rc15/final/producer.json",
+        "evidence/rc15/final/independent-rebuild.json",
+        "evidence/rc15/final/independent-launch.json",
+        "evidence/rc15/final/browser/smoke.jsonl"
+      ],
+      "observations": {
+        "clean_remote_checkouts": 2,
+        "v3_static_files_including_manifest": 79,
+        "v3_zip_members": 83,
+        "five_baseline_byte_identical_files": 46,
+        "archive_bytes": 1938349,
+        "packaged_zip_sha256": "b7761ac637e10495edceb4eb8d2d111fbf62eb89cf2c63a04675a51eb863c14c",
+        "browser_download_exit": 0,
+        "independent_zip_container_time_metadata_differs": true,
+        "delivery": "verified local loopback only"
+      },
+      "next": "按现有 RC10 验收步骤签收正式范围；私有对外传输依赖获准渠道。"
+    },
+    {
+      "task": "MQD-098",
+      "stage": "RC16",
+      "title": "窄屏重复触控修复与精确质量门",
+      "status": "RUNNING",
+      "tested_commit": "ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393",
+      "files": [
+        "js/productScaleView.js",
+        "tests/ci/product-interest-browser.mjs",
+        ".github/workflows/quality.yml"
+      ],
+      "evidence": [
+        "evidence/rc16/scale-touch/touch-baseline.jsonl",
+        "evidence/rc16/scale-touch/touch-fixed.jsonl",
+        "evidence/rc16/scale-touch/guard-interest-webkit.jsonl",
+        "evidence/rc16/scale-touch/guard-ipip-webkit.jsonl"
+      ],
+      "observations": {
+        "viewport": [
+          320,
+          600
+        ],
+        "first_tap_after_transition_answered_before": 2,
+        "first_tap_after_transition_answered_after": 1,
+        "deliberate_answered_after": 2,
+        "hosted_run_id": 46904089627
+      },
+      "next": "核对同源 GitHub Actions 六项及完整进程退出，归档首次环境异常。"
+    }
+  ],
+  "decisions": [
+    {
+      "topic": "发现与关联",
+      "choice": "三主题原生锚点、静态用途关联",
+      "basis": "同九项、40 条合成任务；触控锚点把五次滚动换成激活。全部内容仍可浏览。",
+      "deferred": "实际参与者验证首选发现方式；现阶段搁置筛选和搜索。"
+    },
+    {
+      "topic": "数字记忆",
+      "choice": "三套固定材料及显式复练，与旧材料分版本",
+      "basis": "已能独立核对固定答案、每次模式、轮长、连续重值、重复触控和退出清除。",
+      "deferred": "跨组可比性和难度无证据，随机器及长期试次记录未进入。"
+    },
+    {
+      "topic": "逻辑内容",
+      "choice": "独立第二套八题、单目录入口",
+      "basis": "独立盲解找出并修正两处题面缺陷；原 16 题和计分合同保留。",
+      "deferred": "不扩大低质量题量或输出智商比较。"
+    },
+    {
+      "topic": "原创趣味",
+      "choice": "一个人可玩的黄昏车站虚构共作及通用分享",
+      "basis": "独立剧情、固定计分和分享 PNG 的公开信息均验证；用尾声和台词区别旧关系、沟通测试。",
+      "deferred": "正式素材签收、真人理解与分享意愿尚未验证。"
+    },
+    {
+      "topic": "守卫研究",
+      "choice": "职业兴趣及同设备双人继续独立体验",
+      "basis": "已有职业试做和双人确认的工程路径；真实任务、知情同意和适用性仍无证据。",
+      "deferred": "目录纳入、联网匹配、职业能力排名。"
+    },
+    {
+      "topic": "内容组合",
+      "choice": "十张目录卡与用户主动选择的关联练习",
+      "basis": "第二套逻辑和记忆材料共用目录身份；原九项可回退，避免把变体数量当进度。",
+      "deferred": "旧题继续现有历史范围；逐项依用户用途、权利、独立复算及隐私决定新准入。"
+    }
+  ],
+  "open_conditions": {
+    "MQ-001": "正式部署及生产资产",
+    "MQ-002": "主线与发布签收",
+    "MQ-003": "内容权利及测评审批",
+    "MQ-004": "商业及权益规则",
+    "MQ-005": "真实隐私政策及数据治理",
+    "MQD-017": "实体手机、真实 Safari 和完整读屏",
+    "MQD-018": "知情同意的真人观察",
+    "MQD-019": "MindQuiz 控制台映射"
+  },
+  "control_console": {
+    "synced": false,
+    "reason": "现有项目映射不含 MindQuiz"
+  },
+  "release_approved": false
+}

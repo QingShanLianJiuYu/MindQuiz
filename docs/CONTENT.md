@@ -513,3 +513,9 @@ O*NET Interest Profiler 的纸笔短版、网页短版和 Mini-IP 计分合同�
 - `relationship-plans` 为八个原创低敏假设情境。每题一个选项为一种约定方向计 1，报告列全部四种实际选择次数，最高并列分别保留，接近方向可对照。关系结果、私人答案和身份不进入邀请，当前会话无摘要或草稿写入。题目、计分、结果、原画与作者记录均有对应来源。正式内容及权利签收仍归 MQ-003。 [原始规格](evidence/rc08/relationship/spec.md) · [逐选项盲审](evidence/rc08/relationship/crosswalk.json)
 - 职业兴趣保留 18 项活动、六方向各 3–15 原始分、来源与计分版本。报告先给十分钟个人试做，解释同样的 9 分可能来自不同选择。职业活动试做和团队协作的下次分工动作分别提供。专业和中文适用性签收继续独立。 [定向实跑](evidence/rc08/career/browser.jsonl)
 - 人生电影保留原题、旧结果和计分。双视角写作独立原型对齐同一真实任务，两种呈现现在都要求给两个角色各写三句。已继承决策同文对照，真人观察继续分开。 [可运行对照](evidence/rc09/life-writing/README.md)
+
+## V3.0 · 独立题组和原创故事
+
+- 逻辑第二套采用八个原创独立题项与显式选项键。数字记忆采用三组原创固定新材料，保留逐位置规则。报告注明练习范围、材料版与出处，跨套等值和测量用途均未建立。 [独立逻辑盲解](evidence/rc12/logic-sets/independent-review.md) · [记忆材料及答案](evidence/rc12/memory-materials/README.md)
+- 黄昏车站以八幕虚构情境和四种故事主题构成。实际选句与作者续写分别标记；并列可看两个主题，邀请图片只含公开介绍。原创封面生成来源、资源摘要、作者题面及签收状态按台账保留。 [内容规格及资产](evidence/rc13/twilight-story/spec.md) · [独立复核](evidence/rc13/twilight-story/independent-story-review.md)
+- 职业研究强调实际工作活动的探索，同设备双人研究逐人授权共享。分别采用自己的报告版本。正式中文测评、素材权利、真实参与者表现及准入由现有审批处理。 [研究与目录范围](V3.0-product.md)

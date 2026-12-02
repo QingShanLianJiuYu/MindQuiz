@@ -1,0 +1,144 @@
+{
+  "sourceCommit": "ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393",
+  "sourceTree": "f0482b8120c0c34355f0096fbbeb4bbc4e0ea808",
+  "remoteBranchReadback": "ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393\trefs/heads/codex/mindquiz-development",
+  "node": "v22.23.5",
+  "npm": "11.19.1",
+  "lockSha256": "90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258",
+  "commands": {
+    "checkout": {
+      "command": "git --no-replace-objects checkout --quiet --detach ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393",
+      "exit": 0
+    },
+    "clean-after": {
+      "command": "git status --porcelain=v1 --untracked-files=normal",
+      "exit": 0
+    },
+    "clean-before": {
+      "command": "git status --porcelain=v1 --untracked-files=normal",
+      "exit": 0
+    },
+    "five-build": {
+      "command": "node scripts/build-candidate.mjs /workspace/work/mq-v30/independent-exact/artifacts/five",
+      "exit": 0
+    },
+    "five-verify": {
+      "command": "node scripts/build-candidate.mjs --verify /workspace/work/mq-v30/independent-exact/artifacts/five",
+      "exit": 0
+    },
+    "install": {
+      "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "exit": 0
+    },
+    "launch-check": {
+      "command": "node start.mjs --check",
+      "exit": 0
+    },
+    "launch-http": {
+      "command": "node smoke-zip.mjs (spawns node start.mjs from the extracted archive)",
+      "exit": 0
+    },
+    "lock": {
+      "command": "sha256sum scripts/candidate-build/package-lock.json",
+      "exit": 0
+    },
+    "node": {
+      "command": "node --version",
+      "exit": 0
+    },
+    "npm": {
+      "command": "npm --version",
+      "exit": 0
+    },
+    "remote-clone": {
+      "command": "git clone --quiet --no-checkout --single-branch --branch codex/mindquiz-development https://github.com/QingShanLianJiuYu/MindQuiz.git source",
+      "exit": 0
+    },
+    "remote-ref": {
+      "command": "git ls-remote --exit-code https://github.com/QingShanLianJiuYu/MindQuiz.git refs/heads/codex/mindquiz-development",
+      "exit": 0
+    },
+    "source-commit": {
+      "command": "git --no-replace-objects rev-parse HEAD HEAD\\^\\{tree\\}",
+      "exit": 0
+    },
+    "unzip": {
+      "command": "unzip -q /workspace/work/mq-v30/independent-exact/private-delivery/mindquiz-v3-ee0a3f2aa87f.zip -d /workspace/work/mq-v30/independent-exact/unpacked",
+      "exit": 0
+    },
+    "v3-build": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-v3 /workspace/work/mq-v30/independent-exact/artifacts/v3",
+      "exit": 0
+    },
+    "v3-package": {
+      "command": "node scripts/package-candidate.mjs v3 ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393 /workspace/work/mq-v30/independent-exact/private-delivery",
+      "exit": 0
+    },
+    "v3-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-v3 /workspace/work/mq-v30/independent-exact/artifacts/v3",
+      "exit": 0
+    }
+  },
+  "byteEquality": [
+    {
+      "label": "V3 vs first exact build",
+      "filesIncludingManifest": 79,
+      "totalBytes": 2167167,
+      "manifestSha256": "c4a1c6f3f5bb415b8d1016a82158e39aea8c47741449b79d061ded3f95b791c5",
+      "testIds": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice"
+      ],
+      "independent": "/workspace/work/mq-v30/independent-exact/artifacts/v3",
+      "reference": "/workspace/work/mq-v30/exact/artifacts/v3"
+    },
+    {
+      "label": "five vs first exact build",
+      "filesIncludingManifest": 46,
+      "totalBytes": 1579303,
+      "manifestSha256": "73739d9b670a0c8c8e6ec9c86d0cac0ed2f5e604cd985173cd307c538edcd083",
+      "testIds": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "independent": "/workspace/work/mq-v30/independent-exact/artifacts/five",
+      "reference": "/workspace/work/mq-v30/exact/artifacts/five"
+    },
+    {
+      "label": "five vs V2.9 baseline",
+      "filesIncludingManifest": 46,
+      "totalBytes": 1579303,
+      "manifestSha256": "73739d9b670a0c8c8e6ec9c86d0cac0ed2f5e604cd985173cd307c538edcd083",
+      "testIds": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "independent": "/workspace/work/mq-v30/independent-exact/artifacts/five",
+      "reference": "/workspace/work/mq-v29/final-1d4fb34/five"
+    }
+  ],
+  "zip": {
+    "entries": 83,
+    "payloadsByteIdentical": true,
+    "wholeArchivesByteIdentical": false,
+    "sameMemberMetadataAsideFromTimes": true,
+    "equalAfterNormalizingDosTimestampFields": true,
+    "changedTimestamps": 83,
+    "firstChecksum": "b7761ac637e10495edceb4eb8d2d111fbf62eb89cf2c63a04675a51eb863c14c",
+    "independentChecksum": "2ba50cbbf76192dd3d699363fd1507296449358bab32722769f4411c286c3bff"
+  }
+}

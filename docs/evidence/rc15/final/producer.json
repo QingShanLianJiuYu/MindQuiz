@@ -1,0 +1,41 @@
+{
+  "archive": "/workspace/work/mq-v30/exact/private-delivery/mindquiz-v3-ee0a3f2aa87f.zip",
+  "zipSha256": "b7761ac637e10495edceb4eb8d2d111fbf62eb89cf2c63a04675a51eb863c14c",
+  "profile": "v3",
+  "manifestProfile": "mindquiz-internal-v3-v1",
+  "manifestFile": "internal-manifest.json",
+  "manifestSha256": "c4a1c6f3f5bb415b8d1016a82158e39aea8c47741449b79d061ded3f95b791c5",
+  "source": {
+    "commit": "ee0a3f2aa87f4b401ecfdf73a9bf62d6941dd393",
+    "tree": "f0482b8120c0c34355f0096fbbeb4bbc4e0ea808",
+    "checkoutDirty": false
+  },
+  "build": {
+    "node": "v22.23.5",
+    "npm": "11.19.1",
+    "publicOrigin": null,
+    "lockPath": "scripts/candidate-build/package-lock.json",
+    "lockSha256": "90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258",
+    "packages": [
+      {
+        "path": "node_modules/acorn",
+        "version": "8.15.0",
+        "integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg=="
+      }
+    ]
+  },
+  "baseFiveManifestSha256": "73739d9b670a0c8c8e6ec9c86d0cac0ed2f5e604cd985173cd307c538edcd083",
+  "testIds": [
+    "spirit-animal",
+    "communication-style",
+    "happiness-source",
+    "ei-person",
+    "meeting-role",
+    "relationship-plans",
+    "twilight-station-story",
+    "logic-challenge",
+    "sequence-memory",
+    "study-recall-practice"
+  ],
+  "staticFileCount": 79
+}

@@ -656,3 +656,11 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 本机同提交补跑真实 Nginx 默认和合成 HTTPS，三个相关进程均退出 0。托管第一轮有五个作业成功。独立制品已生成与本机相同的来源收据，但系统软件包仍在下载时到达 15 分钟上限。托管监控退出 1，已只复跑该作业，功能源保持 `1d4fb34`。 [Nginx 命令及退出](evidence/v29/final/nginx-processes.json) · [首轮托管](evidence/v29/final/hosted-attempt1.json) · [取消前依赖日志](evidence/v29/final/hosted-attempt1-dependencies.log) · [托管来源收据](evidence/v29/final/provenance-hosted.json)
 
 同一提交的定向复跑在 37 秒装完固定浏览器及依赖。独立作业完成五项、七项及九项范围的实际浏览器和部署回归。其余五项沿用第一次运行的同源成功记录。最终六项均成功，监控退出 0。两次托管的五项清单摘要和本机一致。 [复跑作业](evidence/v29/final/hosted-artifact-retry.json) · [最终托管结果](evidence/v29/final/hosted-final.json) · [命令与退出](evidence/v29/final/hosted-processes.json)
+
+## V3.0 · RC11–RC16 精确验证
+
+开工提交 `0f4f258`。九项同内容四方案用真实 Chromium 仿真触控和键盘走 40 条。组合阶段新增 10 张目录卡、14 个逻辑地址，Chromium 和 Linux WebKit 分别实际回归目录、复练、第二套逻辑和原创故事。职业和双人研究仍在各自开关，原短屏跨题触控失败及修订保留证据。 [发现原始数据](evidence/rc11/discovery/tasks.jsonl) · [组合及取舍](V3.0-product.md) · [职业触控前后](evidence/rc16/scale-touch)
+
+精确源 `ee0a3f2` 的两份远端干净检出均以锁定依赖构建。V3 79 个文件、解包后 83 个成员两份逐字节一致，五项 46 个文件与 V2.9 也逐字节一致。各生成 ZIP 的时间戳随打包时刻变化。真实 Chromium 用 390×844 触控仿真下载包，验证 SHA-256 后解包并运行 `node start.mjs --check`、`node start.mjs`，显示 10 张卡、走完故事八幕和第二套逻辑、完成新记忆首轮。零 API、答卷持久化和 Cookie。首次探针在页面导航完成前检查地址而退出 1，等待相同地址后完整复跑退出 0，保留两份记录。 [独立构建](evidence/rc15/final/independent-rebuild.json) · [首次探针](evidence/rc15/final/first-probe/) · [真实下载](evidence/rc15/final/browser/smoke.jsonl)
+
+同提交的 GitHub Actions 运行 `46904089627`。生产候选、真机、真实 Safari、读屏和真人验收分别参照原签收条件。 [精确托管运行](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/46904089627) · [外部验收](RC10-EXTERNAL-ACCEPTANCE.md)
