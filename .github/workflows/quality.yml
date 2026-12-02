@@ -190,6 +190,13 @@ jobs:
           fixture_origin=https://mindquiz.example
           MQ_CANDIDATE_PUBLIC_ORIGIN="$fixture_origin" node scripts/build-candidate.mjs "$RUNNER_TEMP/mindquiz-nginx-configured"
           node tests/ci/candidate-nginx-browser.mjs "$RUNNER_TEMP/mindquiz-nginx-configured" "$RUNNER_TEMP" "$fixture_origin"
+      - name: Verify the seven-item internal practice profile separately
+        run: |
+          node --test tests/ci/internal-candidate.test.mjs
+          internal="$RUNNER_TEMP/mindquiz-internal-seven"
+          node scripts/build-internal-candidate.mjs --internal-seven "$internal"
+          node tests/ci/product-internal-browser.mjs "$internal"
+          MQ_INTERNAL_WEBKIT=1 node tests/ci/product-internal-browser.mjs "$internal"
 
   research-browser:
     name: Opted-in research browser

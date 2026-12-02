@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { copyFile, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { buildCandidate, candidateManifestFile, verifyCandidateArtifact } from '../../scripts/build-candidate.mjs';
+import { buildInternalCandidate, internalManifestFile, verifyInternalCandidate } from '../../scripts/build-internal-candidate.mjs';
+import { startInternalCandidate } from '../../scripts/serve-internal-candidate.mjs';
+
+test('the internal seven-topic artifact is separate from the verified five-topic profile', async t => {
+  const temp = await mkdtemp(join(tmpdir(), 'mindquiz-internal-boundary-'));
+  t.after(() => rm(temp, { recursive: true, force: true }));
+  const five = join(temp, 'five');
+  const seven = join(temp, 'seven');
+  const normal = await buildCandidate(five);
+  const baseManifest = await readFile(join(five, candidateManifestFile));
+  const internal = await buildInternalCandidate(seven, { baseArtifact: five });
+  assert.deepEqual(internal.testIds, [...normal.testIds, 'logic-challenge', 'sequence-memory']);
+  assert.equal(internal.baseFiveManifestSha256, createHash('sha256').update(baseManifest).digest('hex'));
+  assert.deepEqual(await readFile(join(five, candidateManifestFile)), baseManifest);
+  assert.deepEqual(await verifyCandidateArtifact(five), normal);
+  assert.deepEqual((await verifyInternalCandidate(seven)).manifest, internal);
+  await assert.rejects(() => verifyCandidateArtifact(seven));
+  await assert.rejects(() => verifyInternalCandidate(five));
+
+  for (const path of ['js/candidate-entry.js','js/productShare.js','js/productShareActions.js','js/productStorage.js']) {
+    assert.deepEqual(await readFile(join(five, path)), await readFile(join(seven, path)));
+  }
+  for (const path of ['js/productLogic.js','js/productCorrectness.js','js/productLogicView.js',
+    'js/productMemory.js','js/productMemoryController.js','js/productMemoryContent.js','js/productMemoryView.js']) {
+    const checkedIn = new URL('../../' + path, import.meta.url);
+    assert.deepEqual(await readFile(checkedIn), await readFile(join(seven, path)));
+  }
+
+  const site = await startInternalCandidate(seven);
+  try {
+    for (const path of ['/candidate/','/candidate/research/logic-challenge/','/candidate/research/sequence-memory/']) {
+      const response = await fetch(site.origin + path);
+      assert.equal(response.status, 200, path);
+      assert.match(response.headers.get('content-security-policy'), /connect-src 'none'/);
+      assert.match(response.headers.get('x-robots-tag'), /noindex/);
+    }
+    for (const path of ['/candidate/research/big-five/','/candidate/research/career-interests/',
+      '/candidate/research/pair-planning/','/candidate/research/decision-checklist/','/api/user/me',
+      '/admin.html','/recharge.html','/js/auth.js','/js/data.js','/internal-manifest.json']) {
+      assert.equal((await fetch(site.origin + path)).status, 404, path);
+    }
+    assert.equal((await fetch(site.origin + '/api/user/me', { method: 'POST' })).status, 405);
+  } finally {
+    await site.close();
+  }
+
+  const internalManifest = join(seven, internalManifestFile);
+  const original = await readFile(internalManifest);
+  const altered = { ...internal, baseFiveManifestSha256: '0'.repeat(64) };
+  await writeFile(internalManifest, JSON.stringify(altered));
+  await assert.rejects(() => verifyInternalCandidate(seven), /verified five-topic base manifest/);
+  await writeFile(internalManifest, original);
+
+  const destination = join(seven, 'js', 'productBigFive.js');
+  await copyFile(new URL('../../js/productBigFive.js', import.meta.url), destination);
+  await assert.rejects(() => verifyInternalCandidate(seven), /missing or unexpected files/);
+});
+
+test('the internal builder rejects a base artifact with a configured public origin', async t => {
+  const temp = await mkdtemp(join(tmpdir(), 'mindquiz-internal-origin-'));
+  t.after(() => rm(temp, { recursive: true, force: true }));
+  const five = join(temp, 'configured');
+  const seven = join(temp, 'internal');
+  await buildCandidate(five, { publicOrigin: 'https://mindquiz.example' });
+  await assert.rejects(() => buildInternalCandidate(seven, { baseArtifact: five }), /expected public origin/);
+  await assert.rejects(() => readFile(join(seven, internalManifestFile)), { code: 'ENOENT' });
+});

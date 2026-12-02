@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: complete mixed attempt returns version, rounded count ratio, category counts and per-item decisions
+ok 1 - complete mixed attempt returns version, rounded count ratio, category counts and per-item decisions
+  ---
+  duration_ms: 2.553371
+  type: 'test'
+  ...
+# Subtest: all-correct and all-wrong attempts yield the two exact endpoints
+ok 2 - all-correct and all-wrong attempts yield the two exact endpoints
+  ---
+  duration_ms: 1.022642
+  type: 'test'
+  ...
+# Subtest: stable IDs score across question, category, option and submission order changes
+ok 3 - stable IDs score across question, category, option and submission order changes
+  ---
+  duration_ms: 0.329998
+  type: 'test'
+  ...
+# Subtest: an incomplete, repeated, extra or cross-question stable answer is rejected
+ok 4 - an incomplete, repeated, extra or cross-question stable answer is rejected
+  ---
+  duration_ms: 0.948159
+  type: 'test'
+  ...
+# Subtest: scorer rejects invalid mode, versions, category declarations and empty tests
+ok 5 - scorer rejects invalid mode, versions, category declarations and empty tests
+  ---
+  duration_ms: 0.288635
+  type: 'test'
+  ...
+# Subtest: scorer rejects inconsistent question metadata, ambiguous option IDs and invalid keys
+ok 6 - scorer rejects inconsistent question metadata, ambiguous option IDs and invalid keys
+  ---
+  duration_ms: 0.401445
+  type: 'test'
+  ...
+# Subtest: shared lifecycle replaces an answer after going back and reset discards the attempt
+ok 7 - shared lifecycle replaces an answer after going back and reset discards the attempt
+  ---
+  duration_ms: 0.896381
+  type: 'test'
+  ...
+# Subtest: the actual 16-item bank agrees with the independently derived category and answer key
+ok 8 - the actual 16-item bank agrees with the independently derived category and answer key
+  ---
+  duration_ms: 0.694166
+  type: 'test'
+  ...
+# Subtest: logic challenge independently keyed attempt: all correct
+ok 9 - logic challenge independently keyed attempt: all correct
+  ---
+  duration_ms: 0.825585
+  type: 'test'
+  ...
+# Subtest: logic challenge independently keyed attempt: all wrong
+ok 10 - logic challenge independently keyed attempt: all wrong
+  ---
+  duration_ms: 0.794448
+  type: 'test'
+  ...
+# Subtest: logic challenge independently keyed attempt: mixed with exact half-percent rounding
+ok 11 - logic challenge independently keyed attempt: mixed with exact half-percent rounding
+  ---
+  duration_ms: 0.30457
+  type: 'test'
+  ...
+# Subtest: all 64 actual option mappings affect only one answer and its own category
+ok 12 - all 64 actual option mappings affect only one answer and its own category
+  ---
+  duration_ms: 5.375016
+  type: 'test'
+  ...
+# Subtest: creation exposes only public state with a monotonic revision and no unconfirmed report
+ok 13 - creation exposes only public state with a monotonic revision and no unconfirmed report
+  ---
+  duration_ms: 2.459629
+  type: 'test'
+  ...
+# Subtest: backgrounding study covers it until a current explicit resume; recall cannot reveal it
+ok 14 - backgrounding study covers it until a current explicit resume; recall cannot reveal it
+  ---
+  duration_ms: 0.513674
+  type: 'test'
+  ...
+# Subtest: two current presses can enter the same digit; replayed or foreign presses cannot
+ok 15 - two current presses can enter the same digit; replayed or foreign presses cannot
+  ---
+  duration_ms: 0.369337
+  type: 'test'
+  ...
+# Subtest: invalid tokens, incomplete submission and input overflow leave recall unchanged
+ok 16 - invalid tokens, incomplete submission and input overflow leave recall unchanged
+  ---
+  duration_ms: 0.542738
+  type: 'test'
+  ...
+# Subtest: backspace and clear only edit before submit; each complete round is recorded once
+ok 17 - backspace and clear only edit before submit; each complete round is recorded once
+  ---
+  duration_ms: 0.677632
+  type: 'test'
+  ...
+# Subtest: scoring compares ordered positions even when the digit counts are equal
+ok 18 - scoring compares ordered positions even when the digit counts are equal
+  ---
+  duration_ms: 0.32495
+  type: 'test'
+  ...
+# Subtest: a guarded exit drops the attempt from every phase; a new attempt begins empty
+ok 19 - a guarded exit drops the attempt from every phase; a new attempt begins empty
+  ---
+  duration_ms: 0.413584
+  type: 'test'
+  ...
+# Subtest: malformed versions, token IDs, round IDs and target sequences cannot create an attempt
+ok 20 - malformed versions, token IDs, round IDs and target sequences cannot create an attempt
+  ---
+  duration_ms: 0.387714
+  type: 'test'
+  ...
+# Subtest: an active attempt uses a stable snapshot of its original definition
+ok 21 - an active attempt uses a stable snapshot of its original definition
+  ---
+  duration_ms: 0.778754
+  type: 'test'
+  ...
+# Subtest: the authored candidate maps every stable digit ID and all 20 target positions
+ok 22 - the authored candidate maps every stable digit ID and all 20 target positions
+  ---
+  duration_ms: 0.771103
+  type: 'test'
+  ...
+# Subtest: complete five-round report: all positions correct
+ok 23 - complete five-round report: all positions correct
+  ---
+  duration_ms: 0.63624
+  type: 'test'
+  ...
+# Subtest: complete five-round report: all positions wrong
+ok 24 - complete five-round report: all positions wrong
+  ---
+  duration_ms: 0.335055
+  type: 'test'
+  ...
+# Subtest: complete five-round report: mixed order, partial positions and consecutive repeat
+ok 25 - complete five-round report: mixed order, partial positions and consecutive repeat
+  ---
+  duration_ms: 0.32525
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 451.557749

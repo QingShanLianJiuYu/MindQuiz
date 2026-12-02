@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: the internal seven-topic artifact is separate from the verified five-topic profile
+ok 1 - the internal seven-topic artifact is separate from the verified five-topic profile
+  ---
+  duration_ms: 743.690215
+  type: 'test'
+  ...
+# Subtest: the internal builder rejects a base artifact with a configured public origin
+ok 2 - the internal builder rejects a base artifact with a configured public origin
+  ---
+  duration_ms: 104.454689
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 977.490997

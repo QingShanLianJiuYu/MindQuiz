@@ -610,3 +610,7 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 `d8b3184` 从远端干净检出完成 Node 22 锁定安装、独立复建和 46 个文件逐字节比对。实际生成内部五项 tar.gz，解包后独立收据相同。7 项复核覆盖正确提交、另一真实提交、缺失及篡改、内部哈希自洽但来自脏源码、清单字节改变、配置地址错配。 [制品与收据](evidence/rc03/provenance/processes.json) · [负向用例](evidence/rc03/provenance/tests.tap)
 
 隔离 Nginx 1.26.3 验收覆盖 45 文件及 12 条路由、缓存条件响应、同 URL 切换回滚、320×600 首屏遇到模块 404 后真实恢复。实际合成 TLS 复制规范详情并打开；默认运行只提供卡片。两次运行及服务进程退出 0。 [Nginx 默认](evidence/rc03/nginx/default.jsonl) · [Nginx 合成 TLS](evidence/rc03/nginx/configured.jsonl)
+
+## RC04 真实七项与两种练习
+
+`c56a988` 的精确归档中，逻辑与记忆守卫浏览器各七条，新计分回归 25 项，全部退出 0。保持原题库与答案。两种报告首屏均可到首处差异或首个结果并展开解释。独立七项的合成桌面／短屏 Chromium 和 Linux WebKit 各七条退出 0。覆盖 16 道逻辑题、5 轮记忆、焦点、结果解读、重置、无存储变更和 19 个排除路径。首次断言把此前目录加载的存储模块误计作练习请求，原记录保留。按实际练习文档请求定分界后的复验仍检查完整练习请求和存储边界。 [守卫逻辑](evidence/rc04/practice/guarded-logic-c56a988.jsonl) · [独立 Chromium](evidence/rc04/seven/chromium.jsonl) · [独立 WebKit](evidence/rc04/seven/webkit.jsonl)

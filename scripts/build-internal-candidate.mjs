@@ -1,0 +1,327 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve, sep } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { logicTest } from '../js/productLogic.js';
+import { memoryTest } from '../js/productMemoryContent.js';
+import { buildCandidate, candidateManifestFile, verifyCandidateArtifact } from './build-candidate.mjs';
+import {
+  parseModule, publicFiles as fiveFiles, routes as fiveRoutes, testIds,
+} from './candidate-build/policy.mjs';
+
+const exerciseFiles = [
+  'js/productLogic.js',
+  'js/productCorrectness.js',
+  'js/productLogicView.js',
+  'js/productMemory.js',
+  'js/productMemoryContent.js',
+  'js/productMemoryController.js',
+  'js/productMemoryView.js',
+  'css/product-logic.css',
+  'css/product-memory.css',
+];
+const exercises = [
+  { test: logicTest, id: 'logic-challenge', mode: 'correctness', css: 'product-logic', mount: 'logic' },
+  { test: memoryTest, id: 'sequence-memory', mode: 'memory', css: 'product-memory', mount: 'memory' },
+];
+
+const sourceRoot = resolve(fileURLToPath(new URL('../', import.meta.url)));
+const localRoot = fileURLToPath(new URL('./internal-candidate/', import.meta.url));
+const logicEntry = 'js/internal-logic-entry.js';
+const bootEntry = 'js/candidate-boot.js';
+const shellStyles = 'css/candidate-shell.css';
+const profile = 'mindquiz-internal-seven-v1';
+export const internalManifestFile = 'internal-manifest.json';
+
+const exerciseRoute = id => `/candidate/research/${id}/`;
+const routes = {
+  ...fiveRoutes,
+  ...Object.fromEntries(exercises.map(({ id }) => [exerciseRoute(id), `candidate/research/${id}/index.html`])),
+};
+const filenames = [
+  ...fiveFiles, ...exerciseFiles, logicEntry, ...exercises.map(({ id }) => routes[exerciseRoute(id)]),
+].sort();
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+const escapeHtml = value => String(value).replace(/[&<>"]/g, char => entities[char]);
+
+function replaceOnce(text, previous, next) {
+  assert.equal(text.split(previous).length, 2, 'Unexpected candidate shell source marker.');
+  return text.replace(previous, () => next);
+}
+
+function renderExerciseLinks() {
+  const links = exercises.map(({ test, id }) => `
+      <a href="${exerciseRoute(id)}" class="mq-test mq-test-no-cover" data-internal-practice="${id}">
+        <span class="mq-test-text">
+          <strong>${escapeHtml(test.name)}</strong><span>${escapeHtml(test.summary)}</span>
+        </span>
+        <span class="mq-arrow" aria-hidden="true">→</span>
+      </a>`).join('');
+  return `<template id="mq-internal-exercises">
+  <section aria-labelledby="mq-internal-exercises-title" class="mq-internal-exercises">
+    <h2 id="mq-internal-exercises-title">练习 · 内部预览</h2>
+    <div class="mq-directory">${links}
+    </div>
+  </section>
+</template>`;
+}
+
+function renderBoot(base) {
+  const bootMarker = "const boot = document.getElementById('mq-candidate-boot');";
+  const mountMarker = "  const { mountCandidate } = await import('./candidate-entry.js');\n  mountCandidate();";
+  const scrollMarker = '  if (!scrollY) initialSection?.scrollIntoView();';
+  let code = replaceOnce(base, bootMarker, bootMarker + `
+const internalPractice = document.documentElement.dataset.internalPractice;
+function selectedPractice() {
+  const path = location.pathname.replace(/\\/index\\.html$/, '/').replace(/\\/$/, '');
+  if (internalPractice === 'logic' && path === '/candidate/research/logic-challenge') return 'logic';
+  if (internalPractice === 'memory' && path === '/candidate/research/sequence-memory') return 'memory';
+  if (!internalPractice) return '';
+  throw new Error('Unexpected exercise route.');
+}`);
+
+  const start = code.indexOf(mountMarker);
+  const end = code.indexOf(scrollMarker) + scrollMarker.length;
+  assert.ok(start >= 0 && end > start, 'Unexpected candidate mount region.');
+  const normalBoot = code.slice(start, end).replace(mountMarker, mountMarker + `
+  const links = document.getElementById('mq-internal-exercises');
+  document.getElementById('test-cards-grid').after(links.content);
+  links.remove();`);
+  code = code.slice(0, start) + `  const practice = selectedPractice();
+  if (practice === 'logic') {
+    const { mountInternalLogic } = await import('./internal-logic-entry.js');
+    mountInternalLogic();
+  } else if (practice === 'memory') {
+    const [{ mountMemoryPractice }, { stageBar }] = await Promise.all([
+      import('./productMemoryController.js'),
+      import('./productView.js'),
+    ]);
+    mountMemoryPractice({ stageBar });
+  } else {
+${normalBoot.split('\n').map(line => '  ' + line).join('\n')}
+  }` + code.slice(end);
+  return replaceOnce(code, 'try {\n', `try {
+  if (location.hostname !== '127.0.0.1') throw new Error('Internal loopback preview required.');
+`);
+}
+
+function renderHtml(base, exercise = null) {
+  if (!exercise) {
+    const marker = '  <template id="mq-candidate-styles">';
+    return replaceOnce(base, marker, `${renderExerciseLinks()}\n${marker}`);
+  }
+  let html = replaceOnce(base, '<html lang="zh-CN">',
+    `<html lang="zh-CN" data-internal-practice="${exercise.mount}">`);
+  const brand = '    <link rel="stylesheet" href="/css/product-brand.css" data-candidate-brand>';
+  html = replaceOnce(html, brand, `${brand}
+    <link rel="stylesheet" href="/css/${exercise.css}.css">`);
+  return replaceOnce(html, '    <a href="">刷新页面</a>',
+    '    <a href="">刷新页面</a> · <a href="/candidate/">返回测试目录</a>');
+}
+
+const displayCss = `
+.mq-internal-exercises { margin-block-start: 28px; }
+.mq-internal-exercises h2 { margin-block-end: 12px; font-size: clamp(1.4rem, 3vw, 2rem); }
+.mq-internal-exercises .mq-test { text-decoration: none; }
+dialog[data-internal-logic-exit] {
+  width: min(90%, 29rem);
+  padding: 1.25rem;
+  border: 1px solid var(--mq-line);
+  border-radius: var(--mq-radius);
+  color: var(--mq-ink);
+  background: var(--mq-surface);
+}
+dialog[data-internal-logic-exit]::backdrop { background: #1b293466; }
+`;
+
+async function readRegular(root, name) {
+  const path = join(root, name);
+  assert.equal(await realpath(path), path, `Expected a regular file: ${name}`);
+  assert.ok((await lstat(path)).isFile(), `Expected a regular file: ${name}`);
+  return readFile(path);
+}
+
+function visit(node, accept) {
+  accept(node);
+  for (const value of Object.values(node)) {
+    if (Array.isArray(value)) {
+      for (const item of value) if (item?.type) visit(item, accept);
+    } else if (value?.type) {
+      visit(value, accept);
+    }
+  }
+}
+
+function checkGraph(files) {
+  const graph = new Map();
+  const forbiddenContent = /\b(?:authModal|paywall|payChannel|pointsApi|recharge|userCenter|big-five|career-interests|pair-planning|decision-checklist|ghibli)\b|\/api\//iu;
+  const networkOperations = new Set([
+    'fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'sendBeacon', 'serviceWorker', 'importScripts',
+  ]);
+  const modulePaths = new Set(filenames.filter(path => path.endsWith('.js')));
+  const importNodes = new Set(['ImportExpression', 'ImportDeclaration', 'ExportAllDeclaration', 'ExportNamedDeclaration']);
+  for (const path of modulePaths) {
+    const dependencies = new Set();
+    const source = files.get(path).toString('utf8');
+    assert.doesNotMatch(source, forbiddenContent, path);
+    visit(parseModule(source), node => {
+      if (node.type === 'Identifier' || node.type === 'Literal') {
+        assert.ok(!networkOperations.has(node.name ?? node.value), `Unexpected network operation in ${path}`);
+      }
+      if (!importNodes.has(node.type) || !node.source) return;
+      const imported = node.source.value;
+      const dependency = typeof imported === 'string' && imported.startsWith('./') ? `js/${imported.slice(2)}` : null;
+      assert.ok(node.source.type === 'Literal' && modulePaths.has(dependency),
+        `Unknown internal dependency in ${path}: ${String(imported)}`);
+      dependencies.add(dependency);
+    });
+    graph.set(path, [...dependencies].sort());
+  }
+  const reached = new Set();
+  function follow(path) {
+    if (reached.has(path)) return;
+    reached.add(path);
+    graph.get(path).forEach(follow);
+  }
+  follow(bootEntry);
+  assert.equal(reached.size, graph.size, 'Unreachable JavaScript in internal artifact.');
+  return Object.fromEntries(graph);
+}
+
+async function readBase(root, manifest) {
+  const files = new Map();
+  for (const { path, bytes, sha256: checksum } of manifest.files) {
+    const data = await readRegular(root, path);
+    assert.ok(data.length === bytes && sha256(data) === checksum, `Base artifact changed during read: ${path}`);
+    files.set(path, data);
+  }
+  return files;
+}
+
+async function deriveInternal(files, baseDigest) {
+  const shell = files.get('index.html').toString('utf8');
+  for (const path of Object.values(fiveRoutes)) {
+    files.set(path, Buffer.from(renderHtml(files.get(path).toString('utf8'))));
+  }
+  for (const exercise of exercises) {
+    const { test, id, mode } = exercise;
+    assert.equal(test.id, id);
+    assert.equal(test.mode, mode);
+    files.set(routes[exerciseRoute(id)], Buffer.from(renderHtml(shell, exercise)));
+  }
+  files.set(bootEntry, Buffer.from(renderBoot(files.get(bootEntry).toString('utf8'))));
+  files.set(shellStyles, Buffer.concat([files.get(shellStyles), Buffer.from(displayCss)]));
+  for (const path of exerciseFiles) files.set(path, await readRegular(sourceRoot, path));
+  files.set(logicEntry, await readRegular(localRoot, 'logic-entry.js'));
+  assert.deepEqual([...files.keys()].sort(), filenames);
+  const manifest = {
+    profile,
+    testIds: [...testIds, ...exercises.map(({ id }) => id)],
+    routes,
+    baseFiveManifestSha256: baseDigest,
+    imports: checkGraph(files),
+    files: filenames.map(path => {
+      const data = files.get(path);
+      return { path, bytes: data.length, sha256: sha256(data) };
+    }),
+  };
+  return { manifest, files };
+}
+
+async function expectedInternal(baseArtifact) {
+  // Recreate the exact unconfigured five-topic build from this checkout. Both
+  // build and verify bind the recorded digest to its actual original manifest.
+  const staging = await mkdtemp(join(tmpdir(), 'mindquiz-internal-base-'));
+  try {
+    const root = join(staging, 'five');
+    const normal = await buildCandidate(root, { publicOrigin: null });
+    const baseBytes = await readRegular(root, candidateManifestFile);
+    let files;
+    if (baseArtifact) {
+      const provided = await verifyCandidateArtifact(baseArtifact, { publicOrigin: null });
+      const providedBytes = await readRegular(baseArtifact, candidateManifestFile);
+      assert.ok(providedBytes.equals(baseBytes), 'The supplied base does not match this checkout’s default five-topic build.');
+      files = await readBase(baseArtifact, provided);
+    } else {
+      files = await readBase(root, normal);
+    }
+    return await deriveInternal(files, sha256(baseBytes));
+  } finally {
+    await rm(staging, { recursive: true, force: true });
+  }
+}
+
+export async function buildInternalCandidate(destination, { baseArtifact } = {}) {
+  const root = resolve(destination);
+  const baseRoot = baseArtifact ? await realpath(baseArtifact) : null;
+  assert.equal(await realpath(dirname(root)), dirname(root), 'Use a real, existing parent directory.');
+  for (const reference of [sourceRoot, baseRoot].filter(Boolean)) {
+    assert.ok(root !== reference && !root.startsWith(reference + sep),
+      'Use a new staging directory outside the source and the base artifact.');
+  }
+  const { manifest, files } = await expectedInternal(baseRoot);
+  await mkdir(root, { mode: 0o700 });
+  try {
+    for (const [path, bytes] of files) {
+      const file = join(root, path);
+      await mkdir(dirname(file), { recursive: true });
+      await writeFile(file, bytes, { flag: 'wx' });
+    }
+    await writeFile(join(root, internalManifestFile), JSON.stringify(manifest, null, 2) + '\n', { flag: 'wx' });
+  } catch (error) {
+    await rm(root, { recursive: true, force: true });
+    throw error;
+  }
+  return manifest;
+}
+
+export async function verifyInternalCandidate(directory) {
+  const root = resolve(directory);
+  assert.equal(await realpath(root), root, 'Use a real internal artifact directory.');
+  const recognized = [...filenames, internalManifestFile].sort();
+  const recognizedDirs = new Set();
+  for (const path of recognized) {
+    for (let parent = dirname(path); parent !== '.'; parent = dirname(parent)) recognizedDirs.add(parent);
+  }
+  const actual = [];
+  async function inspect(path = '') {
+    for (const entry of await readdir(join(root, path), { withFileTypes: true })) {
+      const name = join(path, entry.name);
+      if (entry.isDirectory() && recognizedDirs.has(name)) await inspect(name);
+      else if (entry.isFile()) actual.push(name);
+      else throw new Error(`Unexpected internal artifact entry: ${name}`);
+    }
+  }
+  await inspect();
+  assert.deepEqual(actual.sort(), recognized, 'Internal artifact contains missing or unexpected files.');
+  const claimed = JSON.parse(await readRegular(root, internalManifestFile));
+  const { manifest, files: expected } = await expectedInternal();
+  assert.equal(claimed.baseFiveManifestSha256, manifest.baseFiveManifestSha256,
+    'Internal artifact does not match the verified five-topic base manifest.');
+  assert.deepEqual(claimed, manifest, 'Internal artifact manifest differs from the expected manifest.');
+  const files = new Map();
+  for (const [path, expectedBytes] of expected) {
+    const contents = await readRegular(root, path);
+    assert.ok(contents.equals(expectedBytes), `Unverified internal artifact file: ${path}`);
+    files.set(path, contents);
+  }
+  return { manifest, files };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  try {
+    const [flag, destination, ...extra] = process.argv.slice(2);
+    if (!destination || extra.length || !['--internal-seven', '--verify-internal-seven'].includes(flag)) {
+      throw new Error('Usage: node scripts/build-internal-candidate.mjs --internal-seven|--verify-internal-seven <output>');
+    }
+    if (flag === '--internal-seven') await buildInternalCandidate(destination);
+    const { manifest } = await verifyInternalCandidate(destination);
+    console.log(JSON.stringify(manifest, null, 2));
+  } catch (error) {
+    console.error(`Internal candidate artifact: ${error.message}`);
+    process.exitCode = 1;
+  }
+}
