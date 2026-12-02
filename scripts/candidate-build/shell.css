@@ -3,6 +3,8 @@ body, h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 button, input, select { font: inherit; color: inherit; }
 #mq-candidate-boot { margin: 3rem auto; padding: 1.5rem; width: min(90%, 36rem); color: #1b2934; background: #f7f2e8; border-radius: .75rem; font: 1.1rem/1.5 system-ui, sans-serif; }
+#mq-boot-heading { font-size: clamp(1.75rem, 6vw, 2.2rem); }
+#mq-boot-heading span { white-space: nowrap; }
 #mq-candidate-boot p { margin-block: 1rem; }
 #mq-candidate-boot a { color: #275c67; display: inline-flex; align-items: center; min-height: 44px; }
 #test-modal.hidden { display: none; }

@@ -175,6 +175,10 @@ async function checkCriticalDelay(page, site) {
     const retry = retryControl(page);
     await retry.waitFor();
     const bounds = await firstScreen(retry);
+    const brand = page.getByRole('heading', { name: 'MindQuiz 心测' });
+    assert.ok(await brand.evaluate(node => node.scrollWidth <= node.clientWidth + 1 &&
+      node.getBoundingClientRect().height <= Number.parseFloat(getComputedStyle(node).lineHeight) + 1),
+    'the complete brand fits on one line while the layout stylesheet loads');
     await assertNoOldScreen(page);
     pendingPaint = await capturePendingPaint(page, bounds);
   } finally {
