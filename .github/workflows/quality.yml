@@ -31,7 +31,9 @@ jobs:
       - name: Research scale scoring and key contracts
         run: node --experimental-default-type=module --test tests/ci/product-scale.test.mjs
       - name: Research logic scoring and independent answer key
-        run: node --experimental-default-type=module --test tests/ci/product-correctness.test.mjs
+        run: node --experimental-default-type=module --test tests/ci/product-correctness.test.mjs tests/ci/product-logic-second-set.test.mjs
+      - name: Story scoring, fixed paths and share privacy
+        run: node --experimental-default-type=module --test tests/ci/product-twilight-story.test.mjs
       - name: Research sequence recall state and per-position scoring
         run: node --experimental-default-type=module --test tests/ci/product-memory.test.mjs
       - name: Career interest scoring, fixed vectors and scale bank isolation
@@ -134,7 +136,7 @@ jobs:
   candidate-artifact:
     name: Standalone candidate build and browser
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
         with:
@@ -208,6 +210,22 @@ jobs:
           export MQ_RELATIONSHIP_ARTIFACT_DIR="$extension"
           node --test tests/ci/product-relationship-browser.mjs
           MQ_INTERNAL_WEBKIT=1 node --test tests/ci/product-relationship-browser.mjs
+      - name: Verify V3 catalog and practice journeys on both engines
+        run: |
+          v3="$RUNNER_TEMP/mindquiz-internal-v3"
+          node scripts/build-internal-candidate.mjs --internal-v3 "$v3" > "$RUNNER_TEMP/mindquiz-v3-manifest.json"
+          node scripts/build-internal-candidate.mjs --verify-internal-v3 "$v3" > /dev/null
+          for script in product-v3-browser product-memory-materials-browser product-logic-second-set-browser; do
+            node "tests/ci/$script.mjs" "$v3"
+            MQ_INTERNAL_WEBKIT=1 node "tests/ci/$script.mjs" "$v3"
+          done
+          export MQ_STORY_ARTIFACT_DIR="$v3"
+          node --test tests/ci/product-twilight-story-browser.mjs
+          MQ_INTERNAL_WEBKIT=1 node --test tests/ci/product-twilight-story-browser.mjs
+      - name: Verify exact-source V3 ZIP and private loopback startup
+        run: MQ_DELIVERY_PROFILE=v3 node --test tests/ci/candidate-delivery.test.mjs
+      - name: Verify guarded scale touch transitions on WebKit
+        run: MQ_INTEREST_WEBKIT=1 node --experimental-default-type=module tests/ci/product-interest-browser.mjs
 
   research-browser:
     name: Opted-in research browser

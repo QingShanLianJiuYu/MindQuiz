@@ -2,6 +2,10 @@
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const privacy = '答卷、进度和报告只留在当前页面会话，在本机计算。退出、刷新或重新开始会清除本次内容。此研究入口不提供保存、分享或导出，也不会上传作答。';
 
+const guardedScaleContainers = new WeakSet();
+const touchRepeatWindowMs = 350;
+const touchRepeatRadius = 6;
+
 const bigFivePresentation = {
   responseGuide: '每题选一项，判断描述与你一般情况的符合程度。所有题目都需作答，你可以返回修改。',
   introNote: '本候选从官方英文独立翻译为简体中文，待认知访谈和试测。',
@@ -38,7 +42,48 @@ function sourceInfo({ source }, versions) {
     </dl>`;
 }
 
+function sameTouchPoint(first, second) {
+  return Math.hypot(first.clientX - second.clientX, first.clientY - second.clientY) <= touchRepeatRadius;
+}
+
+function bindScaleTouchGuard(container) {
+  if (guardedScaleContainers.has(container)) return;
+  guardedScaleContainers.add(container);
+
+  let touchDown;
+  let advance;
+  container.addEventListener('pointerdown', event => {
+    touchDown = event.isTrusted && event.pointerType === 'touch' ? event : undefined;
+  }, { capture: true });
+  container.addEventListener('pointercancel', () => { touchDown = undefined; }, { capture: true });
+
+  container.addEventListener('click', event => {
+    // WebKit dispatches touch clicks with pointerType "mouse" and detail 1.
+    const trustedTouch = event.isTrusted && touchDown && sameTouchPoint(touchDown, event);
+    touchDown = undefined;
+    if (!trustedTouch) {
+      advance = undefined;
+      return;
+    }
+
+    const action = event.target.closest('[data-action]')?.dataset.action;
+    const question = container.querySelector('[data-quiz-current]')?.textContent;
+    const movedToNewQuestion = question && advance && advance.question !== question;
+    if (action === 'select-option' && movedToNewQuestion
+        && event.timeStamp - advance.timeStamp <= touchRepeatWindowMs && sameTouchPoint(advance, event)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
+
+    advance = action === 'next-question' && question
+      ? { question, timeStamp: event.timeStamp, clientX: event.clientX, clientY: event.clientY }
+      : undefined;
+  }, { capture: true });
+}
+
 export function renderScaleIntro(test, container, { stageBar, notice = '' }) {
+  bindScaleTouchGuard(container);
   const presentation = test.presentation ?? bigFivePresentation;
   container.innerHTML = `${stageBar('close-modal', '返回测试目录')}
   <div class="mq-shell mq-stage mq-scale-stage">

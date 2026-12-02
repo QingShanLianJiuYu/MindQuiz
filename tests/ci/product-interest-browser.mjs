@@ -5,7 +5,9 @@ import { join, resolve } from 'node:path';
 import { startProductCandidate } from '../../scripts/serve-product-candidate.mjs';
 
 const requireBrowser = createRequire(process.env.QA_BROWSER_DIR ? join(resolve(process.env.QA_BROWSER_DIR), 'package.json') : import.meta.url);
-const { chromium } = requireBrowser('playwright');
+const { chromium, webkit } = requireBrowser('playwright');
+const engine = process.env.MQ_INTEREST_WEBKIT === '1' ? webkit : chromium;
+const executablePath = engine === webkit ? process.env.MQ_WEBKIT_EXECUTABLE : process.env.MQ_CHROMIUM_EXECUTABLE;
 const output = process.env.MQ_INTEREST_EVIDENCE_DIR;
 if (output) await mkdir(output, { recursive: true });
 
@@ -277,7 +279,7 @@ try {
   for (const flags of [{}, { enableCareer: true }, { enableResearch: true }, { enableResearch: true, enableCareer: true }]) {
     modes.push(await startProductCandidate(flags));
   }
-  browser = await chromium.launch({ headless: true, executablePath: process.env.MQ_CHROMIUM_EXECUTABLE });
+  browser = await engine.launch({ headless: true, executablePath });
   await boundaries(browser, modes);
   for (const config of cases) await journey(browser, modes[1], config);
 } finally {
