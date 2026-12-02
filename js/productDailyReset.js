@@ -15,7 +15,7 @@ function plan(choice, showTitle) {
   </article>`;
 }
 
-export function mountDailyReset() {
+export function mountDailyReset({ internalCatalog = false } = {}) {
   const root=document.createElement('main');
   root.dataset.dailyReset='';
   document.title=reflection.name+' · MindQuiz 心测';
@@ -35,7 +35,10 @@ export function mountDailyReset() {
       </div>` : `
       <div class="daily-reset-plans">${choice ? plan(choice,false) : reflection.choices.map(item=>plan(item,true)).join('')}</div>
       <div class="mq-actions"><button type="button" class="mq-button" data-reset-action="clear">回到情境</button></div>`;
-    root.innerHTML=`<header class="mq-stage-bar"><div class="mq-shell mq-sitebar"><span class="mq-brand">${candidateWordmark()}</span></div></header>
+    root.innerHTML=`<header class="mq-stage-bar"><div class="mq-shell mq-sitebar">
+      <span class="mq-brand">${candidateWordmark()}</span>
+      ${internalCatalog ? '<a class="mq-button" href="/candidate/">返回测试目录</a>' : ''}
+    </div></header>
       <div class="mq-shell mq-stage reset-sheet"><h1 data-reset-heading tabindex="-1">${text(heading)}</h1>${body}</div>`;
     if(focus&&!document.hidden) root.querySelector('[data-reset-heading]').focus();
   }

@@ -96,7 +96,7 @@ function results(checked) {
 
 const views = { study, recall, review, check, results };
 
-export function mountStudyRecall() {
+export function mountStudyRecall({ internalCatalog = false } = {}) {
   const root=document.createElement('main');
   root.dataset.studyRecall='';
   document.title=practice.name+' · MindQuiz 心测';
@@ -109,6 +109,7 @@ export function mountStudyRecall() {
     root.dataset.studyPhase = phase;
     root.innerHTML=`<header class="mq-stage-bar"><div class="mq-shell mq-sitebar">
       <span class="mq-brand">${candidateWordmark()}</span>
+      ${internalCatalog ? `<a class="mq-button" href="/candidate/#mq-practice-${text(practice.id)}">返回测试目录</a>` : ''}
     </div></header><div class="mq-shell mq-stage study-sheet">${views[phase](checked)}</div>`;
     if (focus && !document.hidden) root.querySelector('[data-study-heading]').focus();
   }

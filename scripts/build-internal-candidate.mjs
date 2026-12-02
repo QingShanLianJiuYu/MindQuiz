@@ -11,6 +11,7 @@ import { renderCatalogLink } from './internal-candidate/catalog.mjs';
 import {
   parseModule, publicFiles as fiveFiles, routes as fiveRoutes, testIds,
 } from './candidate-build/policy.mjs';
+import { originalPracticesExtension } from './internal-candidate/original-practices-extension.mjs';
 
 const exerciseFiles = [
   'js/productLogic.js',
@@ -55,6 +56,21 @@ const routes = {
 const filenames = [
   ...fiveFiles, ...exerciseFiles, ...exerciseCovers, logicEntry, ...exercises.map(({ id }) => routes[exerciseRoute(id)]),
 ].sort();
+const laterExtensions = [originalPracticesExtension];
+const extensionRoutes = Object.assign({}, ...laterExtensions.map(extension => extension.routes));
+const extensionSourceFiles = laterExtensions.flatMap(extension => extension.sourceFiles);
+const outputProfiles = {
+  seven: { id: profile, files: filenames },
+  extension: {
+    id: 'mindquiz-internal-extension-v1',
+    files: [...filenames, ...extensionSourceFiles, ...Object.values(extensionRoutes)].sort(),
+  },
+};
+
+function outputProfile(name) {
+  assert.ok(Object.hasOwn(outputProfiles, name), 'Choose the seven or extension internal profile.');
+  return outputProfiles[name];
+}
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
 function replaceOnce(text, previous, next) {
@@ -182,7 +198,7 @@ function checkGraph(files) {
   const networkOperations = new Set([
     'fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'sendBeacon', 'serviceWorker', 'importScripts',
   ]);
-  const modulePaths = new Set(filenames.filter(path => path.endsWith('.js')));
+  const modulePaths = new Set([...files.keys()].filter(path => path.endsWith('.js')).sort());
   const importNodes = new Set(['ImportExpression', 'ImportDeclaration', 'ExportAllDeclaration', 'ExportNamedDeclaration']);
   for (const path of modulePaths) {
     const dependencies = new Set();
@@ -222,7 +238,7 @@ async function readBase(root, manifest) {
   return files;
 }
 
-async function deriveInternal(files, baseDigest) {
+async function deriveInternal(files, baseDigest, variant) {
   const shell = files.get('index.html').toString('utf8');
   for (const path of Object.values(fiveRoutes)) {
     files.set(path, Buffer.from(renderHtml(files.get(path).toString('utf8'))));
@@ -237,14 +253,30 @@ async function deriveInternal(files, baseDigest) {
   files.set(shellStyles, Buffer.concat([files.get(shellStyles), Buffer.from(displayCss)]));
   for (const path of [...exerciseFiles, ...exerciseCovers]) files.set(path, await readRegular(sourceRoot, path));
   files.set(logicEntry, await readRegular(localRoot, 'logic-entry.js'));
-  assert.deepEqual([...files.keys()].sort(), filenames);
+  const expanded = variant === outputProfiles.extension;
+  const catalogIds = [...testIds, ...exercises.map(({ id }) => id)];
+  const routeMap = { ...routes };
+  const relatedPracticeIds = [];
+  if (expanded) {
+    for (const path of Object.values(extensionRoutes)) files.set(path, files.get(fiveRoutes['/']));
+    for (const path of extensionSourceFiles) files.set(path, await readRegular(sourceRoot, path));
+    for (const extension of laterExtensions) {
+      extension.adaptFiles(files, [...Object.values(fiveRoutes), ...Object.values(extensionRoutes)
+        .filter(path => !path.startsWith('candidate/research/'))]);
+      catalogIds.push(...extension.catalogIds);
+      relatedPracticeIds.push(...(extension.relatedPracticeIds ?? []));
+    }
+    Object.assign(routeMap, extensionRoutes);
+  }
+  assert.deepEqual([...files.keys()].sort(), variant.files);
   const manifest = {
-    profile,
-    testIds: [...testIds, ...exercises.map(({ id }) => id)],
-    routes,
+    profile: variant.id,
+    testIds: catalogIds,
+    ...(expanded ? { relatedPracticeIds } : {}),
+    routes: routeMap,
     baseFiveManifestSha256: baseDigest,
     imports: checkGraph(files),
-    files: filenames.map(path => {
+    files: variant.files.map(path => {
       const data = files.get(path);
       return { path, bytes: data.length, sha256: sha256(data) };
     }),
@@ -252,7 +284,7 @@ async function deriveInternal(files, baseDigest) {
   return { manifest, files };
 }
 
-async function expectedInternal(baseArtifact) {
+async function expectedInternal(baseArtifact, variant) {
   // Recreate the exact unconfigured five-topic build from this checkout. Both
   // build and verify bind the recorded digest to its actual original manifest.
   const staging = await mkdtemp(join(tmpdir(), 'mindquiz-internal-base-'));
@@ -269,13 +301,14 @@ async function expectedInternal(baseArtifact) {
     } else {
       files = await readBase(root, normal);
     }
-    return await deriveInternal(files, sha256(baseBytes));
+    return await deriveInternal(files, sha256(baseBytes), variant);
   } finally {
     await rm(staging, { recursive: true, force: true });
   }
 }
 
-export async function buildInternalCandidate(destination, { baseArtifact } = {}) {
+export async function buildInternalCandidate(destination, { baseArtifact, profile: name = 'seven' } = {}) {
+  const variant = outputProfile(name);
   const root = resolve(destination);
   const baseRoot = baseArtifact ? await realpath(baseArtifact) : null;
   assert.equal(await realpath(dirname(root)), dirname(root), 'Use a real, existing parent directory.');
@@ -283,7 +316,7 @@ export async function buildInternalCandidate(destination, { baseArtifact } = {})
     assert.ok(root !== reference && !root.startsWith(reference + sep),
       'Use a new staging directory outside the source and the base artifact.');
   }
-  const { manifest, files } = await expectedInternal(baseRoot);
+  const { manifest, files } = await expectedInternal(baseRoot, variant);
   await mkdir(root, { mode: 0o700 });
   try {
     for (const [path, bytes] of files) {
@@ -299,10 +332,11 @@ export async function buildInternalCandidate(destination, { baseArtifact } = {})
   return manifest;
 }
 
-export async function verifyInternalCandidate(directory) {
+export async function verifyInternalCandidate(directory, { profile: name = 'seven' } = {}) {
+  const variant = outputProfile(name);
   const root = resolve(directory);
   assert.equal(await realpath(root), root, 'Use a real internal artifact directory.');
-  const recognized = [...filenames, internalManifestFile].sort();
+  const recognized = [...variant.files, internalManifestFile].sort();
   const recognizedDirs = new Set();
   for (const path of recognized) {
     for (let parent = dirname(path); parent !== '.'; parent = dirname(parent)) recognizedDirs.add(parent);
@@ -319,7 +353,7 @@ export async function verifyInternalCandidate(directory) {
   await inspect();
   assert.deepEqual(actual.sort(), recognized, 'Internal artifact contains missing or unexpected files.');
   const claimed = JSON.parse(await readRegular(root, internalManifestFile));
-  const { manifest, files: expected } = await expectedInternal();
+  const { manifest, files: expected } = await expectedInternal(null, variant);
   assert.equal(claimed.baseFiveManifestSha256, manifest.baseFiveManifestSha256,
     'Internal artifact does not match the verified five-topic base manifest.');
   assert.deepEqual(claimed, manifest, 'Internal artifact manifest differs from the expected manifest.');
@@ -335,11 +369,13 @@ export async function verifyInternalCandidate(directory) {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
     const [flag, destination, ...extra] = process.argv.slice(2);
-    if (!destination || extra.length || !['--internal-seven', '--verify-internal-seven'].includes(flag)) {
-      throw new Error('Usage: node scripts/build-internal-candidate.mjs --internal-seven|--verify-internal-seven <output>');
+    const match = /^--(verify-)?internal-(seven|extension)$/.exec(flag ?? '');
+    if (!destination || extra.length || !match) {
+      throw new Error('Usage: node scripts/build-internal-candidate.mjs --[verify-]internal-{seven|extension} <output>');
     }
-    if (flag === '--internal-seven') await buildInternalCandidate(destination);
-    const { manifest } = await verifyInternalCandidate(destination);
+    const options = { profile: match[2] };
+    if (!match[1]) await buildInternalCandidate(destination, options);
+    const { manifest } = await verifyInternalCandidate(destination, options);
     console.log(JSON.stringify(manifest, null, 2));
   } catch (error) {
     console.error(`Internal candidate artifact: ${error.message}`);

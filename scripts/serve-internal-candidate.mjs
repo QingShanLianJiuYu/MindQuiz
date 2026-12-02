@@ -20,11 +20,11 @@ const headers = {
   'X-Robots-Tag': 'noindex, nofollow',
 };
 
-export async function startInternalCandidate(root) {
+export async function startInternalCandidate(root, { profile = 'seven' } = {}) {
   if (process.env.NODE_ENV === 'production') {
     throw new Error('The internal seven-item profile is only for loopback validation.');
   }
-  const { manifest, files } = await verifyInternalCandidate(root);
+  const { manifest, files } = await verifyInternalCandidate(root, { profile });
   const routes = new Map(Object.entries(manifest.routes));
   for (const [path, file] of routes) {
     if (path === '/') continue;
@@ -66,10 +66,11 @@ export async function startInternalCandidate(root) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const [root, flag, ...extra] = process.argv.slice(2);
-  if (!root || flag !== '--internal-seven' || extra.length) {
-    throw new Error('Usage: node scripts/serve-internal-candidate.mjs <internal-output> --internal-seven');
+  const match = /^--internal-(seven|extension)$/.exec(flag ?? '');
+  if (!root || !match || extra.length) {
+    throw new Error('Usage: node scripts/serve-internal-candidate.mjs <internal-output> --internal-{seven|extension}');
   }
-  const site = await startInternalCandidate(root);
+  const site = await startInternalCandidate(root, { profile: match[1] });
   console.log(site.origin + '/candidate/');
   const stop = () => site.close().catch(() => { process.exitCode = 1; });
   process.once('SIGINT', stop);
