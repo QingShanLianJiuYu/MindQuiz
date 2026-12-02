@@ -2500,12 +2500,13 @@
         "docs/evidence/rc06/landmark/baseline.log",
         "docs/evidence/rc06/landmark/paired-catalog.jsonl",
         "docs/evidence/rc06/landmark/paired-visual.json",
-        "docs/evidence/rc06/landmark/candidate-axe.json"
+        "docs/evidence/rc06/landmark/candidate-axe.json",
+        "docs/evidence/v28/final/46877543760.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "继续等 MQD-017 的实体测试与完整辅助技术验证，自动检查只覆盖已列场景。"
+      "next": "本机精确源码和同提交六个托管作业均通过。继续等 MQD-017 的实体测试与完整辅助技术验证。"
     }
   ]
 }

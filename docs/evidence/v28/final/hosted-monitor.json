@@ -1,0 +1,23 @@
+{
+  "final": {
+    "command": "gh run watch 46877543760 --repo QingShanLianJiuYu/MindQuiz --interval 25 --exit-status",
+    "startedUtc": "2026-12-02T12:06:28Z",
+    "finishedUtc": "2026-12-02T12:14:32Z",
+    "exit": 0,
+    "stdoutSha256": "972efc6ee5f209d70c24e006db292d89e3575f8a4a73d47421061d459b692d12"
+  },
+  "testOnlyFix": {
+    "command": "gh run watch 46876682991 --repo QingShanLianJiuYu/MindQuiz --interval 25 --exit-status",
+    "startedUtc": "2026-12-02T12:00:10Z",
+    "finishedUtc": "2026-12-02T12:09:33Z",
+    "exit": 0,
+    "stdoutSha256": "0b8b127006cadf48beac975728495cd0da026e52de60410d9088719ab6d8ddd3"
+  },
+  "beforeFix": {
+    "command": "gh run watch 46875614517 --repo QingShanLianJiuYu/MindQuiz --interval 25 --exit-status",
+    "startedUtc": "2026-12-02T11:53:50Z",
+    "finishedUtc": "2026-12-02T12:05:25Z",
+    "exit": 1,
+    "stdoutSha256": "1dbac04e6efa4412b9a580130e78c338775120b5033458318879f65ec364fe76"
+  }
+}

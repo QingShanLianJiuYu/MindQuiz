@@ -630,3 +630,5 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 `4430645` 的远端干净克隆中，五项独立浏览器 32 条，七项 Chromium 与 Linux WebKit 各七条，原创练习七条，发行与内部边界单元 24 条，来源验证七条，均退出 0。默认 Nginx、本机合成 TLS 和静态包解包也通过。最新托管制品与本机收据的 SHA、Git 树、依赖和 46 文件摘要一致。 [实际命令及退出](evidence/v28/final/processes.json) · [本机源码收据](evidence/v28/final/provenance-local.json) · [托管源码收据](evidence/v28/final/provenance-hosted.json)
 
 320×600 Chromium 的环回性能抽样使用冷缓存、150ms 延迟、1.6Mbps 下载及 4 倍 CPU 降速。目录和沟通详情各跑三次，首次内容绘制为 416–444ms，目录卡片或开始按钮可见为 2.13–2.20 秒。该候选总请求 27 条，资源响应约 539kB，含 374kB 的五张封面。抽样仅反映该模拟配置，正式网络和手机另验。 [六次原始记录](evidence/v28/final/performance-sample.json)
+
+五项包解包后的实际 CLI、七项以及两个原创单项的环回启动均返回 200，排除路径返回 404，四个服务正常退出。`4430645` 的 GitHub Actions 六个作业通过，包含旧站、守卫与实际合成账号、独立构建及 Nginx、隔离研究、计分和 SQLite API。监控进程退出 0。早期失败和测试修订的完整托管状态各自保留。 [实际启动](evidence/v28/final/local-launch.txt) · [最终六项](evidence/v28/final/46877543760.json) · [托管监控命令与退出](evidence/v28/final/hosted-monitor.json)

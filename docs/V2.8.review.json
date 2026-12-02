@@ -82,6 +82,14 @@
       "evidence": ["evidence/rc06/landmark/baseline.log", "evidence/rc06/landmark/paired-visual.json", "evidence/rc06/landmark/candidate-axe.json", "evidence/v28/final/five-browser.jsonl"]
     }
   ],
+  "hosted": {
+    "run": 46877543760,
+    "commit": "44306456cd5f063fb28fd729fff316eeef5bbd1d",
+    "conclusion": "success",
+    "jobs_passed": 6,
+    "monitor_exit": 0,
+    "evidence": ["evidence/v28/final/46877543760.json", "evidence/v28/final/hosted-monitor.json"]
+  },
   "release": {
     "approved": false,
     "review_console": "仓库留档，尚无 MindQuiz 控制台项目映射",
