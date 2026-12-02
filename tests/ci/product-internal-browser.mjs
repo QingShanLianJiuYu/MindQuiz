@@ -27,6 +27,8 @@ const forbidden=[
   '/js/data.js','/js/auth.js','/js/api.js','/js/paywall.js','/js/productBigFive.js',
   '/js/productCareerInterests.js','/js/productPairPlan.js','/js/productDecisionChecklist.js',
   exercisePath('big-five'),exercisePath('career-interests'),exercisePath('pair-planning'),exercisePath('decision-checklist'),
+  exercisePath('daily-reset-reflection'), exercisePath('study-recall-practice'),
+  '/js/productDailyReset.js', '/js/productStudyRecall.js',
   '/internal-manifest.json',
 ];
 

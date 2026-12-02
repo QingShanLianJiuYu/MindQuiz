@@ -234,3 +234,5 @@ jobs:
         run: node --experimental-default-type=module tests/ci/product-research-focus-browser.mjs
       - name: Test that research pages do not start account synchronization
         run: node --experimental-default-type=module tests/ci/product-auth-isolation-browser.mjs
+      - name: Test the two separate authored content exercises
+        run: node tests/ci/product-content-practice-browser.mjs

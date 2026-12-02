@@ -1,0 +1,24 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'results'
+- 'review'
+     ^
+
+    at phase (file:///workspace/MindQuiz/tests/ci/product-content-practice-browser.mjs:107:10)
+    at async exerciseStudy (file:///workspace/MindQuiz/tests/ci/product-content-practice-browser.mjs:217:5)
+    at async inspectSession (file:///workspace/MindQuiz/tests/ci/product-content-practice-browser.mjs:150:5)
+    at async file:///workspace/MindQuiz/tests/ci/product-content-practice-browser.mjs:276:5 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'results',
+  expected: 'review',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

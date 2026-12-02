@@ -2298,12 +2298,13 @@
       "tested_code": "8d665acfbf3c23c3f0e585a1b0095d0662fe78f5",
       "evidence": [
         "docs/evidence/rc03/share/baseline-loopback.json",
-        "docs/evidence/rc03/share/processes.json"
+        "docs/evidence/rc03/share/processes.json",
+        "docs/evidence/rc03/hosted/46872806262.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "合成域名测试、本机预览和异常已通过。托管运行 46872806262 单独记录。"
+      "next": "精确本机验证通过，同提交的六个托管作业成功。"
     },
     {
       "id": "MQD-075",
@@ -2328,7 +2329,8 @@
       "tested_code": "d8b31843dfd9fa8ef89c2afc96bc049f71fc20ca",
       "evidence": [
         "docs/evidence/rc03/provenance/processes.json",
-        "docs/evidence/rc03/provenance/tests.tap"
+        "docs/evidence/rc03/provenance/tests.tap",
+        "docs/evidence/rc03/provenance/d8b3184-hosted.json"
       ],
       "attempts": 1,
       "blocker": null,
@@ -2376,7 +2378,7 @@
       "depends_on": [
         "MQD-076"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "完善任务说明、答题、评分、解析和重试",
         "验证手机、键盘、隐私和七项边界",
@@ -2387,16 +2389,22 @@
         "js/productLogicView.js",
         "js/productMemoryView.js",
         "tests/ci/product-logic-browser.mjs",
-        "tests/ci/product-memory-browser.mjs"
+        "tests/ci/product-memory-browser.mjs",
+        "scripts/build-internal-candidate.mjs",
+        "scripts/serve-internal-candidate.mjs",
+        "scripts/internal-candidate/logic-entry.js",
+        "tests/ci/internal-candidate.test.mjs",
+        "tests/ci/product-internal-browser.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "9b30eefb5afa4d9eddda0d854087664eb502e4ef",
       "evidence": [
-        "docs/evidence/rc04/practice/comparison.json"
+        "docs/evidence/rc04/practice/comparison.json",
+        "docs/evidence/rc04/seven/processes.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "开始逻辑和记忆练习的首屏用途、报告解析及七项独立制品。"
+      "next": "七项分离制品以两种真实引擎复跑，正式准入条件沿用。"
     },
     {
       "id": "MQD-078",
@@ -2407,7 +2415,7 @@
       "depends_on": [
         "MQD-077"
       ],
-      "status": "READY",
+      "status": "RUNNING",
       "acceptance": [
         "逐类复核旧题和结果依据",
         "保留旧 ID、记录和权益",
@@ -2415,11 +2423,13 @@
       ],
       "files": [],
       "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "evidence": [
+        "docs/evidence/rc05/legacy-bank/audit.json"
+      ],
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "V2.8 从 bfd75ffe9ea3a7a33f6268c51607c1f4ba8b47a2 开工。"
+      "next": "复核全量 30 项并优先处理压力应对。两个原创练习使用各自独立的环回入口。"
     },
     {
       "id": "MQD-079",

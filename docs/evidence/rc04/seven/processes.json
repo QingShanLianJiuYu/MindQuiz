@@ -1,0 +1,41 @@
+{
+  "tested_commit": "9b30eefb5afa4d9eddda0d854087664eb502e4ef",
+  "steps": {
+    "install": {
+      "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "exit": 0,
+      "stdoutSha256": "c6312e0384ff76c2576d14ac6f7859ddc53d330b8319521ddd1f5c298b899d73",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "contract": {
+      "command": "node --test tests/ci/internal-candidate.test.mjs",
+      "exit": 0,
+      "stdoutSha256": "0bed25e4665dd90e3802e7851ae04cc40ef04690dfc035140239ae8302f8c8cb",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-seven ../seven",
+      "exit": 0,
+      "stdoutSha256": "d2ed88e8d8e7560c4c753746ef92ee2c87f7dfe896248b468ce8d7abd47ffbdb",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-seven ../seven",
+      "exit": 0,
+      "stdoutSha256": "d2ed88e8d8e7560c4c753746ef92ee2c87f7dfe896248b468ce8d7abd47ffbdb",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "chromium": {
+      "command": "node tests/ci/product-internal-browser.mjs ../seven",
+      "exit": 0,
+      "stdoutSha256": "ed29d2d6be4566cf6dc6094c5dec8ff67438976ffba0b7ec9feba6b2b619a1e0",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "webkit": {
+      "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/product-internal-browser.mjs ../seven",
+      "exit": 0,
+      "stdoutSha256": "dbbc925c677b5864379a2900b97e6de6fb0ac38ddf8c0a01d4f3eb103b97df2c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,625 @@
+{
+  "commit": "bfd75ffe9ea3a7a33f6268c51607c1f4ba8b47a2",
+  "legacyBankGitObject": "ad8a968128e1a1fe7637b84d3e93fc5fd25b3997",
+  "bankSameAsPositionAndExhaustiveFixtures": true,
+  "legacyBankSha256": "17e656b0b41cc9d2a1e4b02bd1e45689971eb0de853b86626b54753fac2be78e",
+  "legacy": [
+    {
+      "id": "spirit-animal",
+      "sourceLine": 681,
+      "questions": 10,
+      "options": 40,
+      "results": [
+        "wolf",
+        "eagle",
+        "bear",
+        "fox",
+        "owl",
+        "dolphin",
+        "deer",
+        "leopard",
+        "butterfly",
+        "turtle",
+        "lion",
+        "snake"
+      ],
+      "weightSha256": "6592f8f0a3fc13e5e694a748ecfb2beab640cbca42477dc3c5b92fe0ac55c643",
+      "differentQuestionWeightRows": 10,
+      "fixedLeadingPositions": 0,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": true
+    },
+    {
+      "id": "color-personality",
+      "sourceLine": 695,
+      "questions": 6,
+      "options": 24,
+      "results": [
+        "red",
+        "blue",
+        "yellow",
+        "green",
+        "purple"
+      ],
+      "weightSha256": "0dc85dc551ea48b70d4e55d6d4773b530f751533e0e3312601d7cf4d69669451",
+      "differentQuestionWeightRows": 6,
+      "fixedLeadingPositions": 2,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "love-animal",
+      "sourceLine": 709,
+      "questions": 8,
+      "options": 32,
+      "results": [
+        "cat",
+        "dog",
+        "rabbit",
+        "bear_love"
+      ],
+      "weightSha256": "068dbd1ea840b936ea3165f43f7795832c830be80b89724c6e5f9db4584984a7",
+      "differentQuestionWeightRows": 8,
+      "fixedLeadingPositions": 4,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "career-power",
+      "sourceLine": 723,
+      "questions": 5,
+      "options": 20,
+      "results": [
+        "strategist",
+        "communicator",
+        "creator",
+        "executor"
+      ],
+      "weightSha256": "1ff2b04071afd670fe5d050ba4097c98a3ac6f3e195938d2dcbc6113c1a1d83f",
+      "differentQuestionWeightRows": 5,
+      "fixedLeadingPositions": 4,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "mbti-simple",
+      "sourceLine": 737,
+      "questions": 6,
+      "options": 24,
+      "results": [
+        "explorer",
+        "guardian",
+        "dreamer",
+        "leader"
+      ],
+      "weightSha256": "465f5ed563a25d694f1d13c790688929bfa9b89f637ce6f8135146052a1ffae0",
+      "differentQuestionWeightRows": 6,
+      "fixedLeadingPositions": 4,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "emotion-energy",
+      "sourceLine": 751,
+      "questions": 5,
+      "options": 20,
+      "results": [
+        "sunshine",
+        "ocean",
+        "storm",
+        "forest"
+      ],
+      "weightSha256": "40726990cdcabc89a5f48aa26460884e329a82bd0eda4f032ae2599c4ad24199",
+      "differentQuestionWeightRows": 5,
+      "fixedLeadingPositions": 4,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "dessert-personality",
+      "sourceLine": 765,
+      "questions": 8,
+      "options": 32,
+      "results": [
+        "chocolate",
+        "macaron",
+        "icecream",
+        "cheesecake"
+      ],
+      "weightSha256": "c1042b55fd891af93102e59da7614fd3edf17d311540e7a2a053dd5e2b37fca7",
+      "differentQuestionWeightRows": 8,
+      "fixedLeadingPositions": 4,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "social-role",
+      "sourceLine": 779,
+      "questions": 5,
+      "options": 20,
+      "results": [
+        "host",
+        "listener",
+        "joker",
+        "advisor"
+      ],
+      "weightSha256": "5574ce844b71b1b4fbefb4e42d0795978d35c5e1501261a08c381b55ebb290dc",
+      "differentQuestionWeightRows": 5,
+      "fixedLeadingPositions": 4,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "mental-age",
+      "sourceLine": 793,
+      "questions": 5,
+      "options": 20,
+      "results": [
+        "child",
+        "youth",
+        "mature",
+        "sage"
+      ],
+      "weightSha256": "4af4431652cdf417871cf9c8009879b87b80fdeb61b80e83aea6afb046c0eda8",
+      "differentQuestionWeightRows": 4,
+      "fixedLeadingPositions": 4,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "attachment-type",
+      "sourceLine": 807,
+      "questions": 8,
+      "options": 32,
+      "results": [
+        "secure",
+        "anxious",
+        "avoidant",
+        "fearful"
+      ],
+      "weightSha256": "d95fb2976555840f307f6fe99ad3b9c4fcf83ff233be78968f9a3a3f3ffcb9b5",
+      "differentQuestionWeightRows": 8,
+      "fixedLeadingPositions": 4,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "past-life",
+      "sourceLine": 821,
+      "questions": 5,
+      "options": 20,
+      "results": [
+        "warrior",
+        "artist",
+        "healer",
+        "scholar"
+      ],
+      "weightSha256": "f3844e895a1524cb8307005afecd0a0bdabd8904ab93e441ee2719ffca287608",
+      "differentQuestionWeightRows": 5,
+      "fixedLeadingPositions": 4,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "enneagram-simple",
+      "sourceLine": 835,
+      "questions": 9,
+      "options": 36,
+      "results": [
+        "type1",
+        "type2",
+        "type3",
+        "type4",
+        "type5",
+        "type6",
+        "type7",
+        "type8",
+        "type9"
+      ],
+      "weightSha256": "ec43597a8d12bf7e308755428179b754a3325ad99a7c40e59ed60cbb76be7e86",
+      "differentQuestionWeightRows": 9,
+      "fixedLeadingPositions": 0,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "ghibli-character",
+      "sourceLine": 849,
+      "questions": 8,
+      "options": 32,
+      "results": [
+        "chihiro",
+        "sophie",
+        "kiki",
+        "totoro",
+        "san",
+        "ponyo",
+        "howl",
+        "nausicaa"
+      ],
+      "weightSha256": "161cc17e892a63a9d40d55ba58b1a221624dda6fbdbc2af72acb77378fb36c66",
+      "differentQuestionWeightRows": 8,
+      "fixedLeadingPositions": 0,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "ei-person",
+      "sourceLine": 863,
+      "questions": 5,
+      "options": 20,
+      "results": [
+        "extrovert",
+        "introvert"
+      ],
+      "weightSha256": "4f28396797d2df04f1d7cce97c3fe8d9329f3eb7d4e43c8efa378988a31fe67b",
+      "differentQuestionWeightRows": 2,
+      "fixedLeadingPositions": 2,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": true
+    },
+    {
+      "id": "love-ideal-type",
+      "sourceLine": 877,
+      "questions": 8,
+      "options": 32,
+      "results": [
+        "romantic",
+        "stable",
+        "adventurous",
+        "intellectual",
+        "nurturing"
+      ],
+      "weightSha256": "586a6a51cb0c814b04ae1604eed7e97f5fb8fd903566eae6e11b211586835f30",
+      "differentQuestionWeightRows": 7,
+      "fixedLeadingPositions": 2,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "thinking-patterns",
+      "sourceLine": 891,
+      "questions": 6,
+      "options": 24,
+      "results": [
+        "logical",
+        "intuitive",
+        "emotional",
+        "practical"
+      ],
+      "weightSha256": "398e1e184e1226d06c32a0ebfbd2b1764726df348b5264f63985c346808aff89",
+      "differentQuestionWeightRows": 1,
+      "fixedLeadingPositions": 4,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "decision-style",
+      "sourceLine": 905,
+      "questions": 6,
+      "options": 24,
+      "results": [
+        "rational",
+        "intuitive",
+        "emotional",
+        "practical"
+      ],
+      "weightSha256": "398e1e184e1226d06c32a0ebfbd2b1764726df348b5264f63985c346808aff89",
+      "differentQuestionWeightRows": 1,
+      "fixedLeadingPositions": 4,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "learning-style",
+      "sourceLine": 919,
+      "questions": 7,
+      "options": 28,
+      "results": [
+        "visual",
+        "auditory",
+        "kinesthetic",
+        "reading"
+      ],
+      "weightSha256": "7f7aac7d7ab1ec17930ad6b958b5814772484ef78a6678977d56c913d36e0043",
+      "differentQuestionWeightRows": 1,
+      "fixedLeadingPositions": 4,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "stress-coping",
+      "sourceLine": 933,
+      "questions": 6,
+      "options": 24,
+      "results": [
+        "problemSolving",
+        "emotionRegulation",
+        "avoidance",
+        "supportSeeking"
+      ],
+      "weightSha256": "398e1e184e1226d06c32a0ebfbd2b1764726df348b5264f63985c346808aff89",
+      "differentQuestionWeightRows": 1,
+      "fixedLeadingPositions": 4,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "inner-animal",
+      "sourceLine": 947,
+      "questions": 8,
+      "options": 32,
+      "results": [
+        "lion",
+        "fox",
+        "dolphin",
+        "owl",
+        "butterfly",
+        "bear"
+      ],
+      "weightSha256": "7980e0d52658a771619a9d692daafecf39417c4d97ad07508d6f6e90c50ebbf3",
+      "differentQuestionWeightRows": 8,
+      "fixedLeadingPositions": 0,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "work-animal",
+      "sourceLine": 961,
+      "questions": 8,
+      "options": 32,
+      "results": [
+        "lion",
+        "dolphin",
+        "owl",
+        "fox",
+        "ant"
+      ],
+      "weightSha256": "7688a708420f6d76086d6d867e7369ff9f9da5345cefb2d5d6ae0d56a17fbef9",
+      "differentQuestionWeightRows": 8,
+      "fixedLeadingPositions": 0,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "company-fit",
+      "sourceLine": 975,
+      "questions": 6,
+      "options": 24,
+      "results": [
+        "innovative",
+        "stable",
+        "collaborative",
+        "autonomous"
+      ],
+      "weightSha256": "398e1e184e1226d06c32a0ebfbd2b1764726df348b5264f63985c346808aff89",
+      "differentQuestionWeightRows": 1,
+      "fixedLeadingPositions": 4,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "meeting-role",
+      "sourceLine": 989,
+      "questions": 6,
+      "options": 24,
+      "results": [
+        "facilitator",
+        "innovator",
+        "analyst",
+        "coordinator",
+        "executor"
+      ],
+      "weightSha256": "0dfc765afae11d8e4dbf066cc5db362537ba00bb4c7b9eef4ec423a3d3bcb2db",
+      "differentQuestionWeightRows": 6,
+      "fixedLeadingPositions": 0,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": true
+    },
+    {
+      "id": "love-weakness",
+      "sourceLine": 1003,
+      "questions": 8,
+      "options": 32,
+      "results": [
+        "dependent",
+        "detached",
+        "controlling",
+        "selfSacrificing",
+        "avoidant"
+      ],
+      "weightSha256": "b5e53fea74309b67fd53493a975aa88f3d901bdb054fe45a834ad4020e1986c8",
+      "differentQuestionWeightRows": 4,
+      "fixedLeadingPositions": 0,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "love-color",
+      "sourceLine": 1017,
+      "questions": 7,
+      "options": 28,
+      "results": [
+        "red",
+        "blue",
+        "green",
+        "purple",
+        "gold"
+      ],
+      "weightSha256": "924b6d8f72d84d4b7cbee1d02eb17a8227249c7992c8cd9e1bc5ab62bf1fa0b3",
+      "differentQuestionWeightRows": 3,
+      "fixedLeadingPositions": 0,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "life-movie",
+      "sourceLine": 1031,
+      "questions": 7,
+      "options": 28,
+      "results": [
+        "adventure",
+        "romance",
+        "family",
+        "mystery",
+        "fantasy"
+      ],
+      "weightSha256": "1065d4c1cbeeb6f2b7431f10a22adc2f72d9e2108e77e228630f32af27a88899",
+      "differentQuestionWeightRows": 7,
+      "fixedLeadingPositions": 0,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "breakup-recovery",
+      "sourceLine": 1045,
+      "questions": 5,
+      "options": 20,
+      "results": [
+        "fast",
+        "medium",
+        "slow",
+        "long"
+      ],
+      "weightSha256": "60617e2f4a83fc198b7dc1448c18393e3b0a5306670ce6bcfc45a4706168b424",
+      "differentQuestionWeightRows": 5,
+      "fixedLeadingPositions": 0,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    },
+    {
+      "id": "communication-style",
+      "sourceLine": 1059,
+      "questions": 6,
+      "options": 24,
+      "results": [
+        "direct",
+        "analytical",
+        "expressive",
+        "amiable"
+      ],
+      "weightSha256": "3df8b88d40d658ec962ef463b85ede117edb94b9f71bd53d6611c9e4ee305870",
+      "differentQuestionWeightRows": 6,
+      "fixedLeadingPositions": 0,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": true
+    },
+    {
+      "id": "happiness-source",
+      "sourceLine": 1073,
+      "questions": 6,
+      "options": 24,
+      "results": [
+        "relational",
+        "achievement",
+        "freedom",
+        "serenity"
+      ],
+      "weightSha256": "2712fe4392b7b400893c3001b754d56e4b3f62975d313fb1d9f168ad7b3725fa",
+      "differentQuestionWeightRows": 2,
+      "fixedLeadingPositions": 4,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": true
+    },
+    {
+      "id": "inner-child",
+      "sourceLine": 1087,
+      "questions": 6,
+      "options": 30,
+      "results": [
+        "explorer",
+        "creative",
+        "caregiver",
+        "wounded",
+        "joyful"
+      ],
+      "weightSha256": "22d01cf400961c403a15394483dc6854e7ac54a1a38d0ee84a0771587686145c",
+      "differentQuestionWeightRows": 6,
+      "fixedLeadingPositions": 5,
+      "sourceFields": [],
+      "sameLegacyIdHasDistinctFiveCatalogCandidate": false
+    }
+  ],
+  "upgradeFocus": {
+    "matrix": [
+      [
+        3,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        3
+      ]
+    ],
+    "rowsFixed": [
+      {
+        "answerSequence": "AAAAAAA",
+        "key": "visual",
+        "scores": {
+          "visual": 21,
+          "auditory": 7,
+          "kinesthetic": 0,
+          "reading": 0
+        }
+      },
+      {
+        "answerSequence": "BBBBBBB",
+        "key": "auditory",
+        "scores": {
+          "visual": 0,
+          "auditory": 21,
+          "kinesthetic": 7,
+          "reading": 0
+        }
+      },
+      {
+        "answerSequence": "CCCCCCC",
+        "key": "kinesthetic",
+        "scores": {
+          "visual": 0,
+          "auditory": 0,
+          "kinesthetic": 21,
+          "reading": 7
+        }
+      },
+      {
+        "answerSequence": "DDDDDDD",
+        "key": "reading",
+        "scores": {
+          "visual": 7,
+          "auditory": 0,
+          "kinesthetic": 0,
+          "reading": 21
+        }
+      }
+    ],
+    "exactRelatedMatrixIds": [
+      "decision-style",
+      "thinking-patterns",
+      "company-fit",
+      "stress-coping"
+    ],
+    "oldResultDescriptionLines": [
+      1443,
+      1444,
+      1445,
+      1446
+    ]
+  }
+}

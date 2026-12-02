@@ -52,7 +52,9 @@ test('standalone HTTP host serves the verified bytes and only the release paths'
       '/js/data.js', '/js/main.js', '/js/auth.js', '/js/admin.js', '/js/paywall.js',
       '/admin.html', '/recharge.html', '/assets/pay.jpg', '/artifact-manifest.json',
       '/candidate/tests/big-five', '/candidate/tests/unknown', '/docs/QA.md', '/server/package.json',
-      ...['big-five', 'logic-challenge', 'sequence-memory', 'career-interests', 'pair-planning', 'decision-checklist']
+      '/js/productDailyReset.js', '/js/productStudyRecall.js',
+      ...['big-five', 'logic-challenge', 'sequence-memory', 'career-interests', 'pair-planning', 'decision-checklist',
+        'daily-reset-reflection', 'study-recall-practice']
         .map(id => `/candidate/research/${id}/`),
     ];
     for (const path of excluded) {
