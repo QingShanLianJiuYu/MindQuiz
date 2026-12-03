@@ -158,7 +158,7 @@ Assert-Check ($Sha256 -match '^[0-9a-f]{64}$' -and $Commit -match '^[0-9a-f]{40}
 Assert-Check ((Get-FileHash -LiteralPath $Archive -Algorithm SHA256).Hash -ieq $Sha256) 'ZIP SHA-256 differs.'
 $cmd = Join-Path $env:SystemRoot 'System32\cmd.exe'
 $systemPath = Join-Path $env:SystemRoot 'System32'
-$current = (Get-Command node.exe -CommandType Application).Source
+$current = (Get-Command node.exe -CommandType Application | Select-Object -First 1).Source
 $currentVersion = & $current --version
 $old = Join-Path $OldNodeDirectory 'node.exe'
 $oldVersion = & $old --version

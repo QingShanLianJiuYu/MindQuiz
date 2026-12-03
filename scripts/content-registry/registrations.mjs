@@ -39,6 +39,7 @@ const sources = [
   {
     id: 'tide-letter-story', mode: 'branching', profiles: ['v31', 'v32'], cover: 'assets/internal-candidate/tide-letter-story.webp',
     bank: ['js/productTideStoryContent.js', 'tideLetterStory'], content: 'docs/evidence/rc18/tide-letter-story/README.md',
+    presentationByProfile: { v32: ['js/productTideStoryExperience.js', 'tideStoryPresentationVersion'] },
     artwork: 'docs/evidence/rc18/tide-letter-story/asset.json', links: [['js/productTideStory.js', 'twilight-station-story']],
   },
   {

@@ -10,7 +10,7 @@ const scoringNames = {
   recall: '按学习回顾题得分', 'branch-routing': '选择决定后续场景和结局', unscored: '无分数',
 };
 const unitNames = { questions: '道题', rounds: '轮', scenes: '个场景', choices: '个选项' };
-const versionNames = { content: '内容', scoring: '计分', report: '报告', routing: '路由', ending: '结局', interaction: '交互' };
+const versionNames = { content: '内容', scoring: '计分', report: '报告', routing: '路由', ending: '结局', interaction: '交互', presentation: '呈现' };
 const statusNames = {
   pending: '待确认', implemented: '已实现', recorded: '已记录',
   'candidate-reviewed': '已完成内部候选评审',
@@ -251,15 +251,16 @@ function buildDiff(comparison) {
   const body = node('comparison-body');
   const counts = `新增 ${comparison.added.length} 项，变更 ${comparison.changed.length} 项，移除 ${comparison.removed.length} 项`;
   node('comparison-title').textContent = `版本对照 ${profileNames[comparison.from]} → ${profileNames[snapshot.profile]}`;
-  body.append(element('p', counts, 'diff-totals'));
+  body.append(element('p', counts, 'diff-totals'), element('p', '对照包括登记版本、练习材料及相关内容。'));
   for (const [label, rows] of [['新增', comparison.added], ['移除', comparison.removed]]) {
     if (rows.length) body.append(element('h3', label), bullet(rows.map(id => document.createTextNode(byId.get(id)?.name ?? id)), true));
   }
   if (comparison.changed.length) body.append(element('h3', '变更明细'));
   for (const { id, before, after } of comparison.changed) {
-    const delta = Object.entries(after.versions)
-      .filter(([key, current]) => before.versions[key] !== current)
-      .map(([key, current]) => [versionNames[key], `${before.versions[key] ?? '无'} → ${current}`]);
+    const axes = new Set([...Object.keys(before.versions), ...Object.keys(after.versions)]);
+    const delta = [...axes]
+      .filter(key => before.versions[key] !== after.versions[key])
+      .map(key => [versionNames[key] ?? key, `${before.versions[key] ?? '无'} → ${after.versions[key] ?? '无'}`]);
     if (JSON.stringify(before.variants) !== JSON.stringify(after.variants)) {
       const describe = value => value?.map(row => `${row.id}（${row.versions.content}）`).join('、') || '无';
       delta.push(['固定材料', `${describe(before.variants)} → ${describe(after.variants)}`]);
@@ -267,6 +268,10 @@ function buildDiff(comparison) {
     if (JSON.stringify(before.generation) !== JSON.stringify(after.generation)) {
       const describe = value => value ? `${value.versions.content}，上限 ${value.groupLimit} 组` : '无';
       delta.push(['续练策略', `${describe(before.generation)} → ${describe(after.generation)}`]);
+    }
+    if (JSON.stringify(before.recommendations) !== JSON.stringify(after.recommendations)) {
+      const describe = value => value.map(id => byId.get(id)?.name ?? id).join('、') || '无';
+      delta.push(['相关内容', `${describe(before.recommendations)} → ${describe(after.recommendations)}`]);
     }
     const row = element('section', undefined, 'diff-row');
     row.append(element('h4', byId.get(id)?.name ?? id), definition(delta, 'version-list'));

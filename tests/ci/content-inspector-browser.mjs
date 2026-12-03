@@ -14,7 +14,8 @@ const matrix = {
   },
   'v32:v31': {
     title: '版本对照 V3.1 → V3.2',
-    deltaCounts: '新增 0 项，变更 0 项，移除 0 项',
+    deltaCounts: '新增 0 项，变更 3 项，移除 0 项',
+    deltaDetails: /呈现[\s\S]*tide-letter-rc24-presentation-v1/,
   },
 };
 const comparisonExpected = matrix[`${profile}:${baselineProfile}`];
@@ -112,7 +113,10 @@ async function journey(name, viewport, touch) {
       await task(select.getByRole('button', { name: /读完一小段/ }));
       assert.match(await select.innerText(), /读完一小段，试着讲出来/);
     } else {
-      assert.equal(await entry.getByRole('button').count(), 0);
+      assert.equal(await entry.getByRole('button').count(), 3);
+      await task(entry.getByRole('button', { name: /退潮邮亭/ }));
+      await select.getByText('tide-letter-rc24-presentation-v1', { exact: true }).waitFor();
+      assert.equal(await comparisonBody.getByText('相关内容', { exact: true }).count(), 2);
       await page.getByLabel('对照范围').selectOption('new');
       assert.equal(await entry.getByRole('button').count(), 0);
       await task(page.getByRole('button', { name: '清除筛选' }));

@@ -37,9 +37,11 @@ jobs:
       - name: Capture the supported old-version test fixture
         shell: pwsh
         run: |
-          $old = (Get-Command node.exe -CommandType Application).Source
+          $old = (Get-Command node.exe -CommandType Application | Select-Object -First 1).Source
+          $version = & $old --version
+          if ($LASTEXITCODE -ne 0 -or $version -ne 'v20.19.0') { throw "Unexpected old Node fixture: $version." }
           "MQ_WINDOWS_OLD_NODE_DIR=$(Split-Path $old -Parent)" >> $env:GITHUB_ENV
-          & $old --version
+          $version
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

@@ -9,7 +9,7 @@ export async function readVerifiedRegistry(profile, directory) {
 export function compareRegistryVersions(baseline, candidate) {
   const earlier = new Map(baseline.entries.map(entry => [entry.id, entry]));
   const current = new Map(candidate.entries.map(entry => [entry.id, entry]));
-  const version = ({ versions, variants, generation }) => ({ versions, variants, generation });
+  const version = ({ versions, variants, generation, recommendations }) => ({ versions, variants, generation, recommendations });
   return {
     from: baseline.profile,
     added: [...current.keys()].filter(id => !earlier.has(id)),

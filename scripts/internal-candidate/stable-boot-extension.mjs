@@ -5,28 +5,29 @@ export const stableBootExtension = {
   routes: {},
   sourceFiles: [],
   adaptFiles(files) {
-    const path = 'js/candidate-boot.js';
-    let source = files.get(path)?.toString('utf8');
-
-    function replace(marker, next) {
+    function replace(path, marker, next) {
+      const source = files.get(path)?.toString('utf8');
       assert.equal(source?.split(marker).length, 2, `Unexpected stable startup marker in ${path}`);
-      source = source.replace(marker, () => next);
+      files.set(path, Buffer.from(source.replace(marker, () => next)));
     }
 
     // Keep the loading panel painted until every catalog dependency is ready.
     // Group the cards and remove the panel in the same task as the initial mount.
-    replace("    const { mountCandidate } = await import('./candidate-entry.js');", `    const [{ mountCandidate }, { mountCatalogDiscovery, mountDirectoryImages }] = await Promise.all([
+    const boot = 'js/candidate-boot.js';
+    replace(boot, "    const { mountCandidate } = await import('./candidate-entry.js');", `    const [{ mountCandidate }, { mountCatalogDiscovery, mountDirectoryImages }] = await Promise.all([
       import('./candidate-entry.js'),
       import('./productCatalogDiscovery.js'),
     ]);`);
-    replace("    const { mountCatalogDiscovery, mountDirectoryImages } = await import('./productCatalogDiscovery.js');\n", '');
+    replace(boot, "    const { mountCatalogDiscovery, mountDirectoryImages } = await import('./productCatalogDiscovery.js');\n", '');
 
     // Choose high-priority covers using the final viewport, after anchor restoration.
-    replace('    mountDirectoryImages();\n', '');
+    replace(boot, '    mountDirectoryImages();\n', '');
     const restored = "        returnLink.scrollIntoView({ block: 'nearest' });\n      }\n    }";
-    replace(restored, restored + '\n    mountDirectoryImages();');
+    replace(boot, restored, restored + '\n    mountDirectoryImages();');
 
-    files.set(path, Buffer.from(source));
+    // The compact single-column catalog puts the next topic nearer the fold.
+    replace('js/productCatalogDiscovery.js', "rootMargin: '160px 0px'",
+      "rootMargin: matchMedia('(max-width: 550px)').matches ? '128px 0px' : '160px 0px'");
 
     // Contain the loading panel's top margin so the body stays at y=0.
     const styles = 'css/candidate-shell.css';

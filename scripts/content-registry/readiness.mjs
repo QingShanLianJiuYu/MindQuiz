@@ -22,6 +22,12 @@ const flowReceipts = {
   'observation-challenge': { test: 'product-observation-browser', scope: 'four-observation-rounds',
     covers: row => row.result === 'pass' && row.changedPositions?.length === 4 && row.resumed === false, writes: 'answerStorageWrites' },
 };
+const tideExperience = {
+  test: 'product-story-experience-browser', scope: 'four-fiction-endings-revisions-and-explicit-invitation', writes: 'writes',
+  covers: row => new Set(row.complete?.map(item => item.ending)).size === 4 &&
+    row.complete.every(item => item.changedMethod !== item.ending && item.changedLocation !== item.ending) &&
+    row.exitCleared === true && row.sameGenericPng === true,
+};
 const browsers = ['chromium', 'webkit'];
 
 async function evidenceFile(sourceRoot, path, optional = false) {
@@ -112,7 +118,7 @@ export async function sourceReadiness(record, assets, files, sourceRoot) {
 }
 
 async function archiveExperience(record, context) {
-  const rule = flowReceipts[record.id];
+  const rule = record.id === 'tide-letter-story' && context.profile === 'v32' ? tideExperience : flowReceipts[record.id];
   if (!rule || !context.directory || context.artifact.profileId === 'mindquiz-internal-v3-v1') return null;
   const paths = browsers.map(engine => `${rule.test}-${engine}`);
   if (paths.some(path => {

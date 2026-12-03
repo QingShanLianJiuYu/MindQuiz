@@ -349,9 +349,16 @@ async function readEntries(manifest, files, entries, discovery, context) {
       }
       const generation = record.generatedFrom && profiles.get(manifest.profile) !== 'v3'
         ? await describeGeneration(load, record.generatedFrom, bank) : null;
-      const scoring = mode === 'observation' ? 'correctness' : mode === 'branching' ? 'branch-routing' : mode;
+      const presentation = record.presentationByProfile?.[profiles.get(manifest.profile)];
       const modules = [manifest.routes[path], ...record.contentSources, ...record.reportSources,
         ...(record.variants ? [record.variants[0]] : []), ...(generation ? [record.generatedFrom] : [])];
+      if (presentation) {
+        const version = await load(...presentation);
+        assert.ok(validId(version) && /-presentation-v\d+$/u.test(version), `${id}: invalid presentation version`);
+        result.versions.presentation = version;
+        modules.push(presentation[0]);
+      }
+      const scoring = mode === 'observation' ? 'correctness' : mode === 'branching' ? 'branch-routing' : mode;
       const readiness = await contentReadiness(record, source, modules, files, context);
       resultEntries.push({ id, name: bank.name, summary: synopsis, mode, scoring, topic: topicById.get(id) ?? null, route: path, placement,
         ...result, ...(variants ? { variants } : {}), ...(generation ? { generation } : {}), assets, rights: record.rights, storage: record.privacy,
