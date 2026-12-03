@@ -330,7 +330,7 @@ async function deriveInternal(files, baseDigest, variant) {
 async function expectedInternal(baseArtifact, variant) {
   // Recreate the exact unconfigured five-topic build from this checkout. Both
   // build and verify bind the recorded digest to its actual original manifest.
-  const staging = await mkdtemp(join(tmpdir(), 'mindquiz-internal-base-'));
+  const staging = await mkdtemp(join(await realpath(tmpdir()), 'mindquiz-internal-base-'));
   try {
     const root = join(staging, 'five');
     const normal = await buildCandidate(root, { publicOrigin: null });

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -280,7 +280,7 @@ async function describeGeneration(load, module, bank) {
 }
 
 async function readEntries(manifest, files, entries, discovery, context) {
-  const staging = await mkdtemp(join(tmpdir(), 'mindquiz-content-registry-'));
+  const staging = await mkdtemp(join(await realpath(tmpdir()), 'mindquiz-content-registry-'));
   // Import only this verified build's allowlisted source modules, using its Map
   // of bytes so inspection cannot race a replaced file on the artifact path.
   try {

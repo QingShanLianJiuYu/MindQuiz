@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFile, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import { buildCandidate, candidateManifestFile, verifyCandidateArtifact } from '../../scripts/build-candidate.mjs';
 import { buildInternalCandidate, internalManifestFile, verifyInternalCandidate } from '../../scripts/build-internal-candidate.mjs';
 import { startInternalCandidate } from '../../scripts/serve-internal-candidate.mjs';
@@ -115,4 +118,24 @@ test('V3 topics, new materials and story stay within the explicitly opted-in pro
       }
     } finally {await site.close();}
   }
+});
+
+test('an aliased system temp directory keeps verified V3.2 staging paths canonical', async t => {
+  const work = await mkdtemp(join(await realpath(tmpdir()), 'mindquiz-internal-temp-'));
+  t.after(() => rm(work, { recursive: true, force: true }));
+  const nativeTemp = join(work, 'actual-temp');
+  const alias = join(work, 'alias-temp');
+  await mkdir(nativeTemp);
+  await symlink(nativeTemp, alias, 'junction');
+
+  const output = join(work, 'v32');
+  const command = fileURLToPath(new URL('../../scripts/build-internal-candidate.mjs', import.meta.url));
+  const run = promisify(execFile);
+  const options = { env: { ...process.env, TMP: alias, TEMP: alias, TMPDIR: alias } };
+  const built = await run(process.execPath, [command, '--internal-v32', output], options);
+  const verified = await run(process.execPath, [command, '--verify-internal-v32', output], options);
+  const manifest = JSON.parse(built.stdout);
+  assert.equal(manifest.profile, 'mindquiz-internal-v32-v1');
+  assert.equal(manifest.testIds.length, 12);
+  assert.deepEqual(JSON.parse(verified.stdout), manifest);
 });
