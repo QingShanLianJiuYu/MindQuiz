@@ -1,0 +1,22 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Internal artifact does not match the verified five-topic base manifest.
++ actual - expected
+
++ '73739d9b670a0c8c8e6ec9c86d0cac0ed2f5e604cd985173cd307c538edcd083'
+- '571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf'
+
+    at verifyInternalCandidate (file:///workspace/MindQuiz/scripts/build-internal-candidate.mjs:372:10)
+    at async startInternalCandidate (file:///workspace/MindQuiz/scripts/serve-internal-candidate.mjs:10:31)
+    at async file:///workspace/MindQuiz/tests/ci/product-candidate-touch-browser.mjs:16:76 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '73739d9b670a0c8c8e6ec9c86d0cac0ed2f5e604cd985173cd307c538edcd083',
+  expected: '571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-02",
+  "updated_on": "2026-12-03",
   "timezone": "Asia/Shanghai",
   "branch": "codex/mindquiz-development",
   "status_values": [
@@ -3122,6 +3122,238 @@
       "blocker": null,
       "unblock_when": null,
       "next": "按 MQD-017 的实体手机、真实 Safari 和完整读屏清单验收，真实参与者与正式审批各按现有条件。"
+    },
+    {
+      "id": "MQD-099",
+      "stage": "RC17-R01",
+      "title": "十项 V3 真实体验与弱网基线",
+      "user_value": "十项 V3 真实体验与弱网基线",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "VERIFIED",
+      "acceptance": [
+        "独立制品十条完整路径及窄屏、前进后退、历史",
+        "重复冷加载并口径对齐"
+      ],
+      "files": [
+        "scripts/build-internal-candidate.mjs",
+        "tests/ci/product-candidate-touch-browser.mjs"
+      ],
+      "tested_code": "c60f849a982e06f91a2735e6f08f7fa65fd116b3",
+      "evidence": [
+        "docs/evidence/v31/baseline/trips.jsonl",
+        "docs/evidence/v31/baseline/resources.jsonl",
+        "docs/evidence/v31/weighted-touch/touch-trace-chromium.jsonl",
+        "docs/evidence/v31/weighted-touch/touch-trace-webkit.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "对照目录图像加载，并把四种范围共同的短屏连触修复纳入 MQD-108。"
+    },
+    {
+      "id": "MQD-100",
+      "stage": "RC17-R02",
+      "title": "优先可见目录插画并按需加载",
+      "user_value": "优先可见目录插画并按需加载",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-099"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "同制品同条件多轮对照和可见插画验证",
+        "故障回退、滚动与布局稳定保留"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "以实际制品、原始证据和退出码按依赖推进。"
+    },
+    {
+      "id": "MQD-101",
+      "stage": "RC18-R01",
+      "title": "原创有意义分支的短篇故事",
+      "user_value": "原创有意义分支的短篇故事",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-099"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "比较固定、受限分支、自由引擎",
+        "完整可达路径、退回、重启和重复点击实测"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "以实际制品、原始证据和退出码按依赖推进。"
+    },
+    {
+      "id": "MQD-102",
+      "stage": "RC18-R02",
+      "title": "原创故事插画、结局和复玩体验",
+      "user_value": "原创故事插画、结局和复玩体验",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-101"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "可识别而不同于旧故事、素材留出处",
+        "真实双引擎、结局与隐私"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "以实际制品、原始证据和退出码按依赖推进。"
+    },
+    {
+      "id": "MQD-103",
+      "stage": "RC19-R01",
+      "title": "候选内容登记和准入校验",
+      "user_value": "候选内容登记和准入校验",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-099"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "从实际候选核对元数据、版本和权利",
+        "重复、错误范围、失效资源及推荐反例"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "以实际制品、原始证据和退出码按依赖推进。"
+    },
+    {
+      "id": "MQD-104",
+      "stage": "RC19-R02",
+      "title": "本机内容检查和版本差异",
+      "user_value": "本机内容检查和版本差异",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-103"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "比较文档、只读工具和 CMS",
+        "只读检查实际站点、候选差异及缺项"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "以实际制品、原始证据和退出码按依赖推进。"
+    },
+    {
+      "id": "MQD-105",
+      "stage": "RC20-R01",
+      "title": "数字记忆复练与可复核新材料",
+      "user_value": "数字记忆复练与可复核新材料",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-099"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "对比已有固定材料与受约束生成",
+        "原组和计分保护、固定种子与会话清理"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "以实际制品、原始证据和退出码按依赖推进。"
+    },
+    {
+      "id": "MQD-106",
+      "stage": "RC20-R02",
+      "title": "精品原创观察挑战",
+      "user_value": "精品原创观察挑战",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-099"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "证据证明与现有逻辑、记忆和故事用途不同",
+        "原画、固定答案、键盘、真浏览器和隐私"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "以实际制品、原始证据和退出码按依赖推进。"
+    },
+    {
+      "id": "MQD-107",
+      "stage": "RC21",
+      "title": "Windows 启动方式和可追溯体验交付",
+      "user_value": "Windows 启动方式和可追溯体验交付",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-100",
+        "MQD-102",
+        "MQD-104",
+        "MQD-105",
+        "MQD-106"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "准确源码的 ZIP 及独立校验、真实浏览器解包启动",
+        "Windows 入口及未测条件、五项 P0 签收清单"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "以实际制品、原始证据和退出码按依赖推进。"
+    },
+    {
+      "id": "MQD-108",
+      "stage": "RC22",
+      "title": "综合真实运行及回归修订",
+      "user_value": "综合真实运行及回归修订",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-099"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "继续独立体验和有效缺陷修订",
+        "实际精确本机与托管质量门"
+      ],
+      "files": [],
+      "tested_code": "c60f849a982e06f91a2735e6f08f7fa65fd116b3",
+      "evidence": [
+        "docs/evidence/v31/weighted-touch/new-regression-on-baseline.stderr"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "完成短屏同点触控修订与后续整合候选的精确质量门。"
     }
   ]
 }

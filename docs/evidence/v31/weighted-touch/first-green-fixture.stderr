@@ -1,0 +1,18 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /请先选择/. Input:
+
+''
+
+    at file:///workspace/MindQuiz/tests/ci/product-candidate-touch-browser.mjs:43:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: /请先选择/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

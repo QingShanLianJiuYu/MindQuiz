@@ -2,6 +2,7 @@
 import { candidateCharacterArt, candidateTopic } from './productArt.js';
 import { candidateWordmark, installCandidateBrand } from './productBrand.js';
 import { candidateCardFields, candidatePublicUrl, renderCandidateCardPreview } from './productShare.js';
+import { guardQuizAdvanceTap } from './quizModal.js';
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
 function text(value) {
@@ -130,6 +131,7 @@ export function renderCandidateIntro(test, container, { canResume = false, notic
 export function renderCandidateQuestion(test, index, selectedOption, container, {
   answeredCount = 0, error = '', draftEnabled = false, showDraftControl = false, notice: message = '', renderVisual,
 } = {}) {
+  guardQuizAdvanceTap(container);
   const question = test.questions[index];
   const total = test.questions.length;
   const label = index + 1 === total ? '查看结果' : '下一题';

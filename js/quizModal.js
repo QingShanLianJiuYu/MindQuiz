@@ -1,3 +1,46 @@
+const touchGuardedPanels = new WeakSet();
+const repeatWindowMs = 350;
+const repeatRadiusPx = 6;
+
+function sameTouchPoint(first, second) {
+  return Math.hypot(first.clientX - second.clientX, first.clientY - second.clientY) <= repeatRadiusPx;
+}
+
+// Safari and WebKit may report a trusted touch click as mouse with detail 1.
+// Match it to the preceding pointerdown, then check whether Next replaced the question.
+export function guardQuizAdvanceTap(content) {
+  if (touchGuardedPanels.has(content)) return;
+  touchGuardedPanels.add(content);
+  let touchDown;
+  let previousAdvance;
+
+  content.addEventListener('pointerdown', event => {
+    touchDown = event.isTrusted && event.pointerType === 'touch' ? event : undefined;
+  }, { capture: true });
+  content.addEventListener('pointercancel', () => { touchDown = undefined; }, { capture: true });
+  content.addEventListener('click', event => {
+    const trustedTouch = event.isTrusted && touchDown && sameTouchPoint(touchDown, event);
+    touchDown = undefined;
+    if (!trustedTouch) {
+      previousAdvance = undefined;
+      return;
+    }
+
+    const action = event.target.closest('[data-action]')?.dataset.action;
+    const question = content.querySelector('[data-quiz-current]')?.textContent;
+    if (action === 'select-option' && question && previousAdvance && previousAdvance.question !== question
+        && event.timeStamp - previousAdvance.timeStamp <= repeatWindowMs && sameTouchPoint(previousAdvance, event)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
+
+    previousAdvance = action === 'next-question' && question
+      ? { question, timeStamp: event.timeStamp, clientX: event.clientX, clientY: event.clientY }
+      : undefined;
+  }, { capture: true });
+}
+
 /** The shared quiz panel's focus, animation and visibility state. */
 export function createQuizModal(panel, content) {
   let closeTimer;
