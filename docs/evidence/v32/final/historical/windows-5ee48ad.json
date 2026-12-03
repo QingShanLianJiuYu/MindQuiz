@@ -1,0 +1,36 @@
+{
+  "exactSource": "5ee48ad7c1218511a54aff143774dea9db756c0e",
+  "windows": {
+    "run": 47028442391,
+    "job": 143987074656,
+    "conclusion": "success",
+    "watchExit": 0,
+    "operatingSystem": "Microsoft Windows NT 10.0.20348.0",
+    "node": "v22.23.5",
+    "link": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/47028442391",
+    "proofRows": 5,
+    "packageBytes": 2179283,
+    "packageSha256": "affa2fbff2c68d54101071ea0072f0fad504fe57b76a279ff0a69629df0093af",
+    "artifactsUploaded": 0
+  },
+  "previousFailures": [
+    {
+      "run": 47027453065,
+      "source": "3a45eb264d86b120df76ca07aea94090aeb48057",
+      "reason": "PowerShell found two installed Node paths and passed both as one executable."
+    },
+    {
+      "run": 47028014703,
+      "source": "5813b119cc82852b7ee93e1f0f8db0ec0b2bcbe1",
+      "reason": "Internal independent rebuild chose an uncanonicalized temporary parent."
+    }
+  ],
+  "cleanLinuxReplica": {
+    "manifestSha256": "3bb803adc6d00e14205a331ee4919ac094eb6dfaeee492ac9ff17646d9ace041",
+    "staticFiles": 92,
+    "tests": 12,
+    "sameManifest": true,
+    "platformZipHashDiffers": true
+  },
+  "ownerPhysicalDevice": "pending"
+}

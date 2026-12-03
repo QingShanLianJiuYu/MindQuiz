@@ -1,6 +1,14 @@
 # MindQuiz 研发恢复
 
-## V3.1 恢复入口
+## V3.2 恢复入口
+
+在 `codex/mindquiz-development` 检查工作区。开工源码 `d5b7f69`，精确功能源 `c43418cad4ea7b05b8f0207129012478ddbf9097`。要继续体验，用 Node.js 22、已锁定的构建依赖和新输出目录。A 用 `build-candidate.mjs`，B 用 `--internal-six`，C 用 `--internal-v32`。五项、七项、九项、V3、V3.1 保留各自的独立合同。 [范围与启动](RC26-CANDIDATE-SCOPES.md) · [本机 ZIP](RC15.md)
+
+V3.2 ZIP 在云端受控目录 `/workspace/work/mq-v32/release/private-delivery/`，已实跑真实 Chrome 下载、解包、环回启动及样本内容。本机工具通过 `node scripts/serve-content-inspector.mjs v32 <制品> --compare v31 <旧制品>` 单独打开。Windows 真实托管与负责人设备分别签收。外部 Drive 上传经自动审批拒绝，安全交接以复建命令或单独授权为准。 [准确摘要](evidence/v32/final/delivery.json) · [下载范围](evidence/v32/final/private-delivery-status.json)
+
+继续 MQD-119。V3.1 和 V3.2 的 320px 原生 Back→Forward→Back 复现第二次回退没有正确恢复原卡焦点，首次回退和随后新答卷已通过。隔离试作已修正原卡恢复，Linux WebKit 26 的续答后刷新故障已在不含产品脚本的最小环回夹具复现。继续独立正式审查及真实设备。MQD-017、MQD-018、MQD-019 按对应外部条件开展，无控制台同步。 [缺陷原件](evidence/v32/layout/rapid-native-focus/) · [队列](TASK_QUEUE.json) · [外部验收](RC10-EXTERNAL-ACCEPTANCE.md)
+
+## V3.1 历史恢复入口
 
 统一研发线仍为 `codex/mindquiz-development`。开工 `c60f849`，末次功能源 `fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f`，同源托管运行 `47019061882`。使用 `--internal-v31` 恢复 12 项目录，使用 `--internal-v3` 恢复十项，历史精确文件从各自已验证的 Git 提交重建。五项技术候选继续独立。 [启动和回退](RC04.md) · [本机 ZIP](RC15.md) · [验收条件](RC10-EXTERNAL-ACCEPTANCE.md)
 

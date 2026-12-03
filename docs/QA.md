@@ -686,3 +686,15 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 同源两份 V3.1 的 91 个静态文件及 96 个解包成员逐字节一致。ZIP 真实下载后在含中文和空格的路径解包，原启动器自检、运行及 HTTP 范围通过。真实回环内容和两个浏览器的实包移动触控均保留证据。Windows 批处理已实际从包中核对内容、编码和 CLI 路径，实际 Windows 设备及负责人的直接下载渠道尚待验收。 [打包收据](evidence/v31/final/delivery/producer.json) · [独立复建](evidence/v31/final/delivery/receipt.json) · [浏览器下载](evidence/v31/final/delivery/browser.jsonl) · [正式签收](RC21-RELEASE-DECISIONS.md)
 
 末次功能源的本机 44 个进程均退出 0。精确同源托管运行 `47019061882` 的六个作业通过，监控命令退出 0。托管登记、ZIP 解包与五项制品清单的来源摘要已同本机交付收据核对。旧站、守卫账号、隔离 API、研究和部署合同由同次质量门覆盖。 [实际命令与进程状态](evidence/v31/final/processes.json) · [托管结果](evidence/v31/final/hosted.json) · [托管摘要与输出](evidence/v31/final/hosted-source.json)
+
+## V3.2 · 十二项、稳定首屏、内容检查和候选交付
+
+从开工 `d5b7f69` 的干净存档实跑十二项和一个关联练习，记录七项独立权重复算、3 次真实 PNG、环境故障、单页数据及回退。实际 Chromium 和 Linux WebKit 复验四条剧情及改选，运行五项、六项以及历史扩展的独立构建。对照来源解释内容、材料、呈现及相关内容，内部编辑器独立环回。 [基线原件](evidence/v32/baseline-audit/README.md) · [内容检查](evidence/v32/inspector/README.md)
+
+在当前锁定版本中，从干净检出按构建命令重建 A、B、C 及历史制品，分别核对清单。A 与 V3.1、V3、九项和七项的回退不需要数据库迁移。受控 Chrome 实际下载 ZIP、核对摘要、解到中文空格目录并运行。Windows Server 2022 单独实测重建、真实 CMD 和 Node 错误、校验、端口冲突、Ctrl+C。失败原件与通过运行分别留档。Windows 的 ZIP 容器与 Linux 摘要分别登记，静态清单摘要可直接比较。 [构建和启动](RC15.md) · [命令和退出](evidence/v32/final/processes.json) · [制品清单](evidence/v32/final/profiles.json)
+
+原 V3 的 Chromium 141 问题由真实浏览器和托管日志定位，迟到的主题回调覆盖已到下一卡的焦点。旧制品和它的正确单次 Tab 断言保留，历史流程等待导航事件完成，当前 V3.2 增加明确的快速 Tab 竞态测试。快速原生回退、前进、再回退的另一个继承问题仍在队列。 [时序及失败](evidence/v32/layout/README.md)
+
+本机、GitHub 六项 Linux 与独立 Windows 分开记录。实体手机、Safari、真人与完整读屏尚待外部资源。私有外传审批状态和实际浏览器下载不互相替代。 [托管 Linux](evidence/v32/final/hosted.json) · [实际 Windows](evidence/v32/final/windows-hosted-summary.json) · [交付边界](evidence/v32/final/private-delivery-status.json)
+
+最终精确源码为 `c43418c`。45 个本机进程退出 0，内容与计分 255 项，制品与登记 46 项，来源验证 7 项。Linux 托管运行 `47028984873` 六项通过，监控退出 0。Windows 托管运行 `47028974805` 五条实际验收通过，监控退出 0，未上传制品。V3.2 有 92 个静态文件，ZIP 另有五个运行及交接文件。 [完整收据](evidence/v32/final/processes.json) · [静态清单](evidence/v32/final/profiles.json) · [Windows 五条](evidence/v32/final/47028974805.checks.jsonl)

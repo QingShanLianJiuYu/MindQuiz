@@ -1,0 +1,310 @@
+{
+  "source_commit": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+  "processes": {
+    "boundary": {
+      "command": "node --test tests/ci/candidate-build.test.mjs tests/ci/candidate-artifact-http.test.mjs tests/ci/internal-candidate.test.mjs tests/ci/content-registry.test.mjs tests/ci/content-inspector.test.mjs",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:40Z",
+      "finished_utc": "2026-12-03T03:38:15Z",
+      "node_test_cases": 46,
+      "node_test_passes": 46
+    },
+    "clean-head": {
+      "command": "git status --porcelain",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:24Z",
+      "finished_utc": "2026-12-03T03:37:24Z"
+    },
+    "content": {
+      "command": "node --experimental-default-type=module --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs tests/ci/product-storage.test.mjs tests/ci/content-contracts.test.mjs tests/ci/legacy-match-display.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs tests/ci/product-scale.test.mjs tests/ci/product-correctness.test.mjs tests/ci/product-logic-second-set.test.mjs tests/ci/product-twilight-story.test.mjs tests/ci/product-memory.test.mjs tests/ci/product-tide-story.test.mjs tests/ci/product-observation.test.mjs tests/ci/product-memory-continuation.test.mjs tests/ci/product-interest.test.mjs tests/ci/product-relationship.test.mjs tests/ci/product-pair-plan.test.mjs tests/ci/public-files.test.mjs",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:39Z",
+      "finished_utc": "2026-12-03T03:37:49Z",
+      "node_test_cases": 255,
+      "node_test_passes": 255
+    },
+    "content-inspector-browser-chromium": {
+      "command": "QA_BROWSER_DIR=/workspace/scratch/mindquiz-dev/tools MQ_INSPECTOR_EVIDENCE_DIR=/workspace/work/mq-v32/release/receipts/content-inspector-browser-chromium/screens MQ_CHROMIUM_EXECUTABLE=/usr/bin/chromium node tests/ci/content-inspector-browser.mjs /workspace/work/mq-v32/release/artifacts/v32 /workspace/work/mq-v32/release/artifacts/v31 v32 v31",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:44Z",
+      "finished_utc": "2026-12-03T03:38:08Z",
+      "profile": "v32",
+      "output": "content-inspector-browser-chromium.jsonl"
+    },
+    "content-inspector-browser-webkit": {
+      "command": "QA_BROWSER_DIR=/workspace/scratch/mindquiz-dev/tools MQ_INSPECTOR_EVIDENCE_DIR=/workspace/work/mq-v32/release/receipts/content-inspector-browser-webkit/screens MQ_INTERNAL_WEBKIT=1 MQ_WEBKIT_EXECUTABLE=/workspace/work/c5-webkit/browsers/webkit-2215/pw_run.sh /workspace/work/c5-webkit/with-runtime node tests/ci/content-inspector-browser.mjs /workspace/work/mq-v32/release/artifacts/v32 /workspace/work/mq-v32/release/artifacts/v31 v32 v31",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:44Z",
+      "finished_utc": "2026-12-03T03:38:08Z",
+      "profile": "v32",
+      "output": "content-inspector-browser-webkit.jsonl"
+    },
+    "extension-build": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-extension /workspace/work/mq-v32/release/artifacts/extension",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:28Z",
+      "finished_utc": "2026-12-03T03:37:28Z"
+    },
+    "extension-cross-checkout-diff": {
+      "command": "diff -qr /workspace/work/mq-v32/latest/artifacts/extension /workspace/work/mq-v32/release/artifacts/extension",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:29Z",
+      "finished_utc": "2026-12-03T03:37:29Z"
+    },
+    "extension-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-extension /workspace/work/mq-v32/release/artifacts/extension",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:28Z",
+      "finished_utc": "2026-12-03T03:37:28Z"
+    },
+    "five-build": {
+      "command": "node scripts/build-candidate.mjs /workspace/work/mq-v32/release/artifacts/five",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:24Z",
+      "finished_utc": "2026-12-03T03:37:24Z"
+    },
+    "five-cross-checkout-diff": {
+      "command": "diff -qr /workspace/work/mq-v32/latest/artifacts/five /workspace/work/mq-v32/release/artifacts/five",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:29Z",
+      "finished_utc": "2026-12-03T03:37:29Z"
+    },
+    "five-verify": {
+      "command": "node scripts/build-candidate.mjs --verify /workspace/work/mq-v32/release/artifacts/five",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:24Z",
+      "finished_utc": "2026-12-03T03:37:25Z"
+    },
+    "npm-ci": {
+      "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:24Z",
+      "finished_utc": "2026-12-03T03:37:24Z"
+    },
+    "product-expansion-scope-browser-chromium": {
+      "command": "node tests/ci/product-expansion-scope-browser.mjs /workspace/work/mq-v32/release/artifacts/six",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:40Z",
+      "finished_utc": "2026-12-03T03:37:52Z",
+      "profile": "six",
+      "output": "product-expansion-scope-browser-chromium.jsonl"
+    },
+    "product-expansion-scope-browser-webkit": {
+      "command": "env MQ_INTERNAL_WEBKIT=1 /workspace/work/c5-webkit/with-runtime node tests/ci/product-expansion-scope-browser.mjs /workspace/work/mq-v32/release/artifacts/six",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:40Z",
+      "finished_utc": "2026-12-03T03:37:54Z",
+      "profile": "six",
+      "output": "product-expansion-scope-browser-webkit.jsonl"
+    },
+    "product-mixed-content-browser-chromium": {
+      "command": "node tests/ci/product-mixed-content-browser.mjs /workspace/work/mq-v32/release/artifacts/v32",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:40Z",
+      "finished_utc": "2026-12-03T03:38:02Z",
+      "profile": "v32",
+      "output": "product-mixed-content-browser-chromium.jsonl"
+    },
+    "product-mixed-content-browser-webkit": {
+      "command": "env MQ_INTERNAL_WEBKIT=1 /workspace/work/c5-webkit/with-runtime node tests/ci/product-mixed-content-browser.mjs /workspace/work/mq-v32/release/artifacts/v32",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:40Z",
+      "finished_utc": "2026-12-03T03:38:04Z",
+      "profile": "v32",
+      "output": "product-mixed-content-browser-webkit.jsonl"
+    },
+    "product-observation-browser-chromium": {
+      "command": "env MQ_OBSERVATION_PROFILE=v32 MQ_OBSERVATION_ARTIFACT=/workspace/work/mq-v32/release/artifacts/v32 node tests/ci/product-observation-browser.mjs",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:40Z",
+      "finished_utc": "2026-12-03T03:38:26Z",
+      "profile": "v32",
+      "output": "product-observation-browser-chromium.jsonl"
+    },
+    "product-observation-browser-webkit": {
+      "command": "env MQ_OBSERVATION_PROFILE=v32 MQ_OBSERVATION_ARTIFACT=/workspace/work/mq-v32/release/artifacts/v32 MQ_INTERNAL_WEBKIT=1 /workspace/work/c5-webkit/with-runtime node tests/ci/product-observation-browser.mjs",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:40Z",
+      "finished_utc": "2026-12-03T03:38:31Z",
+      "profile": "v32",
+      "output": "product-observation-browser-webkit.jsonl"
+    },
+    "product-stable-boot-browser-chromium": {
+      "command": "env -u MQ_CHROMIUM_EXECUTABLE -u MQ_INTERNAL_WEBKIT PLAYWRIGHT_BROWSERS_PATH=/workspace/work/mq-v32/layout/v3-topic-tab/browsers node tests/ci/product-stable-boot-browser.mjs ../artifacts/v32",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:38:12Z",
+      "finished_utc": "2026-12-03T03:38:28Z",
+      "profile": "v32",
+      "output": "product-stable-boot-browser-chromium.jsonl"
+    },
+    "product-stable-boot-browser-webkit": {
+      "command": "env MQ_INTERNAL_WEBKIT=1 MQ_WEBKIT_EXECUTABLE=/workspace/work/c5-webkit/browsers/webkit-2215/pw_run.sh /workspace/work/c5-webkit/with-runtime node tests/ci/product-stable-boot-browser.mjs ../artifacts/v32",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:38:12Z",
+      "finished_utc": "2026-12-03T03:38:34Z",
+      "profile": "v32",
+      "output": "product-stable-boot-browser-webkit.jsonl"
+    },
+    "product-story-experience-browser-chromium": {
+      "command": "env QA_BROWSER_DIR=/workspace/work/p05-fresh-reproduction/toolchain MQ_INTERNAL_WEBKIT=0 MQ_CHROMIUM_EXECUTABLE=/usr/bin/chromium MQ_STORY_EXPERIENCE_EVIDENCE_DIR=/workspace/work/mq-v32/release/receipts/product-story-experience-browser-chromium/screens node tests/ci/product-story-experience-browser.mjs /workspace/work/mq-v32/release/artifacts/v32",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:35Z",
+      "finished_utc": "2026-12-03T03:38:38Z",
+      "profile": "v32",
+      "output": "product-story-experience-browser-chromium.jsonl"
+    },
+    "product-story-experience-browser-webkit": {
+      "command": "env QA_BROWSER_DIR=/workspace/work/p05-fresh-reproduction/toolchain MQ_INTERNAL_WEBKIT=1 MQ_WEBKIT_EXECUTABLE=/workspace/work/c5-webkit/browsers/webkit-2215/pw_run.sh MQ_STORY_EXPERIENCE_EVIDENCE_DIR=/workspace/work/mq-v32/release/receipts/product-story-experience-browser-webkit/screens node tests/ci/product-story-experience-browser.mjs /workspace/work/mq-v32/release/artifacts/v32",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:35Z",
+      "finished_utc": "2026-12-03T03:38:24Z",
+      "profile": "v32",
+      "output": "product-story-experience-browser-webkit.jsonl"
+    },
+    "product-v3-browser-chromium": {
+      "command": "node tests/ci/product-v3-browser.mjs /workspace/work/mq-v32/release/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:40Z",
+      "finished_utc": "2026-12-03T03:38:13Z",
+      "output": "product-v3-browser-chromium.jsonl"
+    },
+    "product-v3-browser-webkit": {
+      "command": "env MQ_INTERNAL_WEBKIT=1 /workspace/work/c5-webkit/with-runtime node tests/ci/product-v3-browser.mjs /workspace/work/mq-v32/release/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:38:13Z",
+      "finished_utc": "2026-12-03T03:38:35Z",
+      "output": "product-v3-browser-webkit.jsonl"
+    },
+    "provenance": {
+      "command": "node --test tests/ci/candidate-provenance.test.mjs",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:40Z",
+      "finished_utc": "2026-12-03T03:38:42Z",
+      "node_test_cases": 7,
+      "node_test_passes": 7
+    },
+    "registry-compare": {
+      "command": "node scripts/inspect-content-registry.mjs v32 /workspace/work/mq-v32/release/artifacts/v32 --compare-v31 /workspace/work/mq-v32/release/artifacts/v31",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:29Z",
+      "finished_utc": "2026-12-03T03:37:30Z"
+    },
+    "seven-build": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-seven /workspace/work/mq-v32/release/artifacts/seven",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:27Z",
+      "finished_utc": "2026-12-03T03:37:27Z"
+    },
+    "seven-cross-checkout-diff": {
+      "command": "diff -qr /workspace/work/mq-v32/latest/artifacts/seven /workspace/work/mq-v32/release/artifacts/seven",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:29Z",
+      "finished_utc": "2026-12-03T03:37:29Z"
+    },
+    "seven-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-seven /workspace/work/mq-v32/release/artifacts/seven",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:27Z",
+      "finished_utc": "2026-12-03T03:37:28Z"
+    },
+    "six-build": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-six /workspace/work/mq-v32/release/artifacts/six",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:26Z",
+      "finished_utc": "2026-12-03T03:37:27Z"
+    },
+    "six-cross-checkout-diff": {
+      "command": "diff -qr /workspace/work/mq-v32/latest/artifacts/six /workspace/work/mq-v32/release/artifacts/six",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:29Z",
+      "finished_utc": "2026-12-03T03:37:29Z"
+    },
+    "six-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-six /workspace/work/mq-v32/release/artifacts/six",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:27Z",
+      "finished_utc": "2026-12-03T03:37:27Z"
+    },
+    "source-commit": {
+      "command": "git rev-parse HEAD",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:24Z",
+      "finished_utc": "2026-12-03T03:37:24Z"
+    },
+    "v3-build": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-v3 /workspace/work/mq-v32/release/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:28Z",
+      "finished_utc": "2026-12-03T03:37:29Z"
+    },
+    "v3-cross-checkout-diff": {
+      "command": "diff -qr /workspace/work/mq-v32/latest/artifacts/v3 /workspace/work/mq-v32/release/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:29Z",
+      "finished_utc": "2026-12-03T03:37:29Z"
+    },
+    "v3-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-v3 /workspace/work/mq-v32/release/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:29Z",
+      "finished_utc": "2026-12-03T03:37:29Z"
+    },
+    "v31-build": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-v31 /workspace/work/mq-v32/release/artifacts/v31",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:25Z",
+      "finished_utc": "2026-12-03T03:37:26Z"
+    },
+    "v31-cross-checkout-diff": {
+      "command": "diff -qr /workspace/work/mq-v32/latest/artifacts/v31 /workspace/work/mq-v32/release/artifacts/v31",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:29Z",
+      "finished_utc": "2026-12-03T03:37:29Z"
+    },
+    "v31-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-v31 /workspace/work/mq-v32/release/artifacts/v31",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:26Z",
+      "finished_utc": "2026-12-03T03:37:26Z"
+    },
+    "v32-browser-download": {
+      "command": "env MQ_CHROMIUM_EXECUTABLE=/usr/bin/chromium MQ_DELIVERY_SCREEN_DIR=/workspace/work/mq-v32/release/receipts/v32-browser-download/screens node /workspace/work/mq-v32/release/receipts/v32-browser-download/browser-download-v32.mjs /workspace/work/mq-v32/release/receipts/v32-package/stdout c43418cad4ea7b05b8f0207129012478ddbf9097 30c061f09473e41d2f505be7421c39258f7cc49dabe263e970afdd879deaf037",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:38:03Z",
+      "finished_utc": "2026-12-03T03:38:30Z",
+      "output": "v32-browser-download.jsonl"
+    },
+    "v32-build": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-v32 /workspace/work/mq-v32/release/artifacts/v32",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:25Z",
+      "finished_utc": "2026-12-03T03:37:25Z"
+    },
+    "v32-package": {
+      "command": "node scripts/package-candidate.mjs v32 c43418cad4ea7b05b8f0207129012478ddbf9097 /workspace/work/mq-v32/release/private-delivery",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:29Z",
+      "finished_utc": "2026-12-03T03:37:33Z"
+    },
+    "v32-unzip": {
+      "command": "unzip -t /workspace/work/mq-v32/release/private-delivery/mindquiz-v32-c43418cad4ea.zip",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:40Z",
+      "finished_utc": "2026-12-03T03:37:40Z"
+    },
+    "v32-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-v32 /workspace/work/mq-v32/release/artifacts/v32",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:25Z",
+      "finished_utc": "2026-12-03T03:37:25Z"
+    },
+    "v32-zip": {
+      "command": "env MQ_DELIVERY_PROFILE=v32 node --test tests/ci/candidate-delivery.test.mjs",
+      "exit": 0,
+      "started_utc": "2026-12-03T03:37:40Z",
+      "finished_utc": "2026-12-03T03:38:05Z",
+      "node_test_cases": 1,
+      "node_test_passes": 1
+    }
+  }
+}

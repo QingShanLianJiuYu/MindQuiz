@@ -1,0 +1,262 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "V3.2-2026-12-03",
+  "project": "MindQuiz",
+  "title": "产品质量收敛、内容检查与独立候选范围",
+  "reviewed_on": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "source": {
+    "repository": "QingShanLianJiuYu/MindQuiz",
+    "branch": "codex/mindquiz-development",
+    "baseline": "d5b7f69e486119c148f9bfcd005a33698978fdae",
+    "baseline_checkout_clean": true,
+    "exact_candidate": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+    "hosted_run_id": 47028984873,
+    "windows_run_id": 47028974805,
+    "hosted_monitor_exit": 0,
+    "hosted_successful_jobs": 6,
+    "windows_monitor_exit": 0,
+    "windows_successful_checks": 5
+  },
+  "scopes": {
+    "candidate_five": "A / 技术候选 / 5 项",
+    "candidate_six": "B / 受控扩展 / 6 项",
+    "candidate_v32": "C / 内部体验 / 12 项及 1 个报告关联入口",
+    "selected_release_recommendation": "A / 候选 / 继续待签收"
+  },
+  "stages": [
+    {
+      "task": "MQD-109",
+      "stage": "RC23-R01",
+      "title": "十二项产品与报告关联练习完整审计",
+      "status": "VERIFIED",
+      "tested_commit": "d5b7f69e486119c148f9bfcd005a33698978fdae",
+      "files": [
+        "docs/RC26-CANDIDATE-SCOPES.md"
+      ],
+      "evidence": [
+        "evidence/v32/baseline-audit/README.md",
+        "evidence/v32/baseline-audit/trips-chromium.jsonl"
+      ],
+      "next": "十二项与关联练习基线已验证。"
+    },
+    {
+      "task": "MQD-110",
+      "stage": "RC23-R02",
+      "title": "目录首屏布局稳定性",
+      "status": "VERIFIED",
+      "tested_commit": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "files": [
+        "scripts/internal-candidate/stable-boot-extension.mjs",
+        "tests/ci/product-stable-boot-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/v32/layout/README.md",
+        "evidence/v32/final/product-stable-boot-browser-chromium.jsonl",
+        "evidence/v32/final/product-stable-boot-browser-webkit.jsonl"
+      ],
+      "next": "保留真实网络、设备及快速历史焦点验收。"
+    },
+    {
+      "task": "MQD-111",
+      "stage": "RC24-R01",
+      "title": "原创故事因果与重新选择",
+      "status": "VERIFIED",
+      "tested_commit": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "files": [
+        "js/productTideStoryExperience.js",
+        "scripts/internal-candidate/story-experience-extension.mjs",
+        "tests/ci/product-story-experience-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/v32/final/product-story-experience-browser-chromium.jsonl",
+        "evidence/v32/final/product-story-experience-browser-webkit.jsonl",
+        "evidence/rc24/tide-story/README.md"
+      ],
+      "next": "真实阅读体验和版权由既有独立方式签收。"
+    },
+    {
+      "task": "MQD-112",
+      "stage": "RC24-R02",
+      "title": "多类型介绍、作答与结束体验",
+      "status": "VERIFIED",
+      "tested_commit": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "files": [
+        "scripts/internal-candidate/mixed-content-extension.mjs",
+        "tests/ci/product-mixed-content-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/v32/final/original-mixed-language-failure.log",
+        "evidence/v32/final/product-mixed-content-browser-chromium.jsonl",
+        "evidence/v32/final/product-mixed-content-browser-webkit.jsonl"
+      ],
+      "next": "按内容类别维护现有报告、练习核对及故事尾声。"
+    },
+    {
+      "task": "MQD-113",
+      "stage": "RC25-R01",
+      "title": "本机可视化内容检查",
+      "status": "VERIFIED",
+      "tested_commit": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "files": [
+        "scripts/serve-content-inspector.mjs",
+        "scripts/content-inspector/inspector.js",
+        "scripts/content-registry/inspect.mjs",
+        "tests/ci/content-inspector-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/v32/inspector/README.md",
+        "evidence/v32/final/content-inspector-browser-chromium.jsonl",
+        "evidence/v32/final/content-inspector-browser-webkit.jsonl"
+      ],
+      "next": "真实编辑人员在获准后观察。"
+    },
+    {
+      "task": "MQD-114",
+      "stage": "RC25-R02",
+      "title": "版本来源与准入状态",
+      "status": "VERIFIED",
+      "tested_commit": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "files": [
+        "scripts/content-registry/registrations.mjs",
+        "scripts/content-registry/validate.mjs",
+        "scripts/content-registry/readiness.mjs",
+        "tests/ci/content-registry.test.mjs"
+      ],
+      "evidence": [
+        "evidence/v32/final/profiles.json",
+        "evidence/v32/final/processes.json"
+      ],
+      "next": "正式权利、专业适用性、隐私和发行范围独立签收。"
+    },
+    {
+      "task": "MQD-115",
+      "stage": "RC26-R01",
+      "title": "五项、扩展与完整内部候选收敛",
+      "status": "VERIFIED",
+      "tested_commit": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "files": [
+        "scripts/build-internal-candidate.mjs",
+        "tests/ci/product-expansion-scope-browser.mjs",
+        "docs/RC26-CANDIDATE-SCOPES.md"
+      ],
+      "evidence": [
+        "evidence/v32/final/profiles.json",
+        "evidence/v32/final/product-expansion-scope-browser-chromium.jsonl",
+        "RC26-CANDIDATE-SCOPES.md"
+      ],
+      "next": "建议签收五项；六项与十二项继续受控。"
+    },
+    {
+      "task": "MQD-116",
+      "stage": "RC26-R02",
+      "title": "私有交付与 Windows 实际验证",
+      "status": "BLOCKED",
+      "tested_commit": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "files": [
+        "scripts/package-candidate.mjs",
+        "scripts/provenance/candidate.mjs",
+        ".github/workflows/windows-delivery.yml",
+        "tests/ci/candidate-delivery-windows.ps1",
+        "docs/RC15.md"
+      ],
+      "evidence": [
+        "evidence/v32/final/delivery.json",
+        "evidence/v32/final/private-delivery-status.json",
+        "evidence/v32/final/windows-hosted-summary.json",
+        "evidence/v32/final/v32-browser-download.jsonl"
+      ],
+      "next": "干净制品、真实浏览器下载、Windows 托管均通过；保留负责人直收待审批。"
+    },
+    {
+      "task": "MQD-117",
+      "stage": "RC27",
+      "title": "P0 发布缺口及合并祖先",
+      "status": "VERIFIED",
+      "tested_commit": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "files": [
+        "docs/RC21-RELEASE-DECISIONS.md",
+        "docs/RC26-CANDIDATE-SCOPES.md"
+      ],
+      "evidence": [
+        "RC21-RELEASE-DECISIONS.md",
+        "evidence/v32/final/ancestry.json"
+      ],
+      "next": "正式主线、产品与运维签收继续由对应责任人办理。"
+    },
+    {
+      "task": "MQD-118",
+      "stage": "RC28",
+      "title": "集成体验与精确质量门",
+      "status": "VERIFIED",
+      "tested_commit": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "files": [
+        ".github/workflows/quality.yml",
+        "scripts/internal-candidate/stable-boot-extension.mjs",
+        "tests/ci/product-v3-browser.mjs",
+        "tests/ci/product-stable-boot-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/v32/final/hosted.json",
+        "evidence/v32/final/processes.json",
+        "evidence/v32/layout/exact-official.stderr"
+      ],
+      "next": "续做 MQD-119 历史焦点，保留冻结的旧制品。"
+    },
+    {
+      "task": "MQD-119",
+      "stage": "RC28",
+      "title": "连续历史导航的第二次回退恢复原卡焦点",
+      "status": "RUNNING",
+      "tested_commit": "4badf89af2e42db9552c02a9fe36c99324c27167",
+      "files": [
+        "scripts/internal-candidate/stable-boot-extension.mjs"
+      ],
+      "evidence": [
+        "evidence/v32/layout/rapid-native-focus/",
+        "evidence/v32/layout/mqd119/README.md"
+      ],
+      "next": "隔离试作通过双引擎原卡恢复。刷新故障已最小复现于 WebKit 26 的纯静态历史夹具；继续独立的正式质量与设备审查。"
+    }
+  ],
+  "task_queue": {
+    "total": 119,
+    "by_status": {
+      "VERIFIED": 109,
+      "NEEDS_APPROVAL": 5,
+      "BLOCKED": 3,
+      "DEFERRED": 1,
+      "RUNNING": 1
+    }
+  },
+  "local_processes": {
+    "observed": 45,
+    "passed": 45
+  },
+  "artifact": {
+    "manifest_sha256": "107695a983b824ff1bf44c8affd0928235db324b2930fe93c2892228f24c485d",
+    "zip_sha256": "30c061f09473e41d2f505be7421c39258f7cc49dabe263e970afdd879deaf037",
+    "bytes": 2172159,
+    "public_upload": false
+  },
+  "open_issues": [
+    "MQ-001",
+    "MQ-002",
+    "MQ-003",
+    "MQ-004",
+    "MQ-005"
+  ],
+  "external_acceptance": {
+    "MQD-017": "blocked",
+    "MQD-018": "deferred",
+    "MQD-019": "blocked",
+    "recipient_download": "blocked automatic approval"
+  },
+  "control_console": {
+    "synced": false,
+    "repository_is_record": true,
+    "reason": "可用项目映射不含 MindQuiz"
+  },
+  "release_approved": false
+}

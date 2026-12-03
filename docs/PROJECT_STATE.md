@@ -1,6 +1,14 @@
 # MindQuiz 持续研发状态
 
-## V3.1 当前工作
+## V3.2 当前工作
+
+本地与远端一致、工作区干净时从 `d5b7f69e486119c148f9bfcd005a33698978fdae` 开工。当前功能受测为 `c43418cad4ea7b05b8f0207129012478ddbf9097`。45 个本机进程退出 0，包含 255 项内容与计分、46 项制品及登记检查。同一提交 GitHub Actions 六项 Linux 与单独 Windows 通过，两个监控皆退出 0。 [本机验证](evidence/v32/final/processes.json) · [托管 Linux](evidence/v32/final/hosted.json) · [Windows](evidence/v32/final/windows-hosted-summary.json)
+
+完整内部范围保留十二项和一个报告关联入口，新增《退潮邮亭》可回读改选、分类收尾、可视化只读内容检查。目录首屏稳定，恢复焦点和图片懒加载均实测。五项与六项各自成包，建议先签收五项。 [范围与准入](RC26-CANDIDATE-SCOPES.md) · [V3.2 评审](V3.2.review.json)
+
+119 项队列中 109 项已验证、5 项待审批、3 项受阻、1 项暂缓、1 项进行中。MQD-116 的浏览器下载、解包和 Windows 托管通过，负责人直收待明确授权。继续 MQD-119 的连续原生历史返回焦点。MQ-001 至 MQ-005 仍开放。 [恢复](HANDOFF.md) · [任务](TASK_QUEUE.json) · [发行签收](RC21-RELEASE-DECISIONS.md)
+
+## V3.1 交付记录
 
 从本地与远端一致的 `c60f849a982e06f91a2735e6f08f7fa65fd116b3` 和干净工作区开工。新增 MQD-099 至 MQD-108。末次功能受测提交 `fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f`，独立制品 12 项、91 个静态文件。含目录图像按需加载、原创分支《退潮邮亭》、独立印样观察、数字记忆生成组和只读内容准入工具。修复短屏跨题连触误答，七个普通介绍的主要动作在短屏首屏可见。 [任务与证据](TASK_QUEUE.json) · [QA](QA.md)
 

@@ -1,0 +1,15 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.reload: Page crashed
+Call log:
+[2m  - waiting for navigation until "load"[22m
+
+    at /workspace/work/mq-v32/mqd119-verification/opener-boundaries.mjs:104:16
+    at async bounded (/workspace/work/mq-v32/mqd119-verification/opener-boundaries.mjs:38:20)
+    at async file:///workspace/work/mq-v32/mqd119-verification/opener-boundaries.mjs:84:3 {
+  name: 'Error'
+}
+
+Node.js v22.23.5

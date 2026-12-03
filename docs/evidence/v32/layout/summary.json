@@ -1,0 +1,431 @@
+{
+  "baseline": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+  "candidate": "same exact V31 source plus isolated V32 boot adapter",
+  "emittedChanges": [
+    "css/candidate-shell.css",
+    "internal-manifest.json",
+    "js/candidate-boot.js"
+  ],
+  "eachArtifactFileCount": 91,
+  "profiles": {
+    "v31": "649bbd25b64cf65968a901704e6f85c3524cfd25391883b2997d7d35dd009035",
+    "v32": "accf1587fc20b1005906eb3fc19194c32aff2f042473d3f0220fcdf47c9a3c98"
+  },
+  "mobile": {
+    "conditions": {
+      "baseline": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+      "candidate": "same exact baseline plus stableBootExtension",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "chromium": "156.0.8078.79",
+      "node": "v22.23.5",
+      "deviceScaleFactor": 1,
+      "cpuSlowdown": 4,
+      "repeat": 3,
+      "network": {
+        "offline": false,
+        "latency": 150,
+        "downloadThroughput": 200000,
+        "uploadThroughput": 90000
+      }
+    },
+    "profiles": {
+      "v31": {
+        "cls": {
+          "runs": [
+            0.37788311993941454,
+            0.37788311993941454,
+            0.37788311993941454
+          ],
+          "median": 0.37788311993941454
+        },
+        "unwindowedShiftSum": {
+          "runs": [
+            0.37788311993941454,
+            0.37788311993941454,
+            0.37788311993941454
+          ],
+          "median": 0.37788311993941454
+        },
+        "readyMs": {
+          "runs": [
+            2502,
+            2272,
+            2256
+          ],
+          "median": 2272
+        },
+        "fcp": {
+          "runs": [
+            544,
+            440,
+            428
+          ],
+          "median": 440
+        },
+        "readyAllVisibleArtMs": {
+          "runs": [
+            4016,
+            3696,
+            3690
+          ],
+          "median": 3696
+        },
+        "requests": {
+          "runs": [
+            28,
+            28,
+            28
+          ],
+          "median": 28
+        },
+        "encodedBodyBytes": {
+          "runs": [
+            453621,
+            453621,
+            453621
+          ],
+          "median": 453621
+        },
+        "imageRequests": {
+          "runs": [
+            3,
+            3,
+            3
+          ],
+          "median": 3
+        },
+        "imageBytes": {
+          "runs": [
+            246514,
+            246514,
+            246514
+          ],
+          "median": 246514
+        },
+        "firstFrameHighPriority": [
+          [
+            "spirit-animal"
+          ],
+          [
+            "spirit-animal"
+          ],
+          [
+            "spirit-animal"
+          ]
+        ],
+        "maxCLS": 0.37788311993941454
+      },
+      "v32": {
+        "cls": {
+          "runs": [
+            0,
+            0,
+            0
+          ],
+          "median": 0
+        },
+        "unwindowedShiftSum": {
+          "runs": [
+            0,
+            0,
+            0
+          ],
+          "median": 0
+        },
+        "readyMs": {
+          "runs": [
+            2221,
+            2239,
+            2179
+          ],
+          "median": 2221
+        },
+        "fcp": {
+          "runs": [
+            436,
+            456,
+            424
+          ],
+          "median": 436
+        },
+        "readyAllVisibleArtMs": {
+          "runs": [
+            3668,
+            3682,
+            3585
+          ],
+          "median": 3668
+        },
+        "requests": {
+          "runs": [
+            28,
+            28,
+            28
+          ],
+          "median": 28
+        },
+        "encodedBodyBytes": {
+          "runs": [
+            453687,
+            453687,
+            453687
+          ],
+          "median": 453687
+        },
+        "imageRequests": {
+          "runs": [
+            3,
+            3,
+            3
+          ],
+          "median": 3
+        },
+        "imageBytes": {
+          "runs": [
+            246514,
+            246514,
+            246514
+          ],
+          "median": 246514
+        },
+        "firstFrameHighPriority": [
+          [
+            "spirit-animal",
+            "happiness-source",
+            "ei-person"
+          ],
+          [
+            "spirit-animal",
+            "happiness-source",
+            "ei-person"
+          ],
+          [
+            "spirit-animal",
+            "happiness-source",
+            "ei-person"
+          ]
+        ],
+        "maxCLS": 0
+      }
+    }
+  },
+  "desktop": {
+    "conditions": {
+      "baseline": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+      "candidate": "same exact baseline plus stableBootExtension",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "chromium": "156.0.8078.79",
+      "node": "v22.23.5",
+      "deviceScaleFactor": 1,
+      "cpuSlowdown": 4,
+      "repeat": 3,
+      "network": {
+        "offline": false,
+        "latency": 150,
+        "downloadThroughput": 200000,
+        "uploadThroughput": 90000
+      }
+    },
+    "profiles": {
+      "v31": {
+        "cls": {
+          "runs": [
+            0.20027177983873992,
+            0.20027177983873992,
+            0.20027177983873992
+          ],
+          "median": 0.20027177983873992
+        },
+        "unwindowedShiftSum": {
+          "runs": [
+            0.20027177983873992,
+            0.20027177983873992,
+            0.20027177983873992
+          ],
+          "median": 0.20027177983873992
+        },
+        "readyMs": {
+          "runs": [
+            2269,
+            2256,
+            2250
+          ],
+          "median": 2256
+        },
+        "fcp": {
+          "runs": [
+            448,
+            436,
+            416
+          ],
+          "median": 436
+        },
+        "readyAllVisibleArtMs": {
+          "runs": [
+            4695,
+            4679,
+            4685
+          ],
+          "median": 4685
+        },
+        "requests": {
+          "runs": [
+            31,
+            31,
+            31
+          ],
+          "median": 31
+        },
+        "encodedBodyBytes": {
+          "runs": [
+            652583,
+            652583,
+            652583
+          ],
+          "median": 652583
+        },
+        "imageRequests": {
+          "runs": [
+            6,
+            6,
+            6
+          ],
+          "median": 6
+        },
+        "imageBytes": {
+          "runs": [
+            445476,
+            445476,
+            445476
+          ],
+          "median": 445476
+        },
+        "firstFrameHighPriority": [
+          [
+            "spirit-animal",
+            "happiness-source",
+            "ei-person"
+          ],
+          [
+            "spirit-animal",
+            "happiness-source",
+            "ei-person"
+          ],
+          [
+            "spirit-animal",
+            "happiness-source",
+            "ei-person"
+          ]
+        ],
+        "maxCLS": 0.20027177983873992
+      },
+      "v32": {
+        "cls": {
+          "runs": [
+            0,
+            0,
+            0
+          ],
+          "median": 0
+        },
+        "unwindowedShiftSum": {
+          "runs": [
+            0,
+            0,
+            0
+          ],
+          "median": 0
+        },
+        "readyMs": {
+          "runs": [
+            2181,
+            2201,
+            2215
+          ],
+          "median": 2201
+        },
+        "fcp": {
+          "runs": [
+            452,
+            432,
+            428
+          ],
+          "median": 432
+        },
+        "readyAllVisibleArtMs": {
+          "runs": [
+            4615,
+            4643,
+            4636
+          ],
+          "median": 4636
+        },
+        "requests": {
+          "runs": [
+            31,
+            31,
+            31
+          ],
+          "median": 31
+        },
+        "encodedBodyBytes": {
+          "runs": [
+            652649,
+            652649,
+            652649
+          ],
+          "median": 652649
+        },
+        "imageRequests": {
+          "runs": [
+            6,
+            6,
+            6
+          ],
+          "median": 6
+        },
+        "imageBytes": {
+          "runs": [
+            445476,
+            445476,
+            445476
+          ],
+          "median": 445476
+        },
+        "firstFrameHighPriority": [
+          [
+            "spirit-animal",
+            "happiness-source",
+            "ei-person",
+            "communication-style",
+            "meeting-role",
+            "relationship-plans"
+          ],
+          [
+            "spirit-animal",
+            "happiness-source",
+            "ei-person",
+            "communication-style",
+            "meeting-role",
+            "relationship-plans"
+          ],
+          [
+            "spirit-animal",
+            "happiness-source",
+            "ei-person",
+            "communication-style",
+            "meeting-role",
+            "relationship-plans"
+          ]
+        ],
+        "maxCLS": 0
+      }
+    }
+  }
+}

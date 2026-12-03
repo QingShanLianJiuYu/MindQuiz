@@ -1,0 +1,10 @@
+git archive d5b7f69 | tar -x -C /workspace/work/mq-v32/audit/source
+node scripts/build-internal-candidate.mjs --internal-v31 /workspace/work/mq-v32/audit/v31
+node scripts/build-internal-candidate.mjs --verify-internal-v31 /workspace/work/mq-v32/audit/v31
+node /workspace/work/mq-v32/audit/audit.mjs
+node /workspace/work/mq-v32/audit/check-weighted.mjs
+node /workspace/work/mq-v32/audit/resources.mjs
+MQ_OBSERVATION_ARTIFACT=/workspace/work/mq-v32/audit/v31 MQ_CHROMIUM_EXECUTABLE=/usr/bin/chromium node tests/ci/product-observation-browser.mjs
+MQ_CHROMIUM_EXECUTABLE=/usr/bin/chromium node tests/ci/product-tide-story-browser.mjs /workspace/work/mq-v32/audit/v31
+MQ_OBSERVATION_ARTIFACT=/workspace/work/mq-v32/audit/v31 MQ_INTERNAL_WEBKIT=1 MQ_WEBKIT_EXECUTABLE=/workspace/work/c5-webkit/browsers/webkit-2215/pw_run.sh /workspace/work/c5-webkit/with-runtime node tests/ci/product-observation-browser.mjs
+MQ_INTERNAL_WEBKIT=1 MQ_WEBKIT_EXECUTABLE=/workspace/work/c5-webkit/browsers/webkit-2215/pw_run.sh /workspace/work/c5-webkit/with-runtime node tests/ci/product-tide-story-browser.mjs /workspace/work/mq-v32/audit/v31

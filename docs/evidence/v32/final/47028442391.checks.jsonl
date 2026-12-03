@@ -1,0 +1,5 @@
+{"check":"real Windows extraction and bundled integrity check","result":"pass","details":{"node":"v22.23.5","exactSource":"5ee48ad7c1218511a54aff143774dea9db756c0e","chineseAndSpaces":true,"manifestSha256":"3bb803adc6d00e14205a331ee4919ac094eb6dfaeee492ac9ff17646d9ace041","tests":12,"zipBytes":2179283,"zipSha256":"affa2fbff2c68d54101071ea0072f0fad504fe57b76a279ff0a69629df0093af","staticFiles":92,"os":"Microsoft Windows NT 10.0.20348.0"}}
+{"check":"launcher prerequisites","result":"pass","details":{"olderNodeExit":1,"missingPackageExit":1,"missingNodeExit":1,"oldNode":"v20.19.0"}}
+{"check":"integrity rejection and recovery","result":"pass","details":{"damagedManifestExit":1,"restoredBytes":true,"damagedAssetExit":1}}
+{"check":"two real cmd launchers select distinct free loopback ports","result":"pass","details":{"differentWorkingDirectory":true,"listenerCount":2,"bind":"127.0.0.1","portsDiffer":true}}
+{"check":"foreground Ctrl+C and occupied-port recovery","result":"pass","details":{"remainingListeners":0,"listenersStopped":3}}

@@ -1,0 +1,46 @@
+{
+  "zipSha256": "30c061f09473e41d2f505be7421c39258f7cc49dabe263e970afdd879deaf037",
+  "profile": "v32",
+  "manifestProfile": "mindquiz-internal-v32-v1",
+  "manifestFile": "internal-manifest.json",
+  "manifestSha256": "107695a983b824ff1bf44c8affd0928235db324b2930fe93c2892228f24c485d",
+  "source": {
+    "commit": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+    "tree": "223180d5a4659084f009755b768d415672a29e69",
+    "checkoutDirty": false
+  },
+  "build": {
+    "node": "v22.23.5",
+    "npm": "11.19.1",
+    "publicOrigin": null,
+    "lockPath": "scripts/candidate-build/package-lock.json",
+    "lockSha256": "90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258",
+    "packages": [
+      {
+        "path": "node_modules/acorn",
+        "version": "8.15.0",
+        "integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg=="
+      }
+    ]
+  },
+  "baseFiveManifestSha256": "571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf",
+  "testIds": [
+    "spirit-animal",
+    "communication-style",
+    "happiness-source",
+    "ei-person",
+    "meeting-role",
+    "relationship-plans",
+    "twilight-station-story",
+    "logic-challenge",
+    "sequence-memory",
+    "study-recall-practice",
+    "observation-challenge",
+    "tide-letter-story"
+  ],
+  "staticFileCount": 92,
+  "archive_name": "mindquiz-v32-c43418cad4ea.zip",
+  "zip_bytes": 2172159,
+  "public_upload": false,
+  "distribution": "loopback-download-observed; external upload rejected by automatic approval review"
+}

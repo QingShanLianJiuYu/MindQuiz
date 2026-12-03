@@ -1,0 +1,30 @@
+GitHub Actions connector raw job excerpt (ANSI removed). Run 47027453065, job 143983767645.
+2026-12-03T03:25:13.2264950Z Extracting ...
+2026-12-03T03:25:15.0536749Z Adding to the cache ...
+2026-12-03T03:25:21.3084578Z ##[group]Environment details
+2026-12-03T03:25:23.5289021Z node: v20.19.0
+2026-12-03T03:25:23.5289328Z npm: 10.8.2
+2026-12-03T03:25:23.5289505Z yarn: 1.22.22
+2026-12-03T03:25:23.5289939Z ##[endgroup]
+2026-12-03T03:25:23.5557509Z ##[group]Run $old = (Get-Command node.exe -CommandType Application).Source
+2026-12-03T03:25:23.5558157Z $old = (Get-Command node.exe -CommandType Application).Source
+2026-12-03T03:25:23.5558664Z "MQ_WINDOWS_OLD_NODE_DIR=$(Split-Path $old -Parent)" >> $env:GITHUB_ENV
+2026-12-03T03:25:23.5559051Z & $old --version
+2026-12-03T03:25:23.5804072Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T03:25:23.5804522Z env:
+2026-12-03T03:25:23.5804740Z   GIT_CONFIG_COUNT: 1
+2026-12-03T03:25:23.5805001Z   GIT_CONFIG_KEY_0: core.autocrlf
+2026-12-03T03:25:23.5805287Z   GIT_CONFIG_VALUE_0: false
+2026-12-03T03:25:23.5805548Z ##[endgroup]
+2026-12-03T03:25:24.3780233Z &: D:\a\_temp\7e283729-4966-4930-b3c2-53412d02b461.ps1:4
+2026-12-03T03:25:24.3780959Z Line |
+2026-12-03T03:25:24.3781495Z    4 |  & $old --version
+2026-12-03T03:25:24.3782191Z      |    ~~~~
+2026-12-03T03:25:24.3783425Z      | The term 'C:\hostedtoolcache\windows\node\20.19.0\x64\node.exe C:\Program Files\nodejs\node.exe' is not
+2026-12-03T03:25:24.3784977Z      | recognized as a name of a cmdlet, function, script file, or executable program. Check the spelling of the name,
+2026-12-03T03:25:24.3786434Z      | or if a path was included, verify that the path is correct and try again.
+2026-12-03T03:25:24.4442099Z ##[error]Process completed with exit code 1.
+2026-12-03T03:25:24.4690714Z Post job cleanup.
+2026-12-03T03:25:24.6624712Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-03T03:25:24.6915632Z git version 2.56.1.windows.1
+2026-12-03T03:25:24.6981356Z Temporarily overriding HOME='D:\a\_temp\92f8bd5c-87db-42ba-b6ab-320851330812' before making global git config changes

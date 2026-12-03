@@ -1,0 +1,33 @@
+GitHub Actions connector raw job excerpt (ANSI removed). Run 47028014703, job 143985674654.
+2026-12-03T03:29:45.5801888Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T03:29:45.5802230Z env:
+2026-12-03T03:29:45.5802397Z   GIT_CONFIG_COUNT: 1
+2026-12-03T03:29:45.5802613Z   GIT_CONFIG_KEY_0: core.autocrlf
+2026-12-03T03:29:45.5802875Z   GIT_CONFIG_VALUE_0: false
+2026-12-03T03:29:45.5803183Z   MQ_WINDOWS_OLD_NODE_DIR: C:\hostedtoolcache\windows\node\20.19.0\x64
+2026-12-03T03:29:45.5803540Z ##[endgroup]
+2026-12-03T03:29:48.3608992Z
+2026-12-03T03:29:48.3609640Z added 1 package in 2s
+2026-12-03T03:29:49.5528938Z ##[group]Run $parent = Join-Path $env:RUNNER_TEMP ('mindquiz-windows-' + $env:GITHUB_RUN_ATTEMPT)
+2026-12-03T03:29:49.5529691Z $parent = Join-Path $env:RUNNER_TEMP ('mindquiz-windows-' + $env:GITHUB_RUN_ATTEMPT)
+2026-12-03T03:29:49.5530426Z node scripts/package-candidate.mjs v32 $env:GITHUB_SHA $parent > (Join-Path $env:RUNNER_TEMP 'mindquiz-receipt.json')
+2026-12-03T03:29:49.5531128Z if ($LASTEXITCODE -ne 0) { throw "Exact packaging failed ($LASTEXITCODE)." }
+2026-12-03T03:29:49.5531746Z $receipt = Get-Content (Join-Path $env:RUNNER_TEMP 'mindquiz-receipt.json') -Raw | ConvertFrom-Json
+2026-12-03T03:29:49.5532685Z tests/ci/candidate-delivery-windows.ps1 -Archive $receipt.archive -Sha256 $receipt.zipSha256 -Commit $env:GITHUB_SHA -OldNodeDirectory $env:MQ_WINDOWS_OLD_NODE_DIR
+2026-12-03T03:29:49.5572360Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T03:29:49.5572715Z env:
+2026-12-03T03:29:49.5572914Z   GIT_CONFIG_COUNT: 1
+2026-12-03T03:29:49.5573126Z   GIT_CONFIG_KEY_0: core.autocrlf
+2026-12-03T03:29:49.5573358Z   GIT_CONFIG_VALUE_0: false
+2026-12-03T03:29:49.5573670Z   MQ_WINDOWS_OLD_NODE_DIR: C:\hostedtoolcache\windows\node\20.19.0\x64
+2026-12-03T03:29:49.5574009Z ##[endgroup]
+2026-12-03T03:29:56.8095023Z MindQuiz 体验包 Use a new output directory outside the source repository under a real, existing parent directory.
+2026-12-03T03:29:57.2031343Z Exception: D:\a\_temp\8ab16028-9254-46b8-bc5f-7ed48b5af984.ps1:4
+2026-12-03T03:29:57.2054968Z Line |
+2026-12-03T03:29:57.2056292Z    4 |  … STEXITCODE -ne 0) { throw "Exact packaging failed ($LASTEXITCODE)." }
+2026-12-03T03:29:57.2057836Z      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-03T03:29:57.2059201Z      | Exact packaging failed (1).
+2026-12-03T03:29:57.2493548Z ##[error]Process completed with exit code 1.
+2026-12-03T03:29:57.2705882Z Post job cleanup.
+2026-12-03T03:29:57.4585114Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-03T03:29:57.4857874Z git version 2.56.1.windows.1

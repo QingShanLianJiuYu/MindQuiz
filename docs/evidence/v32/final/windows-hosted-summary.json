@@ -1,0 +1,38 @@
+{
+  "exactSource": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+  "finalWindows": {
+    "run": 47028974805,
+    "job": 143988835451,
+    "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/47028974805",
+    "conclusion": "success",
+    "watchExit": 0,
+    "startedUtc": "2026-12-03T03:36:44Z",
+    "finishedUtc": "2026-12-03T03:37:53Z",
+    "os": "Microsoft Windows NT 10.0.20348.0",
+    "node": "v22.23.5",
+    "proofRows": 5,
+    "verifiedStaticFiles": 92,
+    "entities": 12,
+    "packageBytes": 2179323,
+    "packageSha256": "78d8365ae97a158cd194ed8a376da11f6b46be64daa0ae4d9cc8f2ab5abdd85b",
+    "linkedCIArtifacts": 0
+  },
+  "exactLinuxPackage": {
+    "sourceCommit": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+    "archiveName": "mindquiz-v32-c43418cad4ea.zip",
+    "archiveBytes": 2172159,
+    "archiveSha256": "30c061f09473e41d2f505be7421c39258f7cc49dabe263e970afdd879deaf037",
+    "archiveEntries": 97,
+    "manifestSha256": "107695a983b824ff1bf44c8affd0928235db324b2930fe93c2892228f24c485d",
+    "staticFiles": 92,
+    "contents": 12
+  },
+  "crossPlatformManifestMatches": true,
+  "windowsRebuildArchiveBytesDiffer": true,
+  "previousSuccessfulWindowsGate": {
+    "source": "5ee48ad7c1218511a54aff143774dea9db756c0e",
+    "run": 47028442391,
+    "report": "historical/windows-5ee48ad.json"
+  },
+  "physicalRequesterDeviceVerified": false
+}

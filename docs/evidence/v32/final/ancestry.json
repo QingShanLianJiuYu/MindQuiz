@@ -1,0 +1,31 @@
+{
+  "candidate_branch": "codex/mindquiz-development",
+  "source_candidate": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+  "remote_candidate": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+  "remote_main": "7e929d526633607d5d44b3e834f3cec807f18334",
+  "main_ancestor_of_candidate_exit": 0,
+  "main_left_right_count": "0\t173",
+  "existing_pull_requests": [
+    {
+      "baseRefName": "main",
+      "headRefOid": "d1481b3ca0f441bbcf7d4c2797540f518f923b7b",
+      "isDraft": false,
+      "mergeStateStatus": "CLEAN",
+      "number": 2,
+      "state": "OPEN",
+      "ancestor_of_candidate_exit": 0,
+      "ancestor_of_main_exit": 1
+    },
+    {
+      "baseRefName": "main",
+      "headRefOid": "c604da03f130c600776aa9fc9654bfa44d64014f",
+      "isDraft": false,
+      "mergeStateStatus": "CLEAN",
+      "number": 3,
+      "state": "OPEN",
+      "ancestor_of_candidate_exit": 0,
+      "ancestor_of_main_exit": 1
+    }
+  ],
+  "main_merge_performed": false
+}

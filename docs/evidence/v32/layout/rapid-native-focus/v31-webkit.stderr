@@ -1,0 +1,18 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"expectedCard":false,"actualTag":"H3","actualId":"mq-topic-people","actualAction":null}
+
+false !== true
+
+    at file:///workspace/work/mq-v32/layout/native-stale-fresh.mjs:90:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

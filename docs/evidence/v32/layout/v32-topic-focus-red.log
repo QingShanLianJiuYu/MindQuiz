@@ -1,0 +1,34 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   after: 'mq-topic-learning',
+-   after: 'mq-practice-logic-challenge',
+    before: 'mq-practice-logic-challenge',
+    nativeHashChange: true
+  }
+
+    at sample.width (file:///workspace/work/mq-v32/layout/topic-focus-guard/red-browser.mjs:207:12)
+    at async sample (file:///workspace/work/mq-v32/layout/topic-focus-guard/red-browser.mjs:41:21)
+    at async file:///workspace/work/mq-v32/layout/topic-focus-guard/red-browser.mjs:177:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    nativeHashChange: true,
+    before: 'mq-practice-logic-challenge',
+    after: 'mq-topic-learning'
+  },
+  expected: {
+    nativeHashChange: true,
+    before: 'mq-practice-logic-challenge',
+    after: 'mq-practice-logic-challenge'
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

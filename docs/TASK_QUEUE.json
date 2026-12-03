@@ -12,7 +12,7 @@
     "VERIFIED",
     "DEFERRED"
   ],
-  "ordering_note": "持续评估 P0；V2.8 首项实施为 RC03-R01。满足依赖的隔离准备和验证可并行。按实际用户价值建立任务。",
+  "ordering_note": "持续评估 P0 及受阻条件。V3.2 优先修正实际体验问题，按源码、制品、证据和正式签收分别登记。",
   "tasks": [
     {
       "id": "MQD-001",
@@ -3447,18 +3447,23 @@
       "user_value": "十二项产品与报告关联练习完整审计",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "实跑全部十二项及日常应对",
         "保留介绍、得分、分享与恢复证据"
       ],
-      "files": [],
+      "files": [
+        "docs/RC26-CANDIDATE-SCOPES.md"
+      ],
       "tested_code": "d5b7f69e486119c148f9bfcd005a33698978fdae",
-      "evidence": [],
-      "attempts": 1,
+      "evidence": [
+        "docs/evidence/v32/baseline-audit/README.md",
+        "docs/evidence/v32/baseline-audit/trips-chromium.jsonl"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "按同源制品、实际运行和证据推进。"
+      "next": "十二项与关联练习基线已验证。"
     },
     {
       "id": "MQD-110",
@@ -3469,18 +3474,25 @@
       "depends_on": [
         "MQD-109"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "来源定位与标准 CLS 分开",
         "同候选多轮对照并保留失败恢复"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "scripts/internal-candidate/stable-boot-extension.mjs",
+        "tests/ci/product-stable-boot-browser.mjs"
+      ],
+      "tested_code": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "evidence": [
+        "docs/evidence/v32/layout/README.md",
+        "docs/evidence/v32/final/product-stable-boot-browser-chromium.jsonl",
+        "docs/evidence/v32/final/product-stable-boot-browser-webkit.jsonl"
+      ],
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "按同源制品、实际运行和证据推进。"
+      "next": "保留真实网络、设备及快速历史焦点验收。"
     },
     {
       "id": "MQD-111",
@@ -3491,18 +3503,26 @@
       "depends_on": [
         "MQD-109"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "真实骨干四条路径",
         "两部作品和全部题库、剧情版本保留"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "js/productTideStoryExperience.js",
+        "scripts/internal-candidate/story-experience-extension.mjs",
+        "tests/ci/product-story-experience-browser.mjs"
+      ],
+      "tested_code": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "evidence": [
+        "docs/evidence/v32/final/product-story-experience-browser-chromium.jsonl",
+        "docs/evidence/v32/final/product-story-experience-browser-webkit.jsonl",
+        "docs/evidence/rc24/tide-story/README.md"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "按同源制品、实际运行和证据推进。"
+      "next": "真实阅读体验和版权由既有独立方式签收。"
     },
     {
       "id": "MQD-112",
@@ -3513,18 +3533,25 @@
       "depends_on": [
         "MQD-109"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "目录与真实产出一致",
         "故事、练习和普通结果保有各自操作"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "scripts/internal-candidate/mixed-content-extension.mjs",
+        "tests/ci/product-mixed-content-browser.mjs"
+      ],
+      "tested_code": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "evidence": [
+        "docs/evidence/v32/final/original-mixed-language-failure.log",
+        "docs/evidence/v32/final/product-mixed-content-browser-chromium.jsonl",
+        "docs/evidence/v32/final/product-mixed-content-browser-webkit.jsonl"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "按同源制品、实际运行和证据推进。"
+      "next": "按内容类别维护现有报告、练习核对及故事尾声。"
     },
     {
       "id": "MQD-113",
@@ -3535,18 +3562,27 @@
       "depends_on": [
         "MQD-114"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "从真实已验证的登记读入",
         "浏览器验证只读操作及公开制品隔离"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "scripts/serve-content-inspector.mjs",
+        "scripts/content-inspector/inspector.js",
+        "scripts/content-registry/inspect.mjs",
+        "tests/ci/content-inspector-browser.mjs"
+      ],
+      "tested_code": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "evidence": [
+        "docs/evidence/v32/inspector/README.md",
+        "docs/evidence/v32/final/content-inspector-browser-chromium.jsonl",
+        "docs/evidence/v32/final/content-inspector-browser-webkit.jsonl"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "按同源制品、实际运行和证据推进。"
+      "next": "真实编辑人员在获准后观察。"
     },
     {
       "id": "MQD-114",
@@ -3557,18 +3593,26 @@
       "depends_on": [
         "MQD-109"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "内容、工程、体验、来源、专业和正式法务分别说明",
         "负向数据、权利和范围校验"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "scripts/content-registry/registrations.mjs",
+        "scripts/content-registry/validate.mjs",
+        "scripts/content-registry/readiness.mjs",
+        "tests/ci/content-registry.test.mjs"
+      ],
+      "tested_code": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "evidence": [
+        "docs/evidence/v32/final/profiles.json",
+        "docs/evidence/v32/final/processes.json"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "按同源制品、实际运行和证据推进。"
+      "next": "正式权利、专业适用性、隐私和发行范围独立签收。"
     },
     {
       "id": "MQD-115",
@@ -3580,18 +3624,26 @@
         "MQD-109",
         "MQD-114"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "十二项逐项评估",
         "三个候选范围、实际构建/证据与回退"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "scripts/build-internal-candidate.mjs",
+        "tests/ci/product-expansion-scope-browser.mjs",
+        "docs/RC26-CANDIDATE-SCOPES.md"
+      ],
+      "tested_code": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "evidence": [
+        "docs/evidence/v32/final/profiles.json",
+        "docs/evidence/v32/final/product-expansion-scope-browser-chromium.jsonl",
+        "docs/RC26-CANDIDATE-SCOPES.md"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "按同源制品、实际运行和证据推进。"
+      "next": "建议签收五项；六项与十二项继续受控。"
     },
     {
       "id": "MQD-116",
@@ -3606,18 +3658,29 @@
         "MQD-113",
         "MQD-115"
       ],
-      "status": "READY",
+      "status": "BLOCKED",
       "acceptance": [
         "精确 ZIP 实测下载、解压和启动",
         "仅在实际条件具备时开展 Windows 或负责人交付"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
-      "blocker": null,
-      "unblock_when": null,
-      "next": "按同源制品、实际运行和证据推进。"
+      "files": [
+        "scripts/package-candidate.mjs",
+        "scripts/provenance/candidate.mjs",
+        ".github/workflows/windows-delivery.yml",
+        "tests/ci/candidate-delivery-windows.ps1",
+        "docs/RC15.md"
+      ],
+      "tested_code": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "evidence": [
+        "docs/evidence/v32/final/delivery.json",
+        "docs/evidence/v32/final/private-delivery-status.json",
+        "docs/evidence/v32/final/windows-hosted-summary.json",
+        "docs/evidence/v32/final/v32-browser-download.jsonl"
+      ],
+      "attempts": 4,
+      "blocker": "云环境可本机浏览器下载，Google Drive 外传被自动审批拒绝，负责人电脑直收尚无可验证渠道。",
+      "unblock_when": "明确授权把该精确内部 ZIP 上传到指定的仅所有者可见私有位置，并由负责人核对所得摘要。",
+      "next": "干净制品、真实浏览器下载、Windows 托管均通过；保留负责人直收待审批。"
     },
     {
       "id": "MQD-117",
@@ -3628,18 +3691,24 @@
       "depends_on": [
         "MQD-115"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "只更新既有签收清单",
         "实际祖先、审批边界及回滚"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        "docs/RC21-RELEASE-DECISIONS.md",
+        "docs/RC26-CANDIDATE-SCOPES.md"
+      ],
+      "tested_code": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "evidence": [
+        "docs/RC21-RELEASE-DECISIONS.md",
+        "docs/evidence/v32/final/ancestry.json"
+      ],
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "按同源制品、实际运行和证据推进。"
+      "next": "正式主线、产品与运维签收继续由对应责任人办理。"
     },
     {
       "id": "MQD-118",
@@ -3655,18 +3724,55 @@
         "MQD-114",
         "MQD-115"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "acceptance": [
         "针对真实问题并完成精确本机和托管回归",
         "保留历史范围和真实失败"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "files": [
+        ".github/workflows/quality.yml",
+        "scripts/internal-candidate/stable-boot-extension.mjs",
+        "tests/ci/product-v3-browser.mjs",
+        "tests/ci/product-stable-boot-browser.mjs"
+      ],
+      "tested_code": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "evidence": [
+        "docs/evidence/v32/final/hosted.json",
+        "docs/evidence/v32/final/processes.json",
+        "docs/evidence/v32/layout/exact-official.stderr"
+      ],
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "按同源制品、实际运行和证据推进。"
+      "next": "续做 MQD-119 历史焦点，保留冻结的旧制品。"
+    },
+    {
+      "id": "MQD-119",
+      "stage": "RC28",
+      "title": "连续历史导航的第二次回退恢复原卡焦点",
+      "user_value": "手机和键盘用户在快速前进、回退时继续从原内容卡导航",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-118"
+      ],
+      "status": "RUNNING",
+      "acceptance": [
+        "复现旧 V3.1 与当前窄屏实例及独立桌面对照",
+        "真实 Back→Forward→Back 后焦点与滚动回到原触发卡",
+        "重开保持新答卷，保持真实点击和直达回退"
+      ],
+      "files": [
+        "scripts/internal-candidate/stable-boot-extension.mjs"
+      ],
+      "tested_code": "4badf89af2e42db9552c02a9fe36c99324c27167",
+      "evidence": [
+        "docs/evidence/v32/layout/rapid-native-focus/",
+        "docs/evidence/v32/layout/mqd119/README.md"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "隔离试作通过双引擎原卡恢复。刷新故障已最小复现于 WebKit 26 的纯静态历史夹具；继续独立的正式质量与设备审查。"
     }
   ]
 }

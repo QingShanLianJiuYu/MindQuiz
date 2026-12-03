@@ -1,0 +1,32 @@
+--- a/scripts/internal-candidate/stable-boot-extension.mjs
++++ b/scripts/internal-candidate/stable-boot-extension.mjs
+@@ -37,6 +37,29 @@
+     if (focused !== heading && heading.parentElement.contains(focused)) return;
+     heading.focus({ preventScroll: true });`);
+
++    const modal = 'js/quizModal.js';
++    const originalOpen = `  function open() {
++    clearTimeout(closeTimer);
++    if (panel.classList.contains('hidden') || panel.classList.contains('modal-leave')) {
++      if (!panel.contains(document.activeElement)) returnFocus = document.activeElement;
++    }`;
++    replace(modal, originalOpen, `  function open(historyTestId = null) {
++    clearTimeout(closeTimer);
++    const closing = panel.classList.contains('modal-leave');
++    if (panel.classList.contains('hidden') || closing) {
++      const keepOpener = closing && historyTestId && returnFocus?.isConnected &&
++        returnFocus.dataset?.testId === historyTestId;
++      if (!keepOpener && !panel.contains(document.activeElement)) returnFocus = document.activeElement;
++    }`);
++    const openIntro = `      if (updateRoute) product.routes.pushIntro(testId);
++  openModal();`;
++    replace('js/candidate-entry.js', openIntro, `      if (updateRoute) product.routes.pushIntro(testId);
++  openModal(updateRoute ? null : testId);`);
++    replace(modal, `        if (bottom <= 0 || top >= panel.ownerDocument.documentElement.clientHeight) {
++          trigger.scrollIntoView({ block: 'nearest', behavior: 'instant' });`,
++      `        if (top < 0 || bottom > panel.ownerDocument.documentElement.clientHeight) {
++          trigger.scrollIntoView({ block: 'center', behavior: 'instant' });`);
++
+     // Contain the loading panel's top margin so the body stays at y=0.
+     const styles = 'css/candidate-shell.css';
+     files.set(styles, Buffer.concat([files.get(styles), Buffer.from(
