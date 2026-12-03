@@ -24,8 +24,9 @@ const modal = page => page.locator('#test-modal');
 const intro = page => modal(page).locator('[data-action="start-test"]');
 const screenshot = (page, label) => evidence && page.screenshot({ path: join(evidence, `${engine.name()}-${label}.png`) });
 
-async function sample(name, run) {
-  const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+async function sample(name, run, size = viewport) {
+  const mobile = size.width <= 550;
+  const context = await browser.newContext({ viewport: size, isMobile: mobile, hasTouch: mobile, reducedMotion: 'reduce' });
   const page = await context.newPage();
   page.setDefaultTimeout(8_000);
   const unexpected = [];
@@ -39,7 +40,7 @@ async function sample(name, run) {
   try {
     const details = await run(page);
     assert.deepEqual(unexpected, []);
-    console.log(JSON.stringify({ check: name, profile, engine: engine.name(), version: browser.version(), viewport, ...details, result: 'pass' }));
+    console.log(JSON.stringify({ check: name, profile, engine: engine.name(), version: browser.version(), viewport: size, ...details, result: 'pass' }));
   } finally {
     await context.close();
   }
@@ -57,7 +58,7 @@ async function ready(page) {
   await topics(page).waitFor();
   assert.equal(await boot(page).count(), 0);
   assert.equal(await directory(page).count(), 12);
-  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), page.viewportSize().width);
 }
 
 try {
@@ -172,6 +173,43 @@ try {
     assert.equal(await modal(page).locator('[data-action="resume-test"]').count(), 0);
     return { restored, focusedForward: 'test-modal-title' };
   });
+
+  await sample('late native hashchange preserves the next Tab target', async (page) => {
+    await page.addInitScript(() => {
+      const nativeListen = window.addEventListener;
+      window.addEventListener = function (type, listener, options) {
+        if (this === window && type === 'hashchange' && listener.name === 'focusTopic') {
+          return nativeListen.call(this, type, event => {
+            if (location.hash !== '#mq-topic-learning') return listener.call(window, event);
+            window.mqReleaseTopicFocus = () => {
+              const before = document.activeElement.id;
+              listener.call(window, event);
+              return { nativeHashChange: event.isTrusted, before, after: document.activeElement.id };
+            };
+          }, options);
+        }
+        return nativeListen.call(this, type, listener, options);
+      };
+    });
+    await page.goto(catalog);
+    await ready(page);
+    const learning = topics(page).getByRole('link', { name: '认知与学习' });
+    await tabTo(page, learning);
+    await page.keyboard.press('Enter');
+    await page.waitForURL(catalog + '#mq-topic-learning');
+    await page.waitForFunction(() => typeof window.mqReleaseTopicFocus === 'function');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'mq-topic-learning');
+
+    const logic = page.locator('#mq-practice-logic-challenge');
+    await page.keyboard.press('Tab');
+    assert.equal(await logic.evaluate(node => node === document.activeElement), true);
+    const focused = await page.evaluate(() => window.mqReleaseTopicFocus());
+    assert.deepEqual(focused, { nativeHashChange: true, before: 'mq-practice-logic-challenge', after: 'mq-practice-logic-challenge' });
+    await page.keyboard.press('Enter');
+    await page.waitForURL(site.origin + '/candidate/research/logic-challenge/');
+    await intro(page).waitFor();
+    return focused;
+  }, { width: 1280, height: 800 });
 } finally {
   await browser.close();
   await site.close();

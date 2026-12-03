@@ -71,9 +71,17 @@ try {
       }
       if (evidence) await page.screenshot({path:join(evidence,`${engine.name()}-${viewport.width}-catalog.png`),fullPage:true});
       const learning=rail(page).getByRole('link',{name:'认知与学习'});
+      // Frozen V3 can focus the native fragment before its app hashchange listener runs.
+      // This journey verifies one Tab after navigation has completed.
+      await page.evaluate(() => {
+        window.addEventListener('hashchange', () => {
+          document.documentElement.dataset.qaLearningHashHandled = location.hash;
+        }, { once: true });
+      });
       if (touch) await learning.tap();
       else {await reach(page,learning);await page.keyboard.press('Enter');}
       await page.waitForURL(catalog+'#mq-topic-learning');
+      await page.waitForFunction(() => document.documentElement.dataset.qaLearningHashHandled === '#mq-topic-learning');
       await focus(page,'mq-topic-learning');
       const logic=tile(page,'logic-challenge');
       if (touch) await logic.tap();

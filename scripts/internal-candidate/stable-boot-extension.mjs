@@ -25,9 +25,17 @@ export const stableBootExtension = {
     const restored = "        returnLink.scrollIntoView({ block: 'nearest' });\n      }\n    }";
     replace(boot, restored, restored + '\n    mountDirectoryImages();');
 
+    const discovery = 'js/productCatalogDiscovery.js';
     // The compact single-column catalog puts the next topic nearer the fold.
-    replace('js/productCatalogDiscovery.js', "rootMargin: '160px 0px'",
+    replace(discovery, "rootMargin: '160px 0px'",
       "rootMargin: matchMedia('(max-width: 550px)').matches ? '128px 0px' : '160px 0px'");
+
+    // Native fragment navigation can already have moved Tab focus into this topic.
+    const focusTopic = '    if (!heading) return;\n    heading.focus({ preventScroll: true });';
+    replace(discovery, focusTopic, `    if (!heading) return;
+    const focused = document.activeElement;
+    if (focused !== heading && heading.parentElement.contains(focused)) return;
+    heading.focus({ preventScroll: true });`);
 
     // Contain the loading panel's top margin so the body stays at y=0.
     const styles = 'css/candidate-shell.css';
