@@ -3439,6 +3439,234 @@
       "blocker": null,
       "unblock_when": null,
       "next": "按 MQD-017 执行真实手机、Safari 和完整读屏。Windows 实机、私有交付以及获准参与者分别验收。"
+    },
+    {
+      "id": "MQD-109",
+      "stage": "RC23-R01",
+      "title": "十二项产品与报告关联练习完整审计",
+      "user_value": "十二项产品与报告关联练习完整审计",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "acceptance": [
+        "实跑全部十二项及日常应对",
+        "保留介绍、得分、分享与恢复证据"
+      ],
+      "files": [],
+      "tested_code": "d5b7f69e486119c148f9bfcd005a33698978fdae",
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "按同源制品、实际运行和证据推进。"
+    },
+    {
+      "id": "MQD-110",
+      "stage": "RC23-R02",
+      "title": "目录首屏布局稳定性",
+      "user_value": "目录首屏布局稳定性",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-109"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "来源定位与标准 CLS 分开",
+        "同候选多轮对照并保留失败恢复"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "按同源制品、实际运行和证据推进。"
+    },
+    {
+      "id": "MQD-111",
+      "stage": "RC24-R01",
+      "title": "原创故事因果与重新选择",
+      "user_value": "原创故事因果与重新选择",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-109"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "真实骨干四条路径",
+        "两部作品和全部题库、剧情版本保留"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "按同源制品、实际运行和证据推进。"
+    },
+    {
+      "id": "MQD-112",
+      "stage": "RC24-R02",
+      "title": "多类型介绍、作答与结束体验",
+      "user_value": "多类型介绍、作答与结束体验",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-109"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "目录与真实产出一致",
+        "故事、练习和普通结果保有各自操作"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "按同源制品、实际运行和证据推进。"
+    },
+    {
+      "id": "MQD-113",
+      "stage": "RC25-R01",
+      "title": "本机可视化内容检查",
+      "user_value": "本机可视化内容检查",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-114"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "从真实已验证的登记读入",
+        "浏览器验证只读操作及公开制品隔离"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "按同源制品、实际运行和证据推进。"
+    },
+    {
+      "id": "MQD-114",
+      "stage": "RC25-R02",
+      "title": "版本来源与准入状态",
+      "user_value": "版本来源与准入状态",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-109"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "内容、工程、体验、来源、专业和正式法务分别说明",
+        "负向数据、权利和范围校验"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "按同源制品、实际运行和证据推进。"
+    },
+    {
+      "id": "MQD-115",
+      "stage": "RC26-R01",
+      "title": "五项、扩展与完整内部候选收敛",
+      "user_value": "五项、扩展与完整内部候选收敛",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-109",
+        "MQD-114"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "十二项逐项评估",
+        "三个候选范围、实际构建/证据与回退"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "按同源制品、实际运行和证据推进。"
+    },
+    {
+      "id": "MQD-116",
+      "stage": "RC26-R02",
+      "title": "私有交付与 Windows 实际验证",
+      "user_value": "私有交付与 Windows 实际验证",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-110",
+        "MQD-111",
+        "MQD-112",
+        "MQD-113",
+        "MQD-115"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "精确 ZIP 实测下载、解压和启动",
+        "仅在实际条件具备时开展 Windows 或负责人交付"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "按同源制品、实际运行和证据推进。"
+    },
+    {
+      "id": "MQD-117",
+      "stage": "RC27",
+      "title": "P0 发布缺口及合并祖先",
+      "user_value": "P0 发布缺口及合并祖先",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-115"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "只更新既有签收清单",
+        "实际祖先、审批边界及回滚"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "按同源制品、实际运行和证据推进。"
+    },
+    {
+      "id": "MQD-118",
+      "stage": "RC28",
+      "title": "集成体验与精确质量门",
+      "user_value": "集成体验与精确质量门",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-110",
+        "MQD-111",
+        "MQD-112",
+        "MQD-113",
+        "MQD-114",
+        "MQD-115"
+      ],
+      "status": "READY",
+      "acceptance": [
+        "针对真实问题并完成精确本机和托管回归",
+        "保留历史范围和真实失败"
+      ],
+      "files": [],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "按同源制品、实际运行和证据推进。"
     }
   ]
 }

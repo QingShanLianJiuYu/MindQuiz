@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, resolve, sep } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseModule } from '../candidate-build/policy.mjs';
 import { registry } from './registrations.mjs';
+import { artifactReadiness, contentReadiness, sourceReadiness, verifyFileIntegrity } from './readiness.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const profiles = new Map([
-  ['mindquiz-internal-v3-v1', 'v3'], ['mindquiz-internal-v31-v1', 'v31'],
+  ['mindquiz-internal-v3-v1', 'v3'], ['mindquiz-internal-v31-v1', 'v31'], ['mindquiz-internal-v32-v1', 'v32'],
 ]);
 const modeRoutes = {
   weighted: 'tests', branching: 'stories', correctness: 'research', memory: 'research',
@@ -59,7 +60,7 @@ function catalogDefinition(files) {
 
 function assessManifest(manifest, files, registrations) {
   const profile = profiles.get(manifest?.profile);
-  assert.ok(profile, 'Use a recognized V3 or V3.1 internal candidate manifest');
+  assert.ok(profile, 'Use a recognized V3, V3.1 or V3.2 internal candidate manifest');
   unique(registrations.map(record => record.id), 'registered entries');
   const entries = registrations.filter(record => record.profiles.includes(profile));
   const ids = unique(manifest.testIds, 'manifest catalog');
@@ -72,6 +73,8 @@ function assessManifest(manifest, files, registrations) {
     assert.ok(Object.hasOwn(modeRoutes, record.mode), `${record.id}: unknown content mode`);
     assert.equal(record.status, 'candidate-reviewed', `${record.id}: candidate review required`);
     assert.equal(record.publication, 'pending', `${record.id}: registry cannot authorize public release`);
+    assert.deepEqual(record.approvals, { rights: 'pending', professional: 'pending', privacy: 'pending', release: 'pending' },
+      `${record.id}: technical registry has no formal signoff authority`);
     assert.ok(['session-only', 'opt-in-draft-and-summary'].includes(record.privacy), `${record.id}: missing storage policy`);
     if (record.mode !== 'weighted') assert.equal(record.privacy, 'session-only', `${record.id}: invalid practice storage`);
     const route = `/candidate/${modeRoutes[record.mode]}/${record.id}/`;
@@ -119,8 +122,11 @@ function validateTopics(files, manifest, entries) {
     related[source] = [...(related[source] ?? []), target];
     unique(related[source], `${source} recommendations`);
   }
+  const profile = profiles.get(manifest.profile);
   for (const record of entries) {
-    for (const [module, target] of record.links ?? []) checkLink(record.id, module, target);
+    for (const [module, target] of [...record.links ?? [], ...record.linksByProfile?.[profile] ?? []]) {
+      checkLink(record.id, module, target);
+    }
     if (record.origin) checkLink(...record.origin, record.id);
   }
   return { topicById, related };
@@ -246,20 +252,6 @@ function validateBank(bank, mode, engineId) {
 }
 
 const assetPath = path => typeof path === 'string' && /^assets\/(?:[\w-]+\/)*[\w-]+\.(?:webp|png|svg)$/u.test(path);
-async function validateRights(record, assets, sourceRoot) {
-  for (const kind of ['content', ...(assets.length ? ['assets'] : [])]) {
-    const proof = record.rights?.[kind];
-    assert.equal(proof?.status, 'internal-review-recorded', `${record.id}: missing ${kind} rights review`);
-    const references = Array.isArray(proof.evidence) ? proof.evidence : [proof.evidence];
-    assert.ok(references.length, `${record.id}: missing ${kind} rights evidence`);
-    for (const reference of references) {
-      assert.ok(/^docs\/(?:[\w-]+\/)*[\w.-]+$/u.test(reference ?? ''), `${record.id}: invalid ${kind} rights evidence`);
-      const file = resolve(sourceRoot, reference);
-      assert.ok((await readFile(file)).length, `${record.id}: empty ${kind} rights evidence`);
-    }
-  }
-}
-
 function staticCard(files, id) {
   const html = files.get('candidate/index.html').toString('utf8');
   const card = html.match(new RegExp(`<a\\s[^>]*data-internal-practice="${id}"[^>]*>[\\s\\S]*?<\\/a>`, 'u'))?.[0];
@@ -287,7 +279,7 @@ async function describeGeneration(load, module, bank) {
     sample: { id: sample.id, items: checked.items } };
 }
 
-async function readEntries(manifest, files, entries, discovery, sourceRoot) {
+async function readEntries(manifest, files, entries, discovery, context) {
   const staging = await mkdtemp(join(tmpdir(), 'mindquiz-content-registry-'));
   // Import only this verified build's allowlisted source modules, using its Map
   // of bytes so inspection cannot race a replaced file on the artifact path.
@@ -309,7 +301,7 @@ async function readEntries(manifest, files, entries, discovery, sourceRoot) {
       entries.filter(record => record.mode === 'weighted').map(record => record.id), 'Weighted runtime registration mismatch');
     const candidateTopic = await load('js/productArt.js', 'candidateTopic');
     const characterArt = await load('js/productArt.js', 'candidateCharacterArt');
-    const fromUrl = url => fileURLToPath(url).slice(staging.length + sep.length);
+    const fromUrl = url => relative(staging, fileURLToPath(url)).split(sep).join('/');
     const entriesById = new Map(entries.map(record => [record.id, record]));
     const resultEntries = [];
     for (const id of [...manifest.testIds, ...manifest.relatedPracticeIds]) {
@@ -342,7 +334,7 @@ async function readEntries(manifest, files, entries, discovery, sourceRoot) {
         if (asset.endsWith('.webp')) assert.ok(bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP',
           `${id}: invalid WebP resource ${asset}`);
       }
-      await validateRights(record, assets, sourceRoot);
+      const source = await sourceReadiness(record, assets, files, context.sourceRoot);
       let variants;
       if (record.variants) {
         const variantBank = await load(...record.variants);
@@ -355,12 +347,15 @@ async function readEntries(manifest, files, entries, discovery, sourceRoot) {
         }
         unique([result.versions.content, ...variants.map(variant => variant.versions.content)], `${id} material versions`);
       }
-      const generation = record.generatedFrom && manifest.profile === 'mindquiz-internal-v31-v1'
+      const generation = record.generatedFrom && profiles.get(manifest.profile) !== 'v3'
         ? await describeGeneration(load, record.generatedFrom, bank) : null;
       const scoring = mode === 'observation' ? 'correctness' : mode === 'branching' ? 'branch-routing' : mode;
+      const modules = [manifest.routes[path], ...record.contentSources, ...record.reportSources,
+        ...(record.variants ? [record.variants[0]] : []), ...(generation ? [record.generatedFrom] : [])];
+      const readiness = await contentReadiness(record, source, modules, files, context);
       resultEntries.push({ id, name: bank.name, summary: synopsis, mode, scoring, topic: topicById.get(id) ?? null, route: path, placement,
         ...result, ...(variants ? { variants } : {}), ...(generation ? { generation } : {}), assets, rights: record.rights, storage: record.privacy,
-        recommendations: related[id] ?? [], admission: record.status, publication: record.publication });
+        recommendations: related[id] ?? [], admission: record.status, publication: record.publication, readiness });
     }
     return resultEntries;
   } finally {
@@ -372,5 +367,8 @@ export async function validateArtifactRegistry(manifest, files, { registrations 
   const { profile, entries } = assessManifest(manifest, files, registrations);
   const discovery = validateTopics(files, manifest, entries);
   validateStorage(files, entries);
-  return { profile, entries: await readEntries(manifest, files, entries, discovery, sourceRoot) };
+  const context = await artifactReadiness(profile, manifest, sourceRoot);
+  const checked = await readEntries(manifest, files, entries, discovery, context);
+  verifyFileIntegrity(manifest, files);
+  return { profile, artifact: context.artifact, entries: checked };
 }

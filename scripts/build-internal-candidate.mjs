@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve, sep } from 'node:path';
+import { dirname, join, posix, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { logicTest } from '../js/productLogic.js';
 import { memoryTest } from '../js/productMemoryContent.js';
@@ -23,6 +23,9 @@ import { branchingStoryExtension } from './internal-candidate/branching-story-ex
 import { continuedMemoryExtension } from './internal-candidate/continued-memory-extension.mjs';
 import { shortIntroExtension } from './internal-candidate/short-intro-extension.mjs';
 import { directoryImagesExtension } from './internal-candidate/directory-images-extension.mjs';
+import { mixedContentExtension } from './internal-candidate/mixed-content-extension.mjs';
+import { stableBootExtension } from './internal-candidate/stable-boot-extension.mjs';
+import { storyExperienceExtension } from './internal-candidate/story-experience-extension.mjs';
 import { validateArtifactRegistry } from './content-registry/validate.mjs';
 
 const exerciseFiles = [
@@ -72,25 +75,31 @@ const laterExtensions = [originalPracticesExtension, relationshipExtension];
 const v3Extensions = [
   ...laterExtensions, twilightStoryExtension, catalogDiscoveryExtension, memoryMaterialsExtension, logicSetsExtension,
 ];
+const v31Extensions = [
+  ...v3Extensions, observationChallengeExtension, branchingStoryExtension, continuedMemoryExtension,
+  v31CatalogExtension, shortIntroExtension, directoryImagesExtension,
+];
 
-function createProfile(id, extensions) {
+function createProfile(id, extensions, { coreExercises = true } = {}) {
   const routes = Object.assign({}, ...extensions.map(extension => extension.routes));
   const sourceFiles = extensions.flatMap(extension => extension.sourceFiles);
-  return { id, extensions, routes, sourceFiles, files: [...filenames, ...sourceFiles, ...Object.values(routes)].sort() };
+  const baseFiles = coreExercises ? filenames : fiveFiles;
+  return { id, extensions, routes, sourceFiles, coreExercises, files: [...baseFiles, ...sourceFiles, ...Object.values(routes)].sort() };
 }
 
 const outputProfiles = {
+  six: createProfile('mindquiz-internal-six-v1', [branchingStoryExtension, shortIntroExtension], { coreExercises: false }),
   seven: createProfile(profile, []),
   extension: createProfile('mindquiz-internal-extension-v1', laterExtensions),
   v3: createProfile('mindquiz-internal-v3-v1', v3Extensions),
-  v31: createProfile('mindquiz-internal-v31-v1', [
-    ...v3Extensions, observationChallengeExtension, branchingStoryExtension, continuedMemoryExtension,
-    v31CatalogExtension, shortIntroExtension, directoryImagesExtension,
+  v31: createProfile('mindquiz-internal-v31-v1', v31Extensions),
+  v32: createProfile('mindquiz-internal-v32-v1', [
+    ...v31Extensions, stableBootExtension, mixedContentExtension, storyExperienceExtension,
   ]),
 };
 
 function outputProfile(name) {
-  assert.ok(Object.hasOwn(outputProfiles, name), 'Choose the seven, extension, v3 or v31 internal profile.');
+  assert.ok(Object.hasOwn(outputProfiles, name), 'Choose the six, seven, extension, v3, v31 or v32 internal profile.');
   return outputProfiles[name];
 }
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -100,28 +109,30 @@ function replaceOnce(text, previous, next) {
   return text.replace(previous, () => next);
 }
 
-function renderExerciseLinks() {
-  const links = exercises.map(({ test, id, summary, facts, cover }) => renderCatalogLink({
+function renderExerciseLinks(coreExercises = true) {
+  const links = (coreExercises ? exercises : []).map(({ test, id, summary, facts, cover }) => renderCatalogLink({
     id, route: exerciseRoute(id), name: test.name, summary, facts, cover: '/' + cover, kind: '认知练习',
   }));
   return `<template id="mq-internal-exercises">\n${links.join('\n')}\n</template>`;
 }
 
-function renderBoot(base) {
+function renderBoot(base, coreExercises = true) {
   const bootMarker = "const boot = document.getElementById('mq-candidate-boot');";
   const mountMarker = "  const { mountCandidate } = await import('./candidate-entry.js');\n  mountCandidate();";
   const scrollMarker = '  if (!scrollY) initialSection?.scrollIntoView();';
-  let code = replaceOnce(base, bootMarker, bootMarker + `
-const internalPractice = document.documentElement.dataset.internalPractice;
+  const returnFromPractice = coreExercises ? `
 function returnFromPractice(id, replace) {
   const destination = '/candidate/#mq-practice-' + id;
   if (replace) location.replace(destination);
   else location.assign(destination);
-}
-function selectedPractice() {
-  const path = location.pathname.replace(/\\/index\\.html$/, '/').replace(/\\/$/, '');
+}` : '';
+  const coreRoutes = coreExercises ? `
   if (internalPractice === 'logic' && path === '/candidate/research/logic-challenge') return 'logic';
-  if (internalPractice === 'memory' && path === '/candidate/research/sequence-memory') return 'memory';
+  if (internalPractice === 'memory' && path === '/candidate/research/sequence-memory') return 'memory';` : '';
+  let code = replaceOnce(base, bootMarker, bootMarker + `
+const internalPractice = document.documentElement.dataset.internalPractice;${returnFromPractice}
+function selectedPractice() {
+  const path = location.pathname.replace(/\\/index\\.html$/, '/').replace(/\\/$/, '');${coreRoutes}
   if (!internalPractice) return '';
   throw new Error('Unexpected exercise route.');
 }`);
@@ -149,7 +160,7 @@ function selectedPractice() {
       returnLink.scrollIntoView({ block: 'nearest' });
     }
   }`);
-  code = code.slice(0, start) + `  const practice = selectedPractice();
+  const dispatch = coreExercises ? `  const practice = selectedPractice();
   if (practice === 'logic') {
     const { mountInternalLogic } = await import('./internal-logic-entry.js');
     mountInternalLogic({ returnToCatalog: () => returnFromPractice('logic-challenge', true) });
@@ -159,7 +170,9 @@ function selectedPractice() {
       import('./productView.js'),
     ]);
     mountMemoryPractice({ stageBar, returnToCatalog: () => returnFromPractice('sequence-memory', false) });
-  } else {
+  } else {` : `  const practice = selectedPractice();
+  if (!practice) {`;
+  code = code.slice(0, start) + `${dispatch}
 ${normalBoot.split('\n').map(line => '  ' + line).join('\n')}
   }` + code.slice(end);
   return replaceOnce(code, 'try {\n', `try {
@@ -167,10 +180,10 @@ ${normalBoot.split('\n').map(line => '  ' + line).join('\n')}
 `);
 }
 
-function renderHtml(base, exercise = null) {
+function renderHtml(base, exercise = null, coreExercises = true) {
   if (!exercise) {
     const marker = '  <template id="mq-candidate-styles">';
-    return replaceOnce(base, marker, `${renderExerciseLinks()}\n${marker}`);
+    return replaceOnce(base, marker, `${renderExerciseLinks(coreExercises)}\n${marker}`);
   }
   let html = replaceOnce(base, '<html lang="zh-CN">',
     `<html lang="zh-CN" data-internal-practice="${exercise.mount}">`);
@@ -263,21 +276,23 @@ async function readBase(root, manifest) {
 async function deriveInternal(files, baseDigest, variant) {
   const shell = files.get('index.html').toString('utf8');
   for (const path of Object.values(fiveRoutes)) {
-    files.set(path, Buffer.from(renderHtml(files.get(path).toString('utf8'))));
+    files.set(path, Buffer.from(renderHtml(files.get(path).toString('utf8'), null, variant.coreExercises)));
   }
-  for (const exercise of exercises) {
-    const { test, id, mode } = exercise;
-    assert.equal(test.id, id);
-    assert.equal(test.mode, mode);
-    files.set(routes[exerciseRoute(id)], Buffer.from(renderHtml(shell, exercise)));
+  if (variant.coreExercises) {
+    for (const exercise of exercises) {
+      const { test, id, mode } = exercise;
+      assert.equal(test.id, id);
+      assert.equal(test.mode, mode);
+      files.set(routes[exerciseRoute(id)], Buffer.from(renderHtml(shell, exercise)));
+    }
+    files.set(shellStyles, Buffer.concat([files.get(shellStyles), Buffer.from(displayCss)]));
+    for (const path of [...exerciseFiles, ...exerciseCovers]) files.set(path, await readRegular(sourceRoot, path));
+    files.set(logicEntry, await readRegular(localRoot, 'logic-entry.js'));
   }
-  files.set(bootEntry, Buffer.from(renderBoot(files.get(bootEntry).toString('utf8'))));
-  files.set(shellStyles, Buffer.concat([files.get(shellStyles), Buffer.from(displayCss)]));
-  for (const path of [...exerciseFiles, ...exerciseCovers]) files.set(path, await readRegular(sourceRoot, path));
-  files.set(logicEntry, await readRegular(localRoot, 'logic-entry.js'));
+  files.set(bootEntry, Buffer.from(renderBoot(files.get(bootEntry).toString('utf8'), variant.coreExercises)));
   const expanded = variant.extensions.length > 0;
-  const catalogIds = [...testIds, ...exercises.map(({ id }) => id)];
-  const routeMap = { ...routes };
+  const catalogIds = [...testIds, ...(variant.coreExercises ? exercises.map(({ id }) => id) : [])];
+  const routeMap = { ...(variant.coreExercises ? routes : fiveRoutes) };
   const relatedPracticeIds = [];
   if (expanded) {
     const extensionRoutes = variant.routes;
@@ -290,7 +305,7 @@ async function deriveInternal(files, baseDigest, variant) {
     const catalogPages = [...Object.values(fiveRoutes), ...Object.values(extensionRoutes)
       .filter(path => path.startsWith('candidate/tests/'))];
     for (const extension of variant.extensions) {
-      extension.adaptFiles(files, catalogPages);
+      extension.adaptFiles(files, catalogPages, shell);
       relatedPracticeIds.push(...(extension.relatedPracticeIds ?? []));
     }
     Object.assign(routeMap, extensionRoutes);
@@ -308,7 +323,7 @@ async function deriveInternal(files, baseDigest, variant) {
       return { path, bytes: data.length, sha256: sha256(data) };
     }),
   };
-  if (variant.id === outputProfiles.v31.id) await validateArtifactRegistry(manifest, files);
+  if ([outputProfiles.v31.id, outputProfiles.v32.id].includes(variant.id)) await validateArtifactRegistry(manifest, files);
   return { manifest, files };
 }
 
@@ -367,12 +382,12 @@ export async function verifyInternalCandidate(directory, { profile: name = 'seve
   const recognized = [...variant.files, internalManifestFile].sort();
   const recognizedDirs = new Set();
   for (const path of recognized) {
-    for (let parent = dirname(path); parent !== '.'; parent = dirname(parent)) recognizedDirs.add(parent);
+    for (let parent = posix.dirname(path); parent !== '.'; parent = posix.dirname(parent)) recognizedDirs.add(parent);
   }
   const actual = [];
   async function inspect(path = '') {
     for (const entry of await readdir(join(root, path), { withFileTypes: true })) {
-      const name = join(path, entry.name);
+      const name = posix.join(path, entry.name);
       if (entry.isDirectory() && recognizedDirs.has(name)) await inspect(name);
       else if (entry.isFile()) actual.push(name);
       else throw new Error(`Unexpected internal artifact entry: ${name}`);
@@ -397,9 +412,9 @@ export async function verifyInternalCandidate(directory, { profile: name = 'seve
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
     const [flag, destination, ...extra] = process.argv.slice(2);
-    const match = /^--(verify-)?internal-(seven|extension|v3|v31)$/.exec(flag ?? '');
+    const match = /^--(verify-)?internal-(six|seven|extension|v3|v31|v32)$/.exec(flag ?? '');
     if (!destination || extra.length || !match) {
-      throw new Error('Usage: node scripts/build-internal-candidate.mjs --[verify-]internal-{seven|extension|v3|v31} <output>');
+      throw new Error('Usage: node scripts/build-internal-candidate.mjs --[verify-]internal-{six|seven|extension|v3|v31|v32} <output>');
     }
     const options = { profile: match[2] };
     if (!match[1]) await buildInternalCandidate(destination, options);

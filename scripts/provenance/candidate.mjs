@@ -47,7 +47,7 @@ export async function verifyCandidateProvenance({ commit, artifact, checkout = c
   if (typeof artifact !== 'string' || !artifact.trim()) throw new Error('Supply the candidate artifact directory.');
   const expectedOrigin = normalizeCandidatePublicOrigin(publicOrigin);
   const root = await realpath(checkout);
-  if (await git(root, 'rev-parse', '--show-toplevel') !== root) throw new Error('Supply the root of the trusted Git checkout.');
+  if (await realpath(await git(root, 'rev-parse', '--show-toplevel')) !== root) throw new Error('Supply the root of the trusted Git checkout.');
   const head = await git(root, 'rev-parse', '--verify', 'HEAD^{commit}');
   if (head !== commit) throw new Error(`Trusted commit ${commit} does not match checkout HEAD ${head}.`);
   const tree = await git(root, 'rev-parse', '--verify', `${commit}^{tree}`);
@@ -68,9 +68,12 @@ export async function verifyCandidateProvenance({ commit, artifact, checkout = c
     delete env.MQ_CANDIDATE_PUBLIC_ORIGIN;
     if (expectedOrigin) env.MQ_CANDIDATE_PUBLIC_ORIGIN = expectedOrigin;
     const options = { cwd: source, env };
-    const { stdout: npmVersion } = await run('npm', ['--version'], options);
-    await run('npm', ['ci', '--prefix', dirname(lockPath), '--cache', npmCache ? resolve(npmCache) : join(temp, 'npm-cache'),
-      '--include=dev', '--ignore-scripts', '--no-audit', '--no-fund'], options);
+    const npm = process.platform === 'win32'
+      ? args => run(process.execPath, [join(dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js'), ...args], options)
+      : args => run('npm', args, options);
+    const { stdout: npmVersion } = await npm(['--version']);
+    await npm(['ci', '--prefix', dirname(lockPath), '--cache', npmCache ? resolve(npmCache) : join(temp, 'npm-cache'),
+      '--include=dev', '--ignore-scripts', '--no-audit', '--no-fund']);
     const packages = await installedPackages(source, lockBytes);
 
     try {

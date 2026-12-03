@@ -13,9 +13,9 @@ export async function startInternalCandidate(root, { profile = 'seven' } = {}) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const [root, flag, ...extra] = process.argv.slice(2);
-  const match = /^--internal-(seven|extension|v3|v31)$/.exec(flag ?? '');
+  const match = /^--internal-(six|seven|extension|v3|v31|v32)$/.exec(flag ?? '');
   if (!root || !match || extra.length) {
-    throw new Error('Usage: node scripts/serve-internal-candidate.mjs <internal-output> --internal-{seven|extension|v3|v31}');
+    throw new Error('Usage: node scripts/serve-internal-candidate.mjs <internal-output> --internal-{six|seven|extension|v3|v31|v32}');
   }
   const site = await startInternalCandidate(root, { profile: match[1] });
   console.log(site.origin + '/candidate/');

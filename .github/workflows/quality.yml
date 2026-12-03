@@ -250,6 +250,31 @@ jobs:
           done
       - name: Verify the V3.1 ZIP and Windows launcher contract
         run: MQ_DELIVERY_PROFILE=v31 node --test tests/ci/candidate-delivery.test.mjs
+      - name: Verify the six-item boundary and combined V3.2 content registry
+        run: |
+          six="$RUNNER_TEMP/mindquiz-internal-six"
+          v31="$RUNNER_TEMP/mindquiz-internal-v31"
+          v32="$RUNNER_TEMP/mindquiz-internal-v32"
+          node scripts/build-internal-candidate.mjs --internal-six "$six" > /dev/null
+          node scripts/build-internal-candidate.mjs --verify-internal-six "$six" > /dev/null
+          node scripts/build-internal-candidate.mjs --internal-v32 "$v32" > "$RUNNER_TEMP/mindquiz-v32-manifest.json"
+          node scripts/build-internal-candidate.mjs --verify-internal-v32 "$v32" > /dev/null
+          node scripts/inspect-content-registry.mjs v32 "$v32" --compare-v31 "$v31" > "$RUNNER_TEMP/mindquiz-v32-content.json"
+          node --test tests/ci/content-inspector.test.mjs
+          node tests/ci/product-expansion-scope-browser.mjs "$six"
+          MQ_INTERNAL_WEBKIT=1 node tests/ci/product-expansion-scope-browser.mjs "$six"
+      - name: Verify V3.2 language, story, layout and inspection on both engines
+        run: |
+          v31="$RUNNER_TEMP/mindquiz-internal-v31"
+          v32="$RUNNER_TEMP/mindquiz-internal-v32"
+          for script in product-mixed-content-browser product-story-experience-browser product-stable-boot-browser; do
+            node "tests/ci/$script.mjs" "$v32"
+            MQ_INTERNAL_WEBKIT=1 node "tests/ci/$script.mjs" "$v32"
+          done
+          node tests/ci/content-inspector-browser.mjs "$v32" "$v31" v32 v31
+          MQ_INTERNAL_WEBKIT=1 node tests/ci/content-inspector-browser.mjs "$v32" "$v31" v32 v31
+      - name: Verify the V3.2 exact-source ZIP and loopback boundary
+        run: MQ_DELIVERY_PROFILE=v32 node --test tests/ci/candidate-delivery.test.mjs
 
   research-browser:
     name: Opted-in research browser

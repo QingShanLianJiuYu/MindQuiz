@@ -1,0 +1,132 @@
+{
+  "browser": "156.0.8078.79",
+  "viewport": [
+    320,
+    600
+  ],
+  "fixture": "d5b7f69 v31",
+  "records": [
+    {
+      "ending": "TL-E01",
+      "title": "海风坐在新地图上",
+      "secondScene": "石阶边的公告栏",
+      "options": [
+        "TL-C02-DRAW",
+        "TL-C02-WRITE"
+      ],
+      "endingButtons": [
+        "改上一幕的选择",
+        "从头再读",
+        "预览故事邀请"
+      ],
+      "firstChoiceViaBacktrack": [
+        {
+          "label": "改上一幕的选择",
+          "node": "TL-S02"
+        },
+        {
+          "label": "返回上一幕",
+          "node": "TL-S01"
+        }
+      ],
+      "orderedRecapActions": 0,
+      "horizontalOverflow": 0,
+      "endingScreenshot": "04-ending-TL-E01.png",
+      "firstChoiceDirectRestart": true
+    },
+    {
+      "ending": "TL-E02",
+      "title": "白板多了一行字",
+      "secondScene": "石阶边的公告栏",
+      "options": [
+        "TL-C02-DRAW",
+        "TL-C02-WRITE"
+      ],
+      "endingButtons": [
+        "改上一幕的选择",
+        "从头再读",
+        "预览故事邀请"
+      ],
+      "firstChoiceViaBacktrack": [
+        {
+          "label": "改上一幕的选择",
+          "node": "TL-S02"
+        },
+        {
+          "label": "返回上一幕",
+          "node": "TL-S01"
+        }
+      ],
+      "orderedRecapActions": 0,
+      "horizontalOverflow": 0,
+      "endingScreenshot": "05-ending-TL-E02.png",
+      "firstChoiceDirectRestart": true
+    },
+    {
+      "ending": "TL-E03",
+      "title": "停顿里有人回应",
+      "secondScene": "广播室的红灯",
+      "options": [
+        "TL-C03-LIVE",
+        "TL-C03-RECORD"
+      ],
+      "endingButtons": [
+        "改上一幕的选择",
+        "从头再读",
+        "预览故事邀请"
+      ],
+      "firstChoiceViaBacktrack": [
+        {
+          "label": "改上一幕的选择",
+          "node": "TL-S03"
+        },
+        {
+          "label": "返回上一幕",
+          "node": "TL-S01"
+        }
+      ],
+      "orderedRecapActions": 0,
+      "horizontalOverflow": 0,
+      "endingScreenshot": "07-ending-TL-E03.png",
+      "firstChoiceDirectRestart": true
+    },
+    {
+      "ending": "TL-E04",
+      "title": "下一次天亮前",
+      "secondScene": "广播室的红灯",
+      "options": [
+        "TL-C03-LIVE",
+        "TL-C03-RECORD"
+      ],
+      "endingButtons": [
+        "改上一幕的选择",
+        "从头再读",
+        "预览故事邀请"
+      ],
+      "firstChoiceViaBacktrack": [
+        {
+          "label": "改上一幕的选择",
+          "node": "TL-S03"
+        },
+        {
+          "label": "返回上一幕",
+          "node": "TL-S01"
+        }
+      ],
+      "orderedRecapActions": 0,
+      "horizontalOverflow": 0,
+      "endingScreenshot": "08-ending-TL-E04.png",
+      "firstChoiceDirectRestart": true
+    }
+  ],
+  "screenshots": [
+    "01-intro.png",
+    "02-first-choice.png",
+    "03-second-choice-TL-S02.png",
+    "04-ending-TL-E01.png",
+    "05-ending-TL-E02.png",
+    "06-second-choice-TL-S03.png",
+    "07-ending-TL-E03.png",
+    "08-ending-TL-E04.png"
+  ]
+}

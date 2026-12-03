@@ -1,0 +1,56 @@
+name: MindQuiz Windows local delivery
+
+on:
+  push:
+    branches: [codex/mindquiz-development]
+    paths:
+      - '.github/workflows/windows-delivery.yml'
+      - 'tests/ci/candidate-delivery-windows.ps1'
+      - 'scripts/package-candidate.mjs'
+      - 'scripts/candidate-delivery/**'
+      - 'scripts/build-candidate.mjs'
+      - 'scripts/build-internal-candidate.mjs'
+      - 'scripts/internal-candidate/**'
+      - 'scripts/provenance/candidate.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+
+jobs:
+  windows-delivery:
+    name: Windows loopback package and launcher
+    runs-on: windows-2022
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - name: Capture the supported old-version test fixture
+        shell: pwsh
+        run: |
+          $old = (Get-Command node.exe -CommandType Application).Source
+          "MQ_WINDOWS_OLD_NODE_DIR=$(Split-Path $old -Parent)" >> $env:GITHUB_ENV
+          & $old --version
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked candidate build dependencies
+        shell: pwsh
+        run: npm ci --prefix scripts/candidate-build --no-audit --no-fund
+      - name: Rebuild, unpack and test the exact V3.2 local bundle
+        shell: pwsh
+        run: |
+          $parent = Join-Path $env:RUNNER_TEMP ('mindquiz-windows-' + $env:GITHUB_RUN_ATTEMPT)
+          node scripts/package-candidate.mjs v32 $env:GITHUB_SHA $parent > (Join-Path $env:RUNNER_TEMP 'mindquiz-receipt.json')
+          if ($LASTEXITCODE -ne 0) { throw "Exact packaging failed ($LASTEXITCODE)." }
+          $receipt = Get-Content (Join-Path $env:RUNNER_TEMP 'mindquiz-receipt.json') -Raw | ConvertFrom-Json
+          tests/ci/candidate-delivery-windows.ps1 -Archive $receipt.archive -Sha256 $receipt.zipSha256 -Commit $env:GITHUB_SHA -OldNodeDirectory $env:MQ_WINDOWS_OLD_NODE_DIR

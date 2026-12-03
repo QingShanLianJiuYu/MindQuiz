@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { buildInternalCandidate, verifyInternalCandidate } from '../../scripts/build-internal-candidate.mjs';
 import { registry } from '../../scripts/content-registry/registrations.mjs';
+import { artifactReadiness } from '../../scripts/content-registry/readiness.mjs';
 import { validateArtifactRegistry } from '../../scripts/content-registry/validate.mjs';
 
 const work = await mkdtemp(join(tmpdir(), 'mindquiz-registry-fixture-'));
@@ -40,6 +42,18 @@ test('readonly registry reports actual V3 catalog, variants and related-only pra
   assert.equal(find('daily-reset-reflection').placement, 'related');
   assert.ok(find('ei-person').recommendations.includes('daily-reset-reflection'));
   assert.ok(report.entries.every(row => row.publication === 'pending'));
+  assert.equal(report.artifact.verification, 'artifact-integrity-verified');
+  assert.deepEqual(find('spirit-animal').readiness.source.emittedAssets[0],
+    artifact.manifest.files.find(file => file.path === find('spirit-animal').assets[0]));
+  assert.ok(find('relationship-plans').readiness.implementation.files.some(file => file.path === 'js/productRelationshipContent.js'));
+  assert.ok(find('sequence-memory').readiness.implementation.files.some(file => file.path === 'js/productMemoryView.js'));
+  for (const { readiness } of report.entries) {
+    assert.equal(readiness.implementation.status, 'implemented');
+    assert.equal(readiness.source.status, 'recorded');
+    assert.equal(readiness.experience.status, 'no-exact-flow-receipt');
+    for (const axis of ['rights', 'privacy', 'professional', 'release']) assert.equal(readiness[axis].status, 'pending');
+  }
+
   assert.equal(artifact.manifest.files.some(file => /registry|(^|\/)admin\.html|(^|\/)docs\//u.test(file.path)), false);
 });
 
@@ -51,6 +65,13 @@ const broken = [
   ['unreviewed route leak', /missing, wrong or unadmitted route/u,
     ({ manifest }) => { manifest.routes['/candidate/research/big-five/'] = 'candidate/index.html'; }],
   ['review status missing', /candidate review required/u, ({ rows }) => { rows[0].status = 'pending'; }],
+  ['unsupported formal privacy status', /no formal signoff authority/u, ({ rows }) => { rows[0].approvals.privacy = 'approved'; }],
+  ['unsupported formal release permission', /no formal signoff authority/u, ({ rows }) => { rows[0].approvals.rights = 'approved'; }],
+  ['missing content version', /wrong version axes/u, ({ files }) => replace(files, 'js/productLogic.js',
+    "        content: 'logic-challenge-p03-r03-content-v1',", '')],
+  ['different valid WebP at the reviewed path', /emitted asset does not match reviewed provenance/u,
+    ({ files, rows }) => files.set(rows[0].cover, files.get(rows[1].cover))],
+
   ['publication handed through', /cannot authorize public release/u, ({ rows }) => { rows[0].publication = 'approved'; }],
   ['asset rights absent', /missing assets rights review/u, ({ rows }) => { delete rows[0].rights.assets; }],
   ['incorrect cover', /cover disagrees with runtime art/u, ({ rows }) => { rows[0].cover = rows[1].cover; }],
@@ -98,6 +119,50 @@ if (v31Directory) {
     assert.equal(find('sequence-memory').generation.groupLimit, 12);
     assert.equal(find('sequence-memory').generation.sample.items.count, 5);
     assert.equal(find('sequence-memory').generation.versions.scoring, find('sequence-memory').versions.scoring);
+  });
+
+  test('archived exact V3.1 browser proof cannot lift other versions or hide a storage mismatch', async () => {
+    const { manifest, files } = await verifyInternalCandidate(v31Directory, { profile: 'v31' });
+    const report = await validateArtifactRegistry(manifest, files);
+    const check = (entries, id) => entries.find(row => row.id === id).readiness;
+    assert.equal(check(report.entries, 'tide-letter-story').engineering.status, 'exact-suite-verified');
+    assert.equal(check(report.entries, 'tide-letter-story').experience.status, 'exact-internal-flow-observed');
+    assert.equal(check(report.entries, 'tide-letter-story').privacy.behavior, 'exact-session-only-observed');
+    assert.equal(check(report.entries, 'tide-letter-story').privacy.status, 'pending');
+    assert.equal(check(report.entries, 'happiness-source').experience.status, 'no-exact-flow-receipt');
+
+    const { entries: relocated } = await validateArtifactRegistry({ ...manifest, baseFiveManifestSha256: '0'.repeat(64) }, files);
+    assert.equal(check(relocated, 'tide-letter-story').engineering.status, 'artifact-integrity-verified');
+    assert.equal(check(relocated, 'tide-letter-story').experience.status, 'no-exact-flow-receipt');
+
+    const realRoot = fileURLToPath(new URL('../../', import.meta.url));
+    const successor = await artifactReadiness('v32', { ...manifest, profile: 'mindquiz-internal-v32-v1' }, realRoot);
+    assert.equal(successor.artifact.verification, 'artifact-integrity-verified');
+    assert.equal(successor.verifiedSuites, undefined);
+    assert.notEqual(successor.artifact.manifestSha256, report.artifact.manifestSha256);
+
+    const sourceRoot = join(work, 'altered-evidence');
+    const allProofs = new Set(['docs/evidence/v31/final/profiles.json', 'docs/evidence/v31/final/processes.json']);
+    for (const { readiness } of report.entries) {
+      for (const file of [...readiness.source.contentEvidence, ...readiness.source.assetEvidence, ...readiness.experience.evidence]) {
+        allProofs.add(file.path);
+      }
+    }
+    for (const path of allProofs) {
+      const target = join(sourceRoot, path);
+      await mkdir(dirname(target), { recursive: true });
+      await copyFile(join(realRoot, path), target);
+    }
+    const failedReceipt = join(sourceRoot, 'docs/evidence/v31/final/product-tide-story-browser-chromium.jsonl');
+    const original = await readFile(failedReceipt, 'utf8');
+    assert.ok(original.includes('"writes":0'));
+    await writeFile(failedReceipt, original.replace('"writes":0', '"writes":1'));
+    await assert.rejects(validateArtifactRegistry(manifest, files, { sourceRoot }), /browser writes contradict session-only policy/u);
+  });
+
+  test('V3.1 registry rejects branch, visual key and generated scorer changes', async () => {
+    const { manifest, files } = await verifyInternalCandidate(v31Directory, { profile: 'v31' });
+
     assert.ok(!manifest.files.some(({path}) => /(^|\/)(?:admin\.html|content-registry|docs\/)/u.test(path)));
 
     const invalidBranch = new Map(files);

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>内容检查 · MindQuiz 心测</title>
+  <link rel="stylesheet" href="/content-inspector/inspector.css">
+  <script type="module" src="/content-inspector/inspector.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <span class="wordmark" aria-label="MindQuiz 心测">MindQuiz <span>心测</span></span>
+    <span>本机只读</span>
+  </header>
+  <main>
+    <div class="overview">
+      <div>
+        <h1>内容检查</h1>
+        <p id="scope">正在读取已校验的内容登记…</p>
+        <div id="artifact-label"></div>
+      </div>
+      <p id="verification" class="verification" hidden>登记校验通过</p>
+    </div>
+    <noscript><p>此界面需要 JavaScript。也可在终端使用现有内容登记命令。</p></noscript>
+    <details id="comparison" class="comparison" hidden>
+      <summary id="comparison-title">版本对照</summary>
+      <div id="comparison-body"></div>
+    </details>
+    <div class="workspace" id="workspace" hidden>
+      <section class="directory" aria-labelledby="directory-title">
+        <h2 id="directory-title">条目</h2>
+        <div class="filters">
+          <label class="search">搜索<input type="search" id="query" placeholder="名称或 ID"></label>
+          <label>内容类型<select id="mode"><option value="">所有类型</option></select></label>
+          <label>候选范围<select id="placement">
+            <option value="">所有条目</option>
+            <option value="catalog">候选目录</option>
+            <option value="related">仅关联入口</option>
+          </select></label>
+          <label id="change-filter" hidden>对照范围<select id="change">
+            <option value="">当前制品全部</option>
+            <option value="new">对照新增</option>
+            <option value="changed">版本有变更</option>
+          </select></label>
+        </div>
+        <p id="matches" role="status" class="match-count"></p>
+        <ul id="entries" class="directory-list"></ul>
+        <p id="empty" hidden>没有符合条件的条目。可以换个关键词或<span> </span><button id="reset" type="button" class="text-button">清除筛选</button>。</p>
+      </section>
+      <article id="detail" class="detail" aria-labelledby="detail-title"></article>
+    </div>
+  </main>
+</body>
+</html>

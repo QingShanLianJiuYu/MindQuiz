@@ -18,7 +18,7 @@ export const branchingStoryExtension = Object.freeze({
   catalogIds: Object.freeze([id]),
   routes: Object.freeze({ [route]: output }),
   sourceFiles: Object.freeze([cover.slice(1), mount, 'js/productTideStoryContent.js', 'js/productTideStoryState.js', style]),
-  adaptFiles(files, ordinaryDocuments) {
+  adaptFiles(files, ordinaryDocuments, baseShell) {
     const get = file => files.get(file).toString('utf8');
     const set = (file, html) => files.set(file, Buffer.from(html));
     const link = renderCatalogLink({ id, name, summary, route, kind: '互动故事', facts: '两次选择 · 四种结局', cover });
@@ -31,19 +31,29 @@ export const branchingStoryExtension = Object.freeze({
       set(file, html.slice(0, end) + link + '\n' + html.slice(end));
     }
 
-    const previous = '<link rel="stylesheet" href="/css/product-logic.css">';
-    const base = get('candidate/research/logic-challenge/index.html');
-    const storyHtml = replaceOnce(base, 'data-internal-practice="logic"', `data-internal-practice="${mode}"`);
-    set(output, replaceOnce(storyHtml, previous, `<link rel="stylesheet" href="/${style}">`));
+    const logicDocument = 'candidate/research/logic-challenge/index.html';
+    const hasCoreExercises = files.has(logicDocument);
+    if (hasCoreExercises) {
+      const storyHtml = replaceOnce(get(logicDocument), 'data-internal-practice="logic"', `data-internal-practice="${mode}"`);
+      set(output, replaceOnce(storyHtml, '<link rel="stylesheet" href="/css/product-logic.css">', `<link rel="stylesheet" href="/${style}">`));
+    } else {
+      const page = replaceOnce(baseShell, '<html lang="zh-CN">', `<html lang="zh-CN" data-internal-practice="${mode}">`);
+      set(output, replaceOnce(page, '  <script type="module"', `  <link rel="stylesheet" href="/${style}">\n  <script type="module"`));
+      set(mount, replaceOnce(get(mount), '    <p class="tide-note">还想读一个虚构故事？<a href="/candidate/tests/twilight-station-story/">去黄昏车站挑一段尾声</a>。</p>\n', ''));
+      const view = 'js/productView.js';
+      set(view, replaceOnce(get(view), '<p>免登录 · 免费完整报告</p>', '<p>免登录 · 五个小测与一个原创故事</p>'));
+    }
 
     const boot = 'js/candidate-boot.js';
     const gate = "  if (!internalPractice) return '';";
-    const dispatch = "  } else {\n    const { mountCandidate } = await import('./candidate-entry.js');";
+    const dispatch = hasCoreExercises ? "  } else {\n    const { mountCandidate } = await import('./candidate-entry.js');" : '  if (!practice) {';
     const phase = replaceOnce(get(boot), gate,
       `  if (internalPractice === '${mode}' && path === '${route.slice(0, -1)}') return '${mode}';\n${gate}`);
-    set(boot, replaceOnce(phase, dispatch, `  } else if (practice === '${mode}') {
+    const branch = hasCoreExercises ? '  } else if' : '  if';
+    const fallback = hasCoreExercises ? dispatch : '  } else if (!practice) {';
+    set(boot, replaceOnce(phase, dispatch, `${branch} (practice === '${mode}') {
     const { mountTideStory } = await import('./productTideStory.js');
     mountTideStory();
-${dispatch}`));
+${fallback}`));
   },
 });

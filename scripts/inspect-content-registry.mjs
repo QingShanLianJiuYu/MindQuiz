@@ -1,43 +1,23 @@
 import assert from 'node:assert/strict';
-import { verifyInternalCandidate } from './build-internal-candidate.mjs';
-import { validateArtifactRegistry } from './content-registry/validate.mjs';
+import { compareRegistryVersions, readVerifiedRegistry } from './content-registry/inspect.mjs';
 
-const usage = 'Usage: node scripts/inspect-content-registry.mjs <v3|v31> <verified artifact directory> [--id <test ID>] [--compare-v3 <verified v3 artifact directory>]';
-
-async function inspect(profile, directory) {
-  const { manifest, files } = await verifyInternalCandidate(directory, { profile });
-  return validateArtifactRegistry(manifest, files);
-}
-
-function compare(baseline, candidate) {
-  const earlier = new Map(baseline.entries.map(entry => [entry.id, entry]));
-  const current = new Map(candidate.entries.map(entry => [entry.id, entry]));
-  const version = ({ versions, variants, generation }) => ({ versions, variants, generation });
-  return {
-    from: baseline.profile,
-    added: [...current.keys()].filter(id => !earlier.has(id)),
-    removed: [...earlier.keys()].filter(id => !current.has(id)),
-    changed: candidate.entries.flatMap(entry => {
-      if (!earlier.has(entry.id)) return [];
-      const before = version(earlier.get(entry.id));
-      const after = version(entry);
-      return JSON.stringify(before) === JSON.stringify(after) ? [] : [{ id: entry.id, before, after }];
-    }),
-  };
-}
+const usage = 'Usage: node scripts/inspect-content-registry.mjs <v3|v31|v32> <verified artifact directory> [--id <test ID>] [--compare-v3 <artifact> | --compare-v31 <artifact>]';
 
 try {
   const [profile, directory, ...options] = process.argv.slice(2);
-  assert.ok(['v3', 'v31'].includes(profile) && directory && options.length % 2 === 0, usage);
+  assert.ok(['v3', 'v31', 'v32'].includes(profile) && directory && options.length % 2 === 0, usage);
   const parameters = new Map();
   for (let i = 0; i < options.length; i += 2) {
     const [flag, value] = options.slice(i, i + 2);
-    assert.ok(['--id', '--compare-v3'].includes(flag) && value && !parameters.has(flag), usage);
+    assert.ok(['--id', '--compare-v3', '--compare-v31'].includes(flag) && value && !parameters.has(flag), usage);
     parameters.set(flag, value);
   }
-  const candidate = await inspect(profile, directory);
-  const baselinePath = parameters.get('--compare-v3');
-  const comparison = baselinePath ? compare(await inspect('v3', baselinePath), candidate) : null;
+  const comparisons = ['v3', 'v31'].filter(earlier => parameters.has(`--compare-${earlier}`));
+  assert.ok(comparisons.length <= 1, usage);
+  const { report: candidate } = await readVerifiedRegistry(profile, directory);
+  const [earlier] = comparisons;
+  const comparison = earlier
+    ? compareRegistryVersions((await readVerifiedRegistry(earlier, parameters.get(`--compare-${earlier}`))).report, candidate) : null;
   const id = parameters.get('--id');
   const entries = id ? candidate.entries.filter(entry => entry.id === id) : candidate.entries;
   if (id) assert.equal(entries.length, 1, `Unknown registered ID: ${id}`);

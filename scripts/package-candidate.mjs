@@ -13,7 +13,8 @@ import { verifyCandidateProvenance } from './provenance/candidate.mjs';
 const checkout = fileURLToPath(new URL('../', import.meta.url));
 const toolkit = fileURLToPath(new URL('./candidate-delivery/', import.meta.url));
 const run = promisify(execFile);
-const profiles = new Set(['five', 'seven', 'extension', 'v3', 'v31']);
+const profiles = new Set(['five', 'six', 'seven', 'extension', 'v3', 'v31', 'v32']);
+const windowsProfiles = new Set(['v31', 'v32']);
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
 async function requireCleanCheckout(commit) {
@@ -23,7 +24,7 @@ async function requireCleanCheckout(commit) {
 }
 
 function readme(profile, count, commit) {
-  const windows = profile === 'v31' ? '\n   Windows 解压全部文件后可双击 Open-MindQuiz.cmd。\n   若系统策略限制批处理，在同一目录打开终端并运行 node start.mjs。' : '';
+  const windows = windowsProfiles.has(profile) ? '\n   Windows 解压全部文件后可双击 Open-MindQuiz.cmd。\n   若系统策略限制批处理，在同一目录打开终端并运行 node start.mjs。' : '';
   return `MindQuiz 心测 · 本机体验
 范围 ${profile} · ${count} 项 · ${commit.slice(0, 12)}
 
@@ -40,7 +41,7 @@ function readme(profile, count, commit) {
 
 export async function packageCandidate({ profile, commit, destination } = {}) {
   if (!profiles.has(profile) || !/^[0-9a-f]{40}$/.test(commit ?? '') || typeof destination !== 'string' || !destination.trim()) {
-    throw new Error('Usage: node scripts/package-candidate.mjs <five|seven|extension|v3|v31> <trusted-full-commit> <new-output-directory>');
+    throw new Error('Usage: node scripts/package-candidate.mjs <five|six|seven|extension|v3|v31|v32> <trusted-full-commit> <new-output-directory>');
   }
   const target = resolve(destination);
   const source = await realpath(checkout);
@@ -83,7 +84,7 @@ export async function packageCandidate({ profile, commit, destination } = {}) {
     await writeFile(join(bundle, 'README.txt'), readme(profile, manifest.testIds.length, commit));
     await writeFile(join(bundle, 'receipt.json'), JSON.stringify(receipt, null, 2) + '\n');
     const launchers = [];
-    if (profile === 'v31') {
+    if (windowsProfiles.has(profile)) {
       const launcher = 'Open-MindQuiz.cmd';
       const source = await readFile(join(toolkit, launcher), 'ascii');
       await writeFile(join(bundle, launcher), source.replace(/\r?\n/g, '\r\n'), 'ascii');
@@ -95,7 +96,12 @@ export async function packageCandidate({ profile, commit, destination } = {}) {
     const zip = join(scratch, filename);
     const archiveFiles = ['README.txt', 'start.mjs', 'loopback.mjs', 'receipt.json', ...launchers,
       'artifact/' + manifestFile, ...manifest.files.map(({ path }) => 'artifact/' + path)];
-    await run('zip', ['-q', '-X', '-D', zip, ...archiveFiles], { cwd: bundle });
+    if (process.platform === 'win32') {
+      const tar = join(process.env.SystemRoot, 'System32', 'tar.exe');
+      await run(tar, ['-a', '-c', '-f', zip, ...archiveFiles], { cwd: bundle });
+    } else {
+      await run('zip', ['-q', '-X', '-D', zip, ...archiveFiles], { cwd: bundle });
+    }
     const archiveBytes = await readFile(zip);
     const checksum = sha256(archiveBytes);
     await mkdir(target, { mode: 0o700 });

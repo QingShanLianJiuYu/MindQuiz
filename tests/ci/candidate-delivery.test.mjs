@@ -54,7 +54,7 @@ test('downloads and opens a verified self-contained candidate ZIP on loopback', 
   assert.deepEqual(JSON.parse(checked.stdout), { profile, tests: receipt.testIds.length, verifiedFiles: receipt.staticFileCount });
   const listing = (await run('unzip', ['-Z1', local])).stdout.trim().split('\n');
   const toolkit = ['README.txt', 'start.mjs', 'loopback.mjs', 'receipt.json'];
-  if (profile === 'v31') {
+  if (profile === 'v31' || profile === 'v32') {
     toolkit.push('Open-MindQuiz.cmd');
     const launcher = await readFile(join(unpacked, 'Open-MindQuiz.cmd'), 'utf8');
     assert.ok(launcher.endsWith('\r\n'));

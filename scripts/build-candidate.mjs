@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { lstat, mkdir, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
-import { dirname, join, resolve, sep } from 'node:path';
+import { dirname, join, posix, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalizeCandidatePublicOrigin } from '../js/productRoutes.js';
 import { projectCandidateEntry } from './candidate-build/project-entry.mjs';
@@ -114,13 +114,13 @@ export async function verifyCandidateArtifact(directory, { publicOrigin } = {}) 
   const expectedFiles = [...policy.publicFiles, candidateManifestFile].sort();
   const expectedDirs = new Set();
   for (const path of expectedFiles) {
-    for (let parent = dirname(path); parent !== '.'; parent = dirname(parent)) expectedDirs.add(parent);
+    for (let parent = posix.dirname(path); parent !== '.'; parent = posix.dirname(parent)) expectedDirs.add(parent);
   }
 
   const actualFiles = [];
   async function list(path = '') {
     for (const entry of await readdir(join(root, path), { withFileTypes: true })) {
-      const file = join(path, entry.name);
+      const file = posix.join(path, entry.name);
       if (entry.isDirectory() && expectedDirs.has(file)) await list(file);
       else if (entry.isFile()) actualFiles.push(file);
       else throw new Error(`Unexpected candidate artifact entry: ${file}`);
