@@ -1,0 +1,37 @@
+{
+  "test_id": "tide-letter-story",
+  "content_version": "tide-letter-rc18-content-v1",
+  "routing_version": "tide-letter-rc18-routing-v1",
+  "ending_version": "tide-letter-rc18-ending-v1",
+  "start": "TL-S01",
+  "paths": [
+    {
+      "choices": ["TL-C01-BOARD", "TL-C02-DRAW"],
+      "scenes": ["TL-S01", "TL-S02"],
+      "ending": "TL-E01",
+      "title": "海风坐在新地图上",
+      "visible_consequence": "石阶入口出现一张由路人接着画的地图。"
+    },
+    {
+      "choices": ["TL-C01-BOARD", "TL-C02-WRITE"],
+      "scenes": ["TL-S01", "TL-S02"],
+      "ending": "TL-E02",
+      "title": "白板多了一行字",
+      "visible_consequence": "木公告栏留下粉笔写成的问答。"
+    },
+    {
+      "choices": ["TL-C01-RADIO", "TL-C03-LIVE"],
+      "scenes": ["TL-S01", "TL-S03"],
+      "ending": "TL-E03",
+      "title": "停顿里有人回应",
+      "visible_consequence": "旧信的问题和听众来电在一次直播中相遇。"
+    },
+    {
+      "choices": ["TL-C01-RADIO", "TL-C03-RECORD"],
+      "scenes": ["TL-S01", "TL-S03"],
+      "ending": "TL-E04",
+      "title": "下一次天亮前",
+      "visible_consequence": "带潮声的录音留给下一次清晨播出。"
+    }
+  ]
+}

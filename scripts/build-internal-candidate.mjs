@@ -14,10 +14,16 @@ import {
 } from './candidate-build/policy.mjs';
 import { originalPracticesExtension } from './internal-candidate/original-practices-extension.mjs';
 import { relationshipExtension } from './internal-candidate/relationship-extension.mjs';
-import { catalogDiscoveryExtension } from './internal-candidate/catalog-discovery-extension.mjs';
+import { catalogDiscoveryExtension, v31CatalogExtension } from './internal-candidate/catalog-discovery-extension.mjs';
 import { memoryMaterialsExtension } from './internal-candidate/memory-materials-extension.mjs';
 import { logicSetsExtension } from './internal-candidate/logic-sets-extension.mjs';
 import { twilightStoryExtension } from './internal-candidate/twilight-story-extension.mjs';
+import { observationChallengeExtension } from './internal-candidate/observation-challenge-extension.mjs';
+import { branchingStoryExtension } from './internal-candidate/branching-story-extension.mjs';
+import { continuedMemoryExtension } from './internal-candidate/continued-memory-extension.mjs';
+import { shortIntroExtension } from './internal-candidate/short-intro-extension.mjs';
+import { directoryImagesExtension } from './internal-candidate/directory-images-extension.mjs';
+import { validateArtifactRegistry } from './content-registry/validate.mjs';
 
 const exerciseFiles = [
   'js/productLogic.js',
@@ -63,6 +69,9 @@ const filenames = [
   ...fiveFiles, ...exerciseFiles, ...exerciseCovers, logicEntry, ...exercises.map(({ id }) => routes[exerciseRoute(id)]),
 ].sort();
 const laterExtensions = [originalPracticesExtension, relationshipExtension];
+const v3Extensions = [
+  ...laterExtensions, twilightStoryExtension, catalogDiscoveryExtension, memoryMaterialsExtension, logicSetsExtension,
+];
 
 function createProfile(id, extensions) {
   const routes = Object.assign({}, ...extensions.map(extension => extension.routes));
@@ -73,13 +82,15 @@ function createProfile(id, extensions) {
 const outputProfiles = {
   seven: createProfile(profile, []),
   extension: createProfile('mindquiz-internal-extension-v1', laterExtensions),
-  v3: createProfile('mindquiz-internal-v3-v1', [
-    ...laterExtensions, twilightStoryExtension, catalogDiscoveryExtension, memoryMaterialsExtension, logicSetsExtension,
+  v3: createProfile('mindquiz-internal-v3-v1', v3Extensions),
+  v31: createProfile('mindquiz-internal-v31-v1', [
+    ...v3Extensions, observationChallengeExtension, branchingStoryExtension, continuedMemoryExtension,
+    v31CatalogExtension, shortIntroExtension, directoryImagesExtension,
   ]),
 };
 
 function outputProfile(name) {
-  assert.ok(Object.hasOwn(outputProfiles, name), 'Choose the seven, extension or v3 internal profile.');
+  assert.ok(Object.hasOwn(outputProfiles, name), 'Choose the seven, extension, v3 or v31 internal profile.');
   return outputProfiles[name];
 }
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -276,9 +287,10 @@ async function deriveInternal(files, baseDigest, variant) {
     catalogIds.push(...extraIds.filter(id => !weightedIds.includes(id)));
     for (const path of Object.values(extensionRoutes)) files.set(path, files.get(fiveRoutes['/']));
     for (const path of variant.sourceFiles) files.set(path, await readRegular(sourceRoot, path));
+    const catalogPages = [...Object.values(fiveRoutes), ...Object.values(extensionRoutes)
+      .filter(path => path.startsWith('candidate/tests/'))];
     for (const extension of variant.extensions) {
-      extension.adaptFiles(files, [...Object.values(fiveRoutes), ...Object.values(extensionRoutes)
-        .filter(path => !path.startsWith('candidate/research/'))]);
+      extension.adaptFiles(files, catalogPages);
       relatedPracticeIds.push(...(extension.relatedPracticeIds ?? []));
     }
     Object.assign(routeMap, extensionRoutes);
@@ -296,6 +308,7 @@ async function deriveInternal(files, baseDigest, variant) {
       return { path, bytes: data.length, sha256: sha256(data) };
     }),
   };
+  if (variant.id === outputProfiles.v31.id) await validateArtifactRegistry(manifest, files);
   return { manifest, files };
 }
 
@@ -384,9 +397,9 @@ export async function verifyInternalCandidate(directory, { profile: name = 'seve
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
     const [flag, destination, ...extra] = process.argv.slice(2);
-    const match = /^--(verify-)?internal-(seven|extension|v3)$/.exec(flag ?? '');
+    const match = /^--(verify-)?internal-(seven|extension|v3|v31)$/.exec(flag ?? '');
     if (!destination || extra.length || !match) {
-      throw new Error('Usage: node scripts/build-internal-candidate.mjs --[verify-]internal-{seven|extension|v3} <output>');
+      throw new Error('Usage: node scripts/build-internal-candidate.mjs --[verify-]internal-{seven|extension|v3|v31} <output>');
     }
     const options = { profile: match[2] };
     if (!match[1]) await buildInternalCandidate(destination, options);

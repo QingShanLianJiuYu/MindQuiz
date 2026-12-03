@@ -1,0 +1,337 @@
+{
+  "source": "c60f849",
+  "engines": {
+    "chromium": {
+      "cases": 65,
+      "conditions": [
+        {
+          "viewport": [
+            320,
+            600
+          ],
+          "mode": "baseline",
+          "completeStartsAboveFold": 0,
+          "startBottomRangePx": [
+            643,
+            755
+          ]
+        },
+        {
+          "viewport": [
+            320,
+            600
+          ],
+          "mode": "compact",
+          "completeStartsAboveFold": 0,
+          "startBottomRangePx": [
+            617,
+            729
+          ]
+        },
+        {
+          "viewport": [
+            320,
+            600
+          ],
+          "mode": "action-first",
+          "completeStartsAboveFold": 7,
+          "startBottomRangePx": [
+            424,
+            483
+          ]
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "mode": "baseline",
+          "completeStartsAboveFold": 7,
+          "startBottomRangePx": [
+            562,
+            647
+          ]
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "mode": "compact",
+          "completeStartsAboveFold": 7,
+          "startBottomRangePx": [
+            562,
+            647
+          ]
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "mode": "action-first",
+          "completeStartsAboveFold": 7,
+          "startBottomRangePx": [
+            562,
+            647
+          ]
+        },
+        {
+          "viewport": [
+            1280,
+            800
+          ],
+          "mode": "baseline",
+          "completeStartsAboveFold": 7,
+          "startBottomRangePx": [
+            544,
+            637
+          ]
+        },
+        {
+          "viewport": [
+            1280,
+            800
+          ],
+          "mode": "compact",
+          "completeStartsAboveFold": 7,
+          "startBottomRangePx": [
+            544,
+            637
+          ]
+        },
+        {
+          "viewport": [
+            1280,
+            800
+          ],
+          "mode": "action-first",
+          "completeStartsAboveFold": 7,
+          "startBottomRangePx": [
+            544,
+            637
+          ]
+        }
+      ],
+      "resize": [
+        {
+          "engine": "chromium",
+          "version": "156.0.8078.79",
+          "check": "live focused intro resize",
+          "width": 320,
+          "height": 600,
+          "actionsFirst": true,
+          "focusPreserved": true,
+          "result": "pass"
+        },
+        {
+          "engine": "chromium",
+          "version": "156.0.8078.79",
+          "check": "live focused intro resize",
+          "width": 390,
+          "height": 844,
+          "actionsFirst": false,
+          "focusPreserved": true,
+          "result": "pass"
+        }
+      ],
+      "draft": {
+        "engine": "chromium",
+        "viewport": [
+          320,
+          600
+        ],
+        "resumeBottom": 423.734375,
+        "restartBottom": 423.734375,
+        "resumedQuestion": 2,
+        "priorAnswerKept": true,
+        "result": "pass"
+      },
+      "representativePng": [
+        {
+          "width": 320,
+          "differentPixelBoundsFromBaseline": [
+            18,
+            439,
+            293,
+            600
+          ]
+        },
+        {
+          "width": 390,
+          "differentPixelBoundsFromBaseline": null
+        },
+        {
+          "width": 1280,
+          "differentPixelBoundsFromBaseline": null
+        }
+      ]
+    },
+    "webkit": {
+      "cases": 65,
+      "conditions": [
+        {
+          "viewport": [
+            320,
+            600
+          ],
+          "mode": "baseline",
+          "completeStartsAboveFold": 0,
+          "startBottomRangePx": [
+            636,
+            746
+          ]
+        },
+        {
+          "viewport": [
+            320,
+            600
+          ],
+          "mode": "compact",
+          "completeStartsAboveFold": 0,
+          "startBottomRangePx": [
+            610,
+            720
+          ]
+        },
+        {
+          "viewport": [
+            320,
+            600
+          ],
+          "mode": "action-first",
+          "completeStartsAboveFold": 7,
+          "startBottomRangePx": [
+            420,
+            478
+          ]
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "mode": "baseline",
+          "completeStartsAboveFold": 7,
+          "startBottomRangePx": [
+            556,
+            640
+          ]
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "mode": "compact",
+          "completeStartsAboveFold": 7,
+          "startBottomRangePx": [
+            556,
+            640
+          ]
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "mode": "action-first",
+          "completeStartsAboveFold": 7,
+          "startBottomRangePx": [
+            556,
+            640
+          ]
+        },
+        {
+          "viewport": [
+            1280,
+            800
+          ],
+          "mode": "baseline",
+          "completeStartsAboveFold": 7,
+          "startBottomRangePx": [
+            540,
+            632
+          ]
+        },
+        {
+          "viewport": [
+            1280,
+            800
+          ],
+          "mode": "compact",
+          "completeStartsAboveFold": 7,
+          "startBottomRangePx": [
+            540,
+            632
+          ]
+        },
+        {
+          "viewport": [
+            1280,
+            800
+          ],
+          "mode": "action-first",
+          "completeStartsAboveFold": 7,
+          "startBottomRangePx": [
+            540,
+            632
+          ]
+        }
+      ],
+      "resize": [
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "check": "live focused intro resize",
+          "width": 320,
+          "height": 600,
+          "actionsFirst": true,
+          "focusPreserved": true,
+          "result": "pass"
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "check": "live focused intro resize",
+          "width": 390,
+          "height": 844,
+          "actionsFirst": false,
+          "focusPreserved": true,
+          "result": "pass"
+        }
+      ],
+      "draft": {
+        "engine": "webkit",
+        "viewport": [
+          320,
+          600
+        ],
+        "resumeBottom": 420,
+        "restartBottom": 420,
+        "resumedQuestion": 2,
+        "priorAnswerKept": true,
+        "result": "pass"
+      },
+      "representativePng": [
+        {
+          "width": 320,
+          "differentPixelBoundsFromBaseline": [
+            18,
+            434,
+            293,
+            600
+          ]
+        },
+        {
+          "width": 390,
+          "differentPixelBoundsFromBaseline": null
+        },
+        {
+          "width": 1280,
+          "differentPixelBoundsFromBaseline": null
+        }
+      ]
+    }
+  }
+}

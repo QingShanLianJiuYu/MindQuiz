@@ -1,0 +1,278 @@
+{
+  "source": "c60f849a982e06f91a2735e6f08f7fa65fd116b3",
+  "historicalFunctionalSource": "3c4ff0f76b47a219784c4a9740080a2425819e53",
+  "v3ExactShippedFilesRemainByteIdentical": true,
+  "conditions": {
+    "chromium": "156.0.8078.79",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "deviceScaleFactor": 1,
+    "latency": 150,
+    "downloadThroughput": 200000,
+    "uploadThroughput": 90000,
+    "cpuSlowdown": 4,
+    "repetitions": 3
+  },
+  "groups": {
+    "v3": {
+      "totalRequests": {
+        "samples": [
+          35,
+          35,
+          35
+        ],
+        "median": 35
+      },
+      "bodyBytes": {
+        "samples": [
+          975620,
+          975620,
+          975620
+        ],
+        "median": 975620
+      },
+      "imageRequests": {
+        "samples": [
+          10,
+          10,
+          10
+        ],
+        "median": 10
+      },
+      "imageBytes": {
+        "samples": [
+          774836,
+          774836,
+          774836
+        ],
+        "median": 774836
+      },
+      "operableMs": {
+        "samples": [
+          2282,
+          2211,
+          2230
+        ],
+        "median": 2230
+      },
+      "firstContentfulPaintMs": {
+        "samples": [
+          448,
+          436,
+          436
+        ],
+        "median": 436
+      },
+      "criticalCoverMs": {
+        "samples": [
+          4835,
+          4798,
+          4760
+        ],
+        "median": 4798
+      },
+      "allVisibleCoversMs": {
+        "samples": [
+          4835,
+          4798,
+          4760
+        ],
+        "median": 4798
+      },
+      "artShiftMaxPx": {
+        "samples": [
+          0,
+          0,
+          0
+        ],
+        "median": 0
+      },
+      "layoutShiftBeforeReady": [
+        0.37788311993941454,
+        0.37788311993941454,
+        0.37788311993941454
+      ],
+      "visibleCovers": [
+        "spirit-animal",
+        "happiness-source",
+        "ei-person"
+      ],
+      "manifestSha256": "a16320e4d9cb4fc66bf90463c04d15f72ea02c41b7ede41294cf863f3942b776",
+      "staticFiles": 78
+    },
+    "native-probe": {
+      "totalRequests": {
+        "samples": [
+          34,
+          34,
+          34
+        ],
+        "median": 34
+      },
+      "bodyBytes": {
+        "samples": [
+          927874,
+          927874,
+          927874
+        ],
+        "median": 927874
+      },
+      "imageRequests": {
+        "samples": [
+          9,
+          9,
+          9
+        ],
+        "median": 9
+      },
+      "imageBytes": {
+        "samples": [
+          727004,
+          727004,
+          727004
+        ],
+        "median": 727004
+      },
+      "operableMs": {
+        "samples": [
+          2223,
+          2201,
+          2230
+        ],
+        "median": 2223
+      },
+      "firstContentfulPaintMs": {
+        "samples": [
+          416,
+          436,
+          444
+        ],
+        "median": 436
+      },
+      "criticalCoverMs": {
+        "samples": [
+          4853,
+          4885,
+          4914
+        ],
+        "median": 4885
+      },
+      "allVisibleCoversMs": {
+        "samples": [
+          4853,
+          4885,
+          4914
+        ],
+        "median": 4885
+      },
+      "artShiftMaxPx": {
+        "samples": [
+          0,
+          0,
+          0
+        ],
+        "median": 0
+      },
+      "layoutShiftBeforeReady": [
+        0.37788311993941454,
+        0.37788311993941454,
+        0.37788311993941454
+      ],
+      "visibleCovers": [
+        "spirit-animal",
+        "happiness-source",
+        "ei-person"
+      ],
+      "manifestSha256": "fd35ea8ec8de982e125037b55404d350a16a7cb64a12b4ba2607e6e4ac061251",
+      "staticFiles": 78
+    },
+    "v31": {
+      "totalRequests": {
+        "samples": [
+          28,
+          28,
+          28
+        ],
+        "median": 28
+      },
+      "bodyBytes": {
+        "samples": [
+          448410,
+          448410,
+          448410
+        ],
+        "median": 448410
+      },
+      "imageRequests": {
+        "samples": [
+          3,
+          3,
+          3
+        ],
+        "median": 3
+      },
+      "imageBytes": {
+        "samples": [
+          246514,
+          246514,
+          246514
+        ],
+        "median": 246514
+      },
+      "operableMs": {
+        "samples": [
+          2214,
+          2462,
+          2194
+        ],
+        "median": 2214
+      },
+      "firstContentfulPaintMs": {
+        "samples": [
+          436,
+          512,
+          428
+        ],
+        "median": 436
+      },
+      "criticalCoverMs": {
+        "samples": [
+          3623,
+          3873,
+          3614
+        ],
+        "median": 3623
+      },
+      "allVisibleCoversMs": {
+        "samples": [
+          3623,
+          3873,
+          3614
+        ],
+        "median": 3623
+      },
+      "artShiftMaxPx": {
+        "samples": [
+          0,
+          0,
+          0
+        ],
+        "median": 0
+      },
+      "layoutShiftBeforeReady": [
+        0.37788311993941454,
+        0.37788311993941454,
+        0.37788311993941454
+      ],
+      "visibleCovers": [
+        "spirit-animal",
+        "happiness-source",
+        "ei-person"
+      ],
+      "manifestSha256": "9e7a8b1c3d22bc3e6dc42a73ad2a20007b93aa3eaae8b92ee511e35746aab341",
+      "staticFiles": 78
+    }
+  }
+}

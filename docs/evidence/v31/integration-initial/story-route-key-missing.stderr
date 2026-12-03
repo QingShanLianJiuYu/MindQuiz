@@ -1,0 +1,15 @@
+node:internal/fs/promises:639
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open '/workspace/MindQuiz/docs/evidence/rc18/tide-letter-story/route-key.json'
+    at async open (node:internal/fs/promises:639:25)
+    at async readFile (node:internal/fs/promises:1252:14)
+    at async file:///workspace/MindQuiz/tests/ci/product-tide-story-browser.mjs:9:28 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/MindQuiz/docs/evidence/rc18/tide-letter-story/route-key.json'
+}
+
+Node.js v22.23.5

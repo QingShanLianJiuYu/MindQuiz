@@ -36,6 +36,8 @@ jobs:
         run: node --experimental-default-type=module --test tests/ci/product-twilight-story.test.mjs
       - name: Research sequence recall state and per-position scoring
         run: node --experimental-default-type=module --test tests/ci/product-memory.test.mjs
+      - name: Check branching story paths, observation keys and generated memory material
+        run: node --test tests/ci/product-tide-story.test.mjs tests/ci/product-observation.test.mjs tests/ci/product-memory-continuation.test.mjs
       - name: Career interest scoring, fixed vectors and scale bank isolation
         run: node --experimental-default-type=module --test tests/ci/product-interest.test.mjs
       - name: Relationship overlap, fixed vectors and historical content isolation
@@ -176,6 +178,10 @@ jobs:
           echo "QA_BROWSER_DIR=$QA_BROWSER_DIR" >> "$GITHUB_ENV"
       - name: Test all five candidates against the standalone artifact
         run: node tests/ci/product-release-browser.mjs "$RUNNER_TEMP/mindquiz-candidate"
+      - name: Test real double taps across candidate questions on both engines
+        run: |
+          node tests/ci/product-candidate-touch-browser.mjs "$RUNNER_TEMP/mindquiz-candidate"
+          MQ_INTERNAL_WEBKIT=1 node tests/ci/product-candidate-touch-browser.mjs "$RUNNER_TEMP/mindquiz-candidate"
       - name: Test WebKit recovery after a real stylesheet HTTP failure
         run: node tests/ci/candidate-recovery-http-browser.mjs "$RUNNER_TEMP/mindquiz-candidate"
       - name: Test report and history version focus in the standalone artifact
@@ -226,6 +232,24 @@ jobs:
         run: MQ_DELIVERY_PROFILE=v3 node --test tests/ci/candidate-delivery.test.mjs
       - name: Verify guarded scale touch transitions on WebKit
         run: MQ_INTEREST_WEBKIT=1 node --experimental-default-type=module tests/ci/product-interest-browser.mjs
+      - name: Build and inspect the V3.1 content contract
+        run: |
+          v31="$RUNNER_TEMP/mindquiz-internal-v31"
+          v3="$RUNNER_TEMP/mindquiz-internal-v3"
+          node scripts/build-internal-candidate.mjs --internal-v31 "$v31" > "$RUNNER_TEMP/mindquiz-v31-manifest.json"
+          node scripts/inspect-content-registry.mjs v31 "$v31" --compare-v3 "$v3" > "$RUNNER_TEMP/mindquiz-v31-content.json"
+          MQ_REGISTRY_V31_ARTIFACT="$v31" node --test tests/ci/content-registry.test.mjs
+      - name: Verify V3.1 images, story, observation, memory and short intro
+        run: |
+          v31="$RUNNER_TEMP/mindquiz-internal-v31"
+          v3="$RUNNER_TEMP/mindquiz-internal-v3"
+          export MQ_OBSERVATION_ARTIFACT="$v31"
+          for script in directory-images-browser product-tide-story-browser product-observation-browser product-memory-continuation-browser product-short-intro-browser; do
+            node "tests/ci/$script.mjs" "$v31" "$v3"
+            MQ_INTERNAL_WEBKIT=1 node "tests/ci/$script.mjs" "$v31" "$v3"
+          done
+      - name: Verify the V3.1 ZIP and Windows launcher contract
+        run: MQ_DELIVERY_PROFILE=v31 node --test tests/ci/candidate-delivery.test.mjs
 
   research-browser:
     name: Opted-in research browser

@@ -53,8 +53,18 @@ test('downloads and opens a verified self-contained candidate ZIP on loopback', 
   const checked = await run(process.execPath, ['start.mjs', '--check'], { cwd: unpacked });
   assert.deepEqual(JSON.parse(checked.stdout), { profile, tests: receipt.testIds.length, verifiedFiles: receipt.staticFileCount });
   const listing = (await run('unzip', ['-Z1', local])).stdout.trim().split('\n');
-  assert.equal(listing.length, receipt.staticFileCount + 4);
-  assert.ok(listing.every(name => name.startsWith('artifact/') || ['README.txt', 'start.mjs', 'loopback.mjs', 'receipt.json'].includes(name)));
+  const toolkit = ['README.txt', 'start.mjs', 'loopback.mjs', 'receipt.json'];
+  if (profile === 'v31') {
+    toolkit.push('Open-MindQuiz.cmd');
+    const launcher = await readFile(join(unpacked, 'Open-MindQuiz.cmd'), 'utf8');
+    assert.ok(launcher.endsWith('\r\n'));
+    assert.doesNotMatch(launcher, /(?<!\r)\n|[^\x00-\x7f]/);
+    assert.match(launcher, /where\.exe \$PATH:node\.exe/);
+    assert.match(launcher, /"%MQ_NODE%" "%~dp0start\.mjs"/);
+    assert.doesNotMatch(launcher, /powershell|ExecutionPolicy|npm |schtasks|curl|setx/i);
+  }
+  assert.equal(listing.length, receipt.staticFileCount + toolkit.length);
+  assert.ok(listing.every(name => name.startsWith('artifact/') || toolkit.includes(name)));
 
   await assert.rejects(run(process.execPath, ['start.mjs', '--host=0.0.0.0'], { cwd: unpacked }), /\[--check\]/);
   const app = spawn(process.execPath, ['start.mjs'], { cwd: unpacked, stdio: ['ignore', 'pipe', 'pipe'] });

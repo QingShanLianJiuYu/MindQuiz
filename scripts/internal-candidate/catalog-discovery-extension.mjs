@@ -51,3 +51,16 @@ ${memoryFooter}`);
     files.set(styles, Buffer.concat([files.get(styles), Buffer.from(css)]));
   },
 };
+
+export const v31CatalogExtension = {
+  catalogIds: [],
+  routes: {},
+  sourceFiles: [],
+  adaptFiles(files) {
+    const catalog = 'js/productCatalogDiscovery.js';
+    const people = "tests: ['communication-style', 'meeting-role', 'relationship-plans', 'twilight-station-story']";
+    const learning = "tests: ['logic-challenge', 'sequence-memory', 'study-recall-practice']";
+    replace(files, catalog, people, people.replace(']', ", 'tide-letter-story']"));
+    replace(files, catalog, learning, learning.replace(']', ", 'observation-challenge']"));
+  },
+};

@@ -519,3 +519,10 @@ O*NET Interest Profiler 的纸笔短版、网页短版和 Mini-IP 计分合同�
 - 逻辑第二套采用八个原创独立题项与显式选项键。数字记忆采用三组原创固定新材料，保留逐位置规则。报告注明练习范围、材料版与出处，跨套等值和测量用途均未建立。 [独立逻辑盲解](evidence/rc12/logic-sets/independent-review.md) · [记忆材料及答案](evidence/rc12/memory-materials/README.md)
 - 黄昏车站以八幕虚构情境和四种故事主题构成。实际选句与作者续写分别标记；并列可看两个主题，邀请图片只含公开介绍。原创封面生成来源、资源摘要、作者题面及签收状态按台账保留。 [内容规格及资产](evidence/rc13/twilight-story/spec.md) · [独立复核](evidence/rc13/twilight-story/independent-story-review.md)
 - 职业研究强调实际工作活动的探索，同设备双人研究逐人授权共享。分别采用自己的报告版本。正式中文测评、素材权利、真实参与者表现及准入由现有审批处理。 [研究与目录范围](V3.0-product.md)
+
+## V3.1 · 分支故事、对照观察与内容登记
+
+- 《退潮邮亭》第一次选择决定实际进入的场景，第二次选择决定四个可达结局之一。结果回顾这次选项造成的剧情因果。含稳定场景、选项、结局与版本，作品和封面只进入 V3.1 内部范围。 [规格和路线](evidence/rc18/tide-letter-story/README.md) · [资产来源](evidence/rc18/tide-letter-story/asset.json)
+- 印样观察的原印样和复印样同时保留可见，图形与等价文字描述并行。四个独立答案和全部 256 份合成答卷覆盖真实变动位置与结果。报告仅解释该套回合。 [独立内容复核](evidence/rc20/observation/content-review.md) · [资产来源](evidence/rc20/observation/asset.json)
+- 数字顺序保留原组及三组作者固定组。新生成组采用可重复验证的受约束规则，会话固定且可重做。现有逐位核对规则继续适用，跨组难度和练习收益待观察。 [材料规格及审查](evidence/rc20/memory/assessment.md)
+- V3.1 构建核对实际内容、路线、版本、资产记录、分类、关联、保存范围和发行状态。只读 CLI 可查看条目并比较历史候选。正式素材和内容签收继续独立。 [准入和维护记录](evidence/v31/registry/README.md)

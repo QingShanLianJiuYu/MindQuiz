@@ -1,0 +1,12 @@
+{
+  "source": "blind-grids.md",
+  "scope": "independent manual coordinate and change review before inspecting runtime content or key",
+  "reviewerRole": "internal teammate independent of observation authorship",
+  "items": [
+    { "id": "OBS-01", "position": "B", "slot": "右上", "before": "赤褐 · 空心方形", "after": "赤褐 · 实心方形", "attribute": "填充" },
+    { "id": "OBS-02", "position": "C", "slot": "左下", "before": "赤褐 · 向上箭头", "after": "赤褐 · 向右箭头", "attribute": "方向" },
+    { "id": "OBS-03", "position": "A", "slot": "左上", "before": "深蓝 · 实心圆形", "after": "深蓝 · 实心方形", "attribute": "形状" },
+    { "id": "OBS-04", "position": "D", "slot": "右下", "before": "金棕 · 实心菱形", "after": "深蓝 · 实心菱形", "attribute": "墨色文字与色值" }
+  ],
+  "allOtherCoordinatesMatch": true
+}

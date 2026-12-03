@@ -1,0 +1,43 @@
+{
+  "checkpoint_base": "c60f849a982e06f91a2735e6f08f7fa65fd116b3",
+  "scope": "Isolated V3.1 build with scratch-only profile composition. Shared final integration deferred to parent.",
+  "manifest": "/workspace/work/mq-v31/rc18-verified-artifact/internal-manifest.json",
+  "manifest_sha256": "419ba7029110217c33136fe0cac022c7aaa8e7d63e2b45849caf3de98b7b6fd0",
+  "directory_ids": [
+    "spirit-animal",
+    "communication-style",
+    "happiness-source",
+    "ei-person",
+    "meeting-role",
+    "relationship-plans",
+    "twilight-station-story",
+    "logic-challenge",
+    "sequence-memory",
+    "study-recall-practice",
+    "tide-letter-story"
+  ],
+  "unit_log": "/workspace/work/mq-v31/rc18-story-units.tap",
+  "unit_passed": 7,
+  "old_v3_physically_equal": true,
+  "old_v3_manifest_sha256": "a16320e4d9cb4fc66bf90463c04d15f72ea02c41b7ede41294cf863f3942b776",
+  "story_webp_sha256": "20581fc1c9b870b788c80f5e91475ece2b1d4599246e93400c817b7561896e80",
+  "patch": "/workspace/work/mq-v31/rc18-branching-story.patch",
+  "patch_sha256": "fbc1971a73606f631e3af9019449c75d41000bad20dcdb3b75ca76d850918a2b",
+  "runs": {
+    "chromium": {
+      "exit": 0,
+      "records": 5,
+      "raw": "/workspace/work/mq-v31/rc18-story-final-chromium.jsonl",
+      "stderr_bytes": 0
+    },
+    "webkit": {
+      "exit": 0,
+      "records": 5,
+      "raw": "/workspace/work/mq-v31/rc18-story-final-webkit.jsonl",
+      "stderr_bytes": 0
+    }
+  },
+  "limitations": [
+    "没有真人、正式素材签收、真实 Safari、真机或完整读屏证据"
+  ]
+}

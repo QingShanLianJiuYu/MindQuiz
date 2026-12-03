@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: readonly registry reports actual V3 catalog, variants and related-only practice
+ok 1 - readonly registry reports actual V3 catalog, variants and related-only practice
+  ---
+  duration_ms: 77.038938
+  type: 'test'
+  ...
+# Subtest: registry rejects duplicate test ID
+ok 2 - registry rejects duplicate test ID
+  ---
+  duration_ms: 1.30653
+  type: 'test'
+  ...
+# Subtest: registry rejects duplicate registration ID
+ok 3 - registry rejects duplicate registration ID
+  ---
+  duration_ms: 0.373092
+  type: 'test'
+  ...
+# Subtest: registry rejects wrong route
+ok 4 - registry rejects wrong route
+  ---
+  duration_ms: 1.308053
+  type: 'test'
+  ...
+# Subtest: registry rejects unreviewed route leak
+ok 5 - registry rejects unreviewed route leak
+  ---
+  duration_ms: 0.532884
+  type: 'test'
+  ...
+# Subtest: registry rejects review status missing
+ok 6 - registry rejects review status missing
+  ---
+  duration_ms: 0.473053
+  type: 'test'
+  ...
+# Subtest: registry rejects publication handed through
+ok 7 - registry rejects publication handed through
+  ---
+  duration_ms: 0.350358
+  type: 'test'
+  ...
+# Subtest: registry rejects asset rights absent
+ok 8 - registry rejects asset rights absent
+  ---
+  duration_ms: 40.911783
+  type: 'test'
+  ...
+# Subtest: registry rejects incorrect cover
+ok 9 - registry rejects incorrect cover
+  ---
+  duration_ms: 21.466934
+  type: 'test'
+  ...
+# Subtest: registry rejects missing resource
+ok 10 - registry rejects missing resource
+  ---
+  duration_ms: 15.404932
+  type: 'test'
+  ...
+# Subtest: registry rejects incorrect format
+ok 11 - registry rejects incorrect format
+  ---
+  duration_ms: 21.330969
+  type: 'test'
+  ...
+# Subtest: registry rejects invalid recommendation
+ok 12 - registry rejects invalid recommendation
+  ---
+  duration_ms: 2.770348
+  type: 'test'
+  ...
+# Subtest: registry rejects duplicate theme
+ok 13 - registry rejects duplicate theme
+  ---
+  duration_ms: 1.555156
+  type: 'test'
+  ...
+# Subtest: registry rejects versions crossed
+ok 14 - registry rejects versions crossed
+  ---
+  duration_ms: 63.254424
+  type: 'test'
+  ...
+# Subtest: registry rejects wrong engine
+ok 15 - registry rejects wrong engine
+  ---
+  duration_ms: 47.533175
+  type: 'test'
+  ...
+# Subtest: registry rejects wrong weighted key
+ok 16 - registry rejects wrong weighted key
+  ---
+  duration_ms: 49.83102
+  type: 'test'
+  ...
+# Subtest: registry rejects wrong storage scope
+ok 17 - registry rejects wrong storage scope
+  ---
+  duration_ms: 2.000477
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2203.478142

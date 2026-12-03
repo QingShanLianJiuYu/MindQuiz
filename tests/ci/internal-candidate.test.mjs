@@ -82,18 +82,31 @@ test('V3 topics, new materials and story stay within the explicitly opted-in pro
     '/candidate/research/logic-challenge-set-2/', '/candidate/tests/twilight-station-story/',
     '/js/productTwilightStoryContent.js', '/assets/internal-candidate/twilight-station-story.webp',
   ];
+  const v31Only = [
+    '/candidate/stories/tide-letter-story/', '/js/productTideStoryContent.js', '/assets/internal-candidate/tide-letter-story.webp',
+    '/candidate/research/observation-challenge/', '/js/productObservationContent.js', '/assets/internal-candidate/observation-challenge.webp',
+    '/js/productMemoryContinuation.js',
+  ];
   const neverServed = ['/api/orders', '/admin.html', '/recharge.html', '/js/data.js',
-    '/candidate/research/career-interests/', '/candidate/research/pair-planning/'];
-  for (const profile of ['five', 'seven', 'extension', 'v3']) {
+    '/candidate/research/career-interests/', '/candidate/research/pair-planning/', '/candidate/research/big-five/',
+    '/scripts/inspect-content-registry.mjs', '/Open-MindQuiz.cmd'];
+  for (const profile of ['five', 'seven', 'extension', 'v3', 'v31']) {
     const root = join(temp, profile);
     const manifest = profile === 'five' ? await buildCandidate(root) : await buildInternalCandidate(root, { profile });
     const site = profile === 'five' ? await startCandidateArtifact({ root }) : await startInternalCandidate(root, { profile });
     try {
-      assert.equal(manifest.testIds.length, { five:5, seven:7, extension:9, v3:10 }[profile]);
-      assert.equal(manifest.testIds.includes('twilight-station-story'), profile === 'v3');
+      const v3 = profile === 'v3' || profile === 'v31';
+      assert.equal(manifest.testIds.length, { five:5, seven:7, extension:9, v3:10, v31:12 }[profile]);
+      assert.equal(manifest.testIds.includes('twilight-station-story'), v3);
+      assert.equal(manifest.testIds.includes('tide-letter-story'), profile === 'v31');
+      assert.equal(manifest.testIds.includes('observation-challenge'), profile === 'v31');
       assert.equal(manifest.testIds.includes('logic-challenge-set-2'), false);
-      for (const path of v3Only) assert.equal((await fetch(site.origin + path)).status, profile === 'v3' ? 200 : 404, `${profile} ${path}`);
+      for (const path of v3Only) assert.equal((await fetch(site.origin + path)).status, v3 ? 200 : 404, `${profile} ${path}`);
+      for (const path of v31Only) assert.equal((await fetch(site.origin + path)).status, profile === 'v31' ? 200 : 404, `${profile} ${path}`);
       for (const path of neverServed) assert.equal((await fetch(site.origin + path)).status, 404, `${profile} ${path}`);
+      if (profile === 'v31') {
+        await assert.rejects(() => verifyInternalCandidate(root, { profile: 'v3' }), /Unexpected internal artifact entry/);
+      }
       if (profile === 'v3') {
         assert.deepEqual(manifest.relatedPracticeIds, ['daily-reset-reflection']);
         await assert.rejects(() => verifyInternalCandidate(root, { profile:'extension' }),

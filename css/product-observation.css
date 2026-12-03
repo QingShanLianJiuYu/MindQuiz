@@ -1,0 +1,134 @@
+.mq-observation-stage {
+  max-width: 49rem;
+}
+
+.mq-observation-lead,
+.mq-observation-note {
+  margin-block-end: var(--mq-space-5, 1.25rem);
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid #cbbda7;
+  border-radius: 1rem;
+  background: #fffaf0;
+  color: #302c28;
+}
+
+.mq-observation-lead .mq-category {
+  color: #784229;
+}
+
+.mq-observation-note h3 {
+  margin-block: 1rem 0.3rem;
+}
+
+.mq-observation-note h3:first-child,
+.mq-observation-note p:first-child {
+  margin-block-start: 0;
+}
+
+.mq-observation-prints {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.375rem, 2.2vw, 1rem);
+  max-width: 47rem;
+  margin-block: 0.9rem 1.25rem;
+}
+
+.mq-product .mq-observation-prints + .mq-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mq-observation-print {
+  padding: clamp(0.3rem, 1.5vw, 0.8rem);
+  border: 1px solid #cbbda7;
+  border-radius: 0.8rem;
+  background: #fffaf0;
+  color: #302c28;
+}
+
+.mq-observation-print h3 {
+  margin: 0.1rem 0 0.35rem;
+  padding-inline: 0.2rem;
+  font-size: 0.95rem;
+}
+
+.mq-observation-print ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.2rem, 1vw, 0.55rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mq-observation-cell {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.24rem;
+  min-width: 0;
+  padding: 0.32rem 0.1rem 0.45rem;
+  border: 1px solid #dbceb6;
+  border-radius: 0.42rem;
+  background: #f9f1e2;
+  text-align: center;
+}
+
+.mq-observation-position,
+.mq-observation-description {
+  font-size: clamp(0.75rem, 2.8vw, 0.875rem);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.mq-observation-position {
+  font-weight: 650;
+}
+
+.mq-observation-mark {
+  display: inline-block;
+  width: clamp(1.05rem, 5vw, 2rem);
+  aspect-ratio: 1;
+  border: 2px solid currentColor;
+  background: currentColor;
+  margin-block: 0.15rem;
+}
+
+.mq-observation-blue { color: #24496a; }
+.mq-observation-rust { color: #9a3e27; }
+.mq-observation-ochre { color: #855715; }
+.mq-observation-outline { background: transparent; }
+.mq-observation-circle { border-radius: 50%; }
+.mq-observation-diamond { transform: rotate(45deg) scale(0.78); }
+
+.mq-observation-arrow-up,
+.mq-observation-arrow-right {
+  border: 0;
+  clip-path: polygon(50% 0, 100% 46%, 67% 46%, 67% 100%, 33% 100%, 33% 46%, 0 46%);
+}
+.mq-observation-arrow-right { transform: rotate(90deg); }
+
+@media (forced-colors: active) {
+  .mq-observation-mark { color: CanvasText; forced-color-adjust: none; }
+}
+
+.mq-observation-review {
+  padding-block: 0.7rem;
+  border-block-start: 1px solid #cbbda7;
+}
+
+.mq-observation-review summary {
+  display: list-item;
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.mq-observation-review dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-block-end: 0;
+}
+
+.mq-observation-review dt { font-weight: 650; }
+.mq-observation-review dd { margin-inline-start: 0; }
