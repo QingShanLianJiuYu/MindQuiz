@@ -1,0 +1,126 @@
+{
+  "source": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+  "viewport": [
+    320,
+    600
+  ],
+  "evidence": [
+    {
+      "state": "catalog",
+      "axe": "4.11.1",
+      "checksPassed": 18,
+      "violations": [],
+      "manual": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-topic=\"spirit-animal\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"happiness-source\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"ei-person\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"communication-style\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"meeting-role\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"relationship-plans\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-topic=\"twilight-station-story\"] > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-tide-letter-story > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-logic-challenge > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-sequence-memory > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-study-recall-practice > .mq-arrow[aria-hidden=\"true\"]"
+            ],
+            [
+              "#mq-practice-observation-challenge > .mq-arrow[aria-hidden=\"true\"]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "state": "tide intro",
+      "axe": "4.11.1",
+      "checksPassed": 19,
+      "violations": [],
+      "manual": []
+    },
+    {
+      "state": "tide choice",
+      "axe": "4.11.1",
+      "checksPassed": 17,
+      "violations": [],
+      "manual": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-tide-option=\"TL-C01-BOARD\"] > span[aria-hidden=\"true\"]"
+            ],
+            [
+              "button[data-tide-option=\"TL-C01-RADIO\"] > span[aria-hidden=\"true\"]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "state": "observation intro",
+      "axe": "4.11.1",
+      "checksPassed": 21,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "targets": [
+            [
+              ".mq-category"
+            ],
+            [
+              ".mq-lead"
+            ],
+            [
+              "header > p:nth-child(4)"
+            ],
+            [
+              "section > p:nth-child(2)"
+            ]
+          ]
+        }
+      ],
+      "manual": []
+    },
+    {
+      "state": "observation round",
+      "axe": "4.11.1",
+      "checksPassed": 23,
+      "violations": [],
+      "manual": []
+    },
+    {
+      "state": "memory intro",
+      "axe": "4.11.1",
+      "checksPassed": 18,
+      "violations": [],
+      "manual": []
+    }
+  ]
+}

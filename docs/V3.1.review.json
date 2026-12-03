@@ -1,0 +1,308 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "V3.1-2026-12-03",
+  "project": "MindQuiz",
+  "title": "原创互动故事、目录性能和内容维护",
+  "reviewed_on": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "source": {
+    "repository": "QingShanLianJiuYu/MindQuiz",
+    "branch": "codex/mindquiz-development",
+    "baseline": "c60f849a982e06f91a2735e6f08f7fa65fd116b3",
+    "baseline_checkout_clean": true,
+    "exact_candidate": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+    "hosted_run_id": 47019061882
+  },
+  "stages": [
+    {
+      "task": "MQD-099",
+      "stage": "RC17-R01",
+      "title": "十项 V3 真实体验与弱网基线",
+      "status": "VERIFIED",
+      "tested_commit": "c60f849a982e06f91a2735e6f08f7fa65fd116b3",
+      "files": [
+        "scripts/build-internal-candidate.mjs"
+      ],
+      "evidence": [
+        "evidence/v31/baseline/README.md",
+        "evidence/v31/baseline/trips.jsonl",
+        "evidence/v31/baseline/resources.jsonl"
+      ],
+      "observations": {
+        "complete_real_touch_paths": 10,
+        "prior_profiles_reproduced_touch_issue": 4
+      },
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
+    },
+    {
+      "task": "MQD-100",
+      "stage": "RC17-R02",
+      "title": "优先可见目录插画并按需加载",
+      "status": "VERIFIED",
+      "tested_commit": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+      "files": [
+        "scripts/internal-candidate/directory-images-extension.mjs",
+        "tests/ci/directory-images-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/v31/directory-images/summary.json",
+        "evidence/v31/directory-images/pixels.json",
+        "evidence/v31/final/directory-images-browser-chromium.jsonl",
+        "evidence/v31/final/directory-images-browser-webkit.jsonl"
+      ],
+      "observations": {
+        "repetition_count_each": 3,
+        "image_before": [
+          10,
+          774836
+        ],
+        "image_after": [
+          3,
+          246514
+        ],
+        "interaction_timing_overlap": true
+      },
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
+    },
+    {
+      "task": "MQD-101",
+      "stage": "RC18-R01",
+      "title": "原创有意义分支的短篇故事",
+      "status": "VERIFIED",
+      "tested_commit": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+      "files": [
+        "js/productTideStoryContent.js",
+        "js/productTideStoryState.js",
+        "js/productTideStory.js",
+        "scripts/internal-candidate/branching-story-extension.mjs",
+        "tests/ci/product-tide-story.test.mjs"
+      ],
+      "evidence": [
+        "evidence/rc18/tide-letter-story/README.md",
+        "evidence/rc18/tide-letter-story/route-key.json",
+        "evidence/rc18/tide-letter-story/independent-review.md"
+      ],
+      "observations": {
+        "unique_endings": 4,
+        "original_story_retained": "twilight-station-story"
+      },
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
+    },
+    {
+      "task": "MQD-102",
+      "stage": "RC18-R02",
+      "title": "原创故事插画、结局和复玩体验",
+      "status": "VERIFIED",
+      "tested_commit": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+      "files": [
+        "assets/internal-candidate/tide-letter-story.webp",
+        "css/product-tide-story.css",
+        "tests/ci/product-tide-story-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/rc18/tide-letter-story/asset.json",
+        "evidence/v31/final/product-tide-story-browser-chromium.jsonl",
+        "evidence/v31/final/product-tide-story-browser-webkit.jsonl"
+      ],
+      "observations": {
+        "generic_png_per_ending": true,
+        "public_story_route_contains_answers": false,
+        "windows_actual_device": false
+      },
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
+    },
+    {
+      "task": "MQD-103",
+      "stage": "RC19-R01",
+      "title": "候选内容登记和准入校验",
+      "status": "VERIFIED",
+      "tested_commit": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+      "files": [
+        "scripts/content-registry/registrations.mjs",
+        "scripts/content-registry/validate.mjs",
+        "tests/ci/content-registry.test.mjs",
+        "scripts/build-internal-candidate.mjs"
+      ],
+      "evidence": [
+        "evidence/v31/registry/units-v31.tap",
+        "evidence/v31/registry/final-inspection.json"
+      ],
+      "observations": {
+        "catalog_count": 12,
+        "report_links_only": 1,
+        "formal_rights_approved": false
+      },
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
+    },
+    {
+      "task": "MQD-104",
+      "stage": "RC19-R02",
+      "title": "本机内容检查和版本差异",
+      "status": "VERIFIED",
+      "tested_commit": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+      "files": [
+        "scripts/inspect-content-registry.mjs"
+      ],
+      "evidence": [
+        "evidence/v31/registry/README.md",
+        "evidence/v31/registry/http-boundaries.jsonl",
+        "evidence/v31/registry/final-inspection.json"
+      ],
+      "observations": {
+        "new_entries": [
+          "observation-challenge",
+          "tide-letter-story"
+        ],
+        "version_comparison_changed": [
+          "sequence-memory"
+        ],
+        "source_editor_only": true
+      },
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
+    },
+    {
+      "task": "MQD-105",
+      "stage": "RC20-R01",
+      "title": "数字记忆复练与可复核新材料",
+      "status": "VERIFIED",
+      "tested_commit": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+      "files": [
+        "js/productMemoryContinuation.js",
+        "scripts/internal-candidate/continued-memory-extension.mjs",
+        "tests/ci/product-memory-continuation.test.mjs",
+        "tests/ci/product-memory-continuation-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/rc20/memory/assessment.md",
+        "evidence/rc20/memory/independent-seeds.json",
+        "evidence/v31/final/product-memory-continuation-browser-chromium.jsonl",
+        "evidence/v31/final/product-memory-continuation-browser-webkit.jsonl"
+      ],
+      "observations": {
+        "session_material_limit": 12,
+        "independent_seed_oracles": 4,
+        "sample_sessions": 4096,
+        "scoring_version_unchanged": true
+      },
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
+    },
+    {
+      "task": "MQD-106",
+      "stage": "RC20-R02",
+      "title": "精品原创观察挑战",
+      "status": "VERIFIED",
+      "tested_commit": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+      "files": [
+        "js/productObservationContent.js",
+        "js/productObservationView.js",
+        "css/product-observation.css",
+        "assets/internal-candidate/observation-challenge.webp",
+        "scripts/internal-candidate/observation-challenge-extension.mjs",
+        "tests/ci/product-observation.test.mjs",
+        "tests/ci/product-observation-browser.mjs"
+      ],
+      "evidence": [
+        "evidence/rc20/observation/asset.json",
+        "evidence/rc20/observation/blind-verdict.json",
+        "evidence/v31/final/product-observation-browser-chromium.jsonl",
+        "evidence/v31/final/product-observation-browser-webkit.jsonl"
+      ],
+      "observations": {
+        "rounds": 4,
+        "all_256_vectors": true,
+        "equivalent_text_descriptions": true
+      },
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
+    },
+    {
+      "task": "MQD-107",
+      "stage": "RC21",
+      "title": "Windows 启动方式和可追溯体验交付",
+      "status": "VERIFIED",
+      "tested_commit": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+      "files": [
+        "scripts/package-candidate.mjs",
+        "scripts/candidate-delivery/Open-MindQuiz.cmd",
+        "tests/ci/candidate-delivery.test.mjs",
+        "docs/RC21-RELEASE-DECISIONS.md"
+      ],
+      "evidence": [
+        "evidence/v31/final/delivery/producer.json",
+        "evidence/v31/final/delivery/receipt.json",
+        "evidence/v31/final/delivery/browser.jsonl"
+      ],
+      "observations": {
+        "zip_bytes": 2170610,
+        "zip_sha256": "4ab4281d2dcf5d6f93f49321448aa2573369c145c0f28219c04c8093370c8596",
+        "static_files": 91,
+        "absolute_access": "local SSH workspace only",
+        "responsible_user_download_verified": false,
+        "windows_script_static_checked": true,
+        "windows_actual_device": false
+      },
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
+    },
+    {
+      "task": "MQD-108",
+      "stage": "RC22",
+      "title": "综合真实运行及回归修订",
+      "status": "VERIFIED",
+      "tested_commit": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+      "files": [
+        "js/quizModal.js",
+        "js/productView.js",
+        "js/productScaleView.js",
+        "scripts/internal-candidate/short-intro-extension.mjs",
+        "tests/ci/product-candidate-touch-browser.mjs",
+        "tests/ci/product-short-intro-browser.mjs",
+        ".github/workflows/quality.yml"
+      ],
+      "evidence": [
+        "evidence/v31/weighted-touch/new-regression-on-baseline.stderr",
+        "evidence/v31/final/weighted-touch-chromium.jsonl",
+        "evidence/v31/final/weighted-touch-webkit.jsonl",
+        "evidence/v31/short-intro/comparison.json",
+        "evidence/v31/final/accessibility-settled.json",
+        "evidence/v31/final/processes.json",
+        "evidence/v31/final/hosted.json",
+        "evidence/v31/final/hosted-source.json"
+      ],
+      "observations": {
+        "shared_fix_commit": "1d5e9173a25dd8546d2afc18d47b79fbcb9e6ce7",
+        "short_start_visible_before": 0,
+        "short_start_visible_after": 7,
+        "automated_accessibility_samples": 6,
+        "stable_accessibility_violations": 0,
+        "hosted_run_id": 47019061882,
+        "hosted_conclusion": "success",
+        "hosted_successful_jobs": 6,
+        "hosted_monitor_exit": 0,
+        "successful_local_processes": 44
+      },
+      "next": "按 MQD-017 执行真实手机、Safari 和完整读屏。Windows 实机、私有交付以及获准参与者分别验收。"
+    }
+  ],
+  "open_conditions": {
+    "MQ-001至MQ-005": "正式签收分别保持开放",
+    "MQD-017": "实体设备、真实 Safari 与完整读屏",
+    "MQD-018": "获准的真实参与者观察",
+    "MQD-019": "控制台缺少 MindQuiz 映射",
+    "Windows": "批处理静态核验已通过，真实 Windows 待验",
+    "Distribution": "本机下载实测完成，负责人直下载未验证"
+  },
+  "control_console": {
+    "synced": false,
+    "reason": "可用项目仅 navigation / newtab"
+  },
+  "release_approved": false,
+  "task_queue": {
+    "total": 108,
+    "by_status": {
+      "VERIFIED": 100,
+      "NEEDS_APPROVAL": 5,
+      "BLOCKED": 2,
+      "DEFERRED": 1
+    }
+  }
+}

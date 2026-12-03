@@ -1,0 +1,948 @@
+{
+  "profile": "v31",
+  "entries": [
+    {
+      "id": "spirit-animal",
+      "name": "你的灵魂动物是什么？",
+      "summary": "在十个故事情境里做选择，找到这一次最贴近的动物角色。",
+      "mode": "weighted",
+      "scoring": "weighted",
+      "topic": {
+        "id": "daily",
+        "title": "日常与自我"
+      },
+      "route": "/candidate/tests/spirit-animal/",
+      "placement": "catalog",
+      "versions": {
+        "content": "spirit-animal-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "spirit-animal-p02-r02-report-v1"
+      },
+      "items": {
+        "unit": "questions",
+        "count": 10,
+        "ids": [
+          "A-01",
+          "A-02",
+          "A-03",
+          "A-04",
+          "A-05",
+          "A-06",
+          "A-07",
+          "A-08",
+          "A-09",
+          "A-10"
+        ]
+      },
+      "assets": [
+        "assets/p02-r02/woodland.webp",
+        "assets/p02-r03/wolf.webp",
+        "assets/p02-r03/eagle.webp",
+        "assets/p02-r03/bear.webp",
+        "assets/p02-r02/fox.webp",
+        "assets/p02-r02/owl.webp",
+        "assets/p02-r03/dolphin.webp",
+        "assets/p02-r03/deer.webp",
+        "assets/p02-r03/leopard.webp",
+        "assets/p02-r03/butterfly.webp",
+        "assets/p02-r03/turtle.webp",
+        "assets/p02-r02/lion.webp",
+        "assets/p02-r03/snake.webp"
+      ],
+      "rights": {
+        "content": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/CONTENT.md"
+        },
+        "assets": {
+          "status": "internal-review-recorded",
+          "evidence": [
+            "docs/evidence/p02-r02/assets.json",
+            "docs/evidence/p02-r03/assets.json"
+          ]
+        }
+      },
+      "storage": "opt-in-draft-and-summary",
+      "recommendations": [
+        "happiness-source",
+        "twilight-station-story"
+      ],
+      "admission": "candidate-reviewed",
+      "publication": "pending"
+    },
+    {
+      "id": "communication-style",
+      "name": "你的沟通风格是什么？",
+      "summary": "从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。",
+      "mode": "weighted",
+      "scoring": "weighted",
+      "topic": {
+        "id": "people",
+        "title": "关系与协作"
+      },
+      "route": "/candidate/tests/communication-style/",
+      "placement": "catalog",
+      "versions": {
+        "content": "communication-style-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "communication-style-p02-r02-report-v2"
+      },
+      "items": {
+        "unit": "questions",
+        "count": 6,
+        "ids": [
+          "C-01",
+          "C-02",
+          "C-03",
+          "C-04",
+          "C-05",
+          "C-06"
+        ]
+      },
+      "assets": [
+        "assets/p02-r02/conversation.webp"
+      ],
+      "rights": {
+        "content": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/CONTENT.md"
+        },
+        "assets": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/p02-r02/assets.json"
+        }
+      },
+      "storage": "opt-in-draft-and-summary",
+      "recommendations": [
+        "meeting-role",
+        "relationship-plans"
+      ],
+      "admission": "candidate-reviewed",
+      "publication": "pending"
+    },
+    {
+      "id": "happiness-source",
+      "name": "你的幸福感来源于什么？",
+      "summary": "回顾过去两周让你觉得满足的片段，从中挑一个小行动。",
+      "mode": "weighted",
+      "scoring": "weighted",
+      "topic": {
+        "id": "daily",
+        "title": "日常与自我"
+      },
+      "route": "/candidate/tests/happiness-source/",
+      "placement": "catalog",
+      "versions": {
+        "content": "happiness-source-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "happiness-source-p02-r02-report-v1"
+      },
+      "items": {
+        "unit": "questions",
+        "count": 6,
+        "ids": [
+          "H-01",
+          "H-02",
+          "H-03",
+          "H-04",
+          "H-05",
+          "H-06"
+        ]
+      },
+      "assets": [
+        "assets/p02-r02/everyday.webp"
+      ],
+      "rights": {
+        "content": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/CONTENT.md"
+        },
+        "assets": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/p02-r02/assets.json"
+        }
+      },
+      "storage": "opt-in-draft-and-summary",
+      "recommendations": [
+        "ei-person",
+        "spirit-animal"
+      ],
+      "admission": "candidate-reviewed",
+      "publication": "pending"
+    },
+    {
+      "id": "ei-person",
+      "name": "什么样的社交方式让你恢复精力？",
+      "summary": "想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。",
+      "mode": "weighted",
+      "scoring": "weighted",
+      "topic": {
+        "id": "daily",
+        "title": "日常与自我"
+      },
+      "route": "/candidate/tests/ei-person/",
+      "placement": "catalog",
+      "versions": {
+        "content": "ei-person-p03-r01-content-v1",
+        "scoring": "ei-person-p03-r01-scoring-v1",
+        "report": "ei-person-p03-r01-report-v1"
+      },
+      "items": {
+        "unit": "questions",
+        "count": 7,
+        "ids": [
+          "SR-01",
+          "SR-02",
+          "SR-03",
+          "SR-04",
+          "SR-05",
+          "SR-06",
+          "SR-07"
+        ]
+      },
+      "assets": [
+        "assets/p03-r01/social-recovery.webp"
+      ],
+      "rights": {
+        "content": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/CONTENT.md"
+        },
+        "assets": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/p03-r01/assets.json"
+        }
+      },
+      "storage": "opt-in-draft-and-summary",
+      "recommendations": [
+        "happiness-source",
+        "communication-style",
+        "daily-reset-reflection"
+      ],
+      "admission": "candidate-reviewed",
+      "publication": "pending"
+    },
+    {
+      "id": "meeting-role",
+      "name": "团队协作时，你愿意先做什么？",
+      "summary": "在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。",
+      "mode": "weighted",
+      "scoring": "weighted",
+      "topic": {
+        "id": "people",
+        "title": "关系与协作"
+      },
+      "route": "/candidate/tests/meeting-role/",
+      "placement": "catalog",
+      "versions": {
+        "content": "meeting-role-p03-r01-content-v1",
+        "scoring": "meeting-role-p03-r01-scoring-v1",
+        "report": "meeting-role-p03-r01-report-v1"
+      },
+      "items": {
+        "unit": "questions",
+        "count": 5,
+        "ids": [
+          "T-01",
+          "T-02",
+          "T-03",
+          "T-04",
+          "T-05"
+        ]
+      },
+      "assets": [
+        "assets/p03-r01/team-contribution.webp"
+      ],
+      "rights": {
+        "content": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/CONTENT.md"
+        },
+        "assets": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/p03-r01/assets.json"
+        }
+      },
+      "storage": "opt-in-draft-and-summary",
+      "recommendations": [
+        "communication-style",
+        "relationship-plans"
+      ],
+      "admission": "candidate-reviewed",
+      "publication": "pending"
+    },
+    {
+      "id": "relationship-plans",
+      "name": "和亲近的人约时间，你想先确认什么？",
+      "summary": "在八个虚构的相处场景里，选出你想先确认的一件事，带走一项双方都能修改的小约定。",
+      "mode": "weighted",
+      "scoring": "weighted",
+      "topic": {
+        "id": "people",
+        "title": "关系与协作"
+      },
+      "route": "/candidate/tests/relationship-plans/",
+      "placement": "catalog",
+      "versions": {
+        "content": "relationship-plans-rc08-r02-content-v1",
+        "scoring": "relationship-plans-rc08-r02-scoring-v1",
+        "report": "relationship-plans-rc08-r02-report-v1"
+      },
+      "items": {
+        "unit": "questions",
+        "count": 8,
+        "ids": [
+          "RP-01",
+          "RP-02",
+          "RP-03",
+          "RP-04",
+          "RP-05",
+          "RP-06",
+          "RP-07",
+          "RP-08"
+        ]
+      },
+      "assets": [
+        "assets/internal-candidate/relationship-plans.webp"
+      ],
+      "rights": {
+        "content": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/rc08/relationship/spec.md"
+        },
+        "assets": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/rc08/relationship/README.md"
+        }
+      },
+      "storage": "session-only",
+      "recommendations": [
+        "communication-style",
+        "twilight-station-story"
+      ],
+      "admission": "candidate-reviewed",
+      "publication": "pending"
+    },
+    {
+      "id": "twilight-station-story",
+      "name": "在黄昏车站，你们会留下一幕什么故事？",
+      "summary": "一场突来的雨，两位虚构同行人。你可以自己玩，挑八个细节，给他们的候车故事选一个尾声。",
+      "mode": "weighted",
+      "scoring": "weighted",
+      "topic": {
+        "id": "people",
+        "title": "关系与协作"
+      },
+      "route": "/candidate/tests/twilight-station-story/",
+      "placement": "catalog",
+      "versions": {
+        "content": "twilight-station-story-rc13-r01-content-v1",
+        "scoring": "twilight-station-story-rc13-r01-scoring-v1",
+        "report": "twilight-station-story-rc13-r01-report-v1"
+      },
+      "items": {
+        "unit": "questions",
+        "count": 8,
+        "ids": [
+          "TS-01",
+          "TS-02",
+          "TS-03",
+          "TS-04",
+          "TS-05",
+          "TS-06",
+          "TS-07",
+          "TS-08"
+        ]
+      },
+      "assets": [
+        "assets/internal-candidate/twilight-station-story.webp"
+      ],
+      "rights": {
+        "content": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/rc13/twilight-story/independent-story-review.md"
+        },
+        "assets": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/rc13/twilight-story/spec.md"
+        }
+      },
+      "storage": "session-only",
+      "recommendations": [
+        "relationship-plans",
+        "spirit-animal"
+      ],
+      "admission": "candidate-reviewed",
+      "publication": "pending"
+    },
+    {
+      "id": "logic-challenge",
+      "name": "逻辑推理挑战",
+      "summary": "16 道不限时推理题。完成后可按题查看答案、解法与下一步练习。",
+      "mode": "correctness",
+      "scoring": "correctness",
+      "topic": {
+        "id": "learning",
+        "title": "认知与学习"
+      },
+      "route": "/candidate/research/logic-challenge/",
+      "placement": "catalog",
+      "versions": {
+        "content": "logic-challenge-p03-r03-content-v1",
+        "scoring": "logic-challenge-p03-r03-scoring-v1",
+        "report": "logic-challenge-p03-r03-report-v1"
+      },
+      "items": {
+        "unit": "questions",
+        "count": 16,
+        "ids": [
+          "LGC-01",
+          "LGC-02",
+          "LGC-03",
+          "LGC-04",
+          "LGC-05",
+          "LGC-06",
+          "LGC-07",
+          "LGC-08",
+          "LGC-09",
+          "LGC-10",
+          "LGC-11",
+          "LGC-12",
+          "LGC-13",
+          "LGC-14",
+          "LGC-15",
+          "LGC-16"
+        ]
+      },
+      "variants": [
+        {
+          "id": "logic-challenge-set-2",
+          "versions": {
+            "content": "logic-set-2-rc12-content-v1",
+            "scoring": "logic-set-2-rc12-scoring-v1",
+            "report": "logic-set-2-rc12-report-v1"
+          },
+          "items": {
+            "unit": "questions",
+            "count": 8,
+            "ids": [
+              "LG2-01",
+              "LG2-02",
+              "LG2-03",
+              "LG2-04",
+              "LG2-05",
+              "LG2-06",
+              "LG2-07",
+              "LG2-08"
+            ]
+          },
+          "route": "/candidate/research/logic-challenge-set-2/"
+        }
+      ],
+      "assets": [
+        "assets/internal-candidate/logic-challenge.webp"
+      ],
+      "rights": {
+        "content": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/rc12/logic-sets/independent-review.md"
+        },
+        "assets": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/rc07/catalog/artwork.json"
+        }
+      },
+      "storage": "session-only",
+      "recommendations": [],
+      "admission": "candidate-reviewed",
+      "publication": "pending"
+    },
+    {
+      "id": "sequence-memory",
+      "name": "数字顺序练习",
+      "summary": "先看一串数字，准备好后收起，再按原顺序填回。共 5 轮，不限时。",
+      "mode": "memory",
+      "scoring": "memory",
+      "topic": {
+        "id": "learning",
+        "title": "认知与学习"
+      },
+      "route": "/candidate/research/sequence-memory/",
+      "placement": "catalog",
+      "versions": {
+        "content": "sequence-memory-p03-r04-content-v1",
+        "scoring": "sequence-memory-p03-r04-scoring-v1",
+        "report": "sequence-memory-p03-r04-report-v1"
+      },
+      "items": {
+        "unit": "rounds",
+        "count": 5,
+        "ids": [
+          "SMR-01",
+          "SMR-02",
+          "SMR-03",
+          "SMR-04",
+          "SMR-05"
+        ]
+      },
+      "variants": [
+        {
+          "id": "SM-NEW-01",
+          "versions": {
+            "content": "sequence-memory-rc12-sm-new-01-content-v1",
+            "scoring": "sequence-memory-p03-r04-scoring-v1",
+            "report": "sequence-memory-rc12-new-material-report-v1"
+          },
+          "items": {
+            "unit": "rounds",
+            "count": 5,
+            "ids": [
+              "SM-NEW-01-01",
+              "SM-NEW-01-02",
+              "SM-NEW-01-03",
+              "SM-NEW-01-04",
+              "SM-NEW-01-05"
+            ]
+          }
+        },
+        {
+          "id": "SM-NEW-02",
+          "versions": {
+            "content": "sequence-memory-rc12-sm-new-02-content-v1",
+            "scoring": "sequence-memory-p03-r04-scoring-v1",
+            "report": "sequence-memory-rc12-new-material-report-v1"
+          },
+          "items": {
+            "unit": "rounds",
+            "count": 5,
+            "ids": [
+              "SM-NEW-02-01",
+              "SM-NEW-02-02",
+              "SM-NEW-02-03",
+              "SM-NEW-02-04",
+              "SM-NEW-02-05"
+            ]
+          }
+        },
+        {
+          "id": "SM-NEW-03",
+          "versions": {
+            "content": "sequence-memory-rc12-sm-new-03-content-v1",
+            "scoring": "sequence-memory-p03-r04-scoring-v1",
+            "report": "sequence-memory-rc12-new-material-report-v1"
+          },
+          "items": {
+            "unit": "rounds",
+            "count": 5,
+            "ids": [
+              "SM-NEW-03-01",
+              "SM-NEW-03-02",
+              "SM-NEW-03-03",
+              "SM-NEW-03-04",
+              "SM-NEW-03-05"
+            ]
+          }
+        }
+      ],
+      "generation": {
+        "versions": {
+          "content": "sequence-memory-rc20-generated-content-v1",
+          "scoring": "sequence-memory-p03-r04-scoring-v1",
+          "report": "sequence-memory-rc20-generated-report-v1"
+        },
+        "groupLimit": 12,
+        "roundLengths": [
+          3,
+          3,
+          4,
+          5,
+          5
+        ],
+        "repeatedRound": 5,
+        "sample": {
+          "id": "SM-GENERATED-01",
+          "items": {
+            "unit": "rounds",
+            "count": 5,
+            "ids": [
+              "SM-GENERATED-01-01",
+              "SM-GENERATED-01-02",
+              "SM-GENERATED-01-03",
+              "SM-GENERATED-01-04",
+              "SM-GENERATED-01-05"
+            ]
+          }
+        }
+      },
+      "assets": [
+        "assets/internal-candidate/sequence-memory.webp"
+      ],
+      "rights": {
+        "content": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/rc12/memory-materials/answer-key.json"
+        },
+        "assets": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/rc07/catalog/artwork.json"
+        }
+      },
+      "storage": "session-only",
+      "recommendations": [
+        "study-recall-practice"
+      ],
+      "admission": "candidate-reviewed",
+      "publication": "pending"
+    },
+    {
+      "id": "study-recall-practice",
+      "name": "读完一小段，试着讲出来",
+      "summary": "读一段短说明，再用自己的话回想结论和条件。可以直接看对照，也可核对两题。",
+      "mode": "recall",
+      "scoring": "recall",
+      "topic": {
+        "id": "learning",
+        "title": "认知与学习"
+      },
+      "route": "/candidate/research/study-recall-practice/",
+      "placement": "catalog",
+      "versions": {
+        "content": "study-recall-rc05-content-v1",
+        "interaction": "study-recall-rc05-interaction-v1",
+        "scoring": "study-recall-rc05-check-v1",
+        "report": "study-recall-rc05-review-v2"
+      },
+      "items": {
+        "unit": "questions",
+        "count": 2,
+        "ids": [
+          "shadow-size",
+          "shadow-conditions"
+        ]
+      },
+      "assets": [
+        "assets/internal-candidate/study-recall-practice.webp"
+      ],
+      "rights": {
+        "content": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/RC05.md"
+        },
+        "assets": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/rc08/original-practices/artwork.json"
+        }
+      },
+      "storage": "session-only",
+      "recommendations": [],
+      "admission": "candidate-reviewed",
+      "publication": "pending"
+    },
+    {
+      "id": "observation-challenge",
+      "name": "印样里，哪一格变了？",
+      "summary": "把两张印样并排核对，每回合找出唯一变动的位置。",
+      "mode": "observation",
+      "scoring": "correctness",
+      "topic": {
+        "id": "learning",
+        "title": "认知与学习"
+      },
+      "route": "/candidate/research/observation-challenge/",
+      "placement": "catalog",
+      "versions": {
+        "content": "observation-challenge-rc20-r02-content-v1",
+        "scoring": "observation-challenge-rc20-r02-scoring-v1",
+        "report": "observation-challenge-rc20-r02-report-v1"
+      },
+      "items": {
+        "unit": "questions",
+        "count": 4,
+        "ids": [
+          "OBS-01",
+          "OBS-02",
+          "OBS-03",
+          "OBS-04"
+        ]
+      },
+      "assets": [
+        "assets/internal-candidate/observation-challenge.webp"
+      ],
+      "rights": {
+        "content": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/rc20/observation/content-review.md"
+        },
+        "assets": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/rc20/observation/asset.json"
+        }
+      },
+      "storage": "session-only",
+      "recommendations": [],
+      "admission": "candidate-reviewed",
+      "publication": "pending"
+    },
+    {
+      "id": "tide-letter-story",
+      "name": "退潮邮亭",
+      "summary": "一封写给下一位路人的信。你来决定把它带到哪里、怎样让人接住。",
+      "mode": "branching",
+      "scoring": "branch-routing",
+      "topic": {
+        "id": "people",
+        "title": "关系与协作"
+      },
+      "route": "/candidate/stories/tide-letter-story/",
+      "placement": "catalog",
+      "versions": {
+        "content": "tide-letter-rc18-content-v1",
+        "routing": "tide-letter-rc18-routing-v1",
+        "ending": "tide-letter-rc18-ending-v1"
+      },
+      "items": {
+        "unit": "scenes",
+        "count": 3,
+        "ids": [
+          "TL-S01",
+          "TL-S02",
+          "TL-S03"
+        ],
+        "endings": [
+          "TL-E01",
+          "TL-E02",
+          "TL-E03",
+          "TL-E04"
+        ]
+      },
+      "assets": [
+        "assets/internal-candidate/tide-letter-story.webp"
+      ],
+      "rights": {
+        "content": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/rc18/tide-letter-story/README.md"
+        },
+        "assets": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/evidence/rc18/tide-letter-story/asset.json"
+        }
+      },
+      "storage": "session-only",
+      "recommendations": [
+        "twilight-station-story"
+      ],
+      "admission": "candidate-reviewed",
+      "publication": "pending"
+    },
+    {
+      "id": "daily-reset-reflection",
+      "name": "小事卡住时，先做哪一步？",
+      "summary": "从两种做法中任选一个看看，也可以一起看。这里用的是虚构场景，可以随时离开。",
+      "mode": "unscored",
+      "scoring": "unscored",
+      "topic": null,
+      "route": "/candidate/research/daily-reset-reflection/",
+      "placement": "related",
+      "versions": {
+        "content": "daily-reset-rc05-content-v1",
+        "interaction": "daily-reset-rc05-interaction-v1",
+        "report": "daily-reset-rc05-reflection-v1"
+      },
+      "items": {
+        "unit": "choices",
+        "count": 2,
+        "ids": [
+          "pause-return",
+          "ask-with-consent"
+        ]
+      },
+      "assets": [],
+      "rights": {
+        "content": {
+          "status": "internal-review-recorded",
+          "evidence": "docs/RC05.md"
+        }
+      },
+      "storage": "session-only",
+      "recommendations": [],
+      "admission": "candidate-reviewed",
+      "publication": "pending"
+    }
+  ],
+  "comparison": {
+    "from": "v3",
+    "added": [
+      "observation-challenge",
+      "tide-letter-story"
+    ],
+    "removed": [],
+    "changed": [
+      {
+        "id": "sequence-memory",
+        "before": {
+          "versions": {
+            "content": "sequence-memory-p03-r04-content-v1",
+            "scoring": "sequence-memory-p03-r04-scoring-v1",
+            "report": "sequence-memory-p03-r04-report-v1"
+          },
+          "variants": [
+            {
+              "id": "SM-NEW-01",
+              "versions": {
+                "content": "sequence-memory-rc12-sm-new-01-content-v1",
+                "scoring": "sequence-memory-p03-r04-scoring-v1",
+                "report": "sequence-memory-rc12-new-material-report-v1"
+              },
+              "items": {
+                "unit": "rounds",
+                "count": 5,
+                "ids": [
+                  "SM-NEW-01-01",
+                  "SM-NEW-01-02",
+                  "SM-NEW-01-03",
+                  "SM-NEW-01-04",
+                  "SM-NEW-01-05"
+                ]
+              }
+            },
+            {
+              "id": "SM-NEW-02",
+              "versions": {
+                "content": "sequence-memory-rc12-sm-new-02-content-v1",
+                "scoring": "sequence-memory-p03-r04-scoring-v1",
+                "report": "sequence-memory-rc12-new-material-report-v1"
+              },
+              "items": {
+                "unit": "rounds",
+                "count": 5,
+                "ids": [
+                  "SM-NEW-02-01",
+                  "SM-NEW-02-02",
+                  "SM-NEW-02-03",
+                  "SM-NEW-02-04",
+                  "SM-NEW-02-05"
+                ]
+              }
+            },
+            {
+              "id": "SM-NEW-03",
+              "versions": {
+                "content": "sequence-memory-rc12-sm-new-03-content-v1",
+                "scoring": "sequence-memory-p03-r04-scoring-v1",
+                "report": "sequence-memory-rc12-new-material-report-v1"
+              },
+              "items": {
+                "unit": "rounds",
+                "count": 5,
+                "ids": [
+                  "SM-NEW-03-01",
+                  "SM-NEW-03-02",
+                  "SM-NEW-03-03",
+                  "SM-NEW-03-04",
+                  "SM-NEW-03-05"
+                ]
+              }
+            }
+          ]
+        },
+        "after": {
+          "versions": {
+            "content": "sequence-memory-p03-r04-content-v1",
+            "scoring": "sequence-memory-p03-r04-scoring-v1",
+            "report": "sequence-memory-p03-r04-report-v1"
+          },
+          "variants": [
+            {
+              "id": "SM-NEW-01",
+              "versions": {
+                "content": "sequence-memory-rc12-sm-new-01-content-v1",
+                "scoring": "sequence-memory-p03-r04-scoring-v1",
+                "report": "sequence-memory-rc12-new-material-report-v1"
+              },
+              "items": {
+                "unit": "rounds",
+                "count": 5,
+                "ids": [
+                  "SM-NEW-01-01",
+                  "SM-NEW-01-02",
+                  "SM-NEW-01-03",
+                  "SM-NEW-01-04",
+                  "SM-NEW-01-05"
+                ]
+              }
+            },
+            {
+              "id": "SM-NEW-02",
+              "versions": {
+                "content": "sequence-memory-rc12-sm-new-02-content-v1",
+                "scoring": "sequence-memory-p03-r04-scoring-v1",
+                "report": "sequence-memory-rc12-new-material-report-v1"
+              },
+              "items": {
+                "unit": "rounds",
+                "count": 5,
+                "ids": [
+                  "SM-NEW-02-01",
+                  "SM-NEW-02-02",
+                  "SM-NEW-02-03",
+                  "SM-NEW-02-04",
+                  "SM-NEW-02-05"
+                ]
+              }
+            },
+            {
+              "id": "SM-NEW-03",
+              "versions": {
+                "content": "sequence-memory-rc12-sm-new-03-content-v1",
+                "scoring": "sequence-memory-p03-r04-scoring-v1",
+                "report": "sequence-memory-rc12-new-material-report-v1"
+              },
+              "items": {
+                "unit": "rounds",
+                "count": 5,
+                "ids": [
+                  "SM-NEW-03-01",
+                  "SM-NEW-03-02",
+                  "SM-NEW-03-03",
+                  "SM-NEW-03-04",
+                  "SM-NEW-03-05"
+                ]
+              }
+            }
+          ],
+          "generation": {
+            "versions": {
+              "content": "sequence-memory-rc20-generated-content-v1",
+              "scoring": "sequence-memory-p03-r04-scoring-v1",
+              "report": "sequence-memory-rc20-generated-report-v1"
+            },
+            "groupLimit": 12,
+            "roundLengths": [
+              3,
+              3,
+              4,
+              5,
+              5
+            ],
+            "repeatedRound": 5,
+            "sample": {
+              "id": "SM-GENERATED-01",
+              "items": {
+                "unit": "rounds",
+                "count": 5,
+                "ids": [
+                  "SM-GENERATED-01-01",
+                  "SM-GENERATED-01-02",
+                  "SM-GENERATED-01-03",
+                  "SM-GENERATED-01-04",
+                  "SM-GENERATED-01-05"
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

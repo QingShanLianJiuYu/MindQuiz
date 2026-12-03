@@ -1,0 +1,398 @@
+{
+  "sourceCommit": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+  "sourceTree": "980dc06aee97c70d2565e3fba00ca204f09c97db",
+  "remoteBranchReadback": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f\trefs/heads/codex/mindquiz-development",
+  "node": "v22.23.5",
+  "npm": "11.19.1",
+  "lockSha256": "90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258",
+  "commands": {
+    "checkout": {
+      "command": "git --no-replace-objects checkout --quiet --detach fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+      "exit": 0
+    },
+    "clean-after": {
+      "command": "git status --porcelain=v1 --untracked-files=normal",
+      "exit": 0
+    },
+    "clean-before": {
+      "command": "git status --porcelain=v1 --untracked-files=normal",
+      "exit": 0
+    },
+    "extension-build": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-extension /workspace/work/mq-v31/independent-exact/artifacts/extension",
+      "exit": 0
+    },
+    "extension-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-extension /workspace/work/mq-v31/independent-exact/artifacts/extension",
+      "exit": 0
+    },
+    "five-build": {
+      "command": "node scripts/build-candidate.mjs /workspace/work/mq-v31/independent-exact/artifacts/five",
+      "exit": 0
+    },
+    "five-verify": {
+      "command": "node scripts/build-candidate.mjs --verify /workspace/work/mq-v31/independent-exact/artifacts/five",
+      "exit": 0
+    },
+    "install": {
+      "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "exit": 0
+    },
+    "launch-check": {
+      "command": "node start.mjs --check",
+      "exit": 0
+    },
+    "launch-http": {
+      "command": "node /workspace/work/mq-v31/independent-exact/smoke-zip.mjs /workspace/work/mq-v31/independent-exact/unpacked",
+      "exit": 0
+    },
+    "lock": {
+      "command": "sha256sum scripts/candidate-build/package-lock.json",
+      "exit": 0
+    },
+    "node": {
+      "command": "node --version",
+      "exit": 0
+    },
+    "npm": {
+      "command": "npm --version",
+      "exit": 0
+    },
+    "remote-clone": {
+      "command": "git clone --quiet --no-checkout --single-branch --branch codex/mindquiz-development https://github.com/QingShanLianJiuYu/MindQuiz.git source",
+      "exit": 0
+    },
+    "remote-ref": {
+      "command": "git ls-remote --exit-code https://github.com/QingShanLianJiuYu/MindQuiz.git refs/heads/codex/mindquiz-development",
+      "exit": 0
+    },
+    "seven-build": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-seven /workspace/work/mq-v31/independent-exact/artifacts/seven",
+      "exit": 0
+    },
+    "seven-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-seven /workspace/work/mq-v31/independent-exact/artifacts/seven",
+      "exit": 0
+    },
+    "source-commit": {
+      "command": "git --no-replace-objects rev-parse HEAD HEAD\\^\\{tree\\}",
+      "exit": 0
+    },
+    "unzip": {
+      "command": "unzip -q mindquiz-v31-fb396c2d4b7b.zip -d /workspace/work/mq-v31/independent-exact/unpacked",
+      "exit": 0
+    },
+    "v3-build": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-v3 /workspace/work/mq-v31/independent-exact/artifacts/v3",
+      "exit": 0
+    },
+    "v3-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-v3 /workspace/work/mq-v31/independent-exact/artifacts/v3",
+      "exit": 0
+    },
+    "v31-build": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-v31 /workspace/work/mq-v31/independent-exact/artifacts/v31",
+      "exit": 0
+    },
+    "v31-package": {
+      "command": "node scripts/package-candidate.mjs v31 fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f /workspace/work/mq-v31/independent-exact/private-delivery",
+      "exit": 0
+    },
+    "v31-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-v31 /workspace/work/mq-v31/independent-exact/artifacts/v31",
+      "exit": 0
+    },
+    "zip-checksum": {
+      "command": "sha256sum --check mindquiz-v31-fb396c2d4b7b.zip.sha256",
+      "exit": 0
+    },
+    "zip-test": {
+      "command": "unzip -t mindquiz-v31-fb396c2d4b7b.zip",
+      "exit": 0
+    }
+  },
+  "artifacts": {
+    "five": {
+      "fileCount": 46,
+      "bytes": 1581180,
+      "manifestSha256": "571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf",
+      "contentIds": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "firstAuthorityByteIdentical": true,
+      "rc17Baseline": {
+        "byteIdentical": false,
+        "changed": [
+          "artifact-manifest.json",
+          "js/productView.js",
+          "js/quizModal.js"
+        ],
+        "added": [],
+        "removed": [],
+        "sameContentIdsAndRoutes": true
+      }
+    },
+    "seven": {
+      "fileCount": 60,
+      "bytes": 1862235,
+      "manifestSha256": "590eeb9a49ed6bdc104db6d1ea8a4bd652a22ef835548e564b59ba71494323c2",
+      "contentIds": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "logic-challenge",
+        "sequence-memory"
+      ],
+      "firstAuthorityByteIdentical": true,
+      "rc17Baseline": {
+        "byteIdentical": false,
+        "changed": [
+          "internal-manifest.json",
+          "js/productView.js",
+          "js/quizModal.js"
+        ],
+        "added": [],
+        "removed": [],
+        "sameContentIdsAndRoutes": true
+      }
+    },
+    "extension": {
+      "fileCount": 72,
+      "bytes": 2029695,
+      "manifestSha256": "15014f867df384532258603514bd07156032fec28353dacece53469736f5048d",
+      "contentIds": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice"
+      ],
+      "firstAuthorityByteIdentical": true,
+      "rc17Baseline": {
+        "byteIdentical": false,
+        "changed": [
+          "internal-manifest.json",
+          "js/productView.js",
+          "js/quizModal.js"
+        ],
+        "added": [],
+        "removed": [],
+        "sameContentIdsAndRoutes": true
+      }
+    },
+    "v3": {
+      "fileCount": 79,
+      "bytes": 2169534,
+      "manifestSha256": "0bd257d3a9453d1598f3cd0f8b07740cc1dd4e2f4ec0a82c2d30ae13ca00675f",
+      "contentIds": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice"
+      ],
+      "firstAuthorityByteIdentical": true,
+      "rc17Baseline": {
+        "byteIdentical": false,
+        "changed": [
+          "internal-manifest.json",
+          "js/productView.js",
+          "js/quizModal.js"
+        ],
+        "added": [],
+        "removed": [],
+        "sameContentIdsAndRoutes": true
+      }
+    },
+    "v31": {
+      "fileCount": 91,
+      "bytes": 2437789,
+      "manifestSha256": "649bbd25b64cf65968a901704e6f85c3524cfd25391883b2997d7d35dd009035",
+      "contentIds": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice",
+        "observation-challenge",
+        "tide-letter-story"
+      ],
+      "firstAuthorityByteIdentical": true
+    }
+  },
+  "zip": {
+    "entries": 96,
+    "payloadsByteIdentical": true,
+    "wholeArchivesByteIdentical": false,
+    "equalAfterNormalizingDosTimestampFields": true,
+    "changedTimestamps": 96,
+    "first": {
+      "size": 2170610,
+      "sha256": "4ab4281d2dcf5d6f93f49321448aa2573369c145c0f28219c04c8093370c8596"
+    },
+    "second": {
+      "size": 2170610,
+      "sha256": "1caa5e4dc5001cde263ab31c5e5ee09c0999bf1045eb8eff369542bf74512381"
+    },
+    "windowsLauncherIncluded": true,
+    "windowsDeviceVerification": "not run in this Linux environment"
+  },
+  "verifiedUnzippedLaunch": {
+    "profile": "v31",
+    "tests": 12,
+    "verifiedFiles": 91
+  },
+  "unpakedHttp": {
+    "launchExit": 0,
+    "host": "127.0.0.1",
+    "fileCount": 91,
+    "catalogCount": 12,
+    "probes": [
+      {
+        "path": "/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/candidate/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/candidate/tests/spirit-animal/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/candidate/tests/communication-style/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/candidate/tests/happiness-source/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/candidate/tests/ei-person/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/candidate/tests/meeting-role/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/candidate/research/logic-challenge/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/candidate/research/sequence-memory/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/candidate/research/study-recall-practice/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/candidate/research/daily-reset-reflection/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/candidate/tests/relationship-plans/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/candidate/tests/twilight-station-story/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/candidate/research/logic-challenge-set-2/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/candidate/research/observation-challenge/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/candidate/stories/tide-letter-story/",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/user/me",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "path": "/admin.html",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "path": "/recharge.html",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "path": "/js/data.js",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "path": "/internal-manifest.json",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "path": "/candidate/research/big-five/",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "path": "/candidate/research/career-interests/",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "path": "/candidate/research/pair-planning/",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "path": "/candidate/research/observation-challenge/",
+        "method": "POST",
+        "status": 405
+      }
+    ]
+  }
+}

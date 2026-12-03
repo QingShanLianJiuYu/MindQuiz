@@ -1,0 +1,40 @@
+{
+  "workflow_run": 47019061882,
+  "workflow_job": 143955871544,
+  "receipt": {
+    "version": 1,
+    "source": {
+      "commit": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+      "tree": "980dc06aee97c70d2565e3fba00ca204f09c97db",
+      "checkoutDirty": false
+    },
+    "build": {
+      "node": "v22.23.5",
+      "npm": "10.9.9",
+      "publicOrigin": null,
+      "lockPath": "scripts/candidate-build/package-lock.json",
+      "lockSha256": "90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258",
+      "packages": [
+        {
+          "path": "node_modules/acorn",
+          "version": "8.15.0",
+          "integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg=="
+        }
+      ]
+    },
+    "artifact": {
+      "comparedFiles": 46,
+      "manifestSha256": "571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf"
+    }
+  },
+  "selected_step_output": [
+    "2026-12-03T02:25:16.6529262Z {\"name\":\"short story report Back and Forward\",\"engine\":\"chromium\",\"viewport\":{\"width\":320,\"height\":600},\"rectangle\":{\"x\":18,\"y\":394.171875,\"width\":284,\"height\":205.40625},\"result\":\"pass\"}",
+    "2026-12-03T02:25:22.7799260Z {\"name\":\"short story report Back and Forward\",\"engine\":\"webkit\",\"viewport\":{\"width\":320,\"height\":600},\"rectangle\":{\"x\":18,\"y\":199,\"width\":284,\"height\":202},\"result\":\"pass\"}",
+    "2026-12-03T02:26:10.3012627Z # Subtest: downloads and opens a verified self-contained candidate ZIP on loopback",
+    "2026-12-03T02:26:10.3013439Z ok 1 - downloads and opens a verified self-contained candidate ZIP on loopback",
+    "2026-12-03T02:27:35.1617180Z {\"engine\":\"chromium\",\"visibleStarts\":7,\"positions\":{\"spirit-animal\":424,\"communication-style\":424,\"happiness-source\":455,\"ei-person\":455,\"meeting-role\":455,\"relationship-plans\":483,\"twilight-station-story\":483},\"liveResizeKeyboard\":true,\"result\":\"pass\"}",
+    "2026-12-03T02:27:36.9437687Z {\"engine\":\"webkit\",\"visibleStarts\":7,\"positions\":{\"spirit-animal\":420,\"communication-style\":420,\"happiness-source\":451,\"ei-person\":451,\"meeting-role\":451,\"relationship-plans\":478,\"twilight-station-story\":478},\"liveResizeKeyboard\":true,\"result\":\"pass\"}",
+    "2026-12-03T02:27:39.3104364Z # Subtest: downloads and opens a verified self-contained candidate ZIP on loopback",
+    "2026-12-03T02:27:39.3111303Z ok 1 - downloads and opens a verified self-contained candidate ZIP on loopback"
+  ]
+}

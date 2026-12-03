@@ -672,3 +672,17 @@ Linux WebKit 26 独立通过真实本机登录、窄屏触控退出及后续权�
 末次源两引擎各走目录五条、记忆两条、逻辑三条、故事两条。Chromium 用 axe 在 320 和 1280 像素各抽查目录、故事介绍与答题，共六次无自动规则违规，对比度留有人工检查节点。前一源的 375 像素模拟慢网冷测中，九项到十项的目录资源正文由 856,589 增至 975,130 字节，三次样本中卡片可操作时间范围相近。两个结果都属于本机受控抽样。 [可访问性抽样](evidence/v30/final/accessibility.json) · [模拟冷加载](evidence/v30/final/directory-cold-load.json)
 
 末次 `3c4ff0f` 的 GitHub Actions `46906412580` 六项通过，`gh run watch` 退出 0。托管源码、Git 树、依赖锁和五项摘要与本机交付收据一致，托管双引擎通过真实故事返回与前进和 V3 压缩包解包启动。末次本机 25 个进程均退出 0。生产候选、真机、真实 Safari、读屏和真人验收按原签收条件。 [命令和退出](evidence/v30/final/processes.json) · [托管摘要](evidence/v30/final/hosted.json) · [托管来源与抽样](evidence/v30/final/hosted-source.json) · [外部验收](RC10-EXTERNAL-ACCEPTANCE.md)
+
+## V3.1 · RC17–RC22 精确验证
+
+`c60f849` 重建原 V3，十项 320×600 Chromium 触控完整通过，记录实际 PNG、摘要写入和清除。另有 Chromium 与 Linux WebKit 的主题返回和关联入口，以及封面与模块 503 恢复。同点连触反例在五、七、九及十项均失败。共享守卫复用量表的可信触点与题次核对，初期复验保留触控很快且缺答反馈夹具混用的记录，后续用键盘独立检查缺答而保留相同物理连触断言。末次五项、V3 和 V3.1 用两引擎通过新断言。 [实跑基线](evidence/v31/baseline/README.md) · [反例](evidence/v31/weighted-touch/)
+
+相同十项、375×812、150 ms 延迟、每秒 200,000 字节和四倍 CPU 降速，各三轮。原布局十张图片、774,836 字节，改进后三张、246,514 字节。首屏三图完成中位时间约 4.80 秒及 3.62 秒，目录可操作时间分别约 2.23 秒及 2.21 秒且样本范围重叠。首屏图完整解码后截图逐像素一致。图片容器尺寸稳定，既有启动壳布局偏移在两方案均测得约 0.378。故事及学习卡的 503 均保有占位与可用入口，刷新可恢复原图。 [弱网数据](evidence/v31/directory-images/repeats.jsonl) · [图片和回退](evidence/v31/directory-images/README.md)
+
+末次 `fb396c2` 的精确干净检出完成内容与计分 251 项、制品与登记合同 43 项。目录图片、原创故事、印样观察、生成记忆和短屏介绍各在 Chromium 与 Linux WebKit 实跑。原五项 Chromium 保持完整 32 条，七项、九项及 V3 继续两引擎验证。故事覆盖四个结局、同点连触和相同公共 PNG。观察含全部 256 个计分组合和双引擎实际答卷，原两套逻辑题保留。生成记忆涵盖四个独立预定种子及 4,096 个完整会话的结构约束抽样，两引擎答题、重做和清除已验。 [故事验收](evidence/rc18/tide-letter-story/receipt.json) · [观察盲解](evidence/rc20/observation/blind-verdict.json) · [记忆](evidence/rc20/memory/assessment.md) · [短屏](evidence/v31/short-intro/comparison.json)
+
+320×600 的 Chromium 六个抽查状态从实际制品读取。初次在介绍进入动画中报告观察文字对比度，等同一界面动画完成后再次检查，六个取样无自动违规。目录及故事选择仍有对比度人工核对点。真实读屏和设备按 MQD-017 执行。 [动画中取样](evidence/v31/final/accessibility-before-animation.json) · [稳定后取样](evidence/v31/final/accessibility-settled.json)
+
+同源两份 V3.1 的 91 个静态文件及 96 个解包成员逐字节一致。ZIP 真实下载后在含中文和空格的路径解包，原启动器自检、运行及 HTTP 范围通过。真实回环内容和两个浏览器的实包移动触控均保留证据。Windows 批处理已实际从包中核对内容、编码和 CLI 路径，实际 Windows 设备及负责人的直接下载渠道尚待验收。 [打包收据](evidence/v31/final/delivery/producer.json) · [独立复建](evidence/v31/final/delivery/receipt.json) · [浏览器下载](evidence/v31/final/delivery/browser.jsonl) · [正式签收](RC21-RELEASE-DECISIONS.md)
+
+末次功能源的本机 44 个进程均退出 0。精确同源托管运行 `47019061882` 的六个作业通过，监控命令退出 0。托管登记、ZIP 解包与五项制品清单的来源摘要已同本机交付收据核对。旧站、守卫账号、隔离 API、研究和部署合同由同次质量门覆盖。 [实际命令与进程状态](evidence/v31/final/processes.json) · [托管结果](evidence/v31/final/hosted.json) · [托管摘要与输出](evidence/v31/final/hosted-source.json)

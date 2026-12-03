@@ -13,4 +13,4 @@
 
 390×844 和 1280×800，两引擎的代表性故事截图逐像素相同。所有七项摘要、细节、封面大小和说明均与基线相同。真实模拟续答和重新开始按钮各至少 44px，均在 320×600 首屏。明确开启草稿后刷新能够继续第 2 题，无需新增保存状态。未选择该描述器时 V3 制品与审计基线逐字节一致。
 
-实测对比见 comparison.json、chromium.jsonl、webkit.jsonl、draft-*.jsonl 与对应 exit。截图保存在 screens/。短屏完整出现在 chromium-320-action-first-twilight-station-story.png 及 webkit 对照。代码仅一份 short-intro-extension.patch，注册时只加到 V31 配置。未以桌面引擎模拟代替真机 Safari、完整辅助技术或真人使用结果。
+V3.1 末次制品加了专门回归。真机 Safari、完整辅助技术或真人使用结果仍待验收。 [三方案原始汇总](comparison.json) · [原截图](chromium-320-baseline-twilight-station-story.png) · [短屏新布局](chromium-320-action-first-twilight-station-story.png) · [Chromium 续答](draft-chromium.jsonl) · [WebKit 续答](draft-webkit.jsonl)

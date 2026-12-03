@@ -1,6 +1,14 @@
 # MindQuiz 研发恢复
 
-## V3.0 恢复入口
+## V3.1 恢复入口
+
+统一研发线仍为 `codex/mindquiz-development`。开工 `c60f849`，末次功能源 `fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f`，同源托管运行 `47019061882`。使用 `--internal-v31` 恢复 12 项目录，使用 `--internal-v3` 恢复十项，历史精确文件从各自已验证的 Git 提交重建。五项技术候选继续独立。 [启动和回退](RC04.md) · [本机 ZIP](RC15.md) · [验收条件](RC10-EXTERNAL-ACCEPTANCE.md)
+
+当前云环境只有 SSH 门户，负责人直下载未验证，ZIP 留在本机权限受控目录。实体 Windows 双击、真实设备 Safari 及读屏继续单列验收。MQD-018 真人观察和 MQD-019 控制台映射各按原条件。行业或测评解释、素材权利、支付及数据策略正式决定按 P0 清单签收。 [正式签收清单](RC21-RELEASE-DECISIONS.md) · [任务状态](TASK_QUEUE.json)
+
+精确回归 44 个本机进程和六个托管作业均已通过。MQD-099 至 MQD-108 全部验证。恢复后先核实 MQD-017 的现场条件，设备与用户研究分开执行。Windows 负责人从已验证的 ZIP 解压与启动说明恢复。 [实际命令](evidence/v31/final/processes.json) · [托管结果](evidence/v31/final/hosted.json) · [本机交付](RC15.md#v31-与-windows-启动)
+
+## V3.0 恢复记录
 
 统一研发线为 `codex/mindquiz-development`，开工提交 `0f4f258`，末次功能受测提交 `3c4ff0f76b47a219784c4a9740080a2425819e53`。按队列 MQD-090 至 MQD-098、QA 及评审恢复。V3 体验包用获准的本机交付方式，五项、七项及九项回退各有独立命令。真实设备、参与者观察、控制台映射、正式发行及五项 P0 风险按各自条件验收。 [打包和启动](RC15.md) · [四种候选与回退](RC04.md) · [任务队列](TASK_QUEUE.json) · [精确托管运行](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/46906412580) · [外部验收](RC10-EXTERNAL-ACCEPTANCE.md)
 

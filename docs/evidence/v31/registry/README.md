@@ -30,4 +30,4 @@ MQ_REGISTRY_V31_ARTIFACT="$candidate_v31" node --test tests/ci/content-registry.
 - 18 项用例全部通过。16 种既有异常另加互动故事循环、观察实际变更和正确选项不一致、记忆生成器错用评分版本。入口、计分形状、保留期限或素材证据变更会反馈具体错误。
 - 候选实跑两个新增入口返回 200。登记程序、证据文件、管理、API、四项独立研究入口共九个请求均返回 404。
 
-观察图的本地组合用了临时摘要文件，仅证明素材绑定。最终仓库证据和精确提交核对由宿主集成时确认。运行结果见 `units-v31.tap`、`inspect-v31.json`、`v31-build.json`、`http-boundaries.jsonl`。
+早期组合用临时摘要验证观察图绑定。正式受测提交 `fb396c2` 已用实际来源记录完成同一检查。 [登记用例](units-v31.tap) · [末次只读输出](final-inspection.json) · [范围 HTTP 检查](http-boundaries.jsonl) · [观察图来源](../../rc20/observation/asset.json)

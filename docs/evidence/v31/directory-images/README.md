@@ -23,12 +23,11 @@
 
 Chromium 和 Linux WebKit 都通过 1440×900 页面和 320×600 两种 503 测试。进入故事和复述练习仍可操作，失败时保留等尺寸占位，刷新离开故障条件后加载原图。缺少 IntersectionObserver 时两端都能加载全部原图。版本和故障条件由相邻 JSONL 记录。第一次探针把故障 URL 也假设为有图，第二次把没有内容的故障占位误用为可见断言。测试修正后，两浏览器正常通过。第一次桌面截图比对没有等待异步解码，保留早拍截图作为探针证据。
 
-本机截图、原始 JSONL、标准错误及退出码在本目录。发布集成可从相邻 rc17-directory-images.patch 应用适配器与浏览器试验。适配器在新 profile 中位于目录及新内容扩展之后。以下命令从 RC17 工作目录运行，之前加载 Node 22 及锁定 Playwright 环境。source 目录为独立源码，artifacts 中包含构建且可验证的对应制品。
+原始三轮指标及截图摘要保留在本目录。首轮故障探针的标准错误也保留。末次制品的两引擎故障回归见精确记录。适配器在目录和新内容扩展之后。用 Node 22 和锁定浏览器环境从仓库运行下列回归，制品目录使用 `--internal-v31` 生成。 [三轮数据](repeats.jsonl) · [截图摘要](pixels.json) · [末次 Chromium](../final/directory-images-browser-chromium.jsonl) · [末次 Linux WebKit](../final/directory-images-browser-webkit.jsonl)
 
 ```bash
-node measure.mjs v3 v31
-MQ_IMAGE_SCREENS="$PWD/evidence/screens" node source/tests/ci/directory-images-browser.mjs "$PWD/artifacts/v31"
-node pixels.mjs
+node tests/ci/directory-images-browser.mjs "$candidate_v31"
+MQ_INTERNAL_WEBKIT=1 node tests/ci/directory-images-browser.mjs "$candidate_v31"
 ```
 
-只用于方案比较的原生懒加载变体由 scratch 源码中的 directory-images-native-probe.mjs 和 native-probe profile 实现。它没有进入集成补丁。
+原生懒加载试作只用于同内容对照。当前 V3.1 使用首屏和近视口策略。

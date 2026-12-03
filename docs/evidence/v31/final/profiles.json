@@ -1,0 +1,98 @@
+{
+  "commit": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+  "profiles": [
+    {
+      "name": "five",
+      "id": null,
+      "catalog_ids": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "routes": 7,
+      "files_including_manifest": 46,
+      "js_closure": 17,
+      "manifest_sha256": "571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf"
+    },
+    {
+      "name": "seven",
+      "id": "mindquiz-internal-seven-v1",
+      "catalog_ids": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "logic-challenge",
+        "sequence-memory"
+      ],
+      "routes": 9,
+      "files_including_manifest": 60,
+      "js_closure": 25,
+      "manifest_sha256": "590eeb9a49ed6bdc104db6d1ea8a4bd652a22ef835548e564b59ba71494323c2"
+    },
+    {
+      "name": "extension",
+      "id": "mindquiz-internal-extension-v1",
+      "catalog_ids": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice"
+      ],
+      "routes": 12,
+      "files_including_manifest": 72,
+      "js_closure": 30,
+      "manifest_sha256": "15014f867df384532258603514bd07156032fec28353dacece53469736f5048d"
+    },
+    {
+      "name": "v3",
+      "id": "mindquiz-internal-v3-v1",
+      "catalog_ids": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice"
+      ],
+      "routes": 14,
+      "files_including_manifest": 79,
+      "js_closure": 34,
+      "manifest_sha256": "0bd257d3a9453d1598f3cd0f8b07740cc1dd4e2f4ec0a82c2d30ae13ca00675f"
+    },
+    {
+      "name": "v31",
+      "id": "mindquiz-internal-v31-v1",
+      "catalog_ids": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice",
+        "observation-challenge",
+        "tide-letter-story"
+      ],
+      "routes": 16,
+      "files_including_manifest": 91,
+      "js_closure": 40,
+      "manifest_sha256": "649bbd25b64cf65968a901704e6f85c3524cfd25391883b2997d7d35dd009035"
+    }
+  ]
+}

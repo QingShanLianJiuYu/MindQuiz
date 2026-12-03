@@ -3136,20 +3136,18 @@
         "重复冷加载并口径对齐"
       ],
       "files": [
-        "scripts/build-internal-candidate.mjs",
-        "tests/ci/product-candidate-touch-browser.mjs"
+        "scripts/build-internal-candidate.mjs"
       ],
       "tested_code": "c60f849a982e06f91a2735e6f08f7fa65fd116b3",
       "evidence": [
+        "docs/evidence/v31/baseline/README.md",
         "docs/evidence/v31/baseline/trips.jsonl",
-        "docs/evidence/v31/baseline/resources.jsonl",
-        "docs/evidence/v31/weighted-touch/touch-trace-chromium.jsonl",
-        "docs/evidence/v31/weighted-touch/touch-trace-webkit.jsonl"
+        "docs/evidence/v31/baseline/resources.jsonl"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "对照目录图像加载，并把四种范围共同的短屏连触修复纳入 MQD-108。"
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
     },
     {
       "id": "MQD-100",
@@ -3160,20 +3158,26 @@
       "depends_on": [
         "MQD-099"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "同制品同条件多轮对照和可见插画验证",
         "故障回退、滚动与布局稳定保留"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [
-        "docs/evidence/v31/directory-images/summary.json"
+      "files": [
+        "scripts/internal-candidate/directory-images-extension.mjs",
+        "tests/ci/directory-images-browser.mjs"
       ],
-      "attempts": 1,
+      "tested_code": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+      "evidence": [
+        "docs/evidence/v31/directory-images/summary.json",
+        "docs/evidence/v31/directory-images/pixels.json",
+        "docs/evidence/v31/final/directory-images-browser-chromium.jsonl",
+        "docs/evidence/v31/final/directory-images-browser-webkit.jsonl"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "合并制品的定向检查已完成，继续冻结提交及准确交付回归。"
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
     },
     {
       "id": "MQD-101",
@@ -3184,20 +3188,28 @@
       "depends_on": [
         "MQD-099"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "比较固定、受限分支、自由引擎",
         "完整可达路径、退回、重启和重复点击实测"
       ],
-      "files": [],
-      "tested_code": null,
+      "files": [
+        "js/productTideStoryContent.js",
+        "js/productTideStoryState.js",
+        "js/productTideStory.js",
+        "scripts/internal-candidate/branching-story-extension.mjs",
+        "tests/ci/product-tide-story.test.mjs"
+      ],
+      "tested_code": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
       "evidence": [
-        "docs/evidence/rc18/tide-letter-story/route-key.json"
+        "docs/evidence/rc18/tide-letter-story/README.md",
+        "docs/evidence/rc18/tide-letter-story/route-key.json",
+        "docs/evidence/rc18/tide-letter-story/independent-review.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "合并制品的定向检查已完成，继续冻结提交及准确交付回归。"
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
     },
     {
       "id": "MQD-102",
@@ -3208,20 +3220,26 @@
       "depends_on": [
         "MQD-101"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "可识别而不同于旧故事、素材留出处",
         "真实双引擎、结局与隐私"
       ],
-      "files": [],
-      "tested_code": null,
+      "files": [
+        "assets/internal-candidate/tide-letter-story.webp",
+        "css/product-tide-story.css",
+        "tests/ci/product-tide-story-browser.mjs"
+      ],
+      "tested_code": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
       "evidence": [
-        "docs/evidence/rc18/tide-letter-story/receipt.json"
+        "docs/evidence/rc18/tide-letter-story/asset.json",
+        "docs/evidence/v31/final/product-tide-story-browser-chromium.jsonl",
+        "docs/evidence/v31/final/product-tide-story-browser-webkit.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "合并制品的定向检查已完成，继续冻结提交及准确交付回归。"
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
     },
     {
       "id": "MQD-103",
@@ -3232,20 +3250,26 @@
       "depends_on": [
         "MQD-099"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "从实际候选核对元数据、版本和权利",
         "重复、错误范围、失效资源及推荐反例"
       ],
-      "files": [],
-      "tested_code": null,
+      "files": [
+        "scripts/content-registry/registrations.mjs",
+        "scripts/content-registry/validate.mjs",
+        "tests/ci/content-registry.test.mjs",
+        "scripts/build-internal-candidate.mjs"
+      ],
+      "tested_code": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
       "evidence": [
-        "docs/evidence/v31/registry/units-v31.tap"
+        "docs/evidence/v31/registry/units-v31.tap",
+        "docs/evidence/v31/registry/final-inspection.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "合并制品的定向检查已完成，继续冻结提交及准确交付回归。"
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
     },
     {
       "id": "MQD-104",
@@ -3256,20 +3280,24 @@
       "depends_on": [
         "MQD-103"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "比较文档、只读工具和 CMS",
         "只读检查实际站点、候选差异及缺项"
       ],
-      "files": [],
-      "tested_code": null,
+      "files": [
+        "scripts/inspect-content-registry.mjs"
+      ],
+      "tested_code": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
       "evidence": [
-        "docs/evidence/v31/registry/README.md"
+        "docs/evidence/v31/registry/README.md",
+        "docs/evidence/v31/registry/http-boundaries.jsonl",
+        "docs/evidence/v31/registry/final-inspection.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "合并制品的定向检查已完成，继续冻结提交及准确交付回归。"
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
     },
     {
       "id": "MQD-105",
@@ -3280,20 +3308,28 @@
       "depends_on": [
         "MQD-099"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "对比已有固定材料与受约束生成",
         "原组和计分保护、固定种子与会话清理"
       ],
-      "files": [],
-      "tested_code": null,
+      "files": [
+        "js/productMemoryContinuation.js",
+        "scripts/internal-candidate/continued-memory-extension.mjs",
+        "tests/ci/product-memory-continuation.test.mjs",
+        "tests/ci/product-memory-continuation-browser.mjs"
+      ],
+      "tested_code": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
       "evidence": [
-        "docs/evidence/rc20/memory/assessment.md"
+        "docs/evidence/rc20/memory/assessment.md",
+        "docs/evidence/rc20/memory/independent-seeds.json",
+        "docs/evidence/v31/final/product-memory-continuation-browser-chromium.jsonl",
+        "docs/evidence/v31/final/product-memory-continuation-browser-webkit.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "合并制品的定向检查已完成，继续冻结提交及准确交付回归。"
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
     },
     {
       "id": "MQD-106",
@@ -3304,20 +3340,31 @@
       "depends_on": [
         "MQD-099"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "证据证明与现有逻辑、记忆和故事用途不同",
         "原画、固定答案、键盘、真浏览器和隐私"
       ],
-      "files": [],
-      "tested_code": null,
+      "files": [
+        "js/productObservationContent.js",
+        "js/productObservationView.js",
+        "css/product-observation.css",
+        "assets/internal-candidate/observation-challenge.webp",
+        "scripts/internal-candidate/observation-challenge-extension.mjs",
+        "tests/ci/product-observation.test.mjs",
+        "tests/ci/product-observation-browser.mjs"
+      ],
+      "tested_code": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
       "evidence": [
-        "docs/evidence/rc20/observation/combined-boundary.jsonl"
+        "docs/evidence/rc20/observation/asset.json",
+        "docs/evidence/rc20/observation/blind-verdict.json",
+        "docs/evidence/v31/final/product-observation-browser-chromium.jsonl",
+        "docs/evidence/v31/final/product-observation-browser-webkit.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "合并制品的定向检查已完成，继续冻结提交及准确交付回归。"
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
     },
     {
       "id": "MQD-107",
@@ -3332,20 +3379,27 @@
         "MQD-105",
         "MQD-106"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "准确源码的 ZIP 及独立校验、真实浏览器解包启动",
         "Windows 入口及未测条件、五项 P0 签收清单"
       ],
-      "files": [],
-      "tested_code": null,
-      "evidence": [
+      "files": [
+        "scripts/package-candidate.mjs",
+        "scripts/candidate-delivery/Open-MindQuiz.cmd",
+        "tests/ci/candidate-delivery.test.mjs",
         "docs/RC21-RELEASE-DECISIONS.md"
+      ],
+      "tested_code": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+      "evidence": [
+        "docs/evidence/v31/final/delivery/producer.json",
+        "docs/evidence/v31/final/delivery/receipt.json",
+        "docs/evidence/v31/final/delivery/browser.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "从干净远端源码生成末次 ZIP，实际下载、解包并验证范围。"
+      "next": "相关真机、真人、发布权利和业务审批继续保持各自条件。"
     },
     {
       "id": "MQD-108",
@@ -3356,20 +3410,35 @@
       "depends_on": [
         "MQD-099"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "acceptance": [
         "继续独立体验和有效缺陷修订",
         "实际精确本机与托管质量门"
       ],
-      "files": [],
-      "tested_code": "c60f849a982e06f91a2735e6f08f7fa65fd116b3",
-      "evidence": [
-        "docs/evidence/v31/weighted-touch/new-regression-on-baseline.stderr"
+      "files": [
+        "js/quizModal.js",
+        "js/productView.js",
+        "js/productScaleView.js",
+        "scripts/internal-candidate/short-intro-extension.mjs",
+        "tests/ci/product-candidate-touch-browser.mjs",
+        "tests/ci/product-short-intro-browser.mjs",
+        ".github/workflows/quality.yml"
       ],
-      "attempts": 1,
+      "tested_code": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+      "evidence": [
+        "docs/evidence/v31/weighted-touch/new-regression-on-baseline.stderr",
+        "docs/evidence/v31/final/weighted-touch-chromium.jsonl",
+        "docs/evidence/v31/final/weighted-touch-webkit.jsonl",
+        "docs/evidence/v31/short-intro/comparison.json",
+        "docs/evidence/v31/final/accessibility-settled.json",
+        "docs/evidence/v31/final/processes.json",
+        "docs/evidence/v31/final/hosted.json",
+        "docs/evidence/v31/final/hosted-source.json"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "完成短屏同点触控修订与后续整合候选的精确质量门。"
+      "next": "按 MQD-017 执行真实手机、Safari 和完整读屏。Windows 实机、私有交付以及获准参与者分别验收。"
     }
   ]
 }

@@ -1,0 +1,312 @@
+{
+  "source_commit": "fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f",
+  "exact_checkout_directory": "/workspace/work/mq-v31/exact/source",
+  "processes": {
+    "axe-320": {
+      "command": "node /workspace/work/mq-v31/exact/accessibility.mjs",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:25:29Z",
+      "finished_utc": "2026-12-03T02:25:32Z"
+    },
+    "axe-320-settled": {
+      "command": "node /workspace/work/mq-v31/exact/accessibility-settled.mjs",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:26:44Z",
+      "finished_utc": "2026-12-03T02:26:47Z"
+    },
+    "boundary": {
+      "command": "env MQ_REGISTRY_V31_ARTIFACT=/workspace/work/mq-v31/exact/artifacts/v31 node --test tests/ci/candidate-build.test.mjs tests/ci/candidate-artifact-http.test.mjs tests/ci/internal-candidate.test.mjs tests/ci/public-files.test.mjs tests/ci/content-registry.test.mjs",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:16Z",
+      "finished_utc": "2026-12-03T02:23:32Z",
+      "node_test_cases": 43,
+      "node_test_passes": 43
+    },
+    "content": {
+      "command": "node --experimental-default-type=module --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs tests/ci/product-storage.test.mjs tests/ci/content-contracts.test.mjs tests/ci/legacy-match-display.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs tests/ci/product-scale.test.mjs tests/ci/product-correctness.test.mjs tests/ci/product-logic-second-set.test.mjs tests/ci/product-twilight-story.test.mjs tests/ci/product-memory.test.mjs tests/ci/product-interest.test.mjs tests/ci/product-relationship.test.mjs tests/ci/product-pair-plan.test.mjs tests/ci/product-tide-story.test.mjs tests/ci/product-observation.test.mjs tests/ci/product-memory-continuation.test.mjs",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:12Z",
+      "finished_utc": "2026-12-03T02:23:16Z",
+      "node_test_cases": 251,
+      "node_test_passes": 251
+    },
+    "directory-images-browser-chromium": {
+      "command": "node tests/ci/directory-images-browser.mjs /workspace/work/mq-v31/exact/artifacts/v31 /workspace/work/mq-v31/exact/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:03Z",
+      "finished_utc": "2026-12-03T02:23:16Z"
+    },
+    "directory-images-browser-webkit": {
+      "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/directory-images-browser.mjs /workspace/work/mq-v31/exact/artifacts/v31 /workspace/work/mq-v31/exact/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:03Z",
+      "finished_utc": "2026-12-03T02:23:18Z"
+    },
+    "extension-build": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-extension /workspace/work/mq-v31/exact/artifacts/extension",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:22:49Z",
+      "finished_utc": "2026-12-03T02:22:49Z"
+    },
+    "extension-chromium": {
+      "command": "node tests/ci/product-internal-extension-browser.mjs /workspace/work/mq-v31/exact/artifacts/extension",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:49Z",
+      "finished_utc": "2026-12-03T02:24:02Z",
+      "passed_records": 5
+    },
+    "extension-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-extension /workspace/work/mq-v31/exact/artifacts/extension",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:22:49Z",
+      "finished_utc": "2026-12-03T02:22:50Z"
+    },
+    "extension-webkit": {
+      "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/product-internal-extension-browser.mjs /workspace/work/mq-v31/exact/artifacts/extension",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:54Z",
+      "finished_utc": "2026-12-03T02:24:08Z",
+      "passed_records": 5
+    },
+    "five-build": {
+      "command": "node scripts/build-candidate.mjs /workspace/work/mq-v31/exact/artifacts/five",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:22:47Z",
+      "finished_utc": "2026-12-03T02:22:48Z"
+    },
+    "five-verify": {
+      "command": "node scripts/build-candidate.mjs --verify /workspace/work/mq-v31/exact/artifacts/five",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:22:48Z",
+      "finished_utc": "2026-12-03T02:22:48Z"
+    },
+    "hosted-watch": {
+      "command": "gh run watch 47019061882 --repo QingShanLianJiuYu/MindQuiz --interval 25 --exit-status",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:22:09Z",
+      "finished_utc": "2026-12-03T02:31:33Z"
+    },
+    "install-build": {
+      "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:22:41Z",
+      "finished_utc": "2026-12-03T02:22:42Z"
+    },
+    "interest-webkit": {
+      "command": "env MQ_INTEREST_WEBKIT=1 /workspace/work/c5-webkit/with-runtime node --experimental-default-type=module tests/ci/product-interest-browser.mjs",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:24:55Z",
+      "finished_utc": "2026-12-03T02:25:13Z",
+      "passed_records": 6
+    },
+    "product-memory-continuation-browser-chromium": {
+      "command": "node tests/ci/product-memory-continuation-browser.mjs /workspace/work/mq-v31/exact/artifacts/v31 /workspace/work/mq-v31/exact/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:24:01Z",
+      "finished_utc": "2026-12-03T02:24:30Z"
+    },
+    "product-memory-continuation-browser-webkit": {
+      "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/product-memory-continuation-browser.mjs /workspace/work/mq-v31/exact/artifacts/v31 /workspace/work/mq-v31/exact/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:24:05Z",
+      "finished_utc": "2026-12-03T02:24:30Z"
+    },
+    "product-observation-browser-chromium": {
+      "command": "node tests/ci/product-observation-browser.mjs /workspace/work/mq-v31/exact/artifacts/v31 /workspace/work/mq-v31/exact/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:40Z",
+      "finished_utc": "2026-12-03T02:24:01Z",
+      "passed_records": 2
+    },
+    "product-observation-browser-webkit": {
+      "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/product-observation-browser.mjs /workspace/work/mq-v31/exact/artifacts/v31 /workspace/work/mq-v31/exact/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:43Z",
+      "finished_utc": "2026-12-03T02:24:05Z",
+      "passed_records": 2
+    },
+    "product-short-intro-browser-chromium": {
+      "command": "node tests/ci/product-short-intro-browser.mjs /workspace/work/mq-v31/exact/artifacts/v31 /workspace/work/mq-v31/exact/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:24:30Z",
+      "finished_utc": "2026-12-03T02:24:33Z",
+      "passed_records": 1
+    },
+    "product-short-intro-browser-webkit": {
+      "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/product-short-intro-browser.mjs /workspace/work/mq-v31/exact/artifacts/v31 /workspace/work/mq-v31/exact/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:24:30Z",
+      "finished_utc": "2026-12-03T02:24:35Z",
+      "passed_records": 1
+    },
+    "product-tide-story-browser-chromium": {
+      "command": "node tests/ci/product-tide-story-browser.mjs /workspace/work/mq-v31/exact/artifacts/v31 /workspace/work/mq-v31/exact/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:16Z",
+      "finished_utc": "2026-12-03T02:23:40Z"
+    },
+    "product-tide-story-browser-webkit": {
+      "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/product-tide-story-browser.mjs /workspace/work/mq-v31/exact/artifacts/v31 /workspace/work/mq-v31/exact/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:18Z",
+      "finished_utc": "2026-12-03T02:23:43Z"
+    },
+    "quiz-syntax": {
+      "command": "bash -e -c for\\ f\\ in\\ js/\\*.js\\;\\ do\\ node\\ --experimental-default-type=module\\ --check\\ \\\"\\$f\\\"\\;\\ done",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:03Z",
+      "finished_utc": "2026-12-03T02:23:12Z"
+    },
+    "registry": {
+      "command": "node scripts/inspect-content-registry.mjs v31 /workspace/work/mq-v31/exact/artifacts/v31 --compare-v3 /workspace/work/mq-v31/exact/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:22:52Z",
+      "finished_utc": "2026-12-03T02:22:52Z"
+    },
+    "release-five": {
+      "command": "node tests/ci/product-release-browser.mjs /workspace/work/mq-v31/exact/artifacts/five",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:03Z",
+      "finished_utc": "2026-12-03T02:24:55Z",
+      "passed_records": 32
+    },
+    "remote-clone": {
+      "command": "git clone --quiet --depth 1 --branch codex/mindquiz-development https://github.com/QingShanLianJiuYu/MindQuiz.git /workspace/work/mq-v31/exact/source",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:22:09Z",
+      "finished_utc": "2026-12-03T02:22:19Z"
+    },
+    "seven-build": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-seven /workspace/work/mq-v31/exact/artifacts/seven",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:22:48Z",
+      "finished_utc": "2026-12-03T02:22:49Z"
+    },
+    "seven-chromium": {
+      "command": "node tests/ci/product-internal-browser.mjs /workspace/work/mq-v31/exact/artifacts/seven",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:21Z",
+      "finished_utc": "2026-12-03T02:23:49Z",
+      "passed_records": 7
+    },
+    "seven-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-seven /workspace/work/mq-v31/exact/artifacts/seven",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:22:49Z",
+      "finished_utc": "2026-12-03T02:22:49Z"
+    },
+    "seven-webkit": {
+      "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/product-internal-browser.mjs /workspace/work/mq-v31/exact/artifacts/seven",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:23Z",
+      "finished_utc": "2026-12-03T02:23:54Z",
+      "passed_records": 7
+    },
+    "v3-build": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-v3 /workspace/work/mq-v31/exact/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:22:50Z",
+      "finished_utc": "2026-12-03T02:22:50Z"
+    },
+    "v3-chromium": {
+      "command": "node tests/ci/product-v3-browser.mjs /workspace/work/mq-v31/exact/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:24:02Z",
+      "finished_utc": "2026-12-03T02:24:14Z",
+      "passed_records": 5
+    },
+    "v3-touch-chromium": {
+      "command": "node tests/ci/product-candidate-touch-browser.mjs /workspace/work/mq-v31/exact/artifacts/v3 v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:08Z",
+      "finished_utc": "2026-12-03T02:23:15Z",
+      "passed_records": 1
+    },
+    "v3-touch-webkit": {
+      "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/product-candidate-touch-browser.mjs /workspace/work/mq-v31/exact/artifacts/v3 v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:09Z",
+      "finished_utc": "2026-12-03T02:23:17Z",
+      "passed_records": 1
+    },
+    "v3-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-v3 /workspace/work/mq-v31/exact/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:22:50Z",
+      "finished_utc": "2026-12-03T02:22:51Z"
+    },
+    "v3-webkit": {
+      "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/product-v3-browser.mjs /workspace/work/mq-v31/exact/artifacts/v3",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:24:08Z",
+      "finished_utc": "2026-12-03T02:24:21Z",
+      "passed_records": 5
+    },
+    "v31-build": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-v31 /workspace/work/mq-v31/exact/artifacts/v31",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:22:51Z",
+      "finished_utc": "2026-12-03T02:22:51Z"
+    },
+    "v31-touch-chromium": {
+      "command": "node tests/ci/product-candidate-touch-browser.mjs /workspace/work/mq-v31/exact/artifacts/v31 v31",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:15Z",
+      "finished_utc": "2026-12-03T02:23:21Z",
+      "passed_records": 1
+    },
+    "v31-touch-webkit": {
+      "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/product-candidate-touch-browser.mjs /workspace/work/mq-v31/exact/artifacts/v31 v31",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:17Z",
+      "finished_utc": "2026-12-03T02:23:23Z",
+      "passed_records": 1
+    },
+    "v31-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-v31 /workspace/work/mq-v31/exact/artifacts/v31",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:22:51Z",
+      "finished_utc": "2026-12-03T02:22:52Z"
+    },
+    "v31-zip": {
+      "command": "node scripts/package-candidate.mjs v31 fb396c2d4b7bcafbe05ce4e63d31afe762bcce2f /workspace/work/mq-v31/exact/private-delivery",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:22:47Z",
+      "finished_utc": "2026-12-03T02:22:51Z"
+    },
+    "weighted-touch-chromium": {
+      "command": "node tests/ci/product-candidate-touch-browser.mjs /workspace/work/mq-v31/exact/artifacts/five",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:03Z",
+      "finished_utc": "2026-12-03T02:23:08Z",
+      "passed_records": 1
+    },
+    "weighted-touch-webkit": {
+      "command": "/workspace/work/c5-webkit/with-runtime node tests/ci/product-candidate-touch-browser.mjs /workspace/work/mq-v31/exact/artifacts/five",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:23:03Z",
+      "finished_utc": "2026-12-03T02:23:09Z",
+      "passed_records": 1
+    },
+    "zip-contract": {
+      "command": "env MQ_DELIVERY_PROFILE=v31 node --test tests/ci/candidate-delivery.test.mjs",
+      "exit": 0,
+      "started_utc": "2026-12-03T02:22:51Z",
+      "finished_utc": "2026-12-03T02:22:55Z",
+      "node_test_cases": 1,
+      "node_test_passes": 1
+    }
+  },
+  "build_environment": {
+    "node": "v22.23.5",
+    "npm": "11.19.1",
+    "browser_test_dependency": "playwright@1.56.1",
+    "chromium_executable": "/usr/bin/chromium",
+    "webkit_executable": "/workspace/work/c5-webkit/browsers/webkit-2215/pw_run.sh"
+  },
+  "environment_notes": {
+    "v31-*webkit": "export MQ_INTERNAL_WEBKIT=1 before launching the Linux WebKit wrapper",
+    "v31-observation": "MQ_OBSERVATION_ARTIFACT points at the independently verified v31 artifact",
+    "interest-webkit": "MQ_INTEREST_WEBKIT=1 is part of the command"
+  }
+}
