@@ -4783,6 +4783,33 @@
       "blocker": null,
       "unblock_when": null,
       "next": "在独立检出核对方向变化、焦点范围和退出后的事件清理。"
+    },
+    {
+      "id": "MQD-152",
+      "stage": "V3.4",
+      "track": "A",
+      "title": "按需滚动后仍须完整显示上一题按钮",
+      "user_value": "在不同字形和行高的设备上也能可靠地回看答案",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "069feb45c56e011c2add42623193abf952e460ad",
+      "acceptance": [
+        "保留旧托管失败，验证小数像素边界与每处命中，不移除可见性断言",
+        "精确产品源独立重建，重验 Linux、Windows 和六个固定入口"
+      ],
+      "files": [
+        "tests/ci/product-short-screen-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/evidence/v34/verified/hosting/first.log",
+        "docs/evidence/v34/verified/hosting/fraction.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "复验精确提交，保留越界坐标和命中判断。"
     }
   ]
 }

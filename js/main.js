@@ -703,6 +703,9 @@ async function handleCandidateCompleteAction(action, target) {
     case 'candidate-report-jump':
       product.reportPresentation.jumpToWinner(attempt, target.dataset.winnerKey);
       break;
+    case 'candidate-report-actions':
+      product.reportPresentation.goToActions(attempt);
+      break;
     case 'candidate-report-top':
       product.reportPresentation.goToTop(attempt);
       break;

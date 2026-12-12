@@ -357,6 +357,7 @@ body.mq-product {
   transform: none;
   animation: none;
 }
+.mq-product .mq-option:focus-visible { scroll-margin-block: 7px; }
 .mq-product .mq-option:active { transform: none; }
 @media (hover: hover) and (pointer: fine) {
   .mq-product .mq-option:not(.selected):hover { background: #fbf7f0; border-color: var(--mq-line); box-shadow: none; transform: none; }
@@ -409,9 +410,11 @@ body.mq-product {
 }
 .mq-product .mq-winner-list button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mq-product [data-result-heading] { scroll-margin-block-start: 14px; }
+.mq-product .mq-report-heading [data-quiz-heading]:focus-visible,
 .mq-product [data-result-heading]:focus-visible { outline: 3px solid #164564; outline-offset: 3px; }
 .mq-product .mq-result-return { margin-top: 12px; }
 .mq-product .mq-report-tools { padding-top: 16px; margin-top: 24px; border-top: 1px solid var(--mq-line); }
+.mq-product .mq-report-tools .mq-button:focus-visible { scroll-margin-block: 7px; }
 .mq-product .mq-report-tools .mq-actions { margin-top: 10px; }
 .mq-product .mq-save-hint { margin-top: 8px; font-size: .82rem; }
 

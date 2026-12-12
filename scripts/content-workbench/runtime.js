@@ -37,7 +37,9 @@ export function mountPreview(container, draft, onExit) {
     if (!content.getClientRects().length) return;
     container.scrollTop = 0;
     bar.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-    content.querySelector('[data-quiz-heading]').focus({ preventScroll: true });
+    const heading = content.querySelector('[data-quiz-heading]');
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   }
 
   function intro() {
@@ -115,6 +117,7 @@ export function mountPreview(container, draft, onExit) {
     if (attempt.phase === 'complete') {
       if (name === 'candidate-report-jump') presentation.jumpToWinner(attempt, button.dataset.winnerKey);
       if (name === 'candidate-report-top') presentation.goToTop(attempt);
+      if (name === 'candidate-report-actions') presentation.goToActions(attempt);
     } else if (name === 'select-option') select(button);
     else if (event.detail <= 1 && name === 'next-question') advance(attempt);
     else if (event.detail <= 1 && name === 'go-back' && engine.goBack({ keepAnswer: true })) question();

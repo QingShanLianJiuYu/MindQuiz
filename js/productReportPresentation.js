@@ -33,5 +33,12 @@ export function createCandidateReportPresentation(modalContent, focusHeading) {
     modalContent.scrollTop = 0;
   }
 
-  return { show, jumpToWinner, goToTop };
+  function goToActions(attempt) {
+    if (attempt.screen !== 'report') return;
+    const action = modalContent.querySelector('.mq-report-tools button, [data-action="restart-test"]');
+    action?.focus({ preventScroll: true });
+    action?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
+
+  return { show, jumpToWinner, goToTop, goToActions };
 }

@@ -120,6 +120,15 @@ async function journey(browser, viewport) {
         assert.equal(await preview(false), invite);
         await press(action('candidate-share-back'));
       }
+      if (winners.length > 1) {
+        const jump = action('candidate-report-actions');
+        assert.equal(await jump.innerText(), '跳到分享与保存');
+        await jump.press('Enter');
+        await firstScreen(share);
+        assert.ok(await share.evaluate(node => node === document.activeElement));
+        assert.equal(await page.locator('.mq-share-preview').count(), 0);
+        assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+      }
       const rows = role.locator('.mq-breakdown li');
       assert.ok(await rows.first().isHidden());
       await press(role.locator('.mq-breakdown summary'));

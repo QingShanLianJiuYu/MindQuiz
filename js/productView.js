@@ -310,6 +310,7 @@ export function renderCandidateResult(test, report, container, { saved = false, 
       <div>
         <p class="mq-category">${text(test.claimStatus)}结果</p>
         <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${tied ? '并列结果' : text(winners[0].name)}</h2>
+        ${tied ? `<button type="button" class="mq-link" data-action="candidate-report-actions">${report.counts ? '跳到分享预览' : '跳到分享与保存'}</button>` : ''}
         ${roleCard ? `<p class="mq-result-headline">${text(winners[0].headline)}</p>${roleCard}`
           : `<p class="mq-lead">${text(tied ? '这些结果在本次选择中的分数相同。可选择一个结果查看依据。' : (winners[0].rationale || format.summary))}</p>`}
         ${near.length ? '<p class="mq-hint">还有相差 1 分的选法，依据与建议见下方。</p>' : ''}
