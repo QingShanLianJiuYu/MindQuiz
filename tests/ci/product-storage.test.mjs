@@ -6,6 +6,7 @@ import { bigFiveTest } from '../../js/productBigFive.js';
 import { scoreScale } from '../../js/productScale.js';
 import {
   clearCandidateDraft, readCandidateDraft, writeCandidateDraft,
+  ambiguousSummary, candidateHistoryPractices, hasCandidateSummary,
   candidateSummarySnapshot, readCandidateHistory, removeCandidateSummaries, saveCandidateReport, saveCandidateSummary,
 } from '../../js/productStorage.js';
 import { TestEngine } from '../../js/tests.js';
@@ -111,6 +112,46 @@ test('keeps existing older summaries readable and refuses stale new output', con
   assert.deepEqual(records[0].version, report.version);
   assert.deepEqual(records[0].winners, oldRecord.winners);
   assert.equal(storage.getItem(legacyKey), legacyRecord);
+});
+
+test('history practices require a complete, unambiguous match with the bundled edition', () => {
+  const [first, second] = Object.keys(quiz.results);
+  const winners = [first, second].map(key => ({ key, name: quiz.results[key].name }));
+  const row = { testId: quiz.id, testName: quiz.name, version: quiz.versions, winners };
+  const lookup = changes => candidateHistoryPractices({ ...row, ...changes }, quiz);
+  assert.deepEqual(lookup({}), winners.map(({ name, key }) => ({ name, action: quiz.results[key].action })));
+  assert.deepEqual(lookup({ testName: '旧题名' }), []);
+  for (const key of Object.keys(quiz.versions)) {
+    assert.deepEqual(lookup({ version: { ...quiz.versions, [key]: 'old' } }), []);
+  }
+  for (const invalid of [winners[0], null, { key: 'toString' }, { key: second, name: '另一项' }]) {
+    assert.deepEqual(lookup({ winners: [winners[0], invalid] }), []);
+  }
+  assert.deepEqual(candidateHistoryPractices(row, null), []);
+  assert.deepEqual(candidateHistoryPractices({ ...row, testId: 'other' }, { ...quiz, id: 'other' }), []);
+});
+
+test('neither existing duplicates nor a second summary arriving during confirmation authorizes removal', async context => {
+  const storage = useLocalStorage(context);
+  useLocks(context);
+  const report = complete(quiz);
+  assert.equal(saveCandidateReport(quiz, report), true);
+  const one = candidateSummarySnapshot(quiz.id);
+  const row = JSON.parse(one);
+  const both = JSON.stringify([row, { ...row, completedAt: '2026-12-01T00:00:00.000Z' }]);
+  storage.setItem(historyKey, both);
+  assert.equal(hasCandidateSummary(report), false);
+  const duplicate = candidateSummarySnapshot(quiz.id);
+  assert.equal(duplicate, ambiguousSummary);
+  assert.equal(await saveCandidateSummary(quiz, report, duplicate, () => true), 'ambiguous');
+  assert.equal(await saveCandidateSummary(quiz, report, one, () => true), 'unavailable');
+  assert.equal(saveCandidateReport(quiz, report), false);
+  assert.equal(storage.getItem(historyKey), both);
+  assert.equal(storage.setItem.mock.callCount(), 2);
+  assert.equal(storage.removeItem.mock.callCount(), 0);
+  const other = getCandidateTest('happiness-source');
+  assert.equal(saveCandidateReport(other, complete(other)), true);
+  assert.equal(JSON.stringify(readCandidateHistory().records.slice(1)), both);
 });
 
 test('a guarded synchronous write requires the same summary, including absence', context => {

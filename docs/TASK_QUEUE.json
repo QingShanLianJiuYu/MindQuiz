@@ -5446,6 +5446,41 @@
         "js/productView.js",
         "js/productHistory.js",
         "css/product-candidate.css",
+        "tests/ci/product-history-practice-browser.mjs",
+        "tests/ci/product-storage.test.mjs",
+        "js/productStorage.js",
+        ".github/workflows/quality.yml"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "补齐重复记录保护和焦点框留白，按最终功能提交重新构建。"
+    },
+    {
+      "id": "MQD-168",
+      "stage": "V3.6",
+      "track": "D",
+      "title": "按点击的那一条打开冲突摘要，阻止一次保存误覆盖多条",
+      "user_value": "本机同一项里出现两条记录时，能分别看清，不会点狼打开狐狸，也不用为了核对而清除其他摘要。",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-162"
+      ],
+      "status": "RUNNING",
+      "started_from": "345285a8e78484370b6c9952238d7b8c0ea92c28",
+      "acceptance": [
+        "在旧版合成同一个测试的两条有效记录，检查错读和覆盖路径",
+        "冲突行各有独立焦点和标识，逐条只读，另一页更新或打开前换序时不得拿错摘要",
+        "重复项不再冒充一次保存，不允许覆盖多条，同一测试变更须重新检查，正常替换和不同测试不受影响"
+      ],
+      "files": [
+        "js/main.js",
+        "js/productView.js",
+        "js/productHistory.js",
+        "js/productStorage.js",
+        "tests/ci/product-storage.test.mjs",
         "tests/ci/product-history-practice-browser.mjs"
       ],
       "tested_code": null,
@@ -5453,7 +5488,7 @@
       "attempts": 0,
       "blocker": null,
       "unblock_when": null,
-      "next": "先在原五项完成虚构狐狸测试，保存摘要，重开目录核对能否看到小行动。"
+      "next": "复现两引擎点击第二条打开第一条，修正识别记录与保存的边界。"
     }
   ]
 }

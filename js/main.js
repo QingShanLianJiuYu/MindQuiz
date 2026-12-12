@@ -791,7 +791,7 @@ async function handleCandidateCompleteAction(action, target) {
     case 'candidate-save':
       if (!attempt.saved && !target.disabled) {
         const previous = product.storage.candidateSummarySnapshot(attempt.test.id);
-        if (previous && !window.confirm('本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？')) {
+        if (typeof previous === 'string' && !window.confirm('本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？')) {
           target.focus({ preventScroll: true });
           return;
         }
@@ -802,7 +802,8 @@ async function handleCandidateCompleteAction(action, target) {
         if (!active()) return;
         attempt.saved = status === 'saved';
         attempt.reportNotice = {
-          saved: '已保存结果摘要到本机历史。',
+          saved: '已保存结果摘要到本机历史。同一版本下，点开摘要还能看小行动。',
+          ambiguous: '本机历史里有这项测试的多条摘要。为保留原记录，本次没有保存。',
           conflict: '本机摘要已有变化，本次没有保存。请核对后再保存。',
           busy: '其他页面正在更新摘要，请稍后再保存。',
         }[status] || '当前浏览器无法保存，仍可阅读和分享本次报告。';
@@ -829,12 +830,14 @@ function updateNavActive(category) {
   });
 }
 
-function openCandidateHistoryRecord(record) {
+function openCandidateHistoryRecord(record, unique) {
   product.routes.endPreview();
   cancelAttempt();
   currentTestData = findTestById(record.testId);
-  product.view.renderCandidateHistoryRecord(record, modalContent);
+  const practices = unique ? product.storage.candidateHistoryPractices(record, currentTestData) : [];
+  product.view.renderCandidateHistoryRecord(record, modalContent, practices);
   openModal();
+  return practices;
 }
 
 /**

@@ -454,6 +454,41 @@ body.mq-product {
 .mq-product .mq-versions summary { cursor: pointer; min-height: 44px; padding-block: 10px; text-underline-offset: 3px; }
 .mq-product .mq-versions p { font-size: .84rem; }
 .mq-product .mq-history-reader { max-width: 42rem; }
+.mq-product .mq-practices { margin-top: 12px; }
+.mq-product .mq-practice {
+  margin-block: 10px;
+  background: var(--mq-wash);
+  border-radius: var(--mq-radius);
+  scroll-margin-block: 10px;
+}
+.mq-product .mq-practice button {
+  text-wrap: balance;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--mq-accent);
+  text-align: start;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+.mq-product .mq-practice button::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.mq-product .mq-practice button[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+.mq-product .mq-practice p { margin: 0; padding: 8px 16px 16px; font-size: 1rem; color: var(--mq-ink); }
+.mq-product .mq-practices > p { font-size: .84rem; }
 .mq-product .mq-related { margin-top: 28px; }
 .mq-product .mq-related .mq-actions { margin-top: 8px; }
 .mq-product .mq-return {

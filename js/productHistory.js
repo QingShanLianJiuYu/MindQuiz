@@ -17,22 +17,41 @@ function reconcileSavedReport(attempt, modalContent, records) {
   if (status) status.textContent = attempt.reportNotice;
 }
 
+// A legacy or conflicting list may contain more than one row for the same
+// test. Preserve the order that was actually displayed, including duplicates.
+function historyRows(records) {
+  const counts = new Map();
+  const rows = records.map(record => {
+    const ordinal = counts.get(record.testId) ?? 0;
+    counts.set(record.testId, ordinal + 1);
+    return { record, ordinal };
+  });
+  return rows.map(row => ({ ...row, count: counts.get(row.record.testId) }));
+}
+
+function sameRow(matches, row) {
+  return matches.length === row.count &&
+    JSON.stringify(matches[row.ordinal]) === JSON.stringify(row.record);
+}
+
 export function mountCandidateHistory(container, openRecord, lifecycle, modalContent) {
   if (!container) return () => {};
   let notice = '';
   let observing = false;
   const readers = new WeakMap();
+  const entries = new WeakMap();
 
-  function reconcileReader(records) {
+  function reconcileReader(records, readable) {
     const reader = modalContent.querySelector('.mq-history-reader');
     const previous = readers.get(reader);
     if (!previous) return;
-    const current = records.find(row => row.testId === previous.testId);
-    if (JSON.stringify(current) === JSON.stringify(previous)) return;
+    const matches = records.filter(row => row.testId === previous.record.testId);
+    if (readable && sameRow(matches, previous)) return previous;
     readers.delete(reader);
     const focused = reader.contains(document.activeElement);
     const heading = reader.querySelector('h2');
-    heading.textContent = current ? '这条摘要已在其他页面更新' : '这条摘要已在其他页面清除';
+    heading.textContent = !readable ? '暂时无法读取摘要，请返回本机历史后重试。'
+      : matches.length ? '这条摘要已在其他页面更新' : '这条摘要已在其他页面清除';
     heading.setAttribute('role', 'status');
     reader.replaceChildren(heading);
     if (focused) heading.focus({ preventScroll: true });
@@ -45,17 +64,17 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     }
     const focused = container.contains(document.activeElement) ? document.activeElement : null;
     const { records, readable } = readCandidateHistory();
-    if (readable) {
-      reconcileSavedReport(lifecycle.current, modalContent, records);
-      reconcileReader(records);
-    }
-    renderCandidateHistory(records, container, {
+    if (readable) reconcileSavedReport(lifecycle.current, modalContent, records);
+    reconcileReader(records, readable);
+    const rows = historyRows(records);
+    renderCandidateHistory(rows, container, {
       notice: notice || (readable ? '' : '当前浏览器无法读取本机历史。'),
     });
+    container.querySelectorAll('[data-action="candidate-history"]').forEach((entry, i) => entries.set(entry, rows[i]));
     notice = '';
     if (focused) {
       const replacement = Array.from(container.querySelectorAll('button')).find(button =>
-        button.dataset.action === focused.dataset.action && button.dataset.recordId === focused.dataset.recordId);
+        button.dataset.action === focused.dataset.action && button.id === focused.id);
       (replacement ?? container.querySelector('h2'))?.focus({ preventScroll: true });
     }
   }
@@ -75,13 +94,36 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     }
     const saved = event.target.closest('[data-action="candidate-history"]');
     if (!saved) return;
-    const { records } = readCandidateHistory();
-    const record = records.find(item => item.testId === saved.dataset.recordId);
-    if (!record) return refresh();
+    const row = entries.get(saved);
+    const { records, readable } = readCandidateHistory();
+    if (!row || !readable || !sameRow(records.filter(item => item.testId === row.record.testId), row)) {
+      if (readable) notice = '本机历史已有变化，请核对后重新打开。';
+      return refresh();
+    }
     saved.focus({ preventScroll: true });
-    openRecord(record);
+    const practices = openRecord(row.record, row.count === 1);
     const reader = modalContent.querySelector('.mq-history-reader');
-    if (reader) readers.set(reader, record);
+    if (reader) readers.set(reader, { ...row, practices });
+  });
+
+  modalContent.addEventListener('click', event => {
+    const button = event.target.closest('[data-history-practice]');
+    if (!button) return;
+    // Recheck on activation, even when the other tab's event hasn't arrived.
+    const { records, readable } = readCandidateHistory();
+    const current = reconcileReader(records, readable);
+    if (!current) return;
+    const reader = button.closest('.mq-history-reader');
+    const opening = button.getAttribute('aria-expanded') === 'false';
+    reader.querySelectorAll('[data-history-practice]').forEach((toggle, index) => {
+      const show = opening && toggle === button;
+      const body = toggle.nextElementSibling;
+      toggle.setAttribute('aria-expanded', String(show));
+      body.hidden = !show;
+      body.textContent = show ? current.practices[index].action : '';
+    });
+    button.focus({ preventScroll: true });
+    button.parentElement.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   });
 
   return refresh;

@@ -1,0 +1,135 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const [artifact, source, ...extra] = process.argv.slice(2);
+assert.ok(artifact && !extra.length, 'Usage: node tests/ci/product-history-practice-browser.mjs <artifact> [source]');
+const root = resolve(artifact);
+const internal = existsSync(resolve(root, 'internal-manifest.json'));
+const manifest = await readFile(resolve(root, internal ? 'internal-manifest.json' : 'artifact-manifest.json'));
+const scripts = source ? pathToFileURL(resolve(source, 'scripts') + '/') : new URL('../../scripts/', import.meta.url);
+const requireBrowser = createRequire(process.env.QA_BROWSER_DIR
+  ? resolve(process.env.QA_BROWSER_DIR, 'package.json') : import.meta.url);
+const { chromium, webkit } = requireBrowser('playwright');
+const engine = process.env.MQ_INTERNAL_WEBKIT === '1' ? webkit : chromium;
+const executablePath = engine === webkit ? process.env.MQ_WEBKIT_EXECUTABLE : process.env.MQ_CHROMIUM_EXECUTABLE;
+const site = internal
+  ? await (await import(new URL('serve-internal-candidate.mjs', scripts))).startInternalCandidate(root, { profile: 'v32' })
+  : await (await import(new URL('serve-candidate-artifact.mjs', scripts))).startCandidateArtifact({ root });
+
+const catalog = site.origin + '/candidate/';
+const history = catalog + '#history-section';
+const read = page => page.evaluate(() => localStorage.getItem('mindquiz.p02-r01.history'));
+const cases = [
+  ['CDBADBBCAC', ['fox']],
+  ['AAAAAAAACB', ['owl', 'dolphin', 'lion']],
+];
+const exercises = {
+  fox: ['狐狸', '下次一个小计划卡住，问一句「除了等回复，我还能找谁确认？」只试一条备选。'],
+  owl: ['猫头鹰', '回一条有歧义的消息前，试着问「你说的调整，指时间还是分工？」'],
+  dolphin: ['海豚', '下次同行意见不一，试着每人问一个最想保留的环节，再选一件大家能一起做的事。'],
+  lion: ['狮子', '小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」'],
+};
+
+async function check(browser, answers, winners) {
+  const context = await browser.newContext({ viewport: { width: 375, height: 812 } });
+  context.setDefaultTimeout(6000);
+  const errors = [];
+  context.on('page', tab => tab.on('pageerror', error => errors.push(error.message)));
+  const page = await context.newPage();
+  const modal = page.locator('#modal-content');
+  const reader = modal.locator('.mq-history-reader');
+  const buttons = reader.locator('button[data-history-practice]');
+  const press = action => modal.locator('[data-action="' + action + '"]').press('Enter');
+  try {
+    await page.goto(catalog + 'tests/spirit-animal');
+    await press('start-test');
+    for (const letter of answers) {
+      await modal.locator('[data-option-id$="-' + letter + '"]').press('Enter');
+      await press('next-question');
+    }
+    await modal.locator('[data-result-key]').first().waitFor();
+    assert.deepEqual(await modal.locator('[data-result-key]').evaluateAll(nodes => nodes.map(n => n.dataset.resultKey)), winners);
+    assert.equal(await read(page), null);
+    await press('candidate-save');
+    await modal.getByRole('button', { name: '已保存摘要' }).waitFor();
+    const raw = await read(page);
+    assert.deepEqual(JSON.parse(raw)[0].winners.map(w => w.key), winners);
+    await page.goto(history);
+    await page.locator('[data-action="candidate-history"][data-record-id="spirit-animal"]').press('Enter');
+    await reader.waitFor();
+    assert.equal(await buttons.count(), winners.length, 'Expected one history practice per saved winner');
+
+    async function verify(active) {
+      const text = await reader.innerText();
+      for (const [i, key] of winners.entries()) {
+        const [name, exercise] = exercises[key];
+        assert.ok((await buttons.nth(i).innerText()).includes(name));
+        assert.equal(await buttons.nth(i).getAttribute('aria-expanded'), String(i === active));
+        assert.equal(text.includes(exercise), i === active, 'Expected only the selected practice');
+      }
+      assert.equal(await modal.locator('.mq-evidence-list, .mq-breakdown, [data-result-key], [data-action="candidate-share"]').count(), 0);
+      assert.ok(await read(page) === raw, 'Practice must not change the stored summary');
+    }
+
+    await verify(-1);
+    await reader.locator('.mq-versions summary').press('Tab');
+    for (let i = 0; i < winners.length; i++) {
+      if (i) await page.keyboard.press('Tab');
+      assert.ok(await buttons.nth(i).evaluate(node => document.activeElement === node));
+      await page.keyboard.press('Enter');
+      await verify(i);
+    }
+    await page.keyboard.press('Enter');
+    await verify(-1);
+    await page.keyboard.press('Enter');
+    await verify(winners.length - 1);
+    const other = await context.newPage();
+    await other.goto(history);
+    await other.locator('[data-action="candidate-clear-history"]').click();
+    await page.bringToFront();
+    await reader.getByText('这条摘要已在其他页面清除', { exact: true }).waitFor();
+    assert.equal(await reader.locator('button, summary').count(), 0);
+    assert.equal(await reader.locator(':scope > :not(h2)').count(), 0);
+    assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+    if (winners.length === 1) {
+      // A damaged import can have two different results for the same test.
+      // It must never open the first one on a click on the second one.
+      const [fox] = JSON.parse(raw);
+      const wolf = { ...fox, winners: [{ key: 'wolf', name: '狼' }] };
+      const rows = JSON.stringify([fox, wolf]);
+      await press('close-modal');
+      await reader.waitFor({ state: 'detached' });
+      await other.evaluate(value => localStorage.setItem('mindquiz.p02-r01.history', value), rows);
+      const entries = page.locator('[data-action="candidate-history"]');
+      await entries.nth(1).waitFor();
+      assert.notEqual(await entries.first().getAttribute('id'), await entries.last().getAttribute('id'));
+      await entries.last().press('Enter');
+      await reader.getByRole('heading', { name: '狼', exact: true }).waitFor();
+      assert.equal(await buttons.count(), 0);
+      assert.equal(await read(page), rows);
+      await press('close-modal');
+      await reader.waitFor({ state: 'detached' });
+      assert.ok(await entries.last().evaluate(node => document.activeElement === node));
+    }
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ winners: winners.length, preserved: true, cleared: true }));
+  } finally {
+    await context.close();
+  }
+}
+
+let browser;
+try {
+  browser = await engine.launch({ executablePath });
+  console.log(JSON.stringify({ scope: internal ? 'C' : 'A', engine: engine.name(), version: browser.version(),
+    digest: createHash('sha256').update(manifest).digest('hex') }));
+  for (const [answers, winners] of cases) await check(browser, answers, winners);
+} finally {
+  await browser?.close();
+  await site.close();
+}

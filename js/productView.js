@@ -384,11 +384,11 @@ function completedDate(record) {
   return Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short' }).format(date) : '时间未记录';
 }
 
-export function renderCandidateHistory(records, container, { notice: message = '' } = {}) {
-  container.innerHTML = `<div class="mq-section-head"><h2 tabindex="-1">本机历史</h2>${records.length ? '<button type="button" class="mq-link" data-action="candidate-clear-history">清除本机摘要</button>' : ''}</div>
-    ${records.length ? `<ul class="mq-history-list">${records.map(record => `<li>
-      <button type="button" class="mq-link" data-action="candidate-history" id="mq-history-${text(record.testId)}" data-record-id="${text(record.testId)}">${text(record.testName)} · ${text(historyResultName(record))}</button>
-      <small>结果摘要 · ${text(completedDate(record))} · 解释 ${text(record.version?.report || '未知')}</small>
+export function renderCandidateHistory(rows, container, { notice: message = '' } = {}) {
+  container.innerHTML = `<div class="mq-section-head"><h2 tabindex="-1">本机历史</h2>${rows.length ? '<button type="button" class="mq-link" data-action="candidate-clear-history">清除本机摘要</button>' : ''}</div>
+    ${rows.length ? `<ul class="mq-history-list">${rows.map(({ record, ordinal, count }) => `<li>
+      <button type="button" class="mq-link" data-action="candidate-history" id="mq-history-${ordinal}-${text(record.testId)}" data-record-id="${text(record.testId)}">${text(record.testName)} · ${text(historyResultName(record))}</button>
+      <small>${count > 1 ? `同一测试有多条摘要 · 第 ${ordinal + 1} 条` : '结果摘要'} · ${text(completedDate(record))} · 解释 ${text(record.version?.report || '未知')}</small>
     </li>`).join('')}</ul>` : '<p>这里会显示你主动保存的测试结果摘要。</p>'}
     ${notice(message)}`;
 }
@@ -397,7 +397,18 @@ function historyResultName(record) {
   return record.winners.map(winner => winner.name).join('、');
 }
 
-export function renderCandidateHistoryRecord(record, container) {
+function historyPractices(practices) {
+  if (!practices.length) return '';
+  return `<div class="mq-practices">
+    ${practices.map(({ name }, index) => `<div class="mq-practice">
+      <button type="button" data-history-practice aria-expanded="false" aria-controls="mq-practice-${index}">小行动 · ${text(name)}</button>
+      <p id="mq-practice-${index}" hidden></p>
+    </div>`).join('')}
+    <p>小行动来自同版本的通用建议。摘要里没有保存你的选项和得分明细。</p>
+  </div>`;
+}
+
+export function renderCandidateHistoryRecord(record, container, practices = []) {
   useTopic(container, record.testId);
   container.innerHTML = `${stageBar('close-modal', '返回本机历史')}
   <div class="mq-shell mq-stage">
@@ -406,6 +417,7 @@ export function renderCandidateHistoryRecord(record, container) {
       <p>${text(record.testName)} · ${text(completedDate(record))}</p>
       <p>这条摘要显示测试名称、最高分结果、保存时间和版本。你可以查看测试介绍并重新开始。</p>
       <details class="mq-versions"><summary>记录版本</summary><p>题目 ${text(record.version?.content || '未知')}<br>计分 ${text(record.version?.scoring || '未知')}<br>解释 ${text(record.version?.report || '未知')}</p></details>
+      ${historyPractices(practices)}
       <div class="mq-actions"><button type="button" class="mq-button mq-primary" data-action="open-recommend" data-test-id="${text(record.testId)}">查看测试介绍</button></div>
     </article>
   </div>`;

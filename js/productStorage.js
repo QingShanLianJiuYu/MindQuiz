@@ -143,18 +143,45 @@ export function readCandidateHistory() {
   }
 }
 
+// A history row may point at generic text in this edition. Never reconstruct
+// an attempt, or use a partial match to pick one side of a tie.
+const practiceTests = new Set(['spirit-animal', 'communication-style', 'happiness-source', 'ei-person', 'meeting-role']);
+export function candidateHistoryPractices(record, test) {
+  if (!practiceTests.has(test?.id) || record?.testId !== test.id || record.testName !== test.name ||
+      !validVersion(record.version) || !versionKeys.every(key => record.version[key] === test.versions[key]) ||
+      !Array.isArray(record.winners) || !record.winners.length) return [];
+  const practices = [];
+  const seen = new Set();
+  for (const winner of record.winners) {
+    const key = winner?.key;
+    if (typeof key !== 'string' || seen.has(key) || !Object.hasOwn(test.results, key)) return [];
+    const { name, action } = test.results[key];
+    if (winner.name !== name || typeof action !== 'string' || !action.trim()) return [];
+    seen.add(key);
+    practices.push({ name, action });
+  }
+  return practices;
+}
+
 // A summary represents the winners and versions, never a particular answer sheet.
 export function hasCandidateSummary(report, records = readCandidateHistory().records) {
-  const row = records.find(record => record.testId === report.testId);
+  const matches = records.filter(record => record.testId === report.testId);
+  if (matches.length !== 1) return false;
+  const [row] = matches;
   const { winners, version } = report;
   return Boolean(row && row.winners.length === winners.length &&
     row.winners.every(({ key, name }, i) => key === winners[i].key && name === winners[i].name) &&
     Object.keys(version).every(key => row.version[key] === version[key]));
 }
 
+// A replacement dialog covers one row only. Multiple rows are still readable,
+// but a save must never remove all of them under that single confirmation.
+export const ambiguousSummary = Symbol('ambiguous summary');
+
 function snapshot(records, testId) {
-  const record = records.find(item => item.testId === testId);
-  return record ? JSON.stringify(record) : null;
+  const matches = records.filter(item => item.testId === testId);
+  if (matches.length > 1) return ambiguousSummary;
+  return matches.length ? JSON.stringify(matches[0]) : null;
 }
 
 export function candidateSummarySnapshot(testId) {
@@ -177,6 +204,7 @@ async function withHistoryLock(write) {
 
 export async function saveCandidateSummary(test, report, expected, active) {
   if (expected === undefined) return 'unavailable';
+  if (expected === ambiguousSummary) return 'ambiguous';
   // Let changes from the other page become visible after the native dialog.
   await new Promise(resolve => setTimeout(resolve, 0));
   return withHistoryLock(() => {
@@ -200,7 +228,8 @@ export function saveCandidateReport(test, report, accept = () => true) {
       report.testId !== test?.id || !validVersion(report.version) ||
       !versionKeys.every(key => report.version[key] === test?.versions?.[key])) return false;
   const { records, readable } = readCandidateHistory();
-  if (!readable || !accept(snapshot(records, test.id))) return false;
+  const current = snapshot(records, test.id);
+  if (!readable || current === ambiguousSummary || !accept(current)) return false;
   try {
     const summary = {
       testId: test.id,
