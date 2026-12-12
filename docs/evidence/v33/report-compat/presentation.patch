@@ -1,0 +1,25 @@
+--- a/js/productContent.js
++++ b/js/productContent.js
+@@ -23,7 +23,9 @@
+     versions: {
+       content: `${metadata.id}-p02-r01-content-v1`,
+       scoring: 'p02-r01-weighted-highest-ties-v1',
+-      report: `${metadata.id}-p02-r02-report-v${reportRevision}`,
++      report: metadata.id === 'spirit-animal'
++        ? 'spirit-animal-v33-report-trial-v3'
++        : `${metadata.id}-p02-r02-report-v${reportRevision}`,
+     },
+     questions,
+     results,
+--- a/js/productView.js
++++ b/js/productView.js
+@@ -232,7 +232,8 @@
+ function reportEvidence(test, evidence) {
+   return `<ul class="mq-evidence-list">${evidence.map(signal => {
+     const question = test.questions.find(question => question.id === signal.questionId);
+-    const option = test.reportKind === 'communication' && question?.options.find(option => option.id === signal.optionId);
++    const option = (test.reportKind === 'communication' || (test.reportKind === 'character' &&
++      test.versions.report === 'spirit-animal-v33-report-trial-v3')) && question?.options.find(option => option.id === signal.optionId);
+     const auxiliary = option && Object.values(option.scores).some(weight => weight > signal.weight);
+     return `<li>
+       <strong>${text(signal.text)}</strong><span>${text(question?.question)}</span>

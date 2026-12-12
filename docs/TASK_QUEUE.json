@@ -3969,7 +3969,7 @@
       "user_value": "保护原有题库、隐私和独立制品",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
       "acceptance": [
         "精确记录 Linux 六项及 Windows 状态",
@@ -3979,14 +3979,20 @@
         ".github/workflows/quality.yml",
         "docs/V3.3.review.json"
       ],
-      "tested_code": "b8b962f4f8a7fce693893f7125ffcd11f744d9db",
+      "tested_code": "beeb059dc7858e6e59323870e0602913703f7e42",
       "evidence": [
-        "docs/evidence/v33/linux/quality.json"
+        "docs/evidence/v33/linux/quality.json",
+        "docs/evidence/v33/integration/b8b962f.json",
+        "docs/evidence/v33/integration/hosted-b8b962f.json",
+        "docs/evidence/v33/integration/beeb059.json",
+        "docs/evidence/v33/integration/hosted-beeb059.json",
+        "docs/evidence/v33/integration/windows-beeb059.jsonl",
+        "docs/evidence/v33/integration/profiles-beeb059.json"
       ],
-      "attempts": 1,
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "b8b962f 两项通过，再核对 beeb059 的精确集成结果和 Windows 记录。"
+      "next": "每次候选源变更后重验。GitHub 强制 Node 24 运行旧 actions，需单独验证官方新版兼容。"
     },
     {
       "id": "MQD-127",
@@ -4145,7 +4151,7 @@
       "depends_on": [
         "MQD-131"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "5a8059c7a7f0b225ab3ea6c65430f6c76eea838c",
       "acceptance": [
         "原版与试作同源切换，核对主分补位、纯辅分提示和明确报告版本",
@@ -4154,12 +4160,40 @@
       "files": [
         "docs/evidence/v33/report-compat/"
       ],
+      "tested_code": "beeb059dc7858e6e59323870e0602913703f7e42",
+      "evidence": [
+        "docs/evidence/v33/report-compat/README.md"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "验证主动另存时的替换提示。每项只留一条摘要的隐私边界不变。"
+    },
+    {
+      "id": "MQD-133",
+      "stage": "V3.3",
+      "track": "A",
+      "title": "验证同项摘要主动替换的告知与取消",
+      "user_value": "避免保存新结果时无意失去上次摘要，同时不扩大保留范围",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-132"
+      ],
+      "status": "RUNNING",
+      "started_from": "df78885edf82347385a7c06f080ae563e681fcb0",
+      "acceptance": [
+        "复现同项二次主动保存的替换，原实现与隔离保护试作分别实测",
+        "首次保存不打扰，取消保留旧字节，确认后仍为单项单摘要，清除及回退复验"
+      ],
+      "files": [
+        "docs/evidence/v33/report-replace/"
+      ],
       "tested_code": null,
       "evidence": [],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "只在独立测试目录进行操作，核实试作解释不会代替原有摘要。"
+      "next": "在隔离副本验证首次、取消、确认保存和清除，不改变已有历史字段和留存。"
     }
   ]
 }
