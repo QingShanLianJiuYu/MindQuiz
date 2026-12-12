@@ -198,7 +198,7 @@ test('new advice has its own report version and preserves completed-record names
     assert.deepEqual(quiz.versions, {
       content: `${quiz.id}-p02-r01-content-v1`,
       scoring: 'p02-r01-weighted-highest-ties-v1',
-      report: `${quiz.id}-p02-r02-report-v${id === 'happiness-source' ? 1 : 2}`,
+      report: `${quiz.id}-p02-r02-report-v${id === 'happiness-source' ? 2 : 3}`,
     });
 
     const results = Object.values(quiz.results);
@@ -232,7 +232,28 @@ test('similar answers keep the result but show different actual responses', () =
   assert.deepEqual(run('AADCDA'), ['C-02-A', 'C-03-D']);
 });
 
-test('animal v2 keeps top weights, surfaces co-primary evidence and accounts for every point', () => {
+test('the second question can break a tie on an otherwise unseen secondary point', () => {
+  for (const [letters, keys, score] of [['AADBCC', ['freedom'], 8], ['ADABCC', ['relational', 'freedom'], 7]]) {
+    const { quiz, engine, result } = complete({ testId: 'happiness-source', letters });
+    const { winners } = buildCandidateReport(quiz, result, engine.answers);
+    assert.deepEqual(winners.map(item => item.key), keys);
+    const { evidence, basis } = winners.find(item => item.key === 'freedom');
+    assert.deepEqual(evidence.map(row => row.optionId), ['H-05-C', 'H-06-C']);
+    assert.equal(basis.primary, 2);
+    assert.equal(basis.score, score);
+    const chat = basis.contributions.find(row => row.optionId === 'H-02-A');
+    if (score === 8) {
+      assert.equal(chat.weight, 1);
+      assert.equal(chat.primary, false);
+      assert.equal(chat.questionNumber, 2);
+      assert.equal(chat.text, '约熟悉的人聊一会儿');
+    } else assert.equal(chat, undefined);
+    const old = { ...quiz, versions: { ...quiz.versions, report: 'happiness-source-p02-r02-report-v1' } };
+    assert.ok(buildCandidateReport(old, result, engine.answers).winners.every(item => !item.basis));
+  }
+});
+
+test('animal v2 and v3 keep top weights, surface co-primary evidence and account for every point', () => {
   for (const [letters, keys] of [
     ['AAAAAACDCB', ['dolphin']],
     ['AAAAAAAACB', ['owl', 'dolphin', 'lion']],
@@ -248,6 +269,10 @@ test('animal v2 keeps top weights, surfaces co-primary evidence and accounts for
       ['A-02-A', 2, false], ['A-03-A', 2, false], ['A-09-C', 2, false], ['A-10-B', 2, true],
     ]);
     const previous = { ...quiz, versions: { ...quiz.versions, report: 'spirit-animal-p02-r02-report-v1' } };
+    const second = { ...quiz, versions: { ...quiz.versions, report: 'spirit-animal-p02-r02-report-v2' } };
+    const prior = buildCandidateReport(second, result, engine.answers).winners.find(item => item.key === 'dolphin');
+    assert.deepEqual(prior.evidence, dolphin.evidence);
+    assert.deepEqual(prior.basis.contributions, dolphin.basis.contributions.map(({ questionNumber, ...row }) => row));
     const oldReport = buildCandidateReport(previous, result, engine.answers);
     const old = oldReport.winners.find(item => item.key === 'dolphin');
     assert.deepEqual(old.evidence.map(row => row.optionId), ['A-02-A', 'A-03-A']);

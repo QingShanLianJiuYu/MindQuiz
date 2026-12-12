@@ -4,6 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getCandidateTest } from '../../js/productContent.js';
+import { fromTest, versionDraft } from '../../scripts/content-workbench/contract.js';
 import { startContentInspector } from '../../scripts/serve-content-inspector.mjs';
 
 const [directory, ...extra] = process.argv.slice(2);
@@ -19,11 +21,14 @@ const raw = await readFile(file);
 assert.equal(sha(raw), '18a6b1c603d38b6ca218db8a32a5692390086846947829eac4f3fc5c1da82a0e');
 const original = JSON.parse(raw);
 assert.equal(original.source.versions.report, 'spirit-animal-p02-r02-report-v1');
-const expected = structuredClone(original);
-expected.revision++;
-expected.source.versions.report = 'spirit-animal-p02-r02-report-v2';
-// Independently computed from sorted UTF-8 JSON of the content fields with source.versions.report v2.
-expected.versions.content = 'spirit-animal-workbench-content-92c68bee251ad07fa7b5c9c6fecea2d954842c43f75247c8b88b407db2e786e9';
+// Keep both the archived v1 source and the verified output of the earlier v1 → v2 migration.
+const archivedV2 = structuredClone(original);
+archivedV2.revision++;
+archivedV2.source.versions.report = 'spirit-animal-p02-r02-report-v2';
+archivedV2.versions.content = 'spirit-animal-workbench-content-92c68bee251ad07fa7b5c9c6fecea2d954842c43f75247c8b88b407db2e786e9';
+const expected = structuredClone(archivedV2);
+expected.source.versions.report = 'spirit-animal-p02-r02-report-v3';
+expected.versions.content = 'spirit-animal-workbench-content-f94fb50e887fc91d1ce395ce46ec0bacf8aebfa7db2f3c9733372a935289a455';
 
 const site = await startContentInspector({ profile: 'v32', directory });
 async function delayedEditor(page) {
@@ -54,7 +59,7 @@ async function delayedEditor(page) {
 const choose = async (page, input, files) => {
   await page.locator('main.desk').waitFor();
   if (input === '#upgrade-file' && await page.locator(input).isHidden()) {
-    await page.locator('summary').filter({ hasText: '迁移旧版角色草稿' }).click();
+    await page.locator('summary').filter({ hasText: '迁移旧版草稿或进度' }).click();
   }
   await page.locator(input).setInputFiles(files);
   await page.locator('#editor:not([inert])').waitFor();
@@ -68,12 +73,100 @@ const feedback = page => page.locator('#feedback.error').innerText();
 const guardsClose = page => page.evaluate(() =>
   !window.dispatchEvent(new Event('beforeunload', { cancelable: true })));
 
-async function download(page) {
-  const [item] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
+async function download(page, progress = false) {
+  const action = progress ? '#save-progress' : '#export';
+  const [item] = await Promise.all([page.waitForEvent('download'), page.locator(action).click()]);
+  assert.equal(item.suggestedFilename().endsWith('.progress.json'), progress);
   const buffer = await readFile(await item.path());
   assert.match(await status(page), /已请求导出/);
   await page.locator('#confirm-download').click();
   return { name: item.suggestedFilename(), mimeType: 'application/json', buffer };
+}
+
+// Bind the old drafts to their pre-upgrade bytes, including a copy with its own ID.
+async function previous(id, copy, version, digest) {
+  const draft = fromTest(getCandidateTest(id), copy);
+  draft.source.versions.report = id + '-p02-r02-report-v' + version;
+  const old = await versionDraft(draft);
+  assert.equal(sha(JSON.stringify(old)), digest);
+  return old;
+}
+
+function progress(draft) {
+  const ordered = (_, value) => !value || typeof value !== 'object' || Array.isArray(value) ? value
+    : Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]]));
+  const sha256 = sha(JSON.stringify({ progress: 1, draft, resultOrder: Object.keys(draft.results) }, ordered));
+  return { ...json({ progress: 1, draft, sha256 }), name: 'old.progress.json' };
+}
+
+async function migrations(browser) {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  page.setDefaultTimeout(7000);
+  const prompts = [], errors = [], results = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('dialog', async dialog => { prompts.push(dialog.message()); await dialog.accept(); });
+  await page.goto(site.origin + '/content-workbench/');
+  const partial = { ...original, name: '' };
+  const badHash = JSON.parse(progress(partial).buffer);
+  badHash.draft.summary += '改动';
+  for (const invalid of [
+    { ...json(badHash), name: 'test.progress.json' }, { ...progress(partial), name: 'test.json' },
+    { ...json(original), name: 'test.progress.json' }, progress(original),
+    progress({ ...partial, publication: 'approved' }), progress({ ...partial, revision: Number.MAX_SAFE_INTEGER }),
+    progress({ ...partial, source: { ...partial.source, versions: { ...partial.source.versions,
+      report: 'communication-style-p02-r02-report-v2' } } }),
+  ]) {
+    await choose(page, '#upgrade-file', invalid);
+    assert.ok(await feedback(page));
+    assert.ok(await page.locator('#welcome').isVisible());
+    assert.deepEqual(prompts, []);
+  }
+  const communication = await previous('communication-style', 'previous-conversation', 2,
+    '50cf3c497f68ae463368d5c1bc317e2ecd71440882cd9cdd4fddb2c562dc01bb');
+  const happiness = await previous('happiness-source', 'happiness-source', 1,
+    '8f63b8fd2720b3b69e0dab21b16b423568212ea61f68e4f64afbd1a4bdd622c1');
+  for (const [old, version, content] of [
+    [original, 3, expected.versions.content], [archivedV2, 3, expected.versions.content],
+    [communication, 3, 'previous-conversation-workbench-content-2a10e69e8d9ac913cdfc201d9f01e7bc5a1c8df6823c291a7a5eeff22f62c466'],
+    [happiness, 2, 'happiness-source-workbench-content-93e96ac0040e4525d316cfca7484b3e9357c16b37ed9a1761e7e4d0d55d3908f'],
+  ]) {
+    const next = structuredClone(old);
+    next.revision++;
+    next.source.versions.report = old.source.id + '-p02-r02-report-v' + version;
+    next.versions.content = content;
+    const unfinished = { ...old, name: '', revision: old.revision + 1 };
+    for (const input of [json(old), progress(unfinished)]) {
+      await choose(page, '#import-file', input);
+      assert.match(await feedback(page), /来源/);
+      await choose(page, '#upgrade-file', input);
+      assert.equal(prompts.length, 1);
+      assert.ok(prompts.pop().includes('报告从 ' + old.source.versions.report.split('-').at(-1) + ' 更新到 v' + version));
+      assert.ok(await guardsClose(page));
+      if (input.name.endsWith('.progress.json')) {
+        assert.match(await status(page), /未完成稿.*尚未导出/);
+        for (const action of ['#preview', '#export']) {
+          await page.locator(action).click();
+          assert.match(await feedback(page), /结构错误/);
+          assert.ok(await page.locator('#session').isHidden());
+          assert.deepEqual(await history(page), []);
+        }
+        next.revision = unfinished.revision + 1;
+        const saved = await download(page, true);
+        assert.deepEqual(saved.buffer, progress({ ...unfinished, source: next.source, revision: next.revision }).buffer);
+        await page.reload();
+        await choose(page, '#import-file', saved);
+        assert.match(await status(page), /未完成稿.*文件已核对/);
+        await page.locator('[data-path=name]').fill(old.name);
+      }
+      const full = await download(page);
+      assert.deepEqual(JSON.parse(full.buffer), next);
+      results.push({ from: old.source.versions.report, input: input.name, sha256: sha(full.buffer) });
+      await page.reload();
+    }
+  }
+  assert.deepEqual(errors, []);
+  await page.close();
+  return results;
 }
 
 async function preserveHistory(browser) {
@@ -262,8 +355,9 @@ try {
   assert.deepEqual(errors, []);
   assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
   const preserved = await preserveHistory(browser);
+  const upgrades = await migrations(browser);
   console.log(JSON.stringify({ engine: engine.name(), version: browser.version(), delayedEditor: true, rejected, confirm: dialogs[0][1],
-    revision: expected.revision, versions: expected.versions, sha256: sha(upgraded.buffer), preserved, preview: 'CDBADBBCAC → fox' }));
+    revision: expected.revision, versions: expected.versions, sha256: sha(upgraded.buffer), preserved, upgrades, preview: 'CDBADBBCAC → fox' }));
 } finally {
   await browser?.close();
   await site.close();

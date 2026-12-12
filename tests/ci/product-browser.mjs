@@ -517,6 +517,22 @@ async function assertResult(page, site, id, expected, { assertArtwork = true } =
     assert.ok(evidence.every(piece => observed.selectedOptions.some(choice =>
       choice.text === piece.text && choice.question === piece.question && (!expected.scores || choice.scores[direction] > 0))),
     'evidence names the actual selected answer and question contributing to the displayed direction');
+    if (['spirit-animal', 'communication-style', 'happiness-source'].includes(id)) {
+      const rationale = await entry.locator('.mq-result-rationale').innerText();
+      for (const item of evidence) assert.ok(rationale.includes(item.text), 'the reason cites this answer sheet');
+      const details = entry.locator('.mq-breakdown');
+      assert.equal(await details.evaluate(el => el.open), false);
+      const lines = await details.locator('li').evaluateAll(rows => rows.map(row => [
+        row.querySelector('small').textContent, row.querySelector('span').textContent, row.querySelector('b').textContent,
+      ]));
+      const expectedLines = observed.selectedOptions.map(({ text, scores }, index) => ({
+        text, number: index + 1, weight: scores[direction], top: Math.max(...Object.values(scores)),
+      })).filter(item => item.weight > 0).sort((a, b) => b.weight - a.weight);
+      assert.deepEqual(lines, expectedLines.map(item => [
+        `第 ${item.number} 题`, item.text, `${item.weight === item.top ? '主分' : '辅分'} +${item.weight}`,
+      ]));
+      assert.equal(expectedLines.reduce((sum, item) => sum + item.weight, 0), expected.topScore);
+    }
   }
   const report = await modal(page).innerText();
   const method = modal(page).locator('.mq-report-grid aside');
@@ -764,7 +780,7 @@ async function verifyHistory(page, site, filename, id, expected) {
   assert.equal(summary.testName, testName);
   assert.deepEqual(Object.keys(summary.version).sort(), ['content', 'report', 'scoring']);
   assert.ok(summary.winners.every(winner => Object.keys(winner).sort().join(',') === 'key,name'));
-  if (id === 'communication-style') assert.equal(summary.version.report, 'communication-style-p02-r02-report-v2');
+  if (id === 'communication-style') assert.equal(summary.version.report, 'communication-style-p02-r02-report-v3');
   assert.deepEqual(summary.winners.map(winner => winner.key).sort(), expected.keys, 'only the exact winner summaries are saved');
   if (id === 'ei-person' || id === 'meeting-role') {
     for (const version of ['content', 'scoring', 'report']) {

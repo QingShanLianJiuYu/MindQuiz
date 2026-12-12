@@ -219,32 +219,42 @@ async function readDraft(file, progress = false) {
 
 // Only the editor can propose this migration. Ordinary import and candidate
 // admission still require an exact current source. Never mix revision histories.
+const reportUpgrades = new Map([
+  ['spirit-animal-p02-r02-report-v1', 'spirit-animal-p02-r02-report-v3'],
+  ['spirit-animal-p02-r02-report-v2', 'spirit-animal-p02-r02-report-v3'],
+  ['communication-style-p02-r02-report-v2', 'communication-style-p02-r02-report-v3'],
+  ['happiness-source-p02-r02-report-v1', 'happiness-source-p02-r02-report-v2'],
+]);
 async function upgradeReport(file) {
-  const old = parseDraft(await readJson(file));
-  if (!await verifyVersions(old)) throw new Error('内容与版本摘要不一致，请检查旧文件。');
-  const current = tests.find(test => test.id === 'spirit-animal');
+  const json = await readJson(file);
+  const progress = /\.progress\.json$/iu.test(file.name);
+  const old = progress ? await parseProgress(json) : parseDraft(json);
+  if (!progress && !await verifyVersions(old)) throw new Error('内容与版本摘要不一致，请检查旧文件。');
+  const current = tests.find(test => test.id === old.source?.id);
   const previous = old.source?.versions;
-  if (!current || old.source?.id !== current.id ||
-      previous.content !== 'spirit-animal-p02-r01-content-v1' ||
+  if (!current || previous.content !== current.id + '-p02-r01-content-v1' ||
       previous.scoring !== 'p02-r01-weighted-highest-ties-v1' ||
-      previous.report !== 'spirit-animal-p02-r02-report-v1' ||
-      current.versions.report !== 'spirit-animal-p02-r02-report-v2') {
-    throw new Error('仅支持由灵魂动物报告 v1 创建的完整草稿。当前版本请使用普通导入。');
+      reportUpgrades.get(previous.report) !== current.versions.report) {
+    throw new Error('仅支持灵魂动物报告 v1、v2，沟通风格报告 v2 和幸福来源报告 v1。当前版本请使用普通导入。');
   }
   if (old.id === draft?.id) throw new Error('这项测试已在编辑，请在独立标签页迁移。');
   const candidate = structuredClone(old);
   candidate.revision++;
   candidate.source.versions.report = current.versions.report;
   inspectSource(candidate);
-  const next = await versionDraft(candidate);
+  // Check the new envelope and size without minting executable versions.
+  if (progress) await serializeProgress(candidate);
+  const next = progress ? candidate : await versionDraft(candidate);
   if (next.versions.report !== old.versions.report || next.versions.scoring !== old.versions.scoring) {
     throw new Error('迁移会改变草稿的报告或计分，已取消。');
   }
-  const prompt = `将 ${old.id} 的草稿 v${old.revision} 迁移为 v${next.revision}？\n` +
-    '上游报告从 v1 更新到 v2。草稿的文字、选项和计分保持原样。新版本仍待审核，需要另行导出。';
+  const prompt = `将 ${old.id} 的${progress ? '未完成稿' : '草稿'} v${old.revision} 迁移为 v${next.revision}？\n` +
+    `「${current.name}」的报告从 ${previous.report.split('-').at(-1)} 更新到 ${current.versions.report.split('-').at(-1)}。` +
+    '草稿的文字、选项和计分保持原样。新版本仍待审核，需要另行导出。';
   if (!confirm(prompt) || !canLeave()) return;
   openDraft(next, false);
-  feedback(`已将旧稿 v${old.revision} 迁移为 v${next.revision}，请预览核对并另行导出。旧文件未变。`);
+  const instruction = progress ? '请另存未完成稿。补齐并校验后才可预览。' : '请预览核对并另行导出。';
+  feedback(`已将旧稿 v${old.revision} 迁移为 v${next.revision}。${instruction}旧文件未变。`);
 }
 
 async function importDrafts(files) {

@@ -254,16 +254,35 @@ const reportFormats = {
   },
 };
 
-function scoreExplanation(winner) {
+function scoreExplanation(test, winner) {
   const { score, primary, contributions } = winner.basis;
+  const numbered = contributions[0]?.questionNumber !== undefined;
+  const examples = winner.evidence.map(item => `「${item.text}」`).join('和');
+  const lead = numbered ? `<p class="mq-result-rationale">你选的${text(examples)}${winner.evidence.length > 1 ? '都' : ''}给「${text(winner.name)}」加了分。</p>` : '';
   const secondary = contributions.length - primary;
-  const source = primary === 0 ? `全部来自 ${secondary} 次辅分`
-    : secondary === 0 ? `全部来自 ${primary} 次主分` : `来自 ${primary} 次主分和 ${secondary} 次辅分`;
-  return `<p class="mq-score-note">${text(winner.name)}的 ${score} 分${source}。</p>
+  const counts = [primary && `${primary} 次主分`, secondary && `${secondary} 次辅分`].filter(Boolean);
+  const source = (counts.length === 1 ? '全部来自 ' : '来自 ') +
+    counts.map(count => `<span>${count}</span>`).join('和 ');
+  const rule = numbered
+    ? '同一个选择可以给几个方向加分。得分最多的方向记主分，其他有分的方向记辅分。两种分都算，总分同为最高时并列。分数只用于这次排序。'
+    : '同一个选择可以给多个角色加分。拿到这个选项最高分的角色记主分，其他有加分的角色记辅分。最后按总分选出角色。';
+  return `${lead}<p class="mq-score-note">${text(winner.name)}的 ${score} 分${source}。</p>
     <details class="mq-breakdown">
       <summary>查看全部 ${contributions.length} 次加分</summary>
-      <p>同一个选择可以给多个角色加分。拿到这个选项最高分的角色记主分，其他有加分的角色记辅分。最后按总分选出角色。</p>
-      <ul>${contributions.map(item => `<li><span>${text(item.text)}</span><b>${item.primary ? '主分' : '辅分'} +${item.weight}</b></li>`).join('')}</ul>
+      <p>${rule}</p>
+      <ul>${contributions.map(item => {
+        const number = numbered ? `<small>第 ${item.questionNumber} 题</small>` : '';
+        let also = '';
+        if (numbered && !item.primary) {
+          const question = test.questions[item.questionNumber - 1];
+          const { scores } = question.options.find(option => option.id === item.optionId);
+          const top = Math.max(...Object.values(scores));
+          const names = Object.keys(scores).filter(key => scores[key] === top).map(key => test.results[key].name);
+          also = `<small>同一选择还给「${text(names.join('」「'))}」<strong>主分 +${top}</strong></small>`;
+        }
+        const weight = `<b>${item.primary ? '主分' : '辅分'} +${item.weight}</b>`;
+        return `<li><div>${number}${weight}</div><span>${text(item.text)}</span>${also}</li>`;
+      }).join('')}</ul>
     </details>`;
 }
 
@@ -275,8 +294,8 @@ function reportEvidence(test, evidence, basis) {
     const contribution = basis?.contributions.find(row => row.optionId === signal.optionId);
     return `<li data-option-id="${text(signal.optionId)}">
       <strong>${text(signal.text)}</strong><span>${text(question?.question)}</span>
-      ${contribution ? `<span class="mq-weight">${contribution.primary ? '主分' : '辅分'} +${signal.weight}</span>`
-        : auxiliary ? '<span>按规则给这一方式加辅分。</span>' : ''}
+      ${contribution ? `<span class="mq-weight">${contribution.primary ? '主分' : '辅分'} +${signal.weight}</span>` : ''}
+      ${auxiliary ? '<span>按规则给这一方式加辅分。</span>' : ''}
     </li>`;
   }).join('')}</ul>`;
 }
@@ -292,8 +311,8 @@ function reportEntry(test, winner, format, tied) {
     <div class="mq-result-entry-head">
       <h3 data-result-heading tabindex="-1">${text(tied ? winner.name : winner.basis ? `为什么是${winner.name}？` : format.heading)}</h3>
       ${roleCaption && (tied || !winner.basis) ? `<p class="mq-result-headline">${text(roleCaption)}</p>` : ''}
-      ${(tied || winner.basis) && winner.rationale ? `<p class="mq-result-rationale">${text(winner.rationale)}</p>` : ''}
-      ${winner.basis ? scoreExplanation(winner) : ''}
+      ${(tied || winner.basis) && !winner.basis?.contributions[0]?.questionNumber && winner.rationale ? `<p class="mq-result-rationale">${text(winner.rationale)}</p>` : ''}
+      ${winner.basis ? scoreExplanation(test, winner) : ''}
     </div>
     ${tied && test.reportKind === 'character' ? reportArtwork(winner) : ''}
     ${format.sections.map(([key, heading]) => {
@@ -351,7 +370,7 @@ export function renderCandidateResult(test, report, container, { saved = false, 
         <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${tied ? '并列结果' : text(winners[0].name)}</h2>
         ${tied ? `<button type="button" class="mq-link" data-action="candidate-report-actions">${report.counts ? '跳到分享预览' : '跳到分享与保存'}</button>` : ''}
         ${roleCard ? `<p class="mq-result-headline">${text(winners[0].headline)}</p>${roleCard}`
-          : `<p class="mq-lead">${text(tied ? '这些结果在本次选择中的分数相同。可选择一个结果查看依据。' : (winners[0].rationale || format.summary))}</p>`}
+          : `<p class="mq-lead">${text(tied ? '这些结果在本次选择中的分数相同。可选择一个结果查看依据。' : (winners[0].basis ? format.summary : winners[0].rationale || format.summary))}</p>`}
         ${near.length ? '<p class="mq-hint">还有相差 1 分的选法，依据与建议见下方。</p>' : ''}
         ${tied ? `<ul class="mq-winner-list" aria-label="本次并列结果">${winners.map(winner => `<li><button type="button" data-action="candidate-report-jump" data-winner-key="${text(winner.key)}">${text(winner.name)}</button></li>`).join('')}</ul>` : ''}
       </div>

@@ -171,7 +171,7 @@ async function revise(page) {
   assert.deepEqual(original.source, { id, versions: {
     content: 'communication-style-p02-r01-content-v1',
     scoring: 'p02-r01-weighted-highest-ties-v1',
-    report: 'communication-style-p02-r02-report-v2',
+    report: 'communication-style-p02-r02-report-v3',
   } });
   await page.locator('#preview').click();
   await play(page, original, before);

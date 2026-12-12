@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import { allTests } from '../../js/data.js';
 import { buildCandidateReport, getCandidateTest } from '../../js/productContent.js';
@@ -130,6 +131,66 @@ test('history practices require a complete, unambiguous match with the bundled e
   assert.deepEqual(candidateHistoryPractices(row, null), []);
   assert.deepEqual(candidateHistoryPractices({ ...row, testId: 'other' }, { ...quiz, id: 'other' }), []);
 });
+
+// SHA-256 of JSON [key, name, action] rows sorted by key, extracted from
+// a9c5c2b before the report revisions. No current action is the source of an old one.
+for (const [id, revision, digest] of [
+  ['spirit-animal', 2, '34a33daf48604bda74a088f767776cb3742967d4b55e1783fb639e5b77b5021a'],
+  ['communication-style', 2, '5afb6cb7c7e3819ec8706dbd5e94deb5c959c740432454dbf1e4489362cf3203'],
+  ['happiness-source', 1, '5a9da1c60b559b3768c7c00e56a9a903b0918af002a1e0cbf1f24d931f4747b1'],
+]) {
+  const current = getCandidateTest(id);
+  const version = {
+    content: `${id}-p02-r01-content-v1`,
+    scoring: 'p02-r01-weighted-highest-ties-v1',
+    report: `${id}-p02-r02-report-v${revision}`,
+  };
+  const winners = Object.keys(current.results).sort().map(key => ({ key, name: current.results[key].name }));
+  const row = { testId: id, testName: current.name, version, winners, completedAt: '2026-12-01T00:00:00.000Z' };
+
+  test(`${id} reads every previous action independently of the current report without modifying history`, context => {
+    const bytes = JSON.stringify([row]);
+    const storage = useLocalStorage(context, { [historyKey]: bytes });
+    const { records: [stored] } = readCandidateHistory();
+    assert.deepEqual(stored, row);
+    assert.deepEqual(current.versions, { ...version, report: `${id}-p02-r02-report-v${revision + 1}` });
+    const archived = candidateHistoryPractices(stored, {
+      ...current, get results() { assert.fail('Archived actions must come from their original edition'); },
+    });
+    assert.equal(archived.length, winners.length);
+    const rows = archived.map(({ name, action }, i) => [winners[i].key, name, action]);
+    assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'), digest);
+    for (const [index, winner] of winners.entries()) {
+      assert.deepEqual(candidateHistoryPractices({ ...stored, winners: [winner] }, current), [archived[index]]);
+    }
+    const tie = { ...stored, winners: [winners[1], winners[0]] };
+    assert.deepEqual(candidateHistoryPractices(tie, current), [archived[1], archived[0]]);
+    const revised = { ...stored, version: current.versions };
+    assert.deepEqual(candidateHistoryPractices(revised, current), archived);
+    assert.equal(hasCandidateSummary(revised), false);
+    assert.equal(saveCandidateReport(current, stored), false);
+    assert.equal(storage.setItem.mock.callCount(), 0);
+    assert.equal(storage.removeItem.mock.callCount(), 0);
+    assert.equal(storage.getItem(historyKey), bytes);
+  });
+
+  test(`${id} rejects lookalike editions and a partially matching historical tie`, () => {
+    const lookup = changes => candidateHistoryPractices({ ...row, ...changes }, current);
+    for (const change of [
+      { report: `${id}-p02-r02-report-v${revision - 1}` },
+      { report: `${id}-p02-r02-report-v${revision + 2}` },
+      { report: version.report + ' ' }, { content: version.content + '-copy' },
+      { scoring: version.scoring + '-copy' }, { extra: 'unknown' },
+    ]) assert.deepEqual(lookup({ version: { ...version, ...change } }), []);
+    assert.deepEqual(lookup({ testId: 'other' }), []);
+    const renamed = { ...current, name: current.name + '!' };
+    assert.deepEqual(candidateHistoryPractices({ ...row, testName: renamed.name }, renamed), []);
+    const [first, second] = winners;
+    for (const invalid of [first, null, { ...second, name: first.name }, { ...second, key: 'constructor' }]) {
+      assert.deepEqual(lookup({ winners: [first, invalid] }), []);
+    }
+  });
+}
 
 test('neither existing duplicates nor a second summary arriving during confirmation authorizes removal', async context => {
   const storage = useLocalStorage(context);

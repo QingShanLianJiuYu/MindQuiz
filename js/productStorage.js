@@ -150,19 +150,69 @@ export function readCandidateHistory({ forClear = false } = {}) {
   }
 }
 
-// A history row may point at generic text in this edition. Never reconstruct
-// an attempt, or use a partial match to pick one side of a tie.
+// Exact public actions from a9c5c2b. These editions are only for reading
+// summaries, never for reconstructing answers or authorizing a new save.
+function freezePracticeEdition(name, versions, results) {
+  for (const result of Object.values(results)) Object.freeze(result);
+  return Object.freeze({ name, versions: Object.freeze(versions), results: Object.freeze(results) });
+}
+
+const previousPracticeEditions = Object.freeze({
+  'spirit-animal': freezePracticeEdition('你的灵魂动物是什么？', {
+    content: 'spirit-animal-p02-r01-content-v1',
+    scoring: 'p02-r01-weighted-highest-ties-v1',
+    report: 'spirit-animal-p02-r02-report-v2',
+  }, {
+    wolf: { name: '狼', action: '下次约朋友出门，试着确认一个大家都能到的时间，并给迟到的人留一个会合点。' },
+    eagle: { name: '鹰', action: '给两个待选计划各写一句「一周后我希望看到什么」，再给更贴近的一项写下第一步。' },
+    bear: { name: '熊', action: '排满的一天里，选一件可以挪后的事，把腾出的时间留给一顿饭或一小段休息。' },
+    fox: { name: '狐狸', action: '下次一个小计划卡住，问一句「除了等回复，我还能找谁确认？」只试一条备选。' },
+    owl: { name: '猫头鹰', action: '回一条有歧义的消息前，试着问「你说的调整，指时间还是分工？」' },
+    dolphin: { name: '海豚', action: '下次同行意见不一，试着每人问一个最想保留的环节，再选一件大家能一起做的事。' },
+    deer: { name: '鹿', action: '朋友倾诉到一半停下来时，可以问「你想接着说，还是先歇一会儿？」' },
+    leopard: { name: '豹', action: '挑一个卡住的小计划，花五分钟做一个可删掉的草稿，然后决定要不要继续。' },
+    butterfly: { name: '蝴蝶', action: '给一个周末习惯只换一个元素，比如和同一位朋友改去没走过的一段路。' },
+    turtle: { name: '龟', action: '把一件费力的事切成今天能完成的一段，提前写好「做到哪里就可以停」。' },
+    lion: { name: '狮子', action: '小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」' },
+    snake: { name: '蛇', action: '信息不足又有人催回复时，试说「我还要核对一件事，今晚给你回复」。' },
+  }),
+  'communication-style': freezePracticeEdition('你的沟通风格是什么？', {
+    content: 'communication-style-p02-r01-content-v1',
+    scoring: 'p02-r01-weighted-highest-ties-v1',
+    report: 'communication-style-p02-r02-report-v2',
+  }, {
+    direct: { name: '先讲重点', action: '下次群里需要定分工，可以说「我先整理出一页提纲，今晚发。你最担心哪一步？」' },
+    analytical: { name: '先核对信息', action: '看到两份记录不一致时，可以说「我这份写的是周四。我们先对一下日期，再决定按哪份安排？」' },
+    expressive: { name: '先说感受与意图', action: '可以说「我有点担心时间太紧，因为人数还没确认。我们先确认谁能来吗？」' },
+    amiable: { name: '先听清彼此需求', action: '可以问「现在你想我先听一会儿，还是一起想一个下一步？」' },
+  }),
+  'happiness-source': freezePracticeEdition('你的幸福感来源于什么？', {
+    content: 'happiness-source-p02-r01-content-v1',
+    scoring: 'p02-r01-weighted-highest-ties-v1',
+    report: 'happiness-source-p02-r02-report-v1',
+  }, {
+    relational: { name: '连接与陪伴', action: '如果想再试一次，这周问候一个你想联系的人，发一句无需及时回复的话。' },
+    achievement: { name: '推进与完成', action: '愿意的话，挑一件十五分钟内能做到的小事，结束后想一想自己想保留哪一步。' },
+    freedom: { name: '探索与选择', action: '愿意的话，为一次散步或休息自己挑时间、地点或路线。只改一项就行。' },
+    serenity: { name: '安静与舒缓', action: '如果今天有余力，可以留十分钟慢慢喝杯水或听一首歌。也可以先不安排。' },
+  }),
+});
+
+// A tie gets all of its actions from a single matching edition or none at all.
 const practiceTests = new Set(['spirit-animal', 'communication-style', 'happiness-source', 'ei-person', 'meeting-role']);
 export function candidateHistoryPractices(record, test) {
   if (!practiceTests.has(test?.id) || record?.testId !== test.id || record.testName !== test.name ||
-      !validVersion(record.version) || !versionKeys.every(key => record.version[key] === test.versions[key]) ||
-      !Array.isArray(record.winners) || !record.winners.length) return [];
+      !validVersion(record.version) || !Array.isArray(record.winners) || !record.winners.length) return [];
+  const previous = Object.hasOwn(previousPracticeEditions, test.id) ? previousPracticeEditions[test.id] : null;
+  const edition = previous?.versions.report === record.version.report ? previous : test;
+  if (record.testName !== edition.name || Object.keys(record.version).length !== versionKeys.length ||
+      !versionKeys.every(key => Object.hasOwn(record.version, key) && record.version[key] === edition.versions[key])) return [];
   const practices = [];
   const seen = new Set();
   for (const winner of record.winners) {
     const key = winner?.key;
-    if (typeof key !== 'string' || seen.has(key) || !Object.hasOwn(test.results, key)) return [];
-    const { name, action } = test.results[key];
+    if (typeof key !== 'string' || seen.has(key) || !Object.hasOwn(edition.results, key)) return [];
+    const { name, action } = edition.results[key];
     if (winner.name !== name || typeof action !== 'string' || !action.trim()) return [];
     seen.add(key);
     practices.push({ name, action });

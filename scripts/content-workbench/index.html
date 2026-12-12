@@ -32,9 +32,10 @@
         <label class="upload">导入本机 JSON<input type="file" id="import-file" multiple accept=".json,application/json"></label>
         <p>可同时选取同一测试的 1 至 12 个完整版本，按版本号打开最新版。未完成的进度文件请单独导入。</p>
         <details>
-          <summary>迁移旧版角色草稿</summary>
-          <p>灵魂动物的报告解释已升级到 v2。若完整草稿来自 v1，可保留你的文字和权重，另存为新版本。请保留旧文件。</p>
-          <label>选择一份完整草稿<input type="file" id="upgrade-file" accept=".json,application/json"></label>
+          <summary>迁移旧版草稿或进度</summary>
+          <p>支持灵魂动物报告 v1、v2，沟通风格报告 v2 和幸福来源报告 v1。迁移只更新报告来源，保留你的文字和权重。</p>
+          <p>每次选择一份文件，迁移后请另存并保留原件。未完成稿仍须补齐并校验。</p>
+          <label>选择旧稿或 .progress.json 文件<input type="file" id="upgrade-file" accept=".json,application/json"></label>
         </details>
         <section id="revisions" hidden>
           <h2>版本记录</h2>

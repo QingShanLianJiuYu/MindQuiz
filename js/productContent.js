@@ -213,7 +213,7 @@ const spiritAnimal = defineCandidate({
     limitation: '观察时间太长，伙伴可能不知道你是否会回应。可以先约一个回复时间。',
     action: '信息不足又有人催回复时，试说「我还要核对一件事，今晚给你回复」。',
   },
-}, { reportRevision: 2 });
+}, { reportRevision: 3 });
 
 const communicationStyle = defineCandidate({
   id: 'communication-style',
@@ -301,7 +301,7 @@ const communicationStyle = defineCandidate({
     limitation: '当安排也影响到你时，听完之后给出你能接受的选项。',
     action: '可以问「现在你想我先听一会儿，还是一起想一个下一步？」',
   },
-}, { reportRevision: 2 });
+}, { reportRevision: 3 });
 
 const happinessSource = defineCandidate({
   id: 'happiness-source',
@@ -389,7 +389,7 @@ const happinessSource = defineCandidate({
     limitation: '很难留出整段安静时，可以只空两分钟。休息的长短不代表生活过得好坏。',
     action: '如果今天有余力，可以留十分钟慢慢喝杯水或听一首歌。也可以先不安排。',
   },
-});
+}, { reportRevision: 2 });
 
 const candidateTests = {
   'spirit-animal': spiritAnimal,
@@ -429,8 +429,12 @@ export function buildCandidateReport(test, result, answers) {
   }
   const resultKeys = Object.keys(test.results);
   if (scoreByKey.size !== resultKeys.length) return null;
-  const explainWeights = test.reportKind === 'character' &&
-    test.versions?.report === 'spirit-animal-p02-r02-report-v2';
+  const numbered = (test.reportKind === 'character' && test.versions?.report === 'spirit-animal-p02-r02-report-v3') ||
+    (test.reportKind === 'communication' && test.versions?.report === 'communication-style-p02-r02-report-v3') ||
+    (test.reportKind === 'reflection' && test.versions?.report === 'happiness-source-p02-r02-report-v2');
+  const explainWeights = numbered || (test.reportKind === 'character' &&
+    test.versions?.report === 'spirit-animal-p02-r02-report-v2');
+  const questionNumbers = numbered ? new Map(test.questions.map((row, index) => [row.id, index + 1])) : null;
   // Every report must match this answer set, even when it hides the score table.
   for (const key of resultKeys) {
     let total = 0;
@@ -458,14 +462,17 @@ export function buildCandidateReport(test, result, answers) {
     if (explainWeights) {
       // Keep the first example. Break a tie for second place in favor of
       // a primary contribution if neither example would otherwise show one.
-      if (primary.size && shown.length === 2 && !shown.some(row => primary.has(row.questionId))) {
+      if (test.reportKind === 'character' && primary.size && shown.length === 2 && !shown.some(row => primary.has(row.questionId))) {
         const replacement = evidence.find(row => row.weight === shown[1].weight && primary.has(row.questionId));
         if (replacement) shown[1] = replacement;
       }
       winner.basis = {
         score: scoreByKey.get(key),
         primary: primary.size,
-        contributions: evidence.map(row => ({ ...row, primary: primary.has(row.questionId) })),
+        contributions: evidence.map(row => ({
+          ...row, primary: primary.has(row.questionId),
+          ...(numbered ? { questionNumber: questionNumbers.get(row.questionId) } : {}),
+        })),
       };
     }
     return winner;
