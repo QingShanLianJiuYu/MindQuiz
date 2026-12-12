@@ -213,7 +213,7 @@ const spiritAnimal = defineCandidate({
     limitation: '观察时间太长，伙伴可能不知道你是否会回应。可以先约一个回复时间。',
     action: '信息不足又有人催回复时，试说「我还要核对一件事，今晚给你回复」。',
   },
-});
+}, { reportRevision: 2 });
 
 const communicationStyle = defineCandidate({
   id: 'communication-style',
@@ -429,7 +429,9 @@ export function buildCandidateReport(test, result, answers) {
   }
   const resultKeys = Object.keys(test.results);
   if (scoreByKey.size !== resultKeys.length) return null;
-  if (test.nearScoreGap !== undefined) {
+  const explainWeights = test.reportKind === 'character' &&
+    test.versions?.report === 'spirit-animal-p02-r02-report-v2';
+  if (explainWeights || test.nearScoreGap !== undefined) {
     for (const key of resultKeys) {
       let total = 0;
       for (const option of choices.values()) total += option.scores[key] ?? 0;
@@ -441,14 +443,33 @@ export function buildCandidateReport(test, result, answers) {
 
   const winnerKeys = resultKeys.filter(key => scoreByKey.get(key) === max);
   function entry(key) {
+    const primary = new Set();
     const evidence = [];
     test.questions.forEach((question, questionIndex) => {
       const option = choices.get(questionIndex);
       const weight = option.scores[key];
+      if (explainWeights && weight > 0 && weight === Math.max(...Object.values(option.scores))) {
+        primary.add(question.id);
+      }
       if (weight > 0) evidence.push({ questionId: question.id, optionId: option.id, text: option.text, weight });
     });
     evidence.sort((a, b) => b.weight - a.weight);
-    return { key, ...test.results[key], evidence: evidence.slice(0, 2) };
+    const shown = evidence.slice(0, 2);
+    const winner = { key, ...test.results[key], evidence: shown };
+    if (explainWeights) {
+      // Keep the first example. Break a tie for second place in favor of
+      // a primary contribution if neither example would otherwise show one.
+      if (primary.size && shown.length === 2 && !shown.some(row => primary.has(row.questionId))) {
+        const replacement = evidence.find(row => row.weight === shown[1].weight && primary.has(row.questionId));
+        if (replacement) shown[1] = replacement;
+      }
+      winner.basis = {
+        score: scoreByKey.get(key),
+        primary: primary.size,
+        contributions: evidence.map(row => ({ ...row, primary: primary.has(row.questionId) })),
+      };
+    }
+    return winner;
   }
   const winners = winnerKeys.map(entry);
   if (winners.some(winner => winner.evidence.length === 0)) return null;

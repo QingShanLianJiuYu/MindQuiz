@@ -1,7 +1,7 @@
 const topics = {
   'spirit-animal': {
     label: '趣味故事', file: 'woodland', theme: 'animal',
-    accent: '#873c29', tone: '#f2e1d6', invitation: '走进十个故事场景，选出你想走的路线。',
+    accent: '#873c29', tone: '#f2e1d6', invitation: '如果我们在森林里迷了路，你会先做什么？',
   },
   'communication-style': {
     label: '沟通反思', file: 'conversation', theme: 'communication',

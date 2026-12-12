@@ -1,0 +1,150 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const [artifact, source, ...extra] = process.argv.slice(2);
+assert.ok(artifact && !extra.length, 'Usage: node tests/ci/product-role-journey-browser.mjs <artifact> [source]');
+const root = resolve(artifact);
+const internal = existsSync(resolve(root, 'internal-manifest.json'));
+const manifest = await readFile(resolve(root, internal ? 'internal-manifest.json' : 'artifact-manifest.json'));
+const scripts = source ? pathToFileURL(resolve(source, 'scripts') + '/') : new URL('../../scripts/', import.meta.url);
+const requireBrowser = createRequire(process.env.QA_BROWSER_DIR
+  ? resolve(process.env.QA_BROWSER_DIR, 'package.json') : import.meta.url);
+const { chromium, webkit } = requireBrowser('playwright');
+const engine = process.env.MQ_INTERNAL_WEBKIT === '1' ? webkit : chromium;
+const executablePath = engine === webkit ? process.env.MQ_WEBKIT_EXECUTABLE : process.env.MQ_CHROMIUM_EXECUTABLE;
+const site = internal
+  ? await (await import(new URL('serve-internal-candidate.mjs', scripts))).startInternalCandidate(root, { profile: 'v32' })
+  : await (await import(new URL('serve-candidate-artifact.mjs', scripts))).startCandidateArtifact({ root });
+
+// Fixed score and evidence expectations from the option weights, independent of the report renderer.
+const cases = [
+  ['CDBADBBCAC', ['fox'], 'fox', 7, ['A-06-B', 'A-07-B']],
+  ['AAAAAACDCB', ['dolphin'], 'dolphin', 8, ['A-02-A', 'A-10-B']],
+  ['AAAAAAAACB', ['owl', 'dolphin', 'lion'], 'dolphin', 8, ['A-02-A', 'A-10-B']],
+];
+
+const points = {
+  fox: [['A-06-B', '辅分 +2'], ['A-07-B', '辅分 +2'], ['A-04-A', '辅分 +1'], ['A-05-D', '辅分 +1'], ['A-10-C', '辅分 +1']],
+  dolphin: [['A-02-A', '辅分 +2'], ['A-03-A', '辅分 +2'], ['A-09-C', '辅分 +2'], ['A-10-B', '主分 +2']],
+};
+
+async function firstScreen(locator) {
+  assert.equal(await locator.count(), 1);
+  assert.ok(await locator.isVisible());
+  const box = await locator.evaluate(node => {
+    const { left, right, top, bottom } = node.getBoundingClientRect();
+    const hit = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
+    return { left, right, top, bottom, width: innerWidth, height: innerHeight, hit: node.contains(hit) };
+  });
+  assert.ok(box.hit && box.top >= 0 && box.left >= 0 && box.bottom <= box.height && box.right <= box.width,
+    locator + ' outside first screen or obscured ' + JSON.stringify(box));
+  return box;
+}
+
+async function journey(browser, viewport) {
+  const touch = viewport.width === 320;
+  const page = await browser.newPage({ viewport, hasTouch: touch, isMobile: touch, reducedMotion: 'reduce' });
+  page.setDefaultTimeout(8000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const action = name => page.locator('[data-action="' + name + '"]');
+  const press = locator => touch ? locator.tap() : locator.click();
+  const share = action('candidate-share');
+  const toggle = action('candidate-share-toggle');
+  async function preview(optedIn) {
+    const canvas = page.locator('.mq-share-preview canvas[data-card-variant="' + (optedIn ? 'role' : 'invite') + '"]');
+    await canvas.waitFor();
+    assert.equal(await toggle.isChecked(), optedIn);
+    const label = await canvas.getAttribute('aria-label');
+    const caption = await page.locator('.mq-share-preview figcaption').innerText();
+    for (const text of [label, caption]) {
+      assert.match(text, /如果我们在森林里迷了路，你会先做什么？/);
+      assert.doesNotMatch(text, /先试另一条路|加分|辅分|主分|7 分|智囊团|冷场/);
+      if (optedIn) assert.match(text, /狐狸/);
+      else {
+        assert.doesNotMatch(text, /狐狸|海豚|猫头鹰|狮子|狼|鹰|熊|鹿|豹|蝴蝶|龟|蛇|先试另一条路/);
+      }
+    }
+    return createHash('sha256').update(await canvas.evaluate(node => node.toDataURL())).digest('hex');
+  }
+
+  try {
+    await page.goto(site.origin + '/candidate/');
+    const card = page.locator('[data-action="open-intro"][data-test-id="spirit-animal"]');
+    assert.match(await card.innerText(), /森林/);
+    await press(card);
+    await page.waitForURL(site.origin + '/candidate/tests/spirit-animal');
+    const reports = [];
+    let headline, button;
+    for (const [answers, winners, key, score, expectedIds] of cases) {
+      const selected = new Map();
+      await press(action(reports.length ? 'restart-test' : 'start-test'));
+      for (const [index, letter] of [...answers].entries()) {
+        const id = 'A-' + String(index + 1).padStart(2, '0') + '-' + letter;
+        const option = page.locator('[data-action="select-option"][data-option-id="' + id + '"]');
+        selected.set(id, await option.locator('span:last-child').textContent());
+        await press(option);
+        await press(action('next-question'));
+      }
+      const role = page.locator('[data-result-key="' + key + '"]');
+      await role.waitFor();
+      assert.deepEqual(await page.locator('[data-result-key]').evaluateAll(nodes =>
+        nodes.map(node => node.dataset.resultKey)), winners);
+      const evidence = role.locator('.mq-evidence-list li');
+      const ids = await evidence.evaluateAll(nodes => nodes.map(node => node.dataset.optionId));
+      assert.deepEqual(ids, expectedIds);
+      assert.deepEqual(await evidence.locator('strong').allTextContents(), ids.map(id => selected.get(id)));
+      const note = await role.locator('.mq-score-note').innerText();
+      assert.match(note, new RegExp('(?:^|[^0-9])' + score + '\\s*分'));
+      if (key === 'fox') {
+        assert.match(note, /辅分/);
+        assert.equal(await page.locator('.mq-report-heading h2').innerText(), '狐狸');
+        await firstScreen(page.locator('.mq-report-heading h2'));
+        const title = page.locator('.mq-report-heading .mq-result-headline');
+        assert.equal(await title.innerText(), '先试另一条路');
+        headline = await firstScreen(title);
+        assert.equal(await share.innerText(), '预览角色卡');
+        button = await firstScreen(share);
+        await press(share);
+        const invite = await preview(false);
+        await press(toggle);
+        assert.notEqual(await preview(true), invite);
+        await press(action('candidate-share-back'));
+        assert.ok(await share.evaluate(node => node === document.activeElement));
+        await press(share);
+        assert.equal(await preview(false), invite);
+        await press(action('candidate-share-back'));
+      }
+      const rows = role.locator('.mq-breakdown li');
+      assert.ok(await rows.first().isHidden());
+      await press(role.locator('.mq-breakdown summary'));
+      await rows.first().waitFor();
+      const weights = await rows.locator('b').allTextContents();
+      assert.deepEqual(weights, points[key].map(([, weight]) => weight));
+      assert.deepEqual(await rows.locator('span').allTextContents(), points[key].map(([id]) => selected.get(id)));
+      reports.push({ answers, winners, ids, note, weights });
+    }
+    assert.deepEqual(errors, []);
+    assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+    console.log(JSON.stringify({ engine: engine.name(), version: browser.version(), viewport, touch,
+      scope: internal ? 'C' : 'A', manifest: createHash('sha256').update(manifest).digest('hex'),
+      headline, button, reports, preview: ['invite', 'role', 'focus restored', 'invite'] }));
+  } finally {
+    await page.close();
+  }
+}
+
+let browser;
+try {
+  browser = await engine.launch({ executablePath });
+  await journey(browser, { width: 320, height: 568 });
+  await journey(browser, { width: 1440, height: 900 });
+} finally {
+  await browser?.close();
+  await site.close();
+}

@@ -55,7 +55,7 @@ export function candidateCardFields(test, report, includeResult = false) {
     variant,
     label: `${candidateBrand.name} ${candidateBrand.zhName} · ${topic.label}`,
     title: variant === 'tie' ? '并列故事角色' : items[0]?.name ?? test.name,
-    footer: items.length ? test.name : topic.invitation,
+    footer: items.length ? `${topic.invitation}\n${test.name}` : topic.invitation,
     accent: topic.accent,
     tone: topic.tone,
     imageUrl: items.length ? null : topic.cover,
@@ -208,7 +208,7 @@ export async function renderCandidateCardPreview(fields) {
   ctx.font = font(740, titleSize);
   const titleLines = wrapText(ctx, fields.title, textWidth);
   ctx.font = font(500, 31);
-  const footerLines = wrapText(ctx, fields.footer, textWidth);
+  const footerLines = fields.footer.split('\n').flatMap(line => wrapText(ctx, line, textWidth));
   const artTop = titleTop + titleStep * titleLines.length + 24;
   const columnCount = fields.items.length === 2 ? 2 : 3;
   const artHeight = fields.variant === 'tie' ? 220 * Math.ceil(fields.items.length / columnCount) - 18

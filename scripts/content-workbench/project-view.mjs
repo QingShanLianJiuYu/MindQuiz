@@ -41,7 +41,7 @@ const reportFormats = {
 ` + select(source, [
     'entities', 'text', 'cover', 'useTopic', 'artworkFallback', 'notice', 'stageBar',
     'renderCandidateIntro', 'renderCandidateQuestion', 'reportEvidence', 'reportArtwork',
-    'reportEntry', 'reportNear', 'renderCandidateResult',
+    'scoreExplanation', 'reportEntry', 'reportNear', 'renderCandidateResult',
   ]) + '\n';
 
   // Fail on source drift. Preserve the product renderer, change only D's presentation

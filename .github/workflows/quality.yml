@@ -182,6 +182,12 @@ jobs:
         run: |
           node tests/ci/product-candidate-touch-browser.mjs "$RUNNER_TEMP/mindquiz-candidate"
           MQ_INTERNAL_WEBKIT=1 node tests/ci/product-candidate-touch-browser.mjs "$RUNNER_TEMP/mindquiz-candidate"
+      - name: Check concurrent summary writes and the private role card journey
+        run: |
+          for script in product-summary-conflicts-browser product-role-journey-browser; do
+            node "tests/ci/$script.mjs" "$RUNNER_TEMP/mindquiz-candidate"
+            MQ_INTERNAL_WEBKIT=1 node "tests/ci/$script.mjs" "$RUNNER_TEMP/mindquiz-candidate"
+          done
       - name: Test WebKit recovery after a real stylesheet HTTP failure
         run: node tests/ci/candidate-recovery-http-browser.mjs "$RUNNER_TEMP/mindquiz-candidate"
       - name: Test report and history version focus in the standalone artifact

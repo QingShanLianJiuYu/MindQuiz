@@ -150,7 +150,7 @@ test('new advice has its own report version and preserves completed-record names
     assert.deepEqual(quiz.versions, {
       content: `${quiz.id}-p02-r01-content-v1`,
       scoring: 'p02-r01-weighted-highest-ties-v1',
-      report: `${quiz.id}-p02-r02-report-v${id === 'communication-style' ? 2 : 1}`,
+      report: `${quiz.id}-p02-r02-report-v${id === 'happiness-source' ? 1 : 2}`,
     });
 
     const results = Object.values(quiz.results);
@@ -182,4 +182,41 @@ test('similar answers keep the result but show different actual responses', () =
 
   assert.deepEqual(run('BADCDA'), ['C-01-B', 'C-02-A']);
   assert.deepEqual(run('AADCDA'), ['C-02-A', 'C-03-D']);
+});
+
+test('animal v2 keeps top weights, surfaces co-primary evidence and accounts for every point', () => {
+  for (const [letters, keys] of [
+    ['AAAAAACDCB', ['dolphin']],
+    ['AAAAAAAACB', ['owl', 'dolphin', 'lion']],
+  ]) {
+    const { quiz, engine, result } = complete({ testId: 'spirit-animal', letters });
+    const report = buildCandidateReport(quiz, result, engine.answers);
+    assert.deepEqual(report.winners.map(item => item.key), keys);
+    const dolphin = report.winners.find(item => item.key === 'dolphin');
+    assert.deepEqual(dolphin.evidence.map(row => row.optionId), ['A-02-A', 'A-10-B']);
+    assert.equal(dolphin.basis.score, 8);
+    assert.equal(dolphin.basis.primary, 1);
+    assert.deepEqual(dolphin.basis.contributions.map(row => [row.optionId, row.weight, row.primary]), [
+      ['A-02-A', 2, false], ['A-03-A', 2, false], ['A-09-C', 2, false], ['A-10-B', 2, true],
+    ]);
+    const previous = { ...quiz, versions: { ...quiz.versions, report: 'spirit-animal-p02-r02-report-v1' } };
+    const oldReport = buildCandidateReport(previous, result, engine.answers);
+    const old = oldReport.winners.find(item => item.key === 'dolphin');
+    assert.deepEqual(old.evidence.map(row => row.optionId), ['A-02-A', 'A-03-A']);
+    assert.equal(old.basis, undefined);
+    const wrong = structuredClone(result);
+    wrong.allScores.find(row => row.key === 'dolphin').score++;
+    assert.equal(buildCandidateReport(quiz, wrong, engine.answers), null);
+  }
+});
+
+test('a unique animal winner can come entirely from secondary contributions', () => {
+  const { quiz, engine, result } = complete({ testId: 'spirit-animal', letters: 'CDBADBBCAC' });
+  const { winners } = buildCandidateReport(quiz, result, engine.answers);
+  assert.deepEqual(winners.map(item => item.key), ['fox']);
+  const [fox] = winners;
+  assert.deepEqual(fox.evidence.map(row => row.optionId), ['A-06-B', 'A-07-B']);
+  assert.equal(fox.basis.score, 7);
+  assert.equal(fox.basis.primary, 0);
+  assert.deepEqual(fox.basis.contributions.map(row => row.weight), [2, 2, 1, 1, 1]);
 });
