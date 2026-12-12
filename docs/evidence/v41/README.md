@@ -1,6 +1,6 @@
 # 连点开始、续答或重测后，先让人看题
 
-**MQD-178**　[体验步骤](../../RC15.md) · [五份制品清单](profiles.json) · [两版对照](arrival/comparison.json) · [本机命令](regression/results.json) · [退出状态](exits.json) · [命令原文校验](owner-guide.json)
+**MQD-178**　[体验步骤](../../RC15.md) · [五份制品清单](profiles.json) · [两版对照](arrival/comparison.json) · [本机命令](regression/results.json) · [退出状态](exits.json) · [命令原文校验](owner-guide.json) · [Linux 和 Windows 托管运行](hosted.json)
 
 在 375×667 的模拟触摸屏上，点「开始答题」后，第四个选项刚好出现在手指下。旧版原位再点一次，题目就变成「已答 1 题」。在固定版 `7f4de09`，两个浏览器都记录到第二下命中了第四项，答题计数仍为 0。换个位置立即点选或稍后再点原位置都能作答。
 

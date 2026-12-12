@@ -4,7 +4,7 @@
 
 [体验](RC15.md) · [证据](evidence/v41/README.md) · [队列](TASK_QUEUE.json) · [恢复](HANDOFF.md)
 
-从 `72d5bff8bc8114e47d8a312735d6134c5eb1aa99` 开始调查，`b494574` 后提交功能。受测源 `7f4de093f84b969c1d3ff0341b31466f6b470125`，七入口脚本 `055c9d06afc60148fc306198a1e011bd4f676fdf`，独立练习 `be2e3ad`。两次 Windows 通过。Linux 49022850583 仍在运行。
+从 `72d5bff8bc8114e47d8a312735d6134c5eb1aa99` 开始调查，`b494574` 后提交功能。受测源 `7f4de093f84b969c1d3ff0341b31466f6b470125`，七入口脚本 `055c9d06afc60148fc306198a1e011bd4f676fdf`，独立练习 `be2e3ad`。[工作流](evidence/v41/hosted.json)的 Linux 六项和两次 Windows 检查通过。
 
 下一步 MQD-179 与 MQD-180。另一页存取进度后，旧介绍或退出提示可能失效。H-02-A 权重依据、真机、读屏、负责人试跑和自发复访仍需[独立复核](RC10-EXTERNAL-ACCEPTANCE.md)。
 

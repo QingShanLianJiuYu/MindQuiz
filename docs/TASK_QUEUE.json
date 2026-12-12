@@ -5929,7 +5929,7 @@
       "depends_on": [
         "MQD-162"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "72d5bff8bc8114e47d8a312735d6134c5eb1aa99",
       "acceptance": [
         "从介绍触屏原位连点开始，确认真实选项正好在原按钮下时，第一题仍无选中且计数为 0",
@@ -5956,12 +5956,13 @@
         "docs/evidence/v41/arrival/webkit-live.log",
         "docs/evidence/v41/arrival/comparison.json",
         "docs/evidence/v41/regression/chromium-product-candidate-touch-browser-a.log",
-        "docs/evidence/v41/regression/webkit-product-candidate-touch-browser-a.log"
+        "docs/evidence/v41/regression/webkit-product-candidate-touch-browser-a.log",
+        "docs/evidence/v41/hosted.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "等待 Linux 运行 49022850583，逐项比对来源与结论。"
+      "next": "按 MQD-179 与 MQD-180 保护跨页进度，获准后再以 RC10 收集真实反馈。"
     },
     {
       "id": "MQD-179",
