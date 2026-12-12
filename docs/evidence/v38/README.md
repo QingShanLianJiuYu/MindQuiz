@@ -1,6 +1,6 @@
 # 只看一张图，也能开口聊一题
 
-**MQD-172、173**　[体验](../../RC15.md) · [五个清单](profiles.json) · [本机回归](regression/results.json) · [退出状态](exits.json) · [命令原文校验](owner-guide.json)
+**MQD-172、173**　[体验](../../RC15.md) · [五个清单](profiles.json) · [本机回归](regression/results.json) · [退出状态](exits.json) · [命令原文校验](owner-guide.json) · [Linux 和 Windows 托管运行](hosted.json)
 
 两个人先各猜一次，再说出自己的想法。选项用来开个头，欢迎给出第三个答案。五项都能这样玩。卡片不判断对错、不收集答案，也不会自动发送。下面是虚构答卷在 320×568 下的实屏。
 

@@ -4,7 +4,7 @@
 
 [体验](RC15.md) · [过程](evidence/v38/README.md) · [队列](TASK_QUEUE.json) · [恢复](HANDOFF.md)
 
-从 `3447a7a8790c1ed6a5e61d1ee2c2bb1a05182131` 立项，`176e319` 后实施。`a9c5c2b` 的扩展故事图名未通过，已缩小换行范围并补齐本机测试。最新受测产品 `1a58182572f446300b0aebc161a0847348e54dbc`，七个入口脚本 `a97ee08dde4941f3d0d78d6b23f19c1ba0de2236`，独立练习 `be2e3ad`。两次 Windows 通过。Linux 49019877930 仍在运行。
+从 `3447a7a8790c1ed6a5e61d1ee2c2bb1a05182131` 立项，`176e319` 后实施。`a9c5c2b` 的扩展故事图名未通过，已缩小换行范围并补齐本机测试。最新受测产品 `1a58182572f446300b0aebc161a0847348e54dbc`，七个入口脚本 `a97ee08dde4941f3d0d78d6b23f19c1ba0de2236`，独立练习 `be2e3ad`。[工作流](evidence/v38/hosted.json)的 Linux 六项和两次 Windows 检查通过。
 
 MQD-174、175、176 进行中。先复现动物报告的真实加分与通用举例不一致、幸福来源关键辅分不可见，再检查升级后旧摘要和工作台草稿。真实使用仅在 [RC10](RC10-EXTERNAL-ACCEPTANCE.md) 授权条件满足后观察。
 

@@ -5663,7 +5663,7 @@
       "depends_on": [
         "MQD-162"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "3447a7a8790c1ed6a5e61d1ee2c2bb1a05182131",
       "acceptance": [
         "只改五项邀请的公开静态情境，每张提供一问和两个不同的可聊选项，保留开放回答，不计分，预览和说明能读懂",
@@ -5693,12 +5693,13 @@
         "docs/evidence/v38/initial/failure.log",
         "docs/evidence/v38/initial/hosted.json",
         "docs/evidence/v38/regression/chromium-product-tide-story-browser-1.log",
-        "docs/evidence/v38/regression/webkit-product-story-experience-browser-c.log"
+        "docs/evidence/v38/regression/webkit-product-story-experience-browser-c.log",
+        "docs/evidence/v38/hosted.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "等待 Linux 运行 49019877930，逐项比对来源与结论。"
+      "next": "按 MQD-174 至 176 核对真实解释与旧稿，获准后再以 RC10 收集真实反馈。"
     },
     {
       "id": "MQD-173",
@@ -5710,7 +5711,7 @@
       "depends_on": [
         "MQD-162"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "3447a7a8790c1ed6a5e61d1ee2c2bb1a05182131",
       "acceptance": [
         "邀请状态不读取角色，不显示姓名或并列数量",
@@ -5735,12 +5736,13 @@
         "docs/evidence/v38/nav/live/chromium/results.jsonl",
         "docs/evidence/v38/nav/live/webkit/results.jsonl",
         "docs/evidence/v38/tour/chromium.jsonl",
-        "docs/evidence/v38/tour/webkit.jsonl"
+        "docs/evidence/v38/tour/webkit.jsonl",
+        "docs/evidence/v38/hosted.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "等待 Linux 运行 49019877930，逐项比对来源与结论。"
+      "next": "按 MQD-174 至 176 核对真实解释与旧稿，获准后再以 RC10 收集真实反馈。"
     },
     {
       "id": "MQD-174",
