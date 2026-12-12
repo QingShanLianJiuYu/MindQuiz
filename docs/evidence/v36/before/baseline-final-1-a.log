@@ -1,0 +1,21 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"scope":"A","engine":"webkit","version":"26.0","digest":"13cabde7554b455e7a30d6aed5d06f78faee17b789962eb1895d803dc3dfdb72"}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected one history practice per saved winner
+
+0 !== 1
+
+    at check (file://repo/tests/ci/product-history-practice-browser.mjs:65:12)
+    at async file://repo/tests/ci/product-history-practice-browser.mjs:111:43 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

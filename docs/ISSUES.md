@@ -1,5 +1,11 @@
 # MindQuiz 统一问题台账
 
+## V3.6 · 本机历史
+
+- MQD-167 · P1。已有摘要再打开时看不到可以试的事。匹配当前题库后，可自行展开通用建议。[原文和版本边界](evidence/v36/boundaries/after/)
+- MQD-168 · P1。合成冲突记录中，点狼会看到狐狸，一次确认会替换两条。现按显示的行核对，重复时不再覆盖。[原现场](evidence/v36/boundaries/before-replace/)和[修正](evidence/v36/boundaries/after-replace/)。
+- MQD-169 · P1。清除可能误删刚到的记录，保存可能丢掉不认识的行或第 30 项。已增加[原始列表复核](evidence/v36/clear/after/)和[写入检查](evidence/v36/storage-new.jsonl)。部分损坏时保持只读。后续要改善清除粒度、损坏提示和恢复路径。三项均无生产用户事故证据。
+
 ## V3.5 · 重新进入报告与目录
 
 - P1 · MQD-163。预览另一项时会丢失全部依据。当前同页可原路返回，退出、刷新和新答卷清除。双页摘要变动有提示。[双页检查](evidence/v35/privacy/webkit-a.jsonl)

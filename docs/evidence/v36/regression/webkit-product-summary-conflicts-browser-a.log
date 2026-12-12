@@ -1,0 +1,23 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"event":"start","engine":"webkit","version":"26.0","digest":"9d3f15e19a6ccf98e0c60a1791a595c58ddac3dbcfe372acda268eec20fed415","origin":"http://127.0.0.1:38521"}
+{"event":"while-dialog-open","replace":false,"prompt":"本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？","old":{"key":"dolphin","hash":"2d697e7486e28060d1984d6a5c369e2b22719a52a3d7c02125464231252f32a6"},"beforeAccept":null}
+{"event":"readback","title":null,"stored":null}
+{"event":"after-confirm","replace":false,"stored":null,"feedbackA":{"message":"本机摘要已有变化，本次没有保存。请核对后再保存。","enabled":true,"success":false}}
+{"event":"pass","scenario":"clear"}
+{"event":"while-dialog-open","replace":true,"prompt":"本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？","old":{"key":"dolphin","hash":"509a1b7eeffb9498868e161ac786a23ae8e0674c695fc0b27945919690069656"},"beforeAccept":{"key":"wolf","hash":"6fed7a8bf5096b15ff518fdd6e93922493f03e81d7eeca0a88359e4bd6ea5b36"}}
+{"event":"readback","title":"狼","stored":{"key":"wolf","hash":"6fed7a8bf5096b15ff518fdd6e93922493f03e81d7eeca0a88359e4bd6ea5b36"}}
+{"event":"after-confirm","replace":true,"stored":{"key":"wolf","hash":"6fed7a8bf5096b15ff518fdd6e93922493f03e81d7eeca0a88359e4bd6ea5b36"},"feedbackA":{"message":"本机摘要已有变化，本次没有保存。请核对后再保存。","enabled":true,"success":false}}
+{"event":"pass","scenario":"replace"}
+{"event":"readback","title":"狐狸","stored":{"key":"fox","hash":"2ee90100a695da43d4083850265a2256b9458e2fb2e6da726fb95bec118a3def"}}
+{"event":"first-saves","roles":["dolphin","fox"],"prompts":[[],[]],"notices":[{"message":"其他页面正在更新摘要，请稍后再保存。","enabled":true,"success":false},{"message":"已保存结果摘要到本机历史。同一版本下，点开摘要还能看小行动。","enabled":false,"success":true}],"stored":{"key":"fox","hash":"2ee90100a695da43d4083850265a2256b9458e2fb2e6da726fb95bec118a3def"}}
+{"event":"pass","scenario":"first"}
+{"event":"held-lock","notice":{"message":"其他页面正在更新摘要，请稍后再保存。","enabled":true,"success":false},"stored":null}
+{"event":"readback","title":"狐狸","stored":{"key":"fox","hash":"e05f0e6dd6f6b506e43a2ceadb574126c4ea7e7518aa985e18b1897fae5087a6"}}
+{"event":"after-release-retry","notice":{"message":"已保存结果摘要到本机历史。同一版本下，点开摘要还能看小行动。","enabled":false,"success":true},"stored":{"key":"fox","hash":"e05f0e6dd6f6b506e43a2ceadb574126c4ea7e7518aa985e18b1897fae5087a6"}}
+{"event":"pass","scenario":"held-lock"}
+{"event":"expired-reader","replace":false,"message":"这条摘要已在其他页面清除","returnedTo":"本机历史"}
+{"event":"after-save","replace":false,"expired":{"message":"其他页面已更新本机历史。这份结果可以重新保存。","enabled":true,"success":false},"label":"你的灵魂动物是什么？ · 海豚","title":"海豚"}
+{"event":"pass","scenario":"saved-clear"}
+{"event":"expired-reader","replace":true,"message":"这条摘要已在其他页面更新","returnedTo":"你的灵魂动物是什么？ · 狼"}
+{"event":"after-save","replace":true,"expired":{"message":"其他页面已更新本机历史。这份结果可以重新保存。","enabled":true,"success":false},"label":"你的灵魂动物是什么？ · 狼","title":"狼"}
+{"event":"pass","scenario":"saved-replace"}

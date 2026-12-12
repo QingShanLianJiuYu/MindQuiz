@@ -2,7 +2,7 @@
 
 森林快入夜了，来时的路已经看不清。你会先找地标，还是挑个方向走一段？从一个选择开始，看看自己更像哪个故事角色。也可以把屏幕交给朋友，让对方先猜。
 
-**[在 Windows 上开始](docs/RC15.md)**　[两个人先玩一道](#两个人先玩一道)　[试着改一题](#用工作台改一题)　[当前验收](docs/evidence/v35/README.md)　[研发恢复](docs/HANDOFF.md)
+**[在 Windows 上开始](docs/RC15.md)**　[两个人先玩一道](#两个人先玩一道)　[试着改一题](#用工作台改一题)　[当前验收](docs/evidence/v36/README.md)　[研发恢复](docs/HANDOFF.md)
 
 <img src="docs/evidence/v34/notice/tour/home.png" width="214" alt="首发五项的入口"> <img src="docs/evidence/v34/notice/tour/choice.png" width="214" alt="小店故事的第七题"> <img src="docs/evidence/v34/notice/tour/umbrella.png" width="214" alt="补星修伞铺结局"> <img src="docs/evidence/v34/notice/screens/chromium-role.png" width="214" alt="主动勾选后生成的狐狸角色卡">
 
@@ -28,6 +28,14 @@
 完整报告只在当前页面临时保留。开始或续答下一项、返回目录、离开或刷新后，无法再回到这份完整报告。主动保存只会留下摘要。
 
 **下载时看卡名。** 灵魂动物默认生成「邀请卡」。勾选加入角色名和插画后，按钮变为「下载角色卡」。文件名标明卡片种类，具体角色只出现在主动选择的图片里。打开预览不会替你发给别人。
+
+### 还记得狐狸会怎么做吗？
+
+小计划卡住，对方一直没回消息。除了等，你还能找谁确认？这是给狐狸的一条建议。想留到下次再看，可以在报告中选「保存结果摘要」，再从「本机历史」打开狐狸，点「小行动 · 狐狸」。并列时，每个方向都能单独看。
+
+<img src="docs/evidence/v36/tour/chromium-closed.png" width="228" alt="狐狸的摘要与尚未展开的小行动"> <img src="docs/evidence/v36/screen/after/chromium-A-fox-375-100-open.png" width="228" alt="展开后的建议提醒你试一条备选"> <img src="docs/evidence/v36/screen/after/webkit-A-tied-320-100-open.png" width="194" alt="三个并列角色各有可展开的建议">
+
+摘要只保存在当前浏览器的同一地址下。保留本机服务，用原地址重开。小行动取自版本一致的题库，摘要没有保存你选过的答案和分数明细。[看看哪些情况只显示摘要](docs/evidence/v36/README.md)。
 
 ## 两个人先玩一道
 

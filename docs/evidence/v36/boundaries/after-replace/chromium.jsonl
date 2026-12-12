@@ -1,0 +1,7 @@
+{"engine":"chromium","version":"141.0.7390.37","playwright":"1.56.1","node":"v22.23.5","scope":"a","manifest":"9d3f15e19a6ccf98e0c60a1791a595c58ddac3dbcfe372acda268eec20fed415"}
+{"label":"conflicting-save","buttonEnabled":true,"stored":[["fox"],["wolf"]],"unchanged":true,"labelText":"保存结果摘要","status":"本机历史里有这项测试的多条摘要。为保留原记录，本次没有保存。","safe":true,"storageEvents":0,"appWrites":0,"local":1,"session":0,"faults":[],"passed":true}
+{"label":"duplicate-replace","clicked":"你的灵魂动物是什么？ · 狼","after":["fox","dolphin"],"title":"","controls":0,"unchanged":true,"duplicateDOMId":false,"notice":"本机历史已有变化，请核对后重新打开。","retry":"海豚","safe":true,"storageEvents":0,"appWrites":0,"local":1,"session":0,"faults":[],"passed":true}
+{"label":"duplicate-reorder","clicked":"你的灵魂动物是什么？ · 狼","after":["wolf","fox"],"title":"","controls":0,"unchanged":true,"duplicateDOMId":false,"notice":"本机历史已有变化，请核对后重新打开。","retry":"狐狸","safe":true,"storageEvents":0,"appWrites":0,"local":1,"session":0,"faults":[],"passed":true}
+{"label":"distinct-replace","clicked":"你的灵魂动物是什么？ · 狼","after":["direct","dolphin"],"title":"","controls":0,"unchanged":true,"duplicateDOMId":false,"notice":"本机历史已有变化，请核对后重新打开。","retry":"海豚","safe":true,"storageEvents":0,"appWrites":0,"local":1,"session":0,"faults":[],"passed":true}
+{"label":"distinct-reorder","clicked":"你的灵魂动物是什么？ · 狼","after":["wolf","direct"],"title":"狼","controls":1,"unchanged":true,"duplicateDOMId":false,"notice":"","retry":null,"safe":true,"storageEvents":0,"appWrites":0,"local":1,"session":0,"faults":[],"passed":true}
+{"scenarios":5,"failures":0}
