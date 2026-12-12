@@ -4390,10 +4390,10 @@
         "用实际试稿重导入，复算摘要，保留旧文件，确认普通候选与 D 隔离"
       ],
       "files": [
-        "scripts/content-workbench/contract.js",
         "scripts/content-workbench/editor.js",
         "scripts/content-workbench/index.html",
-        "tests/ci/workbench-source-browser.mjs"
+        "tests/ci/workbench-source-browser.mjs",
+        ".github/workflows/quality.yml"
       ],
       "tested_code": null,
       "evidence": [],
@@ -4401,6 +4401,108 @@
       "blocker": null,
       "unblock_when": null,
       "next": "复现原工作台成功而新版本拒绝的已知历史稿，保留普通导入拒绝"
+    },
+    {
+      "id": "MQD-141",
+      "stage": "V3.4",
+      "track": "D",
+      "title": "用小店故事检验第二份独立原创候选",
+      "user_value": "读者通过七次选择完成一段有回响的故事，拿到能和朋友聊的结局",
+      "priority": "P2",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "26763b04977a76e2aff87aa207926c1b9e425085",
+      "acceptance": [
+        "从工作台实际录入导出，独立复核四个结局、并列和全部路径",
+        "用相同构建入口单独生成 D，保持既有 D 与 A/B/C 不变，完成双引擎实答"
+      ],
+      "files": [
+        "scripts/content-workbench/examples/night-shop.json",
+        "scripts/build-workbench-candidate.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "从工作台实际录入导出，独立复核四个结局、并列和全部路径"
+    },
+    {
+      "id": "MQD-142",
+      "stage": "V3.4",
+      "track": "A",
+      "title": "隔离历史凭据与新版制品的回归检查",
+      "user_value": "防止改版后显示旧验证结论或无法验证新版本",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "26763b04977a76e2aff87aa207926c1b9e425085",
+      "acceptance": [
+        "本机复现托管 V3.1 断言失败并保留原记录",
+        "独立验证原清单可匹配、篡改存储证据会失败、新版不继承，再跑完整质量门"
+      ],
+      "files": [
+        "tests/ci/content-registry.test.mjs",
+        "tests/ci/fixtures/v31-649bbd25-manifest.json"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "本机复现托管 V3.1 断言失败并保留原记录"
+    },
+    {
+      "id": "MQD-143",
+      "stage": "V3.4",
+      "track": "A",
+      "title": "跨页清除或替换后同步本机摘要",
+      "user_value": "避免显示已不存在的结果，避免点海豚却打开狐狸",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "26763b04977a76e2aff87aa207926c1b9e425085",
+      "acceptance": [
+        "另一页清除或改变摘要后撤销过时的成功提示并可重试，保留正在读的报告和分享预览",
+        "测真实 storage 事件、重开与清除，复验候选和 Windows 复建入口"
+      ],
+      "files": [
+        "js/productHistory.js",
+        "js/productStorage.js",
+        "js/main.js",
+        "scripts/candidate-build/project-entry.mjs",
+        "tests/ci/product-summary-conflicts-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "另一页清除或改变摘要后撤销过时的成功提示并可重试，保留正在读的报告和分享预览"
+    },
+    {
+      "id": "MQD-144",
+      "stage": "V3.4",
+      "track": "B",
+      "title": "避免中间修订在切换草稿时无提示丢失",
+      "user_value": "只导出了最新版时仍能发现尚未导出的中间版本",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "26763b04977a76e2aff87aa207926c1b9e425085",
+      "acceptance": [
+        "真实复现 v2 未导出而 v3 已确认的切换情形，保护最新文件和旧快照",
+        "双引擎核实取消、旧版保留和正常导出流程"
+      ],
+      "files": [
+        "scripts/content-workbench/editor.js"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "真实复现 v2 未导出而 v3 已确认的切换情形，保护最新文件和旧快照"
     }
   ]
 }

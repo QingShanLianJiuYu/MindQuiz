@@ -1,0 +1,23 @@
+not ok 23 - archived exact V3.1 browser proof cannot lift other versions or hide a storage mismatch
+  ---
+  duration_ms: 242.966049
+  type: 'test'
+  location: '/workspace/MindQuiz/tests/ci/content-registry.test.mjs:124:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + 'artifact-integrity-verified'
+    - 'exact-suite-verified'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'exact-suite-verified'
+  actual: 'artifact-integrity-verified'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/MindQuiz/tests/ci/content-registry.test.mjs:128:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...

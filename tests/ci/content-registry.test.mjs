@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { buildInternalCandidate, verifyInternalCandidate } from '../../scripts/build-internal-candidate.mjs';
 import { registry } from '../../scripts/content-registry/registrations.mjs';
-import { artifactReadiness } from '../../scripts/content-registry/readiness.mjs';
+import { artifactReadiness, contentReadiness } from '../../scripts/content-registry/readiness.mjs';
 import { validateArtifactRegistry } from '../../scripts/content-registry/validate.mjs';
 
 const work = await mkdtemp(join(tmpdir(), 'mindquiz-registry-fixture-'));
@@ -121,43 +121,18 @@ if (v31Directory) {
     assert.equal(find('sequence-memory').generation.versions.scoring, find('sequence-memory').versions.scoring);
   });
 
-  test('archived exact V3.1 browser proof cannot lift other versions or hide a storage mismatch', async () => {
+  test('a new V3.1 build does not inherit receipts from the archived V3.1 run', async () => {
     const { manifest, files } = await verifyInternalCandidate(v31Directory, { profile: 'v31' });
     const report = await validateArtifactRegistry(manifest, files);
-    const check = (entries, id) => entries.find(row => row.id === id).readiness;
-    assert.equal(check(report.entries, 'tide-letter-story').engineering.status, 'exact-suite-verified');
-    assert.equal(check(report.entries, 'tide-letter-story').experience.status, 'exact-internal-flow-observed');
-    assert.equal(check(report.entries, 'tide-letter-story').privacy.behavior, 'exact-session-only-observed');
-    assert.equal(check(report.entries, 'tide-letter-story').privacy.status, 'pending');
-    assert.equal(check(report.entries, 'happiness-source').experience.status, 'no-exact-flow-receipt');
-
-    const { entries: relocated } = await validateArtifactRegistry({ ...manifest, baseFiveManifestSha256: '0'.repeat(64) }, files);
-    assert.equal(check(relocated, 'tide-letter-story').engineering.status, 'artifact-integrity-verified');
-    assert.equal(check(relocated, 'tide-letter-story').experience.status, 'no-exact-flow-receipt');
-
-    const realRoot = fileURLToPath(new URL('../../', import.meta.url));
-    const successor = await artifactReadiness('v32', { ...manifest, profile: 'mindquiz-internal-v32-v1' }, realRoot);
-    assert.equal(successor.artifact.verification, 'artifact-integrity-verified');
-    assert.equal(successor.verifiedSuites, undefined);
-    assert.notEqual(successor.artifact.manifestSha256, report.artifact.manifestSha256);
-
-    const sourceRoot = join(work, 'altered-evidence');
-    const allProofs = new Set(['docs/evidence/v31/final/profiles.json', 'docs/evidence/v31/final/processes.json']);
+    assert.notEqual(report.artifact.manifestSha256, '649bbd25b64cf65968a901704e6f85c3524cfd25391883b2997d7d35dd009035');
     for (const { readiness } of report.entries) {
-      for (const file of [...readiness.source.contentEvidence, ...readiness.source.assetEvidence, ...readiness.experience.evidence]) {
-        allProofs.add(file.path);
-      }
+      assert.equal(readiness.engineering.status, 'artifact-integrity-verified');
+      assert.equal(readiness.experience.status, 'no-exact-flow-receipt');
+      assert.equal(readiness.privacy.behavior, 'no-exact-storage-receipt');
+      assert.equal(readiness.privacy.status, 'pending');
     }
-    for (const path of allProofs) {
-      const target = join(sourceRoot, path);
-      await mkdir(dirname(target), { recursive: true });
-      await copyFile(join(realRoot, path), target);
-    }
-    const failedReceipt = join(sourceRoot, 'docs/evidence/v31/final/product-tide-story-browser-chromium.jsonl');
-    const original = await readFile(failedReceipt, 'utf8');
-    assert.ok(original.includes('"writes":0'));
-    await writeFile(failedReceipt, original.replace('"writes":0', '"writes":1'));
-    await assert.rejects(validateArtifactRegistry(manifest, files, { sourceRoot }), /browser writes contradict session-only policy/u);
+    const { entries } = await validateArtifactRegistry({ ...manifest, baseFiveManifestSha256: '0'.repeat(64) }, files);
+    assert.ok(entries.every(({ readiness }) => readiness.experience.status === 'no-exact-flow-receipt'));
   });
 
   test('V3.1 registry rejects branch, visual key and generated scorer changes', async () => {
@@ -176,3 +151,41 @@ if (v31Directory) {
     await assert.rejects(validateArtifactRegistry(manifest, invalidPolicy), /generated practice changes the scorer/u);
   });
 }
+
+// This exact manifest is the archived V3.1 input, independent of today's UI
+// and shared modules. No historical product code runs in this evidence test.
+test('only archived bytes match V3.1 receipts and a storage contradiction still fails', async () => {
+  const manifest = JSON.parse(await readFile(new URL('./fixtures/v31-649bbd25-manifest.json', import.meta.url)));
+  const realRoot = fileURLToPath(new URL('../../', import.meta.url));
+  const context = await artifactReadiness('v31', manifest, realRoot);
+  assert.equal(context.artifact.manifestSha256, '649bbd25b64cf65968a901704e6f85c3524cfd25391883b2997d7d35dd009035');
+  const evidence = (ctx, id = 'tide-letter-story') =>
+    contentReadiness(registry.find(row => row.id === id), {}, [], new Map(), ctx);
+  const exact = await evidence(context);
+  assert.equal(exact.engineering.status, 'exact-suite-verified');
+  assert.equal(exact.experience.status, 'exact-internal-flow-observed');
+  assert.equal(exact.privacy.behavior, 'exact-session-only-observed');
+  assert.equal(exact.privacy.status, 'pending');
+  assert.equal((await evidence(context, 'happiness-source')).experience.status, 'no-exact-flow-receipt');
+
+  const changed = await artifactReadiness('v31', { ...manifest, baseFiveManifestSha256: '0'.repeat(64) }, realRoot);
+  assert.equal((await evidence(changed)).engineering.status, 'artifact-integrity-verified');
+  assert.equal((await evidence(changed)).experience.status, 'no-exact-flow-receipt');
+  const successor = await artifactReadiness('v32', { ...manifest, profile: 'mindquiz-internal-v32-v1' }, realRoot);
+  assert.equal(successor.artifact.verification, 'artifact-integrity-verified');
+  assert.equal(successor.verifiedSuites, undefined);
+  assert.notEqual(successor.artifact.manifestSha256, context.artifact.manifestSha256);
+
+  const sourceRoot = join(work, 'altered-evidence');
+  for (const { path } of exact.experience.evidence) {
+    const target = join(sourceRoot, path);
+    await mkdir(dirname(target), { recursive: true });
+    await copyFile(join(realRoot, path), target);
+  }
+  const failedReceipt = join(sourceRoot, 'docs/evidence/v31/final/product-tide-story-browser-chromium.jsonl');
+  const original = await readFile(failedReceipt, 'utf8');
+  assert.ok(original.includes('"writes":0'));
+  await writeFile(failedReceipt, original.replace('"writes":0', '"writes":1'));
+  await assert.rejects(evidence(await artifactReadiness('v31', manifest, sourceRoot)),
+    /browser writes contradict session-only policy/u);
+});

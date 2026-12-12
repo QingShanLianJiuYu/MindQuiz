@@ -1,0 +1,617 @@
+{
+  "profile": "mindquiz-internal-v31-v1",
+  "testIds": [
+    "spirit-animal",
+    "communication-style",
+    "happiness-source",
+    "ei-person",
+    "meeting-role",
+    "relationship-plans",
+    "twilight-station-story",
+    "logic-challenge",
+    "sequence-memory",
+    "study-recall-practice",
+    "observation-challenge",
+    "tide-letter-story"
+  ],
+  "relatedPracticeIds": [
+    "daily-reset-reflection"
+  ],
+  "routes": {
+    "/": "index.html",
+    "/candidate/": "candidate/index.html",
+    "/candidate/tests/spirit-animal/": "candidate/tests/spirit-animal/index.html",
+    "/candidate/tests/communication-style/": "candidate/tests/communication-style/index.html",
+    "/candidate/tests/happiness-source/": "candidate/tests/happiness-source/index.html",
+    "/candidate/tests/ei-person/": "candidate/tests/ei-person/index.html",
+    "/candidate/tests/meeting-role/": "candidate/tests/meeting-role/index.html",
+    "/candidate/research/logic-challenge/": "candidate/research/logic-challenge/index.html",
+    "/candidate/research/sequence-memory/": "candidate/research/sequence-memory/index.html",
+    "/candidate/research/study-recall-practice/": "candidate/research/study-recall-practice/index.html",
+    "/candidate/research/daily-reset-reflection/": "candidate/research/daily-reset-reflection/index.html",
+    "/candidate/tests/relationship-plans/": "candidate/tests/relationship-plans/index.html",
+    "/candidate/tests/twilight-station-story/": "candidate/tests/twilight-station-story/index.html",
+    "/candidate/research/logic-challenge-set-2/": "candidate/research/logic-challenge-set-2/index.html",
+    "/candidate/research/observation-challenge/": "candidate/research/observation-challenge/index.html",
+    "/candidate/stories/tide-letter-story/": "candidate/stories/tide-letter-story/index.html"
+  },
+  "baseFiveManifestSha256": "571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf",
+  "imports": {
+    "js/candidate-boot.js": [
+      "js/candidate-entry.js",
+      "js/internal-logic-entry.js",
+      "js/productCatalogDiscovery.js",
+      "js/productDailyReset.js",
+      "js/productLogicSecondSet.js",
+      "js/productMemoryContinuation.js",
+      "js/productMemoryController.js",
+      "js/productMemoryMaterials.js",
+      "js/productObservationContent.js",
+      "js/productObservationView.js",
+      "js/productStudyRecall.js",
+      "js/productTideStory.js",
+      "js/productView.js"
+    ],
+    "js/candidate-entry.js": [
+      "js/productContent.js",
+      "js/productHistory.js",
+      "js/productReportPresentation.js",
+      "js/productRoutes.js",
+      "js/productShareActions.js",
+      "js/productStorage.js",
+      "js/productView.js",
+      "js/quizAttemptLifecycle.js",
+      "js/quizModal.js",
+      "js/tests.js"
+    ],
+    "js/internal-logic-entry.js": [
+      "js/productBrand.js",
+      "js/productCorrectness.js",
+      "js/productLogic.js",
+      "js/productLogicView.js",
+      "js/productView.js",
+      "js/quizAttemptLifecycle.js",
+      "js/quizModal.js",
+      "js/tests.js"
+    ],
+    "js/productArt.js": [],
+    "js/productBrand.js": [],
+    "js/productCatalogDiscovery.js": [],
+    "js/productContent.js": [
+      "js/productRelationshipContent.js",
+      "js/productSocialContent.js",
+      "js/productTeamContent.js",
+      "js/productTwilightStoryContent.js"
+    ],
+    "js/productCorrectness.js": [],
+    "js/productDailyReset.js": [
+      "js/productBrand.js",
+      "js/productDailyResetContent.js"
+    ],
+    "js/productDailyResetContent.js": [],
+    "js/productHistory.js": [
+      "js/productStorage.js",
+      "js/productView.js"
+    ],
+    "js/productLogic.js": [],
+    "js/productLogicSecondSet.js": [],
+    "js/productLogicView.js": [],
+    "js/productMemory.js": [],
+    "js/productMemoryContent.js": [],
+    "js/productMemoryContinuation.js": [
+      "js/productMemoryContent.js",
+      "js/productMemoryMaterials.js"
+    ],
+    "js/productMemoryController.js": [
+      "js/productBrand.js",
+      "js/productMemory.js",
+      "js/productMemoryContent.js",
+      "js/productMemoryView.js"
+    ],
+    "js/productMemoryMaterials.js": [
+      "js/productMemoryContent.js"
+    ],
+    "js/productMemoryView.js": [],
+    "js/productObservationContent.js": [],
+    "js/productObservationView.js": [
+      "js/productObservationContent.js"
+    ],
+    "js/productRelationshipContent.js": [],
+    "js/productReportPresentation.js": [
+      "js/productContent.js",
+      "js/productView.js"
+    ],
+    "js/productRoutes.js": [],
+    "js/productShare.js": [
+      "js/productArt.js",
+      "js/productBrand.js",
+      "js/productContent.js",
+      "js/productRoutes.js"
+    ],
+    "js/productShareActions.js": [
+      "js/productShare.js",
+      "js/productView.js"
+    ],
+    "js/productSocialContent.js": [],
+    "js/productStorage.js": [],
+    "js/productStudyRecall.js": [
+      "js/productBrand.js",
+      "js/productStudyRecallContent.js"
+    ],
+    "js/productStudyRecallContent.js": [],
+    "js/productTeamContent.js": [],
+    "js/productTideStory.js": [
+      "js/productBrand.js",
+      "js/productShare.js",
+      "js/productTideStoryContent.js",
+      "js/productTideStoryState.js"
+    ],
+    "js/productTideStoryContent.js": [],
+    "js/productTideStoryState.js": [
+      "js/productTideStoryContent.js"
+    ],
+    "js/productTwilightStoryContent.js": [],
+    "js/productView.js": [
+      "js/productArt.js",
+      "js/productBrand.js",
+      "js/productCatalogDiscovery.js",
+      "js/productShare.js",
+      "js/quizModal.js"
+    ],
+    "js/quizAttemptLifecycle.js": [],
+    "js/quizModal.js": [],
+    "js/tests.js": []
+  },
+  "files": [
+    {
+      "path": "assets/internal-candidate/logic-challenge.webp",
+      "bytes": 102034,
+      "sha256": "02fd79725557b0c97cfd779371b41c6c048123311de8341661228bf76ec3067b"
+    },
+    {
+      "path": "assets/internal-candidate/observation-challenge.webp",
+      "bytes": 66926,
+      "sha256": "d8dd5d8d5b08a9d51dac67265df4c9e8427670bf1ecbb6db5c3351b90eaf4b5b"
+    },
+    {
+      "path": "assets/internal-candidate/relationship-plans.webp",
+      "bytes": 71968,
+      "sha256": "7a47fbcebf49d93b76d40843767452a751de5dfbf182b2d7df61f7b4fd9340be"
+    },
+    {
+      "path": "assets/internal-candidate/sequence-memory.webp",
+      "bytes": 76586,
+      "sha256": "7c6182de7d5c1d14625d37d7a0d50eb757fa3086d79c9ef595bf979e2e5d2b01"
+    },
+    {
+      "path": "assets/internal-candidate/study-recall-practice.webp",
+      "bytes": 47832,
+      "sha256": "a5b2aebbf5ef026de2fb8bcbf0ab747ac66312baad5c38031a3e8893c03ed88b"
+    },
+    {
+      "path": "assets/internal-candidate/tide-letter-story.webp",
+      "bytes": 142182,
+      "sha256": "20581fc1c9b870b788c80f5e91475ece2b1d4599246e93400c817b7561896e80"
+    },
+    {
+      "path": "assets/internal-candidate/twilight-station-story.webp",
+      "bytes": 102908,
+      "sha256": "7048dc42771e219576b6333617353a43930f77d11ea006204509d728370fca2e"
+    },
+    {
+      "path": "assets/p02-r02/conversation.webp",
+      "bytes": 73808,
+      "sha256": "153ec6eb51ebea34a5f2905a26697dcf6164b4d63fc7330484c8a0a6a6c08070"
+    },
+    {
+      "path": "assets/p02-r02/everyday.webp",
+      "bytes": 76508,
+      "sha256": "488bc7322943466da1c3efa6c8ae49921a1c165f03714b2ca74635bcee426c68"
+    },
+    {
+      "path": "assets/p02-r02/fox.webp",
+      "bytes": 73894,
+      "sha256": "d4f59b759f209ee71417e204f02805f6091d507db17b366b69635cb67d509110"
+    },
+    {
+      "path": "assets/p02-r02/lion.webp",
+      "bytes": 64722,
+      "sha256": "dc958edeb125909ec21597e8c880e1b06c4eb8c4f4c03c73e8b6dc487588d821"
+    },
+    {
+      "path": "assets/p02-r02/owl.webp",
+      "bytes": 76604,
+      "sha256": "ec92771b776063de0cb892e60983d2843781bd45ee2278e381673158f600466c"
+    },
+    {
+      "path": "assets/p02-r02/woodland.webp",
+      "bytes": 94684,
+      "sha256": "9f9c89eb4f42f8db58180462aef319b29d87ec529ec6b67ca32948ef5d5e5cbf"
+    },
+    {
+      "path": "assets/p02-r03/bear.webp",
+      "bytes": 80058,
+      "sha256": "4db0b88558a60886f1655906cc96229a4f719911c780972e5f8247ff2ceea365"
+    },
+    {
+      "path": "assets/p02-r03/brand-favicon.svg",
+      "bytes": 499,
+      "sha256": "4865eb10745306495ffd24ea307ba894756aa0ea549d9ff24f92efae2ef76147"
+    },
+    {
+      "path": "assets/p02-r03/butterfly.webp",
+      "bytes": 83920,
+      "sha256": "b1dc8006675dae1528f8672af5aedc86bfd27c703f0cedd6a683723c589bfdf0"
+    },
+    {
+      "path": "assets/p02-r03/deer.webp",
+      "bytes": 70290,
+      "sha256": "059d3e3cdfea5b6d09e3befe04f83f64c83f92a2dac0f36db01b0179d8b5cd19"
+    },
+    {
+      "path": "assets/p02-r03/dolphin.webp",
+      "bytes": 85240,
+      "sha256": "225388c3ff481abacb9f535df7e8e7c0524fca3df50260af0d4f307dff8930db"
+    },
+    {
+      "path": "assets/p02-r03/eagle.webp",
+      "bytes": 83080,
+      "sha256": "7a0e64b1a4b3c4b0382898108a1abdf78dd52cfe1f7004549ecd894fc3a0a7a7"
+    },
+    {
+      "path": "assets/p02-r03/leopard.webp",
+      "bytes": 92488,
+      "sha256": "f334472b4783ad70cb764affc9908e6ddb2aaf32e28a29a6d4067889be161ca3"
+    },
+    {
+      "path": "assets/p02-r03/snake.webp",
+      "bytes": 86552,
+      "sha256": "9600efbc5b369b195473bd5f2d886c823f578e2102cc5c7d2889f7d4c995bbb8"
+    },
+    {
+      "path": "assets/p02-r03/turtle.webp",
+      "bytes": 122142,
+      "sha256": "8b54e725361779a09f9bd8df43630cdd56e53888f050c15dd96e7587ec47e94d"
+    },
+    {
+      "path": "assets/p02-r03/wolf.webp",
+      "bytes": 97566,
+      "sha256": "f912410cd3914bb97f32a2a6083a13cb10fe8d3252e664c59cc3fc5356e7e0eb"
+    },
+    {
+      "path": "assets/p03-r01/social-recovery.webp",
+      "bytes": 75322,
+      "sha256": "101fbba261a52c28a67eee642b809543438cc4ce3738282720236c4e4cd701da"
+    },
+    {
+      "path": "assets/p03-r01/team-contribution.webp",
+      "bytes": 53186,
+      "sha256": "edc7e2ea7a54237e9181cac52d4fe42d34b224d0e6c742a20e010a83d6b32435"
+    },
+    {
+      "path": "candidate/index.html",
+      "bytes": 5694,
+      "sha256": "42406d8f2c1eff1bd52c833fb1de09c177ac963869c52aa522c22f2243ea1119"
+    },
+    {
+      "path": "candidate/research/daily-reset-reflection/index.html",
+      "bytes": 2234,
+      "sha256": "8c8e425bdad1f4c8821cf3b4ac31dbb4c8ae63ab7a9ec0e2cdc67095b305fa52"
+    },
+    {
+      "path": "candidate/research/logic-challenge-set-2/index.html",
+      "bytes": 2230,
+      "sha256": "4e1c98d38b7ae2ab6463a0187893452a052915dbeca9f38f2b809ca807634203"
+    },
+    {
+      "path": "candidate/research/logic-challenge/index.html",
+      "bytes": 2228,
+      "sha256": "f309585814d7e34e2711e380ce43559b1b5b92accbaf4529ccb9999f22107694"
+    },
+    {
+      "path": "candidate/research/observation-challenge/index.html",
+      "bytes": 2240,
+      "sha256": "30c0e8af17720c4320d8f57fdac490696d82f2fde6de6f016767d337b58b6dcf"
+    },
+    {
+      "path": "candidate/research/sequence-memory/index.html",
+      "bytes": 2230,
+      "sha256": "edac09355f7f8e6b4e2cde9e5e887ff585c3bf74b98e52dc909ad341cbe3123b"
+    },
+    {
+      "path": "candidate/research/study-recall-practice/index.html",
+      "bytes": 2235,
+      "sha256": "be5bfcd197c6af12b71f6079e01a20f132fd9ad74c9dbf3606d0b1e1f436e97c"
+    },
+    {
+      "path": "candidate/stories/tide-letter-story/index.html",
+      "bytes": 2238,
+      "sha256": "31b1b79e865cf97cdb6d629da6de4c3324c2932c70523492e78321c3fe333983"
+    },
+    {
+      "path": "candidate/tests/communication-style/index.html",
+      "bytes": 5694,
+      "sha256": "42406d8f2c1eff1bd52c833fb1de09c177ac963869c52aa522c22f2243ea1119"
+    },
+    {
+      "path": "candidate/tests/ei-person/index.html",
+      "bytes": 5694,
+      "sha256": "42406d8f2c1eff1bd52c833fb1de09c177ac963869c52aa522c22f2243ea1119"
+    },
+    {
+      "path": "candidate/tests/happiness-source/index.html",
+      "bytes": 5694,
+      "sha256": "42406d8f2c1eff1bd52c833fb1de09c177ac963869c52aa522c22f2243ea1119"
+    },
+    {
+      "path": "candidate/tests/meeting-role/index.html",
+      "bytes": 5694,
+      "sha256": "42406d8f2c1eff1bd52c833fb1de09c177ac963869c52aa522c22f2243ea1119"
+    },
+    {
+      "path": "candidate/tests/relationship-plans/index.html",
+      "bytes": 5694,
+      "sha256": "42406d8f2c1eff1bd52c833fb1de09c177ac963869c52aa522c22f2243ea1119"
+    },
+    {
+      "path": "candidate/tests/spirit-animal/index.html",
+      "bytes": 5694,
+      "sha256": "42406d8f2c1eff1bd52c833fb1de09c177ac963869c52aa522c22f2243ea1119"
+    },
+    {
+      "path": "candidate/tests/twilight-station-story/index.html",
+      "bytes": 5694,
+      "sha256": "42406d8f2c1eff1bd52c833fb1de09c177ac963869c52aa522c22f2243ea1119"
+    },
+    {
+      "path": "css/candidate-shell.css",
+      "bytes": 2910,
+      "sha256": "55ac06161b3d46f9eeb9da99f28b2e0f1f269a60d58abe6e1400747400c8b092"
+    },
+    {
+      "path": "css/product-brand.css",
+      "bytes": 867,
+      "sha256": "0839d8a02f80e18ce17c7b982cb0b7aaa5208ed7822630a13dfc13330a01e18a"
+    },
+    {
+      "path": "css/product-candidate.css",
+      "bytes": 24417,
+      "sha256": "2ab594f37415325c7d24765df1f1ec0e707ffb7860f497cf169909752464100d"
+    },
+    {
+      "path": "css/product-daily-reset.css",
+      "bytes": 1254,
+      "sha256": "e54686ddf416c0f8697116fd6070166dd22167de195824e755550754d78ea962"
+    },
+    {
+      "path": "css/product-logic.css",
+      "bytes": 8973,
+      "sha256": "498a1dd2a5a228120e911fda60aba687d1137615411b7eb5bb047ab3805015f8"
+    },
+    {
+      "path": "css/product-memory.css",
+      "bytes": 6330,
+      "sha256": "13022a55307a8a08e5c20126da564b94eb72240496d407cd9f6f2cc2dd35e1cb"
+    },
+    {
+      "path": "css/product-observation.css",
+      "bytes": 2956,
+      "sha256": "e5f9bf2308d61b674afbd66252752cbdb9aee2088d2d3e5dd99cbcd0ece28ceb"
+    },
+    {
+      "path": "css/product-study-recall.css",
+      "bytes": 2337,
+      "sha256": "ab905aa2c0ff29b5440482f0309c9a9c8b9a4354c19df3147a3ccdd91c2c14f5"
+    },
+    {
+      "path": "css/product-tide-story.css",
+      "bytes": 3423,
+      "sha256": "1f6f8a5002a5eb61090a98557a65686cc58c145b1c097316718edecb0fe71983"
+    },
+    {
+      "path": "index.html",
+      "bytes": 5694,
+      "sha256": "42406d8f2c1eff1bd52c833fb1de09c177ac963869c52aa522c22f2243ea1119"
+    },
+    {
+      "path": "js/candidate-boot.js",
+      "bytes": 7419,
+      "sha256": "ff725898e19713f8044ad210ddf1da56ab871af3f53d8cd93cd80b12d3437cfb"
+    },
+    {
+      "path": "js/candidate-entry.js",
+      "bytes": 17280,
+      "sha256": "fec96d2619d152f135b270fca23a3091d99288a531d7d20bb6b5cbdbaf9d6c88"
+    },
+    {
+      "path": "js/internal-logic-entry.js",
+      "bytes": 8261,
+      "sha256": "6a7ba8c13493402a7d44c002370371caab748d998c3bd186d703d553e3264fdd"
+    },
+    {
+      "path": "js/productArt.js",
+      "bytes": 2311,
+      "sha256": "3363db2ca0bfbf1970a8709465f08aea12a29c0ae48106427ac03da3c19d9927"
+    },
+    {
+      "path": "js/productBrand.js",
+      "bytes": 1531,
+      "sha256": "2c4c8c18f1d8e3f7db6c474d456a012cfea4871119a3b3a84af22e5c4d0edda2"
+    },
+    {
+      "path": "js/productCatalogDiscovery.js",
+      "bytes": 3918,
+      "sha256": "018cc967aa5274ca31f5dea04ae1a7a55b89d5f0289c2d02708adcf5109d649e"
+    },
+    {
+      "path": "js/productContent.js",
+      "bytes": 29553,
+      "sha256": "4142fd1bf1df5b2fdd90c38cd9ffe9adde8a90be051da77eebf653bb9d3376df"
+    },
+    {
+      "path": "js/productCorrectness.js",
+      "bytes": 2714,
+      "sha256": "f016078d181b206dc87a5933daa7ddac527d78b654ca9bd7ba31049fa3a34bd7"
+    },
+    {
+      "path": "js/productDailyReset.js",
+      "bytes": 3317,
+      "sha256": "ecb0976622c1d6489f4177a077559c7606b064f78dc254544bef0bed555bdd6b"
+    },
+    {
+      "path": "js/productDailyResetContent.js",
+      "bytes": 1610,
+      "sha256": "3a0a02804e7c627d197bd8509a09ceb87babb53544b58b59b40088cb895b9d68"
+    },
+    {
+      "path": "js/productHistory.js",
+      "bytes": 1216,
+      "sha256": "a3aebbf5b0abde5126dd405719f000545dc4311f97800a6a0d83c969bdb0f66c"
+    },
+    {
+      "path": "js/productLogic.js",
+      "bytes": 19665,
+      "sha256": "09f579371c38159a5ffa49a12c66b1c5d22586139cd12ae660cdf0787ff82547"
+    },
+    {
+      "path": "js/productLogicSecondSet.js",
+      "bytes": 10591,
+      "sha256": "55e7a6db42be116547685e6eb142cb8fa8e00eb7aab745de0b061242a9181ae7"
+    },
+    {
+      "path": "js/productLogicView.js",
+      "bytes": 10251,
+      "sha256": "38d2b1204593d711de4ad6a2c65ea4543ebbe4361c8a2fadc0417685008e1731"
+    },
+    {
+      "path": "js/productMemory.js",
+      "bytes": 5326,
+      "sha256": "5fe1dcf42f667046c12917763af0fe9a053918f65665e0b5fa2549aa4f8d8337"
+    },
+    {
+      "path": "js/productMemoryContent.js",
+      "bytes": 1506,
+      "sha256": "4a4c87857069a753312b9f478d6770163b68c971ea486207450fd5ecca8778af"
+    },
+    {
+      "path": "js/productMemoryContinuation.js",
+      "bytes": 3578,
+      "sha256": "7982bbd4186fa830ac12812704e9a347f2015f4e3f39ef9f872be80dd4d71bd6"
+    },
+    {
+      "path": "js/productMemoryController.js",
+      "bytes": 8509,
+      "sha256": "4acbfee69b0b8d59e8de7db4e09d8adbf231979fee809200268fa7b8507c630e"
+    },
+    {
+      "path": "js/productMemoryMaterials.js",
+      "bytes": 1048,
+      "sha256": "badc842c3138d358bb145641477ed7e820d84978f718b39fb4c4650aa455265a"
+    },
+    {
+      "path": "js/productMemoryView.js",
+      "bytes": 12444,
+      "sha256": "ed6c44c0f99afcaa5b48e4d7321d9188b8d349a325e982dcec9f86ca767d9f1c"
+    },
+    {
+      "path": "js/productObservationContent.js",
+      "bytes": 2545,
+      "sha256": "c1003a9fd044094dd852d786906239e02fe7e3c7d1d60d8ede65f45ad0c5dfbc"
+    },
+    {
+      "path": "js/productObservationView.js",
+      "bytes": 5345,
+      "sha256": "608a070a88c524a9ee4d68f52039500ad6b54340009191f2ae212b0bec28a372"
+    },
+    {
+      "path": "js/productRelationshipContent.js",
+      "bytes": 9249,
+      "sha256": "d224a8d526cb7dd256fe11dee74e642ef2016be235dd3e1110491373e3038fa4"
+    },
+    {
+      "path": "js/productReportPresentation.js",
+      "bytes": 1337,
+      "sha256": "ad027dc1270c84a4d4d9cbe8a84b13738acd907b3ce71a47b619d9a18f45bd84"
+    },
+    {
+      "path": "js/productRoutes.js",
+      "bytes": 2914,
+      "sha256": "565dda705137cbc19f91f9e00ba71125f766f1cab3b8824bd08738c362b959a8"
+    },
+    {
+      "path": "js/productShare.js",
+      "bytes": 11512,
+      "sha256": "a6b4d40a1835243ed7b6649ef969e490da82ccb9312471f2863aa0eacfe59452"
+    },
+    {
+      "path": "js/productShareActions.js",
+      "bytes": 3029,
+      "sha256": "4a15e5b2c3b4d730f2a8aa8558e028974cb1965969b363228348d4dac38554f1"
+    },
+    {
+      "path": "js/productSocialContent.js",
+      "bytes": 7943,
+      "sha256": "be6caf27f63836cdc331e5cd2ad0b2c424f04c614d6718f8ef33f0ead30a3c7b"
+    },
+    {
+      "path": "js/productStorage.js",
+      "bytes": 4655,
+      "sha256": "b6cd7f7c3a5aaa4b23ad2ba7d5f2a7b9c67ddd50e207981c008697d5644b1263"
+    },
+    {
+      "path": "js/productStudyRecall.js",
+      "bytes": 6711,
+      "sha256": "647c350bf225afa1f03176ae1fd9032125431586dc8ca82cb15667b9bbd9e637"
+    },
+    {
+      "path": "js/productStudyRecallContent.js",
+      "bytes": 3037,
+      "sha256": "0a8fea5dd2b0848ed3b3dfd853900f6e427d008491d6a31304c15c603502bf8b"
+    },
+    {
+      "path": "js/productTeamContent.js",
+      "bytes": 8538,
+      "sha256": "561322a5918738bfcb204dc3834f9d1e936fb88709b409a36b9eb31aecdfb0ae"
+    },
+    {
+      "path": "js/productTideStory.js",
+      "bytes": 10581,
+      "sha256": "c493aae982d9e8ebab7c91628fb338ce4edfe6eedd954f891a2d3c9fcc965419"
+    },
+    {
+      "path": "js/productTideStoryContent.js",
+      "bytes": 4856,
+      "sha256": "c03acae7efbe684d6484954cf17833deffbb07b165b3e0e05d286f79bb0c4468"
+    },
+    {
+      "path": "js/productTideStoryState.js",
+      "bytes": 1324,
+      "sha256": "fd215e61d5f5ba01916e9c182b675a2d1c47667f0b5be4df5609392250919a00"
+    },
+    {
+      "path": "js/productTwilightStoryContent.js",
+      "bytes": 9287,
+      "sha256": "1551c3f8740807c435efa1745693475e82e750866d86297f83cd12a6dc482fb8"
+    },
+    {
+      "path": "js/productView.js",
+      "bytes": 26571,
+      "sha256": "3437f42f95c3a2dfc0dc7bb2457bccd5ed93e852b6238e0825223c744c1e6174"
+    },
+    {
+      "path": "js/quizAttemptLifecycle.js",
+      "bytes": 1065,
+      "sha256": "1234c6092d4d1a49d4aed14d30859da2038ca2d93d3547bfbb62c833e2abaafe"
+    },
+    {
+      "path": "js/quizModal.js",
+      "bytes": 4703,
+      "sha256": "2e7393620761121495cc45bf8152c78f6b1603cb5f801087ad38c0f717bf2530"
+    },
+    {
+      "path": "js/tests.js",
+      "bytes": 18689,
+      "sha256": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b"
+    }
+  ]
+}
