@@ -265,7 +265,8 @@ export async function renderCandidateCardPreview(fields) {
   canvas.setAttribute('role', 'img');
   const label = [fields.label, fields.title, ...fields.items.map(item => item.name).filter(name => name !== fields.title), fields.footer];
   if (unavailable.length) label.push(`${unavailable.map(item => item.name).join('、')}的插画暂不可用，使用同名符号`);
-  canvas.setAttribute('aria-label', label.join('\n'));
+  // Story and opt-in artwork keep their existing accessible names.
+  canvas.setAttribute('aria-label', label.join(fields.prompt ? '\n' : '，'));
 
   ctx.fillStyle = paper;
   ctx.fillRect(0, 0, width, canvas.height);
