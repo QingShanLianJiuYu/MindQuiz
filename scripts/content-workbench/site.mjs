@@ -18,7 +18,7 @@ const path = name => route.slice(1) + name;
 // Embed inert UTF-8 JSON as text. No inline JS, no network read of a draft,
 // no filenames, URLs or modules selected by the file.
 export function embed(html, data) {
-  const json = JSON.stringify(data).replaceAll('&', '\\u0026').replaceAll('<', '\\u003c');
+  const json = JSON.stringify(data).replaceAll('&', '&amp;').replaceAll('<', '&lt;');
   return Buffer.from(html.toString().replace('<!--data-->', () => json));
 }
 

@@ -58,11 +58,12 @@ test('the five editable banks pass the actual registry, keep source identity and
     })));
     const outcomes = reachability(draft);
     assert.deepEqual(Object.keys(outcomes), Object.keys(source.results));
-    for (const [key, { status, witness }] of Object.entries(outcomes)) {
+    for (const [key, { status, witness, sole }] of Object.entries(outcomes)) {
       assert.equal(status, 'reachable');
       const { engine } = run(draft, witness);
       const report = buildCandidateReport(bank, engine.calculateResult(), engine.answers);
-      assert.ok(report.winners.some(winner => winner.key === key));
+      assert.equal(sole, true);
+      assert.deepEqual(report.winners.map(winner => winner.key), [key]);
     }
     draft.questions[0].options[0].scores = {};
     draft.results[Object.keys(draft.results)[0]].action = '草稿专用';
@@ -218,8 +219,37 @@ test('reachability proves small impossibility, uses strict margins for large spa
   assert.equal(rows(4, false).expressive.status, 'unreachable');
   assert.equal(rows(32, true).expressive.status, 'unreachable');
   assert.equal(rows(32, false).expressive.status, 'unknown');
-  // The first two tied leaders are both shown; a tie is a valid witness.
   const proof = rows(3, false);
   assert.equal(proof.direct.status, 'reachable');
   assert.equal(proof.analytical.status, 'reachable');
+});
+
+test('search prefers a sole winner when found, while preserving genuine tie witnesses', () => {
+  const draft = clone();
+  delete draft.results.amiable;
+  delete draft.results.expressive;
+  function options(i, ...scores) {
+    return { id: 'q' + i, question: '场景' + i, options: scores.map((points, j) => ({
+      id: 'q' + i + '-' + j, text: '选项' + j, scores: points,
+    })) };
+  }
+
+  // [0,1] ties, but a later [1,1] is a sole winner for analytical.
+  draft.questions = [0, 1].map(i => options(i, { direct: 1 }, { analytical: 1 }));
+  assert.deepEqual(reachability(draft).analytical, { status: 'reachable', sole: true, witness: [1, 1] });
+
+  // The only way analytical can appear is to tie direct on [0,1].
+  draft.questions[0] = options(0, { direct: 1 }, { direct: 2 });
+  const tied = reachability(draft).analytical;
+  assert.deepEqual(tied, { status: 'reachable', sole: false, witness: [0, 1] });
+  check(run(draft, tied.witness), { direct: 1, analytical: 1 }, ['direct', 'analytical']);
+
+  // 65,536 combinations exceed the enumeration budget. Maximising direct
+  // alone first yields 16:16, then maximising its lead yields 16:8.
+  draft.questions = Array.from({ length: 16 }, (_, i) => i < 8
+    ? options(i, { direct: 2, analytical: 1 }, { direct: 2 })
+    : options(i, { analytical: 1 }, { analytical: 2 }));
+  const lead = reachability(draft).direct;
+  assert.equal(lead.sole, true);
+  check(run(draft, lead.witness), { direct: 16, analytical: 8 }, ['direct']);
 });

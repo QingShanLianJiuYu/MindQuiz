@@ -291,8 +291,13 @@ export function reachability(draft) {
     const sums = keys.map(() => 0);
     rows.forEach((row, i) => row[vector[i]].forEach((score, k) => { sums[k] += score; }));
     const max = Math.max(...sums);
+    // Keep an earlier tie until a sole winner is actually witnessed. For a
+    // bounded search a tie describes this vector only, not all possible runs.
+    const sole = sums.indexOf(max) === sums.lastIndexOf(max);
     sums.forEach((sum, k) => {
-      if (sum === max && !outcomes[k].witness) outcomes[k] = { status: 'reachable', witness: [...vector] };
+      if (sum === max && (!outcomes[k].witness || (sole && !outcomes[k].sole))) {
+        outcomes[k] = { status: 'reachable', sole, witness: [...vector] };
+      }
     });
   }
   if (exhaustive) {
@@ -307,7 +312,7 @@ export function reachability(draft) {
     enumerate(0);
   } else {
     for (let k = 0; k < keys.length; k++) {
-      if (outcomes[k].witness) continue;
+      if (outcomes[k].sole) continue;
       // If even the sum of the best per-row gaps is negative against one
       // competitor, that competitor wins on every valid answer vector.
       const dominated = keys.some((_, other) => other !== k && rows.reduce((sum, row) =>
@@ -318,7 +323,7 @@ export function reachability(draft) {
       }
       // Target each direction, then try the best margins against each rival.
       // Failure to find a witness by this bounded search is inconclusive.
-      for (let rival = -1; rival < keys.length && !outcomes[k].witness; rival++) {
+      for (let rival = -1; rival < keys.length && !outcomes[k].sole; rival++) {
         if (rival === k) continue;
         inspect(rows.map(row => {
           const gaps = row.map(scores => scores[k] - (scores[rival] ?? 0));

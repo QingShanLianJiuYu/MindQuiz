@@ -1,0 +1,109 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { join, resolve } from 'node:path';
+import { getCandidateTest } from '../../js/productContent.js';
+import { fromTest, verifyVersions, versionDraft } from '../../scripts/content-workbench/contract.js';
+import { startContentInspector } from '../../scripts/serve-content-inspector.mjs';
+
+const [directory, ...extra] = process.argv.slice(2);
+assert.ok(directory && !extra.length, 'Usage: node tests/ci/workbench-editor-browser.mjs <v32>');
+const requireBrowser = createRequire(process.env.QA_BROWSER_DIR
+  ? join(resolve(process.env.QA_BROWSER_DIR), 'package.json') : import.meta.url);
+const { chromium, webkit } = requireBrowser('playwright');
+const engine = process.env.MQ_INTERNAL_WEBKIT === '1' ? webkit : chromium;
+const executablePath = engine === webkit ? process.env.MQ_WEBKIT_EXECUTABLE : process.env.MQ_CHROMIUM_EXECUTABLE;
+
+// Valid, user-defined scoring directions can share names with editor fields.
+// Never interpret those names as a request to change duration or fetch artwork.
+const original = fromTest(getCandidateTest('communication-style'), 'editor-readback');
+for (const [old, key] of [['direct', 'theme'], ['analytical', 'asset'], ['amiable', 'duration']]) {
+  original.results[key] = original.results[old];
+  delete original.results[old];
+  for (const question of original.questions) {
+    for (const { scores } of question.options) {
+      if (!Object.hasOwn(scores, old)) continue;
+      scores[key] = scores[old];
+      delete scores[old];
+    }
+  }
+}
+const draft = await versionDraft(original);
+const site = await startContentInspector({ profile: 'v32', directory });
+let browser;
+try {
+  browser = await engine.launch({ executablePath });
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  page.setDefaultTimeout(7000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('dialog', async dialog => {
+    errors.push(dialog.message());
+    await dialog.dismiss();
+  });
+  await page.goto(site.origin + '/content-workbench/');
+  const feedback = page.locator('#feedback');
+  const history = page.locator('#history option');
+  async function upload(data, accept) {
+    await page.locator('#import-file').setInputFiles({
+      name: 'review.json', mimeType: 'application/json', buffer: Buffer.from(data),
+    });
+    await page.waitForFunction(() => !document.getElementById('editor').inert);
+    assert.equal(await feedback.evaluate(node => node.classList.contains('error')), !accept, await feedback.innerText());
+    assert.equal(await history.count(), 1);
+    assert.equal(await page.locator('[data-path="summary"]').inputValue(), draft.summary);
+  }
+
+  const json = JSON.stringify(draft);
+  await upload(json, true);
+  // The content, scoring, and report digests agree. Merely reordering fields,
+  // unlike changing the sequence of options or results, is not a conflict.
+  const reordered = { name: draft.name, ...draft, source: { versions: draft.source.versions, id: draft.source.id } };
+  assert.equal(await verifyVersions(reordered), true);
+  await upload(JSON.stringify(reordered), true);
+
+  // A lossy UTF-8 decoder would replace this byte with U+FFFD, making the
+  // checksum appear correct even though the file is malformed.
+  const replacement = JSON.stringify(await versionDraft({ ...original, revision: 2, summary: '\uFFFD' }));
+  const [before, after] = replacement.split('\uFFFD');
+  await upload(Buffer.concat([Buffer.from(before), Buffer.from([0xff]), Buffer.from(after)]), false);
+  await upload('{"id":"hidden",' + json.slice(1), false);
+  const forged = structuredClone(original);
+  forged.source.versions.report = 'different-version';
+  forged.revision = 2;
+  await upload(JSON.stringify(await versionDraft(forged)), false);
+
+  await page.locator('#questions').click();
+  const score = (index, key) => page.locator(`[data-path="questions.0.options.${index}.scores.${key}"]`);
+  const aux = score(0, 'duration');
+  assert.equal(await aux.inputValue(), '1');
+  await aux.selectText();
+  await aux.press('Minus');
+  assert.equal(await aux.evaluate(field => field.validity.badInput), true);
+  await page.locator('#validate').click();
+  assert.equal(await aux.getAttribute('aria-invalid'), 'true');
+  assert.equal(await history.count(), 1);
+
+  // Deliberate deletion is different from an unfinished numeric edit.
+  await aux.fill('1');
+  await aux.fill('');
+  await score(0, 'theme').fill('4');
+  await score(1, 'asset').fill('5');
+  const [file] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
+  const actual = JSON.parse(await readFile(await file.path(), 'utf8'));
+  assert.equal(await verifyVersions(actual), true);
+  const expected = structuredClone(original);
+  delete expected.questions[0].options[0].scores.duration;
+  expected.questions[0].options[0].scores.theme = 4;
+  expected.questions[0].options[1].scores.asset = 5;
+  expected.revision = 2;
+  assert.deepEqual(actual, await versionDraft(expected));
+  assert.equal(await history.count(), 2);
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ browser: engine.name(), version: browser.version(), invalidFiles: 3,
+    reorderedKeys: 'same version', incompleteWeight: 'blocked', scoreKeys: ['theme', 'asset', 'duration'],
+    exportedRevision: actual.revision, pageErrors: errors.length }));
+} finally {
+  await browser?.close();
+  await site.close();
+}

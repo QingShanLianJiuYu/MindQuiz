@@ -58,9 +58,9 @@ function allocate(prefix) {
 function status() {
   $('title').textContent = draft.name || '未命名测试';
   $('status').textContent = draft.id + '  /  草稿 v' + (dirty ? nextRevision() : draft.revision) +
-    (dirty ? ' · 有未保存修改' : exported === 'requested' ? ' · 已请求导出，请检查下载' : exported ? ' · 已导入文件' : ' · 仅在本页，尚未导出');
+    (dirty ? ' · 有未保存修改' : exported === 'requested' ? ' · 已请求导出，请检查下载' : exported === true ? ' · 文件已核对' : ' · 仅在本页，尚未导出');
   $('discard').disabled = !dirty;
-  $('export').disabled = false;
+  $('confirm-download').hidden = dirty || exported !== 'requested';
   $('resume-preview').hidden = !frozen;
   if (frozen) $('resume-preview').textContent = '继续旧预览 · ' + frozen.name + ' v' + frozen.revision;
 }
@@ -72,10 +72,10 @@ function setDirty() {
   status();
 }
 function canLeave() {
-  return !draft || (!dirty && exported) || confirm('切换草稿将丢弃本页未导出的修改和版本记录。继续吗？');
+  return !draft || (!dirty && exported === true) || confirm('切换草稿将丢弃本页未导出的修改和版本记录。继续吗？');
 }
 window.addEventListener('beforeunload', event => {
-  if (!draft || (!dirty && exported)) return;
+  if (!draft || (!dirty && exported === true)) return;
   event.preventDefault();
   event.returnValue = true;
 });
@@ -180,9 +180,15 @@ async function importDraft(file) {
     throw new Error('这是较早的版本。请从本页快照恢复，或在新标签页独立打开。');
   }
   if (same && item.source?.id !== draft.source?.id) throw new Error('来源冲突，请在新标签页核对。');
-  if (!canLeave()) return;
+  if ((dirty || !collision) && !canLeave()) return;
   openDraft(collision || item, true, same);
 }
+
+$('confirm-download').onclick = () => {
+  exported = true;
+  status();
+  $('export').focus();
+};
 
 function download(item) {
   const blob = new Blob([JSON.stringify(item)], { type: 'application/json' });
@@ -397,9 +403,9 @@ function showChecks({ risks, warnings }) {
   }
   area.append(text('h3', '最高分可达性（含并列）'));
   const proof = reachability(draft);
-  for (const [id, { status, witness }] of Object.entries(proof)) {
+  for (const [id, { status, witness, sole }] of Object.entries(proof)) {
     const note = { reachable: '已证明可达', unreachable: '已证明不可达', unknown: '尚未充分验证' }[status];
-    const vector = witness ? ' · 选项序号 ' + witness.map(n => n + 1).join(' / ') : '';
+    const vector = witness ? (sole ? ' · 独占最高，选项序号 ' : ' · 并列最高，选项序号 ') + witness.map(n => n + 1).join(' / ') : '';
     area.append(text('p', draft.results[id].name + ' · ' + note + vector));
   }
   for (const risk of risks) area.append(text('p', '内容复核 · ' + risk, 'risk'));
