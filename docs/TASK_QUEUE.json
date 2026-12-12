@@ -5126,7 +5126,7 @@
       "user_value": "同时保存两种图时减少发错图的可能，文件名中不写入个人结果或答题信息。",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "bb4010969fa841d368becb7e8230dce7199bf31c",
       "acceptance": [
         "相同答卷的邀请卡和角色卡从按钮到落盘文件都明确区分，单角色与并列角色不在文件名中暴露身份",
@@ -5141,12 +5141,22 @@
         "tests/ci/rebuild-candidate.ps1",
         ".github/workflows/windows-delivery.yml"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "1969c7f26609d4cea5961bd4abb0d74a7ccfcf72",
+      "evidence": [
+        "docs/evidence/v34/cards/README.md",
+        "docs/evidence/v34/cards/hosted.json",
+        "docs/evidence/v34/cards/regression/results.json",
+        "docs/evidence/v34/cards/windows.json",
+        "docs/evidence/v34/cards/local.json",
+        "docs/evidence/v34/cards/guarded.log",
+        "docs/evidence/v34/cards/actual-chromium.jsonl",
+        "docs/evidence/v34/cards/actual-webkit.jsonl",
+        "docs/evidence/v34/receipt/prior.err"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "先在已核验的实际 ZIP 复现两个下载建议名相同，再对照生效版本。"
+      "next": "MQD-162 处理续答冲突提示与历史时间。真实分享意愿与保存路径需外部实测。"
     },
     {
       "id": "MQD-162",

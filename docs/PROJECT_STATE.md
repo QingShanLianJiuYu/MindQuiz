@@ -1,5 +1,9 @@
 # MindQuiz 持续研发状态
 
+## 分享卡验收
+
+[试用入口](RC15.md)与[分享复核](evidence/v34/cards/README.md)固定到产品 1969c7f、同屏练习 be2e3ad 及复建脚本 360e974。MQD-161 已验证。MQD-162 以 23aa99d 和 5cf612f 复验，旧日期字段保持原样。
+
 ## 交付核验 · 2026-12-13
 
 从 [V3.4 记录](V3.4.review.json) 恢复。MQD-155 至 160 已验证。[答卷复核与续答](evidence/v34/score/README.md) 对应 2d19c62，[同屏练习](evidence/v34/pair/README.md) 对应 be2e3ad，[七入口脚本](evidence/v34/turn/README.md) 对应 bb40109。旧包中两类卡同名，[实包复核](evidence/v34/receipt/README.md)已保留。MQD-161 测试 1969c7f 和 360e974 的新文件名，正式批准和收件人体验仍未取得。

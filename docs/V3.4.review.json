@@ -2,8 +2,8 @@
   "stage": "V3.4",
   "branch": "codex/mindquiz-development",
   "started_from": "66b44b4effbc7648dfdba96e96d67641d7657328",
-  "verified_source": "2d19c625dc8b3ceffcdc3f3860656efd613da653",
-  "windows_helper": "bb4010969fa841d368becb7e8230dce7199bf31c",
+  "verified_source": "1969c7f26609d4cea5961bd4abb0d74a7ccfcf72",
+  "windows_helper": "360e974a8e25d85b5b91f081cb771b5ee517730e",
   "task_commits": {
     "MQD-136": [
       "2ca80c4158916f3cd46c96f6e48a4124042ef6cf"
@@ -86,6 +86,10 @@
       "2d19c625dc8b3ceffcdc3f3860656efd613da653",
       "bb4010969fa841d368becb7e8230dce7199bf31c",
       "1969c7f26609d4cea5961bd4abb0d74a7ccfcf72"
+    ],
+    "MQD-161": [
+      "1969c7f26609d4cea5961bd4abb0d74a7ccfcf72",
+      "360e974a8e25d85b5b91f081cb771b5ee517730e"
     ]
   },
   "changed_before_archive": [
@@ -162,20 +166,20 @@
   "evidence": "docs/evidence/v34/README.md",
   "hosted_runs": "docs/evidence/v34/integration/hosted.json",
   "tasks_at_review": {
-    "VERIFIED": 150,
+    "VERIFIED": 151,
     "NEEDS_APPROVAL": 5,
     "BLOCKED": 4,
     "DEFERRED": 1,
     "RUNNING": 1
   },
   "next": [
-    "MQD-161"
+    "MQD-162"
   ],
   "owner_received": false,
   "released": false,
   "first_verified_source": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
-  "latest_evidence": "docs/evidence/v34/score/README.md",
-  "latest_runs": "docs/evidence/v34/score/hosted.json",
+  "latest_evidence": "docs/evidence/v34/cards/README.md",
+  "latest_runs": "docs/evidence/v34/cards/hosted.json",
   "changed_code_since_start": [
     ".github/workflows/quality.yml",
     ".github/workflows/windows-delivery.yml",
