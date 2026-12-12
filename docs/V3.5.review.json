@@ -29,7 +29,7 @@
       "tasks": [
         166
       ],
-      "records": null,
+      "records": "docs/evidence/v35/anchor/hosted.json",
       "linux": 49013315503,
       "windows": [
         49013316481,
@@ -82,14 +82,14 @@
     "docs/V3.5.review.json"
   ],
   "tasks_at_review": {
-    "VERIFIED": 152,
+    "VERIFIED": 156,
     "NEEDS_APPROVAL": 5,
     "BLOCKED": 4,
     "DEFERRED": 1,
-    "RUNNING": 4
+    "RUNNING": 1
   },
   "latest_evidence": "docs/evidence/v35/README.md",
-  "workflows_finalized": false,
+  "workflows_finalized": true,
   "checks": {
     "processes": 65,
     "core": 243,

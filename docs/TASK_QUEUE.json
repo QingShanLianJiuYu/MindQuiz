@@ -5233,7 +5233,7 @@
       "depends_on": [
         "MQD-162"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "c46ce717df0e0d9becea4736b291bd22eb6693ae",
       "acceptance": [
         "原生后退和站内按钮恢复原报告和来源焦点，不改变目录返回行为",
@@ -5271,12 +5271,13 @@
         "docs/evidence/v35/anchor/actual-webkit.jsonl",
         "docs/evidence/v35/anchor/profiles.json",
         "docs/evidence/v35/anchor/regression/results.json",
-        "docs/evidence/v35/process-status.json"
+        "docs/evidence/v35/process-status.json",
+        "docs/evidence/v35/anchor/hosted.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "等待 f66d917 的 Linux 质量门结束，复核真实状态和当前证据。"
+      "next": "真机核对手势返回和跨文档缓存，跟踪双页等目录超时。"
     },
     {
       "id": "MQD-164",
@@ -5288,7 +5289,7 @@
       "depends_on": [
         "MQD-136"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "c46ce717df0e0d9becea4736b291bd22eb6693ae",
       "acceptance": [
         "保留候选范围、顺序和键盘焦点，介绍链接不传结果",
@@ -5319,12 +5320,13 @@
         "docs/evidence/v35/anchor/six-webkit.jsonl",
         "docs/evidence/v35/anchor/profiles.json",
         "docs/evidence/v35/anchor/regression/results.json",
-        "docs/evidence/v35/process-status.json"
+        "docs/evidence/v35/process-status.json",
+        "docs/evidence/v35/anchor/hosted.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "等待 f66d917 的 Linux 质量门结束，复核真实状态和当前证据。"
+      "next": "获准观察后分开记录自发探索和提示后执行。"
     },
     {
       "id": "MQD-165",
@@ -5336,7 +5338,7 @@
       "depends_on": [
         "MQD-163"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "967ed34ce0aeb4bddd3de4857d42fa239e62407c",
       "acceptance": [
         "同引擎同尺寸对比，从目录与推荐进入，七项普通介绍的开始与续答均可见且能点",
@@ -5363,12 +5365,13 @@
         "docs/evidence/v35/anchor/package-webkit.jsonl",
         "docs/evidence/v35/anchor/profiles.json",
         "docs/evidence/v35/anchor/regression/results.json",
-        "docs/evidence/v35/process-status.json"
+        "docs/evidence/v35/process-status.json",
+        "docs/evidence/v35/anchor/hosted.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "等待 f66d917 的 Linux 质量门结束，复核真实状态和当前证据。"
+      "next": "真机核对浏览器工具栏、系统字号和屏幕旋转。"
     },
     {
       "id": "MQD-166",
@@ -5380,7 +5383,7 @@
       "depends_on": [
         "MQD-163"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "54de31e176b4b7d4fbb67e3e63b8cba327a287d8",
       "acceptance": [
         "完整可见的目录卡片不移动，越界时恢复原卡片焦点和可见性，大字高卡保留标题",
@@ -5413,12 +5416,44 @@
         "docs/evidence/v35/anchor/local.json",
         "docs/evidence/v35/anchor/profiles.json",
         "docs/evidence/v35/anchor/regression/results.json",
-        "docs/evidence/v35/process-status.json"
+        "docs/evidence/v35/process-status.json",
+        "docs/evidence/v35/anchor/hosted.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "等待 f66d917 的 Linux 质量门结束，复核真实状态和当前证据。"
+      "next": "先按 RC10 核对负责人环境和授权。可独立复测真实候选的键盘和辅助技术路径。"
+    },
+    {
+      "id": "MQD-167",
+      "stage": "V3.6",
+      "track": "D",
+      "title": "第二次来时，从本机摘要主动展开同版本的小行动",
+      "user_value": "想找回一个能试的办法时，不必重新作答或自己截图。",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-162"
+      ],
+      "status": "RUNNING",
+      "started_from": "a9bfbe239abc235f4ce8cd31285d37f2303efcd1",
+      "acceptance": [
+        "只读匹配五项摘要的题名、结果与三个版本，未知和旧记录保持原样。通用建议来自现有内容，不再计算成绩，不添加答案、证据或存储字段",
+        "默认收起，并列可自行选择。保留摘要、记录版本、键盘导航和无分享边界",
+        "跨页删除或替换立即撤下旧内容，读取失败不再展示。短屏、双引擎、回环与复建实测"
+      ],
+      "files": [
+        "js/main.js",
+        "js/productView.js",
+        "js/productHistory.js",
+        "css/product-candidate.css",
+        "tests/ci/product-history-practice-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "先在原五项完成虚构狐狸测试，保存摘要，重开目录核对能否看到小行动。"
     }
   ]
 }

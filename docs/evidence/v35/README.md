@@ -14,9 +14,9 @@
 | --- | --- | --- | --- |
 | `3433526` | `967ed34` | MQD-163 和 164，下一项预览可以撤回，增加情境卡 | [清单](profiles.json) · [65 项](regression/results.json) · [托管](hosted.json) |
 | `86e0f4c` | `54de31e` | MQD-165，短屏预览提前放置开始操作 | [清单](compact/profiles.json) · [65 项](compact/regression/results.json) · [托管](compact/hosted.json) |
-| **`f66d917`** | **`e926c31`** | MQD-166，返回目录后看得见原卡片 | [清单](anchor/profiles.json) · [65 项](anchor/regression/results.json) · [本机](anchor/local.json) · [Windows](anchor/windows.json) |
+| **`f66d917`** | **`e926c31`** | MQD-166，返回目录后看得见原卡片 | [清单](anchor/profiles.json) · [65 项](anchor/regression/results.json) · [本机](anchor/local.json) · [Windows](anchor/windows.json) · [托管](anchor/hosted.json) |
 
-最终体验源 `f66d9178676bb41db198bd3df9ef64459d838d98`。固定复建脚本 `e926c31b6a922d1c7c604fda1d3cb7f2eca10e65`，SHA-256 为 `f73ef2c31ca041911f66e505b604ac14a02b9d5e822c24645630bbfe2c5c2379`。独立同屏练习仍取 `be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b`。文档及证据归档与功能受测提交分开。
+最终体验源 `f66d9178676bb41db198bd3df9ef64459d838d98`。固定复建脚本 `e926c31b6a922d1c7c604fda1d3cb7f2eca10e65`，SHA-256 为 `f73ef2c31ca041911f66e505b604ac14a02b9d5e822c24645630bbfe2c5c2379`。独立同屏练习仍取 `be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b`。三个版本的 Linux 与 Windows 运行均通过。文档及证据归档与功能受测提交分开。
 
 ## MQD-163 · 保留选择依据
 
