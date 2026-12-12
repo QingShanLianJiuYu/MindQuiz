@@ -87,18 +87,29 @@ function checkUniqueKeys(json) {
   }
 }
 
-export function parseDraft(json) {
+function readJson(json) {
   if (typeof json !== 'string' || json.length > MAX_BYTES || encode(json).length > MAX_BYTES) {
     throw new Error('请使用不超过 256 KiB 的 JSON 草稿。');
   }
   let value;
   try { value = JSON.parse(json); } catch { throw new Error('草稿不是有效的 JSON 文件。'); }
   checkUniqueKeys(json);
+  return value;
+}
+
+export function parseDraft(json) {
+  const value = readJson(json);
   requireValid(value);
   return value;
 }
 
 export function validateDraft(draft) {
+  return inspectDraft(draft, false);
+}
+
+// Progress files can omit work still to be authored, never a required key,
+// identity, policy, or constraint on a value that has already been supplied.
+function inspectDraft(draft, progress) {
   const errors = [], risks = [], warnings = [];
   const output = { errors, risks, warnings };
   const fail = (path, message) => errors.push({ path, message });
@@ -116,6 +127,7 @@ export function validateDraft(draft) {
     return true;
   }
   function copy(value, path, max = LIMITS.text) {
+    if (progress && value === '') return;
     if (typeof value !== 'string' || !value.trim() || value.length > max || /[\x00-\x08\x0B\x0C\x0E-\x1F\u202A-\u202E\u2066-\u2069]/u.test(value)) {
       fail(path, `请填写 1 至 ${max} 个有效字符。`);
     } else if (/(?:确诊|治愈率|百分百|天生就是|权威认证|智商排名)/u.test(value)) {
@@ -131,8 +143,9 @@ export function validateDraft(draft) {
     if (!record(versions, path, axes)) return;
     for (const axis of axes) {
       const value = versions[axis];
+      const prefix = `${draft.id}-workbench-${axis}-`;
       if (typeof value !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9-]{0,143}$/u.test(value) ||
-          (path === 'versions' && !value.startsWith(`${draft.id}-workbench-${axis}-`))) {
+          (path === 'versions' && (!value.startsWith(prefix) || !/^(?:v1|[a-f0-9]{64})$/u.test(value.slice(prefix.length))))) {
         fail(`${path}.${axis}`, '内容、计分和报告须有各自的版本标识。');
       }
     }
@@ -174,7 +187,7 @@ export function validateDraft(draft) {
     if (item.name && names.has(item.name)) risks.push(`${base} 与另一结果同名，请核对区分度。`);
     names.add(item.name);
   }
-  if (!Array.isArray(draft.questions) || !draft.questions.length || draft.questions.length > LIMITS.questions) {
+  if (!Array.isArray(draft.questions) || (!progress && !draft.questions.length) || draft.questions.length > LIMITS.questions) {
     fail('questions', '请设置 1 至 32 道题。');
     return output;
   }
@@ -199,6 +212,7 @@ export function validateDraft(draft) {
       const scores = `${base}.scores`;
       if (!record(option.scores, scores)) continue;
       const weights = Object.values(option.scores);
+      if (progress && !weights.length) continue;
       if (!weights.length || !weights.every(weight => Number.isInteger(weight) && weight >= 1 && weight <= LIMITS.weight)) {
         fail(scores, '至少给一个结果加分，权重须为 1 至 9 的整数，无分请移除该方向。');
         continue;
@@ -214,16 +228,17 @@ export function validateDraft(draft) {
     }
   }
   for (const key of keys) {
-    if (!used.has(key)) fail(`results.${key}`, '此结果没有任何选项计分。');
+    if (!progress && !used.has(key)) fail(`results.${key}`, '此结果没有任何选项计分。');
   }
   if (totals.size > 1) warnings.push('不同选项的加分总量不同，请确认符合设计意图。');
   if (draft.questions.length < 3) warnings.push('题量较少，个别选择会明显影响结果。');
   return output;
 }
 
-function requireValid(draft) {
-  const [error] = validateDraft(draft).errors;
+function requireValid(draft, progress = false) {
+  const [error] = inspectDraft(draft, progress).errors;
   if (error) throw new Error(`${error.path || '草稿'}：${error.message}`);
+  if (progress && !validateDraft(draft).errors.length) throw new Error('内容已完整，请导出校验通过的草稿。');
 }
 
 // Sort field names, not the rows. The order of questions, options and report
@@ -237,6 +252,29 @@ function canonical(value) {
 async function digest(value) {
   const bytes = await crypto.subtle.digest('SHA-256', encode(JSON.stringify(canonical(value))));
   return Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+// An unfinished revision has one file checksum, never an executable version.
+// Bind the revision and the ordered result keys as well as all draft fields.
+const progressHash = draft => digest({ progress: 1, draft, resultOrder: Object.keys(draft.results) });
+
+export async function serializeProgress(draft) {
+  requireValid(draft, true);
+  const snapshot = structuredClone(draft);
+  const json = JSON.stringify({ progress: 1, draft: snapshot, sha256: await progressHash(snapshot) });
+  if (encode(json).length > MAX_BYTES) throw new Error('未完成草稿超过 256 KiB。');
+  return json;
+}
+
+export async function parseProgress(json) {
+  const file = readJson(json);
+  if (!plain(file) || Object.keys(file).length !== 3 || file.progress !== 1 ||
+      !Object.hasOwn(file, 'draft') || typeof file.sha256 !== 'string' || !/^[a-f0-9]{64}$/u.test(file.sha256)) {
+    throw new Error('未完成草稿文件格式不受支持。');
+  }
+  requireValid(file.draft, true);
+  if (file.sha256 !== await progressHash(file.draft)) throw new Error('未完成草稿摘要不一致。');
+  return file.draft;
 }
 
 export async function versionDraft(draft) {

@@ -1,4 +1,4 @@
-import { blankDraft, fromTest, LIMITS, MAX_BYTES, parseDraft, reachability, validateDraft,
+import { blankDraft, fromTest, LIMITS, MAX_BYTES, parseDraft, parseProgress, serializeProgress, reachability, validateDraft,
   validateSource, verifyVersions, versionDraft } from './contract.js';
 import { mountPreview } from './runtime.js';
 import { candidateTopic } from '../../js/productArt.js';
@@ -38,10 +38,11 @@ $('source').onchange();
 
 let draft, initial, dirty = false, exported = true, frozen, tab, qi, result, errors = [];
 let snapshots = [];
+let partial = null;
 let ids = new Set();
 const keys = () => Object.keys(draft.results);
 const last = () => snapshots.at(-1) ?? initial;
-const nextRevision = () => (snapshots.at(-1)?.revision ?? 0) + 1;
+const nextRevision = () => partial?.revision ?? (snapshots.at(-1)?.revision ?? 0) + 1;
 function reserveIds(item) {
   for (const key of Object.keys(item.results)) ids.add(key);
   for (const q of item.questions) {
@@ -57,7 +58,7 @@ function allocate(prefix) {
 }
 function status() {
   $('title').textContent = draft.name || '未命名测试';
-  $('status').textContent = draft.id + '  /  草稿 v' + (dirty ? nextRevision() : draft.revision) +
+  $('status').textContent = draft.id + (partial ? '  /  未完成稿 v' : '  /  草稿 v') + (dirty ? nextRevision() : draft.revision) +
     (dirty ? ' · 有未保存修改' : exported === 'requested' ? ' · 已请求导出，请检查下载' : exported === true ? ' · 文件已核对' : ' · 仅在本页，尚未导出');
   $('discard').disabled = !dirty;
   $('confirm-download').hidden = dirty || exported !== 'requested';
@@ -65,7 +66,7 @@ function status() {
   if (frozen) $('resume-preview').textContent = '继续旧预览 · ' + frozen.name + ' v' + frozen.revision;
 }
 function setDirty() {
-  dirty = !equal(draft, last());
+  dirty = !equal(draft, partial ?? last());
   errors = errors.length ? validateDraft(draft).errors : [];
   $('checks').replaceChildren();
   feedback('');
@@ -89,7 +90,8 @@ function openDraft(item, fromFile, resumeHistory = false) {
     ids = new Set();
   }
   reserveIds(item);
-  if (!validateDraft(item).errors.length && !equal(item, snapshots.at(-1))) snapshots.push(item);
+  partial = validateDraft(item).errors.length ? item : null;
+  if (!partial && !equal(item, snapshots.at(-1))) snapshots.push(item);
   draft = structuredClone(item);
   exported = fromFile;
   dirty = false;
@@ -168,16 +170,31 @@ function restore() {
   feedback('已恢复 v' + item.revision + '，另存为本页 v' + restored.revision + '。');
 }
 
-async function readDraft(file) {
+async function readDraft(file, progress = false) {
   if (!file || file.size > MAX_BYTES || !/\.json$/iu.test(file.name)) throw new Error('请选择不超过 256 KiB 的 JSON 文件。');
-  const item = parseDraft(new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer()));
+  const json = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+  const item = progress ? await parseProgress(json) : parseDraft(json);
   inspectSource(item);
-  if (!await verifyVersions(item)) throw new Error('内容与版本摘要不一致。请从原工作台重新导出。');
+  if (!progress && !await verifyVersions(item)) throw new Error('内容与版本摘要不一致。请从原工作台重新导出。');
   return item;
 }
 
 async function importDrafts(files) {
   if (files.length > 12) throw new Error('一次最多导入 12 份草稿。请分批选择。');
+  if (files.some(file => /\.progress\.json$/iu.test(file.name))) {
+    if (files.length !== 1) throw new Error('请单独选择一份未完成稿。');
+    const item = await readDraft(files[0], true);
+    const same = draft?.id === item.id;
+    if (same && (draft.source?.id !== item.source?.id ||
+        (snapshots.length && item.revision <= last().revision) ||
+        (partial && item.revision < partial.revision))) {
+      throw new Error('此进度与当前版本或来源冲突，请在独立标签页恢复。');
+    }
+    if (!canLeave()) return;
+    openDraft(item, true, same);
+    feedback('已恢复未完成稿。补齐内容、校验并存版后可以预览。');
+    return;
+  }
   // Stage the entire batch before changing history, reserved IDs or fields.
   const incoming = [];
   for (const file of files) incoming.push(await readDraft(file));
@@ -200,7 +217,10 @@ async function importDrafts(files) {
   const ordered = [...staged.values()].sort((a, b) => a.revision - b.revision);
   const current = ordered.at(-1);
   const currentOnDisk = incoming.some(item => item.revision === current.revision);
-  if ((!same || dirty || !snapshots.length) && !canLeave()) return;
+  if (same && partial && current.revision <= partial.revision) {
+    throw new Error('当前有尚未完成的同版或更新进度。请在独立标签页打开完整文件。');
+  }
+  if ((!same || dirty || partial || !snapshots.length) && !canLeave()) return;
   if (!same) {
     initial = structuredClone(current);
     ids = new Set();
@@ -217,11 +237,23 @@ $('confirm-download').onclick = () => {
   $('export').focus();
 };
 
-function download(item) {
-  const blob = new Blob([JSON.stringify(item)], { type: 'application/json' });
+async function saveProgress() {
+  inspectSource(draft);
+  const item = structuredClone(draft);
+  item.revision = nextRevision();
+  const json = await serializeProgress(item);
+  partial = item;
+  draft.revision = item.revision;
+  dirty = false;
+  download(item, json);
+  feedback('请核对下载的 .progress.json 文件。它只保存编辑进度，不能用于候选生成。');
+}
+
+function download(item, progressJson) {
+  const blob = new Blob([progressJson ?? JSON.stringify(item)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = item.id + '-v' + item.revision + '.json';
+  a.download = item.id + '-v' + item.revision + (progressJson ? '.progress.json' : '.json');
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
   exported = 'requested';
@@ -456,9 +488,10 @@ async function check(kind) {
   showChecks(report);
   if (errors.length) return;
   inspectSource(draft);
-  if (dirty || !snapshots.length) {
+  if (dirty || partial || !snapshots.length) {
     const snapshot = await versionDraft({ ...draft, revision: nextRevision() });
     snapshots.push(snapshot);
+    partial = null;
     draft.versions = { ...snapshot.versions };
     draft.revision = snapshot.revision;
     dirty = false;
@@ -500,10 +533,12 @@ function bind(id, run, event = 'onclick') {
 }
 for (const action of ['blank', 'copy', 'revise']) bind(action, () => create(action));
 for (const action of ['validate', 'export', 'preview']) bind(action, () => check(action));
+bind('save-progress', saveProgress);
 bind('restore', restore);
 bind('discard', () => {
-  if (confirm('撤销未保存的修改，恢复到最近一次校验的内容？')) {
-    openDraft(last(), exported, true);
+  if (confirm('撤销未保存的修改，恢复到最近的进度或快照？')) {
+    openDraft(partial ?? last(), exported, true);
+    feedback('已撤销未保存的修改。');
   }
 });
 bind('import-file', async () => {

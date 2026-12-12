@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { buildCandidateReport, getCandidateTest, listCandidateTests } from '../../js/productContent.js';
 import { TestEngine } from '../../js/tests.js';
 import { validateBank } from '../../scripts/content-registry/validate.mjs';
 import {
-  MAX_BYTES, THEMES, blankDraft, fromTest, parseDraft, reachability, toTest,
+  MAX_BYTES, THEMES, blankDraft, fromTest, parseDraft, parseProgress, reachability, serializeProgress, toTest,
   validateDraft, validateSource, verifyVersions, versionDraft,
 } from '../../scripts/content-workbench/contract.js';
 
@@ -252,4 +254,120 @@ test('search prefers a sole winner when found, while preserving genuine tie witn
   const lead = reachability(draft).direct;
   assert.equal(lead.sole, true);
   check(run(draft, lead.witness), { direct: 16, analytical: 8 }, ['direct']);
+});
+
+// Simulate a file writer which can recompute a checksum. This independent
+// serializer is deliberately available even for malformed or complete drafts.
+function signedProgress(draft) {
+  const data = { progress: 1, draft, resultOrder: Object.keys(draft.results) };
+  const bytes = JSON.stringify(data, (_, value) =>
+    value && typeof value === 'object' && !Array.isArray(value)
+      ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a < b ? -1 : a === b ? 0 : 1))
+      : value);
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  return JSON.stringify({ progress: 1, draft, sha256 });
+}
+
+test('progress is an unfinished, editable revision, separate from all executable snapshots', async () => {
+  const empty = blankDraft('return-later');
+  const partial = clone();
+  partial.revision = 8;
+  partial.results.direct.action = '';
+  partial.questions[0].options[1].text = '';
+  partial.questions[0].options[1].scores = {};
+  const unusedDirection = clone();
+  unusedDirection.results.pending = { ...unusedDirection.results.direct, name: '新方向' };
+  for (const draft of [empty, partial, unusedDirection]) {
+    const json = await serializeProgress(draft);
+    assert.equal(json, signedProgress(draft));
+    const restored = await parseProgress(json);
+    assert.deepEqual(restored, draft);
+    for (const item of [JSON.parse(json), restored]) {
+      assert.ok(validateDraft(item).errors.length > 0);
+      assert.throws(() => parseDraft(JSON.stringify(item)));
+      assert.equal(await verifyVersions(item), false);
+      assert.throws(() => toTest(item));
+      assert.throws(() => reachability(item));
+      await assert.rejects(versionDraft(item));
+    }
+  }
+  const resumed = await parseProgress(await serializeProgress(partial));
+  resumed.results.direct.action = original.results.direct.action;
+  resumed.questions[0].options[1] = clone().questions[0].options[1];
+  const complete = await versionDraft(resumed);
+  assert.equal(complete.revision, 8);
+  assert.equal(await verifyVersions(complete), true);
+  await assert.rejects(serializeProgress(complete), /已完整/);
+  await assert.rejects(parseProgress(signedProgress(complete)), /已完整/);
+  await assert.rejects(parseProgress(JSON.stringify(complete)));
+  const reviewed = await readFile(new URL('../../scripts/content-workbench/examples/resume-task.json', import.meta.url), 'utf8');
+  assert.equal(await verifyVersions(parseDraft(reviewed)), true);
+});
+
+test('progress rejects invalid edits even if a new checksum was supplied by the file', async () => {
+  for (const change of [
+    item => { item.name = ' '; },
+    item => { item.name = '字'.repeat(81); },
+    item => { item.summary = '\u0000'; },
+    item => { item.id = 'bad/path'; },
+    item => { item.scope = 'candidate'; },
+    item => { item.rights = 'approved'; },
+    item => { item.approvals = {}; },
+    item => { item.storage = 'local'; },
+    item => { item.nearScoreGap = 2; },
+    item => { item.source.id = 'fake-test'; },
+    item => { item.source.versions.scoring = ''; },
+    item => { item.versions.scoring = item.id + '-workbench-scoring-forged'; },
+    item => { item.revision = 1.5; },
+    item => { delete item.authorNote; },
+    item => { delete item.results.direct.action; },
+    item => { item.results.direct.asset = '../../unknown.webp'; },
+    item => { item.questions[0].id = item.questions[1].id; },
+    item => { item.questions[0].options.length = 1; },
+    item => { item.questions[0].options[0].id = item.questions[1].options[0].id; },
+    item => { item.questions[0].options[0].scores = { unknown: 2 }; },
+    item => { item.questions[0].options[0].scores = { direct: 2, amiable: 2 }; },
+    ...[NaN, Infinity, -1, 0, 10, null, false, 1.5, '1'].map(weight =>
+      item => { item.questions[0].options[0].scores.direct = weight; }),
+  ]) {
+    const draft = clone();
+    draft.purpose = '';
+    change(draft);
+    await assert.rejects(serializeProgress(draft));
+    await assert.rejects(parseProgress(signedProgress(draft)));
+  }
+});
+
+test('progress envelope binds revision, result order and body, and applies file limits to the whole download', async () => {
+  const item = blankDraft('editing');
+  item.name = '原名';
+  const pending = serializeProgress(item);
+  item.name = '保存后继续写的标题';
+  const json = await pending;
+  const envelope = JSON.parse(json);
+  assert.equal(envelope.draft.name, '原名');
+  const { draft } = envelope;
+  for (const file of [
+    { ...envelope, extra: 1 }, { ...envelope, progress: 2 }, { ...envelope, sha256: '' },
+    { ...envelope, draft: { ...draft, revision: 2 } },
+    { ...envelope, draft: { ...draft, name: '改名' } },
+    { ...envelope, draft: { ...draft, results: { r2: draft.results.r2, r1: draft.results.r1 } } },
+  ]) await assert.rejects(parseProgress(JSON.stringify(file)));
+  await assert.rejects(parseProgress('{"progress":0,' + json.slice(1)), /重复字段/);
+  await assert.rejects(parseProgress(' '.repeat(MAX_BYTES) + json), /256 KiB/);
+
+  const large = blankDraft('long-form');
+  large.questions = Array.from({ length: 32 }, (_, i) => ({
+    id: 'q' + i, question: '', options: Array.from({ length: 8 }, (_, j) => ({
+      id: 'q' + i + 'o' + j, text: '字'.repeat(300), scores: {},
+    })),
+  }));
+  let fill = MAX_BYTES - 1 - Buffer.byteLength(JSON.stringify(large));
+  for (const option of large.questions.flatMap(row => row.options)) {
+    const n = Math.min(300, fill);
+    option.text += 'a'.repeat(n);
+    fill -= n;
+  }
+  assert.equal(Buffer.byteLength(JSON.stringify(large)), MAX_BYTES - 1);
+  await assert.rejects(serializeProgress(large), /256 KiB/);
 });
