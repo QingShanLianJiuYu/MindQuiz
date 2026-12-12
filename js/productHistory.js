@@ -3,8 +3,8 @@ import { renderCandidateHistory } from './productView.js';
 
 // Update just the save receipt. A background tab must not reset scroll, keyboard
 // focus, an open explanation or the user's choice on the share screen.
-function reconcileSavedReport(attempt, modalContent, records) {
-  if (!attempt?.saved || hasCandidateSummary(attempt.report, records)) return;
+function reconcileSavedReport(attempt, modalContent, history) {
+  if (!attempt?.saved || hasCandidateSummary(attempt.report, history)) return;
   attempt.saved = false;
   attempt.reportNotice = '其他页面已更新本机历史。这份结果可以重新保存。';
   if (attempt.screen !== 'report') return;
@@ -40,13 +40,14 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
   let observing = false;
   const readers = new WeakMap();
   const entries = new WeakMap();
+  let displayedHistory = null;
 
-  function reconcileReader(records, readable) {
+  function reconcileReader({ records, readable, partial }) {
     const reader = modalContent.querySelector('.mq-history-reader');
     const previous = readers.get(reader);
     if (!previous) return;
     const matches = records.filter(row => row.testId === previous.record.testId);
-    if (readable && sameRow(matches, previous)) return previous;
+    if (readable && !!partial === previous.partial && sameRow(matches, previous)) return previous;
     readers.delete(reader);
     const focused = reader.contains(document.activeElement);
     const heading = reader.querySelector('h2');
@@ -63,14 +64,19 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
       observeCandidateHistory(refresh);
     }
     const focused = container.contains(document.activeElement) ? document.activeElement : null;
-    const { records, readable } = readCandidateHistory();
-    if (readable) reconcileSavedReport(lifecycle.current, modalContent, records);
-    reconcileReader(records, readable);
+    const history = readCandidateHistory({ forClear: true });
+    const { records, readable, partial } = history;
+    displayedHistory = history.raw ?? null;
+    if (readable) reconcileSavedReport(lifecycle.current, modalContent, history);
+    reconcileReader(history);
     const rows = historyRows(records);
     renderCandidateHistory(rows, container, {
-      notice: notice || (readable ? '' : '当前浏览器无法读取本机历史。'),
+      partial,
+      notice: [notice, partial ? '有摘要无法识别，当前只显示能读取的记录，暂时不能保存或清除。'
+        : readable ? '' : '当前浏览器无法读取本机历史。'].filter(Boolean).join(''),
     });
-    container.querySelectorAll('[data-action="candidate-history"]').forEach((entry, i) => entries.set(entry, rows[i]));
+    container.querySelectorAll('[data-action="candidate-history"]').forEach((entry, i) =>
+      entries.set(entry, { ...rows[i], partial: !!partial }));
     notice = '';
     if (focused) {
       const replacement = Array.from(container.querySelectorAll('button')).find(button =>
@@ -83,7 +89,8 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     const clear = event.target.closest('[data-action="candidate-clear-history"]');
     if (clear && !clear.disabled) {
       clear.disabled = true;
-      notice = await removeCandidateSummaries() ? '已清除本机历史。' : '暂时无法清除本机历史，请稍后重试。';
+      notice = await removeCandidateSummaries(displayedHistory) ? '已清除本机历史。'
+        : '未能清除。请核对当前列表后重试。';
       refresh();
       const heading = container.querySelector('h2');
       if (heading) {
@@ -95,13 +102,14 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     const saved = event.target.closest('[data-action="candidate-history"]');
     if (!saved) return;
     const row = entries.get(saved);
-    const { records, readable } = readCandidateHistory();
-    if (!row || !readable || !sameRow(records.filter(item => item.testId === row.record.testId), row)) {
+    const { records, readable, partial } = readCandidateHistory();
+    if (!row || !readable || !!partial !== row.partial ||
+        !sameRow(records.filter(item => item.testId === row.record.testId), row)) {
       if (readable) notice = '本机历史已有变化，请核对后重新打开。';
       return refresh();
     }
     saved.focus({ preventScroll: true });
-    const practices = openRecord(row.record, row.count === 1);
+    const practices = openRecord(row.record, row.count === 1 && !partial);
     const reader = modalContent.querySelector('.mq-history-reader');
     if (reader) readers.set(reader, { ...row, practices });
   });
@@ -110,8 +118,7 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     const button = event.target.closest('[data-history-practice]');
     if (!button) return;
     // Recheck on activation, even when the other tab's event hasn't arrived.
-    const { records, readable } = readCandidateHistory();
-    const current = reconcileReader(records, readable);
+    const current = reconcileReader(readCandidateHistory());
     if (!current) return;
     const reader = button.closest('.mq-history-reader');
     const opening = button.getAttribute('aria-expanded') === 'false';

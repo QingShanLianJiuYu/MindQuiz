@@ -184,6 +184,67 @@ test('unreadable history is distinct from absence and cannot authorize a first s
   assert.equal(storage.setItem.mock.callCount(), 0);
 });
 
+test('a clear compares the displayed bytes inside the lock and never retries a changed list', async context => {
+  const storage = useLocalStorage(context);
+  assert.equal(saveCandidateReport(quiz, complete(quiz)), true);
+  const { raw } = readCandidateHistory({ forClear: true });
+  const other = getCandidateTest('happiness-source');
+  let latest;
+  const request = useLocks(context, async (name, options, run) => {
+    if (!latest) {
+      assert.equal(saveCandidateReport(other, complete(other)), true);
+      latest = storage.getItem(historyKey);
+    }
+    return run({ name });
+  });
+  assert.equal(await removeCandidateSummaries(raw), false);
+  assert.equal(storage.removeItem.mock.callCount(), 0);
+  assert.equal(storage.getItem(historyKey), latest);
+  assert.equal(await removeCandidateSummaries(readCandidateHistory({ forClear: true }).raw), true);
+  assert.equal(request.mock.callCount(), 2);
+  assert.equal(storage.removeItem.mock.callCount(), 1);
+});
+
+test('mixed unknown history is read-only, including a hidden sibling and a late invalid row', async context => {
+  const storage = useLocalStorage(context);
+  const report = complete(quiz);
+  assert.equal(saveCandidateReport(quiz, report), true);
+  const expected = candidateSummarySnapshot(quiz.id);
+  const { raw, records: [original] } = readCandidateHistory({ forClear: true });
+  const mixed = JSON.stringify([original, { ...original, version: { report: 'unknown' } }]);
+  storage.setItem(historyKey, mixed);
+  assert.deepEqual(readCandidateHistory({ forClear: true }), { records: [original], readable: true, partial: true });
+  assert.equal(hasCandidateSummary(report), false);
+  assert.equal(await removeCandidateSummaries(raw), false);
+  assert.equal(await removeCandidateSummaries(), false);
+  assert.equal(await saveCandidateSummary(quiz, report, expected, () => true), 'unavailable');
+  assert.equal(await saveCandidateSummary(quiz, report, candidateSummarySnapshot(quiz.id), () => true), 'partial');
+  const other = getCandidateTest('happiness-source');
+  assert.equal(saveCandidateReport(other, complete(other)), false);
+  assert.equal(storage.getItem(historyKey), mixed);
+  assert.equal(storage.removeItem.mock.callCount(), 0);
+  assert.equal(storage.setItem.mock.callCount(), 2);
+});
+
+test('an invalid new row or a 31st test cannot silently replace an existing record', async context => {
+  const storage = useLocalStorage(context);
+  const report = complete(quiz);
+  assert.equal(saveCandidateReport(quiz, report), true);
+  const original = readCandidateHistory().records[0];
+  const rows = Array.from({ length: 30 }, (_, i) => ({ ...original, testId: 'unknown-' + i }));
+  const full = JSON.stringify(rows);
+  storage.setItem(historyKey, full);
+  assert.equal(await saveCandidateSummary(quiz, report, candidateSummarySnapshot(quiz.id), () => true), 'full');
+  assert.equal(saveCandidateReport(quiz, report), false);
+  assert.equal(storage.getItem(historyKey), full);
+  rows[0] = original;
+  storage.setItem(historyKey, JSON.stringify(rows));
+  assert.equal(saveCandidateReport(quiz, { ...report, winners: [{}] }), false);
+  assert.equal(storage.getItem(historyKey), JSON.stringify(rows));
+  assert.equal(saveCandidateReport(quiz, complete(quiz, 1)), true);
+  assert.deepEqual(readCandidateHistory().records.slice(1), rows.slice(1));
+});
+
 test('an acquired lock cannot turn a denied local write or clear into success', async context => {
   const storage = useLocalStorage(context, { [historyKey]: '[]' });
   useLocks(context, async (name, options, run) => run({ name }));

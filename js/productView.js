@@ -384,8 +384,8 @@ function completedDate(record) {
   return Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short' }).format(date) : '时间未记录';
 }
 
-export function renderCandidateHistory(rows, container, { notice: message = '' } = {}) {
-  container.innerHTML = `<div class="mq-section-head"><h2 tabindex="-1">本机历史</h2>${rows.length ? '<button type="button" class="mq-link" data-action="candidate-clear-history">清除本机摘要</button>' : ''}</div>
+export function renderCandidateHistory(rows, container, { notice: message = '', partial = false } = {}) {
+  container.innerHTML = `<div class="mq-section-head"><h2 tabindex="-1">本机历史</h2>${rows.length && !partial ? '<button type="button" class="mq-link" data-action="candidate-clear-history">清除本机摘要</button>' : ''}</div>
     ${rows.length ? `<ul class="mq-history-list">${rows.map(({ record, ordinal, count }) => `<li>
       <button type="button" class="mq-link" data-action="candidate-history" id="mq-history-${ordinal}-${text(record.testId)}" data-record-id="${text(record.testId)}">${text(record.testName)} · ${text(historyResultName(record))}</button>
       <small>${count > 1 ? `同一测试有多条摘要 · 第 ${ordinal + 1} 条` : '结果摘要'} · ${text(completedDate(record))} · 解释 ${text(record.version?.report || '未知')}</small>

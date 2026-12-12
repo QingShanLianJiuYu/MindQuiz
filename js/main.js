@@ -804,6 +804,8 @@ async function handleCandidateCompleteAction(action, target) {
         attempt.reportNotice = {
           saved: '已保存结果摘要到本机历史。同一版本下，点开摘要还能看小行动。',
           ambiguous: '本机历史里有这项测试的多条摘要。为保留原记录，本次没有保存。',
+          partial: '部分摘要无法识别。为保留原记录，本次没有保存。',
+          full: '本机历史已满。现有记录都已保留，本次没有保存。',
           conflict: '本机摘要已有变化，本次没有保存。请核对后再保存。',
           busy: '其他页面正在更新摘要，请稍后再保存。',
         }[status] || '当前浏览器无法保存，仍可阅读和分享本次报告。';

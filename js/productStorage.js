@@ -129,15 +129,22 @@ export function observeCandidateHistory(refresh) {
   });
 }
 
-export function readCandidateHistory() {
+function validSummary(record) {
+  return record && typeof record.testId === 'string' && typeof record.testName === 'string' &&
+    Number.isFinite(Date.parse(record.completedAt)) && validVersion(record.version) &&
+    Array.isArray(record.winners) && record.winners.length > 0 &&
+    record.winners.every(winner => winner && typeof winner.key === 'string' && typeof winner.name === 'string');
+}
+
+export function readCandidateHistory({ forClear = false } = {}) {
   try {
-    const entries = JSON.parse(localStorage.getItem(historyKey) ?? '[]');
+    const raw = localStorage.getItem(historyKey);
+    const entries = JSON.parse(raw ?? '[]');
     if (!Array.isArray(entries)) throw new TypeError('Invalid history');
-    const records = entries.filter(record => record && typeof record.testId === 'string' &&
-      typeof record.testName === 'string' && Number.isFinite(Date.parse(record.completedAt)) &&
-      validVersion(record.version) && Array.isArray(record.winners) && record.winners.length > 0 &&
-      record.winners.every(winner => winner && typeof winner.key === 'string' && typeof winner.name === 'string'));
-    return { records, readable: true };
+    const records = entries.filter(validSummary);
+    // Keep useful rows readable, but never rewrite or delete a filtered list.
+    if (records.length !== entries.length) return { records, readable: true, partial: true };
+    return forClear ? { records, readable: true, raw } : { records, readable: true };
   } catch {
     return { records: [], readable: false };
   }
@@ -164,7 +171,9 @@ export function candidateHistoryPractices(record, test) {
 }
 
 // A summary represents the winners and versions, never a particular answer sheet.
-export function hasCandidateSummary(report, records = readCandidateHistory().records) {
+export function hasCandidateSummary(report, history = readCandidateHistory()) {
+  const { records, partial } = history;
+  if (partial) return false;
   const matches = records.filter(record => record.testId === report.testId);
   if (matches.length !== 1) return false;
   const [row] = matches;
@@ -177,15 +186,20 @@ export function hasCandidateSummary(report, records = readCandidateHistory().rec
 // A replacement dialog covers one row only. Multiple rows are still readable,
 // but a save must never remove all of them under that single confirmation.
 export const ambiguousSummary = Symbol('ambiguous summary');
+const partialHistory = Symbol('partial history');
+const fullHistory = Symbol('full history');
+const historyLimit = 30;
 
 function snapshot(records, testId) {
   const matches = records.filter(item => item.testId === testId);
   if (matches.length > 1) return ambiguousSummary;
+  if (!matches.length && records.length >= historyLimit) return fullHistory;
   return matches.length ? JSON.stringify(matches[0]) : null;
 }
 
 export function candidateSummarySnapshot(testId) {
-  const { records, readable } = readCandidateHistory();
+  const { records, readable, partial } = readCandidateHistory();
+  if (partial) return partialHistory;
   return readable ? snapshot(records, testId) : undefined;
 }
 
@@ -205,6 +219,8 @@ async function withHistoryLock(write) {
 export async function saveCandidateSummary(test, report, expected, active) {
   if (expected === undefined) return 'unavailable';
   if (expected === ambiguousSummary) return 'ambiguous';
+  if (expected === partialHistory) return 'partial';
+  if (expected === fullHistory) return 'full';
   // Let changes from the other page become visible after the native dialog.
   await new Promise(resolve => setTimeout(resolve, 0));
   return withHistoryLock(() => {
@@ -219,17 +235,17 @@ export async function saveCandidateSummary(test, report, expected, active) {
   });
 }
 
-export async function removeCandidateSummaries() {
-  return (await withHistoryLock(clearCandidateHistory)) === true;
+export async function removeCandidateSummaries(expected = readCandidateHistory({ forClear: true }).raw) {
+  return (await withHistoryLock(() => clearCandidateHistory(expected))) === true;
 }
 
 export function saveCandidateReport(test, report, accept = () => true) {
   if (!Array.isArray(report?.winners) || !report.winners.length ||
       report.testId !== test?.id || !validVersion(report.version) ||
       !versionKeys.every(key => report.version[key] === test?.versions?.[key])) return false;
-  const { records, readable } = readCandidateHistory();
+  const { records, readable, partial } = readCandidateHistory();
   const current = snapshot(records, test.id);
-  if (!readable || current === ambiguousSummary || !accept(current)) return false;
+  if (!readable || partial || current === ambiguousSummary || current === fullHistory || !accept(current)) return false;
   try {
     const summary = {
       testId: test.id,
@@ -238,7 +254,8 @@ export function saveCandidateReport(test, report, accept = () => true) {
       version: report.version,
       completedAt: new Date().toISOString(),
     };
-    const updated = [summary, ...records.filter(record => record.testId !== test.id)].slice(0, 30);
+    if (!validSummary(summary)) return false;
+    const updated = [summary, ...records.filter(record => record.testId !== test.id)];
     localStorage.setItem(historyKey, JSON.stringify(updated));
     return true;
   } catch {
@@ -246,8 +263,9 @@ export function saveCandidateReport(test, report, accept = () => true) {
   }
 }
 
-export function clearCandidateHistory() {
+function clearCandidateHistory(expected) {
   try {
+    if (typeof expected !== 'string' || localStorage.getItem(historyKey) !== expected) return false;
     localStorage.removeItem(historyKey);
     return true;
   } catch {

@@ -5489,6 +5489,37 @@
       "blocker": null,
       "unblock_when": null,
       "next": "复现两引擎点击第二条打开第一条，修正识别记录与保存的边界。"
+    },
+    {
+      "id": "MQD-169",
+      "stage": "V3.6",
+      "track": "D",
+      "title": "清除或保存前保护尚未显示、暂时无法读取及格式不兼容的本机摘要",
+      "user_value": "旧页面只能清除当时看到的列表，不能连带删除另一页新增的摘要，保存新项也不能丢掉列表里的旧记录。",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-162"
+      ],
+      "status": "RUNNING",
+      "started_from": "92a264027d7f6b962c48178d6a2589fc8c09dc46",
+      "acceptance": [
+        "清除操作核对本页列表与锁内重读结果，读取失败、替换、追加、混入陌生行时停下并反馈，列表匹配时正常清除",
+        "保存时对无法识别的内容或达到容量上限的新增项保留原值，不静默覆盖",
+        "保留现有已知版本和无法解码行共存时可读的摘要，草稿、旧键和其他来源不受影响。两引擎回归及可控锁竞争复验"
+      ],
+      "files": [
+        "js/main.js",
+        "js/productView.js",
+        "js/productStorage.js",
+        "js/productHistory.js",
+        "tests/ci/product-storage.test.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "在旧版复现显示后实际内容被替换再点击清除，增加时间窗与不兼容输入检查。"
     }
   ]
 }
