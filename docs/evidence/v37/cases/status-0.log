@@ -1,0 +1,23 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"scope":"A","engine":"chromium","version":"141.0.7390.37","digest":"13743b542c5cf1290b53065cc769c62dd9d15642f419652bfcfc68a0d4baf67c"}
+{"scope":"single","notice":"本机历史已更新，已取消移除。请重新核对。","remaining":1}
+{"scope":"all","notice":"本机历史已更新，已取消移除。请重新核对。","remaining":0}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /已移除/. Input:
+
+'本机历史已更新，已取消移除。请重新核对。'
+
+    at check (file://qa/v37/cases/status.mjs:102:12)
+    at async file://qa/v37/cases/status.mjs:114:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '本机历史已更新，已取消移除。请重新核对。',
+  expected: /已移除/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

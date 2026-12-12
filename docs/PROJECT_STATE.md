@@ -1,5 +1,13 @@
 # MindQuiz 持续研发状态
 
+## V3.7 · 移除一条记录或清除全部
+
+[体验](RC15.md) · [证据](evidence/v37/README.md) · [队列](TASK_QUEUE.json) · [恢复](HANDOFF.md)
+
+从 `e3c91b157217f4b346bf4616dff4a543eeb7c290` 立项，`e7cea0e` 后提交功能。产品 `bd982d5dcd1cb4a9a9d597dcb2bdc0134b41a5e0`，Windows 脚本 `3447a7a8790c1ed6a5e61d1ee2c2bb1a05182131`。同屏练习 `be2e3ad`。多条摘要时可只移除其中一条。清除前核对范围，续答进度单独处理。[工作流](evidence/v37/hosted.json)的 Linux 六项和两次 Windows 检查通过。
+
+下一组任务 MQD-172、173。试验用五种情境让两人先猜对方再聊，核对默认卡对不同报告的独立性。继续按 [RC10](RC10-EXTERNAL-ACCEPTANCE.md) 区分模拟、授权观察、收件和真实传播。未获准对外放行。
+
 ## V3.6 · 可复验的本机回访
 
 [体验](RC15.md) · [变动和复验](evidence/v36/README.md) · [队列](TASK_QUEUE.json) · [恢复](HANDOFF.md)

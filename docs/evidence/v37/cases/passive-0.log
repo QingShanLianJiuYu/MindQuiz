@@ -1,0 +1,22 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"scope":"A","engine":"chromium","version":"141.0.7390.37","digest":"13743b542c5cf1290b53065cc769c62dd9d15642f419652bfcfc68a0d4baf67c"}
+{"before":{"action":"candidate-remove-one","label":"移除第 2 条摘要，狐狸"},"after":{"action":"candidate-remove-one","label":"移除第 1 条摘要，先核对信息"},"prompts":["移除第 1 条「你的沟通风格是什么？ · 先核对信息」的摘要吗？\n\n其他摘要会保留。移除后无法恢复。续答进度不受影响。\n\n取消\n确认移除这一条"]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(before.action === 'candidate-remove-one' && after.action !== before.action || after.label.includes('狐狸'))
+
+    at check (file://qa/v37/cases/passive.mjs:96:12)
+    at async file://qa/v37/cases/passive.mjs:107:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

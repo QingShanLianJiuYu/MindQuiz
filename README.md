@@ -2,7 +2,7 @@
 
 森林快入夜了，来时的路已经看不清。你会先找地标，还是挑个方向走一段？从一个选择开始，看看自己更像哪个故事角色。也可以把屏幕交给朋友，让对方先猜。
 
-**[在 Windows 上开始](docs/RC15.md)**　[两个人先玩一道](#两个人先玩一道)　[试着改一题](#用工作台改一题)　[当前验收](docs/evidence/v36/README.md)　[研发恢复](docs/HANDOFF.md)
+**[在 Windows 上开始](docs/RC15.md)**　[两个人先玩一道](#两个人先玩一道)　[试着改一题](#用工作台改一题)　[当前验收](docs/evidence/v37/README.md)　[研发恢复](docs/HANDOFF.md)
 
 <img src="docs/evidence/v34/notice/tour/home.png" width="214" alt="首发五项的入口"> <img src="docs/evidence/v34/notice/tour/choice.png" width="214" alt="小店故事的第七题"> <img src="docs/evidence/v34/notice/tour/umbrella.png" width="214" alt="补星修伞铺结局"> <img src="docs/evidence/v34/notice/screens/chromium-role.png" width="214" alt="主动勾选后生成的狐狸角色卡">
 
@@ -36,6 +36,14 @@
 <img src="docs/evidence/v36/tour/chromium-closed.png" width="228" alt="狐狸的摘要与尚未展开的小行动"> <img src="docs/evidence/v36/screen/after/chromium-A-fox-375-100-open.png" width="228" alt="展开后的建议提醒你试一条备选"> <img src="docs/evidence/v36/screen/after/webkit-A-tied-320-100-open.png" width="194" alt="三个并列角色各有可展开的建议">
 
 摘要只保存在当前浏览器的同一地址下。保留本机服务，用原地址重开。小行动取自版本一致的题库，摘要没有保存你选过的答案和分数明细。[看看哪些情况只显示摘要](docs/evidence/v36/README.md)。
+
+### 借过朋友的电脑，只想移除自己那条
+
+在「本机历史」里核对标题和时间。多条时，点自己那一行的「移除」。想保留就按「取消」或 Esc。只有最后一条时，页面会告诉你将清除几条。删除后无法恢复。
+
+<img src="docs/evidence/v37/discovery/full-chromium/100-first-tab.png" width="208" alt="五条摘要，每条右侧有移除入口"> <img src="docs/evidence/v37/discovery/full-chromium/100-confirm.png" width="208" alt="清除全部前先核对数量"> <img src="docs/evidence/v37/discovery/full-chromium/100-receipt.png" width="208" alt="清除后仍需单独处理进度">
+
+如果之前勾了保留进度，打开那项测试的介绍，点「清除进度并重答」。已下载的图片也需自行处理。[删除与保留范围](docs/evidence/v37/README.md)。
 
 ## 两个人先玩一道
 

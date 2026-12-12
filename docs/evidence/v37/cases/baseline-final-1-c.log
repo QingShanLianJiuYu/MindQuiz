@@ -1,0 +1,21 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"scope":"C","engine":"webkit","version":"26.0","digest":"364884a5a1c660cf60442416ab4d34f2785d9226da810f08d0c25dda8114a51d"}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected one removal control per row
+
+0 !== 2
+
+    at check (file://repo/tests/ci/product-history-remove-browser.mjs:77:12)
+    at async file://repo/tests/ci/product-history-remove-browser.mjs:137:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 2,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

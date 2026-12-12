@@ -5574,7 +5574,7 @@
       "depends_on": [
         "MQD-162"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "e3c91b157217f4b346bf4616dff4a543eeb7c290",
       "acceptance": [
         "回访先读摘要，单条和全部操作均须看清范围后明确确认，可取消并恢复焦点",
@@ -5588,15 +5588,29 @@
         "css/product-candidate.css",
         "tests/ci/product-storage.test.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "bd982d5dcd1cb4a9a9d597dcb2bdc0134b41a5e0",
       "evidence": [
-        "docs/evidence/v36/discovery/first-chromium/results.jsonl",
-        "docs/evidence/v36/discovery/first-webkit/results.jsonl"
+        "docs/evidence/v37/README.md",
+        "docs/evidence/v37/profiles.json",
+        "docs/evidence/v37/regression/results.json",
+        "docs/evidence/v37/exits.json",
+        "docs/evidence/v37/local.json",
+        "docs/evidence/v37/windows.json",
+        "docs/evidence/v37/cases/baseline-final-0-a.log",
+        "docs/evidence/v37/cases/passive-0.log",
+        "docs/evidence/v37/clear/trial-a-receipt/chromium.jsonl",
+        "docs/evidence/v37/clear/live-a/chromium.jsonl",
+        "docs/evidence/v37/clear/live-a/webkit.jsonl",
+        "docs/evidence/v37/clear/live-c/chromium.jsonl",
+        "docs/evidence/v37/clear/live-c/webkit.jsonl",
+        "docs/evidence/v37/discovery/one-chromium/results.jsonl",
+        "docs/evidence/v37/discovery/one-webkit/results.jsonl",
+        "docs/evidence/v37/hosted.json"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "先对照 4fb8c05 五次真实 UI 保存及混合记录复现，再以新制品对比。"
+      "next": "按 MQD-172、173 复核默认邀请卡与并列范围，获准后再以 RC10 收集真实反馈。"
     },
     {
       "id": "MQD-171",
@@ -5608,7 +5622,7 @@
       "depends_on": [
         "MQD-162"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "e3c91b157217f4b346bf4616dff4a543eeb7c290",
       "acceptance": [
         "只对能匹配的行预告小行动，旧版和无法识别行不误导，保留完整版本查看",
@@ -5620,15 +5634,84 @@
         "js/productHistory.js",
         "css/product-candidate.css"
       ],
-      "tested_code": null,
+      "tested_code": "bd982d5dcd1cb4a9a9d597dcb2bdc0134b41a5e0",
       "evidence": [
-        "docs/evidence/v36/discovery/first-chromium/results.jsonl",
-        "docs/evidence/v36/discovery/first-webkit/results.jsonl"
+        "docs/evidence/v37/README.md",
+        "docs/evidence/v37/profiles.json",
+        "docs/evidence/v37/regression/results.json",
+        "docs/evidence/v37/exits.json",
+        "docs/evidence/v37/local.json",
+        "docs/evidence/v37/windows.json",
+        "docs/evidence/v37/discovery/full-chromium/results.jsonl",
+        "docs/evidence/v37/discovery/full-webkit/results.jsonl",
+        "docs/evidence/v37/tour/chromium.jsonl",
+        "docs/evidence/v37/tour/webkit.jsonl",
+        "docs/evidence/v37/hosted.json"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "先对照 4fb8c05 五次真实 UI 保存及混合记录复现，再以新制品对比。"
+      "next": "按 MQD-172、173 复核默认邀请卡与并列范围，获准后再以 RC10 收集真实反馈。"
+    },
+    {
+      "id": "MQD-172",
+      "stage": "V3.8",
+      "track": "D",
+      "title": "让五张默认邀请卡本身就有能接话的情境",
+      "user_value": "朋友只看一张图就能猜彼此会怎么选，不必发自己的角色、答卷或链接。",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-162"
+      ],
+      "status": "RUNNING",
+      "started_from": "3447a7a8790c1ed6a5e61d1ee2c2bb1a05182131",
+      "acceptance": [
+        "只改五项邀请的公开静态情境，每张提供一问和两个不同的可聊选项，保留开放回答，不计分，预览和说明能读懂",
+        "不同答卷下默认图片一致且不含真实结果、答案或链接。角色与并列须主动选择，撤销、失败恢复、文件名及落盘一致性不变",
+        "移动预览与实际 PNG 逐项复验问句、字高、越界和换行，两引擎同源、内部扩展及单项隔离复建。不得据此宣称传播效果"
+      ],
+      "files": [
+        "js/productShare.js",
+        "js/productView.js",
+        "css/product-candidate.css",
+        "tests/ci/product-content.test.mjs",
+        "tests/ci/product-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "在 bd982d5 的五项真实答题后核对卡片与手持宽度，再对照试验。"
+    },
+    {
+      "id": "MQD-173",
+      "stage": "V3.8",
+      "track": "D",
+      "title": "确认下载前看清并列角色范围",
+      "user_value": "我能在下载前核对图片中所有名字，改变主意时可以撤回。",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-162"
+      ],
+      "status": "RUNNING",
+      "started_from": "3447a7a8790c1ed6a5e61d1ee2c2bb1a05182131",
+      "acceptance": [
+        "邀请状态不读取角色，不显示姓名或并列数量",
+        "勾选后下载按钮前列出所有名字，并列明确数量，键盘控件均关联完整范围，320 宽和两倍字号可达",
+        "撤销或重新打开页面后范围消失，再次下载和默认预览完全一致"
+      ],
+      "files": [
+        "js/productView.js",
+        "css/product-candidate.css",
+        "tests/ci/product-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "用三项并列的合成结果核对下载前后的可见范围与无障碍说明。"
     }
   ]
 }
