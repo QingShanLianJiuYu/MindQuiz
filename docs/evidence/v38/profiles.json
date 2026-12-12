@@ -1,9 +1,9 @@
 {
-  "commit": "a9c5c2bdca1b951b112d36ca72d60635f0f0f423",
+  "commit": "1a58182572f446300b0aebc161a0847348e54dbc",
   "profiles": [
     {
       "name": "five",
-      "manifest_sha256": "a04c1b7568df0676772e6fac7198989088565fc486c3ab0fb0c1023cf09a4c5d",
+      "manifest_sha256": "12be3446e123f18de373901810d25c630af0dbc920eefa4ae13f20ecd99bf583",
       "file_count": 46,
       "catalog": [
         "spirit-animal",
@@ -16,11 +16,14 @@
         "css/product-candidate.css",
         "js/productShare.js",
         "js/productView.js"
+      ],
+      "changed_from_a9c5c2b": [
+        "js/productShare.js"
       ]
     },
     {
       "name": "six",
-      "manifest_sha256": "2a576ca3d25cd2d58b73b4761d013e5497e0ae77eb2a64b513d8a41f2ef65a3d",
+      "manifest_sha256": "913ca0c4cf7bb4dccaf275724dfc8868ff837f2f27202a446458864276a6581b",
       "file_count": 52,
       "catalog": [
         "spirit-animal",
@@ -34,11 +37,14 @@
         "css/product-candidate.css",
         "js/productShare.js",
         "js/productView.js"
+      ],
+      "changed_from_a9c5c2b": [
+        "js/productShare.js"
       ]
     },
     {
       "name": "v32",
-      "manifest_sha256": "dda406f85548781c08066db72219d62d9e07b02164dc0b921e3d7cc7d544acfa",
+      "manifest_sha256": "fe13093b6c874a2aa0d1395e06a2100779d2f44c732d56d1d11b5843e1d98509",
       "file_count": 92,
       "catalog": [
         "spirit-animal",
@@ -61,6 +67,9 @@
         "css/product-candidate.css",
         "js/productShare.js",
         "js/productView.js"
+      ],
+      "changed_from_a9c5c2b": [
+        "js/productShare.js"
       ]
     },
     {
@@ -72,7 +81,8 @@
       ],
       "changed_from_bd982d5": [
         "css/product-candidate.css"
-      ]
+      ],
+      "changed_from_a9c5c2b": []
     },
     {
       "name": "night-shop",
@@ -83,8 +93,9 @@
       "file_count": 22,
       "changed_from_bd982d5": [
         "css/product-candidate.css"
-      ]
+      ],
+      "changed_from_a9c5c2b": []
     }
   ],
-  "compared_with": "bd982d5dcd1cb4a9a9d597dcb2bdc0134b41a5e0"
+  "compared_with": "a9c5c2bdca1b951b112d36ca72d60635f0f0f423"
 }
