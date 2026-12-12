@@ -1,0 +1,111 @@
+{
+  "commit": "75f82bd775e215bd125bffe5ff4d0448f8cee853",
+  "profiles": [
+    {
+      "name": "five",
+      "manifest_sha256": "0d56da58fc778f96b7db3e04299756a620116cb210c888b45ce1a96c070dc828",
+      "file_count": 46,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "changed_from_e26d037": [
+        "candidate/index.html",
+        "candidate/tests/communication-style/index.html",
+        "candidate/tests/ei-person/index.html",
+        "candidate/tests/happiness-source/index.html",
+        "candidate/tests/meeting-role/index.html",
+        "candidate/tests/spirit-animal/index.html",
+        "css/candidate-shell.css",
+        "index.html"
+      ]
+    },
+    {
+      "name": "six",
+      "manifest_sha256": "4a0f02013f9498d2236ec8c5f19ec91022fa182b89e82a702f4780ff807333eb",
+      "file_count": 52,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "tide-letter-story"
+      ],
+      "changed_from_e26d037": [
+        "candidate/index.html",
+        "candidate/stories/tide-letter-story/index.html",
+        "candidate/tests/communication-style/index.html",
+        "candidate/tests/ei-person/index.html",
+        "candidate/tests/happiness-source/index.html",
+        "candidate/tests/meeting-role/index.html",
+        "candidate/tests/spirit-animal/index.html",
+        "css/candidate-shell.css",
+        "index.html"
+      ]
+    },
+    {
+      "name": "v32",
+      "manifest_sha256": "6b9b66bd7856a815f7f4c7f053dd6ebb1b2bf939813b657e7723d6f203670ee1",
+      "file_count": 92,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice",
+        "observation-challenge",
+        "tide-letter-story"
+      ],
+      "report_only": [
+        "daily-reset-reflection"
+      ],
+      "changed_from_e26d037": [
+        "candidate/index.html",
+        "candidate/research/daily-reset-reflection/index.html",
+        "candidate/research/logic-challenge-set-2/index.html",
+        "candidate/research/logic-challenge/index.html",
+        "candidate/research/observation-challenge/index.html",
+        "candidate/research/sequence-memory/index.html",
+        "candidate/research/study-recall-practice/index.html",
+        "candidate/stories/tide-letter-story/index.html",
+        "candidate/tests/communication-style/index.html",
+        "candidate/tests/ei-person/index.html",
+        "candidate/tests/happiness-source/index.html",
+        "candidate/tests/meeting-role/index.html",
+        "candidate/tests/relationship-plans/index.html",
+        "candidate/tests/spirit-animal/index.html",
+        "candidate/tests/twilight-station-story/index.html",
+        "css/candidate-shell.css",
+        "index.html"
+      ]
+    },
+    {
+      "name": "resume-task",
+      "manifest_sha256": "79ae3971eff3521479e90526289a707220d9432dc11898723092181842145990",
+      "file_count": 20,
+      "catalog": [
+        "resume-task"
+      ],
+      "changed_from_e26d037": []
+    },
+    {
+      "name": "night-shop",
+      "manifest_sha256": "f1f7ebc10e1e24fb0a3b56ed176e10ff64a6bf81aa14253a489a2c2d436a919d",
+      "catalog": [
+        "night-shop"
+      ],
+      "file_count": 22,
+      "changed_from_e26d037": []
+    }
+  ],
+  "compared_with": "e26d03798f31329e5cec34cbf91842aeb993db02"
+}
