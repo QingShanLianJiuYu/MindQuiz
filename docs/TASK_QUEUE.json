@@ -3998,7 +3998,7 @@
       "depends_on": [
         "MQD-121"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "b8b962f4f8a7fce693893f7125ffcd11f744d9db",
       "acceptance": [
         "乱序选取同一题库的多份文件，按草稿版本回读、比较和恢复为新版本",
@@ -4009,12 +4009,43 @@
         "scripts/content-workbench/index.html",
         "tests/ci/workbench-cases-boundaries.mjs"
       ],
+      "tested_code": "5742d9bcea87542aedd182ad274fe980c42f58fb",
+      "evidence": [
+        "docs/evidence/v33/recovery/README.md"
+      ],
+      "attempts": 3,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "支持尚无题目或尚未分配权重时的本机进度，保持与可运行快照隔离。"
+    },
+    {
+      "id": "MQD-128",
+      "stage": "V3.3",
+      "track": "B",
+      "title": "中途另存未完成的编辑进度",
+      "user_value": "不需要一次写完所有题目才能离开工作台",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-127"
+      ],
+      "status": "RUNNING",
+      "started_from": "5742d9bcea87542aedd182ad274fe980c42f58fb",
+      "acceptance": [
+        "只允许未填正文、题组和待配分等可恢复缺项，危险输入与伪造版本仍拒绝",
+        "跨页恢复、补齐及答题实测，未完成文件不能预览或取得内部准入"
+      ],
+      "files": [
+        "scripts/content-workbench/contract.js",
+        "scripts/content-workbench/editor.js",
+        "scripts/content-workbench/index.html",
+        "tests/ci/workbench-progress-browser.mjs"
+      ],
       "tested_code": null,
       "evidence": [],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "界面一次选择最多 12 个已导出文件，全部复核通过后再改变编辑状态。"
+      "next": "显式另存编辑进度，隔离进度文件和完整 JSON。"
     }
   ]
 }

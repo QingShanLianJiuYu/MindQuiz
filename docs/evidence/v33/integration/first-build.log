@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: D is reproducible from an exact reviewed export and never grants formal approval
+ok 1 - D is reproducible from an exact reviewed export and never grants formal approval
+  ---
+  duration_ms: 448.959232
+  type: 'test'
+  ...
+# Subtest: the local server exposes verified bytes, never the manifest, editor or a write endpoint
+ok 2 - the local server exposes verified bytes, never the manifest, editor or a write endpoint
+  ---
+  duration_ms: 170.021125
+  type: 'test'
+  ...
+# Subtest: valid edits, stale versions, relabelled approvals and duplicate fields cannot inherit admission
+not ok 3 - valid edits, stale versions, relabelled approvals and duplicate fields cannot inherit admission
+  ---
+  duration_ms: 16.363226
+  type: 'test'
+  location: '/workspace/MindQuiz/tests/ci/workbench-build.test.mjs:134:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        assetSource: 'mindquiz-local',
+        audience: '想接着做一件被打断的日常小事的人。没遇到过的场景，可以想象自己会怎么做。',
+        authorNote: 'MindQuiz V3.3 原创日常情境和行动建议。插画沿用仓库中的日常书页、庭院长椅和协作桌面，限内部评审。',
+        duration: 2,
+    ...
+        storage: 'session-only',
+    +   summary: '&lt;/div>&lt;img src="/untrusted"> &amp; $&amp;',
+    -   summary: '</div><img src="/untrusted"> & $&',
+        theme: 'happiness-source',
+        ties: 'all-highest',
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1595.927045
+1dbb96c7e9d0fad763180bc729408c8d938dacc048f660777b0a7cb373820570  ../work/runtime/build-test-1.tap

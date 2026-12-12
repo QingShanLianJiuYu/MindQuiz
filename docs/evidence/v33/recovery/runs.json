@@ -1,0 +1,288 @@
+{
+  "baseline": "b8b962f4f8a7fce693893f7125ffcd11f744d9db",
+  "tested": "5742d9bcea87542aedd182ad274fe980c42f58fb",
+  "script": "tests/ci/workbench-cases-boundaries.mjs",
+  "node": "22.23.5",
+  "playwright": "1.56.1",
+  "v32_manifest_sha256": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a",
+  "setup": [
+    [
+      "git archive b8b962f4f8a7fce693893f7125ffcd11f744d9db | tar -x -C /workspace/work/cases/b8b962f",
+      0
+    ],
+    [
+      "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      0
+    ],
+    [
+      "git archive 5742d9bcea87542aedd182ad274fe980c42f58fb | tar -x -C /workspace/work/cases/5742d9b",
+      0
+    ],
+    [
+      "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      0
+    ],
+    [
+      "node scripts/build-internal-candidate.mjs --verify-internal-v32 ../v32",
+      0
+    ]
+  ],
+  "before_change_new_test_overlay": {
+    "initial": {
+      "script_sha256": "2a0523c9fba4200abfa55aed88d0d2d696419ac97b464d66cfe84f352b23953d",
+      "commands": [
+        "MQ_WORKBENCH_EVIDENCE_DIR=\"/workspace/work/cases/b8b962f-red\" env MQ_INTERNAL_WEBKIT=0 node tests/ci/workbench-cases-boundaries.mjs ../v32 ",
+        "v22.23.5"
+      ],
+      "exit": 1,
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n{\"errors\":[],\"feedback\":[\"结构校验通过 · 草稿 v3。可达性与复核提示见编辑区下方。\"]}\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\npage.waitForEvent: Timeout 7000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================\n    at downloadFile (/workspace/work/cases/b8b962f/tests/ci/workbench-cases-boundaries.mjs:33:42)\n    at recovery (/workspace/work/cases/b8b962f/tests/ci/workbench-cases-boundaries.mjs:174:22)\n    at async file:///workspace/work/cases/b8b962f/tests/ci/workbench-cases-boundaries.mjs:264:23 {\n  name: 'TimeoutError'\n}\n\nNode.js v22.23.5",
+      "records": []
+    },
+    "diagnostic": {
+      "script_sha256": "a28fcacff89810aeb56ea4a33ace56b7f3e839482c3562481598075a21ead457",
+      "commands": [
+        "MQ_WORKBENCH_EVIDENCE_DIR=\"/workspace/work/cases/b8b962f-trace\" env MQ_INTERNAL_WEBKIT=0 node tests/ci/workbench-cases-boundaries.mjs ../v32 ",
+        "v22.23.5"
+      ],
+      "exit": 1,
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\nbefore 2 recovery-check / 草稿 v2 · 有未保存修改\nbefore 3 recovery-check / 草稿 v3 · 有未保存修改\nbefore 4 recovery-check / 草稿 v4 · 有未保存修改\nbefore 5 recovery-check / 草稿 v5 · 有未保存修改\nbefore 6 recovery-check / 草稿 v6 · 有未保存修改\nbefore 7 recovery-check / 草稿 v7 · 有未保存修改\nbefore 8 recovery-check / 草稿 v8 · 有未保存修改\nbefore 9 recovery-check / 草稿 v9 · 有未保存修改\nbefore 10 recovery-check / 草稿 v10 · 有未保存修改\nbefore 11 recovery-check / 草稿 v11 · 有未保存修改\nafter 11 recovery-check / 草稿 v11 · 已请求导出，请检查下载 结构校验通过 · 草稿 v11。可达性与复核提示见编辑区下方。\n{\"errors\":[],\"feedback\":[\"结构校验通过 · 草稿 v3。可达性与复核提示见编辑区下方。\"]}\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\npage.waitForEvent: Timeout 7000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================\n    at downloadFile (/workspace/work/cases/b8b962f/tests/ci/workbench-cases-boundaries.mjs:33:42)\n    at recovery (/workspace/work/cases/b8b962f/tests/ci/workbench-cases-boundaries.mjs:176:22)\n    at async file:///workspace/work/cases/b8b962f/tests/ci/workbench-cases-boundaries.mjs:269:23 {\n  name: 'TimeoutError'\n}\n\nNode.js v22.23.5",
+      "records": []
+    },
+    "paced": {
+      "script_sha256": "58c4c7de67575bf0cac0fe7a6319c6a3d62a7ed8bd0f80078f1bf6a2c906e668",
+      "commands": [
+        "MQ_WORKBENCH_EVIDENCE_DIR=\"/workspace/work/cases/b8b962f-red-paced\" env MQ_INTERNAL_WEBKIT=0 node tests/ci/workbench-cases-boundaries.mjs ../v32 ",
+        "v22.23.5"
+      ],
+      "exit": 1,
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n{\"recovery\":[\"\"],\"history\":[]}\n{\"errors\":[],\"feedback\":[\"结构校验通过 · 草稿 v3。可达性与复核提示见编辑区下方。\"]}\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nlocator.setInputFiles: Error: Non-multiple file input can only accept single file\nCall log:\n\u001b[2m  - waiting for locator('#import-file')\u001b[22m\n\u001b[2m    - locator resolved to <input type=\"file\" id=\"import-file\" accept=\".json,application/json\"/>\u001b[22m\n\n    at async recovery (/workspace/work/cases/b8b962f/tests/ci/workbench-cases-boundaries.mjs:198:5)\n    at async file:///workspace/work/cases/b8b962f/tests/ci/workbench-cases-boundaries.mjs:275:23\n\nNode.js v22.23.5",
+      "records": []
+    }
+  },
+  "workspace": {
+    "chromium": {
+      "script_sha256": "58c4c7de67575bf0cac0fe7a6319c6a3d62a7ed8bd0f80078f1bf6a2c906e668",
+      "commands": [
+        "source /workspace/work/qa-tools/env",
+        "MQ_WORKBENCH_EVIDENCE_DIR=\"/workspace/work/cases/recover-chromium\" env MQ_INTERNAL_WEBKIT=0 node tests/ci/workbench-cases-boundaries.mjs ../work/cases/v32 ",
+        "50d0c36455294c85b3d52c56bb33388d20d06951",
+        " M scripts/content-workbench/editor.js",
+        " M scripts/content-workbench/index.html",
+        " M tests/ci/workbench-cases-boundaries.mjs",
+        "47c306c26c71218d8e8bb101df24ebcc683638078ff45682db83d0fc21a9b044  scripts/content-workbench/editor.js",
+        "52d25c84179fee9e8e932332ef8a53581a76b5eecad29da352c853e2cf83e89e  scripts/content-workbench/runtime.js",
+        "9e8da61c8db838fca9c99114dc25ca211f2fba1eaf16d374fcd1ca3ee5dec1d2  scripts/content-workbench/contract.js",
+        "e46e7a935b192f062654f1b19ef1b0198fec9bd70e1266d06f0c6613b112cfef  scripts/content-workbench/editor.css",
+        "58c4c7de67575bf0cac0fe7a6319c6a3d62a7ed8bd0f80078f1bf6a2c906e668  tests/ci/workbench-cases-boundaries.mjs",
+        "d2817eca6143edafc6ba37e064998dee7e6d07f36b21f37bcd8583cdce457406  tests/ci/workbench-cases-browser.mjs",
+        "v22.23.5"
+      ],
+      "exit": 0,
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "records": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "invalidFiles": 10,
+          "recovered": {
+            "selected": [
+              2,
+              1
+            ],
+            "restored": [
+              3,
+              4
+            ],
+            "retained": [
+              "v1  你的沟通风格是什么？",
+              "v2  你的沟通风格是什么？",
+              "v3  你的沟通风格是什么？"
+            ],
+            "rejected": {
+              "damaged": "草稿不是有效的 JSON 文件。",
+              "mixed": "文件属于不同测试，请分开导入。",
+              "conflicting": "版本冲突，同一版本有不同内容，整批导入已取消。请回到来源另存新版本。",
+              "oversized": "一次最多导入 12 份草稿。请分批选择。"
+            },
+            "cancellationKeptChanges": true,
+            "acceptedFiles": 12
+          },
+          "conflictsRejected": true,
+          "modifiedDraftRetained": true,
+          "markupInert": true,
+          "orderPreservedIds": true,
+          "confirmAndCancel": [
+            "question",
+            "option",
+            "result"
+          ],
+          "invalidScoreBlocked": true,
+          "result": "pass"
+        }
+      ]
+    },
+    "webkit": {
+      "script_sha256": "58c4c7de67575bf0cac0fe7a6319c6a3d62a7ed8bd0f80078f1bf6a2c906e668",
+      "commands": [
+        "source /workspace/work/qa-tools/env",
+        "MQ_WORKBENCH_EVIDENCE_DIR=\"/workspace/work/cases/recover-webkit\" env MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-boundaries.mjs ../work/cases/v32 ",
+        "50d0c36455294c85b3d52c56bb33388d20d06951",
+        " M scripts/content-workbench/editor.js",
+        " M scripts/content-workbench/index.html",
+        " M tests/ci/workbench-cases-boundaries.mjs",
+        "47c306c26c71218d8e8bb101df24ebcc683638078ff45682db83d0fc21a9b044  scripts/content-workbench/editor.js",
+        "52d25c84179fee9e8e932332ef8a53581a76b5eecad29da352c853e2cf83e89e  scripts/content-workbench/runtime.js",
+        "9e8da61c8db838fca9c99114dc25ca211f2fba1eaf16d374fcd1ca3ee5dec1d2  scripts/content-workbench/contract.js",
+        "e46e7a935b192f062654f1b19ef1b0198fec9bd70e1266d06f0c6613b112cfef  scripts/content-workbench/editor.css",
+        "58c4c7de67575bf0cac0fe7a6319c6a3d62a7ed8bd0f80078f1bf6a2c906e668  tests/ci/workbench-cases-boundaries.mjs",
+        "d2817eca6143edafc6ba37e064998dee7e6d07f36b21f37bcd8583cdce457406  tests/ci/workbench-cases-browser.mjs",
+        "v22.23.5"
+      ],
+      "exit": 0,
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "records": [
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "invalidFiles": 10,
+          "recovered": {
+            "selected": [
+              2,
+              1
+            ],
+            "restored": [
+              3,
+              4
+            ],
+            "retained": [
+              "v1  你的沟通风格是什么？",
+              "v2  你的沟通风格是什么？",
+              "v3  你的沟通风格是什么？"
+            ],
+            "rejected": {
+              "damaged": "草稿不是有效的 JSON 文件。",
+              "mixed": "文件属于不同测试，请分开导入。",
+              "conflicting": "版本冲突，同一版本有不同内容，整批导入已取消。请回到来源另存新版本。",
+              "oversized": "一次最多导入 12 份草稿。请分批选择。"
+            },
+            "cancellationKeptChanges": true,
+            "acceptedFiles": 12
+          },
+          "conflictsRejected": true,
+          "modifiedDraftRetained": true,
+          "markupInert": true,
+          "orderPreservedIds": true,
+          "confirmAndCancel": [
+            "question",
+            "option",
+            "result"
+          ],
+          "invalidScoreBlocked": true,
+          "result": "pass"
+        }
+      ]
+    }
+  },
+  "exact_archive": {
+    "chromium": {
+      "script_sha256": "58c4c7de67575bf0cac0fe7a6319c6a3d62a7ed8bd0f80078f1bf6a2c906e668",
+      "commands": [
+        "MQ_WORKBENCH_EVIDENCE_DIR=\"/workspace/work/cases/5742d9b-chromium-boundary\" env MQ_INTERNAL_WEBKIT=0 node tests/ci/workbench-cases-boundaries.mjs ../v32 ",
+        "v22.23.5"
+      ],
+      "exit": 0,
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "records": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "invalidFiles": 10,
+          "recovered": {
+            "selected": [
+              2,
+              1
+            ],
+            "restored": [
+              3,
+              4
+            ],
+            "retained": [
+              "v1  你的沟通风格是什么？",
+              "v2  你的沟通风格是什么？",
+              "v3  你的沟通风格是什么？"
+            ],
+            "rejected": {
+              "damaged": "草稿不是有效的 JSON 文件。",
+              "mixed": "文件属于不同测试，请分开导入。",
+              "conflicting": "版本冲突，同一版本有不同内容，整批导入已取消。请回到来源另存新版本。",
+              "oversized": "一次最多导入 12 份草稿。请分批选择。"
+            },
+            "cancellationKeptChanges": true,
+            "acceptedFiles": 12
+          },
+          "conflictsRejected": true,
+          "modifiedDraftRetained": true,
+          "markupInert": true,
+          "orderPreservedIds": true,
+          "confirmAndCancel": [
+            "question",
+            "option",
+            "result"
+          ],
+          "invalidScoreBlocked": true,
+          "result": "pass"
+        }
+      ]
+    },
+    "webkit": {
+      "script_sha256": "58c4c7de67575bf0cac0fe7a6319c6a3d62a7ed8bd0f80078f1bf6a2c906e668",
+      "commands": [
+        "MQ_WORKBENCH_EVIDENCE_DIR=\"/workspace/work/cases/5742d9b-webkit-boundary\" env MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-boundaries.mjs ../v32 ",
+        "v22.23.5"
+      ],
+      "exit": 0,
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "records": [
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "invalidFiles": 10,
+          "recovered": {
+            "selected": [
+              2,
+              1
+            ],
+            "restored": [
+              3,
+              4
+            ],
+            "retained": [
+              "v1  你的沟通风格是什么？",
+              "v2  你的沟通风格是什么？",
+              "v3  你的沟通风格是什么？"
+            ],
+            "rejected": {
+              "damaged": "草稿不是有效的 JSON 文件。",
+              "mixed": "文件属于不同测试，请分开导入。",
+              "conflicting": "版本冲突，同一版本有不同内容，整批导入已取消。请回到来源另存新版本。",
+              "oversized": "一次最多导入 12 份草稿。请分批选择。"
+            },
+            "cancellationKeptChanges": true,
+            "acceptedFiles": 12
+          },
+          "conflictsRejected": true,
+          "modifiedDraftRetained": true,
+          "markupInert": true,
+          "orderPreservedIds": true,
+          "confirmAndCancel": [
+            "question",
+            "option",
+            "result"
+          ],
+          "invalidScoreBlocked": true,
+          "result": "pass"
+        }
+      ]
+    }
+  }
+}
