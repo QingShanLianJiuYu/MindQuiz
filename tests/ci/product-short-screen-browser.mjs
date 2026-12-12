@@ -58,7 +58,11 @@ async function journey(browser, width, height) {
     }
     assert.ok(box.visible && (target === heading || box.height >= 44),
       width + 'x' + height + ' ' + step + ' ' + label + ' ' + JSON.stringify(box));
-    if (tap) await page.touchscreen.tap(...box.point);
+    if (tap) {
+      await page.touchscreen.tap(...box.point);
+      // In Chromium, a repeat here snaps into Q6's last option.
+      if (shop && width === 375 && step === 'Q5' && label === 'advance') await page.touchscreen.tap(...box.point);
+    }
   }
 
   try {
@@ -73,6 +77,8 @@ async function journey(browser, width, height) {
       await choices.first().waitFor();
       assert.equal(await page.locator('[data-quiz-current]').innerText(), String(index + 1));
       assert.equal(await choices.count(), 4);
+      assert.equal(await page.locator('[data-quiz-answered]').innerText(), String(index));
+      assert.equal(await page.locator('[data-option-index][aria-pressed=true]').count(), 0);
       await check(heading, 'question');
       if (!small) {
         for (let i = 0; i < 4; i++) await check(choices.nth(i), 'ABCD'[i]);

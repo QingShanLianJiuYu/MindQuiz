@@ -4623,7 +4623,12 @@
       ],
       "files": [
         "css/product-candidate.css",
-        "tests/ci/product-short-screen-browser.mjs"
+        "tests/ci/product-short-screen-browser.mjs",
+        ".github/workflows/quality.yml",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml",
+        "docs/evidence/v34/mobile/profiles.json"
       ],
       "tested_code": null,
       "evidence": [
@@ -4650,8 +4655,9 @@
         "复查 WebKit、320×600、正常选项、键盘与触摸取消，复建各范围并复验"
       ],
       "files": [
-        "scripts/candidate-build/project-entry.mjs",
-        "tests/ci/product-candidate-touch-browser.mjs"
+        "js/quizModal.js",
+        "tests/ci/product-candidate-touch-browser.mjs",
+        "tests/ci/quiz-attempt-lifecycle.test.mjs"
       ],
       "tested_code": null,
       "evidence": [
@@ -4662,6 +4668,31 @@
       "blocker": null,
       "unblock_when": null,
       "next": "核对原始触点与合成 click 坐标，验证跨题防误选。"
+    },
+    {
+      "id": "MQD-148",
+      "stage": "V3.4",
+      "track": "A",
+      "title": "返回修改时保护已答选项",
+      "user_value": "连续点按上一题也能准确回到目标题，避免改写之前的作答",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "d6d50f7e904484c5bcb3b47714471180f0e15ee5",
+      "acceptance": [
+        "在 A 和独立 D 上先正常选择再逐题连按上一题，核对题号、选项和计分",
+        "覆盖异位改答、慢速返回、正常连续键盘操作，实测两引擎和不同屏幕，保留原始失败与回归结果"
+      ],
+      "files": [
+        "js/quizModal.js",
+        "tests/ci/product-candidate-touch-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "对已作答题实测回退方向的重复触摸。"
     }
   ]
 }
