@@ -2,8 +2,8 @@
   "stage": "V3.4",
   "branch": "codex/mindquiz-development",
   "started_from": "66b44b4effbc7648dfdba96e96d67641d7657328",
-  "verified_source": "fa321db633f268429f3724c748eed70d2c4785c0",
-  "windows_helper": "9d3696e8a93eddee452d56487f9818238e387994",
+  "verified_source": "2d19c625dc8b3ceffcdc3f3860656efd613da653",
+  "windows_helper": "bb4010969fa841d368becb7e8230dce7199bf31c",
   "task_commits": {
     "MQD-136": [
       "2ca80c4158916f3cd46c96f6e48a4124042ef6cf"
@@ -64,6 +64,28 @@
     "MQD-154": [
       "beeb059dc7858e6e59323870e0602913703f7e42",
       "fa321db633f268429f3724c748eed70d2c4785c0"
+    ],
+    "MQD-155": [
+      "c1fabe2ef4ede1503b24e5f957c0fbbfc37de7cb",
+      "eefdaeaf0c2acd7db1501ffb6146af6ff7285269"
+    ],
+    "MQD-156": [
+      "2d19c625dc8b3ceffcdc3f3860656efd613da653",
+      "2fe6fecf3bf6ca249402cd7e979a2608b95372d6"
+    ],
+    "MQD-157": [
+      "2d19c625dc8b3ceffcdc3f3860656efd613da653"
+    ],
+    "MQD-158": [
+      "be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b"
+    ],
+    "MQD-159": [
+      "bb4010969fa841d368becb7e8230dce7199bf31c"
+    ],
+    "MQD-160": [
+      "2d19c625dc8b3ceffcdc3f3860656efd613da653",
+      "bb4010969fa841d368becb7e8230dce7199bf31c",
+      "1969c7f26609d4cea5961bd4abb0d74a7ccfcf72"
     ]
   },
   "changed_before_archive": [
@@ -140,29 +162,31 @@
   "evidence": "docs/evidence/v34/README.md",
   "hosted_runs": "docs/evidence/v34/integration/hosted.json",
   "tasks_at_review": {
-    "VERIFIED": 144,
+    "VERIFIED": 150,
     "NEEDS_APPROVAL": 5,
     "BLOCKED": 4,
     "DEFERRED": 1,
     "RUNNING": 1
   },
   "next": [
-    "MQD-155"
+    "MQD-161"
   ],
   "owner_received": false,
   "released": false,
   "first_verified_source": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
-  "latest_evidence": "docs/evidence/v34/final/README.md",
-  "latest_runs": "docs/evidence/v34/final/hosted.json",
+  "latest_evidence": "docs/evidence/v34/score/README.md",
+  "latest_runs": "docs/evidence/v34/score/hosted.json",
   "changed_code_since_start": [
     ".github/workflows/quality.yml",
     ".github/workflows/windows-delivery.yml",
     "README.md",
     "css/product-candidate.css",
+    "css/product-pair-turn.css",
     "js/main.js",
     "js/productArt.js",
     "js/productContent.js",
     "js/productHistory.js",
+    "js/productPairTurn.js",
     "js/productReportPresentation.js",
     "js/productShare.js",
     "js/productStorage.js",
@@ -177,13 +201,21 @@
     "scripts/content-workbench/index.html",
     "scripts/content-workbench/project-view.mjs",
     "scripts/content-workbench/runtime.js",
+    "scripts/internal-candidate/mixed-content-extension.mjs",
     "scripts/internal-candidate/relationship-extension.mjs",
+    "scripts/internal-candidate/short-intro-extension.mjs",
+    "scripts/serve-content-practice.mjs",
     "tests/ci/candidate-deployment-rehearsal.mjs",
     "tests/ci/content-registry.test.mjs",
     "tests/ci/fixtures/v31-649bbd25-manifest.json",
     "tests/ci/product-browser.mjs",
     "tests/ci/product-candidate-touch-browser.mjs",
     "tests/ci/product-content.test.mjs",
+    "tests/ci/product-draft-conflicts-browser.mjs",
+    "tests/ci/product-history-focus-browser.mjs",
+    "tests/ci/product-pair-turn-browser.mjs",
+    "tests/ci/product-pair-turn.test.mjs",
+    "tests/ci/product-release-browser.mjs",
     "tests/ci/product-role-journey-browser.mjs",
     "tests/ci/product-short-screen-browser.mjs",
     "tests/ci/product-storage.test.mjs",
@@ -193,7 +225,10 @@
     "tests/ci/workbench-build.test.mjs",
     "tests/ci/workbench-cases-boundaries.mjs",
     "tests/ci/workbench-cases-browser.mjs",
+    "tests/ci/workbench-contract.test.mjs",
     "tests/ci/workbench-isolation.test.mjs",
     "tests/ci/workbench-source-browser.mjs"
-  ]
+  ],
+  "pair_source": "be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b",
+  "pair_runs": "docs/evidence/v34/pair/hosted.json"
 }

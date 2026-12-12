@@ -1,0 +1,16 @@
++ node --version
++ node audit.mjs ../c1fabe2ef/source ../c1fabe2ef/a ../c1fabe2ef/c ../c1fabe2ef/d ../c1fabe2ef/shop
++ before=1
++ node audit.mjs ../2d19c625d/source ../2d19c625d/a ../2d19c625d/c ../2d19c625d/d ../2d19c625d/shop exact/baseline.jsonl
++ after=0
++ node neighbors.mjs ../c1fabe2ef/source ../2d19c625d/source
++ adjacent=0
++ printf 'baseline %s\naudit %s\nneighbors %s\n' 1 0 0
++ cat exact/status
++ tail -1 exact/baseline.jsonl
++ tail -1 exact/audit.jsonl
++ cat exact/neighbors.jsonl
++ cat exact/audit.err exact/baseline.err exact/neighbors.err
++ [[ 1 = 1 ]]
++ [[ 0 = 0 ]]
++ [[ 0 = 0 ]]

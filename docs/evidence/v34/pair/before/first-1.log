@@ -1,0 +1,44 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Unexpected request: ping',
++   'Unexpected request: ping',
++   'Unexpected request: ping',
++   'Unexpected request: ping',
++   'Unexpected request: ping',
++   'Unexpected request: ping',
++   'Unexpected request: ping',
++   'Unexpected request: ping',
++   'Unexpected request: ping',
++   'Unexpected request: ping'
++ ]
+- []
+
+    at exercise (file:///workspace/MindQuiz/tests/ci/product-pair-turn-browser.mjs:137:12)
+    at async file:///workspace/MindQuiz/tests/ci/product-pair-turn-browser.mjs:149:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'Unexpected request: ping',
+    'Unexpected request: ping',
+    'Unexpected request: ping',
+    'Unexpected request: ping',
+    'Unexpected request: ping',
+    'Unexpected request: ping',
+    'Unexpected request: ping',
+    'Unexpected request: ping',
+    'Unexpected request: ping',
+    'Unexpected request: ping'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

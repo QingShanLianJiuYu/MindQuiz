@@ -1,0 +1,18 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'mindquiz.p02-r01.draft.communication-style'
++ ]
+- []
+
+    at checkUnfinishedNavigation (file:///workspace/MindQuiz/tests/ci/product-release-browser.mjs:332:10)
+    at async withNarrowPage (file:///workspace/MindQuiz/tests/ci/product-release-browser.mjs:154:21)
+    at async file:///workspace/MindQuiz/tests/ci/product-release-browser.mjs:469:65 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 'mindquiz.p02-r01.draft.communication-style' ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

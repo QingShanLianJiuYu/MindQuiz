@@ -1,0 +1,14 @@
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /已保存的本机进度/. Input:
+
+'确定要退出吗？\n\n正在保存本机进度。请稍后再退出。\n\n继续答题\n确定退出'
+
+    at checkExitPromptHistory (file:///workspace/MindQuiz/tests/ci/product-release-browser.mjs:354:12)
+    at async withNarrowPage (file:///workspace/MindQuiz/tests/ci/product-release-browser.mjs:154:21)
+    at async file:///workspace/MindQuiz/tests/ci/product-release-browser.mjs:475:78 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '确定要退出吗？\n\n正在保存本机进度。请稍后再退出。\n\n继续答题\n确定退出',
+  expected: /已保存的本机进度/,
+  operator: 'match',
+  diff: 'simple'
+}

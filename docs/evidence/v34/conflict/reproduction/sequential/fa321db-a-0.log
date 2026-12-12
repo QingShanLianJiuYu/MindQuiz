@@ -1,0 +1,73 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"engine":"chromium","version":"141.0.7390.37","digest":"de841fd81d2b9e3588ea066c414a71ba08a426b76ae33bcad806ab172bd1cfcf"}
+intro AssertionError [ERR_ASSERTION]: Starting from a stale introduction deleted the other draft
+    at staleIntro (file:///workspace/work/v34/conflict/product-draft-conflicts-browser.mjs:65:10)
+    at async file:///workspace/work/v34/conflict/product-draft-conflicts-browser.mjs:130:33 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+finish AssertionError [ERR_ASSERTION]: finish changed another page’s saved progress
+    at staleAnswer (file:///workspace/work/v34/conflict/product-draft-conflicts-browser.mjs:95:10)
+    at async file:///workspace/work/v34/conflict/product-draft-conflicts-browser.mjs:132:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+finish-saved AssertionError [ERR_ASSERTION]: finish-saved changed another page’s saved progress
+    at staleAnswer (file:///workspace/work/v34/conflict/product-draft-conflicts-browser.mjs:95:10)
+    at async file:///workspace/work/v34/conflict/product-draft-conflicts-browser.mjs:132:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+edit AssertionError [ERR_ASSERTION]: edit changed another page’s saved progress
+    at staleAnswer (file:///workspace/work/v34/conflict/product-draft-conflicts-browser.mjs:95:10)
+    at async file:///workspace/work/v34/conflict/product-draft-conflicts-browser.mjs:132:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+go-back AssertionError [ERR_ASSERTION]: go-back changed another page’s saved progress
+    at staleAnswer (file:///workspace/work/v34/conflict/product-draft-conflicts-browser.mjs:95:10)
+    at async file:///workspace/work/v34/conflict/product-draft-conflicts-browser.mjs:132:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+next-question AssertionError [ERR_ASSERTION]: next-question changed another page’s saved progress
+    at staleAnswer (file:///workspace/work/v34/conflict/product-draft-conflicts-browser.mjs:95:10)
+    at async file:///workspace/work/v34/conflict/product-draft-conflicts-browser.mjs:132:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+disable AssertionError [ERR_ASSERTION]: disable changed another page’s saved progress
+    at staleAnswer (file:///workspace/work/v34/conflict/product-draft-conflicts-browser.mjs:95:10)
+    at async file:///workspace/work/v34/conflict/product-draft-conflicts-browser.mjs:132:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+{"scenario":"restart","passed":true}

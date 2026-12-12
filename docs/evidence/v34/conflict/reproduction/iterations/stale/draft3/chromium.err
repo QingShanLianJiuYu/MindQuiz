@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'A-05' !== 'A-04'
+
+    at file:///workspace/work/v34/stale/stale.mjs:111:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'A-05',
+  expected: 'A-04',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

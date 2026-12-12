@@ -1,0 +1,31 @@
+{"engine":"chromium","version":"141.0.7390.37","digest":"20c916e6392a39e1deaf23de7a747b3ef096d04663cb64e14a3cdbf7b9d76766"}
+{"scenario":"intro","passed":true}
+finish AssertionError [ERR_ASSERTION]: The other page must actually change the draft
+    at staleAnswer (file:///workspace/MindQuiz/tests/ci/product-draft-conflicts-browser.mjs:88:10)
+    at async file:///workspace/MindQuiz/tests/ci/product-draft-conflicts-browser.mjs:132:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: null,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+finish-saved AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at prepare (file:///workspace/MindQuiz/tests/ci/product-draft-conflicts-browser.mjs:51:10)
+    at async staleAnswer (file:///workspace/MindQuiz/tests/ci/product-draft-conflicts-browser.mjs:82:20)
+    at async file:///workspace/MindQuiz/tests/ci/product-draft-conflicts-browser.mjs:132:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+edit AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+go-back AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+next-question AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+disable AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+restart AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:

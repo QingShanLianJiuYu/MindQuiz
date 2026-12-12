@@ -1,0 +1,202 @@
+TAP version 13
+# Subtest: candidate score and evidence: spirit-animal mixed fox
+ok 1 - candidate score and evidence: spirit-animal mixed fox
+  ---
+  duration_ms: 9.105896
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: spirit-animal four-way tie
+ok 2 - candidate score and evidence: spirit-animal four-way tie
+  ---
+  duration_ms: 0.535588
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: spirit-animal all final choices
+ok 3 - candidate score and evidence: spirit-animal all final choices
+  ---
+  duration_ms: 0.242536
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style mixed analytical
+ok 4 - candidate score and evidence: communication-style mixed analytical
+  ---
+  duration_ms: 0.257829
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style three-way tie
+ok 5 - candidate score and evidence: communication-style three-way tie
+  ---
+  duration_ms: 0.280574
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style every selection prioritizes the same method
+ok 6 - candidate score and evidence: communication-style every selection prioritizes the same method
+  ---
+  duration_ms: 0.23187
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source mixed freedom
+ok 7 - candidate score and evidence: happiness-source mixed freedom
+  ---
+  duration_ms: 0.158599
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source two-way tie
+ok 8 - candidate score and evidence: happiness-source two-way tie
+  ---
+  duration_ms: 0.132149
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source same original option across varied display positions
+ok 9 - candidate score and evidence: happiness-source same original option across varied display positions
+  ---
+  duration_ms: 0.408847
+  type: 'test'
+  ...
+# Subtest: candidate content has stable option IDs and inherits legacy weights without replacing the legacy catalog
+ok 10 - candidate content has stable option IDs and inherits legacy weights without replacing the legacy catalog
+  ---
+  duration_ms: 0.754328
+  type: 'test'
+  ...
+# Subtest: happiness-source rotates displayed positions while keeping stable option IDs
+ok 11 - happiness-source rotates displayed positions while keeping stable option IDs
+  ---
+  duration_ms: 0.177999
+  type: 'test'
+  ...
+# Subtest: new advice has its own report version and preserves completed-record names
+ok 12 - new advice has its own report version and preserves completed-record names
+  ---
+  duration_ms: 0.431992
+  type: 'test'
+  ...
+# Subtest: similar answers keep the result but show different actual responses
+ok 13 - similar answers keep the result but show different actual responses
+  ---
+  duration_ms: 0.487155
+  type: 'test'
+  ...
+# Subtest: animal v2 keeps top weights, surfaces co-primary evidence and accounts for every point
+ok 14 - animal v2 keeps top weights, surfaces co-primary evidence and accounts for every point
+  ---
+  duration_ms: 0.652234
+  type: 'test'
+  ...
+# Subtest: a unique animal winner can come entirely from secondary contributions
+ok 15 - a unique animal winner can come entirely from secondary contributions
+  ---
+  duration_ms: 0.297609
+  type: 'test'
+  ...
+# Subtest: communication-style rejects a real score table from different choices, even if every winner has evidence
+ok 16 - communication-style rejects a real score table from different choices, even if every winner has evidence
+  ---
+  duration_ms: 0.401246
+  type: 'test'
+  ...
+# Subtest: happiness-source rejects a real score table from different choices, even if every winner has evidence
+ok 17 - happiness-source rejects a real score table from different choices, even if every winner has evidence
+  ---
+  duration_ms: 0.240263
+  type: 'test'
+  ...
+# Subtest: blank drafts remain editable but cannot be run, exported as valid or admitted
+ok 18 - blank drafts remain editable but cannot be run, exported as valid or admitted
+  ---
+  duration_ms: 6.432804
+  type: 'test'
+  ...
+# Subtest: the five editable banks pass the actual registry, keep source identity and prove each report with a real answer vector
+ok 19 - the five editable banks pass the actual registry, keep source identity and prove each report with a real answer vector
+  ---
+  duration_ms: 78.496289
+  type: 'test'
+  ...
+# Subtest: a copy has a distinct identity, cannot borrow another bank ID or substitute source versions
+ok 20 - a copy has a distinct identity, cannot borrow another bank ID or substitute source versions
+  ---
+  duration_ms: 0.348756
+  type: 'test'
+  ...
+# Subtest: axis digests separate text, scores, explanations and row order, and are rechecked after import
+ok 21 - axis digests separate text, scores, explanations and row order, and are rechecked after import
+  ---
+  duration_ms: 42.729684
+  type: 'test'
+  ...
+# Subtest: field errors reject invalid IDs, scores, directions, themes, policies and proof claims before real scoring
+ok 22 - field errors reject invalid IDs, scores, directions, themes, policies and proof claims before real scoring
+  ---
+  duration_ms: 28.00297
+  type: 'test'
+  ...
+# Subtest: untrusted JSON keys, duplicate fields, oversized values and unsupported shapes cannot become executable content
+ok 23 - untrusted JSON keys, duplicate fields, oversized values and unsupported shapes cannot become executable content
+  ---
+  duration_ms: 8.791517
+  type: 'test'
+  ...
+# Subtest: text risks and design warnings are distinct from structural errors
+ok 24 - text risks and design warnings are distinct from structural errors
+  ---
+  duration_ms: 0.494075
+  type: 'test'
+  ...
+# Subtest: ordinary, extreme and three-way tie vectors, retained IDs after reorder, modified auxiliary and near scores
+ok 25 - ordinary, extreme and three-way tie vectors, retained IDs after reorder, modified auxiliary and near scores
+  ---
+  duration_ms: 1.698923
+  type: 'test'
+  ...
+# Subtest: missing, illegal, duplicate and mismatched answers cannot produce a product report
+ok 26 - missing, illegal, duplicate and mismatched answers cannot produce a product report
+  ---
+  duration_ms: 0.64266
+  type: 'test'
+  ...
+# Subtest: reachability proves small impossibility, uses strict margins for large spaces and never guesses from missed witnesses
+ok 27 - reachability proves small impossibility, uses strict margins for large spaces and never guesses from missed witnesses
+  ---
+  duration_ms: 2.066717
+  type: 'test'
+  ...
+# Subtest: search prefers a sole winner when found, while preserving genuine tie witnesses
+ok 28 - search prefers a sole winner when found, while preserving genuine tie witnesses
+  ---
+  duration_ms: 1.009613
+  type: 'test'
+  ...
+# Subtest: progress is an unfinished, editable revision, separate from all executable snapshots
+ok 29 - progress is an unfinished, editable revision, separate from all executable snapshots
+  ---
+  duration_ms: 19.844304
+  type: 'test'
+  ...
+# Subtest: progress rejects invalid edits even if a new checksum was supplied by the file
+ok 30 - progress rejects invalid edits even if a new checksum was supplied by the file
+  ---
+  duration_ms: 20.155673
+  type: 'test'
+  ...
+# Subtest: progress envelope binds revision, result order and body, and applies file limits to the whole download
+ok 31 - progress envelope binds revision, result order and body, and applies file limits to the whole download
+  ---
+  duration_ms: 20.190104
+  type: 'test'
+  ...
+# Subtest: preview rejects scores left over from an earlier draft when the leading direction still matches
+ok 32 - preview rejects scores left over from an earlier draft when the leading direction still matches
+  ---
+  duration_ms: 0.688278
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 384.944474

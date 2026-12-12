@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: pair-turn exposes only first prompts, captions and their covers
+ok 1 - pair-turn exposes only first prompts, captions and their covers
+  ---
+  duration_ms: 99.946417
+  type: 'test'
+  ...
+# Subtest: neither previous practice can open the pair exercise
+ok 2 - neither previous practice can open the pair exercise
+  ---
+  duration_ms: 25.25725
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 240.478497

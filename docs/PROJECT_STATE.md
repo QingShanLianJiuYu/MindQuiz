@@ -1,6 +1,10 @@
 # MindQuiz 持续研发状态
 
-## 当前可体验版本 · 2026-12-13
+## 交付核验 · 2026-12-13
+
+从 [V3.4 记录](V3.4.review.json) 恢复。MQD-155 至 160 已验证。[答卷复核与续答](evidence/v34/score/README.md) 对应 2d19c62，[同屏练习](evidence/v34/pair/README.md) 对应 be2e3ad，[七入口脚本](evidence/v34/turn/README.md) 对应 bb40109。旧包中两类卡同名，[实包复核](evidence/v34/receipt/README.md)已保留。MQD-161 测试 1969c7f 和 360e974 的新文件名，正式批准和收件人体验仍未取得。
+
+## 早期移动体验版本
 
 [产品入口及实屏](../README.md) · [体验脚本](RC15.md) · [实际验收](evidence/v34/final/README.md) · [任务队列](TASK_QUEUE.json)。`fa321db` 产品与 `9d3696e` 复建脚本已分开验收。MQD-146 至 154 已通过受测范围。使用该版本时，同一测试请仅保留一个标签页。MQD-155 跟进多页进度冲突。以下为历史检查点。
 

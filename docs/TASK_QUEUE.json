@@ -4908,7 +4908,7 @@
       "user_value": "在另一页答到一半后，回到先前打开的页面也能看到已答数、继续位置并保住新草稿",
       "priority": "P0",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "9d3696e8a93eddee452d56487f9818238e387994",
       "acceptance": [
         "双页均先开介绍，一页保存 6 题回到第 4 题，旧开始不改变答案、有效期或题号；显示已答数与位置，可继续",
@@ -4916,19 +4916,36 @@
         "无存储、过期、主动重开、独立测试和历史兼容，双引擎实测"
       ],
       "files": [
+        ".github/workflows/quality.yml",
+        "css/product-candidate.css",
         "js/main.js",
+        "js/productStorage.js",
         "js/productView.js",
-        "js/productStorage.js"
+        "scripts/candidate-build/project-entry.mjs",
+        "scripts/internal-candidate/mixed-content-extension.mjs",
+        "scripts/internal-candidate/relationship-extension.mjs",
+        "scripts/internal-candidate/short-intro-extension.mjs",
+        "tests/ci/product-browser.mjs",
+        "tests/ci/product-draft-conflicts-browser.mjs",
+        "tests/ci/product-history-focus-browser.mjs",
+        "tests/ci/product-release-browser.mjs",
+        "tests/ci/product-storage.test.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "c1fabe2ef4ede1503b24e5f957c0fbbfc37de7cb",
       "evidence": [
         "docs/evidence/v34/conflict/before/chromium.jsonl",
-        "docs/evidence/v34/conflict/before/webkit.jsonl"
+        "docs/evidence/v34/conflict/before/webkit.jsonl",
+        "docs/evidence/v34/conflict/README.md",
+        "docs/evidence/v34/conflict/reproduction/checks.md",
+        "docs/evidence/v34/conflict/regression/results.json",
+        "docs/evidence/v34/conflict/hosted.json",
+        "docs/evidence/v34/conflict/local.json",
+        "docs/evidence/v34/conflict/after/chromium.jsonl"
       ],
-      "attempts": 1,
+      "attempts": 5,
       "blocker": null,
       "unblock_when": null,
-      "next": "双页复现旧开始删除六题。保存、取消与完结时均需核对草稿是否仍为本页的版本。"
+      "next": "旧浏览器的快照核对不能提供严格的跨页原子性。保留多页真机复验。"
     },
     {
       "id": "MQD-156",
@@ -4938,7 +4955,7 @@
       "user_value": "一份答卷不能套用另一份答卷的最高分结果。计分和解释不相符时保留核对入口",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "eefdaeaf0c2acd7db1501ffb6146af6ff7285269",
       "acceptance": [
         "从两套有效答案交换分数，任何一个分量与选项不一致都拒绝生成报告；实测无效、正常、并列及不同选项但相同得分的边界",
@@ -4949,12 +4966,21 @@
         "tests/ci/product-content.test.mjs",
         "tests/ci/workbench-contract.test.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "2d19c625dc8b3ceffcdc3f3860656efd613da653",
+      "evidence": [
+        "docs/evidence/v34/score/README.md",
+        "docs/evidence/v34/score/checks.md",
+        "docs/evidence/v34/score/prior.log",
+        "docs/evidence/v34/score/fixed.log",
+        "docs/evidence/v34/score/audit/audit.jsonl",
+        "docs/evidence/v34/score/audit/neighbors.jsonl",
+        "docs/evidence/v34/score/regression/results.json",
+        "docs/evidence/v34/score/hosted.json"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "保存原有沟通和幸福两项返回不一致报告的输入，独立核对已生成的制品。"
+      "next": "保留旧报告兼容核对，后续调整权重前需复验。"
     },
     {
       "id": "MQD-157",
@@ -4964,7 +4990,7 @@
       "user_value": "移动端重开时先看清两个动作及其后果，保留已有字号和触控尺寸",
       "priority": "P2",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "eefdaeaf0c2acd7db1501ffb6146af6ff7285269",
       "acceptance": [
         "320×568 正常与 200% 字号，双引擎实测进度和两个按钮在首屏完整可见，逐行可读，清除只作用于当前测试",
@@ -4974,12 +5000,19 @@
         "js/productView.js",
         "css/product-candidate.css"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "2d19c625dc8b3ceffcdc3f3860656efd613da653",
+      "evidence": [
+        "docs/evidence/v34/score/README.md",
+        "docs/evidence/v34/score/checks.md",
+        "docs/evidence/v34/score/readback/after/chromium-1.jsonl",
+        "docs/evidence/v34/score/readback/after/webkit-1.jsonl",
+        "docs/evidence/v34/score/matrix/verify-webkit.jsonl",
+        "docs/evidence/v34/score/hosted.json"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "原版大字时末字需下滚 26 或 28 像素，缩短动作文案并把题号作为一组换行。"
+      "next": "真实 Safari 及系统字号单独在 MQD-017 验收。"
     },
     {
       "id": "MQD-158",
@@ -4989,7 +5022,7 @@
       "user_value": "不用发链接或上传答卷。先由一人选择，再交给朋友猜，两人用一道题聊聊自己的理由",
       "priority": "P2",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "2fe6fecf3bf6ca249402cd7e979a2608b95372d6",
       "acceptance": [
         "仅在隔离的本机练习入口提供，复用五项第一题和在用插画，不复制权重和计分",
@@ -5004,12 +5037,21 @@
         "tests/ci/product-pair-turn.test.mjs",
         ".github/workflows/quality.yml"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b",
+      "evidence": [
+        "docs/evidence/v34/pair/README.md",
+        "docs/evidence/v34/pair/ax/README.md",
+        "docs/evidence/v34/pair/exact-0.log",
+        "docs/evidence/v34/pair/exact-1.log",
+        "docs/evidence/v34/pair/regression/results.json",
+        "docs/evidence/v34/pair/diff.log",
+        "docs/evidence/v34/pair/hosted.json",
+        "docs/evidence/v34/pair/before/first-1.log"
+      ],
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "从只留在本页内存的一题开始，双人现场轮流选择。"
+      "next": "进入获准的双人自愿体验，关注换手和主动再玩。"
     },
     {
       "id": "MQD-159",
@@ -5019,7 +5061,7 @@
       "user_value": "保留已验证六个入口，免去为独立练习另学 Git 命令和查找依赖的步骤",
       "priority": "P2",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b",
       "acceptance": [
         "明确选择 pair-turn 才启动，检出固定源码与内容，核验实际响应字节，不为练习安装额外依赖",
@@ -5030,12 +5072,18 @@
         "tests/ci/rebuild-candidate.ps1",
         ".github/workflows/windows-delivery.yml"
       ],
-      "tested_code": null,
-      "evidence": [],
+      "tested_code": "bb4010969fa841d368becb7e8230dce7199bf31c",
+      "evidence": [
+        "docs/evidence/v34/turn/README.md",
+        "docs/evidence/v34/turn/windows.json",
+        "docs/evidence/v34/turn/local.json",
+        "docs/evidence/v34/turn/remotesha.log",
+        "docs/evidence/v34/pair/hosted.json"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "用纯 Node 校验实际练习的资源并在固定版本运行。"
+      "next": "负责人设备试跑与正式签收需独立证据。"
     },
     {
       "id": "MQD-160",
@@ -5045,7 +5093,7 @@
       "user_value": "用户改变主意后，不应把旧的私人角色卡发给浏览器。验证离开开发目录后真实下载的 PNG。",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "bb4010969fa841d368becb7e8230dce7199bf31c",
       "acceptance": [
         "复建生成的五项 ZIP 经摘要、独立解压和自带启动器检查；双引擎全程通过页面真实作答",
@@ -5055,12 +5103,20 @@
       "files": [
         "docs/evidence/v34/receipt/withdraw.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "2d19c625dc8b3ceffcdc3f3860656efd613da653",
+      "evidence": [
+        "docs/evidence/v34/receipt/README.md",
+        "docs/evidence/v34/receipt/first-chromium.err",
+        "docs/evidence/v34/receipt/first-webkit.err",
+        "docs/evidence/v34/receipt/ready-chromium.jsonl",
+        "docs/evidence/v34/receipt/ready-webkit.jsonl",
+        "docs/evidence/v34/receipt/source.digest"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "从已固定版本的本机复建结果重新解压，用实际下载核对。"
+      "next": "两类图同名容易混淆，继续 MQD-161。",
+      "rebuilt_with": "bb4010969fa841d368becb7e8230dce7199bf31c"
     },
     {
       "id": "MQD-161",

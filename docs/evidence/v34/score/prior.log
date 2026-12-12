@@ -1,0 +1,441 @@
+TAP version 13
+# Subtest: candidate score and evidence: spirit-animal mixed fox
+ok 1 - candidate score and evidence: spirit-animal mixed fox
+  ---
+  duration_ms: 3.229762
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: spirit-animal four-way tie
+ok 2 - candidate score and evidence: spirit-animal four-way tie
+  ---
+  duration_ms: 0.420885
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: spirit-animal all final choices
+ok 3 - candidate score and evidence: spirit-animal all final choices
+  ---
+  duration_ms: 0.267433
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style mixed analytical
+ok 4 - candidate score and evidence: communication-style mixed analytical
+  ---
+  duration_ms: 0.288596
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style three-way tie
+ok 5 - candidate score and evidence: communication-style three-way tie
+  ---
+  duration_ms: 0.244378
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style every selection prioritizes the same method
+ok 6 - candidate score and evidence: communication-style every selection prioritizes the same method
+  ---
+  duration_ms: 0.223667
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source mixed freedom
+ok 7 - candidate score and evidence: happiness-source mixed freedom
+  ---
+  duration_ms: 0.157467
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source two-way tie
+ok 8 - candidate score and evidence: happiness-source two-way tie
+  ---
+  duration_ms: 0.186672
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source same original option across varied display positions
+ok 9 - candidate score and evidence: happiness-source same original option across varied display positions
+  ---
+  duration_ms: 0.4378
+  type: 'test'
+  ...
+# Subtest: candidate content has stable option IDs and inherits legacy weights without replacing the legacy catalog
+ok 10 - candidate content has stable option IDs and inherits legacy weights without replacing the legacy catalog
+  ---
+  duration_ms: 0.743722
+  type: 'test'
+  ...
+# Subtest: happiness-source rotates displayed positions while keeping stable option IDs
+ok 11 - happiness-source rotates displayed positions while keeping stable option IDs
+  ---
+  duration_ms: 0.163476
+  type: 'test'
+  ...
+# Subtest: new advice has its own report version and preserves completed-record names
+ok 12 - new advice has its own report version and preserves completed-record names
+  ---
+  duration_ms: 0.458442
+  type: 'test'
+  ...
+# Subtest: similar answers keep the result but show different actual responses
+ok 13 - similar answers keep the result but show different actual responses
+  ---
+  duration_ms: 0.29168
+  type: 'test'
+  ...
+# Subtest: animal v2 keeps top weights, surfaces co-primary evidence and accounts for every point
+ok 14 - animal v2 keeps top weights, surfaces co-primary evidence and accounts for every point
+  ---
+  duration_ms: 0.80913
+  type: 'test'
+  ...
+# Subtest: a unique animal winner can come entirely from secondary contributions
+ok 15 - a unique animal winner can come entirely from secondary contributions
+  ---
+  duration_ms: 0.303978
+  type: 'test'
+  ...
+# Subtest: communication-style rejects a real score table from different choices, even if every winner has evidence
+not ok 16 - communication-style rejects a real score table from different choices, even if every winner has evidence
+  ---
+  duration_ms: 1.993357
+  type: 'test'
+  location: 'tests/ci/product-content.test.mjs:228:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + {
+    +   testId: 'communication-style',
+    +   version: {
+    +     content: 'communication-style-p02-r01-content-v1',
+    +     report: 'communication-style-p02-r02-report-v2',
+    +     scoring: 'p02-r01-weighted-highest-ties-v1'
+    +   },
+    +   winners: [
+    +     {
+    +       action: '下次群里需要定分工，可以说「我先整理出一页提纲，今晚发。你最担心哪一步？」',
+    +       evidence: [
+    +         {
+    +           optionId: 'C-01-A',
+    +           questionId: 'C-01',
+    +           text: '先回建议的方案和预计时间',
+    +           weight: 3
+    +         },
+    +         {
+    +           optionId: 'C-02-B',
+    +           questionId: 'C-02',
+    +           text: '当场用一句话指出这个数字需要核对',
+    +           weight: 3
+    +         }
+    +       ],
+    +       example: '在群里协调任务时，先把你能做的一步和预计时间说清楚。',
+    +       headline: '让对方先听见下一步',
+    +       key: 'direct',
+    +       limitation: '对方在倾诉时，可以先问是否想听办法，再提行动。',
+    +       name: '先讲重点',
+    +       rationale: '把建议、时间或分歧直接说清的选项，会给这种开场加分。',
+    +       strength: '同伴可以直接判断这个安排能不能接上。'
+    +     },
+    +     {
+    +       action: '可以说「我有点担心时间太紧，因为人数还没确认。我们先确认谁能来吗？」',
+    +       evidence: [
+    +         {
+    +           optionId: 'C-06-B',
+    +           questionId: 'C-06',
+    +           text: '说出自己哪里不认同，再用一个例子解释为什么',
+    +           weight: 3
+    +         }
+    +       ],
+    +       example: '大家对集合时间有不同看法时，说说你在意的实际情形，再邀请对方回应。',
+    +       headline: '说清感受，也说明缘由',
+    +       key: 'expressive',
+    +       limitation: '气氛紧张时，先把例子讲短，再留一点时间听对方。',
+    +       name: '先说感受与意图',
+    +       rationale: '先讲你的感受、补充例子或解释意图的选项，会给这种开场加分。',
+    +       strength: '有了具体情形，对方更容易听懂你想解决什么。'
+    +     },
+    +     {
+    +       action: '可以问「现在你想我先听一会儿，还是一起想一个下一步？」',
+    +       evidence: [
+    +         {
+    +           optionId: 'C-01-A',
+    +           questionId: 'C-01',
+    +           text: '先回建议的方案和预计时间',
+    +           weight: 1
+    +         },
+    +         {
+    +           optionId: 'C-05-A',
+    +           questionId: 'C-05',
+    +           text: '当场感谢，并直接说明自己暂时用不上',
+    +           weight: 1
+    +         }
+    +       ],
+    +       example: '一位朋友排不出时间参加活动，你可以先问对方现在需要商量安排，还是只想说说压力。',
+    +       headline: '先确认对方需要什么',
+    +       key: 'amiable',
+    +       limitation: '当安排也影响到你时，听完之后给出你能接受的选项。',
+    +       name: '先听清彼此需求',
+    +       rationale: '先听完、询问顾虑或找合适时机私下聊的选项，会给这种开场加分。',
+    +       strength: '确认需要后，更容易给出对方用得上的支持。'
+    +     }
+    +   ]
+    + }
+    - null
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual:
+    testId: 'communication-style'
+    version:
+      content: 'communication-style-p02-r01-content-v1'
+      scoring: 'p02-r01-weighted-highest-ties-v1'
+      report: 'communication-style-p02-r02-report-v2'
+    winners:
+      0:
+        key: 'direct'
+        name: '先讲重点'
+        headline: '让对方先听见下一步'
+        rationale: '把建议、时间或分歧直接说清的选项，会给这种开场加分。'
+        example: '在群里协调任务时，先把你能做的一步和预计时间说清楚。'
+        strength: '同伴可以直接判断这个安排能不能接上。'
+        limitation: '对方在倾诉时，可以先问是否想听办法，再提行动。'
+        action: '下次群里需要定分工，可以说「我先整理出一页提纲，今晚发。你最担心哪一步？」'
+        evidence:
+          0:
+            questionId: 'C-01'
+            optionId: 'C-01-A'
+            text: '先回建议的方案和预计时间'
+            weight: 3
+          1:
+            questionId: 'C-02'
+            optionId: 'C-02-B'
+            text: '当场用一句话指出这个数字需要核对'
+            weight: 3
+      1:
+        key: 'expressive'
+        name: '先说感受与意图'
+        headline: '说清感受，也说明缘由'
+        rationale: '先讲你的感受、补充例子或解释意图的选项，会给这种开场加分。'
+        example: '大家对集合时间有不同看法时，说说你在意的实际情形，再邀请对方回应。'
+        strength: '有了具体情形，对方更容易听懂你想解决什么。'
+        limitation: '气氛紧张时，先把例子讲短，再留一点时间听对方。'
+        action: '可以说「我有点担心时间太紧，因为人数还没确认。我们先确认谁能来吗？」'
+        evidence:
+          0:
+            questionId: 'C-06'
+            optionId: 'C-06-B'
+            text: '说出自己哪里不认同，再用一个例子解释为什么'
+            weight: 3
+      2:
+        key: 'amiable'
+        name: '先听清彼此需求'
+        headline: '先确认对方需要什么'
+        rationale: '先听完、询问顾虑或找合适时机私下聊的选项，会给这种开场加分。'
+        example: '一位朋友排不出时间参加活动，你可以先问对方现在需要商量安排，还是只想说说压力。'
+        strength: '确认需要后，更容易给出对方用得上的支持。'
+        limitation: '当安排也影响到你时，听完之后给出你能接受的选项。'
+        action: '可以问「现在你想我先听一会儿，还是一起想一个下一步？」'
+        evidence:
+          0:
+            questionId: 'C-01'
+            optionId: 'C-01-A'
+            text: '先回建议的方案和预计时间'
+            weight: 1
+          1:
+            questionId: 'C-05'
+            optionId: 'C-05-A'
+            text: '当场感谢，并直接说明自己暂时用不上'
+            weight: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (tests/ci/product-content.test.mjs:234:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: happiness-source rejects a real score table from different choices, even if every winner has evidence
+not ok 17 - happiness-source rejects a real score table from different choices, even if every winner has evidence
+  ---
+  duration_ms: 0.434475
+  type: 'test'
+  location: 'tests/ci/product-content.test.mjs:228:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + {
+    +   testId: 'happiness-source',
+    +   version: {
+    +     content: 'happiness-source-p02-r01-content-v1',
+    +     report: 'happiness-source-p02-r02-report-v1',
+    +     scoring: 'p02-r01-weighted-highest-ties-v1'
+    +   },
+    +   winners: [
+    +     {
+    +       action: '如果想再试一次，这周问候一个你想联系的人，发一句无需及时回复的话。',
+    +       evidence: [
+    +         {
+    +           optionId: 'H-01-A',
+    +           questionId: 'H-01',
+    +           text: '和重要的人共度的温暖时光',
+    +           weight: 3
+    +         },
+    +         {
+    +           optionId: 'H-05-A',
+    +           questionId: 'H-05',
+    +           text: '和他人一起完成一件事的过程',
+    +           weight: 3
+    +         }
+    +       ],
+    +       example: '愿意的话，在心里挑过去两周的一次相处。是谁在场？哪一处细节让你想留下？',
+    +       headline: '留一点时间给想见的人',
+    +       key: 'relational',
+    +       limitation: '能相约的时间会变。如果这周想独处，也可以只把那个片段留在心里。',
+    +       name: '连接与陪伴',
+    +       rationale: '选择相处、聊天或彼此陪伴，会给这个主题加分。',
+    +       strength: '做完可以留意，让你舒服的是有人在场、被听见，还是一起做了什么。'
+    +     }
+    +   ]
+    + }
+    - null
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual:
+    testId: 'happiness-source'
+    version:
+      content: 'happiness-source-p02-r01-content-v1'
+      scoring: 'p02-r01-weighted-highest-ties-v1'
+      report: 'happiness-source-p02-r02-report-v1'
+    winners:
+      0:
+        key: 'relational'
+        name: '连接与陪伴'
+        headline: '留一点时间给想见的人'
+        rationale: '选择相处、聊天或彼此陪伴，会给这个主题加分。'
+        example: '愿意的话，在心里挑过去两周的一次相处。是谁在场？哪一处细节让你想留下？'
+        strength: '做完可以留意，让你舒服的是有人在场、被听见，还是一起做了什么。'
+        limitation: '能相约的时间会变。如果这周想独处，也可以只把那个片段留在心里。'
+        action: '如果想再试一次，这周问候一个你想联系的人，发一句无需及时回复的话。'
+        evidence:
+          0:
+            questionId: 'H-01'
+            optionId: 'H-01-A'
+            text: '和重要的人共度的温暖时光'
+            weight: 3
+          1:
+            questionId: 'H-05'
+            optionId: 'H-05-A'
+            text: '和他人一起完成一件事的过程'
+            weight: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (tests/ci/product-content.test.mjs:234:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: blank drafts remain editable but cannot be run, exported as valid or admitted
+ok 18 - blank drafts remain editable but cannot be run, exported as valid or admitted
+  ---
+  duration_ms: 4.405726
+  type: 'test'
+  ...
+# Subtest: the five editable banks pass the actual registry, keep source identity and prove each report with a real answer vector
+ok 19 - the five editable banks pass the actual registry, keep source identity and prove each report with a real answer vector
+  ---
+  duration_ms: 68.65941
+  type: 'test'
+  ...
+# Subtest: a copy has a distinct identity, cannot borrow another bank ID or substitute source versions
+ok 20 - a copy has a distinct identity, cannot borrow another bank ID or substitute source versions
+  ---
+  duration_ms: 0.572934
+  type: 'test'
+  ...
+# Subtest: axis digests separate text, scores, explanations and row order, and are rechecked after import
+ok 21 - axis digests separate text, scores, explanations and row order, and are rechecked after import
+  ---
+  duration_ms: 45.739777
+  type: 'test'
+  ...
+# Subtest: field errors reject invalid IDs, scores, directions, themes, policies and proof claims before real scoring
+ok 22 - field errors reject invalid IDs, scores, directions, themes, policies and proof claims before real scoring
+  ---
+  duration_ms: 18.030178
+  type: 'test'
+  ...
+# Subtest: untrusted JSON keys, duplicate fields, oversized values and unsupported shapes cannot become executable content
+ok 23 - untrusted JSON keys, duplicate fields, oversized values and unsupported shapes cannot become executable content
+  ---
+  duration_ms: 5.128385
+  type: 'test'
+  ...
+# Subtest: text risks and design warnings are distinct from structural errors
+ok 24 - text risks and design warnings are distinct from structural errors
+  ---
+  duration_ms: 0.434635
+  type: 'test'
+  ...
+# Subtest: ordinary, extreme and three-way tie vectors, retained IDs after reorder, modified auxiliary and near scores
+ok 25 - ordinary, extreme and three-way tie vectors, retained IDs after reorder, modified auxiliary and near scores
+  ---
+  duration_ms: 1.954138
+  type: 'test'
+  ...
+# Subtest: missing, illegal, duplicate and mismatched answers cannot produce a product report
+ok 26 - missing, illegal, duplicate and mismatched answers cannot produce a product report
+  ---
+  duration_ms: 0.657152
+  type: 'test'
+  ...
+# Subtest: reachability proves small impossibility, uses strict margins for large spaces and never guesses from missed witnesses
+ok 27 - reachability proves small impossibility, uses strict margins for large spaces and never guesses from missed witnesses
+  ---
+  duration_ms: 1.237797
+  type: 'test'
+  ...
+# Subtest: search prefers a sole winner when found, while preserving genuine tie witnesses
+ok 28 - search prefers a sole winner when found, while preserving genuine tie witnesses
+  ---
+  duration_ms: 2.146187
+  type: 'test'
+  ...
+# Subtest: progress is an unfinished, editable revision, separate from all executable snapshots
+ok 29 - progress is an unfinished, editable revision, separate from all executable snapshots
+  ---
+  duration_ms: 41.304917
+  type: 'test'
+  ...
+# Subtest: progress rejects invalid edits even if a new checksum was supplied by the file
+ok 30 - progress rejects invalid edits even if a new checksum was supplied by the file
+  ---
+  duration_ms: 19.644032
+  type: 'test'
+  ...
+# Subtest: progress envelope binds revision, result order and body, and applies file limits to the whole download
+ok 31 - progress envelope binds revision, result order and body, and applies file limits to the whole download
+  ---
+  duration_ms: 12.185361
+  type: 'test'
+  ...
+# Subtest: preview rejects scores left over from an earlier draft when the leading direction still matches
+ok 32 - preview rejects scores left over from an earlier draft when the leading direction still matches
+  ---
+  duration_ms: 1.077194
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 30
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 410.327574
