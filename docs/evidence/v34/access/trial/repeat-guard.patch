@@ -1,0 +1,61 @@
+--- a/js/quizModal.js
++++ b/js/quizModal.js
+@@ -11,36 +11,46 @@
+ export function guardQuizAdvanceTap(content) {
+   if (touchGuardedPanels.has(content)) return;
+   touchGuardedPanels.add(content);
+-  let touchDown;
++  let pointerDown;
+   let previousMove;
++  content.addEventListener('keydown', event => {
++    if (event.repeat && event.key === 'Enter' && content.querySelector('[data-action="candidate-report-actions"]')) {
++      event.preventDefault();
++    }
++  });
+
+   content.addEventListener('pointerdown', event => {
+-    touchDown = event.isTrusted && event.pointerType === 'touch' ? event : undefined;
++    pointerDown = event.isTrusted ? event : undefined;
+   }, { capture: true });
+-  content.addEventListener('pointercancel', () => { touchDown = undefined; }, { capture: true });
++  content.addEventListener('pointercancel', () => { pointerDown = undefined; }, { capture: true });
+   content.addEventListener('click', event => {
+-    const down = touchDown;
+-    touchDown = undefined;
+-    const trustedTouch = event.isTrusted && down && (event.pointerType === 'touch'
++    const down = pointerDown;
++    pointerDown = undefined;
++    const trustedTouch = event.isTrusted && down?.pointerType === 'touch' && (event.pointerType === 'touch'
+       ? down.pointerId === event.pointerId : sameTouchPoint(down, event));
+-    if (!trustedTouch) {
++    const trustedPointer = trustedTouch || (event.isTrusted && down && event.detail > 0 && sameTouchPoint(down, event));
++    if (!trustedPointer) {
+       previousMove = undefined;
+       return;
+     }
+
+     const action = event.target.closest('[data-action]')?.dataset.action;
+     const question = content.querySelector('[data-quiz-current]')?.textContent;
+-    // A redraw can put any control (even a label with a default action)
+-    // under the same finger. Cancel only the repeat on a different question.
+-    if (question && previousMove && previousMove.question !== question
++    // A question redraw or a long report jump can put another control under
++    // the pointer. Match physical presses, not the browser-adjusted click.
++    const moved = previousMove?.jump || (trustedTouch && question && previousMove && previousMove.question !== question);
++    if (moved
+         && event.timeStamp - previousMove.timeStamp <= repeatWindowMs && sameTouchPoint(previousMove, down)) {
+       event.preventDefault();
+       event.stopImmediatePropagation();
++      previousMove.jump?.focus({ preventScroll: true });
+       return;
+     }
+
+-    previousMove = (action === 'next-question' || action === 'go-back') && question
+-      ? { question, timeStamp: event.timeStamp, clientX: down.clientX, clientY: down.clientY }
++    const jump = action === 'candidate-report-actions'
++      ? content.querySelector('.mq-report-tools button, [data-action="restart-test"]') : null;
++    previousMove = jump || (trustedTouch && (action === 'next-question' || action === 'go-back') && question)
++      ? { question, jump, timeStamp: event.timeStamp, clientX: down.clientX, clientY: down.clientY }
+       : undefined;
+   }, { capture: true });
+ }

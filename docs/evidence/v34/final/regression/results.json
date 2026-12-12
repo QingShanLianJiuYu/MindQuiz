@@ -1,0 +1,307 @@
+{
+  "sha": "fa321db633f268429f3724c748eed70d2c4785c0",
+  "node": "v22.23.5",
+  "playwright": "1.56.1",
+  "processes": {
+    "a": {
+      "command": "node scripts/build-candidate.mjs  ../a",
+      "exit": 0,
+      "log_sha256": "de841fd81d2b9e3588ea066c414a71ba08a426b76ae33bcad806ab172bd1cfcf"
+    },
+    "a-verify": {
+      "command": "node scripts/build-candidate.mjs --verify ../a",
+      "exit": 0,
+      "log_sha256": "de841fd81d2b9e3588ea066c414a71ba08a426b76ae33bcad806ab172bd1cfcf"
+    },
+    "b": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-six ../b",
+      "exit": 0,
+      "log_sha256": "6278084ba6227701e0f18aaef2e82531a8c53a7aad4cff1ed6e4b851de61b215"
+    },
+    "b-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-six ../b",
+      "exit": 0,
+      "log_sha256": "6278084ba6227701e0f18aaef2e82531a8c53a7aad4cff1ed6e4b851de61b215"
+    },
+    "c": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-v32 ../c",
+      "exit": 0,
+      "log_sha256": "c0ba562bbfbf4fea48d33f95d0808a1a6d9c5a7438d1570fc9d5b92e4f46d148"
+    },
+    "c-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-v32 ../c",
+      "exit": 0,
+      "log_sha256": "c0ba562bbfbf4fea48d33f95d0808a1a6d9c5a7438d1570fc9d5b92e4f46d148"
+    },
+    "candidate-from-ui": {
+      "command": "node scripts/build-workbench-candidate.mjs ../downloads/resume-task.json ../rebuild && diff -r ../d ../rebuild",
+      "exit": 0,
+      "log_sha256": "65e01dcb188c100f08bcface4607344ab8fc4d202f0f06417cb757e65278c891"
+    },
+    "chromium-content-inspector-browser-1": {
+      "command": "node tests/ci/content-inspector-browser.mjs ../c ../v31 v32 v31",
+      "exit": 0,
+      "log_sha256": "a1b79c578da9c41539c8392d5381a42b1c5fa7ed61d2a6ba9612bb0158e0c6dc"
+    },
+    "chromium-product-candidate-touch-browser-a": {
+      "command": "node tests/ci/product-candidate-touch-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "b0cc8e0b464eb749f923d699512021e177b40f05e710a39b57a4be504c7156f9"
+    },
+    "chromium-product-expansion-scope-browser-b": {
+      "command": "node tests/ci/product-expansion-scope-browser.mjs ../b",
+      "exit": 0,
+      "log_sha256": "dabb9f8c59a800a332191f7f538bf5a67f54a5cc34c2b91a82e21a294b0e8124"
+    },
+    "chromium-product-history-focus-browser-c": {
+      "command": "node tests/ci/product-history-focus-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "c6a73deefbb2b472fdd488d960272ee3dd992ebcf1b2fbf95188cab29066f478"
+    },
+    "chromium-product-role-journey-browser-a": {
+      "command": "node tests/ci/product-role-journey-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "8dff4419c6c544ed020cb3e4942240cd9242234c990d2547e0d7672919ab934b"
+    },
+    "chromium-product-role-journey-browser-c": {
+      "command": "node tests/ci/product-role-journey-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "c6ec5a407e511a12c8114c165f154986bee4dbc5cc2ae08970d310c1af999323"
+    },
+    "chromium-product-short-screen-browser-a": {
+      "command": "node tests/ci/product-short-screen-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "7387aee995051a2723123c40d0e5a5ed8f8ab01cd59f0ab56876b7b5f393b524"
+    },
+    "chromium-product-short-screen-browser-shop": {
+      "command": "node tests/ci/product-short-screen-browser.mjs --candidate ../shop",
+      "exit": 0,
+      "log_sha256": "b12a22ee130f0d521bee17c1473cc39c20c5e6a8128a1b0afee05dbb10fc6092"
+    },
+    "chromium-product-summary-conflicts-browser-a": {
+      "command": "node tests/ci/product-summary-conflicts-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "ca68dc9c1dcffea6bc441c1bef53a040ef5138bcc11e69fa044e6a3530a37268"
+    },
+    "chromium-product-summary-conflicts-browser-c": {
+      "command": "node tests/ci/product-summary-conflicts-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "692163c07b86f0b40e156181aeaa50078f3ee561cd5b13bedf5157b8673520f0"
+    },
+    "chromium-workbench-cases-boundaries-c": {
+      "command": "node tests/ci/workbench-cases-boundaries.mjs ../c",
+      "exit": 0,
+      "log_sha256": "229bcfdede871bf146d12b0ddcc5eda8216a66b6ccb7cf45219e914bf5626ec1"
+    },
+    "chromium-workbench-cases-browser-c": {
+      "command": "MQ_WORKBENCH_EVIDENCE_DIR=../downloads node tests/ci/workbench-cases-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "17872e6539a39c74994f9be19f837bbcc37d8aa3e33f4dbca589695a3f9df3d8"
+    },
+    "chromium-workbench-cases-browser-d": {
+      "command": "node tests/ci/workbench-cases-browser.mjs --candidate ../d",
+      "exit": 0,
+      "log_sha256": "89501cc769c44bbc49bc41ba0d4397634795d4b37ba88f0059e78d9466a894ee"
+    },
+    "chromium-workbench-cases-browser-shop": {
+      "command": "node tests/ci/workbench-cases-browser.mjs --candidate ../shop",
+      "exit": 0,
+      "log_sha256": "ae6f43a061b5b939a3d85f1c50f583bfda140c1af5468625b91f640c03d98485"
+    },
+    "chromium-workbench-editor-browser-c": {
+      "command": "node tests/ci/workbench-editor-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "47a1f4ab9b17e23fc76a342fafb90c7e7387f1e115ce62df5ff9f201824b4ca5"
+    },
+    "chromium-workbench-progress-browser-c": {
+      "command": "node tests/ci/workbench-progress-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "b300dd02e8dbd85af08cbe2479fdce433cc6afd0998306e0bfadf38412080eb7"
+    },
+    "chromium-workbench-runtime-browser-c": {
+      "command": "node tests/ci/workbench-runtime-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "dc93cb46bc04598e0bf1be510e5612e0f8cda0f406524a847ef19b50891a92bb"
+    },
+    "chromium-workbench-source-browser-c": {
+      "command": "node tests/ci/workbench-source-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "ef4c1b689c8b024a4245641b2c37512790635ae6c92dec63d86649ccaf6e9919"
+    },
+    "core": {
+      "command": "node --test tests/ci/{quiz,product-content,product-expansion,product-storage,content-contracts,legacy-match-display,quiz-attempt-lifecycle,workbench-*,content-inspector,candidate-build,content-registry}.test.mjs",
+      "exit": 0,
+      "log_sha256": "bbed16bb5c9e54a225937ad58f7b8fe909d6deddf294103e7e2f5bf8233c6048",
+      "summary": [
+        "# tests 235",
+        "# suites 0",
+        "# pass 235",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 6551.549555"
+      ]
+    },
+    "d": {
+      "command": "node scripts/build-workbench-candidate.mjs scripts/content-workbench/examples/resume-task.json ../d",
+      "exit": 0,
+      "log_sha256": "65e01dcb188c100f08bcface4607344ab8fc4d202f0f06417cb757e65278c891"
+    },
+    "d-verify": {
+      "command": "node scripts/build-workbench-candidate.mjs --verify ../d",
+      "exit": 0,
+      "log_sha256": "65e01dcb188c100f08bcface4607344ab8fc4d202f0f06417cb757e65278c891"
+    },
+    "guard": {
+      "command": "test -z \"$(git status --porcelain)\" && test \"$(git rev-parse HEAD)\" = \"fa321db633f268429f3724c748eed70d2c4785c0\" && node -v",
+      "exit": 0,
+      "log_sha256": "17e666b140e321b57eec7d7066da9f774ad2457620dc275d6386b5224ab416ac"
+    },
+    "install": {
+      "command": "npm ci --prefix scripts/candidate-build --no-fund --no-audit",
+      "exit": 0,
+      "log_sha256": "df77c4d4e3fc4a4a70717b6f4144e8d8652834214fc2eee84cfa52e4fe40245e"
+    },
+    "post": {
+      "command": "test -z \"$(git status --porcelain)\"",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "registry": {
+      "command": "MQ_REGISTRY_V31_ARTIFACT=../v31 node --test tests/ci/content-registry.test.mjs",
+      "exit": 0,
+      "log_sha256": "dc3aa325cc7c5e8a7b40a5cc7367ea58357943f50fde4677371b63b94de32cb5",
+      "summary": [
+        "# tests 25",
+        "# suites 0",
+        "# pass 25",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 1393.227116"
+      ]
+    },
+    "release": {
+      "command": "node tests/ci/product-release-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "cc0bf045d48ee7109dce1af459b29f0d5f5c29ed735be0923223d75f13c5a581"
+    },
+    "shop": {
+      "command": "node scripts/build-workbench-candidate.mjs scripts/content-workbench/examples/night-shop.json ../shop",
+      "exit": 0,
+      "log_sha256": "18191068b71a4cc6259418fc6df77eddb19db418280785296694325d71535678"
+    },
+    "shop-verify": {
+      "command": "node scripts/build-workbench-candidate.mjs --verify ../shop",
+      "exit": 0,
+      "log_sha256": "18191068b71a4cc6259418fc6df77eddb19db418280785296694325d71535678"
+    },
+    "unchanged-story": {
+      "command": "cmp scripts/content-workbench/examples/night-shop.json ../../7a73c0435/source/scripts/content-workbench/examples/night-shop.json && cmp scripts/content-workbench/examples/resume-task.json ../../7a73c0435/source/scripts/content-workbench/examples/resume-task.json",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v31": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-v31 ../v31",
+      "exit": 0,
+      "log_sha256": "81c784e5bfde1cdd9c5f61b67d52cbce2cd3c2e79957fa91e5f42e1bc221bc7d"
+    },
+    "version-focus": {
+      "command": "node tests/ci/product-version-focus-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "a46a08b796a562a27ddb8918e7e9bf9ba3c285b9cce28e75ab34a80afba0dd64"
+    },
+    "webkit-content-inspector-browser-1": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/content-inspector-browser.mjs ../c ../v31 v32 v31",
+      "exit": 0,
+      "log_sha256": "4a7afde7b94f2a8b752eff229986152b10af8f81dd72fd46bac13ae435ed5603"
+    },
+    "webkit-product-candidate-touch-browser-a": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-candidate-touch-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "ddafec92d057b73badf69afcb0f94cddbfab34239e10038651a4646ef17d9a18"
+    },
+    "webkit-product-expansion-scope-browser-b": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-expansion-scope-browser.mjs ../b",
+      "exit": 0,
+      "log_sha256": "8e0ad64c9aca7f43d71fcb878789a0a26ae91001dbefbbbd6deae49b605851a7"
+    },
+    "webkit-product-history-focus-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "28fbd72db5703f3a2983672b48872de8d327b7e2d850b0ab69c27b982383873b"
+    },
+    "webkit-product-role-journey-browser-a": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-role-journey-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "6d275732733891482d7f3ea90aa9b6fb4631604fc5ce2653784693de6511ba4b"
+    },
+    "webkit-product-role-journey-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-role-journey-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "facf91a76235152b4c8ff7b9d6081d54c733f0054dbcb421ab5b427ff957aa9e"
+    },
+    "webkit-product-short-screen-browser-a": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-short-screen-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "1b16cf76fe209d977b439f9d03f15972de479d0bce7610e6ea5d19ad29d47cc8"
+    },
+    "webkit-product-short-screen-browser-shop": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-short-screen-browser.mjs --candidate ../shop",
+      "exit": 0,
+      "log_sha256": "f9516510a9f0117596670f6587d03bb26804e77fbc1209bb28915fed5c47d477"
+    },
+    "webkit-product-summary-conflicts-browser-a": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-summary-conflicts-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "95bbb69afeda569e1a92f5c6cd70b6ea8c799c0ab76c4e7497c3d4bb085a6ddd"
+    },
+    "webkit-product-summary-conflicts-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-summary-conflicts-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "47d3a9acdf0c32e93d79a64f8d1f71574007c8cd7fc49f28ce8c2af55a1edeae"
+    },
+    "webkit-workbench-cases-boundaries-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-boundaries.mjs ../c",
+      "exit": 0,
+      "log_sha256": "6c331929080359d2ef412cad24985fa8ed4a678115d0b02114cf864a4df1fc41"
+    },
+    "webkit-workbench-cases-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "8f5be1d3afcdb21da68e715c19e0580ce5da75e6fc7c07684ef9caf7d395599a"
+    },
+    "webkit-workbench-cases-browser-d": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-browser.mjs --candidate ../d",
+      "exit": 0,
+      "log_sha256": "f6c601507fc250c19df9bf0e366d1218e569c34774edae7ccbe8dd0cbd78f393"
+    },
+    "webkit-workbench-cases-browser-shop": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-browser.mjs --candidate ../shop",
+      "exit": 0,
+      "log_sha256": "913f9128e59951025841f4ef60aa25548d3a7498174600beb050f53db41ea443"
+    },
+    "webkit-workbench-editor-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-editor-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "b5145deb5df6becd45e0a9aac94ea299bcbafcc0e2a1dce9b62ec7fb95646c4d"
+    },
+    "webkit-workbench-progress-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-progress-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "43e18f844e59dc0763cefd66e3df5dbd04dac4ff7aa7f02f3ce32ffd62dd6910"
+    },
+    "webkit-workbench-runtime-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-runtime-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "370255420d49a5fd327bddb3e340f30aabd97dd048f4ffcd57311c3e2fff28a2"
+    },
+    "webkit-workbench-source-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-source-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "4c93e6d9c2d72252ee65d205d83ffb849122cf782f094a68f30ab2949973ed64"
+    }
+  }
+}

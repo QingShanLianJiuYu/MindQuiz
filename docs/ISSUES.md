@@ -1,5 +1,9 @@
 # MindQuiz 统一问题台账
 
+## 新增进度风险
+
+P0 · MQD-155。两个标签页同时开灵魂动物，一页保存六题回到第四题，另一页点「开始答题」会[清除原草稿](evidence/v34/conflict/before/)。在 `fa321db` 的两个引擎均已复现。使用此版请仅保留一页。MQD-146 至 154 的[原始失败与复测](evidence/v34/final/README.md)另存。
+
 ## V3.4 续办
 
 P1 · [MQD-146](evidence/v34/short/findings.md) 小店 375×667 七题都可能漏看末项，需逐题核对可读区和点按。P1 · [MQD-147](evidence/v34/short/baseline-risk-0.log) 在 Chromium 390×844 快速连按沟通风格第一题前进按钮，第二次触摸生成的 click 偏移，可能选中第二题 D。WebKit 对照未复现。两项在 `7a73c04` 后继续。MQD-136 至 145 的已验证边界与失败现场见[评审](evidence/v34/README.md)。MQ-001 至 005 和 MQD-119 的环境残项仍开放。

@@ -1,5 +1,9 @@
 # MindQuiz 研发恢复
 
+## 最新体验与工作现场
+
+[先看实屏](../README.md)。Windows 见 [RC15](RC15.md)。需要复现产品时检出 `fa321db633f268429f3724c748eed70d2c4785c0`，沿用本页 V3.4 小店、V3.3 十二项目录及检查器命令。启动脚本单独取 `9d3696e8a93eddee452d56487f9818238e387994`。研发前比对 `git status -sb`、`git rev-parse HEAD` 和 `git ls-remote origin refs/heads/codex/mindquiz-development`。优先 [MQD-155](evidence/v34/conflict/before/)。在独立测试目录中用旧 A 复现，再用匹配源和制品复测。后面的文档提交仅用于取证。
+
 ## V3.4 体验和恢复
 
 Windows 按[六入口说明](RC15.md)操作。开发恢复先核对 `git status -sb`、`git rev-parse HEAD` 和 [任务队列](TASK_QUEUE.json)，保留未提交工作。产品检查点为 `7a73c0435a38b11b6406dd7f3d819c1f4c286366`，在独立检出下运行下列命令。可将文件名换成 `resume-task.json` 体验前一份 D。

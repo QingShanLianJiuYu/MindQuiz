@@ -1,0 +1,676 @@
+{
+  "base": "0a2c54196ccb82f0324b7c2de95a69e9cec1c3c5",
+  "patches": {
+    "jump.patch": "b4fba87098d8f5d903717dc09aadc12572fbb6ff9e8d11c4b3e776df54d3e748",
+    "d-heading.patch": "ea82137ee9bfca09186d6bb75689dccda8ac7e3326d5d882f875478dc5f88023",
+    "repeat-guard.patch": "6f00daacc51a7128294cbea4d72a61df2ae8fc9b98a1ce7da58727f1cd27e6a6"
+  },
+  "runs": {
+    "first": {
+      "manifests": {
+        "a/artifact-manifest.json": "278fafa42071d8dde9d970da9bf8c099395a3eca63f434c90b8db1e1d95310cd",
+        "shop/internal-manifest.json": "ee9262197fe284f7044898ab18dc2a2fa431ec9ccdba964acc9e2ee5fc9c0ba7"
+      },
+      "browsers": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "node": "v22.23.5",
+          "experiment": "navigation",
+          "file": "first/chromium.jsonl",
+          "sha256": "1416c21cdc63d7c0f453eeb633fd6573f5a20e845e63a37d2160a0a86b6e75fc",
+          "exit": 1,
+          "passed": [
+            "animal-200-keyboard"
+          ],
+          "failed": {
+            "shop-200-keyboard": "destination not fully visible"
+          },
+          "scroll": {
+            "shop-200-keyboard": 12770,
+            "animal-200-keyboard": 10128
+          }
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "node": "v22.23.5",
+          "experiment": "navigation",
+          "file": "first/webkit.jsonl",
+          "sha256": "09c5dd9029bae3e7cfad44db2d06a743ed32cd4b92627210947bdc1a3ab28345",
+          "exit": 1,
+          "passed": [
+            "animal-200-keyboard"
+          ],
+          "failed": {
+            "shop-200-keyboard": "destination not fully visible"
+          },
+          "scroll": {
+            "shop-200-keyboard": 12586,
+            "animal-200-keyboard": 10033
+          }
+        }
+      ]
+    },
+    "second": {
+      "manifests": {
+        "a/artifact-manifest.json": "278fafa42071d8dde9d970da9bf8c099395a3eca63f434c90b8db1e1d95310cd",
+        "c/internal-manifest.json": "4bfd8c0c768f803e3e7929c825135011dadc80bde689b56dca8a744c8da0d5b5",
+        "shop/internal-manifest.json": "997fef22477032cb53f99f2b1d5ce8be710af4128eb5d801fd4c5d428b214033"
+      },
+      "browsers": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "node": "v22.23.5",
+          "experiment": "navigation",
+          "file": "second/chromium.jsonl",
+          "sha256": "be3f0499c0a886a050bad5265cea11fe1459780fa3296a7b5898dd22e65c8707",
+          "exit": 0,
+          "passed": [
+            "shop-100-keyboard",
+            "animal-100-keyboard",
+            "shop-100-touch",
+            "animal-100-touch",
+            "shop-200-keyboard",
+            "animal-200-keyboard",
+            "shop-200-touch",
+            "animal-200-touch"
+          ],
+          "failed": {},
+          "scroll": {
+            "shop-100-keyboard": 4387,
+            "animal-100-keyboard": 3910,
+            "shop-100-touch": 4387,
+            "animal-100-touch": 3910,
+            "shop-200-keyboard": 12770,
+            "animal-200-keyboard": 10128,
+            "shop-200-touch": 12770,
+            "animal-200-touch": 10128
+          }
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "node": "v22.23.5",
+          "experiment": "navigation",
+          "file": "second/webkit.jsonl",
+          "sha256": "fc34db037111e7e93e7a61e6d946dcc8c57597c8f1b694c25d88fa7fc51a6824",
+          "exit": 0,
+          "passed": [
+            "shop-100-keyboard",
+            "animal-100-keyboard",
+            "shop-100-touch",
+            "animal-100-touch",
+            "shop-200-keyboard",
+            "animal-200-keyboard",
+            "shop-200-touch",
+            "animal-200-touch"
+          ],
+          "failed": {},
+          "scroll": {
+            "animal-100-keyboard": 3865,
+            "shop-100-keyboard": 4328,
+            "shop-100-touch": 4328,
+            "animal-100-touch": 3865,
+            "shop-200-keyboard": 12586,
+            "animal-200-keyboard": 10033,
+            "shop-200-touch": 12586,
+            "animal-200-touch": 10033
+          }
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "node": "v22.23.5",
+          "experiment": "repeat",
+          "file": "second/repeat/chromium.jsonl",
+          "sha256": "8bc79daeb64c47b7b304700616a82be672873cdf0c24dd669334c07f8add9699",
+          "exit": 1,
+          "passed": [],
+          "failed": {
+            "animal-200-touch": "target missing focus",
+            "shop-200-touch": "target missing focus"
+          }
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "node": "v22.23.5",
+          "experiment": "repeat",
+          "file": "second/repeat/webkit.jsonl",
+          "sha256": "db0188291f7ba1454c590573586f402253c3f0116beded11c8cfae3d1435e666",
+          "exit": 1,
+          "passed": [],
+          "failed": {
+            "animal-200-touch": "target missing focus",
+            "shop-200-touch": "target missing focus"
+          }
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "node": "v22.23.5",
+          "experiment": "stress",
+          "file": "second/stress/chromium.jsonl",
+          "sha256": "92eaa21e801bcb46982f80feaa5bf4bffde36306b1d7e1835b7df7cd567645cf",
+          "exit": 1,
+          "passed": [],
+          "failed": {
+            "shop-touch-restart": "Expected values to be strictly equal:\n\ntrue !== false\n",
+            "animal-touch-save": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'mindquiz.p02-r01.history'\n+ ]\n- []\n",
+            "animal-touch-share": "Expected values to be strictly equal:\n\ntrue !== false\n",
+            "shop-mouse-restart": "Expected values to be strictly equal:\n\ntrue !== false\n",
+            "animal-mouse-save": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'mindquiz.p02-r01.history'\n+ ]\n- []\n",
+            "animal-mouse-share": "Expected values to be strictly equal:\n\ntrue !== false\n",
+            "shop-held": "Expected values to be strictly equal:\n\ntrue !== false\n",
+            "animal-held": "Expected values to be strictly equal:\n\ntrue !== false\n"
+          },
+          "repeat": {
+            "shop-touch-restart": {
+              "hit": "restart-test",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": true,
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-touch-save": {
+              "hit": "candidate-save",
+              "local": [
+                "mindquiz.p02-r01.history"
+              ],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-touch-share": {
+              "hit": "candidate-share",
+              "local": [],
+              "session": [],
+              "preview": true,
+              "restarted": false,
+              "downloads": [],
+              "offsite": []
+            },
+            "shop-mouse-restart": {
+              "hit": "restart-test",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": true,
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-mouse-save": {
+              "hit": "candidate-save",
+              "local": [
+                "mindquiz.p02-r01.history"
+              ],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-mouse-share": {
+              "hit": "candidate-share",
+              "local": [],
+              "session": [],
+              "preview": true,
+              "restarted": false,
+              "downloads": [],
+              "offsite": []
+            },
+            "shop-held": {
+              "hit": "restart-test",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": true,
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-held": {
+              "hit": "candidate-share",
+              "local": [],
+              "session": [],
+              "preview": true,
+              "restarted": false,
+              "downloads": [],
+              "offsite": []
+            }
+          }
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "node": "v22.23.5",
+          "experiment": "stress",
+          "file": "second/stress/webkit.jsonl",
+          "sha256": "d1b1a541ba9854fb327c85f390881146135f2b8d40031588c9d05de1614660b4",
+          "exit": 1,
+          "passed": [],
+          "failed": {
+            "shop-touch-restart": "Expected values to be strictly equal:\n\ntrue !== false\n",
+            "animal-touch-save": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'mindquiz.p02-r01.history'\n+ ]\n- []\n",
+            "animal-touch-share": "Expected values to be strictly equal:\n\ntrue !== false\n",
+            "shop-mouse-restart": "Expected values to be strictly equal:\n\ntrue !== false\n",
+            "animal-mouse-save": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'mindquiz.p02-r01.history'\n+ ]\n- []\n",
+            "animal-mouse-share": "Expected values to be strictly equal:\n\ntrue !== false\n",
+            "shop-held": "Expected values to be strictly equal:\n\ntrue !== false\n",
+            "animal-held": "Expected values to be strictly equal:\n\ntrue !== false\n"
+          },
+          "repeat": {
+            "shop-touch-restart": {
+              "hit": "restart-test",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": true,
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-touch-save": {
+              "hit": "candidate-save",
+              "local": [
+                "mindquiz.p02-r01.history"
+              ],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-touch-share": {
+              "hit": "candidate-share",
+              "local": [],
+              "session": [],
+              "preview": true,
+              "restarted": false,
+              "downloads": [],
+              "offsite": []
+            },
+            "shop-mouse-restart": {
+              "hit": "restart-test",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": true,
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-mouse-save": {
+              "hit": "candidate-save",
+              "local": [
+                "mindquiz.p02-r01.history"
+              ],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-mouse-share": {
+              "hit": "candidate-share",
+              "local": [],
+              "session": [],
+              "preview": true,
+              "restarted": false,
+              "downloads": [],
+              "offsite": []
+            },
+            "shop-held": {
+              "hit": "restart-test",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": true,
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-held": {
+              "hit": "candidate-share",
+              "local": [],
+              "session": [],
+              "preview": true,
+              "restarted": false,
+              "downloads": [],
+              "offsite": []
+            }
+          }
+        }
+      ],
+      "unit": [
+        "# tests 59",
+        "# suites 0",
+        "# pass 59",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 4189.226244"
+      ]
+    },
+    "third": {
+      "manifests": {
+        "a/artifact-manifest.json": "e0335794542d1f9f83982385273cd1ffffb634f08ab1f166f74464f9c4e4b3b5",
+        "c/internal-manifest.json": "a7ac408c4370d10e8fa0a35891cc0c990e0566910a9751d85cb1f032c6e06036",
+        "shop/internal-manifest.json": "89fbe7a9d0f2d59d84c1ce9870853803e59c7385c8128c2970c2bf6d6f5fbb24"
+      },
+      "browsers": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "node": "v22.23.5",
+          "experiment": "navigation",
+          "file": "third/chromium.jsonl",
+          "sha256": "1099d4df614601ca8b6c94fee30f8203be7ffe0c34cf6e1593e8335867a46871",
+          "exit": 0,
+          "passed": [
+            "shop-100-keyboard",
+            "animal-100-keyboard",
+            "shop-100-touch",
+            "animal-100-touch",
+            "shop-200-keyboard",
+            "animal-200-keyboard",
+            "shop-200-touch",
+            "animal-200-touch"
+          ],
+          "failed": {},
+          "scroll": {
+            "shop-100-keyboard": 4387,
+            "animal-100-keyboard": 3910,
+            "shop-100-touch": 4387,
+            "animal-100-touch": 3910,
+            "shop-200-keyboard": 12770,
+            "animal-200-keyboard": 10128,
+            "shop-200-touch": 12770,
+            "animal-200-touch": 10128
+          }
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "node": "v22.23.5",
+          "experiment": "navigation",
+          "file": "third/webkit.jsonl",
+          "sha256": "f8114b4e643c6d8fab9fe8d1615e3d01cab24e488f6cfb22ee623295988fbf6d",
+          "exit": 0,
+          "passed": [
+            "shop-100-keyboard",
+            "animal-100-keyboard",
+            "shop-100-touch",
+            "animal-100-touch",
+            "shop-200-keyboard",
+            "animal-200-keyboard",
+            "shop-200-touch",
+            "animal-200-touch"
+          ],
+          "failed": {},
+          "scroll": {
+            "shop-100-keyboard": 4328,
+            "animal-100-keyboard": 3865,
+            "shop-100-touch": 4328,
+            "animal-100-touch": 3865,
+            "shop-200-keyboard": 12586,
+            "animal-200-keyboard": 10033,
+            "shop-200-touch": 12586,
+            "animal-200-touch": 10033
+          }
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "node": "v22.23.5",
+          "experiment": "repeat",
+          "file": "third/repeat/chromium.jsonl",
+          "sha256": "b7da27cf2cf3ce2e5378d906aa1924b062e986d3c4bf1a7635cb0183ea9add0b",
+          "exit": 0,
+          "passed": [
+            "shop-200-touch",
+            "animal-200-touch"
+          ],
+          "failed": {}
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "node": "v22.23.5",
+          "experiment": "repeat",
+          "file": "third/repeat/webkit.jsonl",
+          "sha256": "398080cd689df725faa96a1842e406c41561d7d408c115608dbcea9634e04129",
+          "exit": 0,
+          "passed": [
+            "shop-200-touch",
+            "animal-200-touch"
+          ],
+          "failed": {}
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "node": "v22.23.5",
+          "experiment": "stress",
+          "file": "third/stress/chromium.jsonl",
+          "sha256": "2c784557c0193713f267e9f4b789a10233bf605480759a5f41884e1cdd5a3744",
+          "exit": 0,
+          "passed": [
+            "shop-touch-restart",
+            "animal-touch-save",
+            "animal-touch-share",
+            "shop-mouse-restart",
+            "animal-mouse-share",
+            "animal-mouse-save",
+            "shop-held",
+            "animal-held"
+          ],
+          "failed": {},
+          "repeat": {
+            "shop-touch-restart": {
+              "hit": "restart-test",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "target": "restart-test",
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-touch-save": {
+              "hit": "candidate-save",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "target": "candidate-share",
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-touch-share": {
+              "hit": "candidate-share",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "target": "candidate-share",
+              "downloads": [],
+              "offsite": []
+            },
+            "shop-mouse-restart": {
+              "hit": "restart-test",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "target": "restart-test",
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-mouse-share": {
+              "hit": "candidate-share",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "target": "candidate-share",
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-mouse-save": {
+              "hit": "candidate-save",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "target": "candidate-share",
+              "downloads": [],
+              "offsite": []
+            },
+            "shop-held": {
+              "hit": "restart-test",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "target": "restart-test",
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-held": {
+              "hit": "candidate-share",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "target": "candidate-share",
+              "downloads": [],
+              "offsite": []
+            }
+          }
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "node": "v22.23.5",
+          "experiment": "stress",
+          "file": "third/stress/webkit.jsonl",
+          "sha256": "9ceddaea72273b7a71c116ca1376abff09f477ecc3dac625041ec45fee0cd48c",
+          "exit": 0,
+          "passed": [
+            "shop-touch-restart",
+            "animal-touch-save",
+            "animal-touch-share",
+            "shop-mouse-restart",
+            "animal-mouse-save",
+            "animal-mouse-share",
+            "shop-held",
+            "animal-held"
+          ],
+          "failed": {},
+          "repeat": {
+            "shop-touch-restart": {
+              "hit": "restart-test",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "target": "restart-test",
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-touch-save": {
+              "hit": "candidate-save",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "target": "candidate-share",
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-touch-share": {
+              "hit": "candidate-share",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "target": "candidate-share",
+              "downloads": [],
+              "offsite": []
+            },
+            "shop-mouse-restart": {
+              "hit": "restart-test",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "target": "restart-test",
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-mouse-save": {
+              "hit": "candidate-save",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "target": "candidate-share",
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-mouse-share": {
+              "hit": "candidate-share",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "target": "candidate-share",
+              "downloads": [],
+              "offsite": []
+            },
+            "shop-held": {
+              "hit": "restart-test",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "target": "restart-test",
+              "downloads": [],
+              "offsite": []
+            },
+            "animal-held": {
+              "hit": "candidate-share",
+              "local": [],
+              "session": [],
+              "preview": false,
+              "restarted": false,
+              "target": "candidate-share",
+              "downloads": [],
+              "offsite": []
+            }
+          }
+        }
+      ],
+      "unit": [
+        "# tests 64",
+        "# suites 0",
+        "# pass 64",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 3833.580947"
+      ],
+      "touchRegression": [
+        "0 a 0",
+        "1 a 0",
+        "0 c 0",
+        "1 c 0"
+      ]
+    }
+  }
+}

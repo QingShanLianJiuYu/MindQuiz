@@ -1,0 +1,386 @@
+{
+  "config": {
+    "a": "de841fd81d2b9e3588ea066c414a71ba08a426b76ae33bcad806ab172bd1cfcf",
+    "shop": "1d3ee19e03c993ff71995470d039f3a010f5860962c7ef4086ac88d675b7614f",
+    "config": "/workspace/work/v34/ci/linux.conf",
+    "configSHA256": "f3bb51dcc94a24a174a8790992de084b7374eb3f11cfea1e75cba87adfc04b86"
+  },
+  "checks": {
+    "chromium-24-all": {
+      "version": "141.0.7390.37",
+      "font": [
+        {
+          "familyName": "WenQuanYi Zen Hei",
+          "postScriptName": "WenQuanYiZenHei",
+          "isCustomFont": false,
+          "glyphCount": 4
+        }
+      ],
+      "navigations": 25,
+      "linkFocus": 100,
+      "intro": 50,
+      "questions": 425,
+      "reports": 50,
+      "samples": 550,
+      "failures": 0,
+      "nav375": {
+        "stage": "nav",
+        "width": 375,
+        "inner": 375,
+        "doc": 375,
+        "visual": 375,
+        "area": 375,
+        "root": 24,
+        "actual": null,
+        "outside": [],
+        "failed": [],
+        "links": [
+          {
+            "hash": "#candidate-home",
+            "text": "MindQuiz 心测",
+            "target": true,
+            "hit": true,
+            "visible": true,
+            "top": 0,
+            "bottom": 48.6875,
+            "left": 18.75,
+            "right": 237.796875,
+            "full": true
+          },
+          {
+            "hash": "#tests-section",
+            "text": "探索测试",
+            "target": true,
+            "hit": true,
+            "visible": true,
+            "top": 54.6875,
+            "bottom": 98.6875,
+            "left": 18.75,
+            "right": 90.75,
+            "full": true
+          },
+          {
+            "hash": "#history-section",
+            "text": "本机历史",
+            "target": true,
+            "hit": true,
+            "visible": true,
+            "top": 54.6875,
+            "bottom": 98.6875,
+            "left": 98.25,
+            "right": 170.25,
+            "full": true
+          },
+          {
+            "hash": "#candidate-privacy",
+            "text": "方法与隐私",
+            "target": true,
+            "hit": true,
+            "visible": true,
+            "top": 54.6875,
+            "bottom": 98.6875,
+            "left": 177.75,
+            "right": 267.75,
+            "full": true
+          }
+        ]
+      }
+    },
+    "chromium-32-all": {
+      "version": "141.0.7390.37",
+      "font": [
+        {
+          "familyName": "WenQuanYi Zen Hei",
+          "postScriptName": "WenQuanYiZenHei",
+          "isCustomFont": false,
+          "glyphCount": 4
+        }
+      ],
+      "navigations": 25,
+      "linkFocus": 100,
+      "intro": 50,
+      "questions": 425,
+      "reports": 50,
+      "samples": 550,
+      "failures": 0,
+      "nav375": {
+        "stage": "nav",
+        "width": 375,
+        "inner": 375,
+        "doc": 375,
+        "visual": 375,
+        "area": 375,
+        "root": 32,
+        "actual": null,
+        "outside": [],
+        "failed": [],
+        "links": [
+          {
+            "hash": "#candidate-home",
+            "text": "MindQuiz 心测",
+            "target": true,
+            "hit": true,
+            "visible": true,
+            "top": 0,
+            "bottom": 64.9375,
+            "left": 18.75,
+            "right": 299.171875,
+            "full": true
+          },
+          {
+            "hash": "#tests-section",
+            "text": "探索测试",
+            "target": true,
+            "hit": true,
+            "visible": true,
+            "top": 70.9375,
+            "bottom": 114.9375,
+            "left": 18.75,
+            "right": 114.75,
+            "full": true
+          },
+          {
+            "hash": "#history-section",
+            "text": "本机历史",
+            "target": true,
+            "hit": true,
+            "visible": true,
+            "top": 70.9375,
+            "bottom": 114.9375,
+            "left": 122.25,
+            "right": 218.25,
+            "full": true
+          },
+          {
+            "hash": "#candidate-privacy",
+            "text": "方法与隐私",
+            "target": true,
+            "hit": true,
+            "visible": true,
+            "top": 70.9375,
+            "bottom": 114.9375,
+            "left": 225.75,
+            "right": 345.75,
+            "full": true
+          }
+        ]
+      }
+    },
+    "webkit-24-all": {
+      "version": "26.0",
+      "font": null,
+      "navigations": 25,
+      "linkFocus": 100,
+      "intro": 50,
+      "questions": 425,
+      "reports": 50,
+      "samples": 550,
+      "failures": 0,
+      "nav375": {
+        "stage": "nav",
+        "width": 375,
+        "inner": 375,
+        "doc": 375,
+        "visual": 375,
+        "area": 375,
+        "root": 24,
+        "actual": null,
+        "outside": [],
+        "failed": [],
+        "links": [
+          {
+            "hash": "#candidate-home",
+            "text": "MindQuiz 心测",
+            "target": true,
+            "hit": true,
+            "visible": true,
+            "top": 0,
+            "bottom": 48,
+            "left": 18.75,
+            "right": 238.265625,
+            "full": true
+          },
+          {
+            "hash": "#tests-section",
+            "text": "探索测试",
+            "target": true,
+            "hit": true,
+            "visible": true,
+            "top": 54,
+            "bottom": 98,
+            "left": 18.75,
+            "right": 89.75,
+            "full": true
+          },
+          {
+            "hash": "#history-section",
+            "text": "本机历史",
+            "target": true,
+            "hit": true,
+            "visible": true,
+            "top": 54,
+            "bottom": 98,
+            "left": 97.25,
+            "right": 168.25,
+            "full": true
+          },
+          {
+            "hash": "#candidate-privacy",
+            "text": "方法与隐私",
+            "target": true,
+            "hit": true,
+            "visible": true,
+            "top": 54,
+            "bottom": 98,
+            "left": 175.75,
+            "right": 264.5,
+            "full": true
+          }
+        ]
+      }
+    },
+    "webkit-32-all": {
+      "version": "26.0",
+      "font": null,
+      "navigations": 25,
+      "linkFocus": 100,
+      "intro": 50,
+      "questions": 425,
+      "reports": 50,
+      "samples": 550,
+      "failures": 0,
+      "nav375": {
+        "stage": "nav",
+        "width": 375,
+        "inner": 375,
+        "doc": 375,
+        "visual": 375,
+        "area": 375,
+        "root": 32,
+        "actual": null,
+        "outside": [],
+        "failed": [],
+        "links": [
+          {
+            "hash": "#candidate-home",
+            "text": "MindQuiz 心测",
+            "target": true,
+            "hit": true,
+            "visible": true,
+            "top": 0,
+            "bottom": 64,
+            "left": 18.75,
+            "right": 299.796875,
+            "full": true
+          },
+          {
+            "hash": "#tests-section",
+            "text": "探索测试",
+            "target": true,
+            "hit": true,
+            "visible": true,
+            "top": 70,
+            "bottom": 114,
+            "left": 18.75,
+            "right": 113.4375,
+            "full": true
+          },
+          {
+            "hash": "#history-section",
+            "text": "本机历史",
+            "target": true,
+            "hit": true,
+            "visible": true,
+            "top": 70,
+            "bottom": 114,
+            "left": 120.9375,
+            "right": 215.625,
+            "full": true
+          },
+          {
+            "hash": "#candidate-privacy",
+            "text": "方法与隐私",
+            "target": true,
+            "hit": true,
+            "visible": true,
+            "top": 70,
+            "bottom": 114,
+            "left": 223.125,
+            "right": 341.484375,
+            "full": true
+          }
+        ]
+      }
+    }
+  },
+  "scripts": {
+    "check.mjs": "17ac24d5d95511ce442eff67bbb94c5ad12beb2843be9c9c528eae78f57a4cb1",
+    "follow.mjs": "fae8ed7d735d1f7d4ad2626db6287c2d7aa731fd99ce8bea9f52e73c35e105b6",
+    "follow-fresh.mjs": "126c745498e20c035dd0f26a46e47312e757835d92b6058fb19a1243ef457fe5",
+    "run.sh": "3ee0ec95c8b5c4ed618acb26fa2b2b5170ff6247a8ac5b4d6214a4e39c9f7f07"
+  },
+  "activation": {
+    "follow-chromium": {
+      "tests": 24,
+      "failures": []
+    },
+    "follow-fresh-webkit": {
+      "tests": 24,
+      "failures": []
+    },
+    "follow-fresh-chromium": {
+      "tests": 24,
+      "failures": []
+    },
+    "follow-webkit": {
+      "tests": 24,
+      "failures": [
+        {
+          "engine": "webkit",
+          "width": 320,
+          "height": 568,
+          "size": 32,
+          "target": "#candidate-home",
+          "error": "page.reload: WebKit encountered an internal error\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[22m\n"
+        }
+      ]
+    }
+  },
+  "widths": [
+    320,
+    344,
+    350,
+    351,
+    360,
+    365,
+    366,
+    374,
+    375,
+    376,
+    380,
+    390,
+    393,
+    400,
+    412,
+    414,
+    425,
+    428,
+    430,
+    440,
+    441,
+    480,
+    500,
+    540,
+    550
+  ],
+  "exits": {
+    "follow-chromium.exit": 0,
+    "follow-fresh-webkit.exit": 0,
+    "follow-webkit.exit": 1,
+    "webkit-32.exit": 0,
+    "chromium-24.exit": 0,
+    "chromium-32.exit": 0,
+    "webkit-24.exit": 0,
+    "follow-fresh-chromium.exit": 0
+  }
+}

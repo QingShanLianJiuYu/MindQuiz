@@ -4685,7 +4685,7 @@
       "user_value": "连续点按上一题也能准确回到目标题，避免改写之前的作答",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "d6d50f7e904484c5bcb3b47714471180f0e15ee5",
       "acceptance": [
         "在 A 和独立 D 上先正常选择再逐题连按上一题，核对题号、选项和计分",
@@ -4697,12 +4697,17 @@
         "tests/ci/product-short-screen-browser.mjs",
         "tests/ci/quiz-attempt-lifecycle.test.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "fa321db633f268429f3724c748eed70d2c4785c0",
+      "evidence": [
+        "docs/evidence/v34/final/README.md",
+        "docs/evidence/v34/final/regression/results.json",
+        "docs/evidence/v34/final/hosted.json",
+        "docs/evidence/v34/verified/back/summary.json"
+      ],
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "对已作答题实测回退方向的重复触摸。"
+      "next": "跨页的旧进度与当前进度另验 MQD-155。"
     },
     {
       "id": "MQD-149",
@@ -4712,7 +4717,7 @@
       "user_value": "阅读题目和选项时都能使用浏览器的偏好字号",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "911d2790e8338820b859a38ba310c7da6c69a76c",
       "acceptance": [
         "核对 150% 与 200% 根字号下候选与工作台的选项正文倍率，完整读答和键盘改选",
@@ -4722,12 +4727,17 @@
         "css/product-candidate.css",
         "tests/ci/product-short-screen-browser.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "fa321db633f268429f3724c748eed70d2c4785c0",
+      "evidence": [
+        "docs/evidence/v34/final/README.md",
+        "docs/evidence/v34/final/regression/results.json",
+        "docs/evidence/v34/final/hosted.json",
+        "docs/evidence/v34/verified/large/summary.json"
+      ],
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "将整体候选正文改为相对于根字号并验证。"
+      "next": "跨页的旧进度与当前进度另验 MQD-155。"
     },
     {
       "id": "MQD-150",
@@ -4737,7 +4747,7 @@
       "user_value": "读完一个结局能快速查看其他并列项，也能找到分享或再测入口",
       "priority": "P2",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "291f29b6df840db409566b9db160a7aecc558180",
       "acceptance": [
         "在两种字号下从目录角色和独立小店三项并列结果逐项跳转、回到顶部，记录焦点和操作距离",
@@ -4748,14 +4758,18 @@
         "js/productReportPresentation.js",
         "scripts/content-workbench/project-view.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "fa321db633f268429f3724c748eed70d2c4785c0",
       "evidence": [
-        "docs/evidence/v34/verified/long-report/README.md"
+        "docs/evidence/v34/verified/long-report/README.md",
+        "docs/evidence/v34/final/README.md",
+        "docs/evidence/v34/final/regression/results.json",
+        "docs/evidence/v34/final/hosted.json",
+        "docs/evidence/v34/final/interactions/exits.json"
       ],
-      "attempts": 1,
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "量化三个结局下的跳转路径，优先确认可读性和焦点。"
+      "next": "跨页的旧进度与当前进度另验 MQD-155。"
     },
     {
       "id": "MQD-151",
@@ -4765,7 +4779,7 @@
       "user_value": "防止使用键盘时选中屏外的选项",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "8d661560c4def4a1abe382b930c2f1969f637a13",
       "acceptance": [
         "大字号竖转横及横转竖时保持题号、答案与键盘焦点，越界时可看清选项",
@@ -4775,14 +4789,18 @@
         "js/quizModal.js",
         "css/product-candidate.css"
       ],
-      "tested_code": null,
+      "tested_code": "fa321db633f268429f3724c748eed70d2c4785c0",
       "evidence": [
-        "docs/evidence/v34/verified/rotation/summary.json"
+        "docs/evidence/v34/verified/rotation/summary.json",
+        "docs/evidence/v34/final/README.md",
+        "docs/evidence/v34/final/regression/results.json",
+        "docs/evidence/v34/final/hosted.json",
+        "docs/evidence/v34/final/interactions/matrix-webkit.jsonl"
       ],
-      "attempts": 1,
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "在独立检出核对方向变化、焦点范围和退出后的事件清理。"
+      "next": "跨页的旧进度与当前进度另验 MQD-155。"
     },
     {
       "id": "MQD-152",
@@ -4792,7 +4810,7 @@
       "user_value": "在不同字形和行高的设备上也能可靠地回看答案",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "069feb45c56e011c2add42623193abf952e460ad",
       "acceptance": [
         "保留旧托管失败，验证小数像素边界与每处命中，不移除可见性断言",
@@ -4801,15 +4819,19 @@
       "files": [
         "tests/ci/product-short-screen-browser.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "fa321db633f268429f3724c748eed70d2c4785c0",
       "evidence": [
         "docs/evidence/v34/verified/hosting/first.log",
-        "docs/evidence/v34/verified/hosting/fraction.jsonl"
+        "docs/evidence/v34/verified/hosting/fraction.jsonl",
+        "docs/evidence/v34/final/README.md",
+        "docs/evidence/v34/final/regression/results.json",
+        "docs/evidence/v34/final/hosted.json",
+        "docs/evidence/v34/access/observations/0-product-short-screen-browser-shop.log"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "复验精确提交，保留越界坐标和命中判断。"
+      "next": "跨页的旧进度与当前进度另验 MQD-155。"
     },
     {
       "id": "MQD-153",
@@ -4819,7 +4841,7 @@
       "user_value": "目录导航不再撑宽整页，转屏后仍能看清选项与操作",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "57dd5a4763c80a5b567872ce9f0f3fd3caaa2ac5",
       "acceptance": [
         "在文泉驿正黑下复现宽度超出和方向切换超时，保留精确尺寸与命中断言",
@@ -4827,14 +4849,86 @@
       ],
       "files": [
         "css/product-candidate.css",
-        "tests/ci/product-short-screen-browser.mjs"
+        "tests/ci/product-short-screen-browser.mjs",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml",
+        "docs/evidence/v34/final/profiles.json"
       ],
-      "tested_code": null,
-      "evidence": [],
+      "tested_code": "fa321db633f268429f3724c748eed70d2c4785c0",
+      "evidence": [
+        "docs/evidence/v34/final/README.md",
+        "docs/evidence/v34/final/regression/results.json",
+        "docs/evidence/v34/final/hosted.json",
+        "docs/evidence/v34/final/nav/summary.json",
+        "docs/evidence/v34/access/hosted-failure.log",
+        "docs/evidence/v34/final/windows.json",
+        "docs/evidence/v34/final/local.json"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "跨页的旧进度与当前进度另验 MQD-155。"
+    },
+    {
+      "id": "MQD-154",
+      "stage": "V3.4",
+      "track": "A",
+      "title": "报告升级与回退时保住自愿保存的答题进度",
+      "user_value": "昨天做到一半的测验，今天打开更新后的版本仍能从原题继续",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "VERIFIED",
+      "started_from": "9d3696e8a93eddee452d56487f9818238e387994",
+      "acceptance": [
+        "灵魂动物报告 v1 与 v2 双向切换，同源、内容和计分兼容时能恢复题号与每一项已选答案",
+        "两引擎实答至完结，复核结果和草稿清除，记录 24 小时有效期及真实设备限制"
+      ],
+      "files": [
+        "docs/evidence/v34/final/draft/draft.mjs",
+        "docs/evidence/v34/final/draft/run.sh"
+      ],
+      "tested_code": "fa321db633f268429f3724c748eed70d2c4785c0",
+      "evidence": [
+        "docs/evidence/v34/final/README.md",
+        "docs/evidence/v34/final/regression/results.json",
+        "docs/evidence/v34/final/hosted.json",
+        "docs/evidence/v34/final/draft/README.md"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "允许导航和操作按可用宽度自然换行，实测 375 与 320。"
+      "next": "跨页的旧进度与当前进度另验 MQD-155。"
+    },
+    {
+      "id": "MQD-155",
+      "stage": "V3.4",
+      "track": "A",
+      "title": "防止陈旧介绍页或另一份答卷误删新进度",
+      "user_value": "在另一页答到一半后，回到先前打开的页面也能看到已答数、继续位置并保住新草稿",
+      "priority": "P0",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "9d3696e8a93eddee452d56487f9818238e387994",
+      "acceptance": [
+        "双页均先开介绍，一页保存 6 题回到第 4 题，旧开始不改变答案、有效期或题号；显示已答数与位置，可继续",
+        "验证已打开答卷与更新后的草稿冲突时不误删、不覆盖，明确提醒，仍能完成当前答卷",
+        "无存储、过期、主动重开、独立测试和历史兼容，双引擎实测"
+      ],
+      "files": [
+        "js/main.js",
+        "js/productView.js",
+        "js/productStorage.js"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/evidence/v34/conflict/before/chromium.jsonl",
+        "docs/evidence/v34/conflict/before/webkit.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "双页复现旧开始删除六题。保存、取消与完结时均需核对草稿是否仍为本页的版本。"
     }
   ]
 }

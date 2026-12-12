@@ -2,8 +2,8 @@
   "stage": "V3.4",
   "branch": "codex/mindquiz-development",
   "started_from": "66b44b4effbc7648dfdba96e96d67641d7657328",
-  "verified_source": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
-  "windows_helper": "b5ccd8052bc53d49a1f3da362a820adbd67bd22e",
+  "verified_source": "fa321db633f268429f3724c748eed70d2c4785c0",
+  "windows_helper": "9d3696e8a93eddee452d56487f9818238e387994",
   "task_commits": {
     "MQD-136": [
       "2ca80c4158916f3cd46c96f6e48a4124042ef6cf"
@@ -35,6 +35,35 @@
     ],
     "MQD-145": [
       "b5ccd8052bc53d49a1f3da362a820adbd67bd22e"
+    ],
+    "MQD-146": [
+      "b5dc60d4b6bc0fcc653730646c8118e160617bd9"
+    ],
+    "MQD-147": [
+      "805130e3e2ae0baf2eacf203d2581c5bd60dce89",
+      "911d2790e8338820b859a38ba310c7da6c69a76c"
+    ],
+    "MQD-148": [
+      "0a2c54196ccb82f0324b7c2de95a69e9cec1c3c5"
+    ],
+    "MQD-149": [
+      "0a2c54196ccb82f0324b7c2de95a69e9cec1c3c5"
+    ],
+    "MQD-150": [
+      "11831eade4ee9c75928e7d637a6e4c0b1effb2c9"
+    ],
+    "MQD-151": [
+      "11831eade4ee9c75928e7d637a6e4c0b1effb2c9"
+    ],
+    "MQD-152": [
+      "11831eade4ee9c75928e7d637a6e4c0b1effb2c9"
+    ],
+    "MQD-153": [
+      "fa321db633f268429f3724c748eed70d2c4785c0"
+    ],
+    "MQD-154": [
+      "beeb059dc7858e6e59323870e0602913703f7e42",
+      "fa321db633f268429f3724c748eed70d2c4785c0"
     ]
   },
   "changed_before_archive": [
@@ -111,16 +140,60 @@
   "evidence": "docs/evidence/v34/README.md",
   "hosted_runs": "docs/evidence/v34/integration/hosted.json",
   "tasks_at_review": {
-    "VERIFIED": 135,
+    "VERIFIED": 144,
     "NEEDS_APPROVAL": 5,
     "BLOCKED": 4,
     "DEFERRED": 1,
-    "RUNNING": 2
+    "RUNNING": 1
   },
   "next": [
-    "MQD-146",
-    "MQD-147"
+    "MQD-155"
   ],
   "owner_received": false,
-  "released": false
+  "released": false,
+  "first_verified_source": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
+  "latest_evidence": "docs/evidence/v34/final/README.md",
+  "latest_runs": "docs/evidence/v34/final/hosted.json",
+  "changed_code_since_start": [
+    ".github/workflows/quality.yml",
+    ".github/workflows/windows-delivery.yml",
+    "README.md",
+    "css/product-candidate.css",
+    "js/main.js",
+    "js/productArt.js",
+    "js/productContent.js",
+    "js/productHistory.js",
+    "js/productReportPresentation.js",
+    "js/productShare.js",
+    "js/productStorage.js",
+    "js/productView.js",
+    "js/quizModal.js",
+    "scripts/build-workbench-candidate.mjs",
+    "scripts/candidate-build/project-entry.mjs",
+    "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+    "scripts/content-workbench/admissions.json",
+    "scripts/content-workbench/editor.js",
+    "scripts/content-workbench/examples/night-shop.json",
+    "scripts/content-workbench/index.html",
+    "scripts/content-workbench/project-view.mjs",
+    "scripts/content-workbench/runtime.js",
+    "scripts/internal-candidate/relationship-extension.mjs",
+    "tests/ci/candidate-deployment-rehearsal.mjs",
+    "tests/ci/content-registry.test.mjs",
+    "tests/ci/fixtures/v31-649bbd25-manifest.json",
+    "tests/ci/product-browser.mjs",
+    "tests/ci/product-candidate-touch-browser.mjs",
+    "tests/ci/product-content.test.mjs",
+    "tests/ci/product-role-journey-browser.mjs",
+    "tests/ci/product-short-screen-browser.mjs",
+    "tests/ci/product-storage.test.mjs",
+    "tests/ci/product-summary-conflicts-browser.mjs",
+    "tests/ci/quiz-attempt-lifecycle.test.mjs",
+    "tests/ci/rebuild-candidate.ps1",
+    "tests/ci/workbench-build.test.mjs",
+    "tests/ci/workbench-cases-boundaries.mjs",
+    "tests/ci/workbench-cases-browser.mjs",
+    "tests/ci/workbench-isolation.test.mjs",
+    "tests/ci/workbench-source-browser.mjs"
+  ]
 }

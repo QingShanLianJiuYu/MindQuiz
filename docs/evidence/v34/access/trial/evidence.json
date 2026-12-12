@@ -1,0 +1,5312 @@
+{
+  "issue": "MQD-151",
+  "baseline": "0a2c54196ccb82f0324b7c2de95a69e9cec1c3c5",
+  "directory": "/workspace/work/v34/rotation-fix",
+  "patch": "rotation.patch",
+  "patchSha256": "ba9782f771d7f552bc3385a29a56c036e0c88325da34a5ac5105a8e3d7d2d592",
+  "runtime": "Linux Playwright 1.56.1 mobile emulation, Chromium CDP standard font / WebKit simulated root font",
+  "overlaySha256": {
+    "css/product-candidate.css": "7d8aee1b83a2cb4ce49ba5d9877eb0eee35e8aa18ae253664861d785fcedc1df",
+    "js/quizModal.js": "be9a350994f7cd43431adda4f7caed105b86ec3b57b4c6f77e3ebef8b684a8ef",
+    "tests/ci/product-short-screen-browser.mjs": "2641b1cdf0c665a75cc04bee75d2cc3ebce3bcb2e87a3f0c52ec1681d0b273b8"
+  },
+  "scripts": {
+    "check.mjs": "d2e116b9dce09652b9e914fc87aa966aa596bbd5a5f659ee1b36ddd42ab90a3a",
+    "matrix.mjs": "70e6ab8bde3083f90ba558c3211d26fd40ea6c754b42b7d228114d0d8e1bf6d8",
+    "effects.mjs": "cda37e12beefb62064eb3b9c772e4cb27eb7cad837786e9b43ed68390e96535e",
+    "workbench.mjs": "01b02fe8d28d2d884c8bcba20bf2ed1574076b3c3528fedff290275c4c185e66",
+    "source/tests/ci/targeted.mjs": "aa2279e88b3035a7c13b7bcb4aea4fb809d812a6bec016b89b1102e1adf71a7d",
+    "targeted-before.mjs": "6a197ced4aa6c11addec66746c28f4596aeda52c1a54096a3603134479557086",
+    "build.sh": "c6717beb7461e857e8776c6efa6f680309fcf82bd404314b05b34c1489b5d395",
+    "snap.css": "dbee55039ad5e78b261785e972f13ac0c2e1326d06851f612693b667a9ac7876"
+  },
+  "manifests": {
+    "../0a2c54196": {
+      "a/artifact-manifest.json": "9637cb31f89439402f3082066947b55e350aa53b1738a302d89c82d99c8fd1e4",
+      "shop/internal-manifest.json": "d572841a67fe121aaffcc15ad409d29f21b3f9584b6c9e0f9acabffdd9b2cb10",
+      "c/internal-manifest.json": "468238643d08f67d218d3756e0dfa97023c59c53c0bebe0e429c8f9db720bc8b"
+    },
+    "snap": {
+      "a/artifact-manifest.json": "00098c9df9687357be78810a822ad07cbe411b1d0d433aeb37e1a1fe88bf04e5",
+      "shop/internal-manifest.json": "f9bb54f1f060ef8544a6819a71dcbfb8c76146f5963b9844fe9eb41f91764fb8"
+    },
+    "orient": {
+      "a/artifact-manifest.json": "646a7a591bc345acf6c4251b4ffd4d15c3c8b936dd4887e6ea15ced73c4c78c3",
+      "shop/internal-manifest.json": "48fe31fc9227da76f4c270ae2488bfe4897aa109fdee6ab4ae6f3594a991c144",
+      "c/internal-manifest.json": "ef0c0daa63edd513a204b6b9b80e8f875469dbdaa65ae86174d915cae71d7180"
+    }
+  },
+  "commands": [
+    [
+      "git archive 0a2c541 | tar -xf - -C ../work/v34/rotation-fix/source",
+      0
+    ],
+    [
+      "npm ci --prefix source/scripts/candidate-build --no-audit --no-fund",
+      0
+    ],
+    [
+      "bash build.sh snap",
+      0
+    ],
+    [
+      "bash build.sh orient",
+      0
+    ],
+    [
+      "node source/scripts/build-internal-candidate.mjs --internal-v32 orient/c",
+      0
+    ],
+    [
+      "node source/scripts/build-internal-candidate.mjs --verify-internal-v32 orient/c",
+      0
+    ]
+  ],
+  "runs": {
+    "before-chromium": {
+      "command": "node check.mjs ../0a2c54196 before-chromium different chromium",
+      "exit": 1,
+      "logSha256": "029e859a423678dc9a74efb0dd2dbc98a72082f6039aaf3663a9da82e77f19ff",
+      "records": [
+        {
+          "name": "a-375x667-200-different-chromium",
+          "exit": 1,
+          "failure": "AssertionError [ERR_ASSERTION]: Q1-100ms visibility outside top 373.546875 bottom 497.921875\n    at file:///workspace/work/v34/rotation-fix/check.mjs:95:12",
+          "rotated": [
+            [
+              false,
+              "outside",
+              374,
+              498
+            ],
+            [
+              true,
+              "full",
+              336,
+              494
+            ]
+          ]
+        },
+        {
+          "name": "shop-375x667-200-different-chromium",
+          "exit": 1,
+          "failure": "AssertionError [ERR_ASSERTION]: Q1-100ms visibility outside top 466.875 bottom 591.25\n    at file:///workspace/work/v34/rotation-fix/check.mjs:95:12",
+          "rotated": [
+            [
+              false,
+              "outside",
+              467,
+              591
+            ],
+            [
+              true,
+              "full",
+              395,
+              553
+            ]
+          ]
+        }
+      ]
+    },
+    "after-snap-chromium": {
+      "command": "node check.mjs snap after-snap-chromium different chromium",
+      "exit": 0,
+      "logSha256": "3ec5a943b3175c5b1c8d773daf46f648508cbad8e001b6e8a36bf7f78d211fa6",
+      "records": [
+        {
+          "name": "a-375x667-200-different-chromium",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              126,
+              250
+            ],
+            [
+              true,
+              "full",
+              254,
+              412
+            ]
+          ]
+        },
+        {
+          "name": "shop-375x667-200-different-chromium",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              127,
+              251
+            ],
+            [
+              true,
+              "full",
+              395,
+              553
+            ]
+          ]
+        }
+      ]
+    },
+    "after-orient-chromium": {
+      "command": "node check.mjs orient after-orient-chromium different chromium",
+      "exit": 0,
+      "logSha256": "513ea97f248df2ec92935fc58503ee00d62a17bab06e2230f65e78de4222ac5c",
+      "records": [
+        {
+          "name": "a-375x667-200-different-chromium",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              244,
+              368
+            ],
+            [
+              true,
+              "full",
+              336,
+              494
+            ]
+          ]
+        },
+        {
+          "name": "shop-375x667-200-different-chromium",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              244,
+              368
+            ],
+            [
+              true,
+              "full",
+              395,
+              553
+            ]
+          ]
+        }
+      ]
+    },
+    "m1-chromium": {
+      "command": "node matrix.mjs orient m1-chromium different chromium",
+      "exit": 0,
+      "logSha256": "199adcd9d3f19c729259df2bdece7459d52696979a2aff66da7f163c231c15cf",
+      "records": [
+        {
+          "name": "a-320x568-200-different-chromium",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              104,
+              229
+            ],
+            [
+              true,
+              "full",
+              331,
+              478
+            ]
+          ]
+        },
+        {
+          "name": "shop-320x568-200-different-chromium",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              189,
+              313
+            ],
+            [
+              true,
+              "full",
+              307,
+              453
+            ]
+          ]
+        },
+        {
+          "name": "a-375x667-200-different-chromium",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              244,
+              368
+            ],
+            [
+              true,
+              "full",
+              336,
+              494
+            ]
+          ]
+        },
+        {
+          "name": "shop-375x667-200-different-chromium",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              244,
+              368
+            ],
+            [
+              true,
+              "full",
+              395,
+              553
+            ]
+          ]
+        },
+        {
+          "name": "a-320x568-150-different-chromium",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              214,
+              313
+            ],
+            [
+              true,
+              "full",
+              247,
+              359
+            ]
+          ]
+        },
+        {
+          "name": "shop-320x568-150-different-chromium",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              252,
+              313
+            ],
+            [
+              true,
+              "full",
+              385,
+              464
+            ]
+          ]
+        },
+        {
+          "name": "a-375x667-150-different-chromium",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              307,
+              368
+            ],
+            [
+              true,
+              "full",
+              341,
+              427
+            ]
+          ]
+        },
+        {
+          "name": "shop-375x667-150-different-chromium",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              308,
+              368
+            ],
+            [
+              true,
+              "full",
+              476,
+              562
+            ]
+          ]
+        }
+      ]
+    },
+    "effects-chromium": {
+      "command": "node effects.mjs orient chromium",
+      "exit": 0,
+      "logSha256": "87425de1f99975cdb44e1c9566ed8857d041ef8e9434172c152e002fabda566d",
+      "records": [
+        {
+          "variant": "orient",
+          "scope": "a",
+          "engine": "chromium",
+          "listeners": 1,
+          "scrolls": [
+            {
+              "keyboard": true,
+              "outside": true,
+              "top": 290.546875,
+              "bottom": 414.921875,
+              "h": 375,
+              "args": [
+                {
+                  "block": "nearest",
+                  "inline": "nearest",
+                  "behavior": "instant"
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "time": 614.5,
+              "name": "resize"
+            },
+            {
+              "time": 614.5999999996275,
+              "name": "orientation"
+            },
+            {
+              "time": 702,
+              "name": "resize"
+            },
+            {
+              "time": 702,
+              "name": "orientation"
+            },
+            {
+              "time": 936.6999999992549,
+              "name": "resize"
+            },
+            {
+              "time": 936.7999999998137,
+              "name": "orientation"
+            },
+            {
+              "time": 985.1999999992549,
+              "name": "resize"
+            },
+            {
+              "time": 985.1999999992549,
+              "name": "orientation"
+            },
+            {
+              "time": 1051.5,
+              "name": "resize"
+            },
+            {
+              "time": 1084.7999999998137,
+              "name": "resize"
+            },
+            {
+              "time": 1118.3999999994412,
+              "name": "resize"
+            },
+            {
+              "time": 1118.3999999994412,
+              "name": "orientation"
+            },
+            {
+              "time": 1170.199999999255,
+              "name": "resize"
+            },
+            {
+              "time": 1170.2999999998137,
+              "name": "orientation"
+            }
+          ]
+        },
+        {
+          "variant": "orient",
+          "scope": "shop",
+          "engine": "chromium",
+          "listeners": 1,
+          "scrolls": [
+            {
+              "keyboard": true,
+              "outside": true,
+              "top": 375.875,
+              "bottom": 500.25,
+              "h": 375,
+              "args": [
+                {
+                  "block": "nearest",
+                  "inline": "nearest",
+                  "behavior": "instant"
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "time": 129.5,
+              "name": "resize"
+            },
+            {
+              "time": 129.5,
+              "name": "orientation"
+            },
+            {
+              "time": 195.09999999962747,
+              "name": "resize"
+            },
+            {
+              "time": 195.09999999962747,
+              "name": "orientation"
+            },
+            {
+              "time": 428.3999999994412,
+              "name": "resize"
+            },
+            {
+              "time": 428.3999999994412,
+              "name": "orientation"
+            },
+            {
+              "time": 464.59999999962747,
+              "name": "resize"
+            },
+            {
+              "time": 464.59999999962747,
+              "name": "orientation"
+            },
+            {
+              "time": 511.5,
+              "name": "resize"
+            },
+            {
+              "time": 544.8999999994412,
+              "name": "resize"
+            },
+            {
+              "time": 578.3999999994412,
+              "name": "resize"
+            },
+            {
+              "time": 578.3999999994412,
+              "name": "orientation"
+            },
+            {
+              "time": 611.7000000001863,
+              "name": "resize"
+            },
+            {
+              "time": 611.7000000001863,
+              "name": "orientation"
+            }
+          ]
+        }
+      ]
+    },
+    "workbench-chromium": {
+      "command": "node workbench.mjs orient chromium",
+      "exit": 0,
+      "logSha256": "779cd16f4c40d8e51810933e044255d736c9811aefe944940b972ac21c599069",
+      "records": [
+        {
+          "variant": "orient",
+          "scope": "workbench",
+          "engine": "chromium",
+          "listeners": 1,
+          "scrolls": [
+            {
+              "keyboard": true,
+              "outside": true,
+              "top": 358.9375,
+              "bottom": 483.3125,
+              "h": 375,
+              "args": [
+                {
+                  "block": "nearest",
+                  "inline": "nearest",
+                  "behavior": "instant"
+                }
+              ]
+            },
+            {
+              "keyboard": true,
+              "outside": true,
+              "top": 357.9375,
+              "bottom": 482.3125,
+              "h": 375,
+              "args": [
+                {
+                  "block": "nearest",
+                  "inline": "nearest",
+                  "behavior": "instant"
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "time": 926.3999999994412,
+              "name": "resize"
+            },
+            {
+              "time": 926.5,
+              "name": "orientation"
+            },
+            {
+              "time": 992.2999999998137,
+              "name": "resize"
+            },
+            {
+              "time": 992.2999999998137,
+              "name": "orientation"
+            },
+            {
+              "time": 1191.7999999998137,
+              "name": "resize"
+            },
+            {
+              "time": 1191.7999999998137,
+              "name": "orientation"
+            },
+            {
+              "time": 1225.0999999996275,
+              "name": "resize"
+            },
+            {
+              "time": 1225.0999999996275,
+              "name": "orientation"
+            },
+            {
+              "time": 1292.5,
+              "name": "resize"
+            },
+            {
+              "time": 1325.199999999255,
+              "name": "resize"
+            },
+            {
+              "time": 1358.5999999996275,
+              "name": "resize"
+            },
+            {
+              "time": 1358.5999999996275,
+              "name": "orientation"
+            },
+            {
+              "time": 1391.8999999994412,
+              "name": "resize"
+            },
+            {
+              "time": 1392.0999999996275,
+              "name": "orientation"
+            },
+            {
+              "time": 1425.0999999996275,
+              "name": "resize"
+            },
+            {
+              "time": 1425.0999999996275,
+              "name": "orientation"
+            },
+            {
+              "time": 1475.3999999994412,
+              "name": "resize"
+            },
+            {
+              "time": 1475.5,
+              "name": "orientation"
+            }
+          ]
+        }
+      ]
+    },
+    "ci-before-a-0": {
+      "command": "MQ_INTERNAL_WEBKIT=0 node targeted-before.mjs ../0a2c54196/a",
+      "exit": 1,
+      "logSha256": "f68a7b6bbb83f2567b69d265950429321d15c2efaeceae184557701e46646cf1",
+      "records": [],
+      "failure": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: The focused answer must be visible after rotation\n    at rotate (file:///workspace/work/v34/rotation-fix/targeted-before.mjs:205:14)\n    at async file:///workspace/work/v34/rotation-fix/targeted-before.mjs:221:3 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v22.23.5\n"
+    },
+    "ci-after-a-0": {
+      "command": "MQ_INTERNAL_WEBKIT=0 node source/tests/ci/targeted.mjs orient/a",
+      "exit": 0,
+      "logSha256": "82894558a1e04b52cfe38c94da5021031d11e3fc72dbb3c8d779d52543f05174",
+      "records": [
+        {
+          "engine": "chromium",
+          "shop": false,
+          "portrait": {
+            "width": 375,
+            "height": 667
+          },
+          "landscape": {
+            "width": 667,
+            "height": 375
+          },
+          "font": 32,
+          "visible": true
+        }
+      ]
+    },
+    "full-a-0": {
+      "command": "MQ_INTERNAL_WEBKIT=0 node source/tests/ci/product-short-screen-browser.mjs orient/a",
+      "exit": 0,
+      "logSha256": "7387aee995051a2723123c40d0e5a5ed8f8ab01cd59f0ab56876b7b5f393b524",
+      "records": [
+        {
+          "engine": "chromium",
+          "shop": false,
+          "portrait": {
+            "width": 375,
+            "height": 667
+          },
+          "landscape": {
+            "width": 667,
+            "height": 375
+          },
+          "font": 32,
+          "visible": true
+        },
+        {
+          "engine": "chromium",
+          "shop": false,
+          "rootFontPx": [
+            24,
+            32
+          ],
+          "keyboard": true
+        },
+        {
+          "engine": "chromium",
+          "width": 320,
+          "height": 568,
+          "answers": "DDDDDDDDDD",
+          "drags": 1,
+          "scrolls": 0,
+          "results": [
+            "bear"
+          ]
+        },
+        {
+          "engine": "chromium",
+          "width": 375,
+          "height": 667,
+          "answers": "CDBADBBCAC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "fox"
+          ]
+        },
+        {
+          "engine": "chromium",
+          "width": 360,
+          "height": 740,
+          "answers": "CDBADBBCAC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "fox"
+          ]
+        },
+        {
+          "engine": "chromium",
+          "width": 390,
+          "height": 844,
+          "answers": "CDBADBBCAC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "fox"
+          ]
+        },
+        {
+          "engine": "chromium",
+          "width": 320,
+          "height": 568,
+          "review": "CDBADBBCAC",
+          "preserved": 10
+        },
+        {
+          "engine": "chromium",
+          "width": 375,
+          "height": 667,
+          "review": "CDBADBBCAC",
+          "preserved": 10
+        }
+      ]
+    },
+    "ci-before-shop-0": {
+      "command": "MQ_INTERNAL_WEBKIT=0 node targeted-before.mjs --candidate ../0a2c54196/shop",
+      "exit": 1,
+      "logSha256": "f68a7b6bbb83f2567b69d265950429321d15c2efaeceae184557701e46646cf1",
+      "records": [],
+      "failure": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: The focused answer must be visible after rotation\n    at rotate (file:///workspace/work/v34/rotation-fix/targeted-before.mjs:205:14)\n    at async file:///workspace/work/v34/rotation-fix/targeted-before.mjs:221:3 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v22.23.5\n"
+    },
+    "ci-after-shop-0": {
+      "command": "MQ_INTERNAL_WEBKIT=0 node source/tests/ci/targeted.mjs --candidate orient/shop",
+      "exit": 0,
+      "logSha256": "ce62a7cf0bf65d9e12bbb2c097deb6717b6fe11deec50596b6e0ba205811cf95",
+      "records": [
+        {
+          "engine": "chromium",
+          "shop": true,
+          "portrait": {
+            "width": 375,
+            "height": 667
+          },
+          "landscape": {
+            "width": 667,
+            "height": 375
+          },
+          "font": 32,
+          "visible": true
+        }
+      ]
+    },
+    "full-shop-0": {
+      "command": "MQ_INTERNAL_WEBKIT=0 node source/tests/ci/product-short-screen-browser.mjs --candidate orient/shop",
+      "exit": 0,
+      "logSha256": "b12a22ee130f0d521bee17c1473cc39c20c5e6a8128a1b0afee05dbb10fc6092",
+      "records": [
+        {
+          "engine": "chromium",
+          "shop": true,
+          "portrait": {
+            "width": 375,
+            "height": 667
+          },
+          "landscape": {
+            "width": 667,
+            "height": 375
+          },
+          "font": 32,
+          "visible": true
+        },
+        {
+          "engine": "chromium",
+          "shop": true,
+          "rootFontPx": [
+            24,
+            32
+          ],
+          "keyboard": true
+        },
+        {
+          "engine": "chromium",
+          "width": 320,
+          "height": 568,
+          "answers": "DDDDDDD",
+          "drags": 1,
+          "scrolls": 0,
+          "results": [
+            "r1",
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "engine": "chromium",
+          "width": 375,
+          "height": 667,
+          "answers": "ACBDADC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "r1"
+          ]
+        },
+        {
+          "engine": "chromium",
+          "width": 360,
+          "height": 740,
+          "answers": "ACBDADC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "r1"
+          ]
+        },
+        {
+          "engine": "chromium",
+          "width": 390,
+          "height": 844,
+          "answers": "ACBDADC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "r1"
+          ]
+        },
+        {
+          "engine": "chromium",
+          "width": 320,
+          "height": 568,
+          "review": "ACBDADC",
+          "preserved": 7
+        },
+        {
+          "engine": "chromium",
+          "width": 375,
+          "height": 667,
+          "review": "ACBDADC",
+          "preserved": 7
+        }
+      ]
+    },
+    "before-webkit": {
+      "command": "node check.mjs ../0a2c54196 before-webkit different webkit",
+      "exit": 1,
+      "logSha256": "cbb12bfddcfa5374801a7958e2358dec381ba47fa51a60816b7225a8015322d0",
+      "records": [
+        {
+          "name": "a-375x667-200-different-webkit",
+          "exit": 1,
+          "failure": "AssertionError [ERR_ASSERTION]: Q1-100ms visibility outside top 371 bottom 495\n    at file:///workspace/work/v34/rotation-fix/check.mjs:95:12",
+          "rotated": [
+            [
+              false,
+              "outside",
+              371,
+              495
+            ],
+            [
+              true,
+              "full",
+              251,
+              409
+            ]
+          ]
+        },
+        {
+          "name": "shop-375x667-200-different-webkit",
+          "exit": 1,
+          "failure": "AssertionError [ERR_ASSERTION]: Q1-100ms visibility outside top 524 bottom 648\n    at file:///workspace/work/v34/rotation-fix/check.mjs:95:12\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)",
+          "rotated": [
+            [
+              false,
+              "outside",
+              524,
+              648
+            ],
+            [
+              true,
+              "partial",
+              546,
+              704
+            ]
+          ]
+        }
+      ]
+    },
+    "after-snap-webkit": {
+      "command": "node check.mjs snap after-snap-webkit different webkit",
+      "exit": 0,
+      "logSha256": "b366eef35b01020c0a0938a669b51a2bd9f9f75d9d68657ee4e69e414df2ebc4",
+      "records": [
+        {
+          "name": "a-375x667-200-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              125,
+              249
+            ],
+            [
+              true,
+              "full",
+              254,
+              412
+            ]
+          ]
+        },
+        {
+          "name": "shop-375x667-200-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              127,
+              251
+            ],
+            [
+              true,
+              "full",
+              395,
+              553
+            ]
+          ]
+        }
+      ]
+    },
+    "after-orient-webkit": {
+      "command": "node check.mjs orient after-orient-webkit different webkit",
+      "exit": 0,
+      "logSha256": "0fcc8f3b62a125589a4b120f7e8773f48d85665aa0a9f35d4dae9437735d83d3",
+      "records": [
+        {
+          "name": "a-375x667-200-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              244,
+              368
+            ],
+            [
+              true,
+              "full",
+              244,
+              402
+            ]
+          ]
+        },
+        {
+          "name": "shop-375x667-200-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              244,
+              368
+            ],
+            [
+              true,
+              "full",
+              502,
+              660
+            ]
+          ]
+        }
+      ]
+    },
+    "m1-webkit": {
+      "command": "node matrix.mjs orient m1-webkit different webkit",
+      "exit": 1,
+      "logSha256": "7c8d0204dd98115c802d11aa1f4f896a1eda16cd50fac44f7e51735f466457a7",
+      "records": [
+        {
+          "name": "a-320x568-200-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              189,
+              313
+            ],
+            [
+              true,
+              "full",
+              290,
+              434
+            ]
+          ]
+        },
+        {
+          "name": "shop-320x568-200-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              189,
+              313
+            ],
+            [
+              true,
+              "full",
+              380,
+              524
+            ]
+          ]
+        },
+        {
+          "name": "a-375x667-200-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              244,
+              368
+            ],
+            [
+              true,
+              "full",
+              244,
+              402
+            ]
+          ]
+        },
+        {
+          "name": "shop-375x667-200-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              244,
+              368
+            ],
+            [
+              true,
+              "full",
+              502,
+              660
+            ]
+          ]
+        },
+        {
+          "name": "a-320x568-150-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              215,
+              313
+            ],
+            [
+              true,
+              "full",
+              184,
+              295
+            ]
+          ]
+        },
+        {
+          "name": "shop-320x568-150-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              253,
+              313
+            ],
+            [
+              true,
+              "full",
+              386,
+              464
+            ]
+          ]
+        },
+        {
+          "name": "a-375x667-150-different-webkit",
+          "exit": 1,
+          "failure": "AssertionError [ERR_ASSERTION]: Q1-100ms visibility outside top 580 bottom 640\n    at file:///workspace/work/v34/rotation-fix/matrix.mjs:95:12",
+          "rotated": [
+            [
+              true,
+              "full",
+              308,
+              368
+            ],
+            [
+              true,
+              "full",
+              342,
+              428
+            ]
+          ]
+        },
+        {
+          "name": "shop-375x667-150-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              308,
+              368
+            ],
+            [
+              true,
+              "full",
+              553,
+              639
+            ]
+          ]
+        }
+      ]
+    },
+    "m2-webkit": {
+      "command": "node matrix.mjs orient m2-webkit different webkit",
+      "exit": 0,
+      "logSha256": "e9b3a2d2eb41ada736a3426d7227ddf47260cf43cb2236790f77abcf6f0ed9b4",
+      "records": [
+        {
+          "name": "a-320x568-200-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              189,
+              313
+            ],
+            [
+              true,
+              "full",
+              290,
+              434
+            ]
+          ]
+        },
+        {
+          "name": "shop-320x568-200-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              189,
+              313
+            ],
+            [
+              true,
+              "full",
+              380,
+              524
+            ]
+          ]
+        },
+        {
+          "name": "a-375x667-200-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              244,
+              368
+            ],
+            [
+              true,
+              "full",
+              244,
+              402
+            ]
+          ]
+        },
+        {
+          "name": "shop-375x667-200-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              244,
+              368
+            ],
+            [
+              true,
+              "full",
+              502,
+              660
+            ]
+          ]
+        },
+        {
+          "name": "a-320x568-150-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              215,
+              313
+            ],
+            [
+              true,
+              "full",
+              184,
+              295
+            ]
+          ]
+        },
+        {
+          "name": "shop-320x568-150-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              253,
+              313
+            ],
+            [
+              true,
+              "full",
+              386,
+              464
+            ]
+          ]
+        },
+        {
+          "name": "a-375x667-150-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              308,
+              368
+            ],
+            [
+              true,
+              "full",
+              342,
+              428
+            ]
+          ]
+        },
+        {
+          "name": "shop-375x667-150-different-webkit",
+          "exit": 0,
+          "rotated": [
+            [
+              true,
+              "full",
+              308,
+              368
+            ],
+            [
+              true,
+              "full",
+              553,
+              639
+            ]
+          ]
+        }
+      ]
+    },
+    "effects-webkit": {
+      "command": "node effects.mjs orient webkit",
+      "exit": 0,
+      "logSha256": "06333b05be5f24b31fc0649591ff14a4ab6f4a1797a4c75fc8ae3b9327de6485",
+      "records": [
+        {
+          "variant": "orient",
+          "scope": "a",
+          "engine": "webkit",
+          "listeners": 1,
+          "scrolls": [],
+          "events": [
+            {
+              "time": 430,
+              "name": "resize"
+            },
+            {
+              "time": 431,
+              "name": "orientation"
+            },
+            {
+              "time": 537,
+              "name": "resize"
+            },
+            {
+              "time": 537,
+              "name": "orientation"
+            },
+            {
+              "time": 800,
+              "name": "resize"
+            },
+            {
+              "time": 800,
+              "name": "orientation"
+            },
+            {
+              "time": 833,
+              "name": "resize"
+            },
+            {
+              "time": 833,
+              "name": "orientation"
+            },
+            {
+              "time": 908,
+              "name": "resize"
+            },
+            {
+              "time": 956.0000000000001,
+              "name": "resize"
+            },
+            {
+              "time": 988,
+              "name": "resize"
+            },
+            {
+              "time": 988,
+              "name": "orientation"
+            },
+            {
+              "time": 1030,
+              "name": "resize"
+            },
+            {
+              "time": 1030,
+              "name": "orientation"
+            }
+          ]
+        },
+        {
+          "variant": "orient",
+          "scope": "shop",
+          "engine": "webkit",
+          "listeners": 1,
+          "scrolls": [
+            {
+              "keyboard": true,
+              "outside": true,
+              "top": 495,
+              "bottom": 619,
+              "h": 375,
+              "args": [
+                {
+                  "block": "nearest",
+                  "inline": "nearest",
+                  "behavior": "instant"
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "time": 349.00000000000006,
+              "name": "resize"
+            },
+            {
+              "time": 349.00000000000006,
+              "name": "orientation"
+            },
+            {
+              "time": 405,
+              "name": "resize"
+            },
+            {
+              "time": 405,
+              "name": "orientation"
+            },
+            {
+              "time": 550,
+              "name": "resize"
+            },
+            {
+              "time": 550,
+              "name": "orientation"
+            },
+            {
+              "time": 629,
+              "name": "resize"
+            },
+            {
+              "time": 634,
+              "name": "orientation"
+            },
+            {
+              "time": 788,
+              "name": "resize"
+            },
+            {
+              "time": 836,
+              "name": "resize"
+            },
+            {
+              "time": 868,
+              "name": "resize"
+            },
+            {
+              "time": 868,
+              "name": "orientation"
+            },
+            {
+              "time": 901,
+              "name": "resize"
+            },
+            {
+              "time": 901,
+              "name": "orientation"
+            }
+          ]
+        }
+      ]
+    },
+    "workbench-webkit": {
+      "command": "node workbench.mjs orient webkit",
+      "exit": 0,
+      "logSha256": "bc7f92a022714e79a4d380b5a171401198cb85af1444f7f2e9cc55b3afcb7b8c",
+      "records": [
+        {
+          "variant": "orient",
+          "scope": "workbench",
+          "engine": "webkit",
+          "listeners": 1,
+          "scrolls": [
+            {
+              "keyboard": true,
+              "outside": true,
+              "top": 418.78125,
+              "bottom": 542.78125,
+              "h": 375,
+              "args": [
+                {
+                  "block": "nearest",
+                  "inline": "nearest",
+                  "behavior": "instant"
+                }
+              ]
+            },
+            {
+              "keyboard": true,
+              "outside": true,
+              "top": 418.78125,
+              "bottom": 542.78125,
+              "h": 375,
+              "args": [
+                {
+                  "block": "nearest",
+                  "inline": "nearest",
+                  "behavior": "instant"
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "time": 1208,
+              "name": "resize"
+            },
+            {
+              "time": 1208,
+              "name": "orientation"
+            },
+            {
+              "time": 1277.0000000000002,
+              "name": "resize"
+            },
+            {
+              "time": 1277.0000000000002,
+              "name": "orientation"
+            },
+            {
+              "time": 1459,
+              "name": "resize"
+            },
+            {
+              "time": 1459,
+              "name": "orientation"
+            },
+            {
+              "time": 1503,
+              "name": "resize"
+            },
+            {
+              "time": 1503,
+              "name": "orientation"
+            },
+            {
+              "time": 1538,
+              "name": "resize"
+            },
+            {
+              "time": 1585,
+              "name": "resize"
+            },
+            {
+              "time": 1617,
+              "name": "resize"
+            },
+            {
+              "time": 1617,
+              "name": "orientation"
+            },
+            {
+              "time": 1649,
+              "name": "resize"
+            },
+            {
+              "time": 1649,
+              "name": "orientation"
+            },
+            {
+              "time": 1681,
+              "name": "resize"
+            },
+            {
+              "time": 1682,
+              "name": "orientation"
+            },
+            {
+              "time": 1800,
+              "name": "resize"
+            },
+            {
+              "time": 1801,
+              "name": "orientation"
+            }
+          ]
+        }
+      ]
+    },
+    "ci-before-a-1": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node targeted-before.mjs ../0a2c54196/a",
+      "exit": 1,
+      "logSha256": "f68a7b6bbb83f2567b69d265950429321d15c2efaeceae184557701e46646cf1",
+      "records": [],
+      "failure": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: The focused answer must be visible after rotation\n    at rotate (file:///workspace/work/v34/rotation-fix/targeted-before.mjs:205:14)\n    at async file:///workspace/work/v34/rotation-fix/targeted-before.mjs:221:3 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v22.23.5\n"
+    },
+    "ci-after-a-1": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node source/tests/ci/targeted.mjs orient/a",
+      "exit": 0,
+      "logSha256": "5ae73196e10127f5abc23e496d46f787c317a24e50c1362dcfd90ace97f3feed",
+      "records": [
+        {
+          "engine": "webkit",
+          "shop": false,
+          "portrait": {
+            "width": 375,
+            "height": 667
+          },
+          "landscape": {
+            "width": 667,
+            "height": 375
+          },
+          "font": 32,
+          "visible": true
+        }
+      ]
+    },
+    "full-a-1": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node source/tests/ci/product-short-screen-browser.mjs orient/a",
+      "exit": 0,
+      "logSha256": "1b16cf76fe209d977b439f9d03f15972de479d0bce7610e6ea5d19ad29d47cc8",
+      "records": [
+        {
+          "engine": "webkit",
+          "shop": false,
+          "portrait": {
+            "width": 375,
+            "height": 667
+          },
+          "landscape": {
+            "width": 667,
+            "height": 375
+          },
+          "font": 32,
+          "visible": true
+        },
+        {
+          "engine": "webkit",
+          "shop": false,
+          "rootFontPx": [
+            24,
+            32
+          ],
+          "keyboard": true
+        },
+        {
+          "engine": "webkit",
+          "width": 320,
+          "height": 568,
+          "answers": "DDDDDDDDDD",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "bear"
+          ]
+        },
+        {
+          "engine": "webkit",
+          "width": 375,
+          "height": 667,
+          "answers": "CDBADBBCAC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "fox"
+          ]
+        },
+        {
+          "engine": "webkit",
+          "width": 360,
+          "height": 740,
+          "answers": "CDBADBBCAC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "fox"
+          ]
+        },
+        {
+          "engine": "webkit",
+          "width": 390,
+          "height": 844,
+          "answers": "CDBADBBCAC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "fox"
+          ]
+        },
+        {
+          "engine": "webkit",
+          "width": 320,
+          "height": 568,
+          "review": "CDBADBBCAC",
+          "preserved": 10
+        },
+        {
+          "engine": "webkit",
+          "width": 375,
+          "height": 667,
+          "review": "CDBADBBCAC",
+          "preserved": 10
+        }
+      ]
+    },
+    "ci-before-shop-1": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node targeted-before.mjs --candidate ../0a2c54196/shop",
+      "exit": 1,
+      "logSha256": "f68a7b6bbb83f2567b69d265950429321d15c2efaeceae184557701e46646cf1",
+      "records": [],
+      "failure": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: The focused answer must be visible after rotation\n    at rotate (file:///workspace/work/v34/rotation-fix/targeted-before.mjs:205:14)\n    at async file:///workspace/work/v34/rotation-fix/targeted-before.mjs:221:3 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v22.23.5\n"
+    },
+    "ci-after-shop-1": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node source/tests/ci/targeted.mjs --candidate orient/shop",
+      "exit": 0,
+      "logSha256": "43780bb6bdd0a46a36ca96699a503023aaef0c49e23f1cbdaa830df10392684a",
+      "records": [
+        {
+          "engine": "webkit",
+          "shop": true,
+          "portrait": {
+            "width": 375,
+            "height": 667
+          },
+          "landscape": {
+            "width": 667,
+            "height": 375
+          },
+          "font": 32,
+          "visible": true
+        }
+      ]
+    },
+    "full-shop-1": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node source/tests/ci/product-short-screen-browser.mjs --candidate orient/shop",
+      "exit": 0,
+      "logSha256": "f9516510a9f0117596670f6587d03bb26804e77fbc1209bb28915fed5c47d477",
+      "records": [
+        {
+          "engine": "webkit",
+          "shop": true,
+          "portrait": {
+            "width": 375,
+            "height": 667
+          },
+          "landscape": {
+            "width": 667,
+            "height": 375
+          },
+          "font": 32,
+          "visible": true
+        },
+        {
+          "engine": "webkit",
+          "shop": true,
+          "rootFontPx": [
+            24,
+            32
+          ],
+          "keyboard": true
+        },
+        {
+          "engine": "webkit",
+          "width": 320,
+          "height": 568,
+          "answers": "DDDDDDD",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "r1",
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "engine": "webkit",
+          "width": 375,
+          "height": 667,
+          "answers": "ACBDADC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "r1"
+          ]
+        },
+        {
+          "engine": "webkit",
+          "width": 360,
+          "height": 740,
+          "answers": "ACBDADC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "r1"
+          ]
+        },
+        {
+          "engine": "webkit",
+          "width": 390,
+          "height": 844,
+          "answers": "ACBDADC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "r1"
+          ]
+        },
+        {
+          "engine": "webkit",
+          "width": 320,
+          "height": 568,
+          "review": "ACBDADC",
+          "preserved": 7
+        },
+        {
+          "engine": "webkit",
+          "width": 375,
+          "height": 667,
+          "review": "ACBDADC",
+          "preserved": 7
+        }
+      ]
+    }
+  },
+  "positions": [
+    {
+      "run": "before-chromium",
+      "sample": "a-375x667-200-different-chromium",
+      "status": 1,
+      "v": "141.0.7390.37",
+      "rawSha256": "f21cdf3478b037827dde75b080dc4311756a7cafcf46f25d7c73fb9293b16c0e",
+      "Q1-before": [
+        519,
+        419.38,
+        577.38,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        519,
+        373.55,
+        497.92,
+        "outside",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        519,
+        373.55,
+        497.92,
+        "outside",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        519,
+        373.55,
+        497.92,
+        "outside",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        880,
+        156.92,
+        217.09,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        642,
+        250.55,
+        374.92,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        554,
+        336.38,
+        494.38,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        554,
+        336.38,
+        494.38,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        554,
+        336.38,
+        494.38,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        554,
+        504.38,
+        564.55,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "before-chromium",
+      "sample": "shop-375x667-200-different-chromium",
+      "status": 1,
+      "v": "141.0.7390.37",
+      "rawSha256": "3db4dd92f5f3fdafc2288f72e47ab51b2068e0c6a49d6543a81d92ee1e8f56f0",
+      "Q1-before": [
+        484,
+        512.59,
+        622.59,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        540,
+        466.88,
+        591.25,
+        "outside",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        540,
+        466.88,
+        591.25,
+        "outside",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        540,
+        466.88,
+        591.25,
+        "outside",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        880,
+        271.25,
+        331.42,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        807,
+        251.06,
+        375.44,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        746,
+        394.59,
+        552.59,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        746,
+        394.59,
+        552.59,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        746,
+        394.59,
+        552.59,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        746,
+        562.59,
+        622.77,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "after-snap-chromium",
+      "sample": "a-375x667-200-different-chromium",
+      "status": 0,
+      "v": "141.0.7390.37",
+      "rawSha256": "d2b093e24a4f612e07276f6985e1ef732c4265711dd8d3ca70619cd1737623ff",
+      "Q1-before": [
+        684,
+        254.38,
+        412.38,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        767,
+        125.55,
+        249.92,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        767,
+        125.55,
+        249.92,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        767,
+        125.55,
+        249.92,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        767,
+        269.92,
+        330.09,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        642,
+        250.55,
+        374.92,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        636,
+        254.38,
+        412.38,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        636,
+        254.38,
+        412.38,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        636,
+        254.38,
+        412.38,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        636,
+        422.38,
+        482.55,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "after-snap-chromium",
+      "sample": "shop-375x667-200-different-chromium",
+      "status": 0,
+      "v": "141.0.7390.37",
+      "rawSha256": "c9c3e974743b9b3bc38cf573f31c6567b1268c2e5cdc50a2be592dc1b26bf814",
+      "Q1-before": [
+        554,
+        442.59,
+        552.59,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        880,
+        126.88,
+        251.25,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        880,
+        126.88,
+        251.25,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        880,
+        126.88,
+        251.25,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        880,
+        271.25,
+        331.42,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        932,
+        126.06,
+        250.44,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        746,
+        394.59,
+        552.59,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        746,
+        394.59,
+        552.59,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        746,
+        394.59,
+        552.59,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        746,
+        562.59,
+        622.77,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "after-orient-chromium",
+      "sample": "a-375x667-200-different-chromium",
+      "status": 0,
+      "v": "141.0.7390.37",
+      "rawSha256": "cb5464d2d2582e456da48e8e7ad0edc20aa32ea1bbffe138165fea539e400357",
+      "Q1-before": [
+        519,
+        419.38,
+        577.38,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        649,
+        243.55,
+        367.92,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        649,
+        243.55,
+        367.92,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        649,
+        243.55,
+        367.92,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        880,
+        156.92,
+        217.09,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        649,
+        243.55,
+        367.92,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        554,
+        336.38,
+        494.38,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        554,
+        336.38,
+        494.38,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        554,
+        336.38,
+        494.38,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        554,
+        504.38,
+        564.55,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "after-orient-chromium",
+      "sample": "shop-375x667-200-different-chromium",
+      "status": 0,
+      "v": "141.0.7390.37",
+      "rawSha256": "c38c1d6c3732cfa624c96dcab28a155b3c4c8a32dd521aa09a3764e284791ee3",
+      "Q1-before": [
+        447,
+        549.59,
+        659.59,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        763,
+        243.88,
+        368.25,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        763,
+        243.88,
+        368.25,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        763,
+        243.88,
+        368.25,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        880,
+        271.25,
+        331.42,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        814,
+        244.06,
+        368.44,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        746,
+        394.59,
+        552.59,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        746,
+        394.59,
+        552.59,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        746,
+        394.59,
+        552.59,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        746,
+        562.59,
+        622.77,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m1-chromium",
+      "sample": "a-320x568-150-different-chromium",
+      "status": 0,
+      "v": "141.0.7390.37",
+      "rawSha256": "3b960a20f49d48de01f9cfb2cea79257fc8a98e51bd8a85342a617420f24117d",
+      "Q1-before": [
+        147,
+        481.94,
+        561.12,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        446,
+        213.91,
+        312.69,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        446,
+        213.91,
+        312.69,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        446,
+        213.91,
+        312.69,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        644,
+        134.69,
+        184.8,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        511,
+        110.52,
+        209.3,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        416,
+        246.53,
+        359.31,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        416,
+        246.53,
+        359.31,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        416,
+        246.53,
+        359.31,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        416,
+        369.31,
+        419.42,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m1-chromium",
+      "sample": "a-320x568-200-different-chromium",
+      "status": 0,
+      "v": "141.0.7390.37",
+      "rawSha256": "b89003c1ad9c9a9b82e6ed17149c8489da2753f63fe878528f24e35a2d425ac2",
+      "Q1-before": [
+        839,
+        210.36,
+        356.75,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        839,
+        104.22,
+        228.59,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        839,
+        104.22,
+        228.59,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        839,
+        104.22,
+        228.59,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        839,
+        248.59,
+        308.77,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        755,
+        188.22,
+        312.59,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        718,
+        331.36,
+        477.75,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        718,
+        331.36,
+        477.75,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        718,
+        331.36,
+        477.75,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        718,
+        487.75,
+        547.92,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m1-chromium",
+      "sample": "a-375x667-150-different-chromium",
+      "status": 0,
+      "v": "141.0.7390.37",
+      "rawSha256": "f6fd66a7c70f5498b2d9c50ddcc5a99e33ac7716ff401a20d786fc7a3be5a973",
+      "Q1-before": [
+        0,
+        571.81,
+        657.81,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        276,
+        307.12,
+        367.52,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        276,
+        307.12,
+        367.52,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        276,
+        307.12,
+        367.52,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        486,
+        177.52,
+        227.62,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        287,
+        296.12,
+        356.52,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        231,
+        340.81,
+        426.81,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        231,
+        340.81,
+        426.81,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        231,
+        340.81,
+        426.81,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        231,
+        436.81,
+        486.92,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m1-chromium",
+      "sample": "a-375x667-200-different-chromium",
+      "status": 0,
+      "v": "141.0.7390.37",
+      "rawSha256": "cb5464d2d2582e456da48e8e7ad0edc20aa32ea1bbffe138165fea539e400357",
+      "Q1-before": [
+        519,
+        419.38,
+        577.38,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        649,
+        243.55,
+        367.92,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        649,
+        243.55,
+        367.92,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        649,
+        243.55,
+        367.92,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        880,
+        156.92,
+        217.09,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        649,
+        243.55,
+        367.92,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        554,
+        336.38,
+        494.38,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        554,
+        336.38,
+        494.38,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        554,
+        336.38,
+        494.38,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        554,
+        504.38,
+        564.55,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m1-chromium",
+      "sample": "shop-320x568-150-different-chromium",
+      "status": 0,
+      "v": "141.0.7390.37",
+      "rawSha256": "15dd6d70be5cef89764dc82899381c19c48627f4f4431acd56d5612ffd7d4981",
+      "Q1-before": [
+        344,
+        384.52,
+        463.7,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        446,
+        252.17,
+        312.56,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        446,
+        252.17,
+        312.56,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        446,
+        252.17,
+        312.56,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        553,
+        225.56,
+        275.67,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        595,
+        218.34,
+        317.12,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        377,
+        385.11,
+        464.3,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        377,
+        385.11,
+        464.3,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        377,
+        385.11,
+        464.3,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        377,
+        474.3,
+        524.41,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m1-chromium",
+      "sample": "shop-320x568-200-different-chromium",
+      "status": 0,
+      "v": "141.0.7390.37",
+      "rawSha256": "d79b44462bc034c4f8157227c072f5f402911483cef894533e52bd11457a42ce",
+      "Q1-before": [
+        877,
+        307.14,
+        453.53,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        920,
+        188.89,
+        313.27,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        920,
+        188.89,
+        313.27,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        920,
+        188.89,
+        313.27,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        1037,
+        216.27,
+        276.44,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        971,
+        189.08,
+        313.45,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        922,
+        306.94,
+        453.33,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        922,
+        306.94,
+        453.33,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        922,
+        306.94,
+        453.33,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        922,
+        463.33,
+        523.5,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m1-chromium",
+      "sample": "shop-375x667-150-different-chromium",
+      "status": 0,
+      "v": "141.0.7390.37",
+      "rawSha256": "03ce31650602b1573e569ce9d311570138f5a486c2667bcc041cd5ec4e89b34e",
+      "Q1-before": [
+        243,
+        476.39,
+        562.39,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        352,
+        307.66,
+        368.05,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        352,
+        307.66,
+        368.05,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        352,
+        307.66,
+        368.05,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        459,
+        281.05,
+        331.16,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        352,
+        307.66,
+        368.05,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        243,
+        476.39,
+        562.39,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        243,
+        476.39,
+        562.39,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        243,
+        476.39,
+        562.39,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        243,
+        572.39,
+        622.5,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m1-chromium",
+      "sample": "shop-375x667-200-different-chromium",
+      "status": 0,
+      "v": "141.0.7390.37",
+      "rawSha256": "c38c1d6c3732cfa624c96dcab28a155b3c4c8a32dd521aa09a3764e284791ee3",
+      "Q1-before": [
+        447,
+        549.59,
+        659.59,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        763,
+        243.88,
+        368.25,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        763,
+        243.88,
+        368.25,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        763,
+        243.88,
+        368.25,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        880,
+        271.25,
+        331.42,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        814,
+        244.06,
+        368.44,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        746,
+        394.59,
+        552.59,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        746,
+        394.59,
+        552.59,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        746,
+        394.59,
+        552.59,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        746,
+        562.59,
+        622.77,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "before-webkit",
+      "sample": "a-375x667-200-different-webkit",
+      "status": 1,
+      "v": "26.0",
+      "rawSha256": "dcadaeb6f76ca172f28ab0082c34ab8ec30e6cb54c3a9defaa1d7f35e5e1a5b4",
+      "Q1-before": [
+        517,
+        419,
+        577,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        517,
+        371,
+        495,
+        "outside",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        517,
+        371,
+        495,
+        "outside",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        517,
+        371,
+        495,
+        "outside",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        875,
+        157,
+        217,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        637,
+        251,
+        375,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        637,
+        251,
+        409,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        637,
+        251,
+        409,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        637,
+        251,
+        409,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        637,
+        419,
+        479,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "before-webkit",
+      "sample": "shop-375x667-200-different-webkit",
+      "status": 1,
+      "v": "26.0",
+      "rawSha256": "84c824e5c09a346995e8fb7b0332d0ba404b8a4103dc58eb1128596cc3d41859",
+      "Q1-before": [
+        480,
+        512,
+        622,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        480,
+        524,
+        648,
+        "outside",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        480,
+        524,
+        648,
+        "outside",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        480,
+        524,
+        648,
+        "outside",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        877,
+        271,
+        331,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        804,
+        251,
+        375,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        636,
+        546,
+        704,
+        "partial",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        636,
+        546,
+        704,
+        "partial",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        636,
+        546,
+        704,
+        "partial",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        787,
+        563,
+        623,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "after-snap-webkit",
+      "sample": "a-375x667-200-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "951f33ecf4bfd9c9f3617997e086e48da552ab19af1bd56cf7285cd9081bfe74",
+      "Q1-before": [
+        682,
+        254,
+        412,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        763,
+        125,
+        249,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        763,
+        125,
+        249,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        763,
+        125,
+        249,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        763,
+        269,
+        329,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        763,
+        125,
+        249,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        634,
+        254,
+        412,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        634,
+        254,
+        412,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        634,
+        254,
+        412,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        634,
+        422,
+        482,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "after-snap-webkit",
+      "sample": "shop-375x667-200-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "c6ecef3e209efb035185dd92605e0a50ff08ecd58c8eb194c83ab121a16d3f9e",
+      "Q1-before": [
+        549,
+        443,
+        553,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        877,
+        127,
+        251,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        877,
+        127,
+        251,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        877,
+        127,
+        251,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        877,
+        271,
+        331,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        928,
+        127,
+        251,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        787,
+        395,
+        553,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        787,
+        395,
+        553,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        787,
+        395,
+        553,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        787,
+        563,
+        623,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "after-orient-webkit",
+      "sample": "a-375x667-200-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "3483936d8c4960c5c556fc94b93117ee324ec4d95e5a722230877405550421ba",
+      "Q1-before": [
+        434,
+        502,
+        660,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        644,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        644,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        644,
+        244,
+        368,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        875,
+        157,
+        217,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        644,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        644,
+        244,
+        402,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        644,
+        244,
+        402,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        644,
+        244,
+        402,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        644,
+        412,
+        472,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "after-orient-webkit",
+      "sample": "shop-375x667-200-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "11062984d4c02b7091cfe003f0ad2b813ab8ee5d3117e58016f924f7ad4aff5b",
+      "Q1-before": [
+        442,
+        550,
+        660,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        760,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        760,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        760,
+        244,
+        368,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        877,
+        271,
+        331,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        811,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        680,
+        502,
+        660,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        680,
+        502,
+        660,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        680,
+        502,
+        660,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        787,
+        563,
+        623,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m1-webkit",
+      "sample": "a-320x568-150-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "73bcfae8c5e0de8e649a9c7581219c1d4b52f1eded53bcf62af71508a0d0db5c",
+      "Q1-before": [
+        91,
+        483,
+        561,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        441,
+        215,
+        313,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        441,
+        215,
+        313,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        441,
+        215,
+        313,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        639,
+        135,
+        185,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        507,
+        111,
+        209,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        423,
+        184,
+        295,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        423,
+        184,
+        295,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        423,
+        184,
+        295,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        423,
+        305,
+        355,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m1-webkit",
+      "sample": "a-320x568-200-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "867902b8a0db5eaa87f203175dbf68708d4ec61f62bd096a0f0186c7af49f7aa",
+      "Q1-before": [
+        622,
+        417,
+        561,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        749,
+        189,
+        313,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        749,
+        189,
+        313,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        749,
+        189,
+        313,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        952,
+        130,
+        190,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        749,
+        189,
+        313,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        749,
+        290,
+        434,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        749,
+        290,
+        434,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        749,
+        290,
+        434,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        749,
+        444,
+        504,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m1-webkit",
+      "sample": "a-375x667-150-different-webkit",
+      "status": 1,
+      "v": "26.0",
+      "rawSha256": "4373a2083bf8d9cbe87c76126a64d5ea49549c9bacc26bcd24747785ef3904fb",
+      "Q1-before": [
+        0,
+        569,
+        655,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        0,
+        580,
+        640,
+        "outside",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        272,
+        308,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        272,
+        308,
+        368,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        482,
+        178,
+        228,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        285,
+        295,
+        355,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        227,
+        342,
+        428,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        227,
+        342,
+        428,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        227,
+        342,
+        428,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        227,
+        438,
+        488,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m1-webkit",
+      "sample": "a-375x667-200-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "3483936d8c4960c5c556fc94b93117ee324ec4d95e5a722230877405550421ba",
+      "Q1-before": [
+        434,
+        502,
+        660,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        644,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        644,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        644,
+        244,
+        368,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        875,
+        157,
+        217,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        644,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        644,
+        244,
+        402,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        644,
+        244,
+        402,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        644,
+        244,
+        402,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        644,
+        412,
+        472,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m1-webkit",
+      "sample": "shop-320x568-150-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "0f009a68d206ea463ffcdd0642c58bfb79940ed0a4663bb6944a82cef2638350",
+      "Q1-before": [
+        273,
+        483,
+        561,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        441,
+        253,
+        313,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        441,
+        253,
+        313,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        441,
+        253,
+        313,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        548,
+        226,
+        276,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        593,
+        215,
+        313,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        403,
+        386,
+        464,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        403,
+        386,
+        464,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        403,
+        386,
+        464,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        403,
+        474,
+        524,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m1-webkit",
+      "sample": "shop-320x568-200-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "3b0bf6ceac933056e081730abe74f15a9661e1916db610e3e12e34532e878b24",
+      "Q1-before": [
+        755,
+        417,
+        561,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        916,
+        189,
+        313,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        916,
+        189,
+        313,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        916,
+        189,
+        313,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        1033,
+        216,
+        276,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        967,
+        189,
+        313,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        836,
+        380,
+        524,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        836,
+        380,
+        524,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        836,
+        380,
+        524,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        862,
+        508,
+        568,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m1-webkit",
+      "sample": "shop-375x667-150-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "4f0e166b1f6aa408098bae382c43f7f494d6bcf90a01ea07ab048cdde81e0c52",
+      "Q1-before": [
+        142,
+        574,
+        660,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        348,
+        308,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        348,
+        308,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        348,
+        308,
+        368,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        455,
+        281,
+        331,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        348,
+        308,
+        368,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        163,
+        553,
+        639,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        163,
+        553,
+        639,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        163,
+        553,
+        639,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        195,
+        617,
+        667,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m1-webkit",
+      "sample": "shop-375x667-200-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "11062984d4c02b7091cfe003f0ad2b813ab8ee5d3117e58016f924f7ad4aff5b",
+      "Q1-before": [
+        442,
+        550,
+        660,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        760,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        760,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        760,
+        244,
+        368,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        877,
+        271,
+        331,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        811,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        680,
+        502,
+        660,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        680,
+        502,
+        660,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        680,
+        502,
+        660,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        787,
+        563,
+        623,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m2-webkit",
+      "sample": "a-320x568-150-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "73bcfae8c5e0de8e649a9c7581219c1d4b52f1eded53bcf62af71508a0d0db5c",
+      "Q1-before": [
+        91,
+        483,
+        561,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        441,
+        215,
+        313,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        441,
+        215,
+        313,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        441,
+        215,
+        313,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        639,
+        135,
+        185,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        507,
+        111,
+        209,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        423,
+        184,
+        295,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        423,
+        184,
+        295,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        423,
+        184,
+        295,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        423,
+        305,
+        355,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m2-webkit",
+      "sample": "a-320x568-200-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "867902b8a0db5eaa87f203175dbf68708d4ec61f62bd096a0f0186c7af49f7aa",
+      "Q1-before": [
+        622,
+        417,
+        561,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        749,
+        189,
+        313,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        749,
+        189,
+        313,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        749,
+        189,
+        313,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        952,
+        130,
+        190,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        749,
+        189,
+        313,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        749,
+        290,
+        434,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        749,
+        290,
+        434,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        749,
+        290,
+        434,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        749,
+        444,
+        504,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m2-webkit",
+      "sample": "a-375x667-150-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "66075fcc28a0fa1fb7909e42be0d1d2e8492008d02254fa0fa88a00aa6fa6fff",
+      "Q1-before": [
+        0,
+        569,
+        655,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        272,
+        308,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        272,
+        308,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        272,
+        308,
+        368,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        482,
+        178,
+        228,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        285,
+        295,
+        355,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        227,
+        342,
+        428,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        227,
+        342,
+        428,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        227,
+        342,
+        428,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        227,
+        438,
+        488,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m2-webkit",
+      "sample": "a-375x667-200-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "3483936d8c4960c5c556fc94b93117ee324ec4d95e5a722230877405550421ba",
+      "Q1-before": [
+        434,
+        502,
+        660,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        644,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        644,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        644,
+        244,
+        368,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        875,
+        157,
+        217,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        644,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        644,
+        244,
+        402,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        644,
+        244,
+        402,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        644,
+        244,
+        402,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        644,
+        412,
+        472,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m2-webkit",
+      "sample": "shop-320x568-150-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "0f009a68d206ea463ffcdd0642c58bfb79940ed0a4663bb6944a82cef2638350",
+      "Q1-before": [
+        273,
+        483,
+        561,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        441,
+        253,
+        313,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        441,
+        253,
+        313,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        441,
+        253,
+        313,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        548,
+        226,
+        276,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        593,
+        215,
+        313,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        403,
+        386,
+        464,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        403,
+        386,
+        464,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        403,
+        386,
+        464,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        403,
+        474,
+        524,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m2-webkit",
+      "sample": "shop-320x568-200-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "3b0bf6ceac933056e081730abe74f15a9661e1916db610e3e12e34532e878b24",
+      "Q1-before": [
+        755,
+        417,
+        561,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        916,
+        189,
+        313,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        916,
+        189,
+        313,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        916,
+        189,
+        313,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        1033,
+        216,
+        276,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        967,
+        189,
+        313,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        836,
+        380,
+        524,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        836,
+        380,
+        524,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        836,
+        380,
+        524,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        862,
+        508,
+        568,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m2-webkit",
+      "sample": "shop-375x667-150-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "4f0e166b1f6aa408098bae382c43f7f494d6bcf90a01ea07ab048cdde81e0c52",
+      "Q1-before": [
+        142,
+        574,
+        660,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        348,
+        308,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        348,
+        308,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        348,
+        308,
+        368,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        455,
+        281,
+        331,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        348,
+        308,
+        368,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        163,
+        553,
+        639,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        163,
+        553,
+        639,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        163,
+        553,
+        639,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        195,
+        617,
+        667,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    },
+    {
+      "run": "m2-webkit",
+      "sample": "shop-375x667-200-different-webkit",
+      "status": 0,
+      "v": "26.0",
+      "rawSha256": "11062984d4c02b7091cfe003f0ad2b813ab8ee5d3117e58016f924f7ad4aff5b",
+      "Q1-before": [
+        442,
+        550,
+        660,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-100ms": [
+        760,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-rotated": [
+        760,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "1"
+      ],
+      "Q1-space": [
+        760,
+        244,
+        368,
+        "full",
+        true,
+        "3",
+        "1"
+      ],
+      "Q1-tab": [
+        877,
+        271,
+        331,
+        "full",
+        false,
+        "3",
+        "1"
+      ],
+      "Q2-before": [
+        811,
+        244,
+        368,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-100ms": [
+        680,
+        502,
+        660,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-rotated": [
+        680,
+        502,
+        660,
+        "full",
+        true,
+        "2",
+        "2"
+      ],
+      "Q2-space": [
+        680,
+        502,
+        660,
+        "full",
+        true,
+        "3",
+        "2"
+      ],
+      "Q2-tab": [
+        787,
+        563,
+        623,
+        "full",
+        false,
+        "3",
+        "2"
+      ]
+    }
+  ],
+  "positionColumns": [
+    "scrollY",
+    "top",
+    "bottom",
+    "textState",
+    "sameFocusedNode",
+    "selectedIndex",
+    "answered"
+  ],
+  "scopeNotes": [
+    "The unmodified baseline is read only. The CSS-only scroll snap experiment was built from that archive plus snap.css. The orient build uses rotation.patch and no snap CSS.",
+    "The initial full WebKit matrix failed the 100 ms sample for A at 375 by 667, 150% type. Its settled sample passed. The unchanged WebKit matrix was rerun in isolation. Timing under load is not guaranteed.",
+    "The two targeted tests retain the new rotation function but skip unrelated loops. Full runs include rotation, next and back, large text and regular touch journeys. Tests are emulation only."
+  ]
+}

@@ -1,0 +1,13 @@
+--- a/scripts/content-workbench/runtime.js
++++ b/scripts/content-workbench/runtime.js
+@@ -37,7 +37,9 @@
+     if (!content.getClientRects().length) return;
+     container.scrollTop = 0;
+     bar.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+-    content.querySelector('[data-quiz-heading]').focus({ preventScroll: true });
++    const heading = content.querySelector('[data-quiz-heading]');
++    heading.focus({ preventScroll: true });
++    heading.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+   }
+
+   function intro() {

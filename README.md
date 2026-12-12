@@ -2,9 +2,9 @@
 
 在故事里做几个选择，看看哪些细节把你带到了这个结局。也可以从一段具体对话、一次休息或一场协作开始。
 
-**[在 Windows 电脑体验](docs/RC15.md)**　[查看工作台](#用工作台改一题)　[开发环境和恢复](docs/HANDOFF.md)　[核对版本与已知问题](docs/evidence/v34/verified/README.md)
+**[在 Windows 电脑体验](docs/RC15.md)**　[查看工作台](#用工作台改一题)　[开发环境和恢复](docs/HANDOFF.md)　[核对版本与已知问题](docs/evidence/v34/final/README.md)
 
-<img src="docs/evidence/v34/verified/tour/home.png" width="225" alt="五项体验首页"> <img src="docs/evidence/v34/verified/tour/choice.png" width="225" alt="小店故事第七题"> <img src="docs/evidence/v34/verified/tour/umbrella.png" width="225" alt="补星修伞铺结局"> <img src="docs/evidence/v34/verified/tour/card.png" width="225" alt="主动勾选后的狐狸角色卡">
+<img src="docs/evidence/v34/final/tour/home.png" width="225" alt="五项体验首页"> <img src="docs/evidence/v34/final/tour/choice.png" width="225" alt="小店故事第七题"> <img src="docs/evidence/v34/final/tour/umbrella.png" width="225" alt="补星修伞铺结局"> <img src="docs/evidence/v34/final/tour/card.png" width="225" alt="主动勾选后的狐狸角色卡">
 
 ## 先选一个入口
 
@@ -24,4 +24,4 @@
 
 想看小店的结构，可以在工作台导入[小店原稿](scripts/content-workbench/examples/night-shop.json)，再打开「题目与权重」。退出前分别导出并核对需要保留的版本。[新稿和独立候选的操作步骤](docs/HANDOFF.md)
 
-<img src="docs/evidence/v34/verified/tour/editor.png" width="930" alt="工作台导入小店后，第一题的题干和选项编辑区">
+<img src="docs/evidence/v34/final/tour/editor.png" width="930" alt="工作台导入小店后，第一题的题干和选项编辑区">

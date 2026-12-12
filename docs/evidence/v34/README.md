@@ -1,5 +1,7 @@
 # V3.4 · 从第一题到分享
 
+本页保留历史检查点。[当前验收与待处理项](final/README.md)。
+
 [本机体验步骤](../../RC15.md) · [改动、任务与提交](../../V3.4.review.json) · [清单](profiles.json) · [执行命令与退出码](integration/results.json) · [GitHub Actions](integration/hosted.json)
 
 <img src="screen/390-1-home.png" alt="首页的故事入口" width="215"> <img src="screen/390-5-fox.png" alt="狐狸报告中的五次辅分" width="215"> <img src="screen/390-8-role.png" alt="主动选择角色后的预览" width="215"> <img src="screen/D-report.png" alt="独立故事正式投影的内部结果" width="215">

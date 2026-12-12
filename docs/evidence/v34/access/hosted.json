@@ -1,0 +1,107 @@
+[
+  {
+    "conclusion": "failure",
+    "createdAt": "2026-12-12T17:21:44Z",
+    "event": "workflow_dispatch",
+    "headSha": "11831eade4ee9c75928e7d637a6e4c0b1effb2c9",
+    "jobs": [
+      {
+        "completedAt": "2026-12-12T17:22:00Z",
+        "conclusion": "success",
+        "databaseId": 150724770129,
+        "name": "Quiz data and scoring",
+        "startedAt": "2026-12-12T17:21:47Z",
+        "status": "completed",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/49003260629/job/150724770129"
+      },
+      {
+        "completedAt": "2026-12-12T17:25:20Z",
+        "conclusion": "failure",
+        "databaseId": 150724770148,
+        "name": "Standalone candidate build and browser",
+        "startedAt": "2026-12-12T17:21:47Z",
+        "status": "completed",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/49003260629/job/150724770148"
+      },
+      {
+        "completedAt": "2026-12-12T17:22:01Z",
+        "conclusion": "success",
+        "databaseId": 150724770173,
+        "name": "Isolated SQLite API smoke",
+        "startedAt": "2026-12-12T17:21:47Z",
+        "status": "completed",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/49003260629/job/150724770173"
+      },
+      {
+        "completedAt": "2026-12-12T17:24:11Z",
+        "conclusion": "success",
+        "databaseId": 150724770212,
+        "name": "Opted-in research browser",
+        "startedAt": "2026-12-12T17:21:48Z",
+        "status": "completed",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/49003260629/job/150724770212"
+      },
+      {
+        "completedAt": "2026-12-12T17:26:14Z",
+        "conclusion": "success",
+        "databaseId": 150724770299,
+        "name": "Guarded candidate and isolated accounts browser",
+        "startedAt": "2026-12-12T17:21:48Z",
+        "status": "completed",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/49003260629/job/150724770299"
+      },
+      {
+        "completedAt": "2026-12-12T17:31:21Z",
+        "conclusion": "success",
+        "databaseId": 150724770340,
+        "name": "Legacy staged desktop and mobile browser",
+        "startedAt": "2026-12-12T17:21:48Z",
+        "status": "completed",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/49003260629/job/150724770340"
+      }
+    ],
+    "status": "completed",
+    "updatedAt": "2026-12-12T17:31:21Z",
+    "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/49003260629"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-12-12T17:21:46Z",
+    "event": "workflow_dispatch",
+    "headSha": "11831eade4ee9c75928e7d637a6e4c0b1effb2c9",
+    "jobs": [
+      {
+        "completedAt": "2026-12-12T17:23:44Z",
+        "conclusion": "success",
+        "databaseId": 150724779981,
+        "name": "Windows loopback package and launcher",
+        "startedAt": "2026-12-12T17:21:49Z",
+        "status": "completed",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/49003263578/job/150724779981"
+      }
+    ],
+    "status": "completed",
+    "updatedAt": "2026-12-12T17:23:45Z",
+    "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/49003263578"
+  },
+  {
+    "conclusion": "success",
+    "createdAt": "2026-12-12T17:23:15Z",
+    "event": "push",
+    "headSha": "57dd5a4763c80a5b567872ce9f0f3fd3caaa2ac5",
+    "jobs": [
+      {
+        "completedAt": "2026-12-12T17:25:17Z",
+        "conclusion": "success",
+        "databaseId": 150725277566,
+        "name": "Windows loopback package and launcher",
+        "startedAt": "2026-12-12T17:23:18Z",
+        "status": "completed",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/49003421632/job/150725277566"
+      }
+    ],
+    "status": "completed",
+    "updatedAt": "2026-12-12T17:25:18Z",
+    "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/49003421632"
+  }
+]

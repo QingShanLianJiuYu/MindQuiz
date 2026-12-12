@@ -1,5 +1,7 @@
 # 移动答题与大字体验
 
+本页保留历史检查点。[当前验收与待处理项](../final/README.md)。
+
 [Windows 体验](../../../RC15.md) · [受测清单](profiles.json) · [构建、实答与退出码](regression/results.json) · [脚本核对](windows.json) · [实屏记录](tour/tour.jsonl)
 
 | 核验对象 | 固定提交 | 证据 |

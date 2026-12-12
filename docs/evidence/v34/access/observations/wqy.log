@@ -1,0 +1,14 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"viewport":{"width":667,"height":375},"metrics":[667,375,667,638.0740356445312,358.7372741699219,667,375,1],"over":[]}
+{"viewport":{"width":375,"height":667},"metrics":[392,698,392,375.0000305175781,667.0000610351562,375,667,1],"over":[["DIV","mq-site-nav",392.171875],["A","",392.171875],["DIV","modal-active",392],["DIV","",392],["DIV","",392],["DIV","mq-stage-bar",392],["DIV","mq-shell mq-sitebar",379],["BUTTON","mq-link",379],["DIV","mq-shell mq-stage mq-question-grid",379],["ASIDE","mq-aside mq-progress",379]]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 6000ms exceeded.
+    at rotate (/workspace/work/v34/ci/inspect.mjs:221:18)
+    at async file:///workspace/work/v34/ci/inspect.mjs:246:3 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5

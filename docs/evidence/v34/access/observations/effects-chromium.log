@@ -1,0 +1,17 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 清单与登记源码重建结果不符。
+    at verifyWorkbenchCandidate (file:///workspace/work/v34/rotation-fix/source/scripts/build-workbench-candidate.mjs:171:10)
+    at async startWorkbenchCandidate (file:///workspace/work/v34/rotation-fix/source/scripts/build-workbench-candidate.mjs:196:31)
+    at async file:///workspace/work/v34/rotation-fix/effects.mjs:9:79 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.5
