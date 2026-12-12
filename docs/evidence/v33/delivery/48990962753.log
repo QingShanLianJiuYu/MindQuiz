@@ -1,0 +1,11 @@
+2026-12-12T15:22:51.0178937Z {"check":"real Windows extraction and bundled integrity check","result":"pass","details":{"os":"Microsoft Windows NT 10.0.20348.0","node":"v22.23.5","manifestSha256":"81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a","staticFiles":92,"exactSource":"80990fcc26f16eaa376330f95f77c891d008cb6b","zipSha256":"8ca9a3331bbaba29a0a5cb40da5fe78f33012469829cac9dd81564873146ba60","tests":12,"zipBytes":2179390,"chineseAndSpaces":true}}
+2026-12-12T15:22:51.8229045Z {"check":"launcher prerequisites","result":"pass","details":{"missingNodeExit":1,"oldNode":"v20.19.0","missingPackageExit":1,"olderNodeExit":1}}
+2026-12-12T15:22:52.2884929Z {"check":"integrity rejection and recovery","result":"pass","details":{"restoredBytes":true,"damagedAssetExit":1,"damagedManifestExit":1}}
+2026-12-12T15:22:53.9433962Z {"check":"two real cmd launchers select distinct free loopback ports","result":"pass","details":{"bind":"127.0.0.1","listenerCount":2,"portsDiffer":true,"differentWorkingDirectory":true}}
+2026-12-12T15:23:03.9729291Z {"check":"foreground Ctrl+C and occupied-port recovery","result":"pass","details":{"listenersStopped":3,"remainingListeners":0}}
+2026-12-12T15:23:13.9494911Z MindQuiz 体验包 Use a real, existing output parent.
+2026-12-12T15:23:13.9496115Z + 'C:\\Users\\runneradmin\\AppData\\Local\\Temp\\mindquiz-7fpIdf'
+2026-12-12T15:23:13.9496971Z - 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\mindquiz-7fpIdf'
+2026-12-12T15:23:14.2228856Z   65 |  … f ($null -eq $line) { throw 'Rebuild ended without a loopback URL.' }
+2026-12-12T15:23:14.2230570Z      | Rebuild ended without a loopback URL.
+2026-12-12T15:23:14.2752800Z ##[error]Process completed with exit code 1.

@@ -1,0 +1,22 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '<button data-action="next-question">文字</button>\n'
+- '<button data-action="next-question">文字</button>'
+
+    at check (file:///workspace/work/runtime/test.mjs:79:12)
+    at async file:///workspace/work/runtime/test.mjs:157:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '<button data-action="next-question">文字</button>\n',
+  expected: '<button data-action="next-question">文字</button>',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

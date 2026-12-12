@@ -1,0 +1,208 @@
+{
+  "task": "MQD-122",
+  "tested": "450000b67958cd290602946c30bdb7d9143cea64",
+  "node": "22.23.5",
+  "playwright": "1.56.1",
+  "os": "Debian 13 Linux",
+  "source": "git archive 450000b67958cd290602946c30bdb7d9143cea64 | tar xf - -C /workspace/work/runtime/exact",
+  "manifest_sha256": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a",
+  "development": [
+    {
+      "cmd": "bash ../work/runtime/isolated.sh",
+      "exit": 0
+    },
+    {
+      "cmd": "MQ_INTERNAL_WEBKIT=1 bash ../work/runtime/isolated.sh",
+      "exit": 1,
+      "error": "initial-webkit.log"
+    },
+    {
+      "cmd": "MQ_INTERNAL_WEBKIT=1 bash ../work/runtime/isolated.sh",
+      "exit": 0,
+      "change": "assert exact textContent of the choice text node"
+    }
+  ],
+  "initial_exact": {
+    "wrapper_exit": 1,
+    "wrapper_output": "chromium=0 webkit=0",
+    "minimal_command": "set -euo pipefail; exit 0",
+    "minimal_exit": 1,
+    "action": "repeat commands individually on the same archive and a new output directory"
+  },
+  "standalone": [
+    {
+      "cmd": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "exit": 0,
+      "log_sha256": "532b05dadf2004eb5bb33c45d5d4aa4fb16a2791b24e1b9b70d87ed0eae9c09e"
+    },
+    {
+      "cmd": "node scripts/build-internal-candidate.mjs --internal-v32 /workspace/work/runtime/recheck-v32",
+      "exit": 0,
+      "log_sha256": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a"
+    },
+    {
+      "cmd": "node scripts/build-internal-candidate.mjs --verify-internal-v32 /workspace/work/runtime/recheck-v32",
+      "exit": 0,
+      "log_sha256": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a"
+    },
+    {
+      "cmd": "node --test tests/ci/workbench-runtime.test.mjs",
+      "exit": 0,
+      "log_sha256": "cd36dbafc0a7c9b7679eaeeeb81d5cfe442e539b23fda8c78208672d741b70d6",
+      "tap": [
+        "TAP version 13",
+        "# Subtest: D preserves the product engine, attempt lifecycle and report builder verbatim",
+        "ok 1 - D preserves the product engine, attempt lifecycle and report builder verbatim",
+        "  ---",
+        "  duration_ms: 121.12976",
+        "  type: 'test'",
+        "  ...",
+        "# Subtest: D rejects projection drift and an unregistered illustration",
+        "ok 2 - D rejects projection drift and an unregistered illustration",
+        "  ---",
+        "  duration_ms: 44.281842",
+        "  type: 'test'",
+        "  ...",
+        "1..2",
+        "# tests 2",
+        "# suites 0",
+        "# pass 2",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 290.39455"
+      ]
+    },
+    {
+      "cmd": "node tests/ci/workbench-runtime-browser.mjs /workspace/work/runtime/recheck-v32",
+      "exit": 0,
+      "log_sha256": "dc93cb46bc04598e0bf1be510e5612e0f8cda0f406524a847ef19b50891a92bb",
+      "observations": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "touch": false,
+          "winners": [
+            "framing"
+          ],
+          "near": [
+            "alternatives",
+            "verification",
+            "coordination"
+          ],
+          "tied": [
+            "framing",
+            "alternatives",
+            "verification",
+            "coordination",
+            "handoff"
+          ],
+          "missingAndInvalidBlocked": true,
+          "isolatedSnapshot": true,
+          "exitAndRemount": true,
+          "storageWrites": 0,
+          "result": "pass"
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "viewport": {
+            "width": 320,
+            "height": 600
+          },
+          "touch": true,
+          "winners": [
+            "framing"
+          ],
+          "near": [
+            "alternatives",
+            "verification",
+            "coordination"
+          ],
+          "tied": [
+            "framing",
+            "alternatives",
+            "verification",
+            "coordination",
+            "handoff"
+          ],
+          "missingAndInvalidBlocked": true,
+          "isolatedSnapshot": true,
+          "exitAndRemount": true,
+          "storageWrites": 0,
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "cmd": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-runtime-browser.mjs /workspace/work/runtime/recheck-v32",
+      "exit": 0,
+      "log_sha256": "370255420d49a5fd327bddb3e340f30aabd97dd048f4ffcd57311c3e2fff28a2",
+      "observations": [
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "touch": false,
+          "winners": [
+            "framing"
+          ],
+          "near": [
+            "alternatives",
+            "verification",
+            "coordination"
+          ],
+          "tied": [
+            "framing",
+            "alternatives",
+            "verification",
+            "coordination",
+            "handoff"
+          ],
+          "missingAndInvalidBlocked": true,
+          "isolatedSnapshot": true,
+          "exitAndRemount": true,
+          "storageWrites": 0,
+          "result": "pass"
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "viewport": {
+            "width": 320,
+            "height": 600
+          },
+          "touch": true,
+          "winners": [
+            "framing"
+          ],
+          "near": [
+            "alternatives",
+            "verification",
+            "coordination"
+          ],
+          "tied": [
+            "framing",
+            "alternatives",
+            "verification",
+            "coordination",
+            "handoff"
+          ],
+          "missingAndInvalidBlocked": true,
+          "isolatedSnapshot": true,
+          "exitAndRemount": true,
+          "storageWrites": 0,
+          "result": "pass"
+        }
+      ]
+    }
+  ]
+}
