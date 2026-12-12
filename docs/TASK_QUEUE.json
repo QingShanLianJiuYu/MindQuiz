@@ -5434,7 +5434,7 @@
       "depends_on": [
         "MQD-162"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "a9bfbe239abc235f4ce8cd31285d37f2303efcd1",
       "acceptance": [
         "只读匹配五项摘要的题名、结果与三个版本，未知和旧记录保持原样。通用建议来自现有内容，不再计算成绩，不添加答案、证据或存储字段",
@@ -5467,12 +5467,13 @@
         "docs/evidence/v36/screen/after/webkit.jsonl",
         "docs/evidence/v36/boundaries/before/webkit-c.jsonl",
         "docs/evidence/v36/boundaries/after/chromium-a.jsonl",
-        "docs/evidence/v36/boundaries/after/webkit-c.jsonl"
+        "docs/evidence/v36/boundaries/after/webkit-c.jsonl",
+        "docs/evidence/v36/hosted.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "等待 Linux 运行 49015960509，逐项比对来源与结论。"
+      "next": "按 MQD-170、171 核验清除范围和进度说明，获准后再以 RC10 收集真实反馈。"
     },
     {
       "id": "MQD-168",
@@ -5484,7 +5485,7 @@
       "depends_on": [
         "MQD-162"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "345285a8e78484370b6c9952238d7b8c0ea92c28",
       "acceptance": [
         "在旧版合成同一个测试的两条有效记录，检查错读和覆盖路径",
@@ -5511,12 +5512,13 @@
         "docs/evidence/v36/boundaries/after/conflicting-webkit.jsonl",
         "docs/evidence/v36/boundaries/before-replace/chromium.jsonl",
         "docs/evidence/v36/boundaries/after-replace/chromium.jsonl",
-        "docs/evidence/v36/boundaries/after-replace/webkit.jsonl"
+        "docs/evidence/v36/boundaries/after-replace/webkit.jsonl",
+        "docs/evidence/v36/hosted.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "等待 Linux 运行 49015960509，逐项比对来源与结论。"
+      "next": "按 MQD-170、171 核验清除范围和进度说明，获准后再以 RC10 收集真实反馈。"
     },
     {
       "id": "MQD-169",
@@ -5528,7 +5530,7 @@
       "depends_on": [
         "MQD-162"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "92a264027d7f6b962c48178d6a2589fc8c09dc46",
       "acceptance": [
         "清除操作核对本页列表与锁内重读结果，读取失败、替换、追加、混入陌生行时停下并反馈，列表匹配时正常清除",
@@ -5554,12 +5556,13 @@
         "docs/evidence/v36/clear/after/chromium.jsonl",
         "docs/evidence/v36/clear/after/webkit.jsonl",
         "docs/evidence/v36/storage-old.jsonl",
-        "docs/evidence/v36/storage-new.jsonl"
+        "docs/evidence/v36/storage-new.jsonl",
+        "docs/evidence/v36/hosted.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "等待 Linux 运行 49015960509，逐项比对来源与结论。"
+      "next": "按 MQD-170、171 核验清除范围和进度说明，获准后再以 RC10 收集真实反馈。"
     },
     {
       "id": "MQD-170",

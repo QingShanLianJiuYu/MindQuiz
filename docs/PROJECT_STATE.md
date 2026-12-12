@@ -4,7 +4,7 @@
 
 [体验](RC15.md) · [变动和复验](evidence/v36/README.md) · [队列](TASK_QUEUE.json) · [恢复](HANDOFF.md)
 
-从 `a9bfbe239abc235f4ce8cd31285d37f2303efcd1` 立项。功能受测源 `4fb8c05b466bfe81656b43ae177090b3899dcebf`，七入口脚本 `e3c91b157217f4b346bf4616dff4a543eeb7c290`。独立练习 `be2e3ad`。证据归档另计。五项摘要可按需展开同版建议。重复记录、旧列表与部分可读数据增加了保护。两次 Windows 通过。Linux 49015960509 运行中。
+从 `a9bfbe239abc235f4ce8cd31285d37f2303efcd1` 立项。功能受测源 `4fb8c05b466bfe81656b43ae177090b3899dcebf`，七入口脚本 `e3c91b157217f4b346bf4616dff4a543eeb7c290`。独立练习 `be2e3ad`。证据归档另计。五项摘要可按需展开同版建议。重复记录、旧列表与部分可读数据增加了保护。[托管复核](evidence/v36/hosted.json)中，Linux 六项和两次 Windows 均通过。
 
 下一步 MQD-170、171。用五份虚构摘要和一项续答进度，核实回访首焦点、单条和批量确认、保存进度与删除回执。当前版清除会一次移除全部摘要，续答进度仍在。未获准发布、外传制品或收集新数据，真实验收另见 [RC10](RC10-EXTERNAL-ACCEPTANCE.md)。
 

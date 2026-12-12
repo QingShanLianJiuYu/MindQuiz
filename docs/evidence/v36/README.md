@@ -10,7 +10,7 @@
 
 2026-12-13 上海时间。从 `a9bfbe239abc235f4ce8cd31285d37f2303efcd1` 继续，对照 `f66d917`。`92a2640` 加入回访和重复行保护。实际完整受测源 `4fb8c05b466bfe81656b43ae177090b3899dcebf`，Windows 脚本 `e3c91b157217f4b346bf4616dff4a543eeb7c290`。独立同屏练习仍为 `be2e3ad`。文档归档另计。
 
-- [五种制品清单](profiles.json) · [69 个本机进程](regression/results.json) · [七入口本机复建](local.json) · [Windows 验证](windows.json) · [命令原文校验](owner-guide.json)
+- [五种制品清单](profiles.json) · [69 个本机进程](regression/results.json) · [七入口本机复建](local.json) · [Windows 验证](windows.json) · [命令原文校验](owner-guide.json) · [Linux 和 Windows 托管运行](hosted.json)
 - A/B/C 的五个文件改变，两个单项只改共享样式。内容、计分和存储格式没变。核心 248 项通过，工作台实际导出后重建与单项逐文件一致。脚本从固定 GitHub 提交读回，[文件摘要](remotesha.log)与本地相同，改动脚本会在安装前退出。
 - 将[本机 ZIP](source.digest)独立解压，从 `start.mjs` 启动。实答狐狸，临时撤回两次下载，另两次落盘 PNG 与预览逐像素一致。主动保存、关页、同源重开、展开、刷新、另一页清除均在这份解压目录完成。[Chromium](tour/chromium.jsonl) · [WebKit](tour/webkit.jsonl)。只留校验信息和合成截图，未分发 ZIP。
 - 以下测试限于 Linux 浏览器、模拟触屏、合成记录与托管 Windows。负责人收件、手机、真实 Safari、读屏及获准参与者的自发复访仍未验收。重启服务后如果地址或端口变了，先前的存储不会出现在新地址下。
