@@ -279,6 +279,21 @@ jobs:
       - name: Verify the V3.2 exact-source ZIP and loopback boundary
         run: MQ_DELIVERY_PROFILE=v32 node --test tests/ci/candidate-delivery.test.mjs
 
+      - name: Verify local weighted authoring, draft isolation and the reviewed D candidate
+        run: |
+          node --test tests/ci/workbench-*.test.mjs
+          v32="$RUNNER_TEMP/mindquiz-internal-v32"
+          isolated="$RUNNER_TEMP/mindquiz-workbench"
+          node scripts/build-workbench-candidate.mjs scripts/content-workbench/examples/resume-task.json "$isolated"
+          node scripts/build-workbench-candidate.mjs --verify "$isolated"
+          for engine in 0 1; do
+            export MQ_INTERNAL_WEBKIT="$engine"
+            for script in workbench-runtime-browser workbench-editor-browser workbench-cases-boundaries workbench-cases-browser; do
+              node "tests/ci/$script.mjs" "$v32"
+            done
+            node tests/ci/workbench-cases-browser.mjs --candidate "$isolated"
+          done
+
   research-browser:
     name: Opted-in research browser
     runs-on: ubuntu-24.04
