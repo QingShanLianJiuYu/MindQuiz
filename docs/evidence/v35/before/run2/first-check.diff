@@ -1,0 +1,23 @@
+--- run2/check.mjs
++++ check.mjs
+@@ -126,7 +126,10 @@
+   assert.equal(await act(page,'candidate-report-actions').innerText(),'跳到分享预览');
+   await act(page,'candidate-share').press('Enter');
+   await page.locator('.mq-share-preview canvas').waitFor();
+-  for(const name of ['candidate-save','candidate-download','candidate-share-toggle']) assert.equal(await act(page,name).count(),0);
++  for(const name of ['candidate-save','candidate-share-toggle']) assert.equal(await act(page,name).count(),0);
++  assert.equal(await page.locator('.mq-share-preview canvas').getAttribute('data-card-variant'),'invite');
++  assert.equal(await page.locator('.mq-share-preview canvas').getAttribute('data-card-theme'),id);
++  assert.equal(await act(page,'candidate-download').count(),1);
+   await act(page,'candidate-share-back').click();
+   await report(page).first().waitFor();
+   assert.deepEqual(await report(page).allTextContents(),body);
+@@ -143,7 +146,7 @@
+   assert.equal(await back(page).count(),0);
+   assert.deepEqual(await read(page),empty);
+   assert.deepEqual(await read(peer),empty);
+-  log({scenario:id,target,retainedResults:body.length,focused:true,noSaveOrDownload:true,sharePreview:true,
++  log({scenario:id,target,retainedResults:body.length,focused:true,noSaveOrAutomaticDownload:true,sharePreview:"invite",
+     clearedAfterStart:true,domStorageWrites:0});
+ }
+ async function run(id){

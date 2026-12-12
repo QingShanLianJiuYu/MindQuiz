@@ -1,0 +1,23 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"scope":"A","engine":"chromium","version":"141.0.7390.37","digest":"979c7595bb5199b2fd9142dd832e05530f2482fd64e95682d8c89bb2c8bc69ab"}
+{"scenario":"button","passed":true}
+{"scenario":"back","passed":true}
+{"scenario":"catalog","passed":true}
+{"scenario":"start","passed":true}
+{"scenario":"reload","passed":true}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Preview actions must be fully reachable on a short screen
+    at check (repo/tests/ci/product-report-return-browser.mjs:84:16)
+    at async repo/tests/ci/product-report-return-browser.mjs:161:85 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

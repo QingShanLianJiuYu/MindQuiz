@@ -1,0 +1,114 @@
+{
+  "stage": "V3.5",
+  "branch": "codex/mindquiz-development",
+  "started_from": "c46ce717df0e0d9becea4736b291bd22eb6693ae",
+  "verified_source": "f66d9178676bb41db198bd3df9ef64459d838d98",
+  "windows_helper": "e926c31b6a922d1c7c604fda1d3cb7f2eca10e65",
+  "pair_source": "be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b",
+  "checkpoints": [
+    {
+      "source": "34335261b73095c88c744895b41ac8c22c79955a",
+      "helper": "967ed34ce0aeb4bddd3de4857d42fa239e62407c",
+      "tasks": [
+        163,
+        164
+      ],
+      "records": "docs/evidence/v35/hosted.json"
+    },
+    {
+      "source": "86e0f4cab5f0def4a6ad58f916bd59c8a9ec3122",
+      "helper": "54de31e176b4b7d4fbb67e3e63b8cba327a287d8",
+      "tasks": [
+        165
+      ],
+      "records": "docs/evidence/v35/compact/hosted.json"
+    },
+    {
+      "source": "f66d9178676bb41db198bd3df9ef64459d838d98",
+      "helper": "e926c31b6a922d1c7c604fda1d3cb7f2eca10e65",
+      "tasks": [
+        166
+      ],
+      "records": null,
+      "linux": 49013315503,
+      "windows": [
+        49013316481,
+        49013366224
+      ]
+    }
+  ],
+  "changed_before_archive": [
+    ".github/workflows/quality.yml",
+    ".github/workflows/windows-delivery.yml",
+    "css/product-candidate.css",
+    "docs/TASK_QUEUE.json",
+    "docs/evidence/v35/anchor/profiles.json",
+    "docs/evidence/v35/compact/profiles.json",
+    "docs/evidence/v35/profiles.json",
+    "js/main.js",
+    "js/productArt.js",
+    "js/productHistory.js",
+    "js/productRoutes.js",
+    "js/productStorage.js",
+    "js/productView.js",
+    "js/quizModal.js",
+    "scripts/candidate-build/project-entry.mjs",
+    "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+    "scripts/content-workbench/project-view.mjs",
+    "scripts/internal-candidate/catalog-discovery-extension.mjs",
+    "scripts/internal-candidate/relationship-extension.mjs",
+    "scripts/internal-candidate/short-intro-extension.mjs",
+    "scripts/internal-candidate/stable-boot-extension.mjs",
+    "scripts/internal-candidate/twilight-story-extension.mjs",
+    "tests/ci/product-report-return-browser.mjs",
+    "tests/ci/rebuild-candidate.ps1"
+  ],
+  "changed_project_documents": [
+    "README.md",
+    "docs/BASELINE.md",
+    "docs/CONTENT.md",
+    "docs/DECISIONS.md",
+    "docs/DESIGN.md",
+    "docs/HANDOFF.md",
+    "docs/ISSUES.md",
+    "docs/PROJECT_STATE.md",
+    "docs/QA.md",
+    "docs/RC10-EXTERNAL-ACCEPTANCE.md",
+    "docs/RC15.md",
+    "docs/RC21-RELEASE-DECISIONS.md",
+    "docs/RC26-CANDIDATE-SCOPES.md",
+    "docs/ROADMAP.md",
+    "docs/TASK_QUEUE.json",
+    "docs/V3.5.review.json"
+  ],
+  "tasks_at_review": {
+    "VERIFIED": 152,
+    "NEEDS_APPROVAL": 5,
+    "BLOCKED": 4,
+    "DEFERRED": 1,
+    "RUNNING": 4
+  },
+  "latest_evidence": "docs/evidence/v35/README.md",
+  "workflows_finalized": false,
+  "checks": {
+    "processes": 65,
+    "core": 243,
+    "focus_pairs": 88,
+    "illustrated_buttons": 52,
+    "dual_page_first_pass": "7/8",
+    "dual_page_replay": "8/8",
+    "cold_start_pages": 40
+  },
+  "limitations": [
+    "WebKit 双页首屏一次等待超时，原因未确定。",
+    "真实移动设备、屏幕阅读器、往返缓存和 Windows 负责人体验尚未核验。",
+    "本机历史不恢复完整报告。结果版本面板重新渲染后折叠。"
+  ],
+  "next": [
+    "以同一份受测来源核对首次体验，区分开场失败、理解成本和主动选择。",
+    "在获准真机和同意条件满足时执行 MQD-017、116、018。"
+  ],
+  "owner_received": false,
+  "released": false,
+  "real_usage_verified": false
+}

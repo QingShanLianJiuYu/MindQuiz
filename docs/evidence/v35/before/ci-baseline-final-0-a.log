@@ -1,0 +1,21 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"scope":"A","engine":"chromium","version":"141.0.7390.37","digest":"ef3b265e5e3368ea8c898b615fe513993d27067004f538f92d70f4b33cb4da5b"}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Missing way back to the current report
+
+0 !== 1
+
+    at check (repo/tests/ci/product-report-return-browser.mjs:81:12)
+    at async repo/tests/ci/product-report-return-browser.mjs:138:76 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

@@ -1,6 +1,16 @@
 # MindQuiz 持续研发状态
 
-## 当前产品与复建 · 2026-12-13 上海
+## 首次体验与工程恢复 · V3.5
+
+[Windows 上手](RC15.md) · [实屏](../README.md) · [复验](evidence/v35/README.md) · [任务队列](TASK_QUEUE.json) · [恢复命令](HANDOFF.md)
+
+从 `c46ce717df0e0d9becea4736b291bd22eb6693ae` 继续。当前产品与工作台 `f66d9178676bb41db198bd3df9ef64459d838d98`，七入口 Windows 助手 `e926c31b6a922d1c7c604fda1d3cb7f2eca10e65`，独立同屏练习仍用 `be2e3ad`。归档提交不替代功能受测提交。主线与发行均未变。
+
+MQD-163 至 166 已加入临时返回报告、情境和时长提示、小屏入口与目录焦点恢复。最终功能源的本机 65 个进程均退出 0。另一次 WebKit 双页首屏等待超时，原脚本复测通过，保留原始失败。七入口本机与 Windows 托管结果已核对。Linux 托管运行 49013315503 仍在进行，四项任务待最终复核。
+
+下一步按 [RC10](RC10-EXTERNAL-ACCEPTANCE.md) 分开核对负责人可达性、真机 Safari、读屏和获准观察。应用大小和环境加载差异仍可在回环环境复测。五项发行审批、外传、生产改动和真实参与者观察未放行。
+
+## 早期产品与复建 · V3.4
 
 [上手实屏](../README.md) · [Windows 使用步骤](RC15.md) · [验收和复跑](evidence/v34/notice/README.md) · [任务队列](TASK_QUEUE.json) · [恢复](HANDOFF.md)
 

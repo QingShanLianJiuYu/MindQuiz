@@ -5248,14 +5248,35 @@
         ".github/workflows/quality.yml",
         "js/productHistory.js",
         "js/productStorage.js",
-        "scripts/candidate-build/project-entry.mjs"
+        "scripts/candidate-build/project-entry.mjs",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml"
       ],
-      "tested_code": "34335261b73095c88c744895b41ac8c22c79955a",
-      "evidence": [],
+      "tested_code": "f66d9178676bb41db198bd3df9ef64459d838d98",
+      "evidence": [
+        "docs/evidence/v35/README.md",
+        "docs/evidence/v35/before/baseline-webkit.jsonl",
+        "docs/evidence/v35/before/ci-baseline-final-0-a.log",
+        "docs/evidence/v35/return/chromium.jsonl",
+        "docs/evidence/v35/return/webkit.jsonl",
+        "docs/evidence/v35/privacy/webkit-a.jsonl",
+        "docs/evidence/v35/privacy/webkit-c.jsonl",
+        "docs/evidence/v35/before/cold/webkit-a.jsonl",
+        "docs/evidence/v35/privacy/replay.log",
+        "docs/evidence/v35/privacy/cold-a.jsonl",
+        "docs/evidence/v35/privacy/cold-c.jsonl",
+        "docs/evidence/v35/privacy/revisit-webkit-a.jsonl",
+        "docs/evidence/v35/direct/extra-chromium-a.jsonl",
+        "docs/evidence/v35/anchor/actual-webkit.jsonl",
+        "docs/evidence/v35/anchor/profiles.json",
+        "docs/evidence/v35/anchor/regression/results.json",
+        "docs/evidence/v35/process-status.json"
+      ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "保留已测检查点。实机和签收仍分开，交叉复测 MQD-165 的小屏修正。"
+      "next": "等待 f66d917 的 Linux 质量门结束，复核真实状态和当前证据。"
     },
     {
       "id": "MQD-164",
@@ -5280,14 +5301,30 @@
         "css/product-candidate.css",
         "scripts/content-workbench/project-view.mjs",
         "scripts/internal-candidate/relationship-extension.mjs",
-        "scripts/internal-candidate/twilight-story-extension.mjs"
+        "scripts/internal-candidate/twilight-story-extension.mjs",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml"
       ],
-      "tested_code": "34335261b73095c88c744895b41ac8c22c79955a",
-      "evidence": [],
+      "tested_code": "f66d9178676bb41db198bd3df9ef64459d838d98",
+      "evidence": [
+        "docs/evidence/v35/README.md",
+        "docs/evidence/v35/before/baseline/chromium-A-375-100-cards.png",
+        "docs/evidence/v35/visual/chromium-A-375-100-cards.png",
+        "docs/evidence/v35/visual/chromium.jsonl",
+        "docs/evidence/v35/visual/webkit.jsonl",
+        "docs/evidence/v35/before/long/chromium.jsonl",
+        "docs/evidence/v35/visual/long/webkit.jsonl",
+        "docs/evidence/v35/anchor/six-chromium.jsonl",
+        "docs/evidence/v35/anchor/six-webkit.jsonl",
+        "docs/evidence/v35/anchor/profiles.json",
+        "docs/evidence/v35/anchor/regression/results.json",
+        "docs/evidence/v35/process-status.json"
+      ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "保留已测检查点。实机和签收仍分开，交叉复测 MQD-165 的小屏修正。"
+      "next": "等待 f66d917 的 Linux 质量门结束，复核真实状态和当前证据。"
     },
     {
       "id": "MQD-165",
@@ -5309,14 +5346,29 @@
       "files": [
         "js/productView.js",
         "scripts/internal-candidate/short-intro-extension.mjs",
-        "tests/ci/product-report-return-browser.mjs"
+        "tests/ci/product-report-return-browser.mjs",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml"
       ],
-      "tested_code": "86e0f4cab5f0def4a6ad58f916bd59c8a9ec3122",
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "f66d9178676bb41db198bd3df9ef64459d838d98",
+      "evidence": [
+        "docs/evidence/v35/README.md",
+        "docs/evidence/v35/height/before/summary.txt",
+        "docs/evidence/v35/height/after/summary.txt",
+        "docs/evidence/v35/height/before/old-0.log",
+        "docs/evidence/v35/height/before/chromium-intro.png",
+        "docs/evidence/v35/height/after/chromium-320-team.png",
+        "docs/evidence/v35/anchor/package-chromium.jsonl",
+        "docs/evidence/v35/anchor/package-webkit.jsonl",
+        "docs/evidence/v35/anchor/profiles.json",
+        "docs/evidence/v35/anchor/regression/results.json",
+        "docs/evidence/v35/process-status.json"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已完成 88 组短屏对照。核对最终复建和远程运行。"
+      "next": "等待 f66d917 的 Linux 质量门结束，复核真实状态和当前证据。"
     },
     {
       "id": "MQD-166",
@@ -5340,14 +5392,33 @@
         "js/quizModal.js",
         "scripts/internal-candidate/catalog-discovery-extension.mjs",
         "scripts/internal-candidate/stable-boot-extension.mjs",
-        "tests/ci/product-report-return-browser.mjs"
+        "tests/ci/product-report-return-browser.mjs",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "f66d9178676bb41db198bd3df9ef64459d838d98",
+      "evidence": [
+        "docs/evidence/v35/README.md",
+        "docs/evidence/v35/focus/earlier/webkit.jsonl",
+        "docs/evidence/v35/focus/earlier/23aa99dcb-raw.jsonl",
+        "docs/evidence/v35/focus/earlier/ci-old-0-a.log",
+        "docs/evidence/v35/focus/current/outside.jsonl",
+        "docs/evidence/v35/focus/current/partial.jsonl",
+        "docs/evidence/v35/focus/current/tab.jsonl",
+        "docs/evidence/v35/focus/current/a.jsonl",
+        "docs/evidence/v35/focus/current/c.jsonl",
+        "docs/evidence/v35/anchor/owner-guide.json",
+        "docs/evidence/v35/anchor/windows.json",
+        "docs/evidence/v35/anchor/local.json",
+        "docs/evidence/v35/anchor/profiles.json",
+        "docs/evidence/v35/anchor/regression/results.json",
+        "docs/evidence/v35/process-status.json"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "保留 86e0f4c 和 23aa99d 的失败。验证越界和正常路径。"
+      "next": "等待 f66d917 的 Linux 质量门结束，复核真实状态和当前证据。"
     }
   ]
 }

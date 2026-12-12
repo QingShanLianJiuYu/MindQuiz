@@ -1,5 +1,12 @@
 # MindQuiz 统一问题台账
 
+## V3.5 · 重新进入报告与目录
+
+- P1 · MQD-163。预览另一项时会丢失全部依据。当前同页可原路返回，退出、刷新和新答卷清除。双页摘要变动有提示。[双页检查](evidence/v35/privacy/webkit-a.jsonl)
+- P2 · MQD-164。原推荐难以判断内容和时长。场景卡逐一核对题材、插画和大字。[普通与极限尺寸](evidence/v35/visual/)
+- P1 · MQD-165 和 166。开始按钮在小屏离屏，返回原目录后焦点可能停在视区外。[目录与预览对照](evidence/v35/height/after/summary.txt)和[滚动后恢复](evidence/v35/focus/current/outside.jsonl)已验证。
+- 观察项。WebKit 在四组并行启动时单次[等待五项目录超时](evidence/v35/before/cold/webkit-a.jsonl)，复跑未重现。需要再次发生时对照启动状态、请求和错误，勿将单次超时定性为已修复。与 MQD-119 另列。保存或返回后展开的版本说明重新折叠，当前需手动再展开。
+
 ## 进度冲突与下载识别
 
 - P0 · MQD-155。在受测 A、C 已保护多页草稿，原始失败见下文，修复见[并发复核](evidence/v34/conflict/README.md)。无 Web Locks 时无法保证同时抢写的原子性。发行审批 MQ-001 至 005 继续开放。

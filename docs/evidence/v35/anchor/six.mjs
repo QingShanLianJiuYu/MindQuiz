@@ -1,0 +1,181 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const [artifact, source, ...extra] = process.argv.slice(2);
+assert.ok(artifact && !extra.length, 'Usage: node tests/ci/product-report-return-browser.mjs <artifact> [source]');
+const root = resolve(artifact);
+const internal = existsSync(resolve(root, 'internal-manifest.json'));
+const manifest = await readFile(resolve(root, internal ? 'internal-manifest.json' : 'artifact-manifest.json'));
+const scripts = source ? pathToFileURL(resolve(source, 'scripts') + '/') : new URL('../../scripts/', import.meta.url);
+const requireBrowser = createRequire(process.env.QA_BROWSER_DIR
+  ? resolve(process.env.QA_BROWSER_DIR, 'package.json') : import.meta.url);
+const { chromium, webkit } = requireBrowser('playwright');
+const engine = process.env.MQ_INTERNAL_WEBKIT === '1' ? webkit : chromium;
+const executablePath = engine === webkit ? process.env.MQ_WEBKIT_EXECUTABLE : process.env.MQ_CHROMIUM_EXECUTABLE;
+const site = internal
+  ? await (await import(new URL('serve-internal-candidate.mjs', scripts))).startInternalCandidate(root, { profile: 'six' })
+  : await (await import(new URL('serve-candidate-artifact.mjs', scripts))).startCandidateArtifact({ root });
+
+const catalog = site.origin + '/candidate/';
+const original = 'spirit-animal';
+const target = 'happiness-source'; // Available in both catalogs, second recommendation in A.
+const link = '.mq-related [data-test-id="' + target + '"]';
+
+async function cardDetails(locator) {
+  return locator.evaluate(async node => {
+    const image = node.querySelector('img');
+    if (image) await image.decode();
+    return { text: node.innerText.replace(/\s+/g, ' '), art: image?.naturalWidth ? image.currentSrc : '' };
+  });
+}
+
+async function checkRoute(page, id) {
+  const url = id ? catalog + 'tests/' + id : catalog;
+  await page.waitForURL(url);
+  assert.equal(page.url(), url);
+  const expected = id ? { mindquizCandidateRoute: {
+    path: new URL(url).pathname, distance: id === original ? 1 : 2,
+  } } : null;
+  assert.deepEqual(await page.evaluate(() => history.state), expected);
+  assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+}
+
+async function check(browser, scenario) {
+  // A fresh page per route keeps reload independent of WebKit's multi-step history/reload bug.
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 }, reducedMotion: 'reduce' });
+  page.setDefaultTimeout(6000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const modal = page.locator('#modal-content');
+  const action = name => modal.locator('[data-action="' + name + '"]');
+  const report = modal.locator('[data-result-key="fox"]');
+  const back = modal.locator('[data-report-return]');
+  const sourceLink = modal.locator(link);
+  async function plainIntro(id) {
+    await checkRoute(page, id);
+    await action('start-test').waitFor();
+    assert.equal(await back.count(), 0);
+    assert.equal(await modal.locator('.mq-report-heading, [data-result-key]').count(), 0);
+  }
+  try {
+    await page.goto(catalog);
+    const opener = page.locator('.mq-test[data-test-id="' + original + '"]');
+    if (scenario === 'catalog') {
+      // Scrolling independently of keyboard focus must not leave the restored card offscreen.
+      await opener.focus();
+      assert.ok(await opener.evaluate(node => {
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+        return document.activeElement === node && node.getBoundingClientRect().bottom <= 0;
+      }), 'Expected the focused card to start above the viewport');
+      await page.keyboard.press('Enter');
+    } else await opener.press('Enter');
+    await action('start-test').press('Enter');
+    for (const letter of 'CDBADBBCAC') {
+      await modal.locator('[data-option-id$="-' + letter + '"]').press('Enter');
+      await action('next-question').press('Enter');
+    }
+    await report.waitFor();
+    await checkRoute(page, original);
+    const body = await report.textContent();
+    assert.ok(body.includes('辅分') && body.includes('7 分'));
+    if (scenario === 'short') {
+      await page.setViewportSize({ width: 320, height: 568 });
+      const id = 'meeting-role';
+      await modal.locator('.mq-related [data-test-id="' + id + '"]').press('Enter');
+      await checkRoute(page, id);
+      await page.evaluate(() => document.fonts.ready);
+      for (const control of [back, action('start-test')]) {
+        assert.ok(await control.evaluate(el => {
+          const { top, bottom, left, width } = el.getBoundingClientRect();
+          return top >= 0 && bottom <= innerHeight && el.closest('#modal-content').scrollTop === 0 &&
+            [top + 2, bottom - 2].every(y => el.contains(document.elementFromPoint(left + width / 2, y)));
+        }), 'Preview actions must be fully reachable on a short screen');
+      }
+      await page.keyboard.press('Tab');
+      assert.ok(await back.evaluate(node => document.activeElement === node));
+      await page.keyboard.press('Tab');
+      assert.ok(await action('start-test').evaluate(node => document.activeElement === node));
+      await page.keyboard.press('Enter');
+      await modal.locator('[data-quiz-current]').waitFor();
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify({ scenario, passed: true }));
+      return;
+    }
+    assert.deepEqual(await action('open-recommend').evaluateAll(nodes => nodes.map(n => n.dataset.testId)),
+      ['communication-style','happiness-source','ei-person','meeting-role']);
+    const card = await cardDetails(sourceLink);
+    await sourceLink.press('Enter');
+    await action('start-test').waitFor();
+    await checkRoute(page, target);
+    assert.equal(await back.count(), 1, 'Missing way back to the current report');
+    assert.equal(await back.innerText(), '返回上一份报告');
+    assert.equal(await report.count(), 0);
+    const intro = await cardDetails(modal.locator('.mq-intro-grid'));
+    for (const phrase of ['你的幸福感来源于什么？', '过去两周', '6 题', '约 2 分钟']) {
+      assert.ok(card.text.includes(phrase) && intro.text.includes(phrase), 'Preview mismatch: ' + phrase);
+    }
+    assert.ok(card.art && card.art === intro.art, 'Missing or inconsistent artwork');
+
+    if (scenario === 'button' || scenario === 'back') {
+      if (scenario === 'button') await back.click();
+      else await page.goBack();
+      await report.waitFor();
+      await checkRoute(page, original);
+      assert.ok((await report.textContent()) === body, 'Report body changed');
+      assert.deepEqual(await cardDetails(sourceLink), card);
+      assert.equal(await back.count(), 0);
+      assert.ok(await sourceLink.evaluate(node => {
+        const { top, bottom } = node.getBoundingClientRect();
+        return document.activeElement === node && top >= 0 && bottom <= innerHeight;
+      }), 'Expected focus on the visible recommendation');
+      await page.keyboard.press('Tab');
+      assert.ok(await sourceLink.evaluate(node =>
+        node.nextElementSibling === document.activeElement && !document.activeElement.disabled));
+      await page.goForward();
+      await plainIntro(target);
+    } else if (scenario === 'catalog') {
+      await action('close-modal').first().click();
+      await modal.waitFor({ state: 'hidden' });
+      await checkRoute(page);
+      assert.ok(await opener.evaluate(node => {
+        const { top, bottom, left, right } = node.getBoundingClientRect();
+        return document.activeElement === node && top >= 0 && bottom <= innerHeight &&
+          left >= 0 && right <= innerWidth && node.contains(document.elementFromPoint((left + right) / 2, (top + bottom) / 2));
+      }), 'Expected focus on the fully visible and clickable original catalog card');
+      await page.goForward();
+      await plainIntro(original);
+      await page.goForward();
+      await plainIntro(target);
+    } else {
+      if (scenario === 'start') {
+        await action('start-test').press('Enter');
+        await modal.locator('[data-quiz-current]').waitFor();
+      } else {
+        await page.reload();
+        await plainIntro(target);
+      }
+      await page.goBack();
+      await plainIntro(original);
+    }
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ scenario, passed: true }));
+  } finally {
+    await page.close();
+  }
+}
+
+let browser;
+try {
+  browser = await engine.launch({ executablePath });
+  console.log(JSON.stringify({ scope: internal ? 'B' : 'A', engine: engine.name(), version: browser.version(),
+    digest: createHash('sha256').update(manifest).digest('hex') }));
+  for (const scenario of ['button', 'back', 'catalog', 'start', 'reload', 'short']) await check(browser, scenario);
+} finally {
+  await browser?.close();
+  await site.close();
+}

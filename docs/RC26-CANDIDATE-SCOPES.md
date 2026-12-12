@@ -2,7 +2,7 @@
 
 ## 本次范围和差异
 
-[清单及逐文件差异](evidence/v34/notice/profiles.json)对应 23aa99d。A 仍为五项，B 六项，C 十二项。两个 D 单项分别独立运行，只有共用介绍提示排列改变。检查工作台需明确选择 workbench。[同屏练习](evidence/v34/pair/README.md)只取 be2e3ad 的 15 个响应，不进入 A、B、C 或两个 D 单项。没有变更正式准入。
+[清单及逐文件差异](evidence/v35/anchor/profiles.json)对应 f66d917。相比[短屏修正](evidence/v35/compact/profiles.json)，这次三个目录的入口和共享焦点处理更新。两个单项只变更共享焦点模块。此前[报告和推荐入口](evidence/v35/profiles.json)保留供复核。A 仍为五项，B 六项，C 十二项。两个 D 单项分别独立运行。预览不开放推荐区。A/B/C 的报告可回看本页上一份结果，目录、存储格式、计分及报告内容版本均保留。检查工作台需明确选择 workbench。[同屏练习](evidence/v34/pair/README.md)只取 be2e3ad 的 15 个响应，不进入 A、B、C 或两个 D 单项。没有变更正式准入。
 
 [更早的各范围清单和增量](evidence/v34/final/profiles.json)对应产品 `fa321db`。A、B、C 的目录和两个 D 的单项身份没有改变。保留各自旧清单用于回归比对。
 

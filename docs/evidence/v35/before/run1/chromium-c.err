@@ -1,0 +1,22 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Internal artifact does not match the verified five-topic base manifest.
++ actual - expected
+
++ '1ca7ab00d4152138641daa7ce00c13801427019ed68c971cf1644f64bd89e462'
+- 'e6c05e815b7a5ec3f2966b51314b2917787b734e560d188e4b5400903e1d6347'
+
+    at verifyInternalCandidate (repo/scripts/build-internal-candidate.mjs:400:10)
+    at async Module.startInternalCandidate (repo/scripts/serve-internal-candidate.mjs:10:31)
+    at async qa/v35/private/check.mjs:14:5 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '1ca7ab00d4152138641daa7ce00c13801427019ed68c971cf1644f64bd89e462',
+  expected: 'e6c05e815b7a5ec3f2966b51314b2917787b734e560d188e4b5400903e1d6347',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

@@ -1,0 +1,20 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"scope":"A","engine":"chromium","version":"141.0.7390.37","digest":"2b5c7dc2b108120b21f7ac5439eb73cff6e17798e40da24f7772399f2d448883"}
+{"scenario":"button","passed":true}
+{"scenario":"back","passed":true}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected focus on the fully visible and clickable original catalog card
+    at check (repo/tests/ci/product-report-return-browser.mjs:143:14)
+    at async repo/tests/ci/product-report-return-browser.mjs:175:85 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

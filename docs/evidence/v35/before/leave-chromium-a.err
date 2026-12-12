@@ -1,0 +1,10 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+qa/browser/node_modules/playwright-core/lib/client/browserContext.js:247
+      throw new Error("Please use browser.newContext()");
+            ^
+
+Error: Please use browser.newContext()
+    at BrowserContext.newPage (qa/browser/node_modules/playwright-core/lib/client/browserContext.js:247:13)
+    at qa/v35/anchor/leave.mjs:41:35
+
+Node.js v22.23.5
