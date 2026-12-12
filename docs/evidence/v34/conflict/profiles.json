@@ -1,0 +1,95 @@
+{
+  "commit": "c1fabe2ef4ede1503b24e5f957c0fbbfc37de7cb",
+  "profiles": [
+    {
+      "name": "five",
+      "manifest_sha256": "e038686b4b2392779fcc513092d9db7dc7a4b14ca8ada6429390b9d0f5d29adf",
+      "file_count": 46,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "changed_from_fa321db": [
+        "css/product-candidate.css",
+        "js/candidate-entry.js",
+        "js/productStorage.js",
+        "js/productView.js"
+      ]
+    },
+    {
+      "name": "six",
+      "manifest_sha256": "225b063ca583be48fbeef4003f485b04d97d765e6e54da706b1d7e6119b703cf",
+      "file_count": 52,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "tide-letter-story"
+      ],
+      "changed_from_fa321db": [
+        "css/product-candidate.css",
+        "js/candidate-entry.js",
+        "js/productStorage.js",
+        "js/productView.js"
+      ]
+    },
+    {
+      "name": "v32",
+      "manifest_sha256": "e505d760f21c40c12010f1005da2b88e1c89f7fb61b7e2fc6a9996748f01b44e",
+      "file_count": 92,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice",
+        "observation-challenge",
+        "tide-letter-story"
+      ],
+      "report_only": [
+        "daily-reset-reflection"
+      ],
+      "changed_from_fa321db": [
+        "css/product-candidate.css",
+        "js/candidate-entry.js",
+        "js/productStorage.js",
+        "js/productView.js"
+      ]
+    },
+    {
+      "name": "resume-task",
+      "manifest_sha256": "33e75cd2277e149aa2cd2b509d701d8e414bdcd2fddbf52dba5ab04366eab00a",
+      "file_count": 20,
+      "catalog": [
+        "resume-task"
+      ],
+      "changed_from_fa321db": [
+        "css/product-candidate.css",
+        "js/productView.js"
+      ]
+    },
+    {
+      "name": "night-shop",
+      "manifest_sha256": "8d280fb4e758f219750c3278963f5dc224e8aa7a3ad321b566b9dccab14dad94",
+      "catalog": [
+        "night-shop"
+      ],
+      "file_count": 22,
+      "changed_from_fa321db": [
+        "css/product-candidate.css",
+        "js/productView.js"
+      ]
+    }
+  ],
+  "compared_with": "fa321db633f268429f3724c748eed70d2c4785c0"
+}
