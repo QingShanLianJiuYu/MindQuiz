@@ -1,0 +1,11 @@
+{"event":"start","engine":"webkit","version":"26.0","digest":"7568d3901455d499955ddaec68c421deae4feadba4b61dd59867145f9a7ee13d","origin":"http://127.0.0.1:39793"}
+{"event":"while-dialog-open","replace":false,"prompt":"本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？","old":{"key":"dolphin","hash":"fba3568b721df76aea3765afe771cad138b0a85b9201b4ef76e9132d858ef0c4"},"beforeAccept":null}
+{"event":"readback","title":null,"stored":null}
+{"event":"after-confirm","replace":false,"stored":null,"feedbackA":{"message":"本机摘要已有变化，本次没有保存。请核对后再保存。","enabled":true,"success":false}}
+{"event":"pass","scenario":"clear"}
+{"event":"while-dialog-open","replace":true,"prompt":"本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？","old":{"key":"dolphin","hash":"45f87cc03c4e1a7e41517afe89b0575f3d73a87ff405052e2a927a3655df5606"},"beforeAccept":{"key":"wolf","hash":"e2c1f856c4ac81e945713ae429bbe39ad63abef00096ecc1c25dd2cf8159515b"}}
+{"event":"readback","title":"狼","stored":{"key":"wolf","hash":"e2c1f856c4ac81e945713ae429bbe39ad63abef00096ecc1c25dd2cf8159515b"}}
+{"event":"after-confirm","replace":true,"stored":{"key":"wolf","hash":"e2c1f856c4ac81e945713ae429bbe39ad63abef00096ecc1c25dd2cf8159515b"},"feedbackA":{"message":"本机摘要已有变化，本次没有保存。请核对后再保存。","enabled":true,"success":false}}
+{"event":"pass","scenario":"replace"}
+{"event":"readback","title":"狐狸","stored":{"key":"fox","hash":"3c263ec10a402cbf18a57bc087812f52f0d3c8f5e2121f0c24adad70cc97fab9"}}
+{"event":"first-saves","roles":["dolphin","fox"],"prompts":[[],[]],"notices":[{"message":"已保存结果摘要到本机历史。","enabled":false,"success":true},{"message":"已保存结果摘要到本机历史。","enabled":false,"success":true}],"stored":{"key":"fox","hash":"3c263ec10a402cbf18a57bc087812f52f0d3c8f5e2121f0c24adad70cc97fab9"}}

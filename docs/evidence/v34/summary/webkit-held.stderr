@@ -1,0 +1,22 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+held-lock AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   enabled: false,
++   message: '已保存结果摘要到本机历史。',
++   success: true
+-   enabled: true,
+-   message: '其他页面正在更新摘要，请稍后再保存。',
+-   success: false
+  }
+
+    at heldLock (file:///workspace/MindQuiz/tests/ci/product-summary-conflicts-browser.mjs:208:12)
+    at async file:///workspace/MindQuiz/tests/ci/product-summary-conflicts-browser.mjs:233:42 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: [Object],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

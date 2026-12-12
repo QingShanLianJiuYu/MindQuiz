@@ -83,12 +83,55 @@ export function readCandidateHistory() {
   }
 }
 
-export function saveCandidateReport(test, report) {
+function snapshot(records, testId) {
+  const record = records.find(item => item.testId === testId);
+  return record ? JSON.stringify(record) : null;
+}
+
+export function candidateSummarySnapshot(testId) {
+  const { records, readable } = readCandidateHistory();
+  return readable ? snapshot(records, testId) : undefined;
+}
+
+// Every test shares one storage key. Never wait for a confirmation inside the lock.
+// Older browsers can check for a changed record but cannot serialize across tabs.
+async function withHistoryLock(write) {
+  try {
+    const locks = globalThis.navigator?.locks;
+    if (!locks) return write();
+    return await locks.request(historyKey, { mode: 'exclusive', ifAvailable: true },
+      lock => lock ? write() : 'busy');
+  } catch {
+    return 'unavailable';
+  }
+}
+
+export async function saveCandidateSummary(test, report, expected, active) {
+  if (expected === undefined) return 'unavailable';
+  // Let changes from the other page become visible after the native dialog.
+  await new Promise(resolve => setTimeout(resolve, 0));
+  return withHistoryLock(() => {
+    if (!active()) return 'cancelled';
+    let reason = 'unavailable';
+    const saved = saveCandidateReport(test, report, current => {
+      if (current === expected) return true;
+      reason = 'conflict';
+      return false;
+    });
+    return saved ? 'saved' : reason;
+  });
+}
+
+export async function removeCandidateSummaries() {
+  return (await withHistoryLock(clearCandidateHistory)) === true;
+}
+
+export function saveCandidateReport(test, report, accept = () => true) {
   if (!Array.isArray(report?.winners) || !report.winners.length ||
       report.testId !== test?.id || !validVersion(report.version) ||
       !versionKeys.every(key => report.version[key] === test?.versions?.[key])) return false;
   const { records, readable } = readCandidateHistory();
-  if (!readable) return false;
+  if (!readable || !accept(snapshot(records, test.id))) return false;
   try {
     const summary = {
       testId: test.id,

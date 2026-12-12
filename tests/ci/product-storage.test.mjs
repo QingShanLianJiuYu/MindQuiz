@@ -4,17 +4,19 @@ import { allTests } from '../../js/data.js';
 import { buildCandidateReport, getCandidateTest } from '../../js/productContent.js';
 import { bigFiveTest } from '../../js/productBigFive.js';
 import { scoreScale } from '../../js/productScale.js';
-import { readCandidateHistory, saveCandidateReport } from '../../js/productStorage.js';
+import {
+  candidateSummarySnapshot, readCandidateHistory, removeCandidateSummaries, saveCandidateReport, saveCandidateSummary,
+} from '../../js/productStorage.js';
 import { TestEngine } from '../../js/tests.js';
 
 const historyKey = 'mindquiz.p02-r01.history';
 const quiz = getCandidateTest('communication-style');
 
-function complete(candidate) {
+function complete(candidate, choice = 0) {
   const engine = new TestEngine();
   engine.startTest(candidate);
   candidate.questions.forEach((_question, index) => {
-    assert.equal(engine.selectAnswer(index, 0), true);
+    assert.equal(engine.selectAnswer(index, choice), true);
   });
   const report = buildCandidateReport(candidate, engine.calculateResult(), engine.answers);
   assert.ok(report?.winners.length);
@@ -26,8 +28,10 @@ function useLocalStorage(context, existing = {}) {
   const storage = {
     getItem: key => entries.get(key) ?? null,
     setItem: (key, value) => entries.set(key, value),
+    removeItem: key => entries.delete(key),
   };
   context.mock.method(storage, 'setItem');
+  context.mock.method(storage, 'removeItem');
   const prior = globalThis.localStorage;
   globalThis.localStorage = storage;
   context.after(() => {
@@ -35,6 +39,17 @@ function useLocalStorage(context, existing = {}) {
     else globalThis.localStorage = prior;
   });
   return storage;
+}
+
+function useLocks(context, request) {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  const value = request ? { locks: { request: context.mock.fn(request) } } : {};
+  Object.defineProperty(globalThis, 'navigator', { value, configurable: true });
+  context.after(() => {
+    if (original) Object.defineProperty(globalThis, 'navigator', original);
+    else delete globalThis.navigator;
+  });
+  return value.locks?.request;
 }
 
 test('rejects a report for another real catalog test before saving it', context => {
@@ -95,4 +110,133 @@ test('keeps existing older summaries readable and refuses stale new output', con
   assert.deepEqual(records[0].version, report.version);
   assert.deepEqual(records[0].winners, oldRecord.winners);
   assert.equal(storage.getItem(legacyKey), legacyRecord);
+});
+
+test('a guarded synchronous write requires the same summary, including absence', context => {
+  const storage = useLocalStorage(context);
+  const first = complete(quiz);
+  const second = complete(quiz, 1);
+  const matches = expected => current => current === expected;
+  assert.equal(candidateSummarySnapshot(quiz.id), null);
+  assert.equal(saveCandidateReport(quiz, first, matches(null)), true);
+  const expected = candidateSummarySnapshot(quiz.id);
+  assert.equal(expected, JSON.stringify(readCandidateHistory().records[0]));
+  assert.equal(saveCandidateReport(quiz, second, matches(null)), false);
+  assert.equal(saveCandidateReport(quiz, second, matches(expected)), true);
+  const latest = storage.getItem(historyKey);
+  assert.notEqual(candidateSummarySnapshot(quiz.id), expected);
+  assert.equal(saveCandidateReport(quiz, first, matches(expected)), false);
+  assert.equal(storage.getItem(historyKey), latest);
+  assert.equal(storage.setItem.mock.callCount(), 2);
+});
+
+test('unreadable history is distinct from absence and cannot authorize a first save', async context => {
+  const storage = useLocalStorage(context, { [historyKey]: '{' });
+  useLocks(context);
+  const expected = candidateSummarySnapshot(quiz.id);
+  assert.equal(expected, undefined);
+  assert.equal(await saveCandidateSummary(quiz, complete(quiz), expected, () => true), 'unavailable');
+  assert.equal(storage.getItem(historyKey), '{');
+  storage.removeItem(historyKey);
+  assert.equal(await saveCandidateSummary(quiz, complete(quiz), expected, () => true), 'unavailable');
+  assert.equal(storage.setItem.mock.callCount(), 0);
+});
+
+test('an acquired lock cannot turn a denied local write or clear into success', async context => {
+  const storage = useLocalStorage(context, { [historyKey]: '[]' });
+  useLocks(context, async (name, options, run) => run({ name }));
+  storage.setItem.mock.mockImplementation(() => { throw new Error('Quota exceeded'); });
+  storage.removeItem.mock.mockImplementation(() => { throw new Error('Access denied'); });
+  assert.equal(await saveCandidateSummary(quiz, complete(quiz), null, () => true), 'unavailable');
+  assert.equal(await removeCandidateSummaries(), false);
+  assert.equal(storage.setItem.mock.callCount(), 1);
+  assert.equal(storage.removeItem.mock.callCount(), 1);
+  assert.equal(storage.getItem(historyKey), '[]');
+});
+
+test('different tests and clear use one exclusive lock and preserve unrelated local data', async context => {
+  const other = getCandidateTest('happiness-source');
+  const draftKey = 'mindquiz.p02-r01.draft.' + quiz.id;
+  const legacyKey = 'quiz_site_history:guest';
+  const storage = useLocalStorage(context, { [draftKey]: 'draft', [legacyKey]: 'guest' });
+  const writes = [];
+  const request = useLocks(context, async (name, options, run) => {
+    const result = await run({ name });
+    writes.push([storage.setItem.mock.callCount(), storage.removeItem.mock.callCount()]);
+    return result;
+  });
+  const save = candidate => saveCandidateSummary(candidate, complete(candidate), null, () => true);
+  assert.equal(await save(quiz), 'saved');
+  const expected = candidateSummarySnapshot(quiz.id);
+  assert.equal(await save(other), 'saved');
+  assert.equal(await saveCandidateSummary(quiz, complete(quiz, 1), expected, () => true), 'saved');
+  const { records } = readCandidateHistory();
+  assert.deepEqual(records.map(record => record.testId), [quiz.id, other.id]);
+  assert.deepEqual(Object.keys(records[0]).sort(), ['completedAt', 'testId', 'testName', 'version', 'winners']);
+  assert.equal(await removeCandidateSummaries(), true);
+  assert.equal(storage.getItem(historyKey), null);
+  assert.equal(storage.getItem(draftKey), 'draft');
+  assert.equal(storage.getItem(legacyKey), 'guest');
+  assert.deepEqual(writes, [[1, 0], [2, 0], [3, 0], [3, 1]]);
+  for (const { arguments: [name, options] } of request.mock.calls) {
+    assert.equal(name, historyKey);
+    assert.equal(options.mode ?? 'exclusive', 'exclusive');
+    assert.equal(options.ifAvailable, true);
+  }
+});
+
+test('a competing first save before lock acquisition prevents a stale write', async context => {
+  const storage = useLocalStorage(context);
+  const other = complete(quiz, 1);
+  useLocks(context, async (name, options, run) => {
+    saveCandidateReport(quiz, other);
+    return run({ name });
+  });
+  const expected = candidateSummarySnapshot(quiz.id);
+  assert.equal(await saveCandidateSummary(quiz, complete(quiz), expected, () => true), 'conflict');
+  assert.equal(storage.setItem.mock.callCount(), 1);
+  assert.deepEqual(readCandidateHistory().records[0].winners.map(item => item.key), other.winners.map(item => item.key));
+});
+
+test('leaving a report while waiting for the lock cancels the pending save', async context => {
+  const storage = useLocalStorage(context);
+  let active = true;
+  useLocks(context, async (name, options, run) => {
+    active = false;
+    return run({ name });
+  });
+  assert.equal(await saveCandidateSummary(quiz, complete(quiz), null, () => active), 'cancelled');
+  assert.equal(storage.setItem.mock.callCount(), 0);
+});
+
+for (const outcome of ['busy', 'unavailable']) {
+  test(`lock outcome "${outcome}" cannot trigger an unlocked write or clear`, async context => {
+    const storage = useLocalStorage(context, { [historyKey]: '[]' });
+    useLocks(context, async (name, options, run) => {
+      if (outcome === 'busy') return run(null);
+      throw new Error('Lock request denied');
+    });
+    assert.equal(await saveCandidateSummary(quiz, complete(quiz), null, () => true), outcome);
+    assert.equal(await removeCandidateSummaries(), false);
+    assert.equal(storage.setItem.mock.callCount(), 0);
+    assert.equal(storage.removeItem.mock.callCount(), 0);
+    assert.equal(storage.getItem(historyKey), '[]');
+  });
+}
+
+test('without Web Locks a later task rechecks consent and cannot undo a clear', async context => {
+  const storage = useLocalStorage(context);
+  useLocks(context);
+  const report = complete(quiz);
+  assert.equal(await saveCandidateSummary(quiz, report, null, () => true), 'saved');
+  const expected = candidateSummarySnapshot(quiz.id);
+  const pending = saveCandidateSummary(quiz, complete(quiz, 1), expected, () => true);
+  await Promise.resolve();
+  storage.removeItem(historyKey);
+  assert.equal(await pending, 'conflict');
+  assert.equal(storage.getItem(historyKey), null);
+  assert.equal(storage.setItem.mock.callCount(), 1);
+  assert.equal(await saveCandidateSummary(quiz, report, null, () => true), 'saved');
+  assert.equal(await removeCandidateSummaries(), true);
+  assert.equal(storage.getItem(historyKey), null);
 });

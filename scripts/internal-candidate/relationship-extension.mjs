@@ -63,8 +63,8 @@ function adaptFiles(files) {
     `export function writeCandidateDraft(test, engine) {\n  if (test?.id === '${id}') return false;`);
   replace(files, storage, 'export function clearCandidateDraft(test) {',
     `export function clearCandidateDraft(test) {\n  if (test?.id === '${id}') return true;`);
-  replace(files, storage, 'export function saveCandidateReport(test, report) {',
-    `export function saveCandidateReport(test, report) {\n  if (test?.id === '${id}') return false;`);
+  replace(files, storage, 'export function saveCandidateReport(test, report, accept = () => true) {',
+    `export function saveCandidateReport(test, report, accept = () => true) {\n  if (test?.id === '${id}') return false;`);
 
   const styles = 'css/product-candidate.css';
   const existing = files.get(styles);

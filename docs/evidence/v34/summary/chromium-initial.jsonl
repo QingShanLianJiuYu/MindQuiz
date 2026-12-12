@@ -1,0 +1,8 @@
+{"event":"start","engine":"chromium","version":"141.0.7390.37","digest":"5ccb95cae2a52e0a81b4692ea0b3c9c6a52f741caddb9cc34e842f92bb0e9c01","origin":"http://127.0.0.1:33739"}
+{"event":"while-dialog-open","replace":false,"prompt":"本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？","old":{"key":"dolphin","hash":"afab669e7dd824191b256c856ddeb048f8a4b9ea82708bf106bcc1bfb8863831"},"beforeAccept":null}
+{"event":"after-confirm","replace":false,"stored":null,"feedbackA":{"message":"本机摘要已有变化，本次没有保存。请核对后再保存。","enabled":true,"success":false}}
+{"event":"pass","scenario":"clear"}
+{"event":"while-dialog-open","replace":true,"prompt":"本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？","old":{"key":"dolphin","hash":"3c945fe10d4cd5e8f5010accbfd08fd42fecc8e870ee7e3a6ed7a9e81fee889e"},"beforeAccept":{"key":"wolf","hash":"a4b6a51c1bd712d598e2b7a8893aa251aca9aa96562122e9f99ece26737c8aae"}}
+{"event":"after-confirm","replace":true,"stored":{"key":"wolf","hash":"a4b6a51c1bd712d598e2b7a8893aa251aca9aa96562122e9f99ece26737c8aae"},"feedbackA":{"message":"本机摘要已有变化，本次没有保存。请核对后再保存。","enabled":true,"success":false}}
+{"event":"pass","scenario":"replace"}
+{"event":"first-saves","roles":["dolphin","fox"],"prompts":[[],[]],"notices":[{"message":"已保存结果摘要到本机历史。","enabled":false,"success":true},{"message":"已保存结果摘要到本机历史。","enabled":false,"success":true}],"stored":{"key":"dolphin","hash":"c49e2cf935723f6d175a1c1a2680962c96616059aac03b26daeade500b64533c"}}

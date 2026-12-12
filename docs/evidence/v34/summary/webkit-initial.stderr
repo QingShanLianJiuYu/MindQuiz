@@ -1,0 +1,14 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+first AssertionError [ERR_ASSERTION]: Only one page can claim its first save was retained
+
+2 !== 1
+
+    at firstSaves (file:///workspace/MindQuiz/tests/ci/product-summary-conflicts-browser.mjs:148:10)
+    at async file:///workspace/MindQuiz/tests/ci/product-summary-conflicts-browser.mjs:170:33 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

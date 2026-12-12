@@ -706,10 +706,23 @@ async function handleCandidateCompleteAction(action, target) {
       product.reportPresentation.goToTop(attempt);
       break;
     case 'candidate-save':
-      if (!attempt.saved) {
-        attempt.saved = product.storage.saveCandidateReport(attempt.test, attempt.report);
-        attempt.reportNotice = attempt.saved ? '已保存结果摘要到本机历史。' :
-          '当前浏览器无法保存，仍可阅读和分享本次报告。';
+      if (!attempt.saved && !target.disabled) {
+        const previous = product.storage.candidateSummarySnapshot(attempt.test.id);
+        if (previous && !window.confirm('本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？')) {
+          target.focus({ preventScroll: true });
+          return;
+        }
+        target.disabled = true;
+        const active = () => isCurrentAttempt(attempt) && attempt.phase === 'complete' &&
+          attempt.screen === 'report' && !attempt.saved && modalContent.contains(target);
+        const status = await product.storage.saveCandidateSummary(attempt.test, attempt.report, previous, active);
+        if (!active()) return;
+        attempt.saved = status === 'saved';
+        attempt.reportNotice = {
+          saved: '已保存结果摘要到本机历史。',
+          conflict: '本机摘要已有变化，本次没有保存。请核对后再保存。',
+          busy: '其他页面正在更新摘要，请稍后再保存。',
+        }[status] || '当前浏览器无法保存，仍可阅读和分享本次报告。';
         product.reportPresentation.show(attempt, '.mq-report-tools [role="status"]');
         refreshHistory();
       }

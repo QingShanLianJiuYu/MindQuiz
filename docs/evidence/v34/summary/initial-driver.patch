@@ -1,0 +1,85 @@
+--- a/tests/ci/product-summary-conflicts-browser.mjs
++++ b/tests/ci/product-summary-conflicts-browser.mjs
+@@ -56,28 +56,6 @@
+   assert.equal(records[0], records[1], 'Tabs did not agree on stored bytes');
+   return summary(records[0]);
+ }
+-async function reopenHistory(tabs) {
+-  const stored = await readBoth(tabs);
+-  const reader = await tabs[0].context().newPage();
+-  try {
+-    await reader.goto(url);
+-    await reader.getByRole('heading', { name: '本机历史', exact: true }).waitFor();
+-    const record = control(reader, 'candidate-history');
+-    assert.equal(await record.count(), stored ? 1 : 0);
+-    let title = null;
+-    if (stored) {
+-      assert.equal(await record.getAttribute('data-record-id'), id);
+-      await record.click();
+-      title = await reader.locator('.mq-history-reader h2').innerText();
+-      assert.equal(title, { dolphin: '海豚', fox: '狐狸', wolf: '狼' }[stored.key]);
+-    }
+-    assert.deepEqual(summary(await history(reader)), stored);
+-    log('readback', { title, stored });
+-    return stored;
+-  } finally {
+-    await reader.close();
+-  }
+-}
+ async function feedback(tab) {
+   const message = (await status(tab).allInnerTexts()).join(' ');
+   return { message, enabled: await save(tab).isEnabled(), success: message.includes('已保存结果摘要') };
+@@ -113,7 +91,6 @@
+       return next;
+     }
+     await control(second, 'candidate-clear-history').click({ timeout: 4000 });
+-    await control(second, 'candidate-history').waitFor({ state: 'detached', timeout: 4000 });
+     assert.equal(await control(second, 'candidate-history').count(), 0);
+     assert.equal(await history(second), null);
+     return null;
+@@ -132,7 +109,7 @@
+   }
+   await status(first).waitFor();
+   const feedbackA = await feedback(first);
+-  const stored = await reopenHistory(tabs);
++  const stored = await readBoth(tabs);
+   log('after-confirm', { replace, stored, feedbackA });
+   assert.deepEqual(stored, beforeAccept, 'Stale consent must not replace the second tab’s decision');
+   assert.equal(feedbackA.success, false);
+@@ -143,13 +120,11 @@
+ async function firstSaves(tabs) {
+   const roles = ['dolphin', 'fox'];
+   const prompts = [[], []];
+-  const dismissed = tabs.map((tab, index) => new Promise((resolve, reject) => {
++  await Promise.all(tabs.map(async (tab, index) => {
+     tab.on('dialog', async dialog => {
+       prompts[index].push({ type: dialog.type(), message: dialog.message() });
+-      await dialog.dismiss().then(resolve, reject);
++      await dialog.dismiss();
+     });
+-  }));
+-  await Promise.all(tabs.map(async (tab, index) => {
+     await answer(tab, roles[index]);
+     const button = save(tab);
+     await button.scrollIntoViewIfNeeded();
+@@ -161,13 +136,17 @@
+   // Both presses are held before dispatching either release. Do not patch storage,
+   // the score engine, timers or the application handlers to manufacture a race.
+   await Promise.all(tabs.map(tab => tab.mouse.up()));
+-  await Promise.all(tabs.map((tab, index) => Promise.race([status(tab).waitFor(), dismissed[index]])));
++  await Promise.all(tabs.map((tab, index) => tab.waitForFunction(() => {
++    const button = document.querySelector('[data-action="candidate-save"]');
++    return document.querySelector('.mq-report-tools [role="status"]') || document.activeElement === button && !button.disabled;
++  }).then(async () => {
++    if (!prompts[index].length) await status(tab).waitFor();
++  })));
+   const notices = await Promise.all(tabs.map(feedback));
+-  const stored = await reopenHistory(tabs);
++  const stored = await readBoth(tabs);
+   log('first-saves', { roles, prompts, notices, stored });
+   assert.equal(notices.filter(s => s.success).length, 1, 'Only one page can claim its first save was retained');
+   const winner = notices.findIndex(s => s.success);
+-  assert.deepEqual(prompts[winner], []);
+   assert.equal(stored.key, roles[winner]);
+   assert.equal(notices[winner].enabled, false);
+   const loser = 1 - winner;

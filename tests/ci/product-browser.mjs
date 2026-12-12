@@ -678,9 +678,39 @@ async function verifyShare(page, site, id, filename, expected, {
   return { ...png, variant, artwork: preview.assets, invitationHash: createHash('sha256').update(invitation.png).digest('hex') };
 }
 
+const historyKey = 'mindquiz.p02-r01.history';
+
+async function verifyInterruptedHistoryRead(page, site, previous) {
+  const id = 'spirit-animal';
+  const fixture = fixtures[id];
+  await openIntro(page, site, id);
+  await action(page, 'start-test').click();
+  await answerQuestions(page, fixture, fixture.ordinary.answers, 'click');
+  await assertResult(page, site, id, fixture.ordinary);
+  // Fail only the next history read. A second read would succeed and could overwrite
+  // the saved lion with the new owl if the first error were treated as empty history.
+  await page.evaluate(key => {
+    const original = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (name) {
+      if (this !== localStorage || name !== key) return original.call(this, name);
+      Storage.prototype.getItem = original;
+      throw new DOMException('Simulated one-time history read failure', 'SecurityError');
+    };
+  }, historyKey);
+  await action(page, 'candidate-save').click();
+  const status = modal(page).locator('.mq-report-tools [role="status"]');
+  await status.waitFor();
+  assert.equal(await page.evaluate(key => localStorage.getItem(key), historyKey), previous,
+    'an unreadable history must not authorize replacement');
+  assert.match(await status.innerText(), /保存失败|无法保存|未能保存|存储不可用|无法读取/);
+  assert.ok(await action(page, 'candidate-save').isEnabled(), 'the user can retry after a read failure');
+  await action(page, 'close-modal').first().click();
+  await modal(page).locator('[data-result-key]').waitFor({ state: 'hidden' });
+}
+
 async function verifyHistory(page, site, filename, id, expected) {
   const entries = page.locator('#history-container [data-action="candidate-history"]');
-  const stored = () => page.evaluate(() => localStorage.getItem('mindquiz.p02-r01.history'));
+  const stored = () => page.evaluate(key => localStorage.getItem(key), historyKey);
   const legacyRecord = '[{"testId":"spirit-animal","resultKey":"owl","resultName":"既有记录"}]';
   await page.evaluate(record => localStorage.setItem('quiz_site_history:guest', record), legacyRecord);
   assert.equal(await entries.count(), 0, 'report and PNG download did not silently save history');
@@ -690,6 +720,7 @@ async function verifyHistory(page, site, filename, id, expected) {
   const testName = await page.locator(`.mq-test[data-test-id="${id}"] strong`).textContent();
   await action(page, 'candidate-save').click();
   const status = modal(page).locator('.mq-report-tools [role="status"]');
+  await status.filter({ hasText: /已保存结果摘要/ }).waitFor();
   assert.match(await status.innerText(), /已保存结果摘要/);
   assert.ok(await status.evaluate(node => node === document.activeElement));
   assert.equal(await action(page, 'candidate-save').isDisabled(), true);
@@ -726,10 +757,15 @@ async function verifyHistory(page, site, filename, id, expected) {
   await modal(page).getByRole('button', { name: '返回本机历史', exact: true }).click();
   await history.waitFor({ state: 'hidden' });
   assert.ok(await entries.first().evaluate(node => node === document.activeElement));
+  if (id === 'spirit-animal' && expected === fixtures[id].modified) {
+    await verifyInterruptedHistoryRead(page, site, storedResult);
+  }
   await page.locator('#history-container [data-action="candidate-clear-history"]').click();
   const confirm = page.getByRole('button', { name: /确认清除/ });
   if (await confirm.isVisible()) await confirm.click();
+  await page.locator('#history-container [role="status"]').filter({ hasText: /已清除本机历史/ }).waitFor();
   await entries.first().waitFor({ state: 'hidden' });
+  assert.equal(await stored(), null, 'clear removed the summary before reloading');
   await page.reload();
   await visiblePage(page, id);
   assert.equal(await entries.count(), 0, 'cleared history does not return after refresh');

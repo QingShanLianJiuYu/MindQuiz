@@ -1,4 +1,4 @@
-import { clearCandidateHistory, readCandidateHistory } from './productStorage.js';
+import { removeCandidateSummaries, readCandidateHistory } from './productStorage.js';
 import { renderCandidateHistory } from './productView.js';
 
 export function mountCandidateHistory(container, openRecord) {
@@ -13,9 +13,11 @@ export function mountCandidateHistory(container, openRecord) {
     notice = '';
   }
 
-  container.addEventListener('click', (event) => {
-    if (event.target.closest('[data-action="candidate-clear-history"]')) {
-      notice = clearCandidateHistory() ? '已清除本机历史。' : '浏览器未允许清除本机历史。';
+  container.addEventListener('click', async (event) => {
+    const clear = event.target.closest('[data-action="candidate-clear-history"]');
+    if (clear && !clear.disabled) {
+      clear.disabled = true;
+      notice = await removeCandidateSummaries() ? '已清除本机历史。' : '暂时无法清除本机历史，请稍后重试。';
       refresh();
       const heading = container.querySelector('h2');
       if (heading) {

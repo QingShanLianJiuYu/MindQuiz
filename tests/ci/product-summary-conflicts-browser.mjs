@@ -1,0 +1,246 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const heldOnly = process.argv.includes('--held-lock');
+const [artifact, source] = process.argv.slice(2).filter(arg => arg !== '--held-lock');
+assert.ok(artifact, 'Provide a standalone candidate directory and optionally its source checkout.');
+const root = resolve(artifact);
+const internal = existsSync(resolve(root, 'internal-manifest.json'));
+const manifest = await readFile(resolve(root, internal ? 'internal-manifest.json' : 'artifact-manifest.json'));
+const scripts = source ? pathToFileURL(resolve(source, 'scripts') + '/') : new URL('../../scripts/', import.meta.url);
+const server = internal
+  ? await (await import(new URL('serve-internal-candidate.mjs', scripts))).startInternalCandidate(root, { profile: 'v32' })
+  : await (await import(new URL('serve-candidate-artifact.mjs', scripts))).startCandidateArtifact({ root });
+const requireBrowser = createRequire(process.env.QA_BROWSER_DIR
+  ? resolve(process.env.QA_BROWSER_DIR, 'package.json') : import.meta.url);
+const { chromium, webkit } = requireBrowser('playwright');
+const engine = process.env.MQ_INTERNAL_WEBKIT === '1' ? webkit : chromium;
+const executablePath = engine === webkit ? process.env.MQ_WEBKIT_EXECUTABLE : process.env.MQ_CHROMIUM_EXECUTABLE;
+const browser = await engine.launch({ executablePath });
+const url = server.origin + '/candidate/';
+const id = 'spirit-animal';
+const historyKey = 'mindquiz.p02-r01.history';
+const confirmText = '本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？';
+const changed = '本机摘要已有变化，本次没有保存。请核对后再保存。';
+const busy = '其他页面正在更新摘要，请稍后再保存。';
+const sha = value => createHash('sha256').update(value).digest('hex');
+const log = (event, details) => console.log(JSON.stringify({ event, ...details }));
+const answers = { dolphin: 'AAAAAACDCB', fox: 'CDBADBBCAC', wolf: 'ADBDABCAAC' };
+const control = (tab, action) => tab.locator('[data-action="' + action + '"]');
+const save = tab => control(tab, 'candidate-save');
+const status = tab => tab.locator('.mq-report-tools [role="status"]');
+const history = tab => tab.evaluate(key => localStorage.getItem(key), historyKey);
+const summary = raw => {
+  if (raw === null) return null;
+  const entries = JSON.parse(raw);
+  assert.equal(entries.length, 1);
+  const [record] = entries;
+  assert.equal(record.testId, id);
+  assert.deepEqual(Object.keys(record).sort(), ['completedAt', 'testId', 'testName', 'version', 'winners']);
+  assert.equal(record.winners.length, 1);
+  return { key: record.winners[0].key, hash: sha(raw) };
+};
+async function answer(tab, key) {
+  await tab.goto(url + 'tests/' + id);
+  await control(tab, 'start-test').click();
+  for (const letter of answers[key]) {
+    await tab.locator('#modal-content [data-option-id$="-' + letter + '"]').click();
+    await control(tab, 'next-question').click();
+  }
+  await tab.locator('[data-result-key="' + key + '"]').waitFor();
+  assert.equal(await tab.locator('[data-result-key]').count(), 1);
+  assert.equal(new URL(tab.url()).origin, server.origin);
+}
+async function readBoth(tabs) {
+  const records = await Promise.all(tabs.map(history));
+  assert.equal(records[0], records[1], 'Tabs did not agree on stored bytes');
+  return summary(records[0]);
+}
+async function reopenHistory(tabs) {
+  const stored = await readBoth(tabs);
+  const reader = await tabs[0].context().newPage();
+  try {
+    await reader.goto(url);
+    await reader.getByRole('heading', { name: '本机历史', exact: true }).waitFor();
+    const record = control(reader, 'candidate-history');
+    assert.equal(await record.count(), stored ? 1 : 0);
+    let title = null;
+    if (stored) {
+      assert.equal(await record.getAttribute('data-record-id'), id);
+      await record.click();
+      title = await reader.locator('.mq-history-reader h2').innerText();
+      assert.equal(title, { dolphin: '海豚', fox: '狐狸', wolf: '狼' }[stored.key]);
+    }
+    assert.deepEqual(summary(await history(reader)), stored);
+    log('readback', { title, stored });
+    return stored;
+  } finally {
+    await reader.close();
+  }
+}
+async function feedback(tab) {
+  const message = (await status(tab).allInnerTexts()).join(' ');
+  return { message, enabled: await save(tab).isEnabled(), success: message.includes('已保存结果摘要') };
+}
+
+async function duringConfirm(tabs, replace) {
+  const [first, second] = tabs;
+  await answer(first, 'dolphin');
+  await save(first).click();
+  await status(first).waitFor();
+  const old = summary(await history(first));
+  assert.equal(old.key, 'dolphin');
+  await Promise.all([answer(first, 'fox'), replace ? answer(second, 'wolf') : second.goto(url)]);
+  await control(second, 'candidate-history').waitFor({ state: 'attached' });
+  assert.deepEqual(await readBoth(tabs), old);
+
+  const dialog = first.waitForEvent('dialog');
+  const click = save(first).click({ timeout: 15000 });
+  const pending = await dialog;
+  assert.equal(pending.type(), 'confirm');
+  assert.equal(pending.message(), confirmText);
+  const intervening = async () => {
+    if (replace) {
+      const confirmation = second.waitForEvent('dialog', { timeout: 4000 });
+      const writing = save(second).click();
+      const other = await confirmation;
+      assert.equal(other.type(), 'confirm');
+      assert.equal(other.message(), confirmText);
+      await other.accept();
+      await writing;
+      await status(second).waitFor();
+      assert.ok((await feedback(second)).success);
+      const next = summary(await history(second));
+      assert.equal(next.key, 'wolf');
+      return next;
+    }
+    await control(second, 'candidate-clear-history').click({ timeout: 4000 });
+    await control(second, 'candidate-history').waitFor({ state: 'detached', timeout: 4000 });
+    assert.equal(await control(second, 'candidate-history').count(), 0);
+    assert.equal(await history(second), null);
+    return null;
+  };
+  let beforeAccept;
+  let timer;
+  try {
+    beforeAccept = await Promise.race([intervening(), new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('No confirmed second-tab change during the dialog')), 5500);
+    })]);
+    log('while-dialog-open', { replace, prompt: pending.message(), old, beforeAccept });
+  } finally {
+    clearTimeout(timer);
+    await pending.accept();
+    await click;
+  }
+  await status(first).waitFor();
+  const feedbackA = await feedback(first);
+  const stored = await reopenHistory(tabs);
+  log('after-confirm', { replace, stored, feedbackA });
+  assert.deepEqual(stored, beforeAccept, 'Stale consent must not replace the second tab’s decision');
+  assert.equal(feedbackA.success, false);
+  assert.ok(feedbackA.enabled);
+  assert.equal(feedbackA.message, changed);
+}
+
+async function firstSaves(tabs) {
+  const roles = ['dolphin', 'fox'];
+  const prompts = [[], []];
+  const dismissed = tabs.map((tab, index) => new Promise((resolve, reject) => {
+    tab.on('dialog', async dialog => {
+      prompts[index].push({ type: dialog.type(), message: dialog.message() });
+      await dialog.dismiss().then(resolve, reject);
+    });
+  }));
+  await Promise.all(tabs.map(async (tab, index) => {
+    await answer(tab, roles[index]);
+    const button = save(tab);
+    await button.scrollIntoViewIfNeeded();
+    const box = await button.boundingBox();
+    await tab.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await tab.mouse.down();
+  }));
+  assert.equal(await readBoth(tabs), null);
+  // Both presses are held before dispatching either release. Do not patch storage,
+  // the score engine, timers or the application handlers to manufacture a race.
+  await Promise.all(tabs.map(tab => tab.mouse.up()));
+  await Promise.all(tabs.map((tab, index) => Promise.race([status(tab).waitFor(), dismissed[index]])));
+  const notices = await Promise.all(tabs.map(feedback));
+  const stored = await reopenHistory(tabs);
+  log('first-saves', { roles, prompts, notices, stored });
+  assert.equal(notices.filter(s => s.success).length, 1, 'Only one page can claim its first save was retained');
+  const winner = notices.findIndex(s => s.success);
+  assert.deepEqual(prompts[winner], []);
+  assert.equal(stored.key, roles[winner]);
+  assert.equal(notices[winner].enabled, false);
+  const loser = 1 - winner;
+  assert.ok(notices[loser].enabled);
+  if (prompts[loser].length) {
+    assert.equal(prompts[loser].length, 1);
+    assert.equal(prompts[loser][0].type, 'confirm');
+    assert.equal(prompts[loser][0].message, confirmText);
+  } else {
+    assert.ok([changed, busy].includes(notices[loser].message));
+  }
+}
+
+async function heldLock(tabs) {
+  const [writer, holder] = tabs;
+  await Promise.all([answer(writer, 'fox'), holder.goto(url)]);
+  assert.equal(await readBoth(tabs), null);
+  // An actual exclusive Web Lock in another tab. No storage or API stubs.
+  const lock = await holder.evaluateHandle(name => new Promise((acquired, reject) => {
+    const done = navigator.locks.request(name, () => new Promise(release => {
+      acquired({ release, done });
+    }));
+    done.catch(reject);
+  }), historyKey);
+  try {
+    await save(writer).click();
+    await status(writer).waitFor();
+    const notice = await feedback(writer);
+    const stored = await readBoth(tabs);
+    log('held-lock', { notice, stored });
+    assert.deepEqual(notice, { message: busy, enabled: true, success: false });
+    assert.equal(stored, null);
+  } finally {
+    await lock.evaluate(async ({ release, done }) => { release(); await done; });
+    await lock.dispose();
+  }
+  assert.equal(await readBoth(tabs), null);
+  await save(writer).click();
+  await status(writer).filter({ hasText: '已保存结果摘要' }).waitFor();
+  const notice = await feedback(writer);
+  const stored = await reopenHistory(tabs);
+  log('after-release-retry', { notice, stored });
+  assert.equal(notice.success, true);
+  assert.equal(notice.enabled, false);
+  assert.equal(stored.key, 'fox');
+}
+
+log('start', { engine: engine.name(), version: browser.version(), digest: sha(manifest), origin: server.origin });
+try {
+  for (const scenario of heldOnly ? ['held-lock'] : ['clear', 'replace', 'first', 'held-lock']) {
+    const context = await browser.newContext({ viewport: { width: 375, height: 812 } });
+    context.setDefaultTimeout(8000);
+    try {
+      const tabs = [await context.newPage(), await context.newPage()];
+      if (scenario === 'first') await firstSaves(tabs);
+      else if (scenario === 'held-lock') await heldLock(tabs);
+      else await duringConfirm(tabs, scenario === 'replace');
+      log('pass', { scenario });
+    } catch (error) {
+      console.error(scenario, error);
+      process.exitCode = 1;
+    } finally {
+      await context.close();
+    }
+  }
+} finally {
+  await browser.close();
+  await server.close();
+}

@@ -201,6 +201,7 @@ try {
   const localSummary = () => page.evaluate(key => localStorage.getItem(key), historyKey);
   assert.equal(await localSummary(), null);
   await record(page, 'candidate-save').click();
+  await page.locator('#modal-content .mq-report-tools [role="status"]').filter({ hasText: /已保存结果摘要/ }).waitFor();
   const saved = await localSummary();
   const [summary] = JSON.parse(saved);
   assert.deepEqual(Object.keys(summary).sort(), ['completedAt', 'testId', 'testName', 'version', 'winners']);
