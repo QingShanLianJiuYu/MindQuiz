@@ -9,6 +9,7 @@ on:
       - 'tests/ci/rebuild-candidate.ps1'
       - 'scripts/package-candidate.mjs'
       - 'scripts/candidate-delivery/**'
+      - 'docs/evidence/v34/profiles.json'
       - 'scripts/build-candidate.mjs'
       - 'scripts/build-internal-candidate.mjs'
       - 'scripts/internal-candidate/**'
@@ -57,9 +58,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Exact packaging failed ($LASTEXITCODE)." }
           $receipt = Get-Content (Join-Path $env:RUNNER_TEMP 'mindquiz-receipt.json') -Raw | ConvertFrom-Json
           tests/ci/candidate-delivery-windows.ps1 -Archive $receipt.archive -Sha256 $receipt.zipSha256 -Commit $env:GITHUB_SHA -OldNodeDirectory $env:MQ_WINDOWS_OLD_NODE_DIR
-      - name: Verify pinned owner rebuilds and live previews for all three scopes
+      - name: Verify pinned owner rebuilds and isolated catalog, story and authoring previews
         shell: pwsh
         run: |
-          foreach ($scope in 'five', 'six', 'v32') {
+          foreach ($scope in 'five', 'six', 'v32', 'night-shop', 'resume-task', 'workbench') {
             tests/ci/rebuild-candidate.ps1 -Scope $scope -OldNodeDirectory $env:MQ_WINDOWS_OLD_NODE_DIR
           }

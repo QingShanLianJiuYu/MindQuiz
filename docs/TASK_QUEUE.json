@@ -4503,6 +4503,34 @@
       "blocker": null,
       "unblock_when": null,
       "next": "真实复现 v2 未导出而 v3 已确认的切换情形，保护最新文件和旧快照"
+    },
+    {
+      "id": "MQD-145",
+      "stage": "V3.4",
+      "track": "C",
+      "title": "在同一台 Windows 电脑单独体验小店故事和工作台",
+      "user_value": "让负责人只选体验内容即可复建，免手工拼接检出与构建命令",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
+      "acceptance": [
+        "从固定源独立复建所有范围，不给普通包增加编辑或草稿文件",
+        "Windows 实测五项、六项、十二项、两份 D 及工作台，分别核对清单和环回保护"
+      ],
+      "files": [
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml",
+        "docs/evidence/v34/profiles.json",
+        "docs/RC15.md"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "重跑准确功能提交及每项入口，复核固定脚本文件。"
     }
   ]
 }

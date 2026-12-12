@@ -5,11 +5,15 @@
 .EXAMPLE
     ./Rebuild-MindQuiz.ps1 -Scope five
 .EXAMPLE
+    ./Rebuild-MindQuiz.ps1 -Scope night-shop
+.EXAMPLE
+    ./Rebuild-MindQuiz.ps1 -Scope workbench
+.EXAMPLE
     ./Rebuild-MindQuiz.ps1 -Scope v32 -CheckOnly
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('five', 'six', 'v32', IgnoreCase = $false)]
+    [ValidateSet('five', 'six', 'v32', 'night-shop', 'resume-task', 'workbench', IgnoreCase = $false)]
     [string]$Scope = 'five',
     [switch]$CheckOnly
 )
@@ -18,13 +22,15 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # Pin both the source and the static bytes. Never follow a moving branch.
-$commit = '701c70cc186b18042b577855dd80caa016b2f43a'
+$commit = '7a73c0435a38b11b6406dd7f3d819c1f4c286366'
 $repository = 'https://github.com/QingShanLianJiuYu/MindQuiz.git'
 $lock = '90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258'
 $expected = @{
-    five = @{ Count = 5;  Files = 46; Digest = '3f45addbfc55e98bf7bef72c71bc573c170a4be78c849a3f9736c8ab898429a0' }
-    six  = @{ Count = 6;  Files = 52; Digest = '7c52cd3f0bf8a0d8db969a592d948ca55f0efa846e47d92da2ce293c6f9642ee' }
-    v32  = @{ Count = 12; Files = 92; Digest = '023d44f5840f144309ddbe3dce009e8a49009e40861e2f75dff7c910a567150f' }
+    five = @{ Count = 5;  Files = 46; Digest = 'e074dedb1649224a3d09b586798a9627681cbec12baf7f9d424446c01ab2a502' }
+    six  = @{ Count = 6;  Files = 52; Digest = '85a86a3f5c917f53cd40ed3372a43386b056ce46f59d4dab903302113b3d6ade' }
+    v32  = @{ Count = 12; Files = 92; Digest = 'b00bcf731ab258c0fb2e8edf0e7aae1227f91f5105e2cc74bc2cc3302894bf74' }
+    'resume-task' = @{ Count = 1; Files = 20; Digest = 'c330a0b65c37ccee831ca196a9071c689c6e8c70c5286a399b6b18e77c03fda4' }
+    'night-shop' = @{ Count = 1; Files = 22; Digest = 'e7ebf7255a709984a35fd7bd7f5d47936479ae179786ffe338dca313e58d0ce7' }
 }
 
 function Resolve-MindQuizTool([string]$Name) {
@@ -93,6 +99,38 @@ try {
         $null = Invoke-MindQuizTool $npm $install
     }
     Write-Host 'Building and independently checking the static files...'
+    # Authoring and standalone drafts never enter the packaged catalog.
+    if ($Scope -in 'workbench', 'night-shop', 'resume-task') {
+        if ($Scope -eq 'workbench') {
+            $target = $expected.v32
+            $build = 'scripts/build-internal-candidate.mjs'
+            $null = Invoke-MindQuizTool $node @($build, '--internal-v32', $unpacked)
+            $null = Invoke-MindQuizTool $node @($build, '--verify-internal-v32', $unpacked)
+            $launch = @('scripts/serve-content-inspector.mjs', 'v32', $unpacked)
+        } else {
+            $target = $expected[$Scope]
+            $build = 'scripts/build-workbench-candidate.mjs'
+            $null = Invoke-MindQuizTool $node @($build, "scripts/content-workbench/examples/$Scope.json", $unpacked)
+            $null = Invoke-MindQuizTool $node @($build, '--verify', $unpacked)
+            $launch = @($build, '--serve', $unpacked)
+        }
+        $path = Join-Path $unpacked 'internal-manifest.json'
+        $digest = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+        $manifest = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
+        if ($digest -cne $target.Digest -or $manifest.testIds.Count -ne $target.Count -or
+            ($manifest.files.Count + 1) -ne $target.Files -or
+            ($Scope -ne 'workbench' -and $manifest.testIds[0] -cne $Scope)) {
+            throw 'Isolated preview does not match the trusted scope or SHA-256.'
+        }
+        Write-Host "Manifest SHA-256: $digest"
+        Write-Host "Verified $($target.Count) tests and $($target.Files) files in $unpacked"
+        if ($CheckOnly) {
+            return [pscustomobject]@{ scope = $Scope; source = $commit; manifestSha256 = $digest }
+        }
+        Write-Host 'Open the local address below. Press Ctrl+C to stop.'
+        Invoke-MindQuizTool $node $launch
+        return
+    }
     $receipt = Invoke-MindQuizTool $node @('scripts/package-candidate.mjs', $Scope, $commit, $delivery) | ConvertFrom-Json
 } finally {
     Pop-Location

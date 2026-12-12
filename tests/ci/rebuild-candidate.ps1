@@ -1,7 +1,7 @@
 #Requires -Version 7.2
 [CmdletBinding()]
 param(
-    [ValidateSet('five', 'six', 'v32')]
+    [ValidateSet('five', 'six', 'v32', 'night-shop', 'resume-task', 'workbench', IgnoreCase = $false)]
     [string]$Scope = 'five',
     [string]$OldNodeDirectory
 )
@@ -9,19 +9,39 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $entry = Join-Path $PSScriptRoot '../../scripts/candidate-delivery/Rebuild-MindQuiz.ps1'
-$source = '701c70cc186b18042b577855dd80caa016b2f43a'
+$source = '7a73c0435a38b11b6406dd7f3d819c1f4c286366'
 $profiles = Get-Content (Join-Path $PSScriptRoot '../../docs/evidence/v34/profiles.json') -Raw | ConvertFrom-Json
-$expected = $profiles.profiles | Where-Object name -CEQ $Scope
+$editing = $Scope -ceq 'workbench'
+$standalone = $Scope -cin 'night-shop', 'resume-task'
+$packaged = $Scope -cin 'five', 'six', 'v32'
+$sourceProfile = if ($editing) { 'v32' } else { $Scope }
+$route = if ($editing) { '/content-inspector/' } elseif ($standalone) { '/' } else { '/candidate/' }
+$expected = $profiles.profiles | Where-Object name -CEQ $sourceProfile
 if ($profiles.commit -cne $source -or @($expected).Count -ne 1) { throw 'Pinned source or scope mismatch.' }
+if ($standalone -and ($expected.catalog.Count -ne 1 -or $expected.catalog[0] -cne $Scope)) {
+    throw 'An isolated content candidate must have exactly the requested ID.'
+}
 
 function Assert-Refused([hashtable]$Options, [string]$Pattern) {
     try {
+        if (-not $Options.ContainsKey('Scope')) { $Options.Scope = $Scope }
         $null = & $entry @Options -CheckOnly
     } catch {
         if ("$($_.FullyQualifiedErrorId) $_" -notmatch $Pattern) { throw }
         return
     }
     throw "Expected rejection matching $Pattern."
+}
+
+function Read-LocalFile([string]$Uri, [string]$Type) {
+    $reply = Invoke-WebRequest -Uri $Uri -NoProxy -TimeoutSec 8 -MaximumRedirection 0
+    if ($reply.StatusCode -ne 200 -or ($reply.Headers['Content-Type'] -join '') -notlike "$Type*" -or
+        ($reply.Headers['Content-Security-Policy'] -join '') -notmatch "connect-src 'none'" -or
+        ($reply.Headers['Cache-Control'] -join '') -notmatch 'no-store' -or
+        ($reply.Headers['X-Content-Type-Options'] -join '') -ne 'nosniff') {
+        throw "Expected isolated $Type content at $Uri."
+    }
+    return $reply
 }
 
 Assert-Refused @{ Scope = 'unreviewed' } 'ParameterArgumentValidationError'
@@ -65,31 +85,87 @@ try {
         $line = $pending.Result
         if ($null -eq $line) { throw 'Rebuild ended without a loopback URL.' }
         $log.Add($line)
-    } until ($line -match '^http://127\.0\.0\.1:\d+/candidate/$')
+    } until ($line -match '^https?://')
+    if ($line -cnotmatch ('^http://127\.0\.0\.1:\d+' + [regex]::Escape($route) + '$')) {
+        throw "Unexpected listener or entry route for $Scope."
+    }
     $url = $line
     $origin = ([uri]$url).GetLeftPart([UriPartial]::Authority)
+    $zipRows = @($log -cmatch '^ZIP SHA-256:')
+    $zipDigest = $null
+    if ($packaged) {
+        if ($zipRows.Count -ne 1 -or $zipRows[0] -cnotmatch '^ZIP SHA-256: [a-f0-9]{64}$') {
+            throw 'Missing or malformed package digest.'
+        }
+        $zipDigest = $zipRows[0].Split(' ')[-1]
+    } elseif ($zipRows.Count) {
+        throw 'An editor or isolated D candidate must not produce a ZIP.'
+    }
     if ($log[0] -notlike "*/ $Scope / $source" -or
         $log -cnotcontains "Manifest SHA-256: $($expected.manifest_sha256)" -or
-        -not ($log -cmatch '^ZIP SHA-256: [a-f0-9]{64}$') -or
         -not ($log -clike "Verified $($expected.catalog.Count) tests and $($expected.file_count) files in *")) {
         throw 'Scope, source or digest mismatch.'
     }
-    $catalog = Invoke-WebRequest -Uri $url -NoProxy -TimeoutSec 8
-    if ($catalog.StatusCode -ne 200 -or $catalog.Headers['Content-Security-Policy'] -notmatch "connect-src 'none'") {
-        throw 'Expected an isolated local catalog.'
-    }
+    $catalog = Read-LocalFile $url 'text/html'
     $foreign = Invoke-WebRequest -Uri $url -Headers @{ Host = 'foreign.invalid' } -NoProxy -SkipHttpErrorCheck -TimeoutSec 8
     $post = Invoke-WebRequest -Uri $url -Method Post -NoProxy -SkipHttpErrorCheck -TimeoutSec 8
     if ($foreign.StatusCode -ne 403 -or $post.StatusCode -ne 405) { throw 'Loopback request guards failed.' }
-    foreach ($file in 'receipt.json', 'start.mjs', 'scripts/candidate-delivery/Rebuild-MindQuiz.ps1') {
-        $denied = Invoke-WebRequest -Uri "$origin/$file" -NoProxy -SkipHttpErrorCheck -TimeoutSec 8
+    $blocked = @('receipt.json', 'start.mjs', 'scripts/candidate-delivery/Rebuild-MindQuiz.ps1',
+        'internal-manifest.json', 'artifact-manifest.json', 'scripts/content-workbench/admissions.json')
+    foreach ($id in 'night-shop', 'resume-task') {
+        $blocked += @("scripts/content-workbench/examples/$id.json", "content-workbench/examples/$id.json", "candidate/tests/$id/")
+    }
+    if (-not $packaged) { $blocked += @('candidate/', 'candidate/index.html', 'js/candidate-boot.js') }
+    if (-not $editing) {
+        $blocked += @('content-inspector/', 'content-inspector/snapshot.js', 'content-workbench/',
+            'content-workbench/index.html', 'content-workbench/editor.js')
+    }
+    if (-not $standalone) {
+        $blocked += @('internal/start.js', 'internal/runtime.js')
+        if ($catalog.Content -cmatch 'id="snapshot"|night-shop|resume-task') { throw 'Unexpected standalone content.' }
+    }
+
+    $contentId = $null
+    if ($editing) {
+        $blocked += @('', 'index.html')
+        if ($catalog.Content -cnotmatch 'id="open-workbench" href="/content-workbench/"') {
+            throw 'Inspector has no editor link.'
+        }
+        $registry = Read-LocalFile "$origin/content-inspector/snapshot.js" 'text/javascript'
+        $editor = Read-LocalFile "$origin/content-workbench/" 'text/html'
+        if ($registry.Content -cnotmatch '"profile":"v32"' -or $registry.Content -cnotmatch $expected.manifest_sha256 -or
+            $editor.Content -cnotmatch 'src="/content-workbench/editor.js"' -or
+            $editor.Content -cnotmatch $expected.manifest_sha256 -or $editor.Content -cnotmatch 'id="import-file"') {
+            throw 'Expected the verified twelve-item source and active editor controls.'
+        }
+        foreach ($asset in 'content-inspector/inspector.js', 'content-workbench/editor.js', 'content-workbench/runtime.js') {
+            $null = Read-LocalFile "$origin/$asset" 'text/javascript'
+        }
+    } elseif ($standalone) {
+        $data = [regex]::Matches($catalog.Content, '<div hidden id="snapshot">([^<]+)</div>')
+        if ($data.Count -ne 1 -or $catalog.Content -cnotmatch 'src="/internal/start.js"') {
+            throw 'Expected a standalone product with one inert snapshot.'
+        }
+        $item = [Net.WebUtility]::HtmlDecode($data[0].Groups[1].Value) | ConvertFrom-Json
+        $contentId = $item.id
+        if ($contentId -cne $Scope -or $item.storage -cne 'session-only' -or $item.publication -cne 'pending') {
+            throw 'Wrong content ID, persistence or publication policy.'
+        }
+        foreach ($asset in 'start', 'runtime', 'contract') {
+            $null = Read-LocalFile "$origin/internal/$asset.js" 'text/javascript'
+        }
+    } else {
+        $null = Read-LocalFile "$origin/js/candidate-boot.js" 'text/javascript'
+    }
+    foreach ($file in $blocked) {
+        $denied = Invoke-WebRequest -Uri "$origin/$file" -NoProxy -SkipHttpErrorCheck -TimeoutSec 8 -MaximumRedirection 0
         if ($denied.StatusCode -ne 404) { throw "Private file exposed: $file" }
     }
     [ordered]@{
         check = 'owner foreground rebuild'; os = [Environment]::OSVersion.VersionString
         pwsh = $PSVersionTable.PSVersion.ToString(); source = $source; scope = $Scope
         manifestSha256 = $expected.manifest_sha256; files = $expected.file_count
-        zipSha256 = ($log -cmatch '^ZIP SHA-256: ')[0].Split(' ')[-1]
+        zipSha256 = $zipDigest; route = $route; editor = $editing; contentId = $contentId; isolatedPaths = $blocked.Count
         rejected = @('unreviewed', 'GIT_WORK_TREE', 'production', 'missing Git')
         oldNodeChecked = [bool]$OldNodeDirectory
         loopback = '127.0.0.1'; home = $catalog.StatusCode; foreignHost = $foreign.StatusCode
