@@ -1,0 +1,26 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+same three content hashes true
+same version with reordered object keys 版本冲突，同一版本有不同内容，导入已取消。请回到来源另存新版本。
+editing valid named directions 还有 1 处结构错误。选择下方问题定位字段。questions.0.options.0.scores · 至少给一个结果加分，权重须为 1 至 9 的整数，无分请移除该方向。 dialogs [] pageerrors [ "Cannot read properties of null (reading 'cover')" ]
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   "Cannot read properties of null (reading 'cover')"
++ ]
+- []
+
+    at file:///workspace/work/contract-review.mjs:38:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ "Cannot read properties of null (reading 'cover')" ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

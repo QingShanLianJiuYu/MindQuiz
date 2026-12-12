@@ -148,3 +148,8 @@ summary { cursor: pointer; width: fit-content; color: var(--accent); font-weight
   .directory-list button[aria-pressed="true"] { border-inline-start-color: CanvasText; }
   :focus-visible { outline-color: CanvasText; }
 }
+
+#open-workbench { margin-inline-start: auto; color: var(--accent); font-weight: 650; text-underline-offset: 4px; }
+@media (max-width: 34rem) {
+  .masthead:has(#open-workbench) { flex-wrap: wrap; gap: .4rem; }
+}

@@ -1,0 +1,128 @@
+body { margin: 0; }
+[hidden] { display: none !important; }
+#editor {
+  --ink: #203830;
+  --muted: #52675e;
+  --green: #235849;
+  --paper: #fffef9;
+  --rule: #c7cfc6;
+  --pale: #e1ede4;
+  --reading: "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
+  color: var(--ink);
+  font: 1rem/1.62 "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: #f2efe6;
+  min-height: 100vh;
+  overflow-wrap: anywhere;
+}
+#editor *, #pause-preview { box-sizing: border-box; min-width: 0; }
+#editor :is(h1,h2,h3,p) { margin: 0; }
+#editor h1, #editor h2 { font: 700 clamp(1.4rem, 2vw, 2rem)/1.35 var(--reading); }
+#editor p, #editor footer { color: var(--muted); font-size: .9rem; }
+#editor a, #editor summary { color: var(--green); cursor: pointer; text-underline-offset: .22em; }
+#editor .top, #editor .logo, #editor .row, #editor .tools, #editor nav, #editor .picker {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  flex-wrap: wrap;
+}
+#editor .top {
+  background: var(--paper);
+  padding: .75rem max(1rem, calc((100% - 85rem)/2));
+  border-bottom: 1px solid var(--rule);
+  font-size: .9rem;
+  gap: 1.5rem;
+}
+#editor .logo { color: var(--ink); font-size: 1.3rem; font-weight: 750; text-decoration: none; }
+#editor .logo small { font-size: .85rem; }
+#editor .local { margin-inline-start: auto; color: var(--muted); }
+#editor .desk, #editor footer { width: min(85rem, 100% - 2.5rem); margin: auto; }
+#editor .desk {
+  display: grid;
+  grid-template-columns: minmax(14.5rem, 21%) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-block: 2rem;
+  align-items: start;
+}
+#editor .shelf { display: grid; gap: .8rem; padding-top: .65rem; }
+#editor .shelf h1 + p { margin: -.45rem 0 .65rem; }
+#editor .shelf .row button { flex: 1; }
+#editor .shelf .fine { margin-top: .5rem; font-size: .84rem; }
+#editor .upload { margin-top: .35rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+#editor footer { padding-block: 1.25rem; border-top: 1px solid var(--rule); }
+#editor .paper { padding: clamp(1.25rem, 2.5vw, 2.5rem); background: var(--paper); border-top: 4px solid var(--green); }
+#editor #welcome { display: grid; grid-template-columns: 56% 1fr; gap: 2rem; align-items: center; }
+#editor #welcome p { margin-top: 1rem; font-size: 1rem; }
+#editor img:not(.logo img) { display: block; width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: .25rem; }
+#editor label { font-size: .9rem; font-weight: 600; display: block; }
+#editor :is(select, input, textarea, button) {
+  border: 1px solid #aebbb2;
+  border-radius: .33rem;
+  min-height: 2.65rem;
+  padding: .48rem .72rem;
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: #fff;
+}
+#editor :is(select, input, textarea) { display: block; width: 100%; margin-top: .35rem; font-size: 1rem; }
+#editor input[type=file] { padding: .45rem; font-size: .84rem; background: #ffffff66; }
+#editor input::file-selector-button { font: inherit; cursor: pointer; padding: .25rem .5rem; }
+#editor textarea { min-height: 5rem; resize: vertical; }
+#editor button { cursor: pointer; background: var(--paper); font-weight: 600; font-size: .9rem; color: var(--green); }
+#editor button:hover:enabled { background: var(--pale); border-color: var(--green); }
+#editor button:disabled { color: #69776f; opacity: .65; cursor: default; }
+#editor button.primary, #editor button#revise, #editor .picker button[aria-pressed=true] {
+  background: var(--green); color: #fff; border-color: var(--green);
+}
+#editor :focus-visible, #pause-preview:focus-visible { outline: 3px solid #b05a32; outline-offset: 2px; }
+#editor .tools { justify-content: space-between; gap: 1rem; }
+#editor .tools p { margin-top: .3rem; }
+#editor nav { margin: 1.5rem 0; border-bottom: 1px solid var(--rule); gap: 1.5rem; }
+#editor nav button { padding: .5rem .15rem; border: 0; border-radius: 0; border-bottom: 3px solid transparent; color: var(--muted); }
+#editor nav button[aria-pressed=true] { border-color: var(--green); color: var(--green); }
+#editor .picker { margin-bottom: .4rem; }
+#editor .picker button { min-width: 2.65rem; }
+#fields, #fields .intro > div, #editor .option, #revisions { display: grid; gap: 1rem; }
+#editor .intro, #editor .pair, #editor .scores { display: grid; gap: 1.25rem; align-items: start; }
+#editor .intro { grid-template-columns: 1fr minmax(10rem, 24%); }
+#editor .pair { grid-template-columns: 1fr 2fr; }
+#editor .option { border-top: 1px solid var(--rule); padding: 1.1rem 0 .35rem; gap: .6rem; }
+#editor .row strong { margin-right: auto; }
+#editor .scores { gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr)); align-items: end; }
+#editor .scores label { font-size: .82rem; color: var(--muted); }
+#editor .scores input { background: #f5f8f3; }
+#editor #revisions { border-top: 1px solid var(--rule); padding-top: 1rem; gap: .6rem; }
+#editor #revisions h2 { font-size: 1.2rem; }
+#editor code { display: block; font-size: .82rem; margin-block: .45rem; }
+#editor #feedback:not(:empty), #editor #checks:not(:empty), #editor #resume-preview {
+  padding: .85rem 1rem;
+  background: var(--pale);
+  margin-bottom: 1rem;
+  font-size: .9rem;
+}
+#editor #resume-preview, #editor #checks:not(:empty) { margin: 1.25rem 0 0; }
+#editor #checks p { margin-top: .4rem; }
+#editor .risk { color: #774518; }
+#editor #feedback.error { color: #822a19; background: #faeae0; max-height: 15rem; overflow: auto; }
+#editor #feedback button { display: block; margin-top: .5rem; font-weight: 400; text-align: left; }
+#editor [aria-invalid=true] { border-color: #9b311c; }
+#editor .field-error { display: block; color: #922914; font-size: .82rem; }
+#pause-preview { background: #234d42; color: white; font: 600 .94rem/1.5 system-ui, sans-serif; border: 0; padding: .7rem; width: 100%; cursor: pointer; }
+@media (max-width: 66rem) {
+  #editor #welcome { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (max-width: 48rem) {
+  #editor .desk { grid-template-columns: minmax(0, 1fr); padding-block: 1rem; gap: 1rem; }
+  #editor .desk, #editor footer { width: calc(100% - 1.25rem); }
+  #editor .shelf { padding: .3rem; gap: .58rem; }
+  #editor .top { gap: .55rem; justify-content: space-between; }
+  #editor .local { display: none; }
+  #editor .paper { padding: .9rem; }
+  #editor .intro, #editor .pair { grid-template-columns: 1fr; gap: 1rem; }
+  #editor .intro .art { grid-template-columns: 30% 1fr; align-items: center; }
+  #editor .row strong { flex-basis: 100%; }
+  #editor nav { gap: .55rem; margin-block: 1rem; }
+  #editor nav button { font-size: .83rem; }
+  #editor .tools button { flex: 1 1 44%; }
+  #editor .scores { grid-template-columns: 1fr 1fr; }
+}

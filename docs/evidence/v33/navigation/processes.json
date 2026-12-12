@@ -1,0 +1,451 @@
+{
+  "task": "MQD-119",
+  "baseline": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+  "product_fix": "8e0038e856037d716be2d29a48784471f078ba67",
+  "source_with_tests": "cafe356347ac5fd4afbd5f37ed499ceb89abdea9",
+  "environment": {
+    "os": "Debian 13 Linux x86_64",
+    "playwright": "1.56.1",
+    "webkit": "26.0",
+    "chromium": "141.0.7390.37",
+    "NAV": "/workspace/work/navigation",
+    "QA_BROWSER_DIR": "/workspace/work/browser",
+    "PLAYWRIGHT_BROWSERS_PATH": "/workspace/work/browsers",
+    "user_libraries": "/workspace/work/deps/usr/lib/x86_64-linux-gnu",
+    "webkit_after_initial_launch_error": "MQ_WEBKIT_EXECUTABLE=$PLAYWRIGHT_BROWSERS_PATH/webkit-2215/pw_run.sh"
+  },
+  "v32_changes": [
+    "internal-manifest.json",
+    "js/candidate-entry.js",
+    "js/quizModal.js"
+  ],
+  "sha256": {
+    "v31/internal-manifest.json": "649bbd25b64cf65968a901704e6f85c3524cfd25391883b2997d7d35dd009035",
+    "old/internal-manifest.json": "107695a983b824ff1bf44c8affd0928235db324b2930fe93c2892228f24c485d",
+    "verified/internal-manifest.json": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a",
+    "verified/js/candidate-entry.js": "a80935cef8987b633503df3b36f33504eb3c1b80015943b6963f53543e1cb335",
+    "verified/js/quizModal.js": "720f9b9965c7d2234983cb55b22df8364ecf874ee92175229eabdd9565a1ad0e",
+    "exact/tests/ci/product-history-focus-browser.mjs": "38222abf5820b54467be64561e942237b035f39420cfeb7017ae5677e39fedeb",
+    "first.mjs": "8ba71dda407e0f28d4ffeb844c7ea8466cd343636e782dedd53d4703302f0e5f",
+    "first-combined.mjs": "ea6856c439fa312977dd570f8ca37715538fa96f22ac78d66505d5beb6b23e9e",
+    "trace.mjs": "f89f9a4496f9f9f1ba233f10d3cb7bb4a0f32aabaf9fb60b3eec3a1733f748c9",
+    "webkit-reopen.mjs": "3ba1c019d67e55016eb5abc4ad21e59268297cc1b8fad4c4d98c39604d5e9de3",
+    "webkit-push.mjs": "f675bbb3eb88aea52c87bd4cd8d4c648adcdf1cb323df3f26c8771d5cc94a4d5",
+    "exact/docs/evidence/v32/layout/mqd119/webkit-minimal.mjs": "0ffe605551bef04fc341b29ba238b9739ff061fd1e35b92094a6ada88b0b9bc7"
+  },
+  "runs": [
+    {
+      "id": "prepare",
+      "exit": 0,
+      "cmd": "git diff --exit-code c43418c 88ad931 -- scripts js css assets && cd \"$NAV/frozen\" && git apply --check /workspace/MindQuiz/docs/evidence/v32/layout/mqd119/candidate-only.patch && npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "node": "24.22.3",
+      "log_sha256": "e8a0fbb9bdc1b22a216b9517a1804934de73008bda1ec0aaff2955430d1e1b1e"
+    },
+    {
+      "id": "v31-build",
+      "exit": 1,
+      "cmd": "cd \"$NAV/frozen\" && node scripts/build-internal-candidate.mjs --internal-v31 \"$NAV/v31\"",
+      "node": "24.22.3",
+      "log_sha256": "ce6bafcddfb6ffc64546d8baea87867dcf595eca8cbfabacb4189084c276fb27",
+      "output": "Internal candidate artifact: ENOENT: no such file or directory, open '/workspace/work/navigation/frozen/docs/CONTENT.md'"
+    },
+    {
+      "id": "old-build",
+      "exit": 1,
+      "cmd": "cd \"$NAV/frozen\" && node scripts/build-internal-candidate.mjs --internal-v32 \"$NAV/old\"",
+      "node": "24.22.3",
+      "log_sha256": "ce6bafcddfb6ffc64546d8baea87867dcf595eca8cbfabacb4189084c276fb27",
+      "output": "Internal candidate artifact: ENOENT: no such file or directory, open '/workspace/work/navigation/frozen/docs/CONTENT.md'"
+    },
+    {
+      "id": "new-build",
+      "exit": 0,
+      "cmd": "node scripts/build-internal-candidate.mjs --internal-v32 \"$NAV/current\"",
+      "node": "24.22.3",
+      "log_sha256": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a"
+    },
+    {
+      "id": "prepare-corrected",
+      "exit": 0,
+      "cmd": "git archive 88ad931 | tar -x -C \"$NAV/frozen\" && cd \"$NAV/frozen\" && git apply --check docs/evidence/v32/layout/mqd119/candidate-only.patch",
+      "node": "24.22.3",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "v31-build-2",
+      "exit": 0,
+      "cmd": "cd \"$NAV/frozen\" && node scripts/build-internal-candidate.mjs --internal-v31 \"$NAV/v31\"",
+      "node": "24.22.3",
+      "log_sha256": "649bbd25b64cf65968a901704e6f85c3524cfd25391883b2997d7d35dd009035"
+    },
+    {
+      "id": "old-build-2",
+      "exit": 0,
+      "cmd": "cd \"$NAV/frozen\" && node scripts/build-internal-candidate.mjs --internal-v32 \"$NAV/old\"",
+      "node": "24.22.3",
+      "log_sha256": "107695a983b824ff1bf44c8affd0928235db324b2930fe93c2892228f24c485d"
+    },
+    {
+      "id": "chromium-forward-1",
+      "exit": 0,
+      "cmd": "node tests/ci/product-history-focus-browser.mjs \"$NAV/current\" --forward-reload",
+      "node": "24.22.3",
+      "log_sha256": "92e02cded50ab9c67e146ab256f2919ff5c3fda9b97af18c7bbf8552fc865ac1"
+    },
+    {
+      "id": "chromium-1",
+      "exit": 1,
+      "cmd": "node tests/ci/product-history-focus-browser.mjs \"$NAV/current\"",
+      "node": "24.22.3",
+      "log_sha256": "81cec66217b8f8e2ecadfd07935e55d5219d6e327474334408ca2dd4f43e8343",
+      "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\npage.waitForFunction: Timeout 8000ms exceeded.\n    at rapidReturn (/workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:82:14)\n    at async check (/workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:175:20)\n    at async file:///workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:189:5 {\n  name: 'TimeoutError'\n}\n\nNode.js v24.22.3"
+    },
+    {
+      "id": "chromium-old",
+      "exit": 1,
+      "cmd": "cd \"$NAV/frozen\" && node tests/ci/product-history-focus-browser.mjs \"$NAV/old\"",
+      "node": "24.22.3",
+      "log_sha256": "dba3f21a435979442c21f75deff4d7c9c8d23b0d6e929285e8bbc6522b635ee5",
+      "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: [{\"path\":\"/candidate/\",\"trusted\":true,\"focus\":\"test-modal-title\",\"closing\":true},{\"path\":\"/candidate/tests/twilight-station-story\",\"trusted\":true,\"focus\":\"test-modal-title\",\"closing\":false}]\n    at rapidReturn (file:///workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:85:10)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:541:9)\n    at async check (file:///workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:174:20)\n    at async file:///workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:188:5 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.22.3"
+    },
+    {
+      "id": "chromium-2",
+      "exit": 1,
+      "cmd": "node tests/ci/product-history-focus-browser.mjs \"$NAV/current\"",
+      "node": "24.22.3",
+      "log_sha256": "fab5df6b423c0d3afe374eb90fb05ddc2d190c2b7c4d5c80c4d05f8d2699490e",
+      "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: [{\"path\":\"/candidate/\",\"trusted\":true,\"focus\":\"test-modal-title\",\"closing\":true},{\"path\":\"/candidate/tests/twilight-station-story\",\"trusted\":true,\"focus\":\"test-modal-title\",\"closing\":false}]\n    at rapidReturn (file:///workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:85:10)\n    at async check (file:///workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:174:20)\n    at async file:///workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:188:5 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.22.3"
+    },
+    {
+      "id": "trace",
+      "exit": 1,
+      "cmd": "node \"$NAV/trace.mjs\" \"$NAV/current\"",
+      "node": "24.22.3",
+      "log_sha256": "9637b353129c2c91ab1a0abe5a3c12bee6f5d911b8fbfc00094d69a0cc9e019a",
+      "output": "[\n  {\n    time: 253,\n    type: 'focusin',\n    path: '/candidate/',\n    focus: undefined,\n    modal: 'hidden'\n  },\n  {\n    time: 254,\n    type: 'popstate',\n    path: '/candidate/#mq-topic-people',\n    focus: undefined,\n    modal: 'hidden'\n  },\n  {\n    time: 254,\n    type: 'focusin',\n    path: '/candidate/#mq-topic-people',\n    focus: 'mq-topic-people',\n    modal: 'hidden'\n  },\n  {\n    time: 277,\n    type: 'hashchange',\n    path: '/candidate/#mq-topic-people',\n    focus: 'mq-topic-people',\n    modal: 'hidden'\n  },\n  {\n    time: 355,\n    type: 'focusin',\n    path: '/candidate/#mq-topic-people',\n    focus: 'open-intro',\n    modal: 'hidden'\n  },\n  {\n    time: 380,\n    type: 'focusin',\n    path: '/candidate/tests/twilight-station-story',\n    focus: 'test-modal-title',\n    modal: 'modal-enter'\n  },\n  {\n    time: 436,\n    type: 'focusin',\n    path: '/candidate/tests/twilight-station-story',\n    focus: 'start-test',\n    modal: 'modal-active'\n  },\n  {\n    time: 447,\n    type: 'focusin',\n    path: '/candidate/tests/twilight-station-story',\n    focus: 'test-modal-title',\n    modal: 'modal-active'\n  },\n  {\n    time: 502,\n    type: 'focusin',\n    path: '/candidate/tests/twilight-station-story',\n    focus: 'select-option',\n    modal: 'modal-active'\n  },\n  {\n    time: 554,\n    type: 'focusin',\n    path: '/candidate/tests/twilight-station-story',\n    focus: 'next-question',\n    modal: 'modal-active'\n  },\n  {\n    time: 557,\n    type: 'focusin',\n    path: '/candidate/tests/twilight-station-story',\n    focus: 'test-modal-title',\n    modal: 'modal-active'\n  },\n  {\n    time: 567,\n    type: 'popstate',\n    path: '/candidate/#mq-topic-people',\n    focus: 'test-modal-title',\n    modal: 'modal-active'\n  },\n  {\n    time: 567,\n    type: 'focusin',\n    path: '/candidate/#mq-topic-people',\n    focus: 'mq-topic-people',\n    modal: 'modal-leave'\n  },\n  {\n    time: 652,\n    type: 'popstate',\n    path: '/candidate/tests/twilight-station-story',\n    focus: 'mq-topic-people',\n    modal: 'modal-leave'\n  },\n  {\n    time: 655,\n    type: 'focusin',\n    path: '/candidate/tests/twilight-station-story',\n    focus: 'test-modal-title',\n    modal: 'modal-enter'\n  }\n]\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: [{\"path\":\"/candidate/\",\"trusted\":true,\"focus\":\"test-modal-title\",\"closing\":true},{\"path\":\"/candidate/tests/twilight-station-story\",\"trusted\":true,\"focus\":\"test-modal-title\",\"closing\":false}]\n    at rapidReturn (file:///workspace/work/navigation/trace.mjs:95:10)\n    at async check (file:///workspace/work/navigation/trace.mjs:184:20)\n    at async file:///workspace/work/navigation/trace.mjs:198:5 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.22.3"
+    },
+    {
+      "id": "chromium-v31",
+      "exit": 1,
+      "cmd": "MQ_STABLE_BOOT_PROFILE=v31 node tests/ci/product-history-focus-browser.mjs \"$NAV/v31\"",
+      "node": "24.22.3",
+      "log_sha256": "67e1013f1060db0fadccb7f66e207e362581d6754685d827205b0491b7ba8506",
+      "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: {\"top\":629.171875,\"bottom\":834.578125,\"inView\":false,\"focused\":false,\"target\":\"mq-topic-people\"}\n    at closed (file:///workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:42:10)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:541:9)\n    at async rapidReturn (file:///workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:97:29)\n    at async check (file:///workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:174:20)\n    at async file:///workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:188:5 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.22.3"
+    },
+    {
+      "id": "chromium-old-2",
+      "exit": 1,
+      "cmd": "cd \"$NAV/frozen\" && node tests/ci/product-history-focus-browser.mjs \"$NAV/old\"",
+      "node": "24.22.3",
+      "log_sha256": "ec468d274d45b6e4a14cd6b0af49e54c41bf27be4a0c3e7294bcfd11ea7537e4",
+      "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: {\"top\":910.15625,\"bottom\":1115.5625,\"inView\":false,\"focused\":false,\"target\":\"mq-topic-people\"}\n    at closed (file:///workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:42:10)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:541:9)\n    at async rapidReturn (file:///workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:97:29)\n    at async check (file:///workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:174:20)\n    at async file:///workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:188:5 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.22.3"
+    },
+    {
+      "id": "chromium-3",
+      "exit": 0,
+      "cmd": "node tests/ci/product-history-focus-browser.mjs \"$NAV/current\"",
+      "node": "24.22.3",
+      "log_sha256": "8f355fc934c7742d218cd5ade9741623a79ee248af17b1a08c2bbad1ca0882f3"
+    },
+    {
+      "id": "webkit-minimal",
+      "exit": 1,
+      "cmd": "node docs/evidence/v32/layout/mqd119/webkit-minimal.mjs",
+      "node": "22.23.5",
+      "log_sha256": "cdf0747f2b2cbffd40664d6464dde0bdb99aca30fbd9bbd391e58f8f1bd24dc3",
+      "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nbrowserType.launch: \n╔══════════════════════════════════════════════════════╗\n║ Host system is missing dependencies to run browsers. ║\n║ Missing libraries:                                   ║\n║     libGLESv2.so.2                                   ║\n╚══════════════════════════════════════════════════════╝\n    at /workspace/MindQuiz/docs/evidence/v32/layout/mqd119/webkit-minimal.mjs:15:30 {\n  name: 'Error'\n}\n\nNode.js v22.23.5"
+    },
+    {
+      "id": "webkit-forward-1",
+      "exit": 1,
+      "cmd": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs \"$NAV/current\" --forward-reload",
+      "node": "22.23.5",
+      "log_sha256": "edf8ac9a2dde98b9fca9da5a182ca53751a1ed2b667e0a5a7341f6c299224944",
+      "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nbrowserType.launch: \n╔══════════════════════════════════════════════════════╗\n║ Host system is missing dependencies to run browsers. ║\n║ Missing libraries:                                   ║\n║     libGLESv2.so.2                                   ║\n╚══════════════════════════════════════════════════════╝\n    at /workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:160:30 {\n  name: 'Error'\n}\n\nNode.js v22.23.5"
+    },
+    {
+      "id": "webkit-1",
+      "exit": 1,
+      "cmd": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs \"$NAV/current\"",
+      "node": "22.23.5",
+      "log_sha256": "edf8ac9a2dde98b9fca9da5a182ca53751a1ed2b667e0a5a7341f6c299224944",
+      "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nbrowserType.launch: \n╔══════════════════════════════════════════════════════╗\n║ Host system is missing dependencies to run browsers. ║\n║ Missing libraries:                                   ║\n║     libGLESv2.so.2                                   ║\n╚══════════════════════════════════════════════════════╝\n    at /workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:160:30 {\n  name: 'Error'\n}\n\nNode.js v22.23.5"
+    },
+    {
+      "id": "webkit-minimal-2",
+      "exit": 1,
+      "cmd": "node docs/evidence/v32/layout/mqd119/webkit-minimal.mjs",
+      "node": "22.23.5",
+      "log_sha256": "b96446c5d812b0b9fa783b9ed3d4bef069190b3523ad4c1370b23a30932fbd28",
+      "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\npage.reload: Page crashed\nCall log:\n  - waiting for navigation until \"load\"\n\n    at /workspace/MindQuiz/docs/evidence/v32/layout/mqd119/webkit-minimal.mjs:28:14 {\n  name: 'Error'\n}\n\nNode.js v22.23.5"
+    },
+    {
+      "id": "webkit-forward-2",
+      "exit": 1,
+      "cmd": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs \"$NAV/current\" --forward-reload",
+      "node": "22.23.5",
+      "log_sha256": "86b251c1e046f005b02742fc786b76c93f4418f52b98ff210519d9880915fe9b",
+      "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\npage.reload: Page crashed\nCall log:\n  - waiting for navigation until \"load\"\n\n    at draft (/workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:146:14)\n    at async check (/workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:174:20)\n    at async file:///workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:186:5 {\n  name: 'Error'\n}\n\nNode.js v22.23.5"
+    },
+    {
+      "id": "webkit-2",
+      "exit": 1,
+      "cmd": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs \"$NAV/current\"",
+      "node": "22.23.5",
+      "log_sha256": "7acec9099ebd10ca81b7f1af281d7975b08ec72d2d848d6e7352dfe37ac2dd13",
+      "output": "{\"name\":\"rapid native Back / Forward / Back\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"26.0\",\"viewport\":{\"width\":320,\"height\":600},\"trace\":[{\"path\":\"/candidate/\",\"trusted\":true,\"focus\":\"mq-topic-people\",\"closing\":false},{\"path\":\"/candidate/tests/twilight-station-story\",\"trusted\":true,\"focus\":\"mq-topic-people\",\"closing\":true}],\"restored\":{\"top\":199,\"bottom\":401,\"inView\":true,\"focused\":true,\"target\":\"twilight-station-story\"}}\n{\"name\":\"rapid native Back / Forward / Back\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"26.0\",\"viewport\":{\"width\":1280,\"height\":800},\"trace\":[{\"path\":\"/candidate/\",\"trusted\":true,\"focus\":\"mq-topic-people\",\"closing\":false},{\"path\":\"/candidate/tests/twilight-station-story\",\"trusted\":true,\"focus\":\"mq-topic-people\",\"closing\":true}],\"restored\":{\"top\":412.875,\"bottom\":782.3125,\"inView\":true,\"focused\":true,\"target\":\"twilight-station-story\"}}\n{\"name\":\"changing cards and explicit exit\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"26.0\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":[{\"top\":441,\"bottom\":600,\"inView\":true,\"focused\":true,\"target\":\"spirit-animal\"},{\"top\":220,\"bottom\":379,\"inView\":true,\"focused\":true,\"target\":\"happiness-source\"}]}\n{\"name\":\"direct detail refresh and fallback\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"26.0\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":{\"top\":251,\"bottom\":277,\"inView\":true,\"focused\":true,\"target\":\"mq-directory-title\"}}\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\npage.reload: Page crashed\nCall log:\n  - waiting for navigation until \"load\"\n\n    at draft (/workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:154:14)\n    at async check (/workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:174:20)\n    at async file:///workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:192:5 {\n  name: 'Error'\n}\n\nNode.js v22.23.5"
+    },
+    {
+      "id": "webkit-frozen-forward",
+      "exit": 1,
+      "cmd": "cd \"$NAV/frozen\" && MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs \"$NAV/old\" --forward-reload",
+      "node": "22.23.5",
+      "log_sha256": "9b6fd51f8901e892aeb9f25e0ce7c763c3ae0c3025c6acf2c8d13b651c92fb8d",
+      "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\npage.reload: Page crashed\nCall log:\n  - waiting for navigation until \"load\"\n\n    at draft (/workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:146:14)\n    at async check (/workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:174:20)\n    at async file:///workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:186:5 {\n  name: 'Error'\n}\n\nNode.js v22.23.5"
+    },
+    {
+      "id": "webkit-v31",
+      "exit": 1,
+      "cmd": "MQ_STABLE_BOOT_PROFILE=v31 MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs \"$NAV/v31\"",
+      "node": "22.23.5",
+      "log_sha256": "cf68aeefb6132af4b60e8c585cd406d994987e45946b2b457420a9142418bc1e",
+      "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: {\"top\":199,\"bottom\":401,\"inView\":true,\"focused\":false,\"target\":\"mq-topic-people\"}\n    at closed (file:///workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:42:10)\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async rapidReturn (file:///workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:97:29)\n    at async check (file:///workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:174:20)\n    at async file:///workspace/MindQuiz/tests/ci/product-history-focus-browser.mjs:188:5 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v22.23.5"
+    },
+    {
+      "id": "webkit-frozen-old",
+      "exit": 1,
+      "cmd": "cd \"$NAV/frozen\" && MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs \"$NAV/old\"",
+      "node": "22.23.5",
+      "log_sha256": "c6fe7e7f77f21e2d9d7d25c67d09ead13a5bbe43feea6c6427cc4eca3e3a78ce",
+      "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: {\"top\":199,\"bottom\":401,\"inView\":true,\"focused\":false,\"target\":\"mq-topic-people\"}\n    at closed (file:///workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:42:10)\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async rapidReturn (file:///workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:97:29)\n    at async check (file:///workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:174:20)\n    at async file:///workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:188:5 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v22.23.5"
+    },
+    {
+      "id": "webkit-minimal-push",
+      "exit": 1,
+      "cmd": "node \"$NAV/webkit-push.mjs\"",
+      "node": "22.23.5",
+      "log_sha256": "ff3bd641011ef88cde241b94949e507e497b94cb793c900df3b81d6404cb2241",
+      "output": "{\"engine\":\"26.0\",\"onlyClick\":true,\"browserReload\":true,\"storageRetained\":true}\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\npage.reload: Page crashed\nCall log:\n  - waiting for navigation until \"load\"\n\n    at /workspace/work/navigation/webkit-push.mjs:29:14 {\n  name: 'Error'\n}\n\nNode.js v22.23.5"
+    },
+    {
+      "id": "webkit-minimal-reopen",
+      "exit": 1,
+      "cmd": "node \"$NAV/webkit-reopen.mjs\"",
+      "node": "22.23.5",
+      "log_sha256": "3c0fdab9cf0b1a00bea01a611f9cb9f3759e7e2d7192e5ff82e91ed84d641c2a",
+      "output": "{\"engine\":\"26.0\",\"sameDocumentBackClick\":true,\"browserReload\":true,\"storageRetained\":true}\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\npage.reload: Page crashed\nCall log:\n  - waiting for navigation until \"load\"\n\n    at /workspace/work/navigation/webkit-reopen.mjs:32:14 {\n  name: 'Error'\n}\n\nNode.js v22.23.5"
+    },
+    {
+      "id": "webkit-frozen-reopen",
+      "exit": 1,
+      "cmd": "cd \"$NAV/frozen\" && MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs \"$NAV/old\" --reopen-reload",
+      "node": "22.23.5",
+      "log_sha256": "f5a3fc0ff08d81f7230ff81f872e58569efb360a29a7658e83ebc0aac857331a",
+      "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\npage.reload: Page crashed\nCall log:\n  - waiting for navigation until \"load\"\n\n    at draft (/workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:155:16)\n    at async check (/workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:176:20)\n    at async file:///workspace/work/navigation/frozen/tests/ci/product-history-focus-browser.mjs:190:5 {\n  name: 'Error'\n}\n\nNode.js v22.23.5"
+    },
+    {
+      "id": "chromium-split",
+      "exit": 0,
+      "cmd": "node tests/ci/product-history-focus-browser.mjs \"$NAV/current\"",
+      "node": "22.23.5",
+      "log_sha256": "76b70e1ab03cf282a593bf0bfb73b8f2cdf110f65995178a611c485515efec56"
+    },
+    {
+      "id": "webkit-split",
+      "exit": 0,
+      "cmd": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs \"$NAV/current\"",
+      "node": "22.23.5",
+      "log_sha256": "b7e43777b0676bff1372e0dd9458c26e9b54026b76ce35478488fb4174fb9452"
+    },
+    {
+      "id": "exact-prepare",
+      "exit": 0,
+      "cmd": "mkdir \"$NAV/exact\" && git archive cafe356347ac5fd4afbd5f37ed499ceb89abdea9 | tar -x -C \"$NAV/exact\" && cd \"$NAV/exact\" && npm ci --prefix scripts/candidate-build --no-audit --no-fund && node -v && sha256sum tests/ci/product-history-focus-browser.mjs && node --check tests/ci/product-history-focus-browser.mjs",
+      "node": "22.23.5",
+      "log_sha256": "3368708559ef2826abd2dec82aeb026a289c83f08b3c7ff23a4c99e2acf2a31c",
+      "output": "added 1 package in 837ms\nv22.23.5\n38222abf5820b54467be64561e942237b035f39420cfeb7017ae5677e39fedeb  tests/ci/product-history-focus-browser.mjs"
+    },
+    {
+      "id": "exact-build",
+      "exit": 0,
+      "cmd": "cd \"$NAV/exact\" && node scripts/build-internal-candidate.mjs --internal-v32 \"$NAV/verified\" > \"$NAV/verified-manifest.json\" && node scripts/build-internal-candidate.mjs --verify-internal-v32 \"$NAV/verified\" > \"$NAV/verify-alt.json\" && diff -qr \"$NAV/verified\" \"$NAV/current\" && sha256sum \"$NAV/verified/internal-manifest.json\"",
+      "node": "22.23.5",
+      "log_sha256": "104a9b13bf692d21c5b6e1cc1715fea3a032efdfcb5daf5026ee312190ad56a3",
+      "output": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a  /workspace/work/navigation/verified/internal-manifest.json"
+    },
+    {
+      "id": "exact-chromium",
+      "exit": 0,
+      "cmd": "cd \"$NAV/exact\" && node tests/ci/product-history-focus-browser.mjs \"$NAV/verified\"",
+      "node": "22.23.5",
+      "log_sha256": "76b70e1ab03cf282a593bf0bfb73b8f2cdf110f65995178a611c485515efec56",
+      "output": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n{\"name\":\"rapid native Back / Forward / Back\",\"profile\":\"v32\",\"engine\":\"chromium\",\"version\":\"141.0.7390.37\",\"viewport\":{\"width\":320,\"height\":600},\"trace\":[{\"path\":\"/candidate/\",\"trusted\":true,\"focus\":\"test-modal-title\",\"closing\":false},{\"path\":\"/candidate/tests/twilight-station-story\",\"trusted\":true,\"focus\":\"mq-topic-people\",\"closing\":true}],\"restored\":{\"top\":197.15625,\"bottom\":402.5625,\"inView\":true,\"focused\":true,\"target\":\"twilight-station-story\"}}\n{\"name\":\"rapid native Back / Forward / Back\",\"profile\":\"v32\",\"engine\":\"chromium\",\"version\":\"141.0.7390.37\",\"viewport\":{\"width\":1280,\"height\":800},\"trace\":[{\"path\":\"/candidate/\",\"trusted\":true,\"focus\":\"test-modal-title\",\"closing\":false},{\"path\":\"/candidate/tests/twilight-station-story\",\"trusted\":true,\"focus\":\"mq-topic-people\",\"closing\":true}],\"restored\":{\"top\":415.40625,\"bottom\":787.328125,\"inView\":true,\"focused\":true,\"target\":\"twilight-station-story\"}}\n{\"name\":\"changing cards and explicit exit\",\"profile\":\"v32\",\"engine\":\"chromium\",\"version\":\"141.0.7390.37\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":[{\"top\":437.890625,\"bottom\":599.546875,\"inView\":true,\"focused\":true,\"target\":\"spirit-animal\"},{\"top\":219.546875,\"bottom\":381.203125,\"inView\":true,\"focused\":true,\"target\":\"happiness-source\"}]}\n{\"name\":\"direct detail refresh and fallback\",\"profile\":\"v32\",\"engine\":\"chromium\",\"version\":\"141.0.7390.37\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":{\"top\":251.0625,\"bottom\":277.5,\"inView\":true,\"focused\":true,\"target\":\"mq-directory-title\"}}\n{\"name\":\"refresh with opted-in draft\",\"profile\":\"v32\",\"engine\":\"chromium\",\"version\":\"141.0.7390.37\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":{\"top\":219.359375,\"bottom\":381.015625,\"inView\":true,\"focused\":true,\"target\":\"communication-style\"},\"resumedOnQuestion\":2,\"refreshBeforeResume\":true,\"refreshAfterClear\":false}\n{\"name\":\"refresh with cleared draft\",\"profile\":\"v32\",\"engine\":\"chromium\",\"version\":\"141.0.7390.37\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":{\"top\":219.359375,\"bottom\":381.015625,\"inView\":true,\"focused\":true,\"target\":\"communication-style\"},\"resumedOnQuestion\":2,\"refreshBeforeResume\":false,\"refreshAfterClear\":true}"
+    },
+    {
+      "id": "exact-chromium-forward",
+      "exit": 0,
+      "cmd": "cd \"$NAV/exact\" && node tests/ci/product-history-focus-browser.mjs \"$NAV/verified\" --forward-reload",
+      "node": "22.23.5",
+      "log_sha256": "a2ef09e856ce4966dd0bd1b11960da526b496d558d8f4fcc4e52e0d593b8e74b",
+      "output": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n{\"name\":\"explicit resume after native Forward and reload\",\"profile\":\"v32\",\"engine\":\"chromium\",\"version\":\"141.0.7390.37\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":{\"top\":219.359375,\"bottom\":381.015625,\"inView\":true,\"focused\":true,\"target\":\"communication-style\"},\"resumedOnQuestion\":2,\"refreshBeforeResume\":true,\"refreshAfterClear\":true}"
+    },
+    {
+      "id": "desktop-control-prepare",
+      "exit": 0,
+      "cmd": "cd \"$NAV/frozen\" && sed \"s/rapidReturn, desktop);/rapidReturn, mobile);/; s/rapidReturn);/rapidReturn, desktop);/\" tests/ci/product-history-focus-browser.mjs > tests/ci/desktop-first.mjs && sha256sum tests/ci/desktop-first.mjs",
+      "node": "22.23.5",
+      "log_sha256": "d454513f0804b36eba83f57fbe6d3889b5e305db6c86bf6085590e3d55c3aeaa"
+    },
+    {
+      "id": "exact-webkit",
+      "exit": 0,
+      "cmd": "cd \"$NAV/exact\" && MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs \"$NAV/verified\"",
+      "node": "22.23.5",
+      "log_sha256": "b7e43777b0676bff1372e0dd9458c26e9b54026b76ce35478488fb4174fb9452",
+      "output": "{\"name\":\"rapid native Back / Forward / Back\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"26.0\",\"viewport\":{\"width\":320,\"height\":600},\"trace\":[{\"path\":\"/candidate/\",\"trusted\":true,\"focus\":\"mq-topic-people\",\"closing\":false},{\"path\":\"/candidate/tests/twilight-station-story\",\"trusted\":true,\"focus\":\"mq-topic-people\",\"closing\":true}],\"restored\":{\"top\":199,\"bottom\":401,\"inView\":true,\"focused\":true,\"target\":\"twilight-station-story\"}}\n{\"name\":\"rapid native Back / Forward / Back\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"26.0\",\"viewport\":{\"width\":1280,\"height\":800},\"trace\":[{\"path\":\"/candidate/\",\"trusted\":true,\"focus\":\"mq-topic-people\",\"closing\":false},{\"path\":\"/candidate/tests/twilight-station-story\",\"trusted\":true,\"focus\":\"mq-topic-people\",\"closing\":true}],\"restored\":{\"top\":412.875,\"bottom\":782.3125,\"inView\":true,\"focused\":true,\"target\":\"twilight-station-story\"}}\n{\"name\":\"changing cards and explicit exit\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"26.0\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":[{\"top\":441,\"bottom\":600,\"inView\":true,\"focused\":true,\"target\":\"spirit-animal\"},{\"top\":220,\"bottom\":379,\"inView\":true,\"focused\":true,\"target\":\"happiness-source\"}]}\n{\"name\":\"direct detail refresh and fallback\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"26.0\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":{\"top\":251,\"bottom\":277,\"inView\":true,\"focused\":true,\"target\":\"mq-directory-title\"}}\n{\"name\":\"refresh with opted-in draft\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"26.0\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":{\"top\":220,\"bottom\":379,\"inView\":true,\"focused\":true,\"target\":\"communication-style\"},\"resumedOnQuestion\":2,\"refreshBeforeResume\":true,\"refreshAfterClear\":false}\n{\"name\":\"refresh with cleared draft\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"26.0\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":{\"top\":220,\"bottom\":379,\"inView\":true,\"focused\":true,\"target\":\"communication-style\"},\"resumedOnQuestion\":2,\"refreshBeforeResume\":false,\"refreshAfterClear\":true}"
+    },
+    {
+      "id": "exact-chromium-reopen",
+      "exit": 0,
+      "cmd": "cd \"$NAV/exact\" && node tests/ci/product-history-focus-browser.mjs \"$NAV/verified\" --reopen-reload",
+      "node": "22.23.5",
+      "log_sha256": "7cb20c22aaea30b844936b5072ec1a9e3895b88766c0877419762c85f92990c1",
+      "output": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n{\"name\":\"reopen and reload twice, before resume and after clearing\",\"profile\":\"v32\",\"engine\":\"chromium\",\"version\":\"141.0.7390.37\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":{\"top\":219.359375,\"bottom\":381.015625,\"inView\":true,\"focused\":true,\"target\":\"communication-style\"},\"resumedOnQuestion\":2,\"refreshBeforeResume\":true,\"refreshAfterClear\":true}"
+    },
+    {
+      "id": "chromium-desktop-control",
+      "exit": 1,
+      "cmd": "cd \"$NAV/frozen\" && node tests/ci/desktop-first.mjs \"$NAV/old\"",
+      "node": "22.23.5",
+      "log_sha256": "f339802e5b3edcc40e7e2cc4db7b21dd27044d4f617784662c050ac916a9ff6a",
+      "output": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: {\"top\":415.40625,\"bottom\":787.328125,\"inView\":true,\"focused\":false,\"target\":\"mq-topic-people\"}\n    at closed (file:///workspace/work/navigation/frozen/tests/ci/desktop-first.mjs:42:10)\n    at async rapidReturn (file:///workspace/work/navigation/frozen/tests/ci/desktop-first.mjs:97:29)\n    at async check (file:///workspace/work/navigation/frozen/tests/ci/desktop-first.mjs:176:20)\n    at async file:///workspace/work/navigation/frozen/tests/ci/desktop-first.mjs:192:5 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v22.23.5"
+    },
+    {
+      "id": "exact-webkit-forward",
+      "exit": 1,
+      "cmd": "cd \"$NAV/exact\" && MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs \"$NAV/verified\" --forward-reload",
+      "node": "22.23.5",
+      "log_sha256": "940e0047c298fc051b9acbcfa3d9f691c6e3483a05298f69a7513bb141832c78",
+      "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\npage.reload: Page crashed\nCall log:\n  - waiting for navigation until \"load\"\n\n    at draft (/workspace/work/navigation/exact/tests/ci/product-history-focus-browser.mjs:146:39)\n    at async check (/workspace/work/navigation/exact/tests/ci/product-history-focus-browser.mjs:176:20)\n    at async file:///workspace/work/navigation/exact/tests/ci/product-history-focus-browser.mjs:188:5 {\n  name: 'Error'\n}\n\nNode.js v22.23.5"
+    },
+    {
+      "id": "webkit-desktop-control",
+      "exit": 1,
+      "cmd": "cd \"$NAV/frozen\" && MQ_INTERNAL_WEBKIT=1 node tests/ci/desktop-first.mjs \"$NAV/old\"",
+      "node": "22.23.5",
+      "log_sha256": "9071ed5dbb471dc9a171234d9a26dd042491180a9bd7d7f4f7072f20cabfe319",
+      "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: {\"top\":412.875,\"bottom\":782.3125,\"inView\":true,\"focused\":false,\"target\":\"mq-topic-people\"}\n    at closed (file:///workspace/work/navigation/frozen/tests/ci/desktop-first.mjs:42:10)\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async rapidReturn (file:///workspace/work/navigation/frozen/tests/ci/desktop-first.mjs:97:29)\n    at async check (file:///workspace/work/navigation/frozen/tests/ci/desktop-first.mjs:176:20)\n    at async file:///workspace/work/navigation/frozen/tests/ci/desktop-first.mjs:192:5 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v22.23.5"
+    },
+    {
+      "id": "exact-webkit-reopen",
+      "exit": 1,
+      "cmd": "cd \"$NAV/exact\" && MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs \"$NAV/verified\" --reopen-reload",
+      "node": "22.23.5",
+      "log_sha256": "1bfc06cb4525ad0101e03b6c4c6106a8760f70cbb74a6fba060f73e36ed180f1",
+      "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\npage.reload: Page crashed\nCall log:\n  - waiting for navigation until \"load\"\n\n    at draft (/workspace/work/navigation/exact/tests/ci/product-history-focus-browser.mjs:155:16)\n    at async check (/workspace/work/navigation/exact/tests/ci/product-history-focus-browser.mjs:176:20)\n    at async file:///workspace/work/navigation/exact/tests/ci/product-history-focus-browser.mjs:190:5 {\n  name: 'Error'\n}\n\nNode.js v22.23.5"
+    },
+    {
+      "id": "unchanged-five",
+      "exit": 0,
+      "cmd": "cd \"$NAV/frozen\" && node scripts/build-candidate.mjs \"$NAV/frozen-five\" > \"$NAV/before-five.json\" && cd \"$NAV/exact\" && node scripts/build-candidate.mjs \"$NAV/exact-five\" > \"$NAV/after-five.json\" && diff -qr \"$NAV/frozen-five\" \"$NAV/exact-five\" && sha256sum \"$NAV/before-five.json\" \"$NAV/after-five.json\"",
+      "node": "22.23.5",
+      "log_sha256": "6a79effde244936e222ca5d2f9a91d1efe69fab74a57f3cb2957136e22f29da5",
+      "output": "571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf  /workspace/work/navigation/before-five.json\n571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf  /workspace/work/navigation/after-five.json"
+    },
+    {
+      "id": "unchanged-six",
+      "exit": 0,
+      "cmd": "cd \"$NAV/frozen\" && node scripts/build-internal-candidate.mjs --internal-six \"$NAV/frozen-six\" > \"$NAV/before-six.json\" && cd \"$NAV/exact\" && node scripts/build-internal-candidate.mjs --internal-six \"$NAV/exact-six\" > \"$NAV/after-six.json\" && diff -qr \"$NAV/frozen-six\" \"$NAV/exact-six\" && sha256sum \"$NAV/before-six.json\" \"$NAV/after-six.json\"",
+      "node": "22.23.5",
+      "log_sha256": "67f78ed0835802e5e05a8b0f93eb62b888ee3d6f9ba099e7ca04cbd7aaa00d2c",
+      "output": "96e3cd554c688e4989881aa4975004731657dcbb6c4f9d98c54f533f86263189  /workspace/work/navigation/before-six.json\n96e3cd554c688e4989881aa4975004731657dcbb6c4f9d98c54f533f86263189  /workspace/work/navigation/after-six.json"
+    },
+    {
+      "id": "unchanged-v31",
+      "exit": 0,
+      "cmd": "cd \"$NAV/frozen\" && node scripts/build-internal-candidate.mjs --internal-v31 \"$NAV/frozen-v31\" > \"$NAV/before-v31.json\" && cd \"$NAV/exact\" && node scripts/build-internal-candidate.mjs --internal-v31 \"$NAV/exact-v31\" > \"$NAV/after-v31.json\" && diff -qr \"$NAV/frozen-v31\" \"$NAV/exact-v31\" && sha256sum \"$NAV/before-v31.json\" \"$NAV/after-v31.json\"",
+      "node": "22.23.5",
+      "log_sha256": "76bfc8f98cd5e1a7f80adf00a45219527eb05edc84a3efc723d087b3049e1976",
+      "output": "649bbd25b64cf65968a901704e6f85c3524cfd25391883b2997d7d35dd009035  /workspace/work/navigation/before-v31.json\n649bbd25b64cf65968a901704e6f85c3524cfd25391883b2997d7d35dd009035  /workspace/work/navigation/after-v31.json"
+    },
+    {
+      "id": "stable-boot-chromium",
+      "exit": 0,
+      "cmd": "cd \"$NAV/exact\" && node tests/ci/product-stable-boot-browser.mjs \"$NAV/verified\"",
+      "node": "22.23.5",
+      "log_sha256": "85fb26f89c403000ad9ec4c7dd89799cf0cd63ac660c5cd4807f3f3578f96e05",
+      "output": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n{\"check\":\"startup voice and catalog reveal\",\"profile\":\"v32\",\"engine\":\"chromium\",\"version\":\"141.0.7390.37\",\"viewport\":{\"width\":320,\"height\":600},\"loading\":{\"panelTop\":48,\"bodyTop\":0},\"focusedHeading\":\"慢一点，认识自己。\",\"headingTop\":118,\"lazyArtRetained\":true,\"result\":\"pass\"}\n{\"check\":\"startup focus at direct history anchor\",\"profile\":\"v32\",\"engine\":\"chromium\",\"version\":\"141.0.7390.37\",\"viewport\":{\"width\":320,\"height\":600},\"loading\":{\"panelTop\":48,\"bodyTop\":0},\"focusedHeading\":\"本机历史\",\"headingTop\":220.921875,\"lazyArtRetained\":false,\"result\":\"pass\"}\n{\"check\":\"dependency 503 and user reload\",\"profile\":\"v32\",\"engine\":\"chromium\",\"version\":\"141.0.7390.37\",\"viewport\":{\"width\":320,\"height\":600},\"asset\":\"/css/product-candidate.css\",\"beforeReload\":[503],\"afterReload\":[200,200],\"reachedCandidateIntro\":true,\"result\":\"pass\"}\n{\"check\":\"dependency 503 and user reload\",\"profile\":\"v32\",\"engine\":\"chromium\",\"version\":\"141.0.7390.37\",\"viewport\":{\"width\":320,\"height\":600},\"asset\":\"/js/productCatalogDiscovery.js\",\"beforeReload\":[503],\"afterReload\":[200],\"reachedCandidateIntro\":true,\"result\":\"pass\"}\n{\"check\":\"native anchor Back Forward keeps original focused card\",\"profile\":\"v32\",\"engine\":\"chromium\",\"version\":\"141.0.7390.37\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":{\"x\":18,\"y\":197.15625,\"width\":284,\"height\":205.40625},\"focusedForward\":\"test-modal-title\",\"result\":\"pass\"}\n{\"check\":\"late native hashchange preserves the next Tab target\",\"profile\":\"v32\",\"engine\":\"chromium\",\"version\":\"141.0.7390.37\",\"viewport\":{\"width\":1280,\"height\":800},\"nativeHashChange\":true,\"before\":\"mq-practice-logic-challenge\",\"after\":\"mq-practice-logic-challenge\",\"result\":\"pass\"}"
+    },
+    {
+      "id": "stable-boot-webkit",
+      "exit": 0,
+      "cmd": "cd \"$NAV/exact\" && MQ_INTERNAL_WEBKIT=1 node tests/ci/product-stable-boot-browser.mjs \"$NAV/verified\"",
+      "node": "22.23.5",
+      "log_sha256": "1cdc02c05ed75e2fb9e484e316aba53230b69587379f569a055116cf7fcf7985",
+      "output": "{\"check\":\"startup voice and catalog reveal\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"26.0\",\"viewport\":{\"width\":320,\"height\":600},\"loading\":{\"panelTop\":48,\"bodyTop\":0},\"focusedHeading\":\"慢一点，认识自己。\",\"headingTop\":118,\"lazyArtRetained\":true,\"result\":\"pass\"}\n{\"check\":\"startup focus at direct history anchor\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"26.0\",\"viewport\":{\"width\":320,\"height\":600},\"loading\":{\"panelTop\":48,\"bodyTop\":0},\"focusedHeading\":\"本机历史\",\"headingTop\":228,\"lazyArtRetained\":false,\"result\":\"pass\"}\n{\"check\":\"dependency 503 and user reload\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"26.0\",\"viewport\":{\"width\":320,\"height\":600},\"asset\":\"/css/product-candidate.css\",\"beforeReload\":[503],\"afterReload\":[200,200],\"reachedCandidateIntro\":true,\"result\":\"pass\"}\n{\"check\":\"dependency 503 and user reload\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"26.0\",\"viewport\":{\"width\":320,\"height\":600},\"asset\":\"/js/productCatalogDiscovery.js\",\"beforeReload\":[503],\"afterReload\":[200],\"reachedCandidateIntro\":true,\"result\":\"pass\"}\n{\"check\":\"native anchor Back Forward keeps original focused card\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"26.0\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":{\"x\":18,\"y\":199,\"width\":284,\"height\":202},\"focusedForward\":\"test-modal-title\",\"result\":\"pass\"}\n{\"check\":\"late native hashchange preserves the next Tab target\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"26.0\",\"viewport\":{\"width\":1280,\"height\":800},\"nativeHashChange\":true,\"before\":\"mq-practice-logic-challenge\",\"after\":\"mq-practice-logic-challenge\",\"result\":\"pass\"}"
+    }
+  ],
+  "separate_browser_control": {
+    "playwright": "1.66.0",
+    "engine": "WebKit 27.2",
+    "node": "22.23.5",
+    "env": "MQ_INTERNAL_WEBKIT=1 QA_BROWSER_DIR=$NAV/alternate/tool PLAYWRIGHT_BROWSERS_PATH=$NAV/alternate/browsers",
+    "input": "38222abf5820b54467be64561e942237b035f39420cfeb7017ae5677e39fedeb  tests/ci/product-history-focus-browser.mjs\n81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a  /workspace/work/navigation/current/internal-manifest.json",
+    "runs": [
+      {
+        "id": "npm",
+        "exit": 0,
+        "cmd": "npm install --prefix /workspace/work/navigation/alternate/tool --no-audit --no-fund --no-package-lock playwright@1.66.0",
+        "log_sha256": "4aaef3acc3c4b16766abf61c4f4aa2d3bd413e2fe822d3edd6cfa9d7e7334efa"
+      },
+      {
+        "id": "setup",
+        "exit": 0,
+        "cmd": "/workspace/work/navigation/alternate/tool/node_modules/.bin/playwright install webkit",
+        "log_sha256": "0fd53e42ffe55ed13b7d9fc3857a00c55aba3a56c506e599c462f74bd1e580ed"
+      },
+      {
+        "id": "minimal",
+        "exit": 0,
+        "cmd": "node docs/evidence/v32/layout/mqd119/webkit-minimal.mjs",
+        "log_sha256": "d77aa5642c0a72284ef4627a1c17ac6f64c60029d91c13194c89e71cb813270a",
+        "output": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n{\"engine\":\"27.2\",\"sameDocumentBackForward\":true,\"browserReload\":true,\"storageRetained\":true}"
+      },
+      {
+        "id": "push-only",
+        "exit": 0,
+        "cmd": "node /workspace/work/navigation/webkit-push.mjs",
+        "log_sha256": "bdb785e2c81bd442a28bc54390eb0148e21547fda5a9097441b53ea495295eba",
+        "output": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n{\"engine\":\"27.2\",\"onlyClick\":true,\"browserReload\":true,\"storageRetained\":true}\n{\"engine\":\"27.2\",\"secondReload\":true,\"storageCleared\":true}"
+      },
+      {
+        "id": "forward",
+        "exit": 0,
+        "cmd": "node tests/ci/product-history-focus-browser.mjs /workspace/work/navigation/current --forward-reload",
+        "log_sha256": "417fd594e75f852b7c02621ebafc940c7558e1a4c9b2b8994fbe991930e0571b",
+        "output": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n{\"name\":\"explicit resume after native Forward and reload\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"27.2\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":{\"top\":219.21875,\"bottom\":380.859375,\"inView\":true,\"focused\":true,\"target\":\"communication-style\"},\"resumedOnQuestion\":2,\"refreshBeforeResume\":true,\"refreshAfterClear\":true}"
+      },
+      {
+        "id": "reopen",
+        "exit": 0,
+        "cmd": "node tests/ci/product-history-focus-browser.mjs /workspace/work/navigation/current --reopen-reload",
+        "log_sha256": "e37ee4526f8a11d283076d41d9f5132b0763fbb6a33a9cd90cff0bbdce57d031",
+        "output": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n{\"name\":\"reopen and reload twice, before resume and after clearing\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"27.2\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":{\"top\":219.21875,\"bottom\":380.859375,\"inView\":true,\"focused\":true,\"target\":\"communication-style\"},\"resumedOnQuestion\":2,\"refreshBeforeResume\":true,\"refreshAfterClear\":true}"
+      },
+      {
+        "id": "full",
+        "exit": 0,
+        "cmd": "node tests/ci/product-history-focus-browser.mjs /workspace/work/navigation/current",
+        "log_sha256": "57de50bbdbb8713c400a1a39964a665ab1341237f2abd2dc298f20d336435fb1",
+        "output": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n{\"name\":\"rapid native Back / Forward / Back\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"27.2\",\"viewport\":{\"width\":320,\"height\":600},\"trace\":[{\"path\":\"/candidate/\",\"trusted\":true,\"focus\":\"mq-topic-people\",\"closing\":false},{\"path\":\"/candidate/tests/twilight-station-story\",\"trusted\":true,\"focus\":\"mq-topic-people\",\"closing\":true}],\"restored\":{\"top\":196.96875,\"bottom\":402.359375,\"inView\":true,\"focused\":true,\"target\":\"twilight-station-story\"}}\n{\"name\":\"rapid native Back / Forward / Back\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"27.2\",\"viewport\":{\"width\":1280,\"height\":800},\"trace\":[{\"path\":\"/candidate/\",\"trusted\":true,\"focus\":\"mq-topic-people\",\"closing\":false},{\"path\":\"/candidate/tests/twilight-station-story\",\"trusted\":true,\"focus\":\"mq-topic-people\",\"closing\":true}],\"restored\":{\"top\":414.6875,\"bottom\":786.5625,\"inView\":true,\"focused\":true,\"target\":\"twilight-station-story\"}}\n{\"name\":\"changing cards and explicit exit\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"27.2\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":[{\"top\":437.796875,\"bottom\":599.4375,\"inView\":true,\"focused\":true,\"target\":\"spirit-animal\"},{\"top\":218.4375,\"bottom\":380.078125,\"inView\":true,\"focused\":true,\"target\":\"happiness-source\"}]}\n{\"name\":\"direct detail refresh and fallback\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"27.2\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":{\"top\":251.03125,\"bottom\":277.4375,\"inView\":true,\"focused\":true,\"target\":\"mq-directory-title\"}}\n{\"name\":\"refresh with opted-in draft\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"27.2\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":{\"top\":219.21875,\"bottom\":380.859375,\"inView\":true,\"focused\":true,\"target\":\"communication-style\"},\"resumedOnQuestion\":2,\"refreshBeforeResume\":true,\"refreshAfterClear\":false}\n{\"name\":\"refresh with cleared draft\",\"profile\":\"v32\",\"engine\":\"webkit\",\"version\":\"27.2\",\"viewport\":{\"width\":320,\"height\":600},\"restored\":{\"top\":219.21875,\"bottom\":380.859375,\"inView\":true,\"focused\":true,\"target\":\"communication-style\"},\"resumedOnQuestion\":2,\"refreshBeforeResume\":false,\"refreshAfterClear\":true}"
+      },
+      {
+        "id": "click-reopen",
+        "exit": 0,
+        "cmd": "node /workspace/work/navigation/webkit-reopen.mjs",
+        "log_sha256": "261ea77cdc45d1810d64fe36e2f46265373f123378dcab584a6ae2fff9a35009",
+        "output": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n{\"engine\":\"27.2\",\"sameDocumentBackClick\":true,\"browserReload\":true,\"storageRetained\":true}\n{\"engine\":\"27.2\",\"secondReload\":true,\"storageCleared\":true}"
+      }
+    ]
+  }
+}

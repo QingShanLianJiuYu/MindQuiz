@@ -67,7 +67,12 @@ export async function startContentInspector({ profile, directory, baseline } = {
   }
   const { manifestSha256 } = report.artifact ?? {};
   ui.set('content-inspector/snapshot.js', Buffer.from(`export const snapshot = ${JSON.stringify({ profile, entries, comparison, manifestSha256 })};\n`));
-  const site = await startCandidateLoopback({ routes: { [route]: 'content-inspector/index.html' } }, ui);
+  const routes = { [route]: 'content-inspector/index.html' };
+  if (profile === 'v32') {
+    const { addWorkbench } = await import('./content-workbench/site.mjs');
+    Object.assign(routes, await addWorkbench(ui, report));
+  }
+  const site = await startCandidateLoopback({ routes }, ui);
   return { ...site, url: site.origin + route };
 }
 

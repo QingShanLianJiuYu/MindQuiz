@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>草稿工作台 · MindQuiz 心测</title>
+  <link rel="icon" href="/assets/p02-r03/brand-favicon.svg">
+  <link rel="stylesheet" href="/css/product-brand.css">
+  <link rel="stylesheet" href="/css/product-candidate.css">
+  <link rel="stylesheet" href="/content-workbench/runtime.css">
+  <link rel="stylesheet" href="/content-workbench/editor.css">
+  <script type="module" src="/content-workbench/editor.js"></script>
+</head>
+<body>
+  <div id="data" hidden><!--data--></div>
+  <div id="editor">
+    <header class="top">
+      <a href="/content-inspector/" class="logo"><img src="/assets/p02-r03/brand-favicon.svg" width="30" height="30" alt="">MindQuiz <small>心测</small></a>
+      <a href="/content-inspector/">返回内容检查</a>
+      <span class="local">仅在本机编辑</span>
+    </header>
+    <main class="desk">
+      <aside class="shelf">
+        <h1>草稿工作台</h1>
+        <p>加权测试 · 仅供内部复核</p>
+        <label>来源测试<select id="source"></select></label>
+        <button id="revise">修订原测试</button>
+        <label>新测试 ID<input id="new-id" placeholder="例如 resume-task" maxlength="48" spellcheck="false" autocomplete="off"></label>
+        <div class="row"><button id="blank">空白新建</button><button id="copy">复制来源</button></div>
+        <label class="upload">导入本机 JSON<input type="file" id="import-file" accept=".json,application/json"></label>
+        <section id="revisions" hidden>
+          <h2>版本记录</h2>
+          <p id="source-info"></p>
+          <label>查看本页快照<select id="history"></select></label>
+          <button id="restore">恢复为新版本</button>
+          <details><summary>版本与差异</summary><div id="difference"></div></details>
+        </section>
+        <p class="fine">编辑与答题都只留在本页。关闭或刷新前，请导出要保留的版本。文件不包含答卷或审批。</p>
+      </aside>
+      <section class="paper">
+        <div id="feedback" tabindex="-1" role="status" aria-live="polite"></div>
+        <section id="welcome">
+          <img id="sample" alt="">
+          <div><h2 id="sample-name"></h2>
+            <p id="sample-detail"></p>
+            <p>修订保留原测试 ID。想从一份独立副本开始，请填写新 ID 后选择「复制来源」。</p>
+            <p>新建时先写介绍与结果，再为各题选项分配权重。校验通过后可以实际答题、查看报告。</p>
+          </div>
+        </section>
+        <section id="draft" hidden>
+          <header class="tools">
+            <div><h2 id="title" tabindex="-1"></h2><p id="status"></p></div>
+            <div class="row">
+              <button id="discard">撤销修改</button>
+              <button id="validate">校验并存版</button>
+              <button id="export">导出 JSON</button>
+              <button class="primary" id="preview">开始预览</button>
+            </div>
+          </header>
+          <button id="resume-preview" hidden></button>
+          <nav aria-label="编辑区"><button id="basics">基本信息</button><button id="results">结果报告</button><button id="questions">题目与权重</button></nav>
+          <div id="fields"></div>
+          <section id="checks"></section>
+        </section>
+      </section>
+    </main>
+    <footer>权利、专业适用性、隐私与正式发行均待批准。内部候选须经独立构建与复核。</footer>
+  </div>
+  <div id="session" hidden>
+    <button id="pause-preview">暂回编辑，保留本次答卷</button>
+    <main id="player"></main>
+  </div>
+</body>
+</html>

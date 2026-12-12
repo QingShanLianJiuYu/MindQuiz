@@ -1,0 +1,479 @@
+import { blankDraft, fromTest, LIMITS, MAX_BYTES, parseDraft, reachability, validateDraft,
+  validateSource, verifyVersions, versionDraft } from './contract.js';
+import { mountPreview } from './runtime.js';
+import { candidateTopic } from '../../js/productArt.js';
+
+const $ = id => document.getElementById(id);
+const { tests, reserved, digest } = JSON.parse($('data').textContent);
+const themes = tests.map(({ id }) => [id, candidateTopic(id).label]);
+const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const text = (tag, value, cls = '') => {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  node.className = cls;
+  return node;
+};
+function button(label, click, id = '') {
+  const node = text('button', label);
+  if (id) node.id = id;
+  node.type = 'button';
+  node.onclick = click;
+  return node;
+}
+function feedback(value, error = false) {
+  $('feedback').textContent = value;
+  $('feedback').classList.toggle('error', error);
+  if (error) $('feedback').focus();
+}
+const source = () => tests.find(test => test.id === $('source').value);
+$('source').replaceChildren(...tests.map(test => new Option(test.name, test.id)));
+$('source').onchange = () => {
+  const test = source();
+  $('sample').src = candidateTopic(test.id).cover;
+  $('sample-name').textContent = test.name;
+  $('sample-detail').textContent = test.summary + ' ' + test.questionCount + ' 题，' +
+    Object.keys(test.results).length + ' 种结果。';
+};
+$('source').onchange();
+
+let draft, initial, dirty = false, exported = true, frozen, tab, qi, result, errors = [];
+let snapshots = [];
+let ids = new Set();
+const keys = () => Object.keys(draft.results);
+const last = () => snapshots.at(-1) ?? initial;
+const nextRevision = () => (snapshots.at(-1)?.revision ?? 0) + 1;
+function reserveIds(item) {
+  for (const key of Object.keys(item.results)) ids.add(key);
+  for (const q of item.questions) {
+    ids.add(q.id);
+    for (const option of q.options) ids.add(option.id);
+  }
+}
+function allocate(prefix) {
+  let n = 1;
+  while (ids.has(prefix + n)) n++;
+  ids.add(prefix + n);
+  return prefix + n;
+}
+function status() {
+  $('title').textContent = draft.name || '未命名测试';
+  $('status').textContent = draft.id + '  /  草稿 v' + (dirty ? nextRevision() : draft.revision) +
+    (dirty ? ' · 有未保存修改' : exported === 'requested' ? ' · 已请求导出，请检查下载' : exported ? ' · 已导入文件' : ' · 仅在本页，尚未导出');
+  $('discard').disabled = !dirty;
+  $('export').disabled = false;
+  $('resume-preview').hidden = !frozen;
+  if (frozen) $('resume-preview').textContent = '继续旧预览 · ' + frozen.name + ' v' + frozen.revision;
+}
+function setDirty() {
+  dirty = !equal(draft, last());
+  errors = errors.length ? validateDraft(draft).errors : [];
+  $('checks').replaceChildren();
+  feedback('');
+  status();
+}
+function canLeave() {
+  return !draft || (!dirty && exported) || confirm('切换草稿将丢弃本页未导出的修改和版本记录。继续吗？');
+}
+window.addEventListener('beforeunload', event => {
+  if (!draft || (!dirty && exported)) return;
+  event.preventDefault();
+  event.returnValue = true;
+});
+
+// Only the current page owns draft snapshots. The last validated snapshot is
+// immutable to field handlers, even while a previous quiz is still mounted.
+function openDraft(item, fromFile, resumeHistory = false) {
+  if (!resumeHistory) {
+    initial = structuredClone(item);
+    snapshots = [];
+    ids = new Set();
+  }
+  reserveIds(item);
+  if (!validateDraft(item).errors.length && !equal(item, snapshots.at(-1))) snapshots.push(item);
+  draft = structuredClone(item);
+  exported = fromFile;
+  dirty = false;
+  errors = [];
+  qi = 0;
+  result = keys()[0];
+  tab = 'basics';
+  $('welcome').hidden = true;
+  $('draft').hidden = false;
+  $('checks').replaceChildren();
+  $('source-info').textContent = draft.source
+    ? '来源 ' + draft.source.versions.content
+    : '新建测试 · 无上游版本';
+  feedback(fromFile ? '文件已重新校验，已读入草稿 v' + item.revision + '。' : '');
+  drawHistory();
+  draw();
+  focusAfter = 'title';
+}
+
+function inspectSource(item) {
+  validateSource(item, tests);
+  if (reserved.includes(item.id) && item.source?.id !== item.id) throw new Error('ID 已用于其他内容，请选择新 ID。');
+}
+async function create(kind) {
+  const test = source();
+  const id = kind === 'revise' ? test.id : $('new-id').value.trim();
+  const item = kind === 'blank' ? blankDraft(id) : fromTest(test, id);
+  const invalid = validateDraft(item).errors.find(row => row.path === 'id');
+  if (invalid) throw new Error(invalid.message);
+  if (kind !== 'revise' && (reserved.includes(id) || draft?.id === id)) throw new Error('请给新测试分配独立 ID。');
+  inspectSource(item);
+  if (!canLeave()) return;
+  openDraft(kind === 'blank' ? item : await versionDraft(item), false);
+}
+
+function diff(old, now, path = '', rows = []) {
+  if (old === now || path === 'versions' || path === 'revision') return rows;
+  if (old && now && typeof old === 'object' && typeof now === 'object') {
+    for (const key of new Set([...Object.keys(old), ...Object.keys(now)])) {
+      diff(old[key], now[key], path ? path + '.' + key : key, rows);
+    }
+  } else if (!equal(old, now)) {
+    const show = item => item == null ? '无' : typeof item === 'object' ? '整项' : String(item).slice(0, 80);
+    rows.push(path + '  ' + show(old) + ' → ' + show(now));
+  }
+  return rows;
+}
+function describeVersion() {
+  const snapshot = snapshots[Number($('history').value)];
+  const area = $('difference');
+  area.replaceChildren();
+  if (!snapshot) return;
+  for (const [label, versions] of [['快照', snapshot.versions], ['上游', snapshot.source?.versions]]) {
+    if (versions) area.append(text('strong', label), ...Object.values(versions).map(id => text('code', id)));
+  }
+  const rows = diff(snapshot, draft);
+  area.append(text('p', '与当前编辑相比，' + rows.length + ' 处变化。'), ...rows.map(row => text('p', row)));
+  area.append(text('code', '来源制品 SHA-256 ' + digest));
+}
+function drawHistory() {
+  $('revisions').hidden = false;
+  $('history').replaceChildren(...snapshots.map((item, i) => new Option('v' + item.revision + '  ' + item.name, i)));
+  $('history').selectedIndex = Math.max(0, snapshots.length - 2);
+  $('history').disabled = !$('history').length;
+  $('restore').disabled = !snapshots.length;
+  describeVersion();
+}
+$('history').onchange = describeVersion;
+$('difference').parentElement.ontoggle = describeVersion;
+function restore() {
+  const item = snapshots[Number($('history').value)];
+  if (!item || !confirm('按 v' + item.revision + ' 恢复，替换当前修改并新建版本。保留已有快照。')) return;
+  const restored = { ...item, revision: nextRevision() };
+  if (!Number.isSafeInteger(restored.revision)) throw new Error('版本号超出范围。');
+  openDraft(restored, false, true);
+  feedback('已恢复 v' + item.revision + '，另存为本页 v' + restored.revision + '。');
+}
+
+async function importDraft(file) {
+  if (!file || file.size > MAX_BYTES || !/\.json$/iu.test(file.name)) throw new Error('请选择不超过 256 KiB 的 JSON 文件。');
+  const item = parseDraft(new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer()));
+  inspectSource(item);
+  if (!await verifyVersions(item)) throw new Error('内容与版本摘要不一致。请从原工作台重新导出。');
+  const same = item.id === draft?.id;
+  const collision = same && snapshots.find(old => old.revision === item.revision);
+  if (collision && !equal(collision, item)) throw new Error('版本冲突，同一版本有不同内容，导入已取消。请回到来源另存新版本。');
+  if (same && snapshots.length && item.revision < last().revision) {
+    throw new Error('这是较早的版本。请从本页快照恢复，或在新标签页独立打开。');
+  }
+  if (same && !equal(item.source, draft.source)) throw new Error('来源冲突，请在新标签页核对。');
+  if (!canLeave()) return;
+  openDraft(item, true, same);
+}
+
+function download(item) {
+  const blob = new Blob([JSON.stringify(item)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = item.id + '-v' + item.revision + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  exported = 'requested';
+  status();
+}
+
+function indicate() {
+  for (const field of $('fields').querySelectorAll('[data-path]')) {
+    const error = errors.find(({ path }) => field.dataset.path === path ||
+      (path.endsWith('.scores') && field.dataset.path.startsWith(path + '.')));
+    field.setAttribute('aria-invalid', String(Boolean(error)));
+    field.nextElementSibling.textContent = error?.message ?? '';
+  }
+}
+function field(path, label, type = 'textarea', choices) {
+  const target = text('label', label);
+  const input = document.createElement(choices ? 'select' : type === 'textarea' ? 'textarea' : 'input');
+  if (choices) input.replaceChildren(...choices.map(([value, caption]) => new Option(caption, value)));
+  else if (type === 'number') {
+    input.type = 'number';
+    input.min = 1;
+    input.max = path === 'duration' ? 60 : LIMITS.weight;
+    input.placeholder = '—';
+  } else input.maxLength = path.endsWith('name') ? LIMITS.name : LIMITS.text;
+  const parts = path.split('.');
+  const key = parts.pop();
+  const parent = parts.reduce((obj, part) => obj[part], draft);
+  input.value = parent[key] ?? '';
+  input.dataset.path = path;
+  input.oninput = () => {
+    if (type === 'number' && !input.value && path !== 'duration') delete parent[key];
+    else parent[key] = type === 'number' || path === 'nearScoreGap' ? Number(input.value) : input.value;
+    setDirty();
+    indicate();
+    if (path === 'theme' || path === 'results.' + result + '.asset') $('illustration').src = candidateTopic(input.value).cover;
+    if (path === 'results.' + result + '.name') {
+      $('fields').querySelector('[aria-pressed=true]').textContent = input.value || result;
+    }
+    if (!$('difference').parentElement.open) return;
+    describeVersion();
+  };
+  const error = text('span', '', 'field-error');
+  error.id = 'error-' + path;
+  input.setAttribute('aria-describedby', error.id);
+  target.append(input, error);
+  return target;
+}
+
+function artwork(path, id) {
+  const group = text('div', '', 'art');
+  const image = document.createElement('img');
+  image.id = 'illustration';
+  image.src = candidateTopic(id).cover;
+  image.alt = '所选本地插画';
+  group.append(image, field(path, '主题插画', null, themes));
+  return group;
+}
+function basics(area) {
+  const grid = text('div', '', 'intro');
+  const copy = text('div', '');
+  copy.append(field('name', '测试名称', 'text'), field('summary', '简介'));
+  grid.append(copy, artwork('theme', draft.theme));
+  const pair = text('div', '', 'pair');
+  pair.append(field('duration', '预计用时（分钟）', 'number'), field('nearScoreGap', '并列全部展示，近分提示', null,
+    [[0, '关闭'], [1, '唯一最高时，展示相差 1 分的正分结果']]));
+  area.append(grid, pair, field('purpose', '测试用途'), field('audience', '适合谁'),
+    field('limitations', '使用限制'), field('authorNote', '内容来源与修订说明'));
+}
+function selection(entries, active, data, choose) {
+  const list = text('div', '', 'picker');
+  for (const [key, label] of entries) {
+    const pick = button(label, () => { choose(key); draw(); });
+    pick.dataset[data] = key;
+    pick.setAttribute('aria-pressed', String(key === active));
+    list.append(pick);
+  }
+  return list;
+}
+function mutate(change, focus) {
+  change();
+  setDirty();
+  draw();
+  const target = focus && Array.from($('fields').querySelectorAll('[data-path]')).find(node => node.dataset.path === focus);
+  (target ?? $('fields').querySelector('[aria-pressed=true],button'))?.focus();
+}
+function results(area) {
+  const list = selection(keys().map(key => [key, draft.results[key].name || key]), result, 'r', key => result = key);
+  const add = button('＋ 新增结果', () => {
+    const id = allocate('r');
+    mutate(() => {
+      draft.results[id] = { ...blankDraft(draft.id).results.r1, asset: draft.theme };
+      result = id;
+    }, 'results.' + id + '.name');
+  }, 'add-result');
+  add.disabled = keys().length >= LIMITS.results;
+  list.append(add);
+  const prefix = 'results.' + result + '.';
+  const grid = text('div', '', 'intro');
+  const copy = text('div', '');
+  copy.append(field(prefix + 'name', '结果名称 · ' + result, 'text'), field(prefix + 'headline', '一句话提示'));
+  grid.append(copy, artwork(prefix + 'asset', draft.results[result].asset));
+  const remove = button('删除此结果', () => {
+    if (!confirm('删除该结果及所有选项对它的加分？删除后请重新校验。')) return;
+    mutate(() => {
+      for (const q of draft.questions) for (const opt of q.options) delete opt.scores[result];
+      delete draft.results[result];
+      result = keys()[0];
+    });
+  }, 'delete-result');
+  remove.disabled = keys().length <= 2;
+  area.append(list, grid, field(prefix + 'rationale', '核心解释'), field(prefix + 'example', '典型情境'),
+    field(prefix + 'action', '行动建议'), field(prefix + 'strength', '可能的帮助'), field(prefix + 'limitation', '使用限制'), remove);
+}
+
+function orderControls(rows, index, isQuestion) {
+  const bar = text('div', '', 'row');
+  const noun = isQuestion ? '题目' : '选项';
+  for (const [key, label, step] of [['up', '上移', -1], ['down', '下移', 1], ['delete', '删除', 0]]) {
+    const action = button(label, () => {
+      if (!step && !confirm('确定删除' + noun + ' ' + rows[index].id + ' 吗？')) return;
+      mutate(() => {
+        const [item] = rows.splice(index, 1);
+        if (step) rows.splice(index + step, 0, item);
+        if (isQuestion) qi = Math.max(0, Math.min(index + step, rows.length - 1));
+      });
+    });
+    if (isQuestion) action.id = key === 'delete' ? 'delete-question' : 'question-' + key;
+    else action.dataset['option' + key[0].toUpperCase() + key.slice(1)] = index;
+    action.setAttribute('aria-label', label + noun + (index + 1));
+    action.disabled = step ? !rows[index + step] : !isQuestion && rows.length <= 2;
+    bar.append(action);
+  }
+  return bar;
+}
+function questions(area) {
+  const rows = draft.questions;
+  const list = selection(rows.map((q, i) => [i, String(i + 1)]), qi, 'q', i => qi = i);
+  const option = id => ({ id: allocate(id.length < 56 ? id + '-o' : 'o'), text: '', scores: {} });
+  const add = button('＋ 新增题目', () => {
+    const id = allocate('q');
+    mutate(() => {
+      qi = rows.length;
+      rows.push({ id, question: '', options: [option(id), option(id)] });
+    }, 'questions.' + rows.length + '.question');
+  }, 'add-question');
+  add.disabled = rows.length >= LIMITS.questions;
+  list.append(add);
+  area.append(list);
+  const q = rows[qi];
+  if (!q) return area.append(text('p', '新增第一道题，再分别给选项填写分数。'));
+  const base = 'questions.' + qi;
+  const bar = orderControls(rows, qi, true);
+  bar.prepend(text('strong', '第 ' + (qi + 1) + ' 题 · ' + q.id));
+  area.append(bar, field(base + '.question', '题目正文'),
+    text('p', '权重填 1 至 9 的整数，留空表示不计分。多个方向中，辅分应低于主分。'));
+  q.options.forEach((opt, i) => {
+    const box = text('section', '', 'option');
+    const bar = orderControls(q.options, i, false);
+    bar.prepend(text('strong', '选项 ' + (i + 1) + ' · ' + opt.id));
+    const grid = text('div', '', 'scores');
+    const path = base + '.options.' + i;
+    for (const key of keys()) grid.append(field(path + '.scores.' + key, draft.results[key].name || key, 'number'));
+    box.append(bar, field(path + '.text', '选项文字'), grid);
+    area.append(box);
+  });
+  const more = button('＋ 新增选项', () => mutate(() => q.options.push(option(q.id)),
+    base + '.options.' + q.options.length + '.text'), 'add-option');
+  more.disabled = q.options.length >= LIMITS.options;
+  area.append(more);
+}
+const panels = { basics, questions, results };
+function draw() {
+  status();
+  const focus = document.activeElement?.dataset;
+  $('fields').replaceChildren();
+  for (const key of Object.keys(panels)) $(key).setAttribute('aria-pressed', String(tab === key));
+  $('questions').textContent = '题目与权重 (' + draft.questions.length + ')';
+  $('results').textContent = '结果报告 (' + keys().length + ')';
+  panels[tab]($('fields'));
+  indicate();
+  if (focus?.q || focus?.r) $('fields').querySelector('[aria-pressed=true]')?.focus();
+}
+for (const key of Object.keys(panels)) $(key).onclick = () => { tab = key; draw(); };
+
+function locate(path) {
+  const [group, id] = path.split('.');
+  tab = group === 'questions' || group === 'results' ? group : 'basics';
+  if (tab === 'questions' && draft.questions[id]) qi = Number(id);
+  if (tab === 'results' && keys().includes(id)) result = id;
+  draw();
+  const field = Array.from($('fields').querySelectorAll('[data-path]')).find(node =>
+    node.dataset.path === path || node.dataset.path.startsWith(path + '.'));
+  (field ?? $('fields').querySelector('button'))?.focus();
+}
+function showChecks({ risks, warnings }) {
+  const area = $('checks');
+  area.replaceChildren();
+  if (errors.length) {
+    feedback('还有 ' + errors.length + ' 处结构错误。选择下方问题定位字段。', true);
+    for (const { path, message } of errors) {
+      $('feedback').append(button((path || '草稿') + ' · ' + message, () => locate(path)));
+    }
+    indicate();
+    return;
+  }
+  area.append(text('h3', '最高分可达性（含并列）'));
+  const proof = reachability(draft);
+  for (const [id, { status, witness }] of Object.entries(proof)) {
+    const note = { reachable: '已证明可达', unreachable: '已证明不可达', unknown: '尚未充分验证' }[status];
+    const vector = witness ? ' · 选项序号 ' + witness.map(n => n + 1).join(' / ') : '';
+    area.append(text('p', draft.results[id].name + ' · ' + note + vector));
+  }
+  for (const risk of risks) area.append(text('p', '内容复核 · ' + risk, 'risk'));
+  for (const warning of warnings) area.append(text('p', '设计提示 · ' + warning));
+  area.append(text('p', '结构通过仅允许预览与导出。内容、素材和使用范围须另行复核。'));
+}
+function showSession(visible) {
+  $('editor').hidden = visible;
+  $('session').hidden = !visible;
+  if (visible) $('player').querySelector('[data-quiz-heading]')?.focus();
+  else {
+    status();
+    (frozen ? $('resume-preview') : $('preview')).focus();
+  }
+}
+$('pause-preview').onclick = () => showSession(false);
+$('resume-preview').onclick = () => showSession(true);
+async function check(kind) {
+  const report = validateDraft(draft);
+  errors = report.errors;
+  showChecks(report);
+  if (errors.length) return;
+  inspectSource(draft);
+  if (dirty || !snapshots.length) {
+    const snapshot = await versionDraft({ ...draft, revision: nextRevision() });
+    snapshots.push(snapshot);
+    draft.versions = { ...snapshot.versions };
+    draft.revision = snapshot.revision;
+    dirty = false;
+    exported = false;
+    drawHistory();
+  }
+  feedback('结构校验通过 · 草稿 v' + draft.revision + '。可达性与复核提示见编辑区下方。');
+  indicate();
+  status();
+  if (kind === 'export') return download(last());
+  if (kind !== 'preview') return;
+  if (frozen && !confirm('开始新预览将清除暂存的旧答卷。继续吗？')) return;
+  frozen?.dispose();
+  const item = last();
+  showSession(true);
+  const dispose = mountPreview($('player'), item, () => {
+    frozen = null;
+    showSession(false);
+  });
+  frozen = { name: item.name, revision: item.revision, dispose };
+}
+
+// Serialize file reads and hashing with editing. A late callback must never
+// replace newer keystrokes, or export text under a stale version digest.
+let focusAfter;
+function bind(id, run, event = 'onclick') {
+  $(id)[event] = async () => {
+    if ($('editor').inert) return;
+    focusAfter = id;
+    $('editor').inert = true;
+    try { await run(); }
+    catch (error) { feedback(error.message, true); }
+    finally {
+      $('editor').inert = false;
+      if ($('feedback').classList.contains('error')) $('feedback').focus();
+      else if (!$('editor').hidden) $(focusAfter).focus();
+    }
+  };
+}
+for (const action of ['blank', 'copy', 'revise']) bind(action, () => create(action));
+for (const action of ['validate', 'export', 'preview']) bind(action, () => check(action));
+bind('restore', restore);
+bind('discard', () => {
+  if (confirm('撤销未保存的修改，恢复到最近一次校验的内容？')) {
+    openDraft(last(), exported, true);
+  }
+});
+bind('import-file', async () => {
+  const [file] = $('import-file').files;
+  $('import-file').value = '';
+  if (file) await importDraft(file);
+}, 'onchange');

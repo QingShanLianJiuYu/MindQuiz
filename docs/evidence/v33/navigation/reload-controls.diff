@@ -1,0 +1,42 @@
+--- docs/evidence/v32/layout/mqd119/webkit-minimal.mjs
++++ webkit-push.mjs
+@@ -21,13 +21,14 @@
+   await page.goto(start);
+   await page.getByRole('button').tap();
+   await page.waitForURL(detail);
+-  await page.goBack();
+-  await page.waitForURL(start);
+-  await page.goForward();
+-  await page.waitForURL(detail);
++
+   await page.reload();
+   assert.equal(await page.evaluate(() => localStorage.getItem('draft')), 'fixture');
+-  console.log(JSON.stringify({engine:browser.version(),sameDocumentBackForward:true,browserReload:true,storageRetained:true}));
++  console.log(JSON.stringify({engine:browser.version(),onlyClick:true,browserReload:true,storageRetained:true}));
++  await page.evaluate(() => localStorage.removeItem('draft'));
++  await page.reload();
++  assert.equal(await page.evaluate(() => localStorage.getItem('draft')), null);
++  console.log(JSON.stringify({engine:browser.version(),secondReload:true,storageCleared:true}));
+ } finally {
+   await browser.close();
+   await new Promise(resolve => http.close(resolve));
+--- docs/evidence/v32/layout/mqd119/webkit-minimal.mjs
++++ webkit-reopen.mjs
+@@ -23,11 +23,15 @@
+   await page.waitForURL(detail);
+   await page.goBack();
+   await page.waitForURL(start);
+-  await page.goForward();
++  await page.getByRole('button').tap();
+   await page.waitForURL(detail);
+   await page.reload();
+   assert.equal(await page.evaluate(() => localStorage.getItem('draft')), 'fixture');
+-  console.log(JSON.stringify({engine:browser.version(),sameDocumentBackForward:true,browserReload:true,storageRetained:true}));
++  console.log(JSON.stringify({engine:browser.version(),sameDocumentBackClick:true,browserReload:true,storageRetained:true}));
++  await page.evaluate(() => localStorage.removeItem('draft'));
++  await page.reload();
++  assert.equal(await page.evaluate(() => localStorage.getItem('draft')), null);
++  console.log(JSON.stringify({engine:browser.version(),secondReload:true,storageCleared:true}));
+ } finally {
+   await browser.close();
+   await new Promise(resolve => http.close(resolve));

@@ -271,7 +271,7 @@ jobs:
             node "tests/ci/$script.mjs" "$v32"
             MQ_INTERNAL_WEBKIT=1 node "tests/ci/$script.mjs" "$v32"
           done
-          # WebKit 26 Linux also crashes on the script-free history/reload control (MQD-119).
+          # WebKit 26 Linux also crashes on the product-free history/reload control (MQD-119).
           node tests/ci/product-history-focus-browser.mjs "$v32" --forward-reload
           node tests/ci/product-history-focus-browser.mjs "$v32" --reopen-reload
           node tests/ci/content-inspector-browser.mjs "$v32" "$v31" v32 v31
