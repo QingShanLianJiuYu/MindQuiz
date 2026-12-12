@@ -5754,7 +5754,7 @@
       "depends_on": [
         "MQD-162"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "ebfc62ee2c0c2268b3be137b38137312781bd14b",
       "acceptance": [
         "用狼和猫头鹰相差一题的两份合成答卷复验理由、题号和加分",
@@ -5781,12 +5781,13 @@
         "docs/evidence/v39/live/webkit/size-100.jsonl",
         "docs/evidence/v39/live/webkit/size-200.jsonl",
         "docs/evidence/v39/tour/chromium.jsonl",
-        "docs/evidence/v39/tour/webkit.jsonl"
+        "docs/evidence/v39/tour/webkit.jsonl",
+        "docs/evidence/v39/hosted.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "等待 Linux 运行 49020648206，逐项比对来源与结论。"
+      "next": "按 MQD-177 核对大字与启动页，获准后再以 RC10 收集真实反馈。"
     },
     {
       "id": "MQD-175",
@@ -5798,7 +5799,7 @@
       "depends_on": [
         "MQD-162"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "ebfc62ee2c0c2268b3be137b38137312781bd14b",
       "acceptance": [
         "逐向量核对所有分数、最高名单、加分和并列，保留原权重",
@@ -5822,12 +5823,13 @@
         "docs/evidence/v39/content/counts.json",
         "docs/evidence/v39/live/basis.json",
         "docs/evidence/v39/live/chromium/display.jsonl",
-        "docs/evidence/v39/live/webkit/display.jsonl"
+        "docs/evidence/v39/live/webkit/display.jsonl",
+        "docs/evidence/v39/hosted.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "等待 Linux 运行 49020648206，逐项比对来源与结论。"
+      "next": "按 MQD-177 核对大字与启动页，获准后再以 RC10 收集真实反馈。"
     },
     {
       "id": "MQD-176",
@@ -5839,7 +5841,7 @@
       "depends_on": [
         "MQD-162"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "ebfc62ee2c0c2268b3be137b38137312781bd14b",
       "acceptance": [
         "只按明确的旧版名单读取当时的建议，无写入，异常行保护不变",
@@ -5865,12 +5867,13 @@
         "docs/evidence/v39/regression/chromium-workbench-source-browser-c.log",
         "docs/evidence/v39/regression/webkit-workbench-source-browser-c.log",
         "docs/evidence/v39/regression/webkit-workbench-progress-browser-c.log",
-        "docs/evidence/v39/regression/chromium-workbench-cases-browser-c.log"
+        "docs/evidence/v39/regression/chromium-workbench-cases-browser-c.log",
+        "docs/evidence/v39/hosted.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "等待 Linux 运行 49020648206，逐项比对来源与结论。"
+      "next": "按 MQD-177 核对大字与启动页，获准后再以 RC10 收集真实反馈。"
     },
     {
       "id": "MQD-177",

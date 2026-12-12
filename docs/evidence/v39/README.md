@@ -1,6 +1,6 @@
 # 为什么这次是狼？
 
-**MQD-174、175、176**　[Windows 体验与两组对照](../../RC15.md) · [构建清单](profiles.json) · [本机 77 组命令](regression/results.json) · [专项退出码](exits.json) · [命令原文校验](owner-guide.json)
+**MQD-174、175、176**　[Windows 体验与两组对照](../../RC15.md) · [构建清单](profiles.json) · [本机 77 组命令](regression/results.json) · [专项退出码](exits.json) · [命令原文校验](owner-guide.json) · [Linux 和 Windows 托管运行](hosted.json)
 
 先在故事里核对地图，再向往森林，最后相信一次直觉。这三次选择一共给狼 8 分。只把第 8 题换成理性分析，最高的就变成猫头鹰。[原报告](cases/baseline/ABBBBBCBDA-wolf.jpg)举了照应同伴、兑现约定和陪伴家人的例子，这份答卷没有用这些选择给狼加分。新报告先说本次选了什么，展开可查全部题号、选项和分值。
 

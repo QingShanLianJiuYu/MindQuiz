@@ -4,7 +4,7 @@
 
 [体验](RC15.md) · [证据](evidence/v39/README.md) · [队列](TASK_QUEUE.json) · [恢复](HANDOFF.md)
 
-从 `ebfc62ee2c0c2268b3be137b38137312781bd14b` 开始调查，`a6d683e` 后提交功能。受测源 `e26d03798f31329e5cec34cbf91842aeb993db02`，七入口脚本 `97ea3d52f6be67e15b16af5f93871b3470838818`，独立练习 `be2e3ad`。三份报告的解释版本更新。明确保留原权重，旧建议与完整稿、未完成稿均单独验证。两次 Windows 通过。Linux 49020648206 仍在运行。
+从 `ebfc62ee2c0c2268b3be137b38137312781bd14b` 开始调查，`a6d683e` 后提交功能。受测源 `e26d03798f31329e5cec34cbf91842aeb993db02`，七入口脚本 `97ea3d52f6be67e15b16af5f93871b3470838818`，独立练习 `be2e3ad`。三份报告的解释版本更新。明确保留原权重，旧建议与完整稿、未完成稿均单独验证。[工作流](evidence/v39/hosted.json)的 Linux 六项和两次 Windows 检查通过。
 
 下一步 MQD-177。核实窄屏在脚本禁用与等待时的品牌名、提示、焦点和重试。H-02-A 权重的内容依据、真机、读屏、负责人试跑及自发复访仍需[独立复核](RC10-EXTERNAL-ACCEPTANCE.md)。
 
