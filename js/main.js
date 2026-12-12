@@ -941,6 +941,8 @@ if (testCardsGrid) {
     if (card) {
       const testId = card.dataset.testId;
       if (testId) {
+        // Tapping a button does not always focus it in WebKit.
+        if (product) card.focus({ preventScroll: true });
         openTestIntro(testId);
       }
     }

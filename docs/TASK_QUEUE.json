@@ -5311,12 +5311,43 @@
         "scripts/internal-candidate/short-intro-extension.mjs",
         "tests/ci/product-report-return-browser.mjs"
       ],
+      "tested_code": "86e0f4cab5f0def4a6ad58f916bd59c8a9ec3122",
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已完成 88 组短屏对照。核对最终复建和远程运行。"
+    },
+    {
+      "id": "MQD-166",
+      "stage": "V3.5",
+      "track": "A",
+      "title": "从介绍退回目录后能看见原来的卡片",
+      "user_value": "返回时保留原位置，若焦点落在屏外或只露出一部分，滚回原卡片继续浏览。",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-163"
+      ],
+      "status": "RUNNING",
+      "started_from": "54de31e176b4b7d4fbb67e3e63b8cba327a287d8",
+      "acceptance": [
+        "完整可见的目录卡片不移动，越界时恢复原卡片焦点和可见性，大字高卡保留标题",
+        "A 与 C 验证键盘和交叉设备操作，保留原生后退、推荐返回与目录锚点行为",
+        "实测发布范围、工作台及固定助手"
+      ],
+      "files": [
+        "js/main.js",
+        "js/quizModal.js",
+        "scripts/internal-candidate/catalog-discovery-extension.mjs",
+        "scripts/internal-candidate/stable-boot-extension.mjs",
+        "tests/ci/product-report-return-browser.mjs"
+      ],
       "tested_code": null,
       "evidence": [],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "在 A 用团队协作复现 320×568 开始按钮出屏，与目录入口对照。"
+      "next": "保留 86e0f4c 和 23aa99d 的失败。验证越界和正常路径。"
     }
   ]
 }

@@ -123,6 +123,15 @@ export function createQuizModal(panel, content) {
       const trigger = returnFocus?.isConnected
         ? returnFocus : panel.ownerDocument.getElementById(returnFocus?.id || '');
       trigger?.focus({ preventScroll: true });
+      // Native history can restore a topic anchor or the top of the catalog.
+      // Leave a visible opener in place, including after a change in orientation.
+      if (trigger?.matches('.mq-product .mq-test[data-test-id]')) {
+        const { top, bottom, height } = trigger.getBoundingClientRect();
+        const available = panel.ownerDocument.documentElement.clientHeight;
+        if (top < 0 || bottom > available) {
+          trigger.scrollIntoView({ block: height > available ? 'start' : 'center', behavior: 'instant' });
+        }
+      }
       if (panel.ownerDocument.activeElement === panel.ownerDocument.body) focusFallback?.();
       returnFocus = null;
     }, 350);

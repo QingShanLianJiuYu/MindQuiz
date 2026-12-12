@@ -55,11 +55,6 @@ export const stableBootExtension = {
   openModal();`;
     replace('js/candidate-entry.js', openIntro, `      if (updateRoute) product.routes.pushIntro(testId);
   openModal(updateRoute ? null : testId);`);
-    replace(modal, `        if (bottom <= 0 || top >= panel.ownerDocument.documentElement.clientHeight) {
-          trigger.scrollIntoView({ block: 'nearest', behavior: 'instant' });`,
-      `        if (top < 0 || bottom > panel.ownerDocument.documentElement.clientHeight) {
-          trigger.scrollIntoView({ block: 'center', behavior: 'instant' });`);
-
     // Contain the loading panel's top margin so the body stays at y=0.
     const styles = 'css/candidate-shell.css';
     files.set(styles, Buffer.concat([files.get(styles), Buffer.from(

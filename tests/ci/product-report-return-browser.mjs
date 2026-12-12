@@ -64,7 +64,16 @@ async function check(browser, scenario) {
   }
   try {
     await page.goto(catalog);
-    await page.locator('.mq-test[data-test-id="' + original + '"]').press('Enter');
+    const opener = page.locator('.mq-test[data-test-id="' + original + '"]');
+    if (scenario === 'catalog') {
+      // Scrolling independently of keyboard focus must not leave the restored card offscreen.
+      await opener.focus();
+      assert.ok(await opener.evaluate(node => {
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+        return document.activeElement === node && node.getBoundingClientRect().bottom <= 0;
+      }), 'Expected the focused card to start above the viewport');
+      await page.keyboard.press('Enter');
+    } else await opener.press('Enter');
     await action('start-test').press('Enter');
     for (const letter of 'CDBADBBCAC') {
       await modal.locator('[data-option-id$="-' + letter + '"]').press('Enter');
@@ -131,6 +140,11 @@ async function check(browser, scenario) {
       await action('close-modal').first().click();
       await modal.waitFor({ state: 'hidden' });
       await checkRoute(page);
+      assert.ok(await opener.evaluate(node => {
+        const { top, bottom, left, right } = node.getBoundingClientRect();
+        return document.activeElement === node && top >= 0 && bottom <= innerHeight &&
+          left >= 0 && right <= innerWidth && node.contains(document.elementFromPoint((left + right) / 2, (top + bottom) / 2));
+      }), 'Expected focus on the fully visible and clickable original catalog card');
       await page.goForward();
       await plainIntro(original);
       await page.goForward();
