@@ -1,0 +1,19 @@
+--- a/single.mjs
++++ b/single.mjs
+@@ -15,7 +15,7 @@
+   return { start: port => startCandidateArtifact({ root, port }), manifest: JSON.parse(raw), digest: expected };
+ };
+ const initial = await load(originalSource, originalArtifact, '571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf');
+-const experiment = await load(resolve(trialDir, 'source'), resolve(trialDir, 'trial'), '476b48c31cc352808f4daca215aa8e94e54e637b4e7af61011c765cf4e0947d1');
++const experiment = await load(resolve(trialDir, 'source'), resolve(trialDir, 'trial'), 'c35266d7f5a6f466abd5318d743984c99c85eeff4da33323d28650bc2e3bace8');
+ const names = m => m.manifest.files.map(f => f.path);
+ assert.deepEqual(names(initial), names(experiment));
+ const changed = names(initial).filter((name, i) => initial.manifest.files[i].sha256 !== experiment.manifest.files[i].sha256);
+@@ -66,6 +66,7 @@
+   const offset = dialogs.length;
+   accept = decision === 'confirm';
+   await save.click();
++  if (accept) await modal.locator('.mq-report-tools [role="status"]').waitFor();
+   const after = await history();
+   const received = dialogs.slice(offset);
+   assert.deepEqual(received, decision ? [{ type: 'confirm', message, accept }] : []);

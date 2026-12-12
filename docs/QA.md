@@ -20,6 +20,8 @@
 
 [归档后复验 dae2ee6](evidence/v33/integration/dae2ee6.json) 从独立检出执行相同的 26 条本机命令，全部退出 0，再用 `diff -qr` 对照两个源码目录各自产出的 C 和 D，均退出 0。本次没有为 `dae2ee6` 另行触发托管工作流。五项解释、依据排序和摘要替换的临时补丁通过各自实验记录判定，不计入完整托管门。
 
+另在 `beeb059` 干净检出执行两次 `node docs/evidence/v33/integration/keyboard.mjs "$S/source" "$S/v32" "$engine"`，其中 `S` 为含源码和制品的外部目录，`engine` 分别是 chromium 和 webkit，均退出 0。[焦点记录](evidence/v33/integration/keyboard.jsonl)覆盖从页面起点依次用 Tab、Enter、Shift+Tab、键盘文本输入和数字键完成修订、改名、实际下载 v2、人工确认按钮、预览和首题选择。无鼠标点击，程序校验了原始下载内容。这里没有运行读屏软件。
+
 ## 早期基线
 
 ## 目标

@@ -1,10 +1,10 @@
 {
   "record_type": "mindquiz_product_review",
   "schema_version": 1,
-  "run_id": "V3.3-2026-12-12",
+  "run_id": "V3.3-2026-12-13",
   "project": "MindQuiz",
   "title": "加权草稿、真实答题、单项内部候选与首发证据",
-  "reviewed_on": "2026-12-12",
+  "reviewed_on": "2026-12-13",
   "timezone": "Asia/Shanghai",
   "source": {
     "repository": "QingShanLianJiuYu/MindQuiz",
@@ -167,7 +167,8 @@
       ],
       "evidence": [
         "docs/evidence/v33/cases/README.md",
-        "docs/evidence/v33/contract/README.md"
+        "docs/evidence/v33/contract/README.md",
+        "docs/evidence/v33/integration/keyboard.jsonl"
       ],
       "problem": "编辑题、选项、结果和主辅分，保留历史",
       "simplification_and_reuse": "在原检查器开独立编辑页，免去服务端写接口",
@@ -295,7 +296,8 @@
         "docs/evidence/v33/integration/beeb059.json",
         "docs/evidence/v33/integration/hosted-beeb059.json",
         "docs/evidence/v33/integration/windows-beeb059.jsonl",
-        "docs/evidence/v33/integration/profiles-beeb059.json"
+        "docs/evidence/v33/integration/profiles-beeb059.json",
+        "docs/evidence/v33/integration/dae2ee6.json"
       ],
       "problem": "保护原有题库、隐私和独立制品",
       "simplification_and_reuse": "扩展现有工作流，保留完整六组与单独 Windows",
@@ -470,21 +472,45 @@
       "stage": "V3.3",
       "track": "A",
       "title": "同源多标签页摘要替换冲突",
+      "status": "VERIFIED",
+      "started_from": "de88472a6404d957073015675bbe8dde5a4d4f09",
+      "tested_commit": "de88472a6404d957073015675bbe8dde5a4d4f09",
+      "files": [
+        "docs/evidence/v33/report-replace/check.mjs",
+        "docs/evidence/v33/report-concurrency/"
+      ],
+      "evidence": [
+        "docs/evidence/v33/report-concurrency/README.md"
+      ],
+      "problem": "确认期间如另一标签页已替换或清除记录，用户应能保留最新选择",
+      "simplification_and_reuse": "确认后让跨页变化先传入，再读同项记录",
+      "cost_and_rollback": "使用隔离补丁，保留取消和单项单摘要策略",
+      "privacy_and_history": "清除后拒绝过期同意，不写回旧数据",
+      "path": "双标签同源真实清除及再次主动保存",
+      "limits": "只验证指定顺序，无法据此作跨进程原子保证",
+      "next": "对候选开展跨范围的组合验证，保留并发限制。"
+    },
+    {
+      "task": "MQD-135",
+      "stage": "V3.3",
+      "track": "C",
+      "title": "报告依据和摘要保护在独立候选中的组合回归",
       "status": "READY",
-      "started_from": "dae2ee685c0cc1cd7a735a4ab8685e90732020d0",
+      "started_from": null,
       "tested_commit": null,
       "files": [
-        "docs/evidence/v33/report-replace/check.mjs"
+        "docs/evidence/v33/report-compat/prepare.sh",
+        "docs/evidence/v33/report-concurrency/prepare.sh"
       ],
       "evidence": [],
-      "problem": "确认期间如另一标签页已替换或清除记录，用户应能保留最新选择",
-      "next": "沿 MQD-133 生成原版和隔离版，同一上下文打开第二个标签页，用合成摘要实测。"
+      "problem": "在同一份可运行版本中确认解释依据、保存和清除互不干扰，再决定晋升范围",
+      "next": "从当前分支干净副本合用 MQD-131 窄版与 MQD-132、133、134 补丁。核对 D 提取锚点及新旧版本行为后再决定集成。"
     }
   ],
   "task_queue": {
-    "total": 134,
+    "total": 135,
     "by_status": {
-      "VERIFIED": 123,
+      "VERIFIED": 124,
       "NEEDS_APPROVAL": 5,
       "BLOCKED": 4,
       "DEFERRED": 1,
@@ -580,6 +606,8 @@
     "docs/evidence/v33/integration/first-build.log",
     "docs/evidence/v33/integration/hosted-b8b962f.json",
     "docs/evidence/v33/integration/hosted-beeb059.json",
+    "docs/evidence/v33/integration/keyboard.jsonl",
+    "docs/evidence/v33/integration/keyboard.mjs",
     "docs/evidence/v33/integration/profiles-beeb059.json",
     "docs/evidence/v33/integration/windows-b8b962f.jsonl",
     "docs/evidence/v33/integration/windows-beeb059.jsonl",
@@ -606,6 +634,13 @@
     "docs/evidence/v33/report-compat/prepare.sh",
     "docs/evidence/v33/report-compat/presentation.patch",
     "docs/evidence/v33/report-compat/webkit.jsonl",
+    "docs/evidence/v33/report-concurrency/README.md",
+    "docs/evidence/v33/report-concurrency/prepare.sh",
+    "docs/evidence/v33/report-concurrency/processes.json",
+    "docs/evidence/v33/report-concurrency/recheck.patch",
+    "docs/evidence/v33/report-concurrency/single.patch",
+    "docs/evidence/v33/report-concurrency/synchronous.patch",
+    "docs/evidence/v33/report-concurrency/two-tabs.mjs",
     "docs/evidence/v33/report-order/README.md",
     "docs/evidence/v33/report-order/check.mjs",
     "docs/evidence/v33/report-order/minimal.json",

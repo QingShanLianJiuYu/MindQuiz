@@ -1,0 +1,765 @@
+{
+  "source": "de88472a6404d957073015675bbe8dde5a4d4f09",
+  "node": "22.23.5",
+  "playwright": "1.56.1",
+  "runs": [
+    {
+      "cmd": "bash \"$E/prepare.sh\" \"$OUT/old\"",
+      "patch": "none",
+      "exit": 0,
+      "output": "added 1 package in 329ms\n476b48c31cc352808f4daca215aa8e94e54e637b4e7af61011c765cf4e0947d1  /workspace/work/navigation/conc/old/trial/artifact-manifest.json"
+    },
+    {
+      "cmd": "bash \"$E/prepare.sh\" \"$OUT/fix\"",
+      "patch": "none",
+      "exit": 0,
+      "output": "added 1 package in 293ms\n476b48c31cc352808f4daca215aa8e94e54e637b4e7af61011c765cf4e0947d1  /workspace/work/navigation/conc/fix/trial/artifact-manifest.json"
+    },
+    {
+      "cmd": "bash \"$E/prepare.sh\" \"$OUT/guard\" --guard",
+      "patch": "synchronous.patch",
+      "exit": 0,
+      "output": "added 1 package in 361ms\n34f45d609007a23f17f32cacf65ac1d61282e998c7b39d5c4351e05c8eb175b1  /workspace/work/navigation/conc/guard/trial/artifact-manifest.json"
+    },
+    {
+      "cmd": "bash \"$E/prepare.sh\" \"$OUT/async\" --guard",
+      "patch": "recheck.patch",
+      "exit": 0,
+      "output": "added 1 package in 315ms\nc35266d7f5a6f466abd5318d743984c99c85eeff4da33323d28650bc2e3bace8  /workspace/work/navigation/conc/async/trial/artifact-manifest.json"
+    },
+    {
+      "cmd": "timeout 40s node \"$E/two-tabs.mjs\" \"$OUT/old\" chromium",
+      "exit": 1,
+      "script_sha256": "0950bfd72555575a59d7826263825a84291383a78e7c539fd66b4e7f242547a2",
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Previous consent cannot recreate a cleared summary\n+ actual - expected\n\n+ '[{\"testId\":\"spirit-animal\",\"testName\":\"你的灵魂动物是什么？\",\"winners\":[{\"key\":\"fox\",\"name\":\"狐狸\"}],\"version\":{\"content\":\"spirit-animal-p02-r01-content-v1\",\"scoring\":\"p02-r01-weighted-highest-ties-v1\",\"report\":\"spirit-animal-p02-r02-report-v1\"},\"completedAt\":\"2026-12-12T15:58:36.527Z\"}]'\n- null\n\n    at file:///workspace/MindQuiz/docs/evidence/v33/report-concurrency/two-tabs.mjs:77:12 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: '[{\"testId\":\"spirit-animal\",\"testName\":\"你的灵魂动物是什么？\",\"winners\":[{\"key\":\"fox\",\"name\":\"狐狸\"}],\"version\":{\"content\":\"spirit-animal-p02-r01-content-v1\",\"scoring\":\"p02-r01-weighted-highest-ties-v1\",\"report\":\"spirit-animal-p02-r02-report-v1\"},\"completedAt\":\"2026-12-12T15:58:36.527Z\"}]',\n  expected: null,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.5\n",
+      "stdout": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "digest": "476b48c31cc352808f4daca215aa8e94e54e637b4e7af61011c765cf4e0947d1",
+          "origin": "http://127.0.0.1:41567"
+        },
+        {
+          "event": "same-origin",
+          "original": "bc030e301c9369b8222767c8437da239c038c148e9e19fe1780caed07a17f383",
+          "secondTab": "你的灵魂动物是什么？ · 海豚"
+        },
+        {
+          "event": "first-dialog-open",
+          "message": "本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？"
+        },
+        {
+          "event": "before-first-accept",
+          "removed": true
+        },
+        {
+          "event": "after-first-accept",
+          "first": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "fox",
+                  "name": "狐狸"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:58:36.527Z"
+            }
+          ],
+          "second": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "fox",
+                  "name": "狐狸"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:58:36.527Z"
+            }
+          ],
+          "enabled": false,
+          "notice": [
+            "已保存结果摘要到本机历史。"
+          ]
+        }
+      ]
+    },
+    {
+      "cmd": "timeout 40s node \"$E/two-tabs.mjs\" \"$OUT/old\" webkit",
+      "exit": 1,
+      "script_sha256": "0950bfd72555575a59d7826263825a84291383a78e7c539fd66b4e7f242547a2",
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Previous consent cannot recreate a cleared summary\n+ actual - expected\n\n+ '[{\"testId\":\"spirit-animal\",\"testName\":\"你的灵魂动物是什么？\",\"winners\":[{\"key\":\"fox\",\"name\":\"狐狸\"}],\"version\":{\"content\":\"spirit-animal-p02-r01-content-v1\",\"scoring\":\"p02-r01-weighted-highest-ties-v1\",\"report\":\"spirit-animal-p02-r02-report-v1\"},\"completedAt\":\"2026-12-12T15:58:37.408Z\"}]'\n- null\n\n    at file:///workspace/MindQuiz/docs/evidence/v33/report-concurrency/two-tabs.mjs:77:12 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: '[{\"testId\":\"spirit-animal\",\"testName\":\"你的灵魂动物是什么？\",\"winners\":[{\"key\":\"fox\",\"name\":\"狐狸\"}],\"version\":{\"content\":\"spirit-animal-p02-r01-content-v1\",\"scoring\":\"p02-r01-weighted-highest-ties-v1\",\"report\":\"spirit-animal-p02-r02-report-v1\"},\"completedAt\":\"2026-12-12T15:58:37.408Z\"}]',\n  expected: null,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.5\n",
+      "stdout": [
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "digest": "476b48c31cc352808f4daca215aa8e94e54e637b4e7af61011c765cf4e0947d1",
+          "origin": "http://127.0.0.1:36171"
+        },
+        {
+          "event": "same-origin",
+          "original": "593e47d4b5ff113b35f95280b917e38caf3f999e066a882cb4700b5ace2f3e9e",
+          "secondTab": "你的灵魂动物是什么？ · 海豚"
+        },
+        {
+          "event": "first-dialog-open",
+          "message": "本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？"
+        },
+        {
+          "event": "before-first-accept",
+          "removed": true
+        },
+        {
+          "event": "after-first-accept",
+          "first": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "fox",
+                  "name": "狐狸"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:58:37.408Z"
+            }
+          ],
+          "second": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "fox",
+                  "name": "狐狸"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:58:37.408Z"
+            }
+          ],
+          "enabled": false,
+          "notice": [
+            "已保存结果摘要到本机历史。"
+          ]
+        }
+      ]
+    },
+    {
+      "cmd": "timeout 40s node \"$E/two-tabs.mjs\" \"$OUT/guard\" chromium",
+      "exit": 1,
+      "script_sha256": "0950bfd72555575a59d7826263825a84291383a78e7c539fd66b4e7f242547a2",
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Previous consent cannot recreate a cleared summary\n+ actual - expected\n\n+ '[{\"testId\":\"spirit-animal\",\"testName\":\"你的灵魂动物是什么？\",\"winners\":[{\"key\":\"fox\",\"name\":\"狐狸\"}],\"version\":{\"content\":\"spirit-animal-p02-r01-content-v1\",\"scoring\":\"p02-r01-weighted-highest-ties-v1\",\"report\":\"spirit-animal-p02-r02-report-v1\"},\"completedAt\":\"2026-12-12T15:59:07.916Z\"}]'\n- null\n\n    at file:///workspace/MindQuiz/docs/evidence/v33/report-concurrency/two-tabs.mjs:77:12 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: '[{\"testId\":\"spirit-animal\",\"testName\":\"你的灵魂动物是什么？\",\"winners\":[{\"key\":\"fox\",\"name\":\"狐狸\"}],\"version\":{\"content\":\"spirit-animal-p02-r01-content-v1\",\"scoring\":\"p02-r01-weighted-highest-ties-v1\",\"report\":\"spirit-animal-p02-r02-report-v1\"},\"completedAt\":\"2026-12-12T15:59:07.916Z\"}]',\n  expected: null,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.5\n",
+      "stdout": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "digest": "34f45d609007a23f17f32cacf65ac1d61282e998c7b39d5c4351e05c8eb175b1",
+          "origin": "http://127.0.0.1:33517"
+        },
+        {
+          "event": "same-origin",
+          "original": "e2ca7fd4403163094b995bf0059d0713a98446be11a052f0577b0b5d86a09207",
+          "secondTab": "你的灵魂动物是什么？ · 海豚"
+        },
+        {
+          "event": "first-dialog-open",
+          "message": "本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？"
+        },
+        {
+          "event": "before-first-accept",
+          "removed": true
+        },
+        {
+          "event": "after-first-accept",
+          "first": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "fox",
+                  "name": "狐狸"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:59:07.916Z"
+            }
+          ],
+          "second": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "fox",
+                  "name": "狐狸"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:59:07.916Z"
+            }
+          ],
+          "enabled": false,
+          "notice": [
+            "已保存结果摘要到本机历史。"
+          ]
+        }
+      ]
+    },
+    {
+      "cmd": "timeout 40s node \"$E/two-tabs.mjs\" \"$OUT/guard\" webkit",
+      "exit": 1,
+      "script_sha256": "0950bfd72555575a59d7826263825a84291383a78e7c539fd66b4e7f242547a2",
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Previous consent cannot recreate a cleared summary\n+ actual - expected\n\n+ '[{\"testId\":\"spirit-animal\",\"testName\":\"你的灵魂动物是什么？\",\"winners\":[{\"key\":\"fox\",\"name\":\"狐狸\"}],\"version\":{\"content\":\"spirit-animal-p02-r01-content-v1\",\"scoring\":\"p02-r01-weighted-highest-ties-v1\",\"report\":\"spirit-animal-p02-r02-report-v1\"},\"completedAt\":\"2026-12-12T15:59:08.621Z\"}]'\n- null\n\n    at file:///workspace/MindQuiz/docs/evidence/v33/report-concurrency/two-tabs.mjs:77:12 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: '[{\"testId\":\"spirit-animal\",\"testName\":\"你的灵魂动物是什么？\",\"winners\":[{\"key\":\"fox\",\"name\":\"狐狸\"}],\"version\":{\"content\":\"spirit-animal-p02-r01-content-v1\",\"scoring\":\"p02-r01-weighted-highest-ties-v1\",\"report\":\"spirit-animal-p02-r02-report-v1\"},\"completedAt\":\"2026-12-12T15:59:08.621Z\"}]',\n  expected: null,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.5\n",
+      "stdout": [
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "digest": "34f45d609007a23f17f32cacf65ac1d61282e998c7b39d5c4351e05c8eb175b1",
+          "origin": "http://127.0.0.1:36957"
+        },
+        {
+          "event": "same-origin",
+          "original": "4596aca710bac6b7aa3a17265513e28038327eeb21b4178e2cd5d6a3d4e7f42e",
+          "secondTab": "你的灵魂动物是什么？ · 海豚"
+        },
+        {
+          "event": "first-dialog-open",
+          "message": "本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？"
+        },
+        {
+          "event": "before-first-accept",
+          "removed": true
+        },
+        {
+          "event": "after-first-accept",
+          "first": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "fox",
+                  "name": "狐狸"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:59:08.621Z"
+            }
+          ],
+          "second": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "fox",
+                  "name": "狐狸"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:59:08.621Z"
+            }
+          ],
+          "enabled": false,
+          "notice": [
+            "已保存结果摘要到本机历史。"
+          ]
+        }
+      ]
+    },
+    {
+      "cmd": "timeout 40s node \"$E/two-tabs.mjs\" \"$OUT/async\" chromium",
+      "exit": 0,
+      "script_sha256": "027b10e0d599b13f54ffb847a9e177ea79421b5acd6b50241971ea0c88d883de",
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n",
+      "stdout": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "digest": "c35266d7f5a6f466abd5318d743984c99c85eeff4da33323d28650bc2e3bace8",
+          "origin": "http://127.0.0.1:33813"
+        },
+        {
+          "event": "same-origin",
+          "original": "770eef5859df77d1ec4f96712ad1c6eed8a4c1ce21a02c8acd13cd395111d1fe",
+          "secondTab": "你的灵魂动物是什么？ · 海豚"
+        },
+        {
+          "event": "first-dialog-open",
+          "message": "本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？"
+        },
+        {
+          "event": "before-first-accept",
+          "removed": true
+        },
+        {
+          "event": "after-first-accept",
+          "first": null,
+          "second": null,
+          "enabled": true,
+          "notice": [
+            "本机摘要已有变化，本次没有保存。请核对后再保存。"
+          ]
+        },
+        {
+          "event": "fresh-explicit-click",
+          "saved": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "fox",
+                  "name": "狐狸"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:59:28.691Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cmd": "timeout 40s node \"$E/two-tabs.mjs\" \"$OUT/async\" webkit",
+      "exit": 0,
+      "script_sha256": "027b10e0d599b13f54ffb847a9e177ea79421b5acd6b50241971ea0c88d883de",
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n",
+      "stdout": [
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "digest": "c35266d7f5a6f466abd5318d743984c99c85eeff4da33323d28650bc2e3bace8",
+          "origin": "http://127.0.0.1:46133"
+        },
+        {
+          "event": "same-origin",
+          "original": "85ad6f902f29aa0791c2143975e2f275a028fbfd73530cf85cd0a078120e4f83",
+          "secondTab": "你的灵魂动物是什么？ · 海豚"
+        },
+        {
+          "event": "first-dialog-open",
+          "message": "本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？"
+        },
+        {
+          "event": "before-first-accept",
+          "removed": true
+        },
+        {
+          "event": "after-first-accept",
+          "first": null,
+          "second": null,
+          "enabled": true,
+          "notice": [
+            "本机摘要已有变化，本次没有保存。请核对后再保存。"
+          ]
+        },
+        {
+          "event": "fresh-explicit-click",
+          "saved": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "fox",
+                  "name": "狐狸"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:59:29.356Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cmd": "timeout 40s node \"$OUT/single.mjs\" \"$S/source\" \"$S/a\" \"$OUT/async\" chromium",
+      "exit": 0,
+      "script_sha256": "8427b978ebec12237523a56f716e25886c7044337803d8a174a48903a99a3fab",
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n",
+      "stdout": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "origin": "http://127.0.0.1:38415",
+          "before": "571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf",
+          "trial": "c35266d7f5a6f466abd5318d743984c99c85eeff4da33323d28650bc2e3bace8",
+          "changed": [
+            "js/candidate-entry.js",
+            "js/productStorage.js"
+          ]
+        },
+        {
+          "stage": "original-first",
+          "received": [],
+          "before": null,
+          "after": "92b7e747e3a66f8f8b48e5ef254ad927242372dc3c1135fb4e7bd17afea1acb3",
+          "records": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "dolphin",
+                  "name": "海豚"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:59:56.739Z"
+            }
+          ]
+        },
+        {
+          "stage": "original-replace",
+          "received": [],
+          "before": "92b7e747e3a66f8f8b48e5ef254ad927242372dc3c1135fb4e7bd17afea1acb3",
+          "after": "3b3c2e03a90b0710e88dc4447296101de40e495247d5537998f457e16f54def0",
+          "records": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "fox",
+                  "name": "狐狸"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:59:57.738Z"
+            }
+          ]
+        },
+        {
+          "stage": "reset-before-trial",
+          "removed": true
+        },
+        {
+          "stage": "trial-first",
+          "received": [],
+          "before": null,
+          "after": "e765e6fce0aee40cee1cd909b4e62c7b1db8a87d7bbd66ea2bc15a2fe5a483ce",
+          "records": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "dolphin",
+                  "name": "海豚"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:59:58.970Z"
+            }
+          ]
+        },
+        {
+          "stage": "trial-cancel",
+          "received": [
+            {
+              "type": "confirm",
+              "message": "本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？",
+              "accept": false
+            }
+          ],
+          "before": "e765e6fce0aee40cee1cd909b4e62c7b1db8a87d7bbd66ea2bc15a2fe5a483ce",
+          "after": "e765e6fce0aee40cee1cd909b4e62c7b1db8a87d7bbd66ea2bc15a2fe5a483ce",
+          "records": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "dolphin",
+                  "name": "海豚"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:59:58.970Z"
+            }
+          ],
+          "focusRestored": true
+        },
+        {
+          "stage": "trial-confirm",
+          "received": [
+            {
+              "type": "confirm",
+              "message": "本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？",
+              "accept": true
+            }
+          ],
+          "before": "e765e6fce0aee40cee1cd909b4e62c7b1db8a87d7bbd66ea2bc15a2fe5a483ce",
+          "after": "b3def8909e38355de0c33699525fd8650f8c23e4a6b0c3780959a33e2c792aaf",
+          "records": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "fox",
+                  "name": "狐狸"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:59:59.967Z"
+            }
+          ]
+        },
+        {
+          "stage": "rollback",
+          "text": "本机结果摘要\n\n狐狸\n\n你的灵魂动物是什么？ · 2026年12月12日 23:59\n\n这条摘要显示测试名称、最高分结果、完成时间和版本。你可以查看测试介绍并重新开始。\n\n记录版本\n\n题目 spirit-animal-p02-r01-content-v1\n计分 p02-r01-weighted-highest-ties-v1\n解释 spirit-animal-p02-r02-report-v1\n\n查看测试介绍",
+          "digest": "b3def8909e38355de0c33699525fd8650f8c23e4a6b0c3780959a33e2c792aaf"
+        },
+        {
+          "stage": "rollback-clear",
+          "removed": true
+        },
+        {
+          "passed": true,
+          "sameOrigin": "http://127.0.0.1:38415",
+          "dialogs": 2
+        }
+      ]
+    },
+    {
+      "cmd": "timeout 40s node \"$OUT/single.mjs\" \"$S/source\" \"$S/a\" \"$OUT/async\" webkit",
+      "exit": 0,
+      "script_sha256": "8427b978ebec12237523a56f716e25886c7044337803d8a174a48903a99a3fab",
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n",
+      "stdout": [
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "origin": "http://127.0.0.1:42699",
+          "before": "571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf",
+          "trial": "c35266d7f5a6f466abd5318d743984c99c85eeff4da33323d28650bc2e3bace8",
+          "changed": [
+            "js/candidate-entry.js",
+            "js/productStorage.js"
+          ]
+        },
+        {
+          "stage": "original-first",
+          "received": [],
+          "before": null,
+          "after": "e725bd279f25509e893cf0d2714434c5129368615c89a1d339d6a862715fbcaf",
+          "records": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "dolphin",
+                  "name": "海豚"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:59:57.316Z"
+            }
+          ]
+        },
+        {
+          "stage": "original-replace",
+          "received": [],
+          "before": "e725bd279f25509e893cf0d2714434c5129368615c89a1d339d6a862715fbcaf",
+          "after": "3871f23940fd9a6fa53ea64f29256776974c7f98cad3e677ae8e709f5704f93e",
+          "records": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "fox",
+                  "name": "狐狸"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:59:58.356Z"
+            }
+          ]
+        },
+        {
+          "stage": "reset-before-trial",
+          "removed": true
+        },
+        {
+          "stage": "trial-first",
+          "received": [],
+          "before": null,
+          "after": "74b478dfd0a399f88183a62ef52650a4fc192fa4875e2ca680aa8d4210e449be",
+          "records": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "dolphin",
+                  "name": "海豚"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:59:59.511Z"
+            }
+          ]
+        },
+        {
+          "stage": "trial-cancel",
+          "received": [
+            {
+              "type": "confirm",
+              "message": "本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？",
+              "accept": false
+            }
+          ],
+          "before": "74b478dfd0a399f88183a62ef52650a4fc192fa4875e2ca680aa8d4210e449be",
+          "after": "74b478dfd0a399f88183a62ef52650a4fc192fa4875e2ca680aa8d4210e449be",
+          "records": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "dolphin",
+                  "name": "海豚"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T15:59:59.511Z"
+            }
+          ],
+          "focusRestored": true
+        },
+        {
+          "stage": "trial-confirm",
+          "received": [
+            {
+              "type": "confirm",
+              "message": "本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？",
+              "accept": true
+            }
+          ],
+          "before": "74b478dfd0a399f88183a62ef52650a4fc192fa4875e2ca680aa8d4210e449be",
+          "after": "d2f34b3bdd474ea606d2853da1190e3c575ff49f9b2805c32432a12b995c9363",
+          "records": [
+            {
+              "testId": "spirit-animal",
+              "testName": "你的灵魂动物是什么？",
+              "winners": [
+                {
+                  "key": "fox",
+                  "name": "狐狸"
+                }
+              ],
+              "version": {
+                "content": "spirit-animal-p02-r01-content-v1",
+                "scoring": "p02-r01-weighted-highest-ties-v1",
+                "report": "spirit-animal-p02-r02-report-v1"
+              },
+              "completedAt": "2026-12-12T16:00:00.600Z"
+            }
+          ]
+        },
+        {
+          "stage": "rollback",
+          "text": "本机结果摘要\n狐狸\n你的灵魂动物是什么？ · 2026年12月13日 00:00\n这条摘要显示测试名称、最高分结果、完成时间和版本。你可以查看测试介绍并重新开始。\n记录版本\n题目 spirit-animal-p02-r01-content-v1\n计分 p02-r01-weighted-highest-ties-v1\n解释 spirit-animal-p02-r02-report-v1\n查看测试介绍\n",
+          "digest": "d2f34b3bdd474ea606d2853da1190e3c575ff49f9b2805c32432a12b995c9363"
+        },
+        {
+          "stage": "rollback-clear",
+          "removed": true
+        },
+        {
+          "passed": true,
+          "sameOrigin": "http://127.0.0.1:42699",
+          "dialogs": 2
+        }
+      ]
+    }
+  ]
+}

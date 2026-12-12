@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-12",
+  "updated_on": "2026-12-13",
   "timezone": "Asia/Shanghai",
   "branch": "codex/mindquiz-development",
   "status_values": [
@@ -3830,7 +3830,8 @@
       "tested_code": "968fe4247355a953007d3103291c5db5aae1b9ad",
       "evidence": [
         "docs/evidence/v33/cases/README.md",
-        "docs/evidence/v33/contract/README.md"
+        "docs/evidence/v33/contract/README.md",
+        "docs/evidence/v33/integration/keyboard.jsonl"
       ],
       "attempts": 3,
       "blocker": null,
@@ -3987,7 +3988,8 @@
         "docs/evidence/v33/integration/beeb059.json",
         "docs/evidence/v33/integration/hosted-beeb059.json",
         "docs/evidence/v33/integration/windows-beeb059.jsonl",
-        "docs/evidence/v33/integration/profiles-beeb059.json"
+        "docs/evidence/v33/integration/profiles-beeb059.json",
+        "docs/evidence/v33/integration/dae2ee6.json"
       ],
       "attempts": 3,
       "blocker": null,
@@ -4207,21 +4209,52 @@
       "depends_on": [
         "MQD-133"
       ],
-      "status": "READY",
-      "started_from": "dae2ee685c0cc1cd7a735a4ab8685e90732020d0",
+      "status": "VERIFIED",
+      "started_from": "de88472a6404d957073015675bbe8dde5a4d4f09",
       "acceptance": [
         "两个标签页使用实际同源保存与清除，核对确认前后记录及提示",
         "按实际竞争结果评估重读或中止写入，保留单条摘要和原始字段，无隐私扩张"
       ],
       "files": [
-        "docs/evidence/v33/report-replace/check.mjs"
+        "docs/evidence/v33/report-replace/check.mjs",
+        "docs/evidence/v33/report-concurrency/"
+      ],
+      "tested_code": "de88472a6404d957073015675bbe8dde5a4d4f09",
+      "evidence": [
+        "docs/evidence/v33/report-concurrency/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "对候选开展跨范围的组合验证，保留并发限制。"
+    },
+    {
+      "id": "MQD-135",
+      "stage": "V3.3",
+      "track": "C",
+      "title": "报告依据和摘要保护在独立候选中的组合回归",
+      "user_value": "在同一份可运行版本中确认解释依据、保存和清除互不干扰，再决定晋升范围",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-132",
+        "MQD-134"
+      ],
+      "status": "READY",
+      "started_from": null,
+      "acceptance": [
+        "对照独立五项和十二项候选，核对报告与历史各版本、正常保存、取消及跨页冲突",
+        "核对题库、资产、历史、D 投影与回退，任何集成均须先过完整门禁，原制品可重建"
+      ],
+      "files": [
+        "docs/evidence/v33/report-compat/prepare.sh",
+        "docs/evidence/v33/report-concurrency/prepare.sh"
       ],
       "tested_code": null,
       "evidence": [],
       "attempts": 0,
       "blocker": null,
       "unblock_when": null,
-      "next": "沿 MQD-133 生成原版和隔离版，同一上下文打开第二个标签页，用合成摘要实测。"
+      "next": "从当前分支干净副本合用 MQD-131 窄版与 MQD-132、133、134 补丁。核对 D 提取锚点及新旧版本行为后再决定集成。"
     }
   ]
 }

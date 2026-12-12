@@ -9,7 +9,7 @@
 - [首发复核](evidence/v33/report-basis/README.md) 找到灵魂动物报告里纯辅分及同权重主分未显示的情况。可导入[解释稿](evidence/v33/report-trial/README.md)，[窄版依据试作](evidence/v33/report-order/README.md)及[同源历史切换](evidence/v33/report-compat/README.md)另验，均未替换正式范围。
 - [MQD-119](evidence/v33/navigation/README.md) 产品快速返回焦点已修，Linux WebKit 26 仍有独立刷新崩溃。MQD-017 设备、018 观察、019 控制台、116 负责人设备保留原恢复条件。五个 P0 按 [RC21](RC21-RELEASE-DECISIONS.md) 分项决定。Windows 可按 [RC15](RC15.md) 从固定源码本机复建。
 
-累计 134 项，123 项验证、5 项待批、4 项受阻、1 项暂缓。另有 MQD-134 待执行。[同项摘要替换](evidence/v33/report-replace/README.md)在双引擎隔离试作中已验证单页取消、确认及清除。下一步检查多标签页冲突。
+累计 135 项，124 项验证、5 项待批、4 项受阻、1 项暂缓。另有 MQD-135 待执行。[同项摘要替换](evidence/v33/report-replace/README.md)与[双标签冲突](evidence/v33/report-concurrency/README.md)均为隔离试验。下一步核对报告依据与摘要保护能否在同一份内部候选共存。
 
 ## V3.2 交付记录
 

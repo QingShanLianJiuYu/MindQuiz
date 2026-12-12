@@ -36,7 +36,7 @@ Windows 上也可在已核对的准确源码目录用 PowerShell 7 运行上述 
 
 ### 研发恢复点
 
-从 [MQD-133 原版及试作命令](evidence/v33/report-replace/README.md) 进入 MQD-134。用同源第二标签检查确认期间出现更新或清除后的保存边界。五项原版只保留同一测试最新的主动保存摘要，尚无替换确认。试作没有进入普通制品。恢复前核对最新分支、[任务状态](TASK_QUEUE.json) 和证据 SHA。
+按 [MQD-135](TASK_QUEUE.json) 继续。以干净副本组合[动物报告呈现](evidence/v33/report-compat/README.md)与[摘要保护](evidence/v33/report-concurrency/README.md)的试作，先核对实际差异、D 视图提取与新旧版本回退。普通五项仍按同一测试仅留最新一次主动保存摘要，尚无替换确认。恢复前核对最新分支、[任务状态](TASK_QUEUE.json)和受测 SHA。
 
 ## V3.2 历史交接
 
