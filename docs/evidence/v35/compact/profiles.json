@@ -1,0 +1,80 @@
+{
+  "commit": "86e0f4cab5f0def4a6ad58f916bd59c8a9ec3122",
+  "profiles": [
+    {
+      "name": "five",
+      "manifest_sha256": "2b5c7dc2b108120b21f7ac5439eb73cff6e17798e40da24f7772399f2d448883",
+      "file_count": 46,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "changed_from_3433526": [
+        "js/productView.js"
+      ]
+    },
+    {
+      "name": "six",
+      "manifest_sha256": "acc0dea38eda6b383f219028eb91b2c6824bf9fa930a99731b225dc9aee35635",
+      "file_count": 52,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "tide-letter-story"
+      ],
+      "changed_from_3433526": [
+        "js/productView.js"
+      ]
+    },
+    {
+      "name": "v32",
+      "manifest_sha256": "63e122a9fab420faf023f9f7673b9aec598d2871df947245ccba4ee6436a65ba",
+      "file_count": 92,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice",
+        "observation-challenge",
+        "tide-letter-story"
+      ],
+      "report_only": [
+        "daily-reset-reflection"
+      ],
+      "changed_from_3433526": [
+        "js/productView.js"
+      ]
+    },
+    {
+      "name": "resume-task",
+      "manifest_sha256": "6cb6ef379fc1ed15896ede573829fea1966e05ea81205112d108092611c7d706",
+      "file_count": 20,
+      "catalog": [
+        "resume-task"
+      ],
+      "changed_from_3433526": []
+    },
+    {
+      "name": "night-shop",
+      "manifest_sha256": "c42df8466f5dcd92faca875ec5cb8fd8c16c0875c968e772f1e9cc7fb5a59884",
+      "catalog": [
+        "night-shop"
+      ],
+      "file_count": 22,
+      "changed_from_3433526": []
+    }
+  ],
+  "compared_with": "34335261b73095c88c744895b41ac8c22c79955a"
+}

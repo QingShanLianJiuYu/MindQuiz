@@ -24,15 +24,15 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # Pin both the source and the static bytes. Never follow a moving branch.
-$commit = '34335261b73095c88c744895b41ac8c22c79955a'
+$commit = '86e0f4cab5f0def4a6ad58f916bd59c8a9ec3122'
 $pair = $Scope -ceq 'pair-turn'
 if ($pair) { $commit = 'be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b' }
 $repository = 'https://github.com/QingShanLianJiuYu/MindQuiz.git'
 $lock = '90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258'
 $expected = @{
-    five = @{ Count = 5;  Files = 46; Digest = '979c7595bb5199b2fd9142dd832e05530f2482fd64e95682d8c89bb2c8bc69ab' }
-    six  = @{ Count = 6;  Files = 52; Digest = '76b7991bcbc52645c4dec831b5286b2d49f543e339e4804573867569113d249b' }
-    v32  = @{ Count = 12; Files = 92; Digest = 'e70702adfbf43bca3d78740da231a21a84711ec80a6ce965ae6f18c4470cd149' }
+    five = @{ Count = 5;  Files = 46; Digest = '2b5c7dc2b108120b21f7ac5439eb73cff6e17798e40da24f7772399f2d448883' }
+    six  = @{ Count = 6;  Files = 52; Digest = 'acc0dea38eda6b383f219028eb91b2c6824bf9fa930a99731b225dc9aee35635' }
+    v32  = @{ Count = 12; Files = 92; Digest = '63e122a9fab420faf023f9f7673b9aec598d2871df947245ccba4ee6436a65ba' }
     'resume-task' = @{ Count = 1; Files = 20; Digest = '6cb6ef379fc1ed15896ede573829fea1966e05ea81205112d108092611c7d706' }
     'night-shop' = @{ Count = 1; Files = 22; Digest = 'c42df8466f5dcd92faca875ec5cb8fd8c16c0875c968e772f1e9cc7fb5a59884' }
 }
