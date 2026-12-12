@@ -3986,7 +3986,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "核对 b8b962f 两个工作流及本机独立复验。"
+      "next": "b8b962f 两项通过，再核对 beeb059 的精确集成结果和 Windows 记录。"
     },
     {
       "id": "MQD-127",
@@ -4040,12 +4040,38 @@
         "scripts/content-workbench/index.html",
         "tests/ci/workbench-progress-browser.mjs"
       ],
+      "tested_code": "beeb059dc7858e6e59323870e0602913703f7e42",
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "核对新旧源码的进度回读、严格校验与生产隔离结果。"
+    },
+    {
+      "id": "MQD-129",
+      "stage": "V3.3",
+      "track": "D",
+      "title": "首发五项报告依据与真实选择的一致性",
+      "user_value": "识别最高分来自多次辅分、报告却推断用户反复主动选择某一行为的风险",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-120"
+      ],
+      "status": "RUNNING",
+      "started_from": "beeb059dc7858e6e59323870e0602913703f7e42",
+      "acceptance": [
+        "以实际五项权重脱离产品评分程序穷举，分开唯一最高、并列和主辅分证据",
+        "按最弱支持向量核对实际报告，明确可复现的内容风险和修订边界，保留旧内容身份"
+      ],
+      "files": [
+        "docs/evidence/v33/report-basis/"
+      ],
       "tested_code": null,
       "evidence": [],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "显式另存编辑进度，隔离进度文件和完整 JSON。"
+      "next": "从五项已实际使用的计分数据取证，不改变冻结首发内容。"
     }
   ]
 }
