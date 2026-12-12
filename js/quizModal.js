@@ -61,7 +61,13 @@ export function guardQuizAdvanceTap(content) {
 
     const jump = action === 'candidate-report-actions'
       ? content.querySelector('.mq-report-tools button, [data-action="restart-test"]') : null;
-    previousMove = jump || (trustedTouch && (action === 'next-question' || action === 'go-back') && question)
+    // At entry there is no prior question number. Only suppress a repeat
+    // once a question actually replaced the intro or report, so a stale
+    // draft notice that keeps the user on the intro remains operable.
+    const entersQuiz = !question && (action === 'start-test' || action === 'resume-test' ||
+      action === 'restart-test' || action === 'retry-test');
+    const movesQuiz = question && (action === 'next-question' || action === 'go-back');
+    previousMove = jump || (trustedTouch && (entersQuiz || movesQuiz))
       ? { question, jump, timeStamp: event.timeStamp, clientX: down.clientX, clientY: down.clientY }
       : undefined;
   }, { capture: true });

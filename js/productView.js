@@ -124,6 +124,8 @@ export function showReportReturn(container, back) {
 }
 
 export function renderCandidateIntro(test, container, { progress = null, notice: message = '' } = {}) {
+  // Listen before the first Start or Resume touch, not only after it redraws.
+  guardQuizAdvanceTap(container);
   useTopic(container, test.id);
   const topic = candidateTopic(test.id);
   container.innerHTML = `${stageBar()}
