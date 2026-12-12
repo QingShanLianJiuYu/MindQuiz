@@ -36,10 +36,18 @@ $('source').onchange = () => {
 };
 $('source').onchange();
 
-let draft, initial, dirty = false, exported = true, frozen, tab, qi, result, errors = [];
+let draft, initial, dirty = false, frozen, tab, qi, result, errors = [];
 let snapshots = [];
 let partial = null;
 let ids = new Set();
+// A progress file and its completed draft can share a revision. Track the
+// immutable object that was actually imported or downloaded, never its number.
+const fileState = new WeakMap();
+const unchecked = item => fileState.get(item) !== 'checked';
+const selected = () => snapshots[Number($('history').value)];
+const exportSnapshot = button('', null, 'export-snapshot');
+const confirmSnapshot = button('', null, 'confirm-snapshot');
+$('restore').before(exportSnapshot, confirmSnapshot);
 const keys = () => Object.keys(draft.results);
 const last = () => snapshots.at(-1) ?? initial;
 const nextRevision = () => partial?.revision ?? (snapshots.at(-1)?.revision ?? 0) + 1;
@@ -56,12 +64,31 @@ function allocate(prefix) {
   ids.add(prefix + n);
   return prefix + n;
 }
+function snapshotControls() {
+  const item = selected();
+  exportSnapshot.hidden = !item;
+  confirmSnapshot.hidden = !item || fileState.get(item) !== 'requested' ||
+    (!dirty && item === (partial ?? last()));
+  if (!item) return;
+  exportSnapshot.textContent = '导出所选快照 v' + item.revision;
+  confirmSnapshot.textContent = '已核对快照 v' + item.revision + ' 的下载文件';
+}
+function pendingVersions() {
+  const pending = snapshots.filter(unchecked);
+  const names = pending.slice(0, 5).map(item => 'v' + item.revision).join('、');
+  return pending.length > 5 ? names + ' 等 ' + pending.length + ' 个版本' : names;
+}
 function status() {
+  const state = fileState.get(partial ?? last());
+  const pending = pendingVersions();
   $('title').textContent = draft.name || '未命名测试';
   $('status').textContent = draft.id + (partial ? '  /  未完成稿 v' : '  /  草稿 v') + (dirty ? nextRevision() : draft.revision) +
-    (dirty ? ' · 有未保存修改' : exported === 'requested' ? ' · 已请求导出，请检查下载' : exported === true ? ' · 文件已核对' : ' · 仅在本页，尚未导出');
+    (dirty ? ' · 有未保存修改' : state === 'requested' ? ' · 已请求导出，请检查下载' : state === 'checked' ? ' · 文件已核对' : ' · 仅在本页，尚未导出') +
+    (pending ? ' · 待导出核对的快照 ' + pending : '');
   $('discard').disabled = !dirty;
-  $('confirm-download').hidden = dirty || exported !== 'requested';
+  $('confirm-download').hidden = dirty || state !== 'requested';
+  $('confirm-download').textContent = '已核对' + (partial ? '未完成稿' : '草稿') + ' v' + draft.revision + ' 的下载文件';
+  snapshotControls();
   $('resume-preview').hidden = !frozen;
   if (frozen) $('resume-preview').textContent = '继续旧预览 · ' + frozen.name + ' v' + frozen.revision;
 }
@@ -72,11 +99,17 @@ function setDirty() {
   feedback('');
   status();
 }
-function canLeave() {
-  return !draft || (!dirty && exported === true) || confirm('切换草稿将丢弃本页未导出的修改和版本记录。继续吗？');
+function wouldLoseWork(keepSnapshots = false) {
+  return dirty || (partial && unchecked(partial)) || (!keepSnapshots && snapshots.some(unchecked));
+}
+function canLeave(keepSnapshots = false) {
+  if (!wouldLoseWork(keepSnapshots)) return true;
+  const pending = !keepSnapshots && pendingVersions();
+  return confirm('切换草稿会丢弃本页尚未保存或核对的内容。' +
+    (pending ? '\n请先在版本记录中导出并核对快照 ' + pending + '。' : '') + '\n仍要继续吗？');
 }
 window.addEventListener('beforeunload', event => {
-  if (!draft || (!dirty && exported === true)) return;
+  if (!wouldLoseWork()) return;
   event.preventDefault();
   event.returnValue = true;
 });
@@ -93,7 +126,7 @@ function openDraft(item, fromFile, resumeHistory = false) {
   partial = validateDraft(item).errors.length ? item : null;
   if (!partial && !equal(item, snapshots.at(-1))) snapshots.push(item);
   draft = structuredClone(item);
-  exported = fromFile;
+  if (fromFile) fileState.set(item, 'checked');
   dirty = false;
   errors = [];
   qi = 0;
@@ -140,7 +173,8 @@ function diff(old, now, path = '', rows = []) {
   return rows;
 }
 function describeVersion() {
-  const snapshot = snapshots[Number($('history').value)];
+  snapshotControls();
+  const snapshot = selected();
   const area = $('difference');
   area.replaceChildren();
   if (!snapshot) return;
@@ -224,7 +258,7 @@ async function importDrafts(files) {
         (partial && item.revision < partial.revision))) {
       throw new Error('此进度与当前版本或来源冲突，请在独立标签页恢复。');
     }
-    if (!canLeave()) return;
+    if (!canLeave(same)) return;
     openDraft(item, true, same);
     feedback('已恢复未完成稿。补齐内容、校验并存版后可以预览。');
     return;
@@ -254,22 +288,28 @@ async function importDrafts(files) {
   if (same && partial && current.revision <= partial.revision) {
     throw new Error('当前有尚未完成的同版或更新进度。请在独立标签页打开完整文件。');
   }
-  if ((!same || dirty || partial || !snapshots.length) && !canLeave()) return;
+  if (!canLeave(same)) return;
   if (!same) {
     initial = structuredClone(current);
     ids = new Set();
   }
   snapshots = ordered;
-  for (const item of incoming) reserveIds(item);
-  openDraft(current, currentOnDisk ? true : exported, true);
+  for (const item of incoming) {
+    reserveIds(item);
+    fileState.set(staged.get(item.revision), 'checked');
+  }
+  openDraft(current, currentOnDisk, true);
   feedback('文件已重新校验，共 ' + snapshots.length + ' 个版本，当前为草稿 v' + current.revision + '。');
 }
 
-$('confirm-download').onclick = () => {
-  exported = true;
+function confirmDownload(item, target) {
+  if (fileState.get(item) !== 'requested') return;
+  fileState.set(item, 'checked');
   status();
-  $('export').focus();
-};
+  target.focus();
+}
+$('confirm-download').onclick = () => confirmDownload(partial ?? last(), $(partial ? 'save-progress' : 'export'));
+confirmSnapshot.onclick = () => confirmDownload(selected(), exportSnapshot);
 
 async function saveProgress() {
   inspectSource(draft);
@@ -290,7 +330,7 @@ function download(item, progressJson) {
   a.download = item.id + '-v' + item.revision + (progressJson ? '.progress.json' : '.json');
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-  exported = 'requested';
+  fileState.set(item, 'requested');
   status();
 }
 
@@ -529,7 +569,6 @@ async function check(kind) {
     draft.versions = { ...snapshot.versions };
     draft.revision = snapshot.revision;
     dirty = false;
-    exported = false;
     drawHistory();
   }
   feedback('结构校验通过 · 草稿 v' + draft.revision + '。可达性与复核提示见编辑区下方。');
@@ -568,10 +607,16 @@ function bind(id, run, event = 'onclick') {
 for (const action of ['blank', 'copy', 'revise']) bind(action, () => create(action));
 for (const action of ['validate', 'export', 'preview']) bind(action, () => check(action));
 bind('save-progress', saveProgress);
+bind('export-snapshot', () => {
+  const item = selected();
+  if (!item) return;
+  download(item);
+  focusAfter = confirmSnapshot.hidden ? 'confirm-download' : 'confirm-snapshot';
+});
 bind('restore', restore);
 bind('discard', () => {
   if (confirm('撤销未保存的修改，恢复到最近的进度或快照？')) {
-    openDraft(partial ?? last(), exported, true);
+    openDraft(partial ?? last(), false, true);
     feedback('已撤销未保存的修改。');
   }
 });

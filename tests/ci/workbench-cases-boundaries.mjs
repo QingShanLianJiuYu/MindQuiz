@@ -188,6 +188,11 @@ async function recovery(context) {
   assert.equal(read(conflict).revision, read(second).revision);
   assert.notEqual(read(conflict).versions.content, read(second).versions.content);
   await parallel.locator('#confirm-download').click();
+  // Only v2 has been checked. The earlier v1 download still needs its own acknowledgement.
+  assert.match(await parallel.locator('#status').innerText(), /快照 v1/);
+  await parallel.locator('#history').selectOption('0');
+  await parallel.locator('#confirm-snapshot').click();
+  assert.doesNotMatch(await parallel.locator('#status').innerText(), /待导出/);
   const foreign = await produce(parallel, 'another-test');
   assert.notEqual(read(foreign).id, read(first).id);
   await parallel.close();

@@ -63,6 +63,10 @@ const json = draft => ({ name: 'test.json', mimeType: 'application/json', buffer
 const history = page => page.locator('#history option').allTextContents();
 const status = page => page.locator('#status').innerText();
 const feedback = page => page.locator('#feedback.error').innerText();
+// Native dialogs depend on the browser's user activation policy. Check the
+// cancellation signal directly, in addition to the real switch confirmations.
+const guardsClose = page => page.evaluate(() =>
+  !window.dispatchEvent(new Event('beforeunload', { cancelable: true })));
 
 async function download(page) {
   const [item] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
@@ -70,6 +74,82 @@ async function download(page) {
   assert.match(await status(page), /已请求导出/);
   await page.locator('#confirm-download').click();
   return { name: item.suggestedFilename(), mimeType: 'application/json', buffer };
+}
+
+async function preserveHistory(browser) {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  page.setDefaultTimeout(7000);
+  const owned = fileURLToPath(new URL('../../scripts/content-workbench/examples/resume-task.json', import.meta.url));
+  const prompts = [], errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('dialog', async dialog => {
+    prompts.push(dialog.message());
+    if (dialog.message().startsWith('将 spirit-animal')) await dialog.accept();
+    else await dialog.dismiss();
+  });
+  await page.goto(site.origin + '/content-workbench/');
+  await choose(page, '#import-file', owned);
+  assert.equal(await guardsClose(page), false);
+  const summary = page.locator('[data-path=summary]');
+  const revise = async value => {
+    await summary.fill(value);
+    await page.locator('#validate').click();
+    await page.locator('#editor:not([inert])').waitFor();
+  };
+  const middle = '仅保存在本页的第二版。';
+  const latest = '已导出并核对的第三版。';
+  await revise(middle);
+  await revise(latest);
+  const v3 = await download(page);
+  assert.equal(JSON.parse(v3.buffer).summary, latest);
+  assert.ok(!v3.buffer.includes(middle));
+  assert.match(await status(page), /v3.*文件已核对.*快照 v2/);
+  assert.equal(await guardsClose(page), true);
+  const before = await history(page);
+  assert.equal(before.length, 3);
+  await choose(page, '#upgrade-file', file);
+  assert.equal(prompts.length, 2);
+  assert.match(prompts[1], /切换草稿.*\n.*v2/);
+  assert.deepEqual(await history(page), before);
+  assert.equal(await summary.inputValue(), latest);
+
+  const pick = index => page.locator('#history').selectOption(String(index));
+  const unsaved = '第四版的文字还在编辑。';
+  await summary.fill(unsaved);
+  await pick(1);
+  const [old] = await Promise.all([page.waitForEvent('download'), page.locator('#export-snapshot').click()]);
+  const v2 = { name: old.suggestedFilename(), mimeType: 'application/json', buffer: await readFile(await old.path()) };
+  assert.equal(v2.name, 'resume-task-v2.json');
+  assert.equal(JSON.parse(v2.buffer).summary, middle);
+  assert.equal(await guardsClose(page), true);
+  await pick(0);
+  assert.ok(await page.locator('#confirm-snapshot').isHidden());
+  await page.locator('#revise').click();
+  assert.equal(prompts.length, 3);
+  assert.match(prompts.at(-1), /快照 v2/);
+  await pick(1);
+  await page.locator('#confirm-snapshot').click();
+  assert.equal(await summary.inputValue(), unsaved);
+  assert.equal(await guardsClose(page), true);
+  await summary.fill(latest);
+  assert.equal(await guardsClose(page), false);
+  assert.equal(await summary.inputValue(), latest);
+  assert.deepEqual(await history(page), before);
+  assert.doesNotMatch(await status(page), /待导出/);
+
+  await page.reload();
+  await choose(page, '#import-file', [v3, v2]);
+  assert.equal(await guardsClose(page), false);
+  assert.equal((await history(page)).length, 2);
+  assert.equal(await summary.inputValue(), latest);
+  await choose(page, '#upgrade-file', file);
+  assert.equal(prompts.length, 4, 'verified imports need only the migration confirmation');
+  assert.match(await status(page), /spirit-animal.*v3.*尚未导出/);
+  assert.equal(await guardsClose(page), true, 'a new draft can reuse a previously checked revision');
+  assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+  assert.deepEqual(errors, []);
+  await page.close();
+  return { intermediate: sha(v2.buffer), latest: sha(v3.buffer), cancelledSwitch: true, guardedClose: true };
 }
 
 async function preview(page) {
@@ -181,8 +261,9 @@ try {
   assert.equal(dialogs.length, 2);
   assert.deepEqual(errors, []);
   assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+  const preserved = await preserveHistory(browser);
   console.log(JSON.stringify({ engine: engine.name(), version: browser.version(), delayedEditor: true, rejected, confirm: dialogs[0][1],
-    revision: expected.revision, versions: expected.versions, sha256: sha(upgraded.buffer), preview: 'CDBADBBCAC → fox' }));
+    revision: expected.revision, versions: expected.versions, sha256: sha(upgraded.buffer), preserved, preview: 'CDBADBBCAC → fox' }));
 } finally {
   await browser?.close();
   await site.close();
