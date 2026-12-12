@@ -628,14 +628,35 @@ async function verifyShare(page, site, id, filename, expected, {
   assert.match(invitation.label, /MindQuiz 心测/);
   assert.deepEqual(invitation.assets, [themeArtworkPaths[id]]);
   assert.equal(invitation.artFallback, false);
+  const scope = modal(page).locator('#mq-share-scope');
+  const button = action(page, 'candidate-download');
+  const prompt = await modal(page).locator('.mq-share-preview figcaption small').textContent();
+  assert.match(prompt, /^.+？\nA  .+　B  .+\n.*互猜.*自创答案。$/u);
+  assert.ok(invitation.label.endsWith(prompt), 'the accessible invitation matches the conversation on screen');
+  assert.equal(await scope.count(), 0);
+  assert.equal(await button.getAttribute('aria-describedby'), null);
   let variant = 'invite';
   if (id === 'spirit-animal') {
     const toggle = action(page, 'candidate-share-toggle');
     assert.equal(await toggle.isChecked(), false, 'share omits result details by default');
+    assert.equal(await toggle.getAttribute('aria-describedby'), null);
     for (const name of Object.values(animalNames)) assert.ok(!invitation.label.includes(name));
     if (verifyDefaultDownload) await downloadPreview(page, filename + '-invite-card', invitation);
     await toggle.check();
     variant = expected.keys.length > 1 ? 'tie' : 'role';
+    assert.equal(await toggle.getAttribute('aria-describedby'), 'mq-share-scope');
+    assert.equal(await button.getAttribute('aria-describedby'), 'mq-share-scope');
+    const detail = await scope.innerText();
+    for (const key of expected.keys) assert.ok(detail.includes(animalNames[key]));
+    if (variant === 'tie') assert.ok(detail.includes(`全部 ${expected.keys.length} 个并列角色`));
+    assert.ok(await scope.evaluate(note => note.nextElementSibling.querySelector('[data-action="candidate-download"]') !== null));
+    if (verifyDefaultDownload) {
+      await toggle.uncheck();
+      assert.equal(await scope.count(), 0);
+      assert.equal(await button.getAttribute('aria-describedby'), null);
+      assert.equal((await cardPreview(page, id, 'invite')).png, invitation.png);
+      await toggle.check();
+    }
   } else {
     assert.equal(await action(page, 'candidate-share-toggle').count(), 0, 'personal reflection result cannot be embedded');
   }
@@ -659,7 +680,7 @@ async function verifyShare(page, site, id, filename, expected, {
   await assertLayout(page, 'share');
   await capture(page, filename + '-share');
   assert.equal(await action(page, 'candidate-copy-link').count(), 0, 'a preview does not offer a local URL');
-  assert.match(await modal(page).locator('.mq-share-grid .mq-lead').innerText(), /本机预览.*下载卡片.*正式地址/);
+  assert.match(await modal(page).locator('.mq-share-grid .mq-lead').innerText(), /本机预览.*下载卡片.*不会自动发送.*暂无公开邀请链接/);
   if (testFailure) {
     await page.evaluate(() => {
       const original = HTMLCanvasElement.prototype.toBlob;
@@ -1261,7 +1282,7 @@ async function verifyCopySuppression(page, site) {
   assert.equal(await action(page, 'candidate-copy-link').count(), 0, 'request origin and URL input cannot enable invitations');
   assert.equal(await modal(page).getByRole('textbox', { name: /手动复制/ }).count(), 0);
   const guidance = await modal(page).locator('.mq-share-grid .mq-lead').innerText();
-  assert.match(guidance, /下载卡片.*公开邀请链接将在正式地址启用/);
+  assert.match(guidance, /下载卡片.*不会自动发送.*暂无公开邀请链接/);
   assert.match(guidance, site.origin.startsWith('https:') ? /内部体验/ : /本机预览/);
   const png = await downloadPreview(page, null, preview);
   return { copyUnavailable: true, origin: site.origin, queryCannotEnableCopy: true, png };

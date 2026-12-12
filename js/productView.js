@@ -458,18 +458,23 @@ export function renderCandidateHistoryRecord(record, container, practices = []) 
 export function renderCandidateShare(test, report, container, { includeResult = false } = {}) {
   const fields = candidateCardFields(test, report, includeResult);
   const downloadLabel = '下载' + candidateCardLabel(test, fields.variant);
+  const names = fields.items.map(item => item.name).join('、');
+  const scope = fields.variant === 'tie' ? `将加入全部 ${fields.items.length} 个并列角色\n${names}`
+    : fields.variant === 'role' ? `将加入「${names}」。` : '';
+  const described = scope ? ' aria-describedby="mq-share-scope"' : '';
   const publicUrl = candidatePublicUrl(test.id);
   const localPreview = /(?:^|\.)localhost$|^(?:\[::1\]|127(?:\.\d{1,3}){3})$/.test(location.hostname);
   const shareNote = publicUrl ? '邀请链接打开测试介绍。卡片内容以预览为准。'
-    : `${localPreview ? '本机预览' : '内部体验'}可下载卡片。公开邀请链接将在正式地址启用。`;
+    : `${localPreview ? '本机预览' : '内部体验'}可下载卡片，不会自动发送。暂无公开邀请链接。`;
   useTopic(container, test.id);
   container.innerHTML = `${stageBar('candidate-share-back', '返回结果')}
   <div class="mq-shell mq-stage mq-share-grid">
     <div><h2 id="test-modal-title" data-quiz-heading tabindex="-1">预览分享</h2>
       <p class="mq-lead">${shareNote}</p>
-      ${test.reportKind === 'character' ? `<label class="mq-share-select"><input type="checkbox" data-action="candidate-share-toggle"${includeResult ? ' checked' : ''}> 在卡片中加入角色名和插画</label>` : ''}
+      ${test.reportKind === 'character' ? `<label class="mq-share-select"><input type="checkbox" data-action="candidate-share-toggle"${includeResult ? ' checked' : ''}${described}> 在卡片中加入角色名和插画</label>` : ''}
+      ${scope ? `<p id="mq-share-scope">${text(scope)}</p>` : ''}
       <div class="mq-actions">
-        <button type="button" class="mq-button mq-primary" data-action="candidate-download" data-download-label="${downloadLabel}">${downloadLabel}</button>
+        <button type="button" class="mq-button mq-primary" data-action="candidate-download" data-download-label="${downloadLabel}"${described}>${downloadLabel}</button>
         ${publicUrl ? '<button type="button" class="mq-button" data-action="candidate-copy-link">复制测试链接</button>' : ''}
       </div>
       <div data-candidate-copy-feedback></div>
@@ -478,7 +483,7 @@ export function renderCandidateShare(test, report, container, { includeResult = 
     <figure class="mq-share-preview">
       <div class="mq-share-art"><p role="status">正在生成卡片预览</p></div>
       <figcaption><p>${text(fields.label)}</p><strong>${text(fields.title)}</strong>
-        ${fields.items?.length > 1 ? `<p>${text(fields.items.map(item => item.name).join('、'))}</p>` : ''}
+        ${fields.items.length > 1 ? `<p>${text(names)}</p>` : ''}
         ${fields.footer ? `<small>${text(fields.footer)}</small>` : ''}
       </figcaption>
     </figure>

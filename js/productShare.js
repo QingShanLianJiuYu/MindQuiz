@@ -37,6 +37,24 @@ export function candidatePublicUrl(testId) {
   return origin && origin === location.origin ? origin + candidateDetailPath(testId) : null;
 }
 
+// Public conversation starters, identical for every answer sheet. The pair
+// guesses out loud. Neither side of the picture is a recorded choice.
+const conversations = {
+  'spirit-animal': ['如果我们在森林里迷了路，', '你会先做什么？', '找地标', '喊齐同伴'],
+  'communication-style': ['群里两张表的数字对不上，', '你会先问哪一句？', '哪版是新的？', '差在哪一笔？'],
+  'happiness-source': ['今天凭空多出一小时，', '你想把它花在哪儿？', '逛陌生小店', '听一张老专辑'],
+  'ei-person': ['聚会刚散，回家路上', '你更想怎样歇一歇？', '独自走一段', '和朋友聊两句'],
+  'meeting-role': ['我们一起办旧书交换会，', '你更想接哪件事？', '画摊位图', '约大家排班'],
+};
+
+export function candidateConversation(id) {
+  if (!Object.hasOwn(conversations, id)) return null;
+  const [scene, question, left, right] = conversations[id];
+  const options = [`A  ${left}`, `B  ${right}`];
+  const rule = '先互猜，再揭晓。也可以自创答案。';
+  return { lines: [scene, question], options, rule };
+}
+
 export function candidateCardFields(test, report, includeResult = false) {
   const topic = candidateTopic(test.id);
   let items = [];
@@ -50,12 +68,15 @@ export function candidateCardFields(test, report, includeResult = false) {
     });
   }
   const variant = items.length > 1 ? 'tie' : items.length === 1 ? 'role' : 'invite';
+  const prompt = variant === 'invite' ? candidateConversation(test.id) : null;
   return {
     theme: topic.theme,
     variant,
     label: `${candidateBrand.name} ${candidateBrand.zhName} · ${topic.label}`,
     title: variant === 'tie' ? '并列故事角色' : items[0]?.name ?? test.name,
-    footer: items.length ? `${topic.invitation}\n${test.name}` : topic.invitation,
+    prompt,
+    footer: prompt ? [prompt.lines.join(''), prompt.options.join('　'), prompt.rule].join('\n')
+      : items.length ? `${topic.invitation}\n${test.name}` : topic.invitation,
     accent: topic.accent,
     tone: topic.tone,
     imageUrl: items.length ? null : topic.cover,
@@ -143,6 +164,28 @@ function drawLines(ctx, lines, x, y, lineHeight) {
   lines.forEach((line, index) => ctx.fillText(line, x, y + index * lineHeight));
 }
 
+function drawConversation(ctx, fields, top) {
+  const { lines, options, rule } = fields.prompt;
+  ctx.save();
+  ctx.fillStyle = ink;
+  ctx.font = font(720, 52);
+  drawLines(ctx, lines, inset, top, 64);
+  const gap = 20;
+  const column = (textWidth - gap) / 2;
+  ctx.textAlign = 'center';
+  ctx.font = font(700, 46);
+  options.forEach((option, i) => {
+    const x = inset + (column + gap) * i;
+    rectangle(ctx, x, top + 151, column, 94, 12, fields.tone);
+    ctx.fillStyle = fields.accent;
+    ctx.fillText(option, x + column / 2, top + 168);
+  });
+  ctx.fillStyle = secondary;
+  ctx.font = font(530, 42);
+  ctx.fillText(rule, width / 2, top + 280);
+  ctx.restore();
+}
+
 function drawBrand(ctx, fields) {
   const factor = 44 / candidateBrand.size;
   ctx.save();
@@ -212,17 +255,17 @@ export async function renderCandidateCardPreview(fields) {
   const artTop = titleTop + titleStep * titleLines.length + 24;
   const columnCount = fields.items.length === 2 ? 2 : 3;
   const artHeight = fields.variant === 'tie' ? 220 * Math.ceil(fields.items.length / columnCount) - 18
-    : fields.variant === 'role' ? 550 : 492;
-  const footerTop = artTop + artHeight + 46;
+    : fields.variant === 'role' ? 550 : fields.prompt ? 278 : 492;
+  const footerTop = artTop + artHeight + (fields.prompt ? 25 : 46);
   canvas.width = width;
-  canvas.height = footerTop + 48 * footerLines.length + 70;
+  canvas.height = footerTop + (fields.prompt ? 353 : 48 * footerLines.length + 70);
   canvas.dataset.cardTheme = fields.theme;
   canvas.dataset.cardVariant = fields.variant;
   if (unavailable.length) canvas.dataset.cardArtFallback = '';
   canvas.setAttribute('role', 'img');
   const label = [fields.label, fields.title, ...fields.items.map(item => item.name).filter(name => name !== fields.title), fields.footer];
   if (unavailable.length) label.push(`${unavailable.map(item => item.name).join('、')}的插画暂不可用，使用同名符号`);
-  canvas.setAttribute('aria-label', label.join('，'));
+  canvas.setAttribute('aria-label', label.join('\n'));
 
   ctx.fillStyle = paper;
   ctx.fillRect(0, 0, width, canvas.height);
@@ -238,6 +281,10 @@ export async function renderCandidateCardPreview(fields) {
     const image = item ? images.get(item.imageUrl) : cover;
     if (image) drawImage(ctx, image, inset, artTop, textWidth, artHeight);
     else drawSymbol(ctx, item, inset, artTop, textWidth, artHeight);
+  }
+  if (fields.prompt) {
+    drawConversation(ctx, fields, footerTop);
+    return canvas;
   }
   ctx.fillStyle = fields.accent;
   ctx.fillRect(inset, footerTop - 18, 40, 3);

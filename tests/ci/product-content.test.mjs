@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { allTests } from '../../js/data.js';
+import { candidateTopic } from '../../js/productArt.js';
 import { buildCandidateReport, getCandidateTest, listCandidateTests } from '../../js/productContent.js';
+import { candidateCardFields, candidateConversation } from '../../js/productShare.js';
 import { TestEngine } from '../../js/tests.js';
 
 const inheritedIds = ['spirit-animal', 'communication-style', 'happiness-source'];
@@ -137,6 +139,52 @@ test('happiness-source rotates displayed positions while keeping stable option I
   assert.deepEqual(quiz.questions.map(question => question.options.map(option => option.letter).join('')), [
     'CADB', 'DBAC', 'BDCA', 'ACBD', 'DCBA', 'BACD',
   ]);
+});
+
+test('five public invitations offer distinct conversation starters without reading the report', () => {
+  const forbidden = () => assert.fail('An invitation accessed a private report');
+  const report = new Proxy({}, { get: forbidden, has: forbidden, ownKeys: forbidden });
+  const questions = new Set();
+  for (const quiz of listCandidateTests()) {
+    const card = candidateCardFields(quiz, report);
+    assert.equal(card.variant, 'invite');
+    assert.equal(card.title, quiz.name);
+    assert.equal(card.imageUrl, candidateTopic(quiz.id).cover);
+    assert.deepEqual(card.items, []);
+    if (quiz.id !== 'spirit-animal') assert.deepEqual(candidateCardFields(quiz, report, true), card);
+
+    assert.deepEqual(card.prompt, candidateConversation(quiz.id));
+    const { lines, options, rule } = card.prompt;
+    assert.equal(lines.length, 2);
+    assert.ok(lines.every(line => line.trim() && !/[\r\n]/u.test(line)));
+    assert.match(lines[1], /[？?]$/u);
+    questions.add(lines.join(''));
+    assert.equal(options.length, 2);
+    assert.match(options[0], /^A\s+\S/u);
+    assert.match(options[1], /^B\s+\S/u);
+    assert.notEqual(options[0].slice(1).trim(), options[1].slice(1).trim());
+    assert.match(rule, /猜/u);
+    assert.match(rule, /自创|别的答案|其他答案/u);
+    // The visible caption and accessible label use footer. Canvas paints the prompt fields.
+    assert.deepEqual(card.footer.split('\n'), [lines.join(''), options.join('　'), rule]);
+    assert.doesNotMatch(card.footer, /https?:|二维码|账号|得分|已答/u);
+  }
+  assert.equal(questions.size, 5);
+});
+
+test('opted-in role and tie cards and extension topics keep their original invitations', () => {
+  for (const [letters, variant] of [['CDBADBBCAC', 'role'], ['AAAAAAAACB', 'tie']]) {
+    const { quiz, engine, result } = complete({ testId: 'spirit-animal', letters });
+    const report = buildCandidateReport(quiz, result, engine.answers);
+    const card = candidateCardFields(quiz, report, true);
+    assert.equal(card.variant, variant);
+    assert.deepEqual(card.items.map(item => item.key), report.winners.map(winner => winner.key));
+    assert.equal(card.prompt, null);
+    assert.equal(card.footer, candidateTopic(quiz.id).invitation + '\n' + quiz.name);
+  }
+  for (const id of ['relationship-plans', 'twilight-station-story', 'tide-letter-story', 'constructor']) {
+    assert.equal(candidateConversation(id), null);
+  }
 });
 
 test('new advice has its own report version and preserves completed-record names', () => {

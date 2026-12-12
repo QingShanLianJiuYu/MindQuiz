@@ -618,6 +618,7 @@ body.mq-product {
 
 .mq-product .mq-share-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 6vw, 90px); align-items: start; }
 .mq-product .mq-share-select { margin-top: 12px; }
+.mq-product #mq-share-scope { color: var(--mq-ink); white-space: pre-line; }
 .mq-product .mq-share-preview { margin: 0; padding: 12px; border: 1px solid var(--mq-line); border-top: 3px solid var(--mq-accent); border-radius: var(--mq-radius); background: var(--mq-surface); }
 .mq-product .mq-share-preview :is(.mq-cover, img.mq-share-art, .mq-share-art img) {
   display: block;
@@ -651,6 +652,12 @@ body.mq-product {
   .mq-product .mq-progress progress { grid-column: 1 / -1; margin-top: 3px; }
   .mq-product .mq-progress .mq-quiet { margin: 0; grid-column: 1 / -1; }
   .mq-product .mq-intro-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'method'; }
+}
+
+@media (max-width: 550px) and (max-height: 700px) {
+  .mq-product .mq-share-grid { padding-top: 14px; gap: 12px; }
+  .mq-product .mq-share-grid .mq-actions { margin-top: 10px; }
+  .mq-product .mq-share-select { margin-top: 6px; }
 }
 
 @media (max-width: 550px) {
