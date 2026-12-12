@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-03",
+  "updated_on": "2026-12-13",
   "timezone": "Asia/Shanghai",
   "branch": "codex/mindquiz-development",
   "status_values": [
@@ -12,7 +12,7 @@
     "VERIFIED",
     "DEFERRED"
   ],
-  "ordering_note": "持续评估 P0 及受阻条件。V3.2 优先修正实际体验问题，按源码、制品、证据和正式签收分别登记。",
+  "ordering_note": "V3.3 按 A 可靠性、B 生产、C 交付、D 产品分别跟踪。发行 A/B/C/D 范围另见 RC26，独立于任务分工。",
   "tasks": [
     {
       "id": "MQD-001",
@@ -3772,7 +3772,194 @@
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "隔离试作通过双引擎原卡恢复。刷新故障已最小复现于 WebKit 26 的纯静态历史夹具；继续独立的正式质量与设备审查。"
+      "next": "核验补丁、原生连续历史、短屏、清理与续答。对照静态 WebKit，保留未决组合。",
+      "resumed_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+      "track": "A"
+    },
+    {
+      "id": "MQD-120",
+      "stage": "V3.3",
+      "track": "B",
+      "title": "加权草稿合同与独立验证",
+      "user_value": "用同一题库完成校验和真实计分",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+      "acceptance": [
+        "拒绝未知字段、非法引用及伪造批准",
+        "独立验证固定向量、边界与可达性"
+      ],
+      "files": [
+        "scripts/content-workbench/contract.js",
+        "tests/ci/workbench-contract.test.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "拒绝未知字段、非法引用及伪造批准"
+    },
+    {
+      "id": "MQD-121",
+      "stage": "V3.3",
+      "track": "B",
+      "title": "本机编辑、文件恢复和版本差异",
+      "user_value": "编辑题、选项、结果和主辅分，保留历史",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-120"
+      ],
+      "status": "RUNNING",
+      "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+      "acceptance": [
+        "五项可复制与修订，空白可新建",
+        "文件往返、冲突和回退不改原件"
+      ],
+      "files": [
+        "scripts/content-workbench/",
+        "scripts/serve-content-inspector.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "五项可复制与修订，空白可新建"
+    },
+    {
+      "id": "MQD-122",
+      "stage": "V3.3",
+      "track": "B",
+      "title": "独立快照真实预览",
+      "user_value": "直接答题检查修改，不保存答案",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-120"
+      ],
+      "status": "RUNNING",
+      "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+      "acceptance": [
+        "复用生命周期、引擎与报告",
+        "换版、旧答卷、重做、缺答和非法选择"
+      ],
+      "files": [
+        "scripts/content-workbench/runtime.js"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "复用生命周期、引擎与报告"
+    },
+    {
+      "id": "MQD-123",
+      "stage": "V3.3",
+      "track": "B",
+      "title": "单项内部候选构建与准入",
+      "user_value": "把已复核的 JSON 变成可验证的内部体验",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-120",
+        "MQD-122"
+      ],
+      "status": "RUNNING",
+      "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+      "acceptance": [
+        "限定来源、摘要与批准范围，拒绝篡改",
+        "A/B/C、普通制品和编辑器隔离"
+      ],
+      "files": [
+        "scripts/build-workbench-candidate.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "限定来源、摘要与批准范围，拒绝篡改"
+    },
+    {
+      "id": "MQD-124",
+      "stage": "V3.3",
+      "track": "D",
+      "title": "沟通修订与中断后接续的原创内容",
+      "user_value": "验证两个真实生产流程并提供可尝试的接续方法",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-121",
+        "MQD-122",
+        "MQD-123"
+      ],
+      "status": "RUNNING",
+      "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+      "acceptance": [
+        "逐项比较十二项，完整界面创建及导出",
+        "独立期望、修订回滚、候选真实答题"
+      ],
+      "files": [
+        "tests/ci/workbench-cases-browser.mjs",
+        "scripts/content-workbench/examples/"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "逐项比较十二项，完整界面创建及导出"
+    },
+    {
+      "id": "MQD-125",
+      "stage": "V3.3",
+      "track": "C",
+      "title": "负责人主动本机复建与首发决策",
+      "user_value": "用可信精确提交在独立目录体验",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+      "acceptance": [
+        "三种范围校验，环回启动、停止和清理",
+        "保留 Windows 托管与收件人真机边界，更新 RC21"
+      ],
+      "files": [
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "docs/RC15.md",
+        "docs/RC21-RELEASE-DECISIONS.md"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "三种范围校验，环回启动、停止和清理"
+    },
+    {
+      "id": "MQD-126",
+      "stage": "V3.3",
+      "track": "A",
+      "title": "集成回归与受测源码核对",
+      "user_value": "保护原有题库、隐私和独立制品",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+      "acceptance": [
+        "精确记录 Linux 六项及 Windows 状态",
+        "失败明细、回退路径、外部签收差距"
+      ],
+      "files": [
+        ".github/workflows/quality.yml",
+        "docs/V3.3.review.json"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "精确记录 Linux 六项及 Windows 状态"
     }
   ]
 }
