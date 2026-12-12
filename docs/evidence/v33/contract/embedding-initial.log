@@ -1,0 +1,11 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+bytes 69364 325364
+file:///workspace/MindQuiz/scripts/content-workbench/contract.js:92
+    throw new Error('请使用不超过 256 KiB 的 JSON 草稿。');
+          ^
+
+Error: 请使用不超过 256 KiB 的 JSON 草稿。
+    at parseDraft (file:///workspace/MindQuiz/scripts/content-workbench/contract.js:92:11)
+    at file:///workspace/work/contract-embedding.mjs:19:19
+
+Node.js v22.23.5

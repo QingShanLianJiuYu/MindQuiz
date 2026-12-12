@@ -29,6 +29,8 @@ const pathways = [
   ['CBABAC', [0, 0, 6], ['r3']],
   ['AAAAAA', [2, 2, 2], ['r1', 'r2', 'r3']],
   ['AAAAAC', [2, 1, 3], ['r3'], ['r1']],
+  // Regression from editorial review. The user did not select the time cue in Q5.
+  ['BACCAA', [0, 5, 1], ['r2']],
 ];
 const number = letter => 'ABCD'.indexOf(letter);
 const log = (step, data) => console.log(JSON.stringify({ browser: engine.name(), step, ...data }));
@@ -114,6 +116,12 @@ async function play(page, draft, [letters, totals, winners, near = []], { retry,
   for (const key of winners) {
     const entry = page.locator('[data-result-key="' + key + '"]');
     assert.equal(await entry.locator('[data-report-block=action] p').innerText(), draft.results[key].action);
+    const explanation = winners.length > 1 ? entry.locator('.mq-result-rationale') : page.locator('.mq-lead');
+    assert.equal(await explanation.innerText(), draft.results[key].rationale);
+    if (letters === 'BACCAA') {
+      assert.doesNotMatch(await explanation.innerText(), /先看余下的时间/);
+      await shot(page, 'B-scope');
+    }
   }
   await page.locator('.mq-result-art img').first().evaluate(image => image.decode());
   const versions = await page.locator('.mq-versions').textContent();

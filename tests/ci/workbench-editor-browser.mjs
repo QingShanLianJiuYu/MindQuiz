@@ -3,7 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { getCandidateTest } from '../../js/productContent.js';
-import { fromTest, verifyVersions, versionDraft } from '../../scripts/content-workbench/contract.js';
+import { fromTest, parseDraft, verifyVersions, versionDraft } from '../../scripts/content-workbench/contract.js';
+import { embed } from '../../scripts/content-workbench/site.mjs';
 import { startContentInspector } from '../../scripts/serve-content-inspector.mjs';
 
 const [directory, ...extra] = process.argv.slice(2);
@@ -28,6 +29,27 @@ for (const [old, key] of [['direct', 'theme'], ['analytical', 'asset'], ['amiabl
     }
   }
 }
+// Check the exact text the browser hands back to the D loader. Escaping
+// markup must neither create elements nor inflate the decoded file past 256 KiB.
+async function checkEmbedding(page) {
+  const input = fromTest(getCandidateTest('communication-style'), 'encoding-edge');
+  input.summary = '</div><span data-unsafe> &lt; $&';
+  const keys = Object.keys(input.results);
+  input.questions = Array.from({ length: 32 }, (_, i) => ({
+    id: 'q' + i, question: '第' + i + '题',
+    options: Array.from({ length: 8 }, (_, j) => ({
+      id: 'q' + i + 'o' + j, text: '<&'.repeat(100) + j, scores: { [keys[j % keys.length]]: 1 },
+    })),
+  }));
+  const draft = await versionDraft(input);
+  const html = embed('<div hidden id="snapshot"><!--data--></div>', draft);
+  await page.setContent(html.toString());
+  assert.equal(await page.locator('[data-unsafe]').count(), 0);
+  const text = await page.locator('#snapshot').textContent();
+  assert.deepEqual(parseDraft(text), draft);
+  return Buffer.byteLength(text);
+}
+
 const draft = await versionDraft(original);
 const site = await startContentInspector({ profile: 'v32', directory });
 let browser;
@@ -41,6 +63,7 @@ try {
     errors.push(dialog.message());
     await dialog.dismiss();
   });
+  const embeddedBytes = await checkEmbedding(page);
   await page.goto(site.origin + '/content-workbench/');
   const feedback = page.locator('#feedback');
   const history = page.locator('#history option');
@@ -100,7 +123,7 @@ try {
   assert.deepEqual(actual, await versionDraft(expected));
   assert.equal(await history.count(), 2);
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ browser: engine.name(), version: browser.version(), invalidFiles: 3,
+  console.log(JSON.stringify({ browser: engine.name(), version: browser.version(), embeddedBytes, invalidFiles: 3,
     reorderedKeys: 'same version', incompleteWeight: 'blocked', scoreKeys: ['theme', 'asset', 'duration'],
     exportedRevision: actual.revision, pageErrors: errors.length }));
 } finally {

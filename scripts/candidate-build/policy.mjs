@@ -148,6 +148,18 @@ function inspectArt(tree) {
     'Candidate artwork references do not match the released assets.');
 }
 
+// The local authoring candidate uses the same AST walk and network policy.
+export function visitLocalModule(source, path, inspect) {
+  const tree = parseModule(source);
+  visit(tree, node => {
+    if (node.type === 'Identifier' || node.type === 'Literal') {
+      assert.ok(!remoteOperations.has(node.name ?? node.value), `Unexpected remote operation in ${path}.`);
+    }
+    inspect(node);
+  });
+  return tree;
+}
+
 function inspectModules(files) {
   const moduleSet = new Set(modules);
   const imports = new Map();
@@ -156,14 +168,8 @@ function inspectModules(files) {
     const dependencies = new Set();
     const urls = [];
     const source = files.get(path).toString('utf8');
-    const tree = parseModule(source);
-    trees.set(path, tree);
-    if (path === 'js/productArt.js') inspectArt(tree);
     let dynamicCount = 0;
-    visit(tree, node => {
-      if (node.type === 'Identifier' || node.type === 'Literal') {
-        assert.ok(!remoteOperations.has(node.name ?? node.value), `Unexpected remote operation in ${path}.`);
-      }
+    const tree = visitLocalModule(source, path, node => {
       if (node.type === 'NewExpression' && node.callee.name === 'URL') {
         const [reference] = node.arguments;
         assert.ok(reference?.type === 'Literal' || reference?.type === 'TemplateLiteral', `Unexpected URL expression in ${path}.`);
@@ -180,6 +186,8 @@ function inspectModules(files) {
       assert.ok(moduleSet.has(dependency), `Forbidden candidate dependency in ${path}: ${String(imported)}`);
       dependencies.add(dependency);
     });
+    trees.set(path, tree);
+    if (path === 'js/productArt.js') inspectArt(tree);
     assert.equal(dynamicCount, Number(path === entry), `Unexpected dynamic import count in ${path}.`);
     assert.deepEqual(urls.sort(), resourceExpressions[path] ?? [], `Undeclared URL expressions in ${path}.`);
     imports.set(path, [...dependencies].sort());
