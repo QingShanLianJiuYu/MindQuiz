@@ -1,0 +1,662 @@
+{
+  "record_type": "mindquiz_product_review",
+  "schema_version": 1,
+  "run_id": "V3.3-2026-12-12",
+  "project": "MindQuiz",
+  "title": "加权草稿、真实答题、单项内部候选与首发证据",
+  "reviewed_on": "2026-12-12",
+  "timezone": "Asia/Shanghai",
+  "source": {
+    "repository": "QingShanLianJiuYu/MindQuiz",
+    "branch": "codex/mindquiz-development",
+    "baseline": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+    "baseline_checkout_clean": true,
+    "exact_candidate": "beeb059dc7858e6e59323870e0602913703f7e42",
+    "hosted_run_id": 48993114437,
+    "windows_run_id": 48993116653,
+    "hosted_monitor_exit": 0,
+    "hosted_successful_jobs": 6,
+    "windows_successful_checks": 6,
+    "hosted_evidence": "docs/evidence/v33/integration/hosted-beeb059.json",
+    "windows_evidence": "docs/evidence/v33/integration/windows-beeb059.jsonl",
+    "archive_note": "在功能提交后归档。试作补丁按独立副本验证。不把归档 HEAD 当作工作流 headSha。用 git log -1 -- docs/V3.3.review.json 定位此记录的提交。"
+  },
+  "scopes": {
+    "A": {
+      "build": {
+        "command": "node scripts/build-candidate.mjs ../a",
+        "exit": 0,
+        "stdout_sha256": "571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf"
+      },
+      "verify": {
+        "command": "node scripts/build-candidate.mjs --verify ../a",
+        "exit": 0,
+        "stdout_sha256": "571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf"
+      },
+      "files": 46,
+      "manifest": "artifact-manifest.json",
+      "manifest_sha256": "571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf",
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "strings_found": []
+    },
+    "B": {
+      "build": {
+        "command": "node scripts/build-internal-candidate.mjs --internal-six ../b",
+        "exit": 0,
+        "stdout_sha256": "96e3cd554c688e4989881aa4975004731657dcbb6c4f9d98c54f533f86263189"
+      },
+      "verify": {
+        "command": "node scripts/build-internal-candidate.mjs --verify-internal-six ../b",
+        "exit": 0,
+        "stdout_sha256": "96e3cd554c688e4989881aa4975004731657dcbb6c4f9d98c54f533f86263189"
+      },
+      "files": 52,
+      "manifest": "internal-manifest.json",
+      "manifest_sha256": "96e3cd554c688e4989881aa4975004731657dcbb6c4f9d98c54f533f86263189",
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "tide-letter-story"
+      ],
+      "strings_found": []
+    },
+    "C": {
+      "processes": "beeb059.json",
+      "files": 92,
+      "manifest": "internal-manifest.json",
+      "manifest_sha256": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a",
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice",
+        "observation-challenge",
+        "tide-letter-story"
+      ],
+      "strings_found": []
+    },
+    "D": {
+      "processes": "beeb059.json",
+      "files": 20,
+      "manifest": "internal-manifest.json",
+      "manifest_sha256": "278fcf86b26c6ea7cf29e7da9cb0f1d2ac0bf5282f37db168e2e80c9ee06fb17",
+      "catalog": [
+        "resume-task"
+      ],
+      "strings_found": [
+        "resume-task"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "task": "MQD-119",
+      "stage": "RC28",
+      "track": "A",
+      "title": "连续历史导航的第二次回退恢复原卡焦点",
+      "status": "BLOCKED",
+      "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+      "tested_commit": "cafe356347ac5fd4afbd5f37ed499ceb89abdea9",
+      "files": [
+        "scripts/internal-candidate/stable-boot-extension.mjs",
+        "tests/ci/product-history-focus-browser.mjs",
+        ".github/workflows/quality.yml"
+      ],
+      "evidence": [
+        "docs/evidence/v32/layout/rapid-native-focus/",
+        "docs/evidence/v32/layout/mqd119/README.md",
+        "docs/evidence/v33/navigation/README.md"
+      ],
+      "problem": "手机和键盘用户在快速前进、回退时继续从原内容卡导航",
+      "simplification_and_reuse": "同卡动画期间保留原按钮，避免重做路由",
+      "cost_and_rollback": "仅十二项引导脚本，回退会重新丢失焦点",
+      "privacy_and_history": "旧回调失效且会话清除，沿用原存储选择",
+      "path": "原生连续回退和桌面键盘实测",
+      "limits": "锁定 WebKit 26 连续刷新崩溃，Safari 未验",
+      "next": "保留十二项焦点修复。27.2 独立对照已通过，不能据此关闭整项。"
+    },
+    {
+      "task": "MQD-120",
+      "stage": "V3.3",
+      "track": "B",
+      "title": "加权草稿合同与独立验证",
+      "status": "VERIFIED",
+      "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+      "tested_commit": "968fe4247355a953007d3103291c5db5aae1b9ad",
+      "files": [
+        "scripts/content-workbench/contract.js",
+        "tests/ci/workbench-contract.test.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v33/contract/README.md"
+      ],
+      "problem": "用同一题库完成校验和真实计分",
+      "simplification_and_reuse": "数据适配复用加权引擎，独立枚举仅供核验",
+      "cost_and_rollback": "固定格式和规模上限，旧版须回到原源码核对",
+      "privacy_and_history": "拒绝重复键、原型键、路径、伪授权及异常复杂度",
+      "path": "五项 29 方向分别验证，区分见证、证否和未知",
+      "limits": "复杂量表及分支不在此合同",
+      "next": "在修改引擎或格式时复验独立计分和可达性边界。"
+    },
+    {
+      "task": "MQD-121",
+      "stage": "V3.3",
+      "track": "B",
+      "title": "本机编辑、文件恢复和版本差异",
+      "status": "VERIFIED",
+      "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+      "tested_commit": "968fe4247355a953007d3103291c5db5aae1b9ad",
+      "files": [
+        "scripts/content-workbench/",
+        "scripts/serve-content-inspector.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v33/cases/README.md",
+        "docs/evidence/v33/contract/README.md"
+      ],
+      "problem": "编辑题、选项、结果和主辅分，保留历史",
+      "simplification_and_reuse": "在原检查器开独立编辑页，免去服务端写接口",
+      "cost_and_rollback": "依赖本机导出，撤下入口即可停用",
+      "privacy_and_history": "只读环回服务，输入按文本渲染，当前编辑与原题库分开",
+      "path": "桌面及窄屏操作，键盘、未保存、删除与非法输入",
+      "limits": "未下载的草稿无法在系统故障后恢复",
+      "next": "已支持单稿回读和页内回退。跨会话多个快照的恢复由 MQD-127 跟进。"
+    },
+    {
+      "task": "MQD-122",
+      "stage": "V3.3",
+      "track": "B",
+      "title": "独立快照真实预览",
+      "status": "VERIFIED",
+      "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+      "tested_commit": "968fe4247355a953007d3103291c5db5aae1b9ad",
+      "files": [
+        "scripts/content-workbench/runtime.js"
+      ],
+      "evidence": [
+        "docs/evidence/v33/runtime/README.md",
+        "docs/evidence/v33/cases/reviewed-runs.json"
+      ],
+      "problem": "直接答题检查修改，不保存答案",
+      "simplification_and_reuse": "共用生命周期、计分、报告，按声明提取必要视图",
+      "cost_and_rollback": "源码结构变化时须更新提取锚点，停用预览无需迁移",
+      "privacy_and_history": "旧答卷冻结，预览无账户、支付、历史或持久答卷",
+      "path": "真实改答、重做、暂停编辑和旧答卷继续",
+      "limits": "读屏与真实手机另验",
+      "next": "保持预览与 D 同一投影。真实设备与读屏按 MQD-017。"
+    },
+    {
+      "task": "MQD-123",
+      "stage": "V3.3",
+      "track": "B",
+      "title": "单项内部候选构建与准入",
+      "status": "VERIFIED",
+      "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+      "tested_commit": "968fe4247355a953007d3103291c5db5aae1b9ad",
+      "files": [
+        "scripts/build-workbench-candidate.mjs",
+        "scripts/candidate-build/policy.mjs",
+        "scripts/content-workbench/start.js",
+        "scripts/content-workbench/candidate.html"
+      ],
+      "evidence": [
+        "docs/evidence/v33/cases/README.md",
+        "docs/evidence/v33/cases/admissions.json",
+        "docs/evidence/v33/cases/internal-review.md"
+      ],
+      "problem": "把已复核的 JSON 变成可验证的内部体验",
+      "simplification_and_reuse": "复用登记验证和 readiness，原始文件需单独核准",
+      "cost_and_rollback": "文件重排也需重新审读，移除内部登记阻断重建",
+      "privacy_and_history": "依赖闭合，素材和文件摘要受检，不继承外来签收",
+      "path": "实际下载件重建一致，篡改和未审内容拒绝",
+      "limits": "只支持单项本机 D，正式签收均缺",
+      "next": "固定单项 D。替换文件需新摘要、独立预期与审读。"
+    },
+    {
+      "task": "MQD-124",
+      "stage": "V3.3",
+      "track": "D",
+      "title": "沟通修订与中断后接续的原创内容",
+      "status": "VERIFIED",
+      "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+      "tested_commit": "968fe4247355a953007d3103291c5db5aae1b9ad",
+      "files": [
+        "tests/ci/workbench-cases-browser.mjs",
+        "scripts/content-workbench/examples/"
+      ],
+      "evidence": [
+        "docs/evidence/v33/cases/README.md"
+      ],
+      "problem": "验证两个真实生产流程并提供可尝试的接续方法",
+      "simplification_and_reuse": "用既有组件完成两次录入，无测试专用业务代码",
+      "cost_and_rollback": "保留旧稿证据，修订内容仅存 D，可单独退回原快照",
+      "privacy_and_history": "仅假设场景，初稿 82 份可能误导的归因已修订",
+      "path": "AAAAAB 从三并列变独占，原创 729 组合独立检查",
+      "limits": "真人理解、时长与行动价值未验证",
+      "next": "在获同意的观察中确认三个方向的实际可理解性。"
+    },
+    {
+      "task": "MQD-125",
+      "stage": "V3.3",
+      "track": "C",
+      "title": "负责人主动本机复建与首发决策",
+      "status": "VERIFIED",
+      "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+      "tested_commit": "65811a7c0f022968c8ff182dd7208201424fcebb",
+      "files": [
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "docs/RC15.md",
+        "docs/RC21-RELEASE-DECISIONS.md",
+        ".github/workflows/windows-delivery.yml",
+        "tests/ci/rebuild-candidate.ps1"
+      ],
+      "evidence": [
+        "docs/evidence/v33/delivery/README.md"
+      ],
+      "problem": "用可信精确提交在独立目录体验",
+      "simplification_and_reuse": "调用原构建与启动器，避免另写 Windows 服务",
+      "cost_and_rollback": "固定 SHA 只复建原候选，停止后可清理独立目录",
+      "privacy_and_history": "无管理员安装，无对外监听，不上传 ZIP",
+      "path": "Windows 托管解包、校验及五项复建，短路径首败留档",
+      "limits": "负责人电脑接收与启动未确认",
+      "next": "负责人实机独立走 MQD-116，五个 P0 均未签收。"
+    },
+    {
+      "task": "MQD-126",
+      "stage": "V3.3",
+      "track": "A",
+      "title": "集成回归与受测源码核对",
+      "status": "VERIFIED",
+      "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
+      "tested_commit": "beeb059dc7858e6e59323870e0602913703f7e42",
+      "files": [
+        ".github/workflows/quality.yml",
+        "docs/V3.3.review.json"
+      ],
+      "evidence": [
+        "docs/evidence/v33/linux/quality.json",
+        "docs/evidence/v33/integration/b8b962f.json",
+        "docs/evidence/v33/integration/hosted-b8b962f.json",
+        "docs/evidence/v33/integration/beeb059.json",
+        "docs/evidence/v33/integration/hosted-beeb059.json",
+        "docs/evidence/v33/integration/windows-beeb059.jsonl",
+        "docs/evidence/v33/integration/profiles-beeb059.json"
+      ],
+      "problem": "保护原有题库、隐私和独立制品",
+      "simplification_and_reuse": "扩展现有工作流，保留完整六组与单独 Windows",
+      "cost_and_rollback": "复验按源码和依赖锁定，归档变更与实际源码分离",
+      "privacy_and_history": "虚拟账号、隔离数据库、环回服务，无生产操作",
+      "path": "两次精确集成运行，另有独立本机构建",
+      "limits": "GitHub 的 Node 20 运行时兼容告警待迁移，未做生产验证",
+      "next": "每次候选源变更后重验。GitHub 强制 Node 24 运行旧 actions，需单独验证官方新版兼容。"
+    },
+    {
+      "task": "MQD-127",
+      "stage": "V3.3",
+      "track": "B",
+      "title": "跨会话合并已导出版本并安全回退",
+      "status": "VERIFIED",
+      "started_from": "b8b962f4f8a7fce693893f7125ffcd11f744d9db",
+      "tested_commit": "5742d9bcea87542aedd182ad274fe980c42f58fb",
+      "files": [
+        "scripts/content-workbench/editor.js",
+        "scripts/content-workbench/index.html",
+        "tests/ci/workbench-cases-boundaries.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v33/recovery/README.md"
+      ],
+      "problem": "重新打开工作台后可对照不同日期的文件，不再需要保留原标签页",
+      "simplification_and_reuse": "批量读取现有文件，无集中存储",
+      "cost_and_rollback": "单批限 12 个，回退添加版本，保留原文件",
+      "privacy_and_history": "整批校验后生效，异源、冲突和取消均保留原页",
+      "path": "真实下载及乱序回读，恢复到 v3、v4",
+      "limits": "跨设备同步不在范围",
+      "next": "支持尚无题目或尚未分配权重时的本机进度，保持与可运行快照隔离。"
+    },
+    {
+      "task": "MQD-128",
+      "stage": "V3.3",
+      "track": "B",
+      "title": "中途另存未完成的编辑进度",
+      "status": "VERIFIED",
+      "started_from": "5742d9bcea87542aedd182ad274fe980c42f58fb",
+      "tested_commit": "beeb059dc7858e6e59323870e0602913703f7e42",
+      "files": [
+        "scripts/content-workbench/contract.js",
+        "scripts/content-workbench/editor.js",
+        "scripts/content-workbench/index.html",
+        "tests/ci/workbench-progress-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v33/progress/README.md",
+        "docs/evidence/v33/integration/beeb059.json"
+      ],
+      "problem": "不需要一次写完所有题目才能离开工作台",
+      "simplification_and_reuse": "复用字段校验，只为未完成稿允许缺项",
+      "cost_and_rollback": "独立后缀和完整性校验，删除进度文件不影响快照",
+      "privacy_and_history": "单独导入，不能预览、运行或获得候选资格",
+      "path": "两份不完整草稿回读补齐，九种导入和两次构建拒绝",
+      "limits": "仍需主动保存及核对下载",
+      "next": "未完成稿须单独打开，完整稿通过常规校验后方可预览。继续 MQD-129。"
+    },
+    {
+      "task": "MQD-129",
+      "stage": "V3.3",
+      "track": "D",
+      "title": "首发五项报告依据与真实选择的一致性",
+      "status": "VERIFIED",
+      "started_from": "beeb059dc7858e6e59323870e0602913703f7e42",
+      "tested_commit": "beeb059dc7858e6e59323870e0602913703f7e42",
+      "files": [
+        "docs/evidence/v33/report-basis/"
+      ],
+      "evidence": [
+        "docs/evidence/v33/report-basis/README.md"
+      ],
+      "problem": "识别最高分来自多次辅分、报告却推断用户反复主动选择某一行为的风险",
+      "simplification_and_reuse": "离线穷举，复用真实引擎和报告做最弱样本对照",
+      "cost_and_rollback": "只读审计，组合数量增长时需限制范围",
+      "privacy_and_history": "合成向量，无真实用户数据，无须历史迁移",
+      "path": "58 条真实计分与报告、四条浏览器实答",
+      "limits": "组合个数无法说明人群发生率",
+      "next": "MQD-130 解释纯辅分，MQD-131 对照同权重的展示次序。"
+    },
+    {
+      "task": "MQD-130",
+      "stage": "V3.3",
+      "track": "D",
+      "title": "用灵魂动物隔离修订稿验证纯辅分报告的解释",
+      "status": "VERIFIED",
+      "started_from": "e4fe928baf61dc62539f15490af788e4308fdc92",
+      "tested_commit": "beeb059dc7858e6e59323870e0602913703f7e42",
+      "files": [
+        "docs/evidence/v33/report-trial/"
+      ],
+      "evidence": [
+        "docs/evidence/v33/report-trial/README.md"
+      ],
+      "problem": "读者可以分辨某次选择是主要还是次要计分依据，理解为何多个辅分也能排第一",
+      "simplification_and_reuse": "从编辑器改解释，避免改变权重",
+      "cost_and_rollback": "只更改 11 条说明，原件和新件分别保留",
+      "privacy_and_history": "本机文件，未登记为候选或改旧结果",
+      "path": "双引擎回读，狐狸、蛇和猫头鹰三种作答",
+      "limits": "隔离文案的理解度未获真人验证",
+      "next": "保留两份受测文件，继续单独核验报告证据的选择次序。"
+    },
+    {
+      "task": "MQD-131",
+      "stage": "V3.3",
+      "track": "A",
+      "title": "验证相同分值的两条答案依据优先保留主分",
+      "status": "VERIFIED",
+      "started_from": "8c9c7bde9f9845f002eb24cc8dbe80dc28956310",
+      "tested_commit": "beeb059dc7858e6e59323870e0602913703f7e42",
+      "files": [
+        "docs/evidence/v33/report-order/"
+      ],
+      "evidence": [
+        "docs/evidence/v33/report-order/README.md"
+      ],
+      "problem": "避免海豚等角色有真实主分，报告两项依据却都只列辅分",
+      "simplification_and_reuse": "两条均为辅分时才补同分主分，保留第一条",
+      "cost_and_rollback": "全面改序多影响 177312 组，窄版仅影响目标情况",
+      "privacy_and_history": "隔离版本控制，原版和纯辅分依据不变",
+      "path": "五项穷举和另 60 次真实引擎核对",
+      "limits": "仅比较临时源码，未注册发行版本",
+      "next": "采用 minimal.patch 做隔离浏览器及历史兼容试验，未改发行源。"
+    },
+    {
+      "task": "MQD-132",
+      "stage": "V3.3",
+      "track": "C",
+      "title": "动物报告试作的旧记录兼容与界面复验",
+      "status": "VERIFIED",
+      "started_from": "5a8059c7a7f0b225ab3ea6c65430f6c76eea838c",
+      "tested_commit": "beeb059dc7858e6e59323870e0602913703f7e42",
+      "files": [
+        "docs/evidence/v33/report-compat/"
+      ],
+      "evidence": [
+        "docs/evidence/v33/report-compat/README.md"
+      ],
+      "problem": "换版和回退时能保留已有摘要，分清本次主要和辅助计分的选择",
+      "simplification_and_reuse": "临时同源切换，真实页面验证已存摘要与主辅分",
+      "cost_and_rollback": "仅试验版本，退回原始视图，无数据迁移",
+      "privacy_and_history": "使用合成摘要，保留原始版本信息",
+      "path": "页面主动保存、查看、试作实答及回退",
+      "limits": "不代表正式制品、真人理解和设备签收",
+      "next": "验证主动另存时的替换提示。每项只留一条摘要的隐私边界不变。"
+    },
+    {
+      "task": "MQD-133",
+      "stage": "V3.3",
+      "track": "A",
+      "title": "验证同项摘要主动替换的告知与取消",
+      "status": "VERIFIED",
+      "started_from": "df78885edf82347385a7c06f080ae563e681fcb0",
+      "tested_commit": "beeb059dc7858e6e59323870e0602913703f7e42",
+      "files": [
+        "docs/evidence/v33/report-replace/"
+      ],
+      "evidence": [
+        "docs/evidence/v33/report-replace/README.md"
+      ],
+      "problem": "避免保存新结果时无意失去上次摘要，同时不扩大保留范围",
+      "simplification_and_reuse": "仅替换同一测试的既存摘要时触发确认，不增加保留条数",
+      "cost_and_rollback": "撤回隔离补丁即可恢复原行为，不改变存储结构",
+      "privacy_and_history": "取消时旧字节保留，保存只含摘要，回退后可清除",
+      "path": "两个引擎分别实测原版、取消、确认、回退及清除",
+      "limits": "未覆盖确认期间其他标签页同时保存或清除的情况",
+      "next": "在两标签页验证确认期间另一页保存或清除，避免过期同意覆盖新数据。"
+    },
+    {
+      "task": "MQD-134",
+      "stage": "V3.3",
+      "track": "A",
+      "title": "同源多标签页摘要替换冲突",
+      "status": "READY",
+      "started_from": "dae2ee685c0cc1cd7a735a4ab8685e90732020d0",
+      "tested_commit": null,
+      "files": [
+        "docs/evidence/v33/report-replace/check.mjs"
+      ],
+      "evidence": [],
+      "problem": "确认期间如另一标签页已替换或清除记录，用户应能保留最新选择",
+      "next": "沿 MQD-133 生成原版和隔离版，同一上下文打开第二个标签页，用合成摘要实测。"
+    }
+  ],
+  "task_queue": {
+    "total": 134,
+    "by_status": {
+      "VERIFIED": 123,
+      "NEEDS_APPROVAL": 5,
+      "BLOCKED": 4,
+      "DEFERRED": 1,
+      "READY": 1
+    }
+  },
+  "local_processes": [
+    "docs/evidence/v33/linux/quality.json",
+    "docs/evidence/v33/integration/b8b962f.json",
+    "docs/evidence/v33/integration/beeb059.json",
+    "docs/evidence/v33/integration/profiles-beeb059.json",
+    "docs/evidence/v33/integration/dae2ee6.json"
+  ],
+  "artifact": {
+    "source": "scripts/content-workbench/examples/resume-task.json",
+    "sha256": "24f6556f909c00d860e3bd3a5431b1b895255dacdcea7f2fc40225cabec2ac50",
+    "byte_compare_exit": 0,
+    "candidate": "docs/evidence/v33/integration/D-beeb059.json",
+    "admission": "internal-only",
+    "review": "docs/evidence/v33/cases/internal-review.md",
+    "uploaded_zip": false
+  },
+  "open_issues": [
+    "MQ-001",
+    "MQ-002",
+    "MQ-003",
+    "MQ-004",
+    "MQ-005"
+  ],
+  "external_acceptance": {
+    "MQD-017": "BLOCKED",
+    "MQD-018": "DEFERRED",
+    "MQD-019": "BLOCKED",
+    "MQD-116": "BLOCKED",
+    "MQD-119": "BLOCKED"
+  },
+  "control_console": {
+    "synced": false,
+    "repository_is_record": true,
+    "reason": "未取得 MindQuiz 映射"
+  },
+  "release_approved": false,
+  "changed_files": [
+    ".github/workflows/quality.yml",
+    ".github/workflows/windows-delivery.yml",
+    "AGENTS.md",
+    "docs/BASELINE.md",
+    "docs/CONTENT.md",
+    "docs/DECISIONS.md",
+    "docs/HANDOFF.md",
+    "docs/ISSUES.md",
+    "docs/PROJECT_STATE.md",
+    "docs/QA.md",
+    "docs/RC15.md",
+    "docs/RC21-RELEASE-DECISIONS.md",
+    "docs/RC26-CANDIDATE-SCOPES.md",
+    "docs/ROADMAP.md",
+    "docs/TASK_QUEUE.json",
+    "docs/V3.3.review.json",
+    "docs/evidence/v33/cases/A-report.png",
+    "docs/evidence/v33/cases/A-weight.png",
+    "docs/evidence/v33/cases/B-report.png",
+    "docs/evidence/v33/cases/B-scope.png",
+    "docs/evidence/v33/cases/B-validation.png",
+    "docs/evidence/v33/cases/README.md",
+    "docs/evidence/v33/cases/admissions.json",
+    "docs/evidence/v33/cases/first-error.log",
+    "docs/evidence/v33/cases/first-failure.png",
+    "docs/evidence/v33/cases/internal-review.md",
+    "docs/evidence/v33/cases/reviewed-runs.json",
+    "docs/evidence/v33/cases/runs.json",
+    "docs/evidence/v33/contract/691dc2a.jsonl",
+    "docs/evidence/v33/contract/691dc2a.tap",
+    "docs/evidence/v33/contract/907ecae.tap",
+    "docs/evidence/v33/contract/968fe42.jsonl",
+    "docs/evidence/v33/contract/968fe42.tap",
+    "docs/evidence/v33/contract/README.md",
+    "docs/evidence/v33/contract/editor-initial.log",
+    "docs/evidence/v33/contract/embedding-initial.log",
+    "docs/evidence/v33/contract/number-initial.log",
+    "docs/evidence/v33/contract/reachability-initial.tap",
+    "docs/evidence/v33/delivery/48990962753.log",
+    "docs/evidence/v33/delivery/48991344177.jsonl",
+    "docs/evidence/v33/delivery/README.md",
+    "docs/evidence/v33/delivery/ctrl-c.py",
+    "docs/evidence/v33/delivery/first-attempts.jsonl",
+    "docs/evidence/v33/delivery/linux-final.jsonl",
+    "docs/evidence/v33/integration/D-b8b962f.json",
+    "docs/evidence/v33/integration/D-beeb059.json",
+    "docs/evidence/v33/integration/b8b962f.json",
+    "docs/evidence/v33/integration/beeb059.json",
+    "docs/evidence/v33/integration/dae2ee6.json",
+    "docs/evidence/v33/integration/first-build.log",
+    "docs/evidence/v33/integration/hosted-b8b962f.json",
+    "docs/evidence/v33/integration/hosted-beeb059.json",
+    "docs/evidence/v33/integration/profiles-beeb059.json",
+    "docs/evidence/v33/integration/windows-b8b962f.jsonl",
+    "docs/evidence/v33/integration/windows-beeb059.jsonl",
+    "docs/evidence/v33/linux/first-failures.json",
+    "docs/evidence/v33/linux/prisma-environment.json",
+    "docs/evidence/v33/linux/quality.json",
+    "docs/evidence/v33/linux/score-field-check.mjs",
+    "docs/evidence/v33/linux/score-field-review.json",
+    "docs/evidence/v33/navigation/README.md",
+    "docs/evidence/v33/navigation/processes.json",
+    "docs/evidence/v33/navigation/reload-controls.diff",
+    "docs/evidence/v33/progress/README.md",
+    "docs/evidence/v33/progress/runs.json",
+    "docs/evidence/v33/recovery/README.md",
+    "docs/evidence/v33/recovery/runs.json",
+    "docs/evidence/v33/report-basis/README.md",
+    "docs/evidence/v33/report-basis/audit.mjs",
+    "docs/evidence/v33/report-basis/summary.json",
+    "docs/evidence/v33/report-basis/ui.json",
+    "docs/evidence/v33/report-basis/ui.mjs",
+    "docs/evidence/v33/report-compat/README.md",
+    "docs/evidence/v33/report-compat/chromium.jsonl",
+    "docs/evidence/v33/report-compat/history.mjs",
+    "docs/evidence/v33/report-compat/prepare.sh",
+    "docs/evidence/v33/report-compat/presentation.patch",
+    "docs/evidence/v33/report-compat/webkit.jsonl",
+    "docs/evidence/v33/report-order/README.md",
+    "docs/evidence/v33/report-order/check.mjs",
+    "docs/evidence/v33/report-order/minimal.json",
+    "docs/evidence/v33/report-order/minimal.patch",
+    "docs/evidence/v33/report-order/results.json",
+    "docs/evidence/v33/report-order/trial.patch",
+    "docs/evidence/v33/report-replace/README.md",
+    "docs/evidence/v33/report-replace/check.mjs",
+    "docs/evidence/v33/report-replace/chromium.jsonl",
+    "docs/evidence/v33/report-replace/confirm.patch",
+    "docs/evidence/v33/report-replace/prepare.sh",
+    "docs/evidence/v33/report-replace/processes.json",
+    "docs/evidence/v33/report-replace/webkit.jsonl",
+    "docs/evidence/v33/report-trial/README.md",
+    "docs/evidence/v33/report-trial/browser.mjs",
+    "docs/evidence/v33/report-trial/fox.png",
+    "docs/evidence/v33/report-trial/runs.json",
+    "docs/evidence/v33/report-trial/snake.png",
+    "docs/evidence/v33/report-trial/spirit-animal-v1.json",
+    "docs/evidence/v33/report-trial/spirit-animal-v2.json",
+    "docs/evidence/v33/runtime/README.md",
+    "docs/evidence/v33/runtime/initial-webkit.log",
+    "docs/evidence/v33/runtime/results.json",
+    "scripts/build-workbench-candidate.mjs",
+    "scripts/candidate-build/policy.mjs",
+    "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+    "scripts/content-inspector/inspector.css",
+    "scripts/content-registry/validate.mjs",
+    "scripts/content-workbench/candidate.html",
+    "scripts/content-workbench/contract.js",
+    "scripts/content-workbench/editor.css",
+    "scripts/content-workbench/editor.js",
+    "scripts/content-workbench/examples/resume-task.json",
+    "scripts/content-workbench/index.html",
+    "scripts/content-workbench/project-view.mjs",
+    "scripts/content-workbench/runtime.css",
+    "scripts/content-workbench/runtime.js",
+    "scripts/content-workbench/site.mjs",
+    "scripts/content-workbench/start.js",
+    "scripts/internal-candidate/stable-boot-extension.mjs",
+    "scripts/serve-content-inspector.mjs",
+    "tests/ci/product-history-focus-browser.mjs",
+    "tests/ci/rebuild-candidate.ps1",
+    "tests/ci/workbench-build.test.mjs",
+    "tests/ci/workbench-cases-boundaries.mjs",
+    "tests/ci/workbench-cases-browser.mjs",
+    "tests/ci/workbench-contract.test.mjs",
+    "tests/ci/workbench-editor-browser.mjs",
+    "tests/ci/workbench-isolation.test.mjs",
+    "tests/ci/workbench-progress-browser.mjs",
+    "tests/ci/workbench-runtime-browser.mjs",
+    "tests/ci/workbench-runtime.test.mjs"
+  ]
+}

@@ -1,6 +1,17 @@
 # MindQuiz 持续研发状态
 
-## V3.2 当前工作
+## V3.3 当前工作
+
+统一研发线 `codex/mindquiz-development` 从 `88ad931188ad04a1eaab490e167144fd4a151fbe` 开工。功能验收固定到 `beeb059dc7858e6e59323870e0602913703f7e42`。之后的记录、审读和隔离试作请按 [V3.3 评审](V3.3.review.json) 及 [任务队列](TASK_QUEUE.json) 区分。未合并 main、发布站点或上传内部包。
+
+- [用工作台编辑或直接体验](HANDOFF.md)。五项加权测试可修订、复制、回读和预览。正文未完成时可另存进度。版本回退另建快照。沟通风格固定答卷从三项并列到单项最高再回退。新作《打断之后，怎样接上手头的事？》由空白稿生成独立候选，覆盖 729 种组合。
+- [精确集成](evidence/v33/integration/hosted-beeb059.json)。本机 68 项相关测试、16 次浏览器进程，托管 Linux 六个作业、Windows 一个作业内六条检查均通过。A 五项、B 六项维持原字节，C 十二项纳入焦点修复。D 单项逐字节复建成功，单独服务。历史 30 项与研究内容依原门禁回归。
+- [首发复核](evidence/v33/report-basis/README.md) 找到灵魂动物报告里纯辅分及同权重主分未显示的情况。可导入[解释稿](evidence/v33/report-trial/README.md)，[窄版依据试作](evidence/v33/report-order/README.md)及[同源历史切换](evidence/v33/report-compat/README.md)另验，均未替换正式范围。
+- [MQD-119](evidence/v33/navigation/README.md) 产品快速返回焦点已修，Linux WebKit 26 仍有独立刷新崩溃。MQD-017 设备、018 观察、019 控制台、116 负责人设备保留原恢复条件。五个 P0 按 [RC21](RC21-RELEASE-DECISIONS.md) 分项决定。Windows 可按 [RC15](RC15.md) 从固定源码本机复建。
+
+累计 134 项，123 项验证、5 项待批、4 项受阻、1 项暂缓。另有 MQD-134 待执行。[同项摘要替换](evidence/v33/report-replace/README.md)在双引擎隔离试作中已验证单页取消、确认及清除。下一步检查多标签页冲突。
+
+## V3.2 交付记录
 
 本地与远端一致、工作区干净时从 `d5b7f69e486119c148f9bfcd005a33698978fdae` 开工。当前功能受测为 `c43418cad4ea7b05b8f0207129012478ddbf9097`。45 个本机进程退出 0，包含 255 项内容与计分、46 项制品及登记检查。同一提交 GitHub Actions 六项 Linux 与单独 Windows 通过，两个监控皆退出 0。 [本机验证](evidence/v32/final/processes.json) · [托管 Linux](evidence/v32/final/hosted.json) · [Windows](evidence/v32/final/windows-hosted-summary.json)
 

@@ -4,6 +4,8 @@
 
 ## V3.3 五项首发决策
 
+`beeb059` 的[托管结果](evidence/v33/integration/hosted-beeb059.json)与[候选清单](evidence/v33/integration/profiles-beeb059.json)已经核对。灵魂动物的[解释试稿](evidence/v33/report-trial/README.md)及[同分依据试作](evidence/v33/report-compat/README.md)与 A 分开。签收 MQ-003 前需确认角色如何说明主辅分，采用修订时须按新报告版本重新审读、构建及回归。
+
 建议仅签收灵魂动物、沟通风格、幸福来源、社交恢复和团队协作。B 六项、C 十二项、D 工作台和新增候选分别隔离。五个 P0 均开放。每行独立记录签收人、日期、范围、源码、制品摘要和环境。没有决定时保持本机体验。
 
 | 编号 | 已有技术证据 | 可独立继续 | 待外部验收及负责人决定 | 获准后立即执行 |

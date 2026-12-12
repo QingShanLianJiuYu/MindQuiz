@@ -1,0 +1,147 @@
+{
+  "sha": "dae2ee685c0cc1cd7a735a4ab8685e90732020d0",
+  "node": "v22.23.5",
+  "playwright": "1.56.1",
+  "processes": {
+    "D": {
+      "command": "node scripts/build-workbench-candidate.mjs scripts/content-workbench/examples/resume-task.json ../d",
+      "exit": 0,
+      "log_sha256": "48097cf056885460a2fb718e21beb313d86c29ce14795da308b07e965ef5d70d"
+    },
+    "D-verify": {
+      "command": "node scripts/build-workbench-candidate.mjs --verify ../d",
+      "exit": 0,
+      "log_sha256": "48097cf056885460a2fb718e21beb313d86c29ce14795da308b07e965ef5d70d"
+    },
+    "candidate-from-ui": {
+      "command": "node scripts/build-workbench-candidate.mjs ../downloads/resume-task.json ../rebuild && diff -r ../d ../rebuild",
+      "exit": 0,
+      "log_sha256": "48097cf056885460a2fb718e21beb313d86c29ce14795da308b07e965ef5d70d"
+    },
+    "chromium-content-inspector-browser": {
+      "command": "node tests/ci/content-inspector-browser.mjs ../v32 ../v31 v32 v31",
+      "exit": 0,
+      "log_sha256": "482608fb17ec9fafe86bf1ae6045bc64a5bc7c22cfda649daecec63effeb55fd"
+    },
+    "chromium-product-history-focus-browser": {
+      "command": "node tests/ci/product-history-focus-browser.mjs ../v32",
+      "exit": 0,
+      "log_sha256": "76b70e1ab03cf282a593bf0bfb73b8f2cdf110f65995178a611c485515efec56"
+    },
+    "chromium-workbench-cases-boundaries": {
+      "command": "node tests/ci/workbench-cases-boundaries.mjs ../v32",
+      "exit": 0,
+      "log_sha256": "229bcfdede871bf146d12b0ddcc5eda8216a66b6ccb7cf45219e914bf5626ec1"
+    },
+    "chromium-workbench-cases-browser": {
+      "command": "MQ_WORKBENCH_EVIDENCE_DIR=../downloads node tests/ci/workbench-cases-browser.mjs ../v32",
+      "exit": 0,
+      "log_sha256": "17872e6539a39c74994f9be19f837bbcc37d8aa3e33f4dbca589695a3f9df3d8"
+    },
+    "chromium-workbench-cases-browser-D": {
+      "command": "node tests/ci/workbench-cases-browser.mjs --candidate ../d",
+      "exit": 0,
+      "log_sha256": "89501cc769c44bbc49bc41ba0d4397634795d4b37ba88f0059e78d9466a894ee"
+    },
+    "chromium-workbench-editor-browser": {
+      "command": "node tests/ci/workbench-editor-browser.mjs ../v32",
+      "exit": 0,
+      "log_sha256": "47a1f4ab9b17e23fc76a342fafb90c7e7387f1e115ce62df5ff9f201824b4ca5"
+    },
+    "chromium-workbench-progress-browser": {
+      "command": "node tests/ci/workbench-progress-browser.mjs ../v32",
+      "exit": 0,
+      "log_sha256": "b300dd02e8dbd85af08cbe2479fdce433cc6afd0998306e0bfadf38412080eb7"
+    },
+    "chromium-workbench-runtime-browser": {
+      "command": "node tests/ci/workbench-runtime-browser.mjs ../v32",
+      "exit": 0,
+      "log_sha256": "dc93cb46bc04598e0bf1be510e5612e0f8cda0f406524a847ef19b50891a92bb"
+    },
+    "guard": {
+      "command": "test -z \"$(git status --porcelain)\" && test \"$(git rev-parse HEAD)\" = \"dae2ee685c0cc1cd7a735a4ab8685e90732020d0\" && node -v",
+      "exit": 0,
+      "log_sha256": "17e666b140e321b57eec7d7066da9f774ad2457620dc275d6386b5224ab416ac"
+    },
+    "install": {
+      "command": "npm ci --prefix scripts/candidate-build --no-fund --no-audit",
+      "exit": 0,
+      "log_sha256": "9b259964b952b11a1032f83d1b2bf81d68f2f8c8e16e198ce02b957f2bb8dbfa"
+    },
+    "post": {
+      "command": "test -z \"$(git status --porcelain)\"",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unit": {
+      "command": "node --test tests/ci/workbench-*.test.mjs tests/ci/content-inspector.test.mjs tests/ci/candidate-build.test.mjs tests/ci/content-registry.test.mjs",
+      "exit": 0,
+      "log_sha256": "15e10a4fbf74cb1117d9b39fceda245bb1ed9c1bb74df21900d2358004df6bb2",
+      "summary": [
+        "# tests 68",
+        "# suites 0",
+        "# pass 68",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 3645.381225"
+      ]
+    },
+    "v31": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-v31 ../v31",
+      "exit": 0,
+      "log_sha256": "649bbd25b64cf65968a901704e6f85c3524cfd25391883b2997d7d35dd009035"
+    },
+    "v32": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-v32 ../v32",
+      "exit": 0,
+      "log_sha256": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a"
+    },
+    "v32-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-v32 ../v32",
+      "exit": 0,
+      "log_sha256": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a"
+    },
+    "webkit-content-inspector-browser": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/content-inspector-browser.mjs ../v32 ../v31 v32 v31",
+      "exit": 0,
+      "log_sha256": "9897cf379e467fca1ee08bc469ccb2ec722fe2637fd0c0faf324026f4021829f"
+    },
+    "webkit-product-history-focus-browser": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs ../v32",
+      "exit": 0,
+      "log_sha256": "3781ec636d7434623047fca3ffa676e86c723cb847b090d0eac725e30c0c399c"
+    },
+    "webkit-workbench-cases-boundaries": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-boundaries.mjs ../v32",
+      "exit": 0,
+      "log_sha256": "6c331929080359d2ef412cad24985fa8ed4a678115d0b02114cf864a4df1fc41"
+    },
+    "webkit-workbench-cases-browser": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-browser.mjs ../v32",
+      "exit": 0,
+      "log_sha256": "bb4a31380ab3965db36fbbbd7805bae07651102b4d1b60194b80eeca0ed31bfe"
+    },
+    "webkit-workbench-cases-browser-D": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-browser.mjs --candidate ../d",
+      "exit": 0,
+      "log_sha256": "f6c601507fc250c19df9bf0e366d1218e569c34774edae7ccbe8dd0cbd78f393"
+    },
+    "webkit-workbench-editor-browser": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-editor-browser.mjs ../v32",
+      "exit": 0,
+      "log_sha256": "b5145deb5df6becd45e0a9aac94ea299bcbafcc0e2a1dce9b62ec7fb95646c4d"
+    },
+    "webkit-workbench-progress-browser": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-progress-browser.mjs ../v32",
+      "exit": 0,
+      "log_sha256": "43e18f844e59dc0763cefd66e3df5dbd04dac4ff7aa7f02f3ce32ffd62dd6910"
+    },
+    "webkit-workbench-runtime-browser": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-runtime-browser.mjs ../v32",
+      "exit": 0,
+      "log_sha256": "370255420d49a5fd327bddb3e340f30aabd97dd048f4ffcd57311c3e2fff28a2"
+    }
+  }
+}

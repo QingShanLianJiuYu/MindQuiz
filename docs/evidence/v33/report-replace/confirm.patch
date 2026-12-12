@@ -1,0 +1,27 @@
+--- a/js/main.js
++++ b/js/main.js
+@@ -707,6 +707,11 @@
+       break;
+     case 'candidate-save':
+       if (!attempt.saved) {
++        const replacing = product.storage.hasCandidateSummary(attempt.test.id);
++        if (replacing && !window.confirm('本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？')) {
++          target.focus({ preventScroll: true });
++          return;
++        }
+         attempt.saved = product.storage.saveCandidateReport(attempt.test, attempt.report);
+         attempt.reportNotice = attempt.saved ? '已保存结果摘要到本机历史。' :
+           '当前浏览器无法保存，仍可阅读和分享本次报告。';
+--- a/js/productStorage.js
++++ b/js/productStorage.js
+@@ -83,6 +83,10 @@
+   }
+ }
+
++export function hasCandidateSummary(testId) {
++  return readCandidateHistory().records.some(record => record.testId === testId);
++}
++
+ export function saveCandidateReport(test, report) {
+   if (!Array.isArray(report?.winners) || !report.winners.length ||
+       report.testId !== test?.id || !validVersion(report.version) ||

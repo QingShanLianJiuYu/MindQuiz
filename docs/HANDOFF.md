@@ -34,6 +34,10 @@ Windows 上也可在已核对的准确源码目录用 PowerShell 7 运行上述 
 
 [范围及回退](RC26-CANDIDATE-SCOPES.md) · [正在处理的任务](TASK_QUEUE.json) · [精确复验](V3.3.review.json) · [原生返回与刷新](evidence/v33/navigation/README.md) · [首发审批](RC21-RELEASE-DECISIONS.md)
 
+### 研发恢复点
+
+从 [MQD-133 原版及试作命令](evidence/v33/report-replace/README.md) 进入 MQD-134。用同源第二标签检查确认期间出现更新或清除后的保存边界。五项原版只保留同一测试最新的主动保存摘要，尚无替换确认。试作没有进入普通制品。恢复前核对最新分支、[任务状态](TASK_QUEUE.json) 和证据 SHA。
+
 ## V3.2 历史交接
 
 在 `codex/mindquiz-development` 检查工作区。开工源码 `d5b7f69`，精确功能源 `c43418cad4ea7b05b8f0207129012478ddbf9097`。要继续体验，用 Node.js 22、已锁定的构建依赖和新输出目录。A 用 `build-candidate.mjs`，B 用 `--internal-six`，C 用 `--internal-v32`。五项、七项、九项、V3、V3.1 保留各自的独立合同。 [范围与启动](RC26-CANDIDATE-SCOPES.md) · [本机 ZIP](RC15.md)

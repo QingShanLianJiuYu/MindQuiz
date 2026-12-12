@@ -1,0 +1,50 @@
+{
+  "source": "beeb059dc7858e6e59323870e0602913703f7e42",
+  "firstPatch": "--- a/js/main.js\n+++ b/js/main.js\n@@ -707,6 +707,11 @@\n       break;\n     case 'candidate-save':\n       if (!attempt.saved) {\n+        const replacing = product.storage.readCandidateHistory().records.some(record => record.testId === attempt.test.id);\n+        if (replacing && !window.confirm('本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？')) {\n+          target.focus({ preventScroll: true });\n+          return;\n+        }\n         attempt.saved = product.storage.saveCandidateReport(attempt.test, attempt.report);\n         attempt.reportNotice = attempt.saved ? '已保存结果摘要到本机历史。' :\n           '当前浏览器无法保存，仍可阅读和分享本次报告。';\n",
+  "finalPatch": "d814d4455b853d7de9b3aba67a9f757c2d828c1634058a5076e10bb37707de08",
+  "runs": [
+    {
+      "command": "bash \"$E/prepare.sh\" \"$OUT\"",
+      "exit": 1,
+      "log_sha256": "25e0a3baa4bf9f1d5725fdf78df8d824b3d55a854e7898cd612f03ec21fbb87f",
+      "excerpt": [
+        "",
+        "added 1 package in 319ms",
+        "Candidate artifact: The input was expected to not match the regular expression /\\bhistoryNotice\\b|candidate-clear-history|data-action=\"candidate-history\"|readCandidateHistory|clearCandidateHistory|renderCandidateHistory\\(/. Input:",
+        "",
+        "'// Generated from the checked-in candidate branch of js/main.js.\\n' +",
+        "  \"import { TestEngine } from './tests.js';\\n\" +"
+      ],
+      "stderr": ""
+    },
+    {
+      "command": "bash \"$E/prepare.sh\" \"$OUT/variant\"",
+      "exit": 0,
+      "log_sha256": "084b186320c2df4c19cba6b0bf01748bcf05bdce60cd48242f76b993f88bb760",
+      "excerpt": [
+        "",
+        "added 1 package in 382ms",
+        "476b48c31cc352808f4daca215aa8e94e54e637b4e7af61011c765cf4e0947d1  /workspace/work/navigation/replace/variant/trial/artifact-manifest.json"
+      ],
+      "stderr": ""
+    },
+    {
+      "command": "node \"$E/check.mjs\" \"$S/source\" \"$S/a\" \"$OUT/variant\" chromium",
+      "exit": 0,
+      "log_sha256": "8c887bb791b567ea177121ef58a734aa7c205ab3759e2c2d0bacf12d7a460fbf",
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n"
+    },
+    {
+      "command": "node \"$E/check.mjs\" \"$S/source\" \"$S/a\" \"$OUT/variant\" webkit",
+      "exit": 0,
+      "log_sha256": "7dbec93ea3caf0cb1630eb8a81018971f7b247117542e8aebd6507cf7fa0917c",
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n"
+    },
+    {
+      "command": "bash \"$E/prepare.sh\" \"$OUT/check\" && diff -qr \"$OUT/check/trial\" \"$OUT/variant/trial\"",
+      "exit": 0,
+      "log_sha256": "f085a1a6b343a276ef1f5c012ef6fb3b27e8cf0c5866bdf58834d38bb7833184",
+      "change": "Remove blank patch context trailing space only. Rebuilt output identical."
+    }
+  ]
+}

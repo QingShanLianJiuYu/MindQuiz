@@ -16,6 +16,10 @@
 
 用 [交接命令](HANDOFF.md) 准备候选，用 [生产案例](evidence/v33/cases/README.md) 中的双引擎命令复验。完整矩阵按上表 JSON 的 command 原样运行，目录相对独立检出的源码根，输出位于相邻新目录。Node.js 22.23.5，`QA_BROWSER_DIR` 指向 Playwright 1.56.1 的安装目录。工作流分别由 `gh workflow run quality.yml --ref codex/mindquiz-development` 和 `gh workflow run windows-delivery.yml --ref codex/mindquiz-development` 在推送受测版本后触发，使用运行记录的 headSha 归属结果。后续证据归档不会改变受测源码。
 
+[Linux 48993114437](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/48993114437) 六个作业成功，`gh run watch 48993114437 --exit-status --interval 25` 退出 0。[Windows 48993116653](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/48993116653) 一个作业成功，原生解压、启动条件、完整性恢复、双端口、停止及五项复建六条记录齐全。两者的 [headSha 及每步结果](evidence/v33/integration/hosted-beeb059.json) 均对应 `beeb059`。Linux 仅上传 682 字节的既有来源回执，Windows 无上传物。GitHub 提示部分 Action 的 Node 20 运行时已强制迁至 24。组合刷新在 Chromium 上进入 CI，WebKit 26 两个崩溃组合单独记为失败，见 MQD-119。
+
+[归档后复验 dae2ee6](evidence/v33/integration/dae2ee6.json) 从独立检出执行相同的 26 条本机命令，全部退出 0，再用 `diff -qr` 对照两个源码目录各自产出的 C 和 D，均退出 0。本次没有为 `dae2ee6` 另行触发托管工作流。五项解释、依据排序和摘要替换的临时补丁通过各自实验记录判定，不计入完整托管门。
+
 ## 早期基线
 
 ## 目标

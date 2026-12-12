@@ -4179,7 +4179,7 @@
       "depends_on": [
         "MQD-132"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "df78885edf82347385a7c06f080ae563e681fcb0",
       "acceptance": [
         "复现同项二次主动保存的替换，原实现与隔离保护试作分别实测",
@@ -4188,12 +4188,40 @@
       "files": [
         "docs/evidence/v33/report-replace/"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "beeb059dc7858e6e59323870e0602913703f7e42",
+      "evidence": [
+        "docs/evidence/v33/report-replace/README.md"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "在隔离副本验证首次、取消、确认保存和清除，不改变已有历史字段和留存。"
+      "next": "在两标签页验证确认期间另一页保存或清除，避免过期同意覆盖新数据。"
+    },
+    {
+      "id": "MQD-134",
+      "stage": "V3.3",
+      "track": "A",
+      "title": "同源多标签页摘要替换冲突",
+      "user_value": "确认期间如另一标签页已替换或清除记录，用户应能保留最新选择",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-133"
+      ],
+      "status": "READY",
+      "started_from": "dae2ee685c0cc1cd7a735a4ab8685e90732020d0",
+      "acceptance": [
+        "两个标签页使用实际同源保存与清除，核对确认前后记录及提示",
+        "按实际竞争结果评估重读或中止写入，保留单条摘要和原始字段，无隐私扩张"
+      ],
+      "files": [
+        "docs/evidence/v33/report-replace/check.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "沿 MQD-133 生成原版和隔离版，同一上下文打开第二个标签页，用合成摘要实测。"
     }
   ]
 }
