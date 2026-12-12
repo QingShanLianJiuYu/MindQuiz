@@ -60,6 +60,10 @@ const reportFormats = {
   const tools = view.match(/<div class="mq-report-tools">[\s\S]*?\$\{notice\(message\)\}\s*<\/div>/gu);
   assert.equal(tools?.length, 1, 'Unexpected report tools');
   change(tools[0], '');
+  // A draft has no neighboring candidates or navigation out of its preview.
+  const related = view.match(/    \$\{related\.length \?[\s\S]*?<\/section>` : ''\}/gu);
+  assert.equal(related?.length, 1, 'Unexpected related section');
+  change(related[0], '');
   change("report.counts ? '跳到分享预览' : '跳到分享与保存'", "'跳到重新测试'");
   assert.doesNotMatch(view, /candidate-(?:share|save)|productShare|candidateCharacterArt/);
   parseModule(view);

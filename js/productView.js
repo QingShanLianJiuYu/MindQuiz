@@ -19,7 +19,7 @@ function useTopic(container, testId) {
 }
 
 function artworkFallback(container) {
-  for (const image of container.querySelectorAll('.mq-card-art img, .mq-intro-art img, .mq-result-art img')) {
+  for (const image of container.querySelectorAll('.mq-card-art img, .mq-intro-art img, .mq-result-art img, .mq-next-art img')) {
     const removeFailedImage = () => {
       image.parentElement.dataset.artUnavailable = '';
       image.remove();
@@ -104,6 +104,16 @@ export function stageBar(action = 'close-modal', label = '返回测试目录') {
     <span class="mq-brand">${candidateWordmark()}</span>
     <button class="mq-link" type="button" data-action="${action}">${label}</button>
   </div></div>`;
+}
+
+export function showReportReturn(container, back) {
+  const row = document.createElement('div');
+  row.className = 'mq-return';
+  row.innerHTML = `<button type="button" class="mq-link" data-report-return aria-describedby="mq-return-hint">返回上一份报告</button>
+    <span id="mq-return-hint">开始下一项、返回目录或刷新后，上一份完整报告会关闭。</span>`;
+  row.querySelector('button').addEventListener('click', back, { once: true });
+  container.querySelector('.mq-intro-main h2').after(row);
+  return row;
 }
 
 export function renderCandidateIntro(test, container, { progress = null, notice: message = '' } = {}) {
@@ -303,6 +313,21 @@ function reportNear(test, near) {
   </section>`;
 }
 
+function relatedCard(item) {
+  const topic = candidateTopic(item.id);
+  const id = text(item.id);
+  return `<button type="button" class="mq-next-card" data-action="open-recommend" data-topic="${id}" data-test-id="${id}"
+      aria-labelledby="mq-name-${id}" aria-describedby="mq-scene-${id} mq-time-${id}">
+    ${topic ? `<span class="mq-next-art" aria-hidden="true">${cover(topic.cover, 'mq-cover')}</span>` : ''}
+    <span class="mq-next-text">
+      <strong id="mq-name-${id}">${text(item.name)}</strong>
+      <span id="mq-scene-${id}">${text(topic?.scene || item.summary)}</span>
+      <span class="mq-next-meta" id="mq-time-${id}"><span>${item.questions.length} ${text(topic?.unit || '题')} · 约 ${text(item.duration)} 分钟</span>
+        <span>先看介绍 <span aria-hidden="true">→</span></span></span>
+    </span>
+  </button>`;
+}
+
 export function renderCandidateResult(test, report, container, { saved = false, notice: message = '', relatedTests = [] } = {}) {
   const { winners, near = [] } = report;
   const tied = winners.length > 1;
@@ -338,7 +363,11 @@ export function renderCandidateResult(test, report, container, { saved = false, 
         <details class="mq-versions"><summary>本次内容版本</summary><p>题目 ${text(report.version.content)}<br>计分 ${text(report.version.scoring)}<br>解释 ${text(report.version.report)}</p></details>
       </aside>
     </div>
-    ${related.length ? `<section class="mq-related"><h3>继续探索</h3><div class="mq-actions">${related.map(item => `<button type="button" class="mq-button" data-action="open-recommend" data-test-id="${text(item.id)}">${text(item.name)}</button>`).join('')}</div></section>` : ''}
+    ${related.length ? `<section class="mq-related" aria-labelledby="mq-next-title">
+      <h3 id="mq-next-title">继续探索</h3>
+      <p class="mq-hint">先看看介绍，开始下一项前还能回到这份报告。</p>
+      <div class="mq-next-grid">${related.map(relatedCard).join('')}</div>
+    </section>` : ''}
     <div class="mq-actions"><button type="button" class="mq-button" data-action="restart-test">重新测试</button><button type="button" class="mq-button" data-action="close-modal">返回目录</button></div>
   </div>`;
   artworkFallback(container);

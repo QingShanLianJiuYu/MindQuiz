@@ -66,6 +66,7 @@ export function projectCandidateEntry(js, parseModule) {
     ]]),
     transformed('openTestIntro', [
       ['  if (candidateRequested && !product) return false;\n'],
+      ['      authRevision: getAuthRevision(),\n'],
       [/  if \(product\) \{[\s\S]*?(?=      const \{ draft, notice \})/],
       [/\n    \}\n  \} else \{\n    renderTestIntro\(test, modalContent\);\n  \}/],
     ]),

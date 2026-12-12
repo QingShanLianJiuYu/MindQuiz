@@ -27,6 +27,7 @@ function adaptFiles(files) {
 
   replace(files, art, 'const topics = {', `const topics = {
   '${id}': {
+    scene: '傍晚的雨把两个人留在旧车站。推开候车室的门，会发生什么？', unit: '幕',
     label: '趣味故事', file: '${id}', series: 'internal-candidate', theme: '${id}',
     accent: '#415675', tone: '#e5eaf3', invitation: '雨停前，到黄昏车站留一幕小故事。',
   },`);

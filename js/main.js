@@ -248,6 +248,7 @@ function closeModal(force = false, returnToCatalog = true) {
     return;
   }
 
+  product?.routes.endPreview();
   const clearingResearch = isResearchTest(currentTestData);
   const returnsFromHistory = product && modalContent.querySelector('.mq-history-reader');
   const returnsFromCandidateDetail = product && returnToCatalog && location.pathname.startsWith(candidateIntroPath);
@@ -339,12 +340,23 @@ function findTestById(testId) {
 /**
  * 打开测试介绍页
  */
-function openTestIntro(testId, updateRoute = true, message = '') {
+function openTestIntro(testId, updateRoute = true, message = '', previous = null) {
   if (candidateRequested && !product) return false;
   const test = findTestById(testId);
   if (!test) return false;
   cancelAttempt();
   currentTestData = test;
+  if (product && previous) {
+    const { report, target } = previous;
+    const saved = previous.saved && product.storage.hasCandidateSummary(report);
+    const attempt = attemptLifecycle.start({
+      phase: 'complete', test, report, saved,
+      authRevision: getAuthRevision(),
+      reportNotice: previous.saved && !saved ? '本机摘要已有变化或暂时无法读取。完整报告只在当前页面保留。' : '',
+    });
+    product.reportPresentation.show(attempt, `[data-action="open-recommend"][data-test-id="${target}"]`);
+    return true;
+  }
   if (product) {
     const research = product.research;
     const openingResearch = isResearchTest(test);
@@ -360,6 +372,7 @@ function openTestIntro(testId, updateRoute = true, message = '') {
           reviewedDrafts.set(button, draft.raw);
         }
       }
+      product.routes.attachReturn(testId, back => product.view.showReportReturn(modalContent, back));
       if (updateRoute) product.routes.pushIntro(testId);
     }
   } else {
@@ -376,6 +389,7 @@ function startAnswering(draft = null) {
     openTestIntro(currentTestData.id, false);
     return;
   }
+  product?.routes.endPreview();
   const attempt = attemptLifecycle.start({
     id: createOperationKey(),
     phase: 'answering',
@@ -816,6 +830,7 @@ function updateNavActive(category) {
 }
 
 function openCandidateHistoryRecord(record) {
+  product.routes.endPreview();
   cancelAttempt();
   currentTestData = findTestById(record.testId);
   product.view.renderCandidateHistoryRecord(record, modalContent);
@@ -1064,6 +1079,7 @@ if (modalContent) {
       case 'open-recommend': {
         const testId = target.dataset.testId;
         if (testId) {
+          product?.routes.previewIntro(attemptLifecycle.current, testId);
           openTestIntro(testId);
         }
         break;

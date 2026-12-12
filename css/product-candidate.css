@@ -456,6 +456,88 @@ body.mq-product {
 .mq-product .mq-history-reader { max-width: 42rem; }
 .mq-product .mq-related { margin-top: 28px; }
 .mq-product .mq-related .mq-actions { margin-top: 8px; }
+.mq-product .mq-return {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-top: 12px;
+  padding: 2px 12px 6px;
+  background: var(--mq-wash);
+  border-radius: var(--mq-radius);
+  font-size: .87rem;
+  line-height: 1.5;
+}
+.mq-product .mq-return .mq-link { padding: 0; }
+.mq-product .mq-related .mq-hint { margin-top: 6px; }
+.mq-product .mq-next-grid {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: 14px;
+  margin-top: 15px;
+}
+.mq-product .mq-next-card {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.3vw, 16px);
+  min-width: 0;
+  padding: clamp(10px, 1.3vw, 16px);
+  border: 1px solid var(--mq-line);
+  border-radius: var(--mq-radius);
+  background: var(--mq-surface);
+  color: var(--mq-ink);
+  text-align: start;
+  scroll-margin-block: 8px;
+}
+.mq-product .mq-next-card:hover, .mq-product .mq-next-card:active { border-color: var(--mq-accent); }
+.mq-product .mq-next-card:active { background: var(--mq-wash); }
+.mq-product .mq-next-art { flex: none; width: 26%; max-width: 134px; }
+.mq-product .mq-next-art[data-art-unavailable] { display: none; }
+.mq-product .mq-next-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.mq-product .mq-next-text {
+  flex: 1;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--mq-muted);
+  font-size: .92rem;
+  line-height: 1.52;
+  overflow-wrap: anywhere;
+}
+.mq-product .mq-next-text strong { color: var(--mq-ink); font: 700 1.06rem/1.45 var(--mq-serif); text-wrap: balance; }
+.mq-product .mq-next-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 8px;
+  font-size: .86rem;
+}
+.mq-product .mq-next-meta > span:last-child { font-weight: 680; color: var(--mq-accent); }
+/* When text is large relative to the card, give the scene the full width. */
+@container (max-width: 14rem) {
+  .mq-product .mq-next-card {
+    display: grid;
+    grid-template-columns: 24% minmax(0, 1fr);
+    gap: 8px;
+    color: var(--mq-muted);
+    font-size: .92rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .mq-product .mq-next-art { width: 100%; }
+  .mq-product .mq-next-text { display: contents; }
+  .mq-product .mq-next-text strong { grid-column: 2; font-size: 1rem; }
+  .mq-product .mq-next-text > span { grid-column: 1 / -1; }
+}
+
 
 .mq-product .mq-share-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 6vw, 90px); align-items: start; }
 .mq-product .mq-share-select { margin-top: 12px; }

@@ -5222,6 +5222,72 @@
       "blocker": null,
       "unblock_when": null,
       "next": "优先核对 MQD-116 负责人复建和 MQD-017 真机查看的首个阻点，随后按 MQD-018 的同意条件独立观察。"
+    },
+    {
+      "id": "MQD-163",
+      "stage": "V3.5",
+      "track": "A",
+      "title": "从下一项介绍原路回到当前完整报告",
+      "user_value": "只想看看另一项时保留刚读完的依据。退出、刷新或开始新答卷即放弃。",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-162"
+      ],
+      "status": "RUNNING",
+      "started_from": "c46ce717df0e0d9becea4736b291bd22eb6693ae",
+      "acceptance": [
+        "原生后退和站内按钮恢复原报告和来源焦点，不改变目录返回行为",
+        "只在当前页面短暂保留报告，不把结果或选择加入路由、分享或存储。清除摘要后不误报已保存",
+        "独立五项与十二项双引擎实测，前进或再次打开不复活已放弃的报告"
+      ],
+      "files": [
+        "js/main.js",
+        "js/productRoutes.js",
+        "js/productView.js",
+        "tests/ci/product-report-return-browser.mjs",
+        ".github/workflows/quality.yml",
+        "js/productHistory.js",
+        "js/productStorage.js",
+        "scripts/candidate-build/project-entry.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "从干净受测提交复建。核对跨页摘要、大字、前进后退、CI 和负责人脚本。"
+    },
+    {
+      "id": "MQD-164",
+      "stage": "V3.5",
+      "track": "D",
+      "title": "在报告末尾看见下一项的情境与时长",
+      "user_value": "希望再玩一项的人能看懂要做什么，再决定要不要开始。",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-136"
+      ],
+      "status": "RUNNING",
+      "started_from": "c46ce717df0e0d9becea4736b291bd22eb6693ae",
+      "acceptance": [
+        "保留候选范围、顺序和键盘焦点，介绍链接不传结果",
+        "用已有主题插图、真实情境、内容时长，支持窄屏和大字",
+        "核对 A 与 C 推荐，B 不混入分支故事，D 预览不新增推荐"
+      ],
+      "files": [
+        "js/productView.js",
+        "js/productArt.js",
+        "css/product-candidate.css",
+        "scripts/content-workbench/project-view.mjs",
+        "scripts/internal-candidate/relationship-extension.mjs",
+        "scripts/internal-candidate/twilight-story-extension.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "从干净受测提交复建。核对跨页摘要、大字、前进后退、CI 和负责人脚本。"
     }
   ]
 }

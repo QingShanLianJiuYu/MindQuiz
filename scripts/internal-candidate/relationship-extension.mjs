@@ -25,6 +25,7 @@ function adaptFiles(files) {
 
   replace(files, art, 'const topics = {', `const topics = {
   '${id}': {
+    scene: '两个人想逛同一个市集，感兴趣的摊位却在不同方向。你会怎么约？',
     label: '关系反思', file: '${id}', series: 'internal-candidate', theme: '${id}',
     accent: '#85483c', tone: '#f2e3d9', invitation: '给下一次相处留一项双方都能修改的小约定。',
   },`);

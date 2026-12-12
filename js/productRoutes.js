@@ -17,6 +17,29 @@ export function normalizeCandidatePublicOrigin(value) {
 
 export function createCandidateRoutes(introPath) {
   let returningToCatalog = false;
+  // One visit to a related introduction, in this document only. Never put a
+  // report, an attempt, or a result identifier in history.state or the URL.
+  let preview = null;
+
+  function endPreview() {
+    preview?.control?.remove();
+    preview = null;
+  }
+
+  function previewIntro(attempt, target) {
+    endPreview();
+    if (returningToCatalog || attempt?.screen !== 'report' || attempt.phase !== 'complete' ||
+        !attempt.report || target === attempt.test.id || location.pathname !== introPath + attempt.test.id) return;
+    preview = { target, report: attempt.report, saved: Boolean(attempt.saved) };
+  }
+
+  function attachReturn(testId, render) {
+    if (!preview) return;
+    if (preview.target !== testId) return endPreview();
+    preview.control = render(() => {
+      if (preview?.target === testId && location.pathname === introPath + testId) history.back();
+    });
+  }
 
   function catalogDistance() {
     const path = location.pathname;
@@ -32,6 +55,8 @@ export function createCandidateRoutes(introPath) {
   function mount({ openIntro, showMissing, showCatalog, beforeNavigation, research }) {
     function followRoute() {
       returningToCatalog = false;
+      const previous = preview;
+      endPreview();
       beforeNavigation?.();
       const path = location.pathname;
       if (path === research?.path) {
@@ -40,13 +65,15 @@ export function createCandidateRoutes(introPath) {
       }
       const id = path.startsWith(introPath) ? path.slice(introPath.length) : '';
       if (id) {
-        if (!openIntro(id, false)) showMissing();
+        const resume = previous?.report.testId === id ? previous : null;
+        if (!openIntro(id, false, '', resume)) showMissing();
       } else {
         showCatalog();
       }
     }
 
     window.addEventListener('popstate', followRoute);
+    window.addEventListener('pagehide', endPreview);
     if (research) {
       window.addEventListener('pagehide', research.onHide);
       window.addEventListener('pageshow', event => {
@@ -77,5 +104,5 @@ export function createCandidateRoutes(introPath) {
     return true;
   }
 
-  return { mount, pushIntro, returnToCatalog };
+  return { mount, pushIntro, returnToCatalog, previewIntro, attachReturn, endPreview };
 }

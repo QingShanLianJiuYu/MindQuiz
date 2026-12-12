@@ -1,15 +1,10 @@
-import { observeCandidateHistory, removeCandidateSummaries, readCandidateHistory } from './productStorage.js';
+import { hasCandidateSummary, observeCandidateHistory, removeCandidateSummaries, readCandidateHistory } from './productStorage.js';
 import { renderCandidateHistory } from './productView.js';
 
 // Update just the save receipt. A background tab must not reset scroll, keyboard
 // focus, an open explanation or the user's choice on the share screen.
 function reconcileSavedReport(attempt, modalContent, records) {
-  if (!attempt?.saved) return;
-  const row = records.find(record => record.testId === attempt.test.id);
-  const { winners, version } = attempt.report;
-  if (row && row.winners.length === winners.length &&
-      row.winners.every(({ key, name }, i) => key === winners[i].key && name === winners[i].name) &&
-      Object.keys(version).every(key => row.version[key] === version[key])) return;
+  if (!attempt?.saved || hasCandidateSummary(attempt.report, records)) return;
   attempt.saved = false;
   attempt.reportNotice = '其他页面已更新本机历史。这份结果可以重新保存。';
   if (attempt.screen !== 'report') return;

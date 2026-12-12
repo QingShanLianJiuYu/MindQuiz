@@ -143,6 +143,15 @@ export function readCandidateHistory() {
   }
 }
 
+// A summary represents the winners and versions, never a particular answer sheet.
+export function hasCandidateSummary(report, records = readCandidateHistory().records) {
+  const row = records.find(record => record.testId === report.testId);
+  const { winners, version } = report;
+  return Boolean(row && row.winners.length === winners.length &&
+    row.winners.every(({ key, name }, i) => key === winners[i].key && name === winners[i].name) &&
+    Object.keys(version).every(key => row.version[key] === version[key]));
+}
+
 function snapshot(records, testId) {
   const record = records.find(item => item.testId === testId);
   return record ? JSON.stringify(record) : null;
