@@ -1,7 +1,7 @@
 #Requires -Version 7.2
 [CmdletBinding()]
 param(
-    [ValidateSet('five', 'six', 'v32', 'night-shop', 'resume-task', 'workbench', IgnoreCase = $false)]
+    [ValidateSet('five', 'six', 'v32', 'night-shop', 'resume-task', 'workbench', 'pair-turn', IgnoreCase = $false)]
     [string]$Scope = 'five',
     [string]$OldNodeDirectory
 )
@@ -16,10 +16,17 @@ $standalone = $Scope -cin 'night-shop', 'resume-task'
 $packaged = $Scope -cin 'five', 'six', 'v32'
 $sourceProfile = if ($editing) { 'v32' } else { $Scope }
 $route = if ($editing) { '/content-inspector/' } elseif ($standalone) { '/' } else { '/candidate/' }
-$expected = $profiles.profiles | Where-Object name -CEQ $sourceProfile
-if ($profiles.commit -cne $source -or @($expected).Count -ne 1) { throw 'Pinned source or scope mismatch.' }
-if ($standalone -and ($expected.catalog.Count -ne 1 -or $expected.catalog[0] -cne $Scope)) {
-    throw 'An isolated content candidate must have exactly the requested ID.'
+$pair = $Scope -ceq 'pair-turn'
+if ($pair) {
+    $source = 'be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b'
+    $practiceDigest = '0ed2d1ae4bb94f9a8f2371b26e25d2b70ccaee77368d768a55efaa1673453d5d'
+    $route = '/candidate/research/pair-turn/'
+} else {
+    $expected = $profiles.profiles | Where-Object name -CEQ $sourceProfile
+    if ($profiles.commit -cne $source -or @($expected).Count -ne 1) { throw 'Pinned source or scope mismatch.' }
+    if ($standalone -and ($expected.catalog.Count -ne 1 -or $expected.catalog[0] -cne $Scope)) {
+        throw 'An isolated content candidate must have exactly the requested ID.'
+    }
 }
 
 function Assert-Refused([hashtable]$Options, [string]$Pattern) {
@@ -101,8 +108,13 @@ try {
     } elseif ($zipRows.Count) {
         throw 'An editor or isolated D candidate must not produce a ZIP.'
     }
-    if ($log[0] -notlike "*/ $Scope / $source" -or
-        $log -cnotcontains "Manifest SHA-256: $($expected.manifest_sha256)" -or
+    if ($log[0] -notlike "*/ $Scope / $source") { throw 'Wrong source.' }
+    if ($pair) {
+        if ($log -cnotcontains "Practice SHA-256: $practiceDigest" -or
+            $log -cnotcontains 'Verified 5 first questions and 15 local resources') {
+            throw 'Unexpected pair practice resource inventory.'
+        }
+    } elseif ($log -cnotcontains "Manifest SHA-256: $($expected.manifest_sha256)" -or
         -not ($log -clike "Verified $($expected.catalog.Count) tests and $($expected.file_count) files in *")) {
         throw 'Scope, source or digest mismatch.'
     }
@@ -126,7 +138,21 @@ try {
     }
 
     $contentId = $null
-    if ($editing) {
+    if ($pair) {
+        $blocked += @('', 'index.html', 'js/main.js', 'js/productContent.js', 'js/productStorage.js',
+            'candidate/research/study-recall-practice/', 'candidate/research/daily-reset-reflection/')
+        $null = Read-LocalFile "$origin/js/productPairTurn.js" 'text/javascript'
+        $null = Read-LocalFile "$origin/css/product-pair-turn.css" 'text/css'
+        $prompts = Read-LocalFile "$origin/js/pairPrompts.js" 'text/javascript'
+        $cards = ($prompts.Content -creplace '^export default ', '' -creplace ';$', '') | ConvertFrom-Json
+        if ($cards.Count -ne 5 -or ($cards.id -join ',') -cne ($profiles.profiles[0].catalog -join ',')) {
+            throw 'Wrong first prompts.'
+        }
+        foreach ($card in $cards) {
+            if (($card.PSObject.Properties.Name -join ',') -cne 'id,cover,question,options') { throw 'Unexpected prompt data.' }
+            $null = Read-LocalFile ($origin + $card.cover) 'image/webp'
+        }
+    } elseif ($editing) {
         $blocked += @('', 'index.html')
         if ($catalog.Content -cnotmatch 'id="open-workbench" href="/content-workbench/"') {
             throw 'Inspector has no editor link.'
@@ -157,6 +183,9 @@ try {
     } else {
         $null = Read-LocalFile "$origin/js/candidate-boot.js" 'text/javascript'
     }
+    if (-not $pair) {
+        $blocked += @('candidate/research/pair-turn/', 'js/productPairTurn.js', 'js/pairPrompts.js', 'css/product-pair-turn.css')
+    }
     foreach ($file in $blocked) {
         $denied = Invoke-WebRequest -Uri "$origin/$file" -NoProxy -SkipHttpErrorCheck -TimeoutSec 8 -MaximumRedirection 0
         if ($denied.StatusCode -ne 404) { throw "Private file exposed: $file" }
@@ -164,7 +193,9 @@ try {
     [ordered]@{
         check = 'owner foreground rebuild'; os = [Environment]::OSVersion.VersionString
         pwsh = $PSVersionTable.PSVersion.ToString(); source = $source; scope = $Scope
-        manifestSha256 = $expected.manifest_sha256; files = $expected.file_count
+        manifestSha256 = if ($pair) { $null } else { $expected.manifest_sha256 }
+        practiceSha256 = if ($pair) { $practiceDigest } else { $null }
+        files = if ($pair) { 15 } else { $expected.file_count }
         zipSha256 = $zipDigest; route = $route; editor = $editing; contentId = $contentId; isolatedPaths = $blocked.Count
         rejected = @('unreviewed', 'GIT_WORK_TREE', 'production', 'missing Git')
         oldNodeChecked = [bool]$OldNodeDirectory

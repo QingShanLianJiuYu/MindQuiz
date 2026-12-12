@@ -61,6 +61,6 @@ jobs:
       - name: Verify pinned owner rebuilds and isolated catalog, story and authoring previews
         shell: pwsh
         run: |
-          foreach ($scope in 'five', 'six', 'v32', 'night-shop', 'resume-task', 'workbench') {
+          foreach ($scope in 'five', 'six', 'v32', 'night-shop', 'resume-task', 'workbench', 'pair-turn') {
             tests/ci/rebuild-candidate.ps1 -Scope $scope -OldNodeDirectory $env:MQ_WINDOWS_OLD_NODE_DIR
           }

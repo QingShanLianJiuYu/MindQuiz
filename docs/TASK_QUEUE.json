@@ -5010,6 +5010,32 @@
       "blocker": null,
       "unblock_when": null,
       "next": "从只留在本页内存的一题开始，双人现场轮流选择。"
+    },
+    {
+      "id": "MQD-159",
+      "stage": "V3.4",
+      "track": "C",
+      "title": "让负责人通过现有复建脚本单独打开双人同屏",
+      "user_value": "保留已验证六个入口，免去为独立练习另学 Git 命令和查找依赖的步骤",
+      "priority": "P2",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b",
+      "acceptance": [
+        "明确选择 pair-turn 才启动，检出固定源码与内容，核验实际响应字节，不为练习安装额外依赖",
+        "验证本机监听、停止、失败拒绝、Windows 实际复建和其余六个入口不变，不生成对外制品"
+      ],
+      "files": [
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "用纯 Node 校验实际练习的资源并在固定版本运行。"
     }
   ]
 }

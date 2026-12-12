@@ -7,13 +7,15 @@
 .EXAMPLE
     ./Rebuild-MindQuiz.ps1 -Scope night-shop
 .EXAMPLE
+    ./Rebuild-MindQuiz.ps1 -Scope pair-turn
+.EXAMPLE
     ./Rebuild-MindQuiz.ps1 -Scope workbench
 .EXAMPLE
     ./Rebuild-MindQuiz.ps1 -Scope v32 -CheckOnly
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('five', 'six', 'v32', 'night-shop', 'resume-task', 'workbench', IgnoreCase = $false)]
+    [ValidateSet('five', 'six', 'v32', 'night-shop', 'resume-task', 'workbench', 'pair-turn', IgnoreCase = $false)]
     [string]$Scope = 'five',
     [switch]$CheckOnly
 )
@@ -23,6 +25,8 @@ $ErrorActionPreference = 'Stop'
 
 # Pin both the source and the static bytes. Never follow a moving branch.
 $commit = '2d19c625dc8b3ceffcdc3f3860656efd613da653'
+$pair = $Scope -ceq 'pair-turn'
+if ($pair) { $commit = 'be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b' }
 $repository = 'https://github.com/QingShanLianJiuYu/MindQuiz.git'
 $lock = '90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258'
 $expected = @{
@@ -50,13 +54,15 @@ foreach ($variable in 'GIT_DIR', 'GIT_COMMON_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_F
 }
 $git = Resolve-MindQuizTool git
 $node = Resolve-MindQuizTool node
-$null = Resolve-MindQuizTool tar
-if ($IsWindows) {
-    $npm = Join-Path (Split-Path $node -Parent) 'node_modules/npm/bin/npm-cli.js'
-    if (-not (Test-Path -LiteralPath $npm -PathType Leaf)) { throw 'Node.js with bundled npm is required.' }
-} else {
-    $null = Resolve-MindQuizTool zip
-    $npm = Resolve-MindQuizTool npm
+if (-not $pair) {
+    $null = Resolve-MindQuizTool tar
+    if ($IsWindows) {
+        $npm = Join-Path (Split-Path $node -Parent) 'node_modules/npm/bin/npm-cli.js'
+        if (-not (Test-Path -LiteralPath $npm -PathType Leaf)) { throw 'Node.js with bundled npm is required.' }
+    } else {
+        $null = Resolve-MindQuizTool zip
+        $npm = Resolve-MindQuizTool npm
+    }
 }
 $gitVersion = Invoke-MindQuizTool $git @('--version')
 $nodeVersion = Invoke-MindQuizTool $node @('--version')
@@ -90,6 +96,47 @@ try {
     if ((Invoke-MindQuizTool $git ($options + @('rev-parse', '--verify', 'HEAD^{commit}'))) -cne $commit -or
         (Get-FileHash -LiteralPath 'scripts/candidate-build/package-lock.json' -Algorithm SHA256).Hash -ine $lock) {
         throw 'Unexpected source or build lock.'
+    }
+    # The standalone exercise uses only Node built-ins. Verify its rendered routes
+    # in a temporary loopback session without installing or packaging anything.
+    if ($pair) {
+        $digest = Invoke-MindQuizTool $node @('--input-type=module', '-e', @'
+import { createHash } from 'node:crypto';
+import { startContentPractice } from './scripts/serve-content-practice.mjs';
+const site = await startContentPractice({ profile: 'pair-turn' });
+try {
+  const inventory = [];
+  async function inspect(path) {
+    const reply = await fetch(site.origin + path, { redirect: 'error' });
+    if (reply.status !== 200) throw Error('Missing practice resource');
+    const bytes = Buffer.from(await reply.arrayBuffer());
+    inventory.push([path, bytes.length, createHash('sha256').update(bytes).digest('hex')]);
+    return bytes;
+  }
+  const prompts = await inspect('/js/pairPrompts.js');
+  const cards = JSON.parse(prompts.toString().slice('export default '.length, -1));
+  const paths = [new URL(site.url).pathname, '/assets/p02-r03/brand-favicon.svg',
+    '/js/content-practice-entry.js', '/js/productPairTurn.js', '/js/productBrand.js',
+    '/css/style.css', '/css/product-candidate.css', '/css/product-brand.css', '/css/product-pair-turn.css',
+    ...cards.map(card => card.cover)];
+  if (cards.length !== 5 || new Set(paths).size !== 14) throw Error('Unexpected practice scope');
+  for (const path of paths) await inspect(path);
+  console.log(createHash('sha256').update(JSON.stringify(inventory)).digest('hex'));
+} finally {
+  await site.close();
+}
+'@)
+        if ($digest -cne '0ed2d1ae4bb94f9a8f2371b26e25d2b70ccaee77368d768a55efaa1673453d5d') {
+            throw 'Unexpected pair-turn resources.'
+        }
+        Write-Host "Practice SHA-256: $digest"
+        Write-Host 'Verified 5 first questions and 15 local resources'
+        if ($CheckOnly) {
+            return [pscustomobject]@{ scope = $Scope; source = $commit; practiceSha256 = $digest }
+        }
+        Write-Host 'Open the local address below. Press Ctrl+C to stop.'
+        Invoke-MindQuizTool $node @('scripts/serve-content-practice.mjs', 'pair-turn')
+        return
     }
     $install = @('ci', '--prefix', 'scripts/candidate-build', '--include=dev', '--ignore-scripts',
         '--no-audit', '--no-fund', '--no-update-notifier', '--cache', (Join-Path $root 'npm-cache'))
