@@ -5147,6 +5147,37 @@
       "blocker": null,
       "unblock_when": null,
       "next": "先在已核验的实际 ZIP 复现两个下载建议名相同，再对照生效版本。"
+    },
+    {
+      "id": "MQD-162",
+      "stage": "V3.4",
+      "track": "A",
+      "title": "让用户知道退出丢掉什么、继续哪一题、摘要保存了什么",
+      "user_value": "从一个标签页跳回另一个时先复核最新进度。区分续答选择与本机摘要，标清摘要时间。",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-155"
+      ],
+      "status": "RUNNING",
+      "started_from": "b47a1f4747e612d392ef7d6dde5d2ca0e1559c81",
+      "acceptance": [
+        "点击旧续答先展示新进度，明确确认后再进入实际题号，不改写另一页记录",
+        "保存冲突后退出不错误承诺必须重来；说明摘要与主动续答分开，摘要时间与实际保存一致",
+        "实测两引擎五项、十二项，回归七个独立入口，保留历史数据格式"
+      ],
+      "files": [
+        "js/main.js",
+        "js/productView.js",
+        "scripts/internal-candidate/relationship-extension.mjs",
+        "tests/ci/product-draft-conflicts-browser.mjs",
+        "tests/ci/product-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "用旧 A 首先复现旧续答显示与实际进入位置不一致和冲突退出。"
     }
   ]
 }

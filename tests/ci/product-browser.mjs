@@ -722,7 +722,7 @@ async function verifyHistory(page, site, filename, id, expected) {
   assert.equal(await entries.count(), 0, 'report and PNG download did not silently save history');
   assert.ok(!(await stored()) || JSON.parse(await stored()).length === 0, 'no implicit record in storage');
   assert.match(await modal(page).locator('.mq-report-tools .mq-save-hint').innerText(),
-    /测试和最高分结果的名称与标识、完成时间，以及题目、计分和解释版本/);
+    /测试和最高分结果的名称与标识、保存时间，以及题目、计分和解释版本/);
   const testName = await page.locator(`.mq-test[data-test-id="${id}"] strong`).textContent();
   await action(page, 'candidate-save').click();
   const status = modal(page).locator('.mq-report-tools [role="status"]');
@@ -758,7 +758,7 @@ async function verifyHistory(page, site, filename, id, expected) {
   await entries.first().click();
   const history = modal(page).locator('.mq-history-reader');
   await history.waitFor();
-  assert.match(await history.innerText(), /测试名称、最高分结果、完成时间和版本/);
+  assert.match(await history.innerText(), /测试名称、最高分结果、保存时间和版本/);
   assert.equal(await history.locator('[data-action="candidate-share"]').count(), 0);
   await modal(page).getByRole('button', { name: '返回本机历史', exact: true }).click();
   await history.waitFor({ state: 'hidden' });

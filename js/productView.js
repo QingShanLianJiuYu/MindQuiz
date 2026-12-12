@@ -114,6 +114,7 @@ export function renderCandidateIntro(test, container, { progress = null, notice:
     <div class="mq-intro-main">
       <p class="mq-category">${text(test.claimStatus)}</p>
       <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${text(test.name)}</h2>
+      ${notice(message)}
       <p class="mq-lead">${text(test.summary)}</p>
       <dl class="mq-facts"><div><dt>题目</dt><dd>${test.questions.length} 题</dd></div><div><dt>时间</dt><dd>约 ${text(test.duration)} 分钟</dd></div><div><dt>报告</dt><dd>免登录 · 免费完整报告</dd></div></dl>
       <div class="mq-intro-copy"><h3>适合谁</h3><p>${text(test.audience)}</p><h3>做完会看到什么</h3><p>${text(test.purpose)}</p></div>
@@ -123,7 +124,6 @@ export function renderCandidateIntro(test, container, { progress = null, notice:
           <button type="button" class="mq-button" data-action="restart-test">清除进度并重答</button>` : '<button type="button" class="mq-button mq-primary" data-action="start-test">开始答题</button>'}
       </div>
       <p class="mq-save-hint">续答草稿和结果摘要都需你主动保存，留在此浏览器。</p>
-      ${notice(message)}
     </div>
     <aside class="mq-aside"><h3>方法与使用范围</h3><p>${text(test.method)}</p><p>${text(test.limitations)}</p>
       ${topic ? `<div class="mq-intro-art" aria-hidden="true">${cover(topic.cover, 'mq-cover')}</div>` : ''}
@@ -131,7 +131,8 @@ export function renderCandidateIntro(test, container, { progress = null, notice:
   </div>`;
   if (progress) {
     const actions = container.querySelector('.mq-intro-main > .mq-actions');
-    container.querySelector('.mq-intro-main > h2').after(actions);
+    const anchor = container.querySelector('.mq-intro-main > .mq-notice') || container.querySelector('.mq-intro-main > h2');
+    anchor.after(actions);
   }
   artworkFallback(container);
 }
@@ -329,7 +330,7 @@ export function renderCandidateResult(test, report, container, { saved = false, 
         ${reportNear(test, near)}
         <div class="mq-report-tools">
           <div class="mq-actions">${roleCard ? '' : '<button type="button" class="mq-button" data-action="candidate-share">预览分享</button>'}<button type="button" class="mq-button" data-action="candidate-save"${saved ? ' disabled' : ''}>${saved ? '已保存摘要' : '保存结果摘要'}</button></div>
-          <p class="mq-save-hint">本机只保存测试和最高分结果的名称与标识、完成时间，以及题目、计分和解释版本。</p>
+          <p class="mq-save-hint">结果摘要只包含测试和最高分结果的名称与标识、保存时间，以及题目、计分和解释版本。续答进度单独保存。</p>
           ${notice(message)}
         </div>
       </div>
@@ -368,7 +369,7 @@ export function renderCandidateHistoryRecord(record, container) {
     <article class="mq-aside mq-history-reader"><p class="mq-category">本机结果摘要</p>
       <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${text(historyResultName(record))}</h2>
       <p>${text(record.testName)} · ${text(completedDate(record))}</p>
-      <p>这条摘要显示测试名称、最高分结果、完成时间和版本。你可以查看测试介绍并重新开始。</p>
+      <p>这条摘要显示测试名称、最高分结果、保存时间和版本。你可以查看测试介绍并重新开始。</p>
       <details class="mq-versions"><summary>记录版本</summary><p>题目 ${text(record.version?.content || '未知')}<br>计分 ${text(record.version?.scoring || '未知')}<br>解释 ${text(record.version?.report || '未知')}</p></details>
       <div class="mq-actions"><button type="button" class="mq-button mq-primary" data-action="open-recommend" data-test-id="${text(record.testId)}">查看测试介绍</button></div>
     </article>

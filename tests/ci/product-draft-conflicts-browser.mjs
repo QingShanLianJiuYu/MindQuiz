@@ -100,6 +100,8 @@ async function staleAnswer(first, writer, action) {
   if (finish) {
     await press(first, 'next-question');
     await first.locator('[data-result-key="fox"]').waitFor();
+    assert.match(await first.locator('.mq-report-tools .mq-save-hint').innerText(),
+      /结果摘要只包含.*保存时间.*续答进度单独保存/);
   } else if (action === 'edit') await select(first, 'A');
   else if (action === 'disable') await draft(first).uncheck();
   else await press(first, action);
@@ -112,8 +114,43 @@ async function staleAnswer(first, writer, action) {
     assert.equal(await draft(first).isChecked(), false);
     const status = first.locator('#modal-content [role="status"]');
     await status.filter({ hasText: /进度/ }).first().waitFor();
+    await first.keyboard.press('Escape');
+    const exit = await first.locator('.confirm-dialog p').innerText();
+    assert.doesNotMatch(exit, /需要重新开始/);
+    assert.match(exit, /未保存的选择.*丢失/);
+    assert.ok(await read(first) === latest, 'Stored draft must not change');
     assert.doesNotMatch((await status.allInnerTexts()).join(' '), /本机已保存进度|已清除本机草稿/);
   }
+}
+
+async function revisedResume(first, writer, remove) {
+  await prepare(writer, 2);
+  await intro(first);
+  await control(first, 'resume-test').waitFor();
+  const progress = first.locator('.mq-resume-count');
+  assert.match(await progress.innerText(), /第 2 题/);
+  if (remove) {
+    await draft(writer).uncheck();
+    await writer.locator('[data-candidate-draft-status]').filter({ hasText: '已清除本机草稿' }).waitFor();
+  } else {
+    await press(writer, 'next-question');
+    await writer.locator('.mq-draft:not([aria-busy="true"])').waitFor();
+  }
+  const latest = await read(writer);
+  assert.equal(Boolean(latest), !remove);
+  await press(first, 'resume-test');
+  assert.equal(await first.locator('[data-quiz-current]').count(), 0, 'Do not jump to an unseen draft');
+  assert.match(await first.locator('#modal-content').innerText(), /本机进度已改变/);
+  assert.ok(await read(first) === latest, 'Stored draft must not change');
+  if (remove) {
+    await control(first, 'start-test').waitFor();
+    assert.equal(await control(first, 'resume-test').count(), 0);
+    return;
+  }
+  assert.match(await progress.innerText(), /第 3 题/);
+  await press(first, 'resume-test');
+  await checkProgress(first, 3, 2);
+  assert.ok(await read(first) === latest, 'Stored draft must not change');
 }
 
 async function revisedRestart(first, writer) {
@@ -148,7 +185,7 @@ async function restart(first, writer) {
 console.log(JSON.stringify({ engine: engine.name(), version: browser.version(),
   digest: createHash('sha256').update(manifest).digest('hex') }));
 try {
-  for (const scenario of ['intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'revised-restart']) {
+  for (const scenario of ['intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'revised-restart', 'revised-resume', 'cleared-resume']) {
     const context = await browser.newContext({ viewport: { width: 375, height: 812 } });
     context.setDefaultTimeout(4000);
     try {
@@ -157,6 +194,7 @@ try {
       if (scenario === 'intro') await staleIntro(first, writer);
       else if (scenario === 'restart') await restart(first, writer);
       else if (scenario === 'revised-restart') await revisedRestart(first, writer);
+      else if (scenario.endsWith('-resume')) await revisedResume(first, writer, scenario === 'cleared-resume');
       else await staleAnswer(first, writer, scenario);
       console.log(JSON.stringify({ scenario, passed: true }));
     } catch (error) {

@@ -49,8 +49,8 @@ function adaptFiles(files) {
   replace(files, view,
     '<button type="button" class="mq-button" data-action="candidate-save"${saved ? \' disabled\' : \'\'}>${saved ? \'已保存摘要\' : \'保存结果摘要\'}</button>',
     `\${test.id === '${id}' ? '' : \`<button type="button" class="mq-button" data-action="candidate-save"\${saved ? ' disabled' : ''}>\${saved ? '已保存摘要' : '保存结果摘要'}</button>\`}`);
-  replace(files, view, '          <p class="mq-save-hint">本机只保存测试和最高分结果的名称与标识、完成时间，以及题目、计分和解释版本。</p>',
-    `          <p class="mq-save-hint">\${test.id === '${id}' ? '分享只包含测试介绍。本次作答和结果不写入历史。' : '本机只保存测试和最高分结果的名称与标识、完成时间，以及题目、计分和解释版本。'}</p>`);
+  replace(files, view, '          <p class="mq-save-hint">结果摘要只包含测试和最高分结果的名称与标识、保存时间，以及题目、计分和解释版本。续答进度单独保存。</p>',
+    `          <p class="mq-save-hint">\${test.id === '${id}' ? '分享只包含测试介绍。本次作答和结果不写入历史。' : '结果摘要只包含测试和最高分结果的名称与标识、保存时间，以及题目、计分和解释版本。续答进度单独保存。'}</p>`);
   replace(files, view, '      <aside class="mq-aside"><h3>结果如何计算</h3><p>${text(test.method)}</p><h3>使用范围</h3>',
     `      <aside class="mq-aside"><h3>结果如何计算</h3><p>\${text(test.method)}</p>
         \${report.counts ? \`<dl class="mq-relationship-counts" aria-label="这次选择次数">\${Object.entries(test.results).map(([key, item]) =>

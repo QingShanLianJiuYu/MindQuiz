@@ -274,7 +274,7 @@ function forceCloseModal() {
 }
 
 function draftExitNotice(attempt) {
-  if (!attempt?.draftEnabled) return '本次答题未保存，下次打开时需要重新开始。';
+  if (!attempt?.draftEnabled) return '本次答题未保存的选择会在退出后丢失。已有进度可在测试介绍页查看。';
   if (attempt.draftWrite) return '正在保存本机进度。请稍后再退出。';
   const { draft } = product.storage.readCandidateDraft(attempt.test);
   return draft && draft.raw === attempt.draftCursor.raw
@@ -355,7 +355,11 @@ function openTestIntro(testId, updateRoute = true, message = '') {
       const { draft, notice } = product.storage.readCandidateDraft(test);
       const progress = draft ? { count: draft.answers.length, question: draft.index + 1 } : null;
       product.view.renderCandidateIntro(test, modalContent, { progress, notice: message || notice });
-      if (draft) reviewedDrafts.set(modalContent.querySelector('[data-action="restart-test"]'), draft.raw);
+      if (draft) {
+        for (const button of modalContent.querySelectorAll('[data-action="resume-test"], [data-action="restart-test"]')) {
+          reviewedDrafts.set(button, draft.raw);
+        }
+      }
       if (updateRoute) product.routes.pushIntro(testId);
     }
   } else {
@@ -975,9 +979,9 @@ if (modalContent) {
 
       case 'resume-test': {
         if (!product || !currentTestData || isResearchTest(currentTestData)) break;
-        const { draft } = product.storage.readCandidateDraft(currentTestData);
-        if (draft) startAnswering(draft);
-        else openTestIntro(currentTestData.id, false);
+        const { draft, notice } = product.storage.readCandidateDraft(currentTestData);
+        if (draft && draft.raw === reviewedDrafts.get(target)) startAnswering(draft);
+        else openTestIntro(currentTestData.id, false, notice || '本机进度已改变，请核对后再继续。');
         break;
       }
 
