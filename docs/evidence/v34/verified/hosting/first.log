@@ -1,0 +1,25 @@
+2026-12-12T17:17:54.6512498Z {"engine":"chromium","shop":true,"rootFontPx":[24,32],"keyboard":true}
+2026-12-12T17:17:57.5492854Z {"engine":"chromium","width":320,"height":568,"answers":"DDDDDDD","drags":5,"scrolls":4,"results":["r1","r2","r3"]}
+2026-12-12T17:17:58.2244017Z {"engine":"chromium","width":375,"height":667,"answers":"ACBDADC","drags":0,"scrolls":0,"results":["r1"]}
+2026-12-12T17:17:58.8207558Z {"engine":"chromium","width":360,"height":740,"answers":"ACBDADC","drags":0,"scrolls":0,"results":["r1"]}
+2026-12-12T17:17:59.4024796Z {"engine":"chromium","width":390,"height":844,"answers":"ACBDADC","drags":0,"scrolls":0,"results":["r1"]}
+2026-12-12T17:18:00.6866146Z node:internal/modules/run_main:123
+2026-12-12T17:18:00.6866626Z     triggerUncaughtException(
+2026-12-12T17:18:00.6867045Z     ^
+2026-12-12T17:18:00.6867205Z
+2026-12-12T17:18:00.6867694Z AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+2026-12-12T17:18:00.6868000Z
+2026-12-12T17:18:00.6868178Z   assert.ok(box.visible)
+2026-12-12T17:18:00.6869986Z
+2026-12-12T17:18:00.6870645Z     at reviewAnswers (file:///home/runner/work/MindQuiz/MindQuiz/tests/ci/product-short-screen-browser.mjs:129:14)
+2026-12-12T17:18:00.6871798Z     at async file:///home/runner/work/MindQuiz/MindQuiz/tests/ci/product-short-screen-browser.mjs:180:59 {
+2026-12-12T17:18:00.6872571Z   generatedMessage: true,
+2026-12-12T17:18:00.6872939Z   code: 'ERR_ASSERTION',
+2026-12-12T17:18:00.6873386Z   actual: false,
+2026-12-12T17:18:00.6873832Z   expected: true,
+2026-12-12T17:18:00.6874172Z   operator: '==',
+2026-12-12T17:18:00.6874549Z   diff: 'simple'
+2026-12-12T17:18:00.6874815Z }
+2026-12-12T17:18:00.6874971Z
+2026-12-12T17:18:00.6875112Z Node.js v22.23.5
+2026-12-12T17:18:00.6966575Z ##[error]Process completed with exit code 1.

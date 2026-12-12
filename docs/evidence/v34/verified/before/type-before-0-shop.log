@@ -1,0 +1,20 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Answer text should respect the reader’s font size
+
+'16px' !== '24px'
+
+    at largeType (file:///workspace/work/v34/mobile/type-before/tests/ci/product-short-screen-browser.mjs:161:14)
+    at async file:///workspace/work/v34/mobile/type-before/tests/ci/product-short-screen-browser.mjs:178:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '16px',
+  expected: '24px',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

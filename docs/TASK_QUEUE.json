@@ -4749,11 +4749,40 @@
         "scripts/content-workbench/project-view.mjs"
       ],
       "tested_code": null,
-      "evidence": [],
+      "evidence": [
+        "docs/evidence/v34/verified/long-report/README.md"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
       "next": "量化三个结局下的跳转路径，优先确认可读性和焦点。"
+    },
+    {
+      "id": "MQD-151",
+      "stage": "V3.4",
+      "track": "A",
+      "title": "转屏后让已聚焦的选项保持可见",
+      "user_value": "防止使用键盘时选中屏外的选项",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "8d661560c4def4a1abe382b930c2f1969f637a13",
+      "acceptance": [
+        "大字号竖转横及横转竖时保持题号、答案与键盘焦点，越界时可看清选项",
+        "核对触摸与正常 Tab 不会抢焦点或强制滚动，复查工作台与 A、D"
+      ],
+      "files": [
+        "js/quizModal.js",
+        "css/product-candidate.css"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/evidence/v34/verified/rotation/summary.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "在独立检出核对方向变化、焦点范围和退出后的事件清理。"
     }
   ]
 }

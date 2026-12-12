@@ -1,0 +1,419 @@
+{
+  "initial": [
+    {
+      "variant": "../../805130e3e",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "a": "fa509171c5f44de8d2524bfc363fdf6476e90ef9a94a9aeeb91b022146858044",
+      "shop": "a9f53be4c42c89d01a3f814f1ea9f211dc542a5a2d82e72ffcc8d52b5a60d409",
+      "file": "first-0.jsonl",
+      "exit": 1,
+      "pairs": 9,
+      "wrong_first": 0,
+      "skips": 0,
+      "overwrites": 0,
+      "toggles": 0,
+      "clicked": {
+        "go-back": 8,
+        "select-option": 1
+      },
+      "completed_readbacks": 0,
+      "changed_readbacks": 0,
+      "max_ms": 71.5
+    },
+    {
+      "variant": "../../805130e3e",
+      "engine": "webkit",
+      "version": "26.0",
+      "a": "fa509171c5f44de8d2524bfc363fdf6476e90ef9a94a9aeeb91b022146858044",
+      "shop": "a9f53be4c42c89d01a3f814f1ea9f211dc542a5a2d82e72ffcc8d52b5a60d409",
+      "file": "first-1.jsonl",
+      "exit": 0,
+      "pairs": 45,
+      "wrong_first": 0,
+      "skips": 23,
+      "overwrites": 3,
+      "toggles": 0,
+      "clicked": {
+        "go-back": 27,
+        "none": 14,
+        "select-option": 4
+      },
+      "completed_readbacks": 6,
+      "changed_readbacks": 3,
+      "max_ms": 72
+    }
+  ],
+  "original": {
+    "journeys": [
+      {
+        "variant": "../../805130e3e",
+        "engine": "chromium",
+        "version": "141.0.7390.37",
+        "a": "fa509171c5f44de8d2524bfc363fdf6476e90ef9a94a9aeeb91b022146858044",
+        "shop": "a9f53be4c42c89d01a3f814f1ea9f211dc542a5a2d82e72ffcc8d52b5a60d409",
+        "file": "measured-0.jsonl",
+        "exit": 0,
+        "pairs": 45,
+        "wrong_first": 0,
+        "skips": 0,
+        "overwrites": 3,
+        "toggles": 1,
+        "clicked": {
+          "go-back": 33,
+          "select-option": 7,
+          "none": 4,
+          "candidate-draft": 1
+        },
+        "completed_readbacks": 6,
+        "changed_readbacks": 3,
+        "max_ms": 53.3
+      },
+      {
+        "variant": "../../805130e3e",
+        "engine": "webkit",
+        "version": "26.0",
+        "a": "fa509171c5f44de8d2524bfc363fdf6476e90ef9a94a9aeeb91b022146858044",
+        "shop": "a9f53be4c42c89d01a3f814f1ea9f211dc542a5a2d82e72ffcc8d52b5a60d409",
+        "file": "measured-1.jsonl",
+        "exit": 0,
+        "pairs": 45,
+        "wrong_first": 0,
+        "skips": 23,
+        "overwrites": 3,
+        "toggles": 0,
+        "clicked": {
+          "go-back": 27,
+          "none": 14,
+          "select-option": 4
+        },
+        "completed_readbacks": 6,
+        "changed_readbacks": 3,
+        "max_ms": 48
+      },
+      {
+        "variant": "../../805130e3e",
+        "engine": "chromium",
+        "version": "141.0.7390.37",
+        "a": "fa509171c5f44de8d2524bfc363fdf6476e90ef9a94a9aeeb91b022146858044",
+        "shop": "a9f53be4c42c89d01a3f814f1ea9f211dc542a5a2d82e72ffcc8d52b5a60d409",
+        "file": "all-a-0.jsonl",
+        "exit": 0,
+        "pairs": 45,
+        "wrong_first": 0,
+        "skips": 0,
+        "overwrites": 7,
+        "toggles": 1,
+        "clicked": {
+          "go-back": 33,
+          "select-option": 7,
+          "none": 4,
+          "candidate-draft": 1
+        },
+        "completed_readbacks": 6,
+        "changed_readbacks": 7,
+        "max_ms": 61.5
+      },
+      {
+        "variant": "../../805130e3e",
+        "engine": "webkit",
+        "version": "26.0",
+        "a": "fa509171c5f44de8d2524bfc363fdf6476e90ef9a94a9aeeb91b022146858044",
+        "shop": "a9f53be4c42c89d01a3f814f1ea9f211dc542a5a2d82e72ffcc8d52b5a60d409",
+        "file": "all-a-1.jsonl",
+        "exit": 0,
+        "pairs": 45,
+        "wrong_first": 0,
+        "skips": 23,
+        "overwrites": 4,
+        "toggles": 0,
+        "clicked": {
+          "go-back": 27,
+          "none": 14,
+          "select-option": 4
+        },
+        "completed_readbacks": 6,
+        "changed_readbacks": 4,
+        "max_ms": 50
+      }
+    ],
+    "draft": [
+      {
+        "file": "verified/0.jsonl",
+        "exit": 0,
+        "runs": [
+          {
+            "engine": "chromium",
+            "save": false,
+            "before": 0,
+            "second": 10,
+            "resume": true,
+            "readback": {
+              "q": 9,
+              "selected": "A-09-A",
+              "draft": true,
+              "keys": [
+                "mindquiz.p02-r01.draft.spirit-animal"
+              ],
+              "stored": 10
+            }
+          },
+          {
+            "engine": "chromium",
+            "save": true,
+            "before": 10,
+            "second": 0,
+            "resume": false,
+            "readback": null
+          }
+        ]
+      },
+      {
+        "file": "verified/1.jsonl",
+        "exit": 0,
+        "runs": [
+          {
+            "engine": "webkit",
+            "save": false,
+            "before": 0,
+            "second": 0,
+            "resume": false,
+            "readback": null
+          },
+          {
+            "engine": "webkit",
+            "save": true,
+            "before": 10,
+            "second": 10,
+            "resume": true,
+            "readback": {
+              "q": 9,
+              "selected": "A-09-A",
+              "draft": true,
+              "keys": [
+                "mindquiz.p02-r01.draft.spirit-animal"
+              ],
+              "stored": 10
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "fix": {
+    "journeys": [
+      {
+        "variant": "fixed",
+        "engine": "chromium",
+        "version": "141.0.7390.37",
+        "a": "9637cb31f89439402f3082066947b55e350aa53b1738a302d89c82d99c8fd1e4",
+        "shop": "d572841a67fe121aaffcc15ad409d29f21b3f9584b6c9e0f9acabffdd9b2cb10",
+        "file": "fixed-0.jsonl",
+        "exit": 0,
+        "pairs": 45,
+        "wrong_first": 0,
+        "skips": 0,
+        "overwrites": 0,
+        "toggles": 0,
+        "clicked": {
+          "go-back": 33,
+          "select-option": 7,
+          "none": 4,
+          "LABEL": 1
+        },
+        "completed_readbacks": 6,
+        "changed_readbacks": 0,
+        "max_ms": 46.0
+      },
+      {
+        "variant": "fixed",
+        "engine": "webkit",
+        "version": "26.0",
+        "a": "9637cb31f89439402f3082066947b55e350aa53b1738a302d89c82d99c8fd1e4",
+        "shop": "d572841a67fe121aaffcc15ad409d29f21b3f9584b6c9e0f9acabffdd9b2cb10",
+        "file": "fixed-1.jsonl",
+        "exit": 0,
+        "pairs": 45,
+        "wrong_first": 0,
+        "skips": 0,
+        "overwrites": 0,
+        "toggles": 0,
+        "clicked": {
+          "go-back": 27,
+          "none": 14,
+          "select-option": 4
+        },
+        "completed_readbacks": 6,
+        "changed_readbacks": 0,
+        "max_ms": 61.0
+      },
+      {
+        "variant": "fixed",
+        "engine": "chromium",
+        "version": "141.0.7390.37",
+        "a": "9637cb31f89439402f3082066947b55e350aa53b1738a302d89c82d99c8fd1e4",
+        "shop": "d572841a67fe121aaffcc15ad409d29f21b3f9584b6c9e0f9acabffdd9b2cb10",
+        "file": "fixed-a-0.jsonl",
+        "exit": 0,
+        "pairs": 45,
+        "wrong_first": 0,
+        "skips": 0,
+        "overwrites": 0,
+        "toggles": 0,
+        "clicked": {
+          "go-back": 33,
+          "select-option": 7,
+          "none": 4,
+          "LABEL": 1
+        },
+        "completed_readbacks": 6,
+        "changed_readbacks": 0,
+        "max_ms": 166.0
+      },
+      {
+        "variant": "fixed",
+        "engine": "webkit",
+        "version": "26.0",
+        "a": "9637cb31f89439402f3082066947b55e350aa53b1738a302d89c82d99c8fd1e4",
+        "shop": "d572841a67fe121aaffcc15ad409d29f21b3f9584b6c9e0f9acabffdd9b2cb10",
+        "file": "fixed-a-1.jsonl",
+        "exit": 0,
+        "pairs": 45,
+        "wrong_first": 0,
+        "skips": 0,
+        "overwrites": 0,
+        "toggles": 0,
+        "clicked": {
+          "go-back": 27,
+          "none": 14,
+          "select-option": 4
+        },
+        "completed_readbacks": 6,
+        "changed_readbacks": 0,
+        "max_ms": 70
+      }
+    ],
+    "draft": [
+      {
+        "file": "repaired/0.jsonl",
+        "exit": 0,
+        "runs": [
+          {
+            "engine": "chromium",
+            "save": false,
+            "before": 0,
+            "second": 0,
+            "resume": false,
+            "readback": null
+          },
+          {
+            "engine": "chromium",
+            "save": true,
+            "before": 10,
+            "second": 10,
+            "resume": true,
+            "readback": {
+              "q": 9,
+              "selected": "A-09-A",
+              "draft": true,
+              "keys": [
+                "mindquiz.p02-r01.draft.spirit-animal"
+              ],
+              "stored": 10
+            }
+          }
+        ]
+      },
+      {
+        "file": "repaired/1.jsonl",
+        "exit": 0,
+        "runs": [
+          {
+            "engine": "webkit",
+            "save": false,
+            "before": 0,
+            "second": 0,
+            "resume": false,
+            "readback": null
+          },
+          {
+            "engine": "webkit",
+            "save": true,
+            "before": 10,
+            "second": 10,
+            "resume": true,
+            "readback": {
+              "q": 9,
+              "selected": "A-09-A",
+              "draft": true,
+              "keys": [
+                "mindquiz.p02-r01.draft.spirit-animal"
+              ],
+              "stored": 10
+            }
+          }
+        ]
+      },
+      {
+        "file": "storage/0.jsonl",
+        "exit": 0,
+        "runs": [
+          {
+            "engine": "chromium",
+            "save": false,
+            "before": 0,
+            "second": 0,
+            "resume": false,
+            "readback": null
+          },
+          {
+            "engine": "chromium",
+            "save": true,
+            "before": 10,
+            "second": 10,
+            "resume": true,
+            "readback": {
+              "q": 9,
+              "selected": "A-09-A",
+              "draft": true,
+              "keys": [
+                "mindquiz.p02-r01.draft.spirit-animal"
+              ],
+              "stored": 10
+            }
+          }
+        ]
+      },
+      {
+        "file": "storage/1.jsonl",
+        "exit": 0,
+        "runs": [
+          {
+            "engine": "webkit",
+            "save": false,
+            "before": 0,
+            "second": 0,
+            "resume": false,
+            "readback": null
+          },
+          {
+            "engine": "webkit",
+            "save": true,
+            "before": 10,
+            "second": 10,
+            "resume": true,
+            "readback": {
+              "q": 9,
+              "selected": "A-09-A",
+              "draft": true,
+              "keys": [
+                "mindquiz.p02-r01.draft.spirit-animal"
+              ],
+              "stored": 10
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

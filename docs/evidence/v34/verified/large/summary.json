@@ -1,0 +1,934 @@
+{
+  "originalCommit": "805130e3e2ae0baf2eacf203d2581c5bd60dce89",
+  "viewports": [
+    "320x568",
+    "375x667",
+    "568x320",
+    "667x375"
+  ],
+  "artifacts": {
+    "evidence": {
+      "a": "fa509171c5f44de8d2524bfc363fdf6476e90ef9a94a9aeeb91b022146858044",
+      "shop": "a9f53be4c42c89d01a3f814f1ea9f211dc542a5a2d82e72ffcc8d52b5a60d409"
+    },
+    "recovery": {
+      "a": "9637cb31f89439402f3082066947b55e350aa53b1738a302d89c82d99c8fd1e4",
+      "shop": "d572841a67fe121aaffcc15ad409d29f21b3f9584b6c9e0f9acabffdd9b2cb10"
+    }
+  },
+  "groups": [
+    {
+      "artifact": "evidence",
+      "mode": "body",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "control": "keyboard",
+      "runs": 16,
+      "exits0": 16,
+      "questions": 136,
+      "fonts": {
+        "a": {
+          "150": [
+            "24px"
+          ],
+          "200": [
+            "32px"
+          ]
+        },
+        "shop": {
+          "150": [
+            "16px"
+          ],
+          "200": [
+            "16px"
+          ]
+        }
+      },
+      "errors": [],
+      "checks": 168,
+      "horizontalTextOverflow": 0,
+      "horizontalScroll": 0,
+      "keyChecks": 816,
+      "tapChecks": 0,
+      "clips": 0,
+      "swipes": 0,
+      "swipesFromOptions": 0,
+      "unintended": 0,
+      "files": [
+        "evidence/a-320x568-150-body-keyboard-chromium/results.json",
+        "evidence/a-320x568-200-body-keyboard-chromium/results.json",
+        "evidence/a-375x667-150-body-keyboard-chromium/results.json",
+        "evidence/a-375x667-200-body-keyboard-chromium/results.json",
+        "evidence/a-568x320-150-body-keyboard-chromium/results.json",
+        "evidence/a-568x320-200-body-keyboard-chromium/results.json",
+        "evidence/a-667x375-150-body-keyboard-chromium/results.json",
+        "evidence/a-667x375-200-body-keyboard-chromium/results.json",
+        "evidence/shop-320x568-150-body-keyboard-chromium/results.json",
+        "evidence/shop-320x568-200-body-keyboard-chromium/results.json",
+        "evidence/shop-375x667-150-body-keyboard-chromium/results.json",
+        "evidence/shop-375x667-200-body-keyboard-chromium/results.json",
+        "evidence/shop-568x320-150-body-keyboard-chromium/results.json",
+        "evidence/shop-568x320-200-body-keyboard-chromium/results.json",
+        "evidence/shop-667x375-150-body-keyboard-chromium/results.json",
+        "evidence/shop-667x375-200-body-keyboard-chromium/results.json"
+      ]
+    },
+    {
+      "artifact": "evidence",
+      "mode": "product",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "control": "keyboard",
+      "runs": 8,
+      "exits0": 8,
+      "questions": 56,
+      "fonts": {
+        "shop": {
+          "150": [
+            "24px"
+          ],
+          "200": [
+            "32px"
+          ]
+        }
+      },
+      "errors": [],
+      "checks": 72,
+      "horizontalTextOverflow": 0,
+      "horizontalScroll": 0,
+      "keyChecks": 336,
+      "tapChecks": 0,
+      "clips": 0,
+      "swipes": 0,
+      "swipesFromOptions": 0,
+      "unintended": 0,
+      "files": [
+        "evidence/shop-320x568-150-product-keyboard-chromium/results.json",
+        "evidence/shop-320x568-200-product-keyboard-chromium/results.json",
+        "evidence/shop-375x667-150-product-keyboard-chromium/results.json",
+        "evidence/shop-375x667-200-product-keyboard-chromium/results.json",
+        "evidence/shop-568x320-150-product-keyboard-chromium/results.json",
+        "evidence/shop-568x320-200-product-keyboard-chromium/results.json",
+        "evidence/shop-667x375-150-product-keyboard-chromium/results.json",
+        "evidence/shop-667x375-200-product-keyboard-chromium/results.json"
+      ]
+    },
+    {
+      "artifact": "evidence",
+      "mode": "product",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "control": "touch",
+      "runs": 16,
+      "exits0": 16,
+      "questions": 136,
+      "fonts": {
+        "a": {
+          "150": [
+            "24px"
+          ],
+          "200": [
+            "32px"
+          ]
+        },
+        "shop": {
+          "150": [
+            "24px"
+          ],
+          "200": [
+            "32px"
+          ]
+        }
+      },
+      "errors": [],
+      "checks": 168,
+      "horizontalTextOverflow": 0,
+      "horizontalScroll": 0,
+      "keyChecks": 0,
+      "tapChecks": 0,
+      "clips": 0,
+      "swipes": 788,
+      "swipesFromOptions": 286,
+      "unintended": 0,
+      "files": [
+        "evidence/a-320x568-150-product-touch-chromium/results.json",
+        "evidence/a-320x568-200-product-touch-chromium/results.json",
+        "evidence/a-375x667-150-product-touch-chromium/results.json",
+        "evidence/a-375x667-200-product-touch-chromium/results.json",
+        "evidence/a-568x320-150-product-touch-chromium/results.json",
+        "evidence/a-568x320-200-product-touch-chromium/results.json",
+        "evidence/a-667x375-150-product-touch-chromium/results.json",
+        "evidence/a-667x375-200-product-touch-chromium/results.json",
+        "evidence/shop-320x568-150-product-touch-chromium/results.json",
+        "evidence/shop-320x568-200-product-touch-chromium/results.json",
+        "evidence/shop-375x667-150-product-touch-chromium/results.json",
+        "evidence/shop-375x667-200-product-touch-chromium/results.json",
+        "evidence/shop-568x320-150-product-touch-chromium/results.json",
+        "evidence/shop-568x320-200-product-touch-chromium/results.json",
+        "evidence/shop-667x375-150-product-touch-chromium/results.json",
+        "evidence/shop-667x375-200-product-touch-chromium/results.json"
+      ]
+    },
+    {
+      "artifact": "evidence",
+      "mode": "root",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "control": "keyboard",
+      "runs": 16,
+      "exits0": 16,
+      "questions": 136,
+      "fonts": {
+        "a": {
+          "150": [
+            "16px"
+          ],
+          "200": [
+            "16px"
+          ]
+        },
+        "shop": {
+          "150": [
+            "16px"
+          ],
+          "200": [
+            "16px"
+          ]
+        }
+      },
+      "errors": [],
+      "checks": 168,
+      "horizontalTextOverflow": 0,
+      "horizontalScroll": 0,
+      "keyChecks": 816,
+      "tapChecks": 0,
+      "clips": 0,
+      "swipes": 0,
+      "swipesFromOptions": 0,
+      "unintended": 0,
+      "files": [
+        "evidence/a-320x568-150-root-keyboard-chromium/results.json",
+        "evidence/a-320x568-200-root-keyboard-chromium/results.json",
+        "evidence/a-375x667-150-root-keyboard-chromium/results.json",
+        "evidence/a-375x667-200-root-keyboard-chromium/results.json",
+        "evidence/a-568x320-150-root-keyboard-chromium/results.json",
+        "evidence/a-568x320-200-root-keyboard-chromium/results.json",
+        "evidence/a-667x375-150-root-keyboard-chromium/results.json",
+        "evidence/a-667x375-200-root-keyboard-chromium/results.json",
+        "evidence/shop-320x568-150-root-keyboard-chromium/results.json",
+        "evidence/shop-320x568-200-root-keyboard-chromium/results.json",
+        "evidence/shop-375x667-150-root-keyboard-chromium/results.json",
+        "evidence/shop-375x667-200-root-keyboard-chromium/results.json",
+        "evidence/shop-568x320-150-root-keyboard-chromium/results.json",
+        "evidence/shop-568x320-200-root-keyboard-chromium/results.json",
+        "evidence/shop-667x375-150-root-keyboard-chromium/results.json",
+        "evidence/shop-667x375-200-root-keyboard-chromium/results.json"
+      ]
+    },
+    {
+      "artifact": "evidence",
+      "mode": "root",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "control": "touch",
+      "runs": 16,
+      "exits0": 16,
+      "questions": 136,
+      "fonts": {
+        "a": {
+          "150": [
+            "16px"
+          ],
+          "200": [
+            "16px"
+          ]
+        },
+        "shop": {
+          "150": [
+            "16px"
+          ],
+          "200": [
+            "16px"
+          ]
+        }
+      },
+      "errors": [],
+      "checks": 168,
+      "horizontalTextOverflow": 0,
+      "horizontalScroll": 0,
+      "keyChecks": 0,
+      "tapChecks": 0,
+      "clips": 0,
+      "swipes": 588,
+      "swipesFromOptions": 192,
+      "unintended": 0,
+      "files": [
+        "evidence/a-320x568-150-root-touch-chromium/results.json",
+        "evidence/a-320x568-200-root-touch-chromium/results.json",
+        "evidence/a-375x667-150-root-touch-chromium/results.json",
+        "evidence/a-375x667-200-root-touch-chromium/results.json",
+        "evidence/a-568x320-150-root-touch-chromium/results.json",
+        "evidence/a-568x320-200-root-touch-chromium/results.json",
+        "evidence/a-667x375-150-root-touch-chromium/results.json",
+        "evidence/a-667x375-200-root-touch-chromium/results.json",
+        "evidence/shop-320x568-150-root-touch-chromium/results.json",
+        "evidence/shop-320x568-200-root-touch-chromium/results.json",
+        "evidence/shop-375x667-150-root-touch-chromium/results.json",
+        "evidence/shop-375x667-200-root-touch-chromium/results.json",
+        "evidence/shop-568x320-150-root-touch-chromium/results.json",
+        "evidence/shop-568x320-200-root-touch-chromium/results.json",
+        "evidence/shop-667x375-150-root-touch-chromium/results.json",
+        "evidence/shop-667x375-200-root-touch-chromium/results.json"
+      ]
+    },
+    {
+      "artifact": "evidence",
+      "mode": "root",
+      "engine": "webkit",
+      "version": "26.0",
+      "control": "keyboard",
+      "runs": 16,
+      "exits0": 16,
+      "questions": 136,
+      "fonts": {
+        "a": {
+          "150": [
+            "16px"
+          ],
+          "200": [
+            "16px"
+          ]
+        },
+        "shop": {
+          "150": [
+            "16px"
+          ],
+          "200": [
+            "16px"
+          ]
+        }
+      },
+      "errors": [],
+      "checks": 168,
+      "horizontalTextOverflow": 0,
+      "horizontalScroll": 0,
+      "keyChecks": 816,
+      "tapChecks": 0,
+      "clips": 0,
+      "swipes": 0,
+      "swipesFromOptions": 0,
+      "unintended": 0,
+      "files": [
+        "evidence/a-320x568-150-root-keyboard-webkit/results.json",
+        "evidence/a-320x568-200-root-keyboard-webkit/results.json",
+        "evidence/a-375x667-150-root-keyboard-webkit/results.json",
+        "evidence/a-375x667-200-root-keyboard-webkit/results.json",
+        "evidence/a-568x320-150-root-keyboard-webkit/results.json",
+        "evidence/a-568x320-200-root-keyboard-webkit/results.json",
+        "evidence/a-667x375-150-root-keyboard-webkit/results.json",
+        "evidence/a-667x375-200-root-keyboard-webkit/results.json",
+        "evidence/shop-320x568-150-root-keyboard-webkit/results.json",
+        "evidence/shop-320x568-200-root-keyboard-webkit/results.json",
+        "evidence/shop-375x667-150-root-keyboard-webkit/results.json",
+        "evidence/shop-375x667-200-root-keyboard-webkit/results.json",
+        "evidence/shop-568x320-150-root-keyboard-webkit/results.json",
+        "evidence/shop-568x320-200-root-keyboard-webkit/results.json",
+        "evidence/shop-667x375-150-root-keyboard-webkit/results.json",
+        "evidence/shop-667x375-200-root-keyboard-webkit/results.json"
+      ]
+    },
+    {
+      "artifact": "recovery",
+      "mode": "root",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "control": "keyboard",
+      "runs": 8,
+      "exits0": 8,
+      "questions": 68,
+      "fonts": {
+        "a": {
+          "200": [
+            "32px"
+          ]
+        },
+        "shop": {
+          "200": [
+            "32px"
+          ]
+        }
+      },
+      "errors": [],
+      "checks": 84,
+      "horizontalTextOverflow": 0,
+      "horizontalScroll": 0,
+      "keyChecks": 408,
+      "tapChecks": 0,
+      "clips": 0,
+      "swipes": 0,
+      "swipesFromOptions": 0,
+      "unintended": 0,
+      "files": [
+        "recovery/a-320x568-200-root-keyboard-chromium/results.json",
+        "recovery/a-375x667-200-root-keyboard-chromium/results.json",
+        "recovery/a-568x320-200-root-keyboard-chromium/results.json",
+        "recovery/a-667x375-200-root-keyboard-chromium/results.json",
+        "recovery/shop-320x568-200-root-keyboard-chromium/results.json",
+        "recovery/shop-375x667-200-root-keyboard-chromium/results.json",
+        "recovery/shop-568x320-200-root-keyboard-chromium/results.json",
+        "recovery/shop-667x375-200-root-keyboard-chromium/results.json"
+      ]
+    },
+    {
+      "artifact": "recovery",
+      "mode": "root",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "control": "touch",
+      "runs": 8,
+      "exits0": 8,
+      "questions": 68,
+      "fonts": {
+        "a": {
+          "200": [
+            "32px"
+          ]
+        },
+        "shop": {
+          "200": [
+            "32px"
+          ]
+        }
+      },
+      "errors": [],
+      "checks": 84,
+      "horizontalTextOverflow": 0,
+      "horizontalScroll": 0,
+      "keyChecks": 0,
+      "tapChecks": 144,
+      "clips": 0,
+      "swipes": 482,
+      "swipesFromOptions": 167,
+      "unintended": 0,
+      "files": [
+        "recovery/a-320x568-200-root-touch-chromium/results.json",
+        "recovery/a-375x667-200-root-touch-chromium/results.json",
+        "recovery/a-568x320-200-root-touch-chromium/results.json",
+        "recovery/a-667x375-200-root-touch-chromium/results.json",
+        "recovery/shop-320x568-200-root-touch-chromium/results.json",
+        "recovery/shop-375x667-200-root-touch-chromium/results.json",
+        "recovery/shop-568x320-200-root-touch-chromium/results.json",
+        "recovery/shop-667x375-200-root-touch-chromium/results.json"
+      ]
+    },
+    {
+      "artifact": "recovery",
+      "mode": "root",
+      "engine": "webkit",
+      "version": "26.0",
+      "control": "keyboard",
+      "runs": 8,
+      "exits0": 8,
+      "questions": 68,
+      "fonts": {
+        "a": {
+          "200": [
+            "32px"
+          ]
+        },
+        "shop": {
+          "200": [
+            "32px"
+          ]
+        }
+      },
+      "errors": [],
+      "checks": 84,
+      "horizontalTextOverflow": 0,
+      "horizontalScroll": 0,
+      "keyChecks": 408,
+      "tapChecks": 0,
+      "clips": 0,
+      "swipes": 0,
+      "swipesFromOptions": 0,
+      "unintended": 0,
+      "files": [
+        "recovery/a-320x568-200-root-keyboard-webkit/results.json",
+        "recovery/a-375x667-200-root-keyboard-webkit/results.json",
+        "recovery/a-568x320-200-root-keyboard-webkit/results.json",
+        "recovery/a-667x375-200-root-keyboard-webkit/results.json",
+        "recovery/shop-320x568-200-root-keyboard-webkit/results.json",
+        "recovery/shop-375x667-200-root-keyboard-webkit/results.json",
+        "recovery/shop-568x320-200-root-keyboard-webkit/results.json",
+        "recovery/shop-667x375-200-root-keyboard-webkit/results.json"
+      ]
+    },
+    {
+      "artifact": "recovery",
+      "mode": "standard",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "control": "keyboard",
+      "runs": 8,
+      "exits0": 8,
+      "questions": 68,
+      "fonts": {
+        "a": {
+          "200": [
+            "32px"
+          ]
+        },
+        "shop": {
+          "200": [
+            "32px"
+          ]
+        }
+      },
+      "errors": [],
+      "checks": 84,
+      "horizontalTextOverflow": 0,
+      "horizontalScroll": 0,
+      "keyChecks": 408,
+      "tapChecks": 0,
+      "clips": 0,
+      "swipes": 0,
+      "swipesFromOptions": 0,
+      "unintended": 0,
+      "files": [
+        "recovery/a-320x568-200-standard-keyboard-chromium/results.json",
+        "recovery/a-375x667-200-standard-keyboard-chromium/results.json",
+        "recovery/a-568x320-200-standard-keyboard-chromium/results.json",
+        "recovery/a-667x375-200-standard-keyboard-chromium/results.json",
+        "recovery/shop-320x568-200-standard-keyboard-chromium/results.json",
+        "recovery/shop-375x667-200-standard-keyboard-chromium/results.json",
+        "recovery/shop-568x320-200-standard-keyboard-chromium/results.json",
+        "recovery/shop-667x375-200-standard-keyboard-chromium/results.json"
+      ]
+    }
+  ],
+  "resize": {
+    "firstAttemptFailures": [
+      {
+        "file": "rotate/a-375x667-150/results.json",
+        "reason": "report Home did not reach start"
+      },
+      {
+        "file": "rotate/shop-320x568-150/results.json",
+        "reason": "report End did not reach end"
+      }
+    ],
+    "verifiedFailures": [],
+    "focus": [
+      {
+        "step": "Q1-rotated",
+        "focus": "select-option",
+        "focusHit": false,
+        "vw": 568,
+        "vh": 320,
+        "top": 515.953125,
+        "bottom": 570.953125,
+        "question": "1",
+        "selected": "3",
+        "name": "a-320x568-150"
+      },
+      {
+        "step": "Q1-tab-after-rotate",
+        "focus": "next-question",
+        "focusHit": true,
+        "vw": 568,
+        "vh": 320,
+        "top": 134.953125,
+        "bottom": 185.0625,
+        "question": "1",
+        "selected": "3",
+        "name": "a-320x568-150"
+      },
+      {
+        "step": "Q2-rotated",
+        "focus": "select-option",
+        "focusHit": true,
+        "vw": 320,
+        "vh": 568,
+        "top": 270.71875,
+        "bottom": 327.5,
+        "question": "2",
+        "selected": "3",
+        "name": "a-320x568-150"
+      },
+      {
+        "step": "Q2-tab-after-rotate",
+        "focus": "go-back",
+        "focusHit": true,
+        "vw": 320,
+        "vh": 568,
+        "top": 337.5,
+        "bottom": 387.609375,
+        "question": "2",
+        "selected": "3",
+        "name": "a-320x568-150"
+      },
+      {
+        "step": "Q1-rotated",
+        "focus": "select-option",
+        "focusHit": false,
+        "vw": 568,
+        "vh": 320,
+        "top": 401.09375,
+        "bottom": 456.09375,
+        "question": "1",
+        "selected": "3",
+        "name": "a-320x568-200"
+      },
+      {
+        "step": "Q1-tab-after-rotate",
+        "focus": "next-question",
+        "focusHit": true,
+        "vw": 568,
+        "vh": 320,
+        "top": 130.09375,
+        "bottom": 190.265625,
+        "question": "1",
+        "selected": "3",
+        "name": "a-320x568-200"
+      },
+      {
+        "step": "Q2-rotated",
+        "focus": "select-option",
+        "focusHit": true,
+        "vw": 320,
+        "vh": 568,
+        "top": 301.53125,
+        "bottom": 358.3125,
+        "question": "2",
+        "selected": "3",
+        "name": "a-320x568-200"
+      },
+      {
+        "step": "Q2-tab-after-rotate",
+        "focus": "go-back",
+        "focusHit": true,
+        "vw": 320,
+        "vh": 568,
+        "top": 368.3125,
+        "bottom": 428.484375,
+        "question": "2",
+        "selected": "3",
+        "name": "a-320x568-200"
+      },
+      {
+        "step": "Q1-rotated",
+        "focus": "select-option",
+        "focusHit": false,
+        "vw": 667,
+        "vh": 375,
+        "top": 566.953125,
+        "bottom": 621.953125,
+        "question": "1",
+        "selected": "3",
+        "name": "a-375x667-150"
+      },
+      {
+        "step": "Q1-tab-after-rotate",
+        "focus": "next-question",
+        "focusHit": true,
+        "vw": 667,
+        "vh": 375,
+        "top": 176.953125,
+        "bottom": 227.0625,
+        "question": "1",
+        "selected": "3",
+        "name": "a-375x667-150"
+      },
+      {
+        "step": "Q2-rotated",
+        "focus": "select-option",
+        "focusHit": true,
+        "vw": 375,
+        "vh": 667,
+        "top": 364.8125,
+        "bottom": 426.8125,
+        "question": "2",
+        "selected": "3",
+        "name": "a-375x667-150"
+      },
+      {
+        "step": "Q2-tab-after-rotate",
+        "focus": "go-back",
+        "focusHit": true,
+        "vw": 375,
+        "vh": 667,
+        "top": 436.8125,
+        "bottom": 486.921875,
+        "question": "2",
+        "selected": "3",
+        "name": "a-375x667-150"
+      },
+      {
+        "step": "Q1-rotated",
+        "focus": "select-option",
+        "focusHit": true,
+        "vw": 667,
+        "vh": 375,
+        "top": 337.421875,
+        "bottom": 392.421875,
+        "question": "1",
+        "selected": "3",
+        "name": "a-375x667-200"
+      },
+      {
+        "step": "Q1-tab-after-rotate",
+        "focus": "next-question",
+        "focusHit": true,
+        "vw": 667,
+        "vh": 375,
+        "top": 157.421875,
+        "bottom": 217.59375,
+        "question": "1",
+        "selected": "3",
+        "name": "a-375x667-200"
+      },
+      {
+        "step": "Q2-rotated",
+        "focus": "select-option",
+        "focusHit": true,
+        "vw": 375,
+        "vh": 667,
+        "top": 333.375,
+        "bottom": 395.375,
+        "question": "2",
+        "selected": "3",
+        "name": "a-375x667-200"
+      },
+      {
+        "step": "Q2-tab-after-rotate",
+        "focus": "go-back",
+        "focusHit": true,
+        "vw": 375,
+        "vh": 667,
+        "top": 405.375,
+        "bottom": 465.546875,
+        "question": "2",
+        "selected": "3",
+        "name": "a-375x667-200"
+      },
+      {
+        "step": "Q1-rotated",
+        "focus": "select-option",
+        "focusHit": false,
+        "vw": 568,
+        "vh": 320,
+        "top": 390,
+        "bottom": 445,
+        "question": "1",
+        "selected": "3",
+        "name": "shop-320x568-150"
+      },
+      {
+        "step": "Q1-tab-after-rotate",
+        "focus": "next-question",
+        "focusHit": true,
+        "vw": 568,
+        "vh": 320,
+        "top": 226,
+        "bottom": 276.109375,
+        "question": "1",
+        "selected": "3",
+        "name": "shop-320x568-150"
+      },
+      {
+        "step": "Q2-rotated",
+        "focus": "select-option",
+        "focusHit": true,
+        "vw": 320,
+        "vh": 568,
+        "top": 407.296875,
+        "bottom": 464.078125,
+        "question": "2",
+        "selected": "3",
+        "name": "shop-320x568-150"
+      },
+      {
+        "step": "Q2-tab-after-rotate",
+        "focus": "go-back",
+        "focusHit": true,
+        "vw": 320,
+        "vh": 568,
+        "top": 474.078125,
+        "bottom": 524.1875,
+        "question": "2",
+        "selected": "3",
+        "name": "shop-320x568-150"
+      },
+      {
+        "step": "Q1-rotated",
+        "focus": "select-option",
+        "focusHit": false,
+        "vw": 568,
+        "vh": 320,
+        "top": 394.953125,
+        "bottom": 449.953125,
+        "question": "1",
+        "selected": "3",
+        "name": "shop-320x568-200"
+      },
+      {
+        "step": "Q1-tab-after-rotate",
+        "focus": "next-question",
+        "focusHit": true,
+        "vw": 568,
+        "vh": 320,
+        "top": 215.953125,
+        "bottom": 276.125,
+        "question": "1",
+        "selected": "3",
+        "name": "shop-320x568-200"
+      },
+      {
+        "step": "Q2-rotated",
+        "focus": "select-option",
+        "focusHit": true,
+        "vw": 320,
+        "vh": 568,
+        "top": 397.109375,
+        "bottom": 453.890625,
+        "question": "2",
+        "selected": "3",
+        "name": "shop-320x568-200"
+      },
+      {
+        "step": "Q2-tab-after-rotate",
+        "focus": "go-back",
+        "focusHit": true,
+        "vw": 320,
+        "vh": 568,
+        "top": 463.890625,
+        "bottom": 524.0625,
+        "question": "2",
+        "selected": "3",
+        "name": "shop-320x568-200"
+      },
+      {
+        "step": "Q1-rotated",
+        "focus": "select-option",
+        "focusHit": false,
+        "vw": 667,
+        "vh": 375,
+        "top": 643.484375,
+        "bottom": 698.484375,
+        "question": "1",
+        "selected": "3",
+        "name": "shop-375x667-150"
+      },
+      {
+        "step": "Q1-tab-after-rotate",
+        "focus": "next-question",
+        "focusHit": true,
+        "vw": 667,
+        "vh": 375,
+        "top": 280.484375,
+        "bottom": 330.59375,
+        "question": "1",
+        "selected": "3",
+        "name": "shop-375x667-150"
+      },
+      {
+        "step": "Q2-rotated",
+        "focus": "select-option",
+        "focusHit": true,
+        "vw": 375,
+        "vh": 667,
+        "top": 500.390625,
+        "bottom": 562.390625,
+        "question": "2",
+        "selected": "3",
+        "name": "shop-375x667-150"
+      },
+      {
+        "step": "Q2-tab-after-rotate",
+        "focus": "go-back",
+        "focusHit": true,
+        "vw": 375,
+        "vh": 667,
+        "top": 572.390625,
+        "bottom": 622.5,
+        "question": "2",
+        "selected": "3",
+        "name": "shop-375x667-150"
+      },
+      {
+        "step": "Q1-rotated",
+        "focus": "select-option",
+        "focusHit": false,
+        "vw": 667,
+        "vh": 375,
+        "top": 457.9375,
+        "bottom": 512.9375,
+        "question": "1",
+        "selected": "3",
+        "name": "shop-375x667-200"
+      },
+      {
+        "step": "Q1-tab-after-rotate",
+        "focus": "next-question",
+        "focusHit": true,
+        "vw": 667,
+        "vh": 375,
+        "top": 270.9375,
+        "bottom": 331.109375,
+        "question": "1",
+        "selected": "3",
+        "name": "shop-375x667-200"
+      },
+      {
+        "step": "Q2-rotated",
+        "focus": "select-option",
+        "focusHit": true,
+        "vw": 375,
+        "vh": 667,
+        "top": 490.59375,
+        "bottom": 552.59375,
+        "question": "2",
+        "selected": "3",
+        "name": "shop-375x667-200"
+      },
+      {
+        "step": "Q2-tab-after-rotate",
+        "focus": "go-back",
+        "focusHit": true,
+        "vw": 375,
+        "vh": 667,
+        "top": 562.59375,
+        "bottom": 622.765625,
+        "question": "2",
+        "selected": "3",
+        "name": "shop-375x667-200"
+      }
+    ]
+  },
+  "processExit": {
+    "keyboard-body-chromium-all.exit": 0,
+    "keyboard-product-chromium-all.exit": 0,
+    "keyboard-root-chromium-all.exit": 0,
+    "keyboard-root-webkit-all.exit": 0,
+    "recovery-keyboard-root-chromium-all.exit": 0,
+    "recovery-keyboard-root-webkit-all.exit": 0,
+    "recovery-keyboard-standard-chromium-all.exit": 0,
+    "recovery-touch-root-chromium-320.exit": 0,
+    "recovery-touch-root-chromium-375.exit": 0,
+    "recovery-touch-root-chromium-568.exit": 0,
+    "recovery-touch-root-chromium-667.exit": 0,
+    "rotate-verified.exit": 0,
+    "rotate.exit": 1,
+    "touch-product-chromium-landscape.exit": 0,
+    "touch-product-chromium-portrait.exit": 0,
+    "touch-root-chromium-landscape.exit": 0,
+    "touch-root-chromium-portrait.exit": 0
+  },
+  "harness": {
+    "audit.mjs": "7aff8e5525dc25cba8564afbf21391091ad5db14e28f5388c46439e9eab35da5",
+    "contrast.mjs": "7c8ec8cd35071a0c901a8392d48125748a18cc7b1790ed25ac41f98a99c4b08f",
+    "recovery.mjs": "4169e505a2bfc88dc5d3292016374d85bdcda0512ac98f04b695004714c2b3e6",
+    "rotate-verified.mjs": "cc852fb15104ede6dcaa62eb3f5fadc556f3c502a03a5a1630f7c357cb6d9182",
+    "rotate.mjs": "924d093fc86912d70749b40fc262dd69c54586073ec8519dfac546ff270b1e10"
+  }
+}
