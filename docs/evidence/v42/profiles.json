@@ -1,0 +1,90 @@
+{
+  "commit": "762de767cb6ca20f1a187c4a22e3b60f23f58ec1",
+  "profiles": [
+    {
+      "name": "five",
+      "manifest_sha256": "f4b3b1f8a8939ffc03aaca0a1ba47b882285f44aba85903cc73a3538260e1838",
+      "file_count": 46,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "changed_from_7f4de09": [
+        "css/candidate-shell.css",
+        "js/candidate-entry.js",
+        "js/quizModal.js"
+      ]
+    },
+    {
+      "name": "six",
+      "manifest_sha256": "094be29a0c4477e6b9cb6486aefbeac1b81bf7556d3ccc0fcf35b3a5195a4e85",
+      "file_count": 52,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "tide-letter-story"
+      ],
+      "changed_from_7f4de09": [
+        "css/candidate-shell.css",
+        "js/candidate-entry.js",
+        "js/quizModal.js"
+      ]
+    },
+    {
+      "name": "v32",
+      "manifest_sha256": "463f83734ff0f9a0b1ea65d196fe6c88f16de4129460cd707ed6303d699a1e0b",
+      "file_count": 92,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice",
+        "observation-challenge",
+        "tide-letter-story"
+      ],
+      "report_only": [
+        "daily-reset-reflection"
+      ],
+      "changed_from_7f4de09": [
+        "css/candidate-shell.css",
+        "js/candidate-entry.js",
+        "js/quizModal.js"
+      ]
+    },
+    {
+      "name": "resume-task",
+      "manifest_sha256": "0965686539c6b8dbc83ccd4e547dd56553be946540e541c528a2f1f6ec76441d",
+      "file_count": 20,
+      "catalog": [
+        "resume-task"
+      ],
+      "changed_from_7f4de09": [
+        "js/quizModal.js"
+      ]
+    },
+    {
+      "name": "night-shop",
+      "manifest_sha256": "e84e07fad95e48f9604514dd8d7bfb802583ef6888b2a68f5e15487945751354",
+      "catalog": [
+        "night-shop"
+      ],
+      "file_count": 22,
+      "changed_from_7f4de09": [
+        "js/quizModal.js"
+      ]
+    }
+  ],
+  "compared_with": "7f4de093f84b969c1d3ff0341b31466f6b470125"
+}
