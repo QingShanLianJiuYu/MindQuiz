@@ -5036,6 +5036,61 @@
       "blocker": null,
       "unblock_when": null,
       "next": "用纯 Node 校验实际练习的资源并在固定版本运行。"
+    },
+    {
+      "id": "MQD-160",
+      "stage": "V3.4",
+      "track": "C",
+      "title": "按负责人复建的五项实包核对临时撤回角色授权与最终下载内容",
+      "user_value": "用户改变主意后，不应把旧的私人角色卡发给浏览器。验证离开开发目录后真实下载的 PNG。",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "bb4010969fa841d368becb7e8230dce7199bf31c",
+      "acceptance": [
+        "复建生成的五项 ZIP 经摘要、独立解压和自带启动器检查；双引擎全程通过页面真实作答",
+        "延迟真实 PNG 编码回调，个人版下载尚未完成时切回邀请；即使迅速再次勾选也不下载旧图",
+        "核对落盘图片与当前预览内容、普通邀请不含答案、不自动留下历史或请求外站，保留停止证据"
+      ],
+      "files": [
+        "docs/evidence/v34/receipt/withdraw.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "从已固定版本的本机复建结果重新解压，用实际下载核对。"
+    },
+    {
+      "id": "MQD-161",
+      "stage": "V3.4",
+      "track": "A",
+      "title": "从预览到下载目录都能辨认邀请卡与角色卡",
+      "user_value": "同时保存两种图时减少发错图的可能，文件名中不写入个人结果或答题信息。",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "bb4010969fa841d368becb7e8230dce7199bf31c",
+      "acceptance": [
+        "相同答卷的邀请卡和角色卡从按钮到落盘文件都明确区分，单角色与并列角色不在文件名中暴露身份",
+        "等候、失败、取消、重新勾选和重新预览不串图；复建包实际导出 PNG 与预览像素一致",
+        "保留其他分享方式和五项范围，对应受测源和 Windows 复建入口重新校验"
+      ],
+      "files": [
+        "js/productShare.js",
+        "js/productView.js",
+        "tests/ci/product-browser.mjs",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "先在已核验的实际 ZIP 复现两个下载建议名相同，再对照生效版本。"
     }
   ]
 }

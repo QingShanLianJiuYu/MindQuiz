@@ -247,6 +247,12 @@ export async function renderCandidateCardPreview(fields) {
   return canvas;
 }
 
+// Tell apart the two exports without putting the result itself in a file name.
+export function candidateCardLabel(test, variant) {
+  if (test.id !== 'spirit-animal') return '卡片';
+  return variant === 'invite' ? '邀请卡' : '角色卡';
+}
+
 /** Returns whether a PNG download was requested in the still-active view. */
 export async function downloadCandidateCard(test, report, {
   includeResult = false, previewCanvas = null, shouldDownload = () => true,
@@ -262,7 +268,9 @@ export async function downloadCandidateCard(test, report, {
     url = URL.createObjectURL(png);
     link = document.createElement('a');
     link.href = url;
-    link.download = `mindquiz-${test.id}.png`;
+    link.download = test.id === 'spirit-animal'
+      ? `心测-${candidateCardLabel(test, canvas.dataset.cardVariant)}-灵魂动物.png`
+      : `mindquiz-${test.id}.png`;
     document.body.append(link);
     link.click();
     return true;

@@ -1,7 +1,7 @@
 /** UI rendering for the isolated MindQuiz candidate. The app owns actions and state. */
 import { candidateCharacterArt, candidateTopic } from './productArt.js';
 import { candidateWordmark, installCandidateBrand } from './productBrand.js';
-import { candidateCardFields, candidatePublicUrl, renderCandidateCardPreview } from './productShare.js';
+import { candidateCardLabel, candidateCardFields, candidatePublicUrl, renderCandidateCardPreview } from './productShare.js';
 import { guardQuizAdvanceTap } from './quizModal.js';
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
@@ -377,6 +377,7 @@ export function renderCandidateHistoryRecord(record, container) {
 
 export function renderCandidateShare(test, report, container, { includeResult = false } = {}) {
   const fields = candidateCardFields(test, report, includeResult);
+  const downloadLabel = '下载' + candidateCardLabel(test, fields.variant);
   const publicUrl = candidatePublicUrl(test.id);
   const localPreview = /(?:^|\.)localhost$|^(?:\[::1\]|127(?:\.\d{1,3}){3})$/.test(location.hostname);
   const shareNote = publicUrl ? '邀请链接打开测试介绍。卡片内容以预览为准。'
@@ -388,7 +389,7 @@ export function renderCandidateShare(test, report, container, { includeResult = 
       <p class="mq-lead">${shareNote}</p>
       ${test.reportKind === 'character' ? `<label class="mq-share-select"><input type="checkbox" data-action="candidate-share-toggle"${includeResult ? ' checked' : ''}> 在卡片中加入角色名和插画</label>` : ''}
       <div class="mq-actions">
-        <button type="button" class="mq-button mq-primary" data-action="candidate-download">下载卡片</button>
+        <button type="button" class="mq-button mq-primary" data-action="candidate-download" data-download-label="${downloadLabel}">${downloadLabel}</button>
         ${publicUrl ? '<button type="button" class="mq-button" data-action="candidate-copy-link">复制测试链接</button>' : ''}
       </div>
       <div data-candidate-copy-feedback></div>
@@ -428,6 +429,6 @@ export function renderCandidateCopyFeedback(url, container, copied) {
 export function renderCandidateDownloadFeedback(container, { pending = false, message = '' } = {}) {
   const button = container.querySelector('[data-action="candidate-download"]');
   button.disabled = pending;
-  button.textContent = pending ? '正在生成图片' : '下载卡片';
+  button.textContent = pending ? '正在生成图片' : button.dataset.downloadLabel;
   container.querySelector('[data-candidate-download-feedback]').innerHTML = notice(message);
 }

@@ -598,18 +598,24 @@ async function cardPreview(page, id, variant) {
   const canvas = stage.locator(`canvas[data-card-theme="${shareThemes[id]}"][data-card-variant="${variant}"]`);
   await canvas.waitFor();
   assert.doesNotMatch(await stage.innerText(), /此结果|原始答|\+\d+|已答|账号/);
-  return canvas.evaluate(element => ({
+  const kind = variant === 'invite' ? '邀请卡' : '角色卡';
+  if (id === 'spirit-animal') assert.equal(await action(page, 'candidate-download').innerText(), '下载' + kind);
+  const card = await canvas.evaluate(element => ({
     label: element.getAttribute('aria-label'),
     png: element.toDataURL(),
     assets: window.__candidateCanvasAssets?.get(element) ?? [],
     artFallback: element.hasAttribute('data-card-art-fallback'),
   }));
+  return { id, kind, ...card };
 }
 
 async function downloadPreview(page, filename, preview) {
   const pending = page.waitForEvent('download');
   await action(page, 'candidate-download').click();
-  return verifyPng(await pending, filename, preview.png);
+  const download = await pending;
+  const expected = preview.id === 'spirit-animal' ? '心测-' + preview.kind + '-灵魂动物.png' : 'mindquiz-' + preview.id + '.png';
+  assert.equal(download.suggestedFilename(), expected);
+  return verifyPng(download, filename, preview.png);
 }
 
 async function verifyShare(page, site, id, filename, expected, {

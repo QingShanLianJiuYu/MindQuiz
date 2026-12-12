@@ -1,0 +1,21 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'mindquiz-spirit-animal.png'
+- '心测-邀请卡-灵魂动物.png'
+
+    at prior.mjs:111:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'mindquiz-spirit-animal.png',
+  expected: '心测-邀请卡-灵魂动物.png',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

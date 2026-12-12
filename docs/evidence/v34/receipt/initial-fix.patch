@@ -1,0 +1,10 @@
+--- initial
++++ withdraw.mjs
+@@ -68,6 +68,7 @@
+     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+   });
+   await page.goto(url);
++  await page.locator('[data-action="open-intro"][data-test-id="spirit-animal"]').waitFor();
+   assert.equal(await page.locator('[data-action="open-intro"]').count(), 5);
+   await page.locator('[data-action=open-intro][data-test-id=spirit-animal]').tap();
+   await action('start-test').tap();
