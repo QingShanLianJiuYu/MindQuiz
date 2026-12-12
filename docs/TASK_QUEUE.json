@@ -4102,6 +4102,32 @@
       "blocker": null,
       "unblock_when": null,
       "next": "依据 MQD-129 最弱答卷实测，核对动态辅分标志和原版对照。"
+    },
+    {
+      "id": "MQD-131",
+      "stage": "V3.3",
+      "track": "A",
+      "title": "验证相同分值的两条答案依据优先保留主分",
+      "user_value": "避免海豚等角色有真实主分，报告两项依据却都只列辅分",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-120"
+      ],
+      "status": "RUNNING",
+      "started_from": "8c9c7bde9f9845f002eb24cc8dbe80dc28956310",
+      "acceptance": [
+        "针对 AAAAAACDCB 与 AAAAAAAACB 复现，临时副本试验相同权重优先主分，答题顺序稳定",
+        "全量对照五项、验证排名与分数，旧版本行为不变，明确报告版本和推广风险"
+      ],
+      "files": [
+        "docs/evidence/v33/report-order/"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "在临时副本进行按报告版本选择的排序实验，先验证再决定是否推广。"
     }
   ]
 }
