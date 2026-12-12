@@ -60,7 +60,7 @@ Write-Host "$gitVersion / Node.js $nodeVersion / $Scope / $commit"
 # Node resolves short Windows temp paths exactly as the original packager does.
 $root = Invoke-MindQuizTool $node @('-e', @'
 const fs = require('node:fs')
-const dir = fs.realpathSync(require('node:os').tmpdir())
+const dir = fs.realpathSync.native(require('node:os').tmpdir())
 console.log(fs.mkdtempSync(require('node:path').join(dir, 'mindquiz-')))
 '@)
 Write-Host "Private working directory (remove manually after closing the preview): $root"
