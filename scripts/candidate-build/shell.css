@@ -2,11 +2,36 @@
 body, h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 button, input, select { font: inherit; color: inherit; }
-#mq-candidate-boot { margin: 3rem auto; padding: 1.5rem; width: min(90%, 36rem); color: #1b2934; background: #f7f2e8; border-radius: .75rem; font: 1.1rem/1.5 system-ui, sans-serif; }
-#mq-boot-heading { font-size: clamp(1.75rem, 6vw, 2.2rem); }
+#mq-candidate-boot {
+  margin: min(3rem, 48px) auto;
+  padding: min(5vw, 1.5rem);
+  width: min(90%, 36rem);
+  color: #1b2934;
+  background: #f7f2e8;
+  border-top: 4px solid #8b3c26;
+  border-radius: 10px;
+  font: 1.1rem/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+/* Fit the wordmark without limiting text enlargement in the instructions. */
+#mq-boot-heading { font-size: min(clamp(1.75rem, 6vw, 2.2rem), 12vw); line-height: 1.28; }
 #mq-boot-heading span { white-space: nowrap; }
-#mq-candidate-boot p { margin-block: 1rem; }
-#mq-candidate-boot a { color: #275c67; display: inline-flex; align-items: center; min-height: 44px; }
+#mq-candidate-boot p { margin-block: min(1rem, 16px); }
+#mq-candidate-boot:has(noscript p) #mq-boot-status { display: none; }
+#mq-candidate-boot a {
+  color: #fffdf7;
+  background: #8b3c26;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  border-radius: 8px;
+  padding: 6px 16px;
+  text-decoration: none;
+  font-weight: 650;
+}
+#mq-candidate-boot a:focus-visible { outline: 3px solid #164f6b; outline-offset: 3px; }
+#mq-candidate-boot a:hover { text-decoration: underline; }
 #test-modal.hidden { display: none; }
 #test-modal.modal-enter, #test-modal.modal-leave { opacity: 0; }
 #test-modal.modal-active { opacity: 1; }

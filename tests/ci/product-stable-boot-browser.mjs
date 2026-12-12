@@ -24,9 +24,9 @@ const modal = page => page.locator('#test-modal');
 const intro = page => modal(page).locator('[data-action="start-test"]');
 const screenshot = (page, label) => evidence && page.screenshot({ path: join(evidence, `${engine.name()}-${label}.png`) });
 
-async function sample(name, run, size = viewport) {
+async function sample(name, run, size = viewport, javaScriptEnabled = true) {
   const mobile = size.width <= 550;
-  const context = await browser.newContext({ viewport: size, isMobile: mobile, hasTouch: mobile, reducedMotion: 'reduce' });
+  const context = await browser.newContext({ viewport: size, isMobile: mobile, hasTouch: mobile, reducedMotion: 'reduce', javaScriptEnabled });
   const page = await context.newPage();
   page.setDefaultTimeout(8_000);
   const unexpected = [];
@@ -61,8 +61,42 @@ async function ready(page) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), page.viewportSize().width);
 }
 
+async function checkLargeBoot(page, enabled) {
+  const metrics = await boot(page).evaluate(panel => {
+    const root = document.documentElement;
+    root.style.fontSize = '200%';
+    const heading = panel.querySelector('h1');
+    const bounds = panel.querySelector('a').getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(heading.firstChild);
+    const words = [...range.getClientRects()].filter(rect => rect.width > 0);
+    return {
+      width: root.clientWidth, page: root.scrollWidth, font: getComputedStyle(root).fontSize,
+      lines: words.length, inside: words.every(rect => rect.left >= 0 && rect.right <= root.clientWidth),
+      buttonVisible: bounds.left >= 0 && bounds.right <= root.clientWidth && bounds.height >= 44 &&
+        bounds.top >= 0 && bounds.bottom <= root.clientHeight,
+    };
+  });
+  assert.equal(metrics.font, '32px');
+  assert.equal(metrics.width, 320);
+  assert.equal(metrics.page, metrics.width);
+  assert.ok(metrics.inside && metrics.lines === 1 && metrics.buttonVisible, JSON.stringify(metrics));
+  assert.equal(await boot(page).locator('#mq-boot-status').isVisible(), enabled);
+  assert.equal(await boot(page).locator('noscript p').isVisible(), !enabled);
+  return metrics;
+}
+
 try {
   if (evidence) await mkdir(evidence, { recursive: true });
+  await sample('no scripting at large text offers instructions without a loading claim', async page => {
+    await page.goto(catalog);
+    await boot(page).locator('noscript p').waitFor();
+    const stats = await checkLargeBoot(page, false);
+    assert.match(await boot(page).innerText(), /启用.*JavaScript|JavaScript.*启用/);
+    assert.doesNotMatch(await boot(page).innerText(), /正在加载/);
+    assert.equal(await directory(page).count(), 0);
+    return stats;
+  }, { width: 320, height: 568 }, false);
   for (const fragment of ['', '#history-section']) {
     await sample(fragment ? 'startup focus at direct history anchor' : 'startup voice and catalog reveal', async (page) => {
       let resume;
@@ -87,6 +121,8 @@ try {
         assert.equal(geometry.bodyTop, 0);
         assert.equal(await directory(page).count(), 0);
         assert.equal(await page.locator('.mq-hero h1').count(), 0);
+        await checkLargeBoot(page, true);
+        await page.evaluate(() => document.documentElement.style.removeProperty('font-size'));
         await screenshot(page, fragment ? 'history-loading' : 'catalog-loading');
         resume();
         await ready(page);
