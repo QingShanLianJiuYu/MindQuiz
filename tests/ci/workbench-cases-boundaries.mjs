@@ -29,9 +29,13 @@ async function confirm(page, task, accept) {
   assert.equal(dialog.type(), 'confirm');
 }
 
-async function download(page) {
+async function downloadFile(page) {
   const [file] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
-  return JSON.parse(await readFile(await file.path(), 'utf8'));
+  return { name: file.suggestedFilename(), mimeType: 'application/json', buffer: await readFile(await file.path()) };
+}
+
+async function download(page) {
+  return JSON.parse((await downloadFile(page)).buffer);
 }
 
 async function copy(page) {
@@ -146,6 +150,114 @@ async function rejectFiles(page, current) {
   return inputs.length;
 }
 
+// Capture the actual bytes, including their verified version digests. Neither
+// the sequence numbers nor the conflicts are manufactured by editing the files.
+async function recovery(context) {
+  const read = file => JSON.parse(file.buffer);
+  const open = async () => {
+    const page = await context.newPage();
+    await page.goto(site.origin + '/content-workbench/');
+    return page;
+  };
+  const choose = (page, files) => page.locator('#import-file').setInputFiles(files);
+  const history = page => page.locator('#history option').allTextContents();
+  const produce = async (page, key) => {
+    await page.locator('#source').selectOption('communication-style');
+    await page.locator('#new-id').fill(key);
+    await page.locator('#copy').click();
+    return downloadFile(page);
+  };
+  const source = await open();
+  const files = [await produce(source, 'recovery-check')];
+  for (let version = 2; version <= 13; version++) {
+    // Confirm that the prior download reached disk. Pace the real edits to
+    // avoid Chromium's ten-automatic-downloads-per-second limit.
+    await source.locator('#confirm-download').click();
+    await field(source, 'summary').fill('从真实对话中挑选开场方式。修订稿 ' + version);
+    await source.waitForTimeout(150);
+    files.push(await downloadFile(source));
+    assert.equal(read(files.at(-1)).revision, version);
+  }
+  await source.close();
+  const [first, second] = files;
+
+  const parallel = await open();
+  assert.deepEqual(read(await produce(parallel, 'recovery-check')), read(first));
+  await field(parallel, 'summary').fill('独立修改的第二版。');
+  const conflict = await downloadFile(parallel);
+  assert.equal(read(conflict).revision, read(second).revision);
+  assert.notEqual(read(conflict).versions.content, read(second).versions.content);
+  await parallel.locator('#confirm-download').click();
+  const foreign = await produce(parallel, 'another-test');
+  assert.notEqual(read(foreign).id, read(first).id);
+  await parallel.close();
+
+  const page = await open();
+  try {
+    assert.equal(await page.locator('#draft').isVisible(), false);
+    await choose(page, [second, first]);
+    await page.locator('#history option').nth(1).waitFor({ state: 'attached' });
+    const versions = await history(page);
+    assert.deepEqual(versions.map(row => row.split(' ')[0]), ['v1', 'v2']);
+    assert.equal(await field(page, 'summary').inputValue(), read(second).summary);
+    assert.deepEqual(await download(page), read(second));
+
+    const broken = { name: 'broken.json', mimeType: 'application/json', buffer: Buffer.from('{') };
+    const rejected = {};
+    for (const [label, batch] of Object.entries({
+      damaged: [files[3], broken],
+      mixed: [files[3], foreign],
+      conflicting: [files[3], second, { ...conflict, name: 'parallel.json' }],
+      oversized: files,
+    })) {
+      await choose(page, batch);
+      await page.locator('#feedback.error').waitFor();
+      rejected[label] = await page.locator('#feedback').innerText();
+      assert.deepEqual(await history(page), versions);
+      assert.deepEqual(await download(page), read(second));
+    }
+    assert.match(rejected.damaged, /JSON/);
+    assert.match(rejected.mixed, /不同测试/);
+    assert.match(rejected.conflicting, /版本冲突/);
+    assert.match(rejected.oversized, /12/);
+    const pending = '未保存的第三次修改';
+    await field(page, 'summary').fill(pending);
+    await confirm(page, () => choose(page, files.slice(0, 4)), false);
+    assert.equal(await field(page, 'summary').inputValue(), pending);
+    assert.deepEqual(await history(page), versions);
+    await confirm(page, () => page.locator('#discard').click(), true);
+    await page.locator('#history').selectOption('0');
+    await confirm(page, () => page.locator('#restore').click(), true);
+    const restored = await download(page);
+    assert.deepEqual(restored, { ...read(first), revision: 3 });
+    const retained = await history(page);
+    assert.deepEqual(retained.slice(0, 2), versions);
+    assert.equal(retained.length, 3);
+    assert.match(retained[2], /^v3 /);
+    // A second restore proves that v2 is still usable, not just a visible label.
+    await page.locator('#history').selectOption('1');
+    await confirm(page, () => page.locator('#restore').click(), true);
+    assert.deepEqual(await download(page), { ...read(second), revision: 4 });
+    await choose(page, [first, second]);
+    await page.locator('#feedback').filter({ hasText: /4 个版本/ }).waitFor();
+    assert.deepEqual(await download(page), { ...read(second), revision: 4 });
+    assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+
+    const limit = await open();
+    await choose(limit, files.slice(0, 12).reverse());
+    await limit.locator('#history option').nth(11).waitFor({ state: 'attached' });
+    assert.deepEqual(await download(limit), read(files[11]));
+    assert.equal((await history(limit)).length, 12);
+    await limit.close();
+    return { selected: [2, 1], restored: [3, 4], retained, rejected, cancellationKeptChanges: true, acceptedFiles: 12 };
+  } catch (error) {
+    console.error(JSON.stringify({ recovery: await page.locator('#feedback').allTextContents(), history: await history(page) }));
+    throw error;
+  } finally {
+    await page.close();
+  }
+}
+
 let browser;
 try {
   browser = await engine.launch({ executablePath });
@@ -160,12 +272,13 @@ try {
     const edited = await revisionConflicts(page, context, original);
     const moved = await reorder(page, edited);
     const invalidFiles = await rejectFiles(page, moved);
+    const recovered = await recovery(context);
     assert.deepEqual(errors, []);
     assert.ok(requests.every(([method, url]) => method === 'GET' && url.origin === site.origin &&
       url.pathname !== '/fixture.svg' && !url.pathname.startsWith('/api/')));
     assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
     assert.deepEqual(await context.cookies(), []);
-    console.log(JSON.stringify({ engine: engine.name(), version: browser.version(), invalidFiles,
+    console.log(JSON.stringify({ engine: engine.name(), version: browser.version(), invalidFiles, recovered,
       conflictsRejected: true, modifiedDraftRetained: true, markupInert: true, orderPreservedIds: true,
       confirmAndCancel: ['question', 'option', 'result'], invalidScoreBlocked: true, result: 'pass' }));
   } catch (error) {

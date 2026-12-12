@@ -168,20 +168,47 @@ function restore() {
   feedback('已恢复 v' + item.revision + '，另存为本页 v' + restored.revision + '。');
 }
 
-async function importDraft(file) {
+async function readDraft(file) {
   if (!file || file.size > MAX_BYTES || !/\.json$/iu.test(file.name)) throw new Error('请选择不超过 256 KiB 的 JSON 文件。');
   const item = parseDraft(new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer()));
   inspectSource(item);
   if (!await verifyVersions(item)) throw new Error('内容与版本摘要不一致。请从原工作台重新导出。');
-  const same = item.id === draft?.id;
-  const collision = same && snapshots.find(old => old.revision === item.revision);
-  if (collision && Object.keys(item.versions).some(axis => collision.versions[axis] !== item.versions[axis])) throw new Error('版本冲突，同一版本有不同内容，导入已取消。请回到来源另存新版本。');
-  if (same && snapshots.length && item.revision < last().revision) {
-    throw new Error('这是较早的版本。请从本页快照恢复，或在新标签页独立打开。');
+  return item;
+}
+
+async function importDrafts(files) {
+  if (files.length > 12) throw new Error('一次最多导入 12 份草稿。请分批选择。');
+  // Stage the entire batch before changing history, reserved IDs or fields.
+  const incoming = [];
+  for (const file of files) incoming.push(await readDraft(file));
+  const first = incoming[0];
+  const same = first.id === draft?.id;
+  const sourceId = same ? draft.source?.id : first.source?.id;
+  const staged = new Map((same ? snapshots : []).map(item => [item.revision, item]));
+  for (const item of incoming) {
+    if (item.id !== first.id) throw new Error('文件属于不同测试，请分开导入。');
+    if (item.source?.id !== sourceId) throw new Error('来源冲突，请在新标签页核对。');
+    const old = staged.get(item.revision);
+    if (old && Object.keys(item.versions).some(axis => old.versions[axis] !== item.versions[axis])) {
+      throw new Error('版本冲突，同一版本有不同内容，整批导入已取消。请回到来源另存新版本。');
+    }
+    if (!old) staged.set(item.revision, item);
   }
-  if (same && item.source?.id !== draft.source?.id) throw new Error('来源冲突，请在新标签页核对。');
-  if ((dirty || !collision) && !canLeave()) return;
-  openDraft(collision || item, true, same);
+  if (same && snapshots.length && files.length === 1 && first.revision < last().revision) {
+    throw new Error('这是较早的版本。请与最新文件一同选择，或在新标签页独立打开。');
+  }
+  const ordered = [...staged.values()].sort((a, b) => a.revision - b.revision);
+  const current = ordered.at(-1);
+  const currentOnDisk = incoming.some(item => item.revision === current.revision);
+  if ((!same || dirty || !snapshots.length) && !canLeave()) return;
+  if (!same) {
+    initial = structuredClone(current);
+    ids = new Set();
+  }
+  snapshots = ordered;
+  for (const item of incoming) reserveIds(item);
+  openDraft(current, currentOnDisk ? true : exported, true);
+  feedback('文件已重新校验，共 ' + snapshots.length + ' 个版本，当前为草稿 v' + current.revision + '。');
 }
 
 $('confirm-download').onclick = () => {
@@ -480,7 +507,7 @@ bind('discard', () => {
   }
 });
 bind('import-file', async () => {
-  const [file] = $('import-file').files;
+  const files = [...$('import-file').files];
   $('import-file').value = '';
-  if (file) await importDraft(file);
+  if (files.length) await importDrafts(files);
 }, 'onchange');

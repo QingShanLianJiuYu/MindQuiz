@@ -28,7 +28,8 @@
         <button id="revise">修订原测试</button>
         <label>新测试 ID<input id="new-id" placeholder="例如 resume-task" maxlength="48" spellcheck="false" autocomplete="off"></label>
         <div class="row"><button id="blank">空白新建</button><button id="copy">复制来源</button></div>
-        <label class="upload">导入本机 JSON<input type="file" id="import-file" accept=".json,application/json"></label>
+        <label class="upload">导入本机 JSON<input type="file" id="import-file" multiple accept=".json,application/json"></label>
+        <p>可同时选取同一测试的 1 至 12 份导出文件。核对后按版本排列，打开最新版。</p>
         <section id="revisions" hidden>
           <h2>版本记录</h2>
           <p id="source-info"></p>
