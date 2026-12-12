@@ -78,7 +78,7 @@ test('a stale attempt cannot replace a new attempt timer', ({ mock }) => {
 });
 
 test('a rapid repeat on Next compares raw touch positions even when the click is relocated', () => {
-  function blocked({ down = {}, click = {}, cancel = false, question = '2' } = {}) {
+  function blocked({ down = {}, click = {}, cancel = false, question = '2', first = 'next-question', second = 'select-option' } = {}) {
     const listeners = {};
     const current = { textContent: '1' };
     guardQuizAdvanceTap({
@@ -88,13 +88,13 @@ test('a rapid repeat on Next compares raw touch positions even when the click is
     const touch = { isTrusted: true, pointerType: 'touch', pointerId: 4, clientX: 328.5, clientY: 596.25 };
     const target = action => ({ closest: () => ({ dataset: { action } }) });
     listeners.pointerdown(touch);
-    listeners.click({ ...touch, target: target('next-question'), clientX: 329, clientY: 596, timeStamp: 100 });
+    listeners.click({ ...touch, target: target(first), clientX: 329, clientY: 596, timeStamp: 100 });
     current.textContent = question;
     listeners.pointerdown({ ...touch, pointerId: 5, ...down });
     if (cancel) listeners.pointercancel();
     let prevented = false, stopped = false;
     listeners.click({
-      ...touch, pointerId: 5, target: target('select-option'), clientX: 328, clientY: 587, timeStamp: 120,
+      ...touch, pointerId: 5, target: target(second), clientX: 328, clientY: 587, timeStamp: 120,
       preventDefault() { prevented = true; },
       stopImmediatePropagation() { stopped = true; },
       ...click,
@@ -104,6 +104,14 @@ test('a rapid repeat on Next compares raw touch positions even when the click is
   }
 
   assert.equal(blocked(), true);
+  for (const first of ['next-question', 'go-back']) {
+    for (const second of ['select-option', first, 'candidate-draft', null]) {
+      assert.equal(blocked({ first, second }), true);
+      assert.equal(blocked({ first, second, question: '1' }), false);
+      assert.equal(blocked({ first, second, click: { timeStamp: 451 } }), false);
+    }
+  }
+  assert.equal(blocked({ first: 'select-option' }), false);
   assert.equal(blocked({ down: { clientY: 590.25 } }), true);
   assert.equal(blocked({ down: { clientY: 589.25 }, click: { clientY: 591 } }), false);
   assert.equal(blocked({ click: { timeStamp: 450 } }), true);

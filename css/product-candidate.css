@@ -14,7 +14,7 @@ body.mq-product {
   background: var(--mq-paper);
   background-image: none;
   color: var(--mq-ink);
-  font: 16px/1.65 system-ui, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font: 1rem/1.65 system-ui, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
 .mq-product [data-topic='spirit-animal'] { --mq-accent: #873c29; --mq-wash: #f2e1d6; }

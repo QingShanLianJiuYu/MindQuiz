@@ -100,10 +100,84 @@ async function journey(browser, width, height) {
   }
 }
 
+// Walk back over completed questions, then verify all preserved answers on
+// the way forward. A second touch can land on a label, not only a button.
+async function reviewAnswers(browser, width, height) {
+  const page = await browser.newPage({ viewport: { width, height }, hasTouch: true, isMobile: true });
+  const action = name => page.locator('[data-action="' + name + '"]');
+  const current = page.locator('[data-quiz-current]');
+  const selected = page.locator('[data-option-index][aria-pressed=true]');
+  const answers = shop ? 'ACBDADC' : 'CDBADBBCAC';
+  const retained = [];
+  page.setDefaultTimeout(6000);
+  try {
+    await page.goto(shop ? site.url : site.url + 'tests/spirit-animal');
+    await action('start-test').tap();
+    await page.evaluate(() => document.fonts.ready);
+    for (const [i, answer] of [...answers].entries()) {
+      const choice = action('select-option').nth('ABCD'.indexOf(answer));
+      retained.push(await choice.getAttribute('data-option-id'));
+      await choice.tap();
+      if (i < answers.length - 1) await action('next-question').tap();
+    }
+    for (let i = answers.length - 1; i > 0; --i) {
+      // Space deliberate navigation gestures beyond the double-tap window.
+      await page.waitForTimeout(400);
+      const back = action('go-back');
+      await back.scrollIntoViewIfNeeded();
+      const box = await measure(back);
+      assert.ok(box.visible);
+      await page.touchscreen.tap(...box.point);
+      await page.touchscreen.tap(...box.point);
+      assert.equal(await current.innerText(), String(i), 'One rapid gesture must go back one question');
+      assert.equal(await selected.getAttribute('data-option-id'), retained[i - 1]);
+      assert.equal(await page.locator('[data-quiz-answered]').innerText(), String(answers.length));
+      if (!shop) assert.equal(await action('candidate-draft').isChecked(), false);
+      assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+    }
+    for (const [i, expected] of retained.entries()) {
+      assert.equal(await current.innerText(), String(i + 1));
+      assert.equal(await selected.getAttribute('data-option-id'), expected);
+      await action('next-question').press('Enter');
+    }
+    assert.equal(await page.locator('[data-result-key]').getAttribute('data-result-key'), shop ? 'r1' : 'fox');
+    console.log(JSON.stringify({ engine: engine.name(), width, height, review: answers, preserved: retained.length }));
+  } finally {
+    await page.close();
+  }
+}
+
+// Simulate a larger root font without scaling the browser viewport.
+async function largeType(browser) {
+  const page = await browser.newPage({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true });
+  page.setDefaultTimeout(6000);
+  try {
+    await page.goto(shop ? site.url : site.url + 'tests/spirit-animal');
+    await page.locator('[data-action="start-test"]').press('Enter');
+    const last = page.locator('[data-option-index="3"]');
+    for (const size of [24, 32]) {
+      await page.evaluate(px => { document.documentElement.style.fontSize = px + 'px'; }, size);
+      const actual = await last.locator('span:last-child').evaluate(el => getComputedStyle(el).fontSize);
+      assert.equal(actual, size + 'px', 'Answer text should respect the reader’s font size');
+      await last.scrollIntoViewIfNeeded();
+      assert.ok((await measure(last)).visible, 'The last answer must be readable at the larger size');
+      await last.press('Enter');
+      assert.equal(await last.getAttribute('aria-pressed'), 'true');
+      await page.locator('[data-action="next-question"]').press('Enter');
+      assert.equal(await page.locator('[data-quiz-current]').innerText(), size === 24 ? '2' : '3');
+    }
+    console.log(JSON.stringify({ engine: engine.name(), shop, rootFontPx: [24, 32], keyboard: true }));
+  } finally {
+    await page.close();
+  }
+}
+
 let browser;
 try {
   browser = await engine.launch({ executablePath });
+  await largeType(browser);
   for (const [width, height] of [[320, 568], [375, 667], [360, 740], [390, 844]]) await journey(browser, width, height);
+  for (const [width, height] of [[320, 568], [375, 667]]) await reviewAnswers(browser, width, height);
 } finally {
   await browser?.close();
   await site.close();

@@ -12,7 +12,7 @@ export function guardQuizAdvanceTap(content) {
   if (touchGuardedPanels.has(content)) return;
   touchGuardedPanels.add(content);
   let touchDown;
-  let previousAdvance;
+  let previousMove;
 
   content.addEventListener('pointerdown', event => {
     touchDown = event.isTrusted && event.pointerType === 'touch' ? event : undefined;
@@ -24,20 +24,22 @@ export function guardQuizAdvanceTap(content) {
     const trustedTouch = event.isTrusted && down && (event.pointerType === 'touch'
       ? down.pointerId === event.pointerId : sameTouchPoint(down, event));
     if (!trustedTouch) {
-      previousAdvance = undefined;
+      previousMove = undefined;
       return;
     }
 
     const action = event.target.closest('[data-action]')?.dataset.action;
     const question = content.querySelector('[data-quiz-current]')?.textContent;
-    if (action === 'select-option' && question && previousAdvance && previousAdvance.question !== question
-        && event.timeStamp - previousAdvance.timeStamp <= repeatWindowMs && sameTouchPoint(previousAdvance, down)) {
+    // A redraw can put any control (even a label with a default action)
+    // under the same finger. Cancel only the repeat on a different question.
+    if (question && previousMove && previousMove.question !== question
+        && event.timeStamp - previousMove.timeStamp <= repeatWindowMs && sameTouchPoint(previousMove, down)) {
       event.preventDefault();
       event.stopImmediatePropagation();
       return;
     }
 
-    previousAdvance = action === 'next-question' && question
+    previousMove = (action === 'next-question' || action === 'go-back') && question
       ? { question, timeStamp: event.timeStamp, clientX: down.clientX, clientY: down.clientY }
       : undefined;
   }, { capture: true });

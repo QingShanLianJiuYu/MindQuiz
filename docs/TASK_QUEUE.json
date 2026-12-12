@@ -4681,11 +4681,13 @@
       "started_from": "d6d50f7e904484c5bcb3b47714471180f0e15ee5",
       "acceptance": [
         "在 A 和独立 D 上先正常选择再逐题连按上一题，核对题号、选项和计分",
-        "覆盖异位改答、慢速返回、正常连续键盘操作，实测两引擎和不同屏幕，保留原始失败与回归结果"
+        "覆盖异位改答、慢速返回、正常连续键盘操作，实测两引擎和不同屏幕，保留原始失败与回归结果",
+        "保持原有进度偏好，未主动勾选不写入，已主动勾选的进度继续保留。"
       ],
       "files": [
         "js/quizModal.js",
-        "tests/ci/product-candidate-touch-browser.mjs"
+        "tests/ci/product-short-screen-browser.mjs",
+        "tests/ci/quiz-attempt-lifecycle.test.mjs"
       ],
       "tested_code": null,
       "evidence": [],
@@ -4693,6 +4695,31 @@
       "blocker": null,
       "unblock_when": null,
       "next": "对已作答题实测回退方向的重复触摸。"
+    },
+    {
+      "id": "MQD-149",
+      "stage": "V3.4",
+      "track": "D",
+      "title": "大字号下放大答题选项正文",
+      "user_value": "阅读题目和选项时都能使用浏览器的偏好字号",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "911d2790e8338820b859a38ba310c7da6c69a76c",
+      "acceptance": [
+        "核对 150% 与 200% 根字号下候选与工作台的选项正文倍率，完整读答和键盘改选",
+        "保留常规字号屏幕布局，复核短屏和双引擎"
+      ],
+      "files": [
+        "css/product-candidate.css",
+        "tests/ci/product-short-screen-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "将整体候选正文改为相对于根字号并验证。"
     }
   ]
 }
