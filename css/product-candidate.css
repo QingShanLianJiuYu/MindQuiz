@@ -83,6 +83,8 @@ body.mq-product {
 
 .mq-product .mq-sitebar {
   display: flex;
+  /* Allow the full-size wordmark and navigation to wrap at the reader's font size. */
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   min-height: 70px;
@@ -98,7 +100,7 @@ body.mq-product {
   text-decoration: none;
 }
 .mq-product .mq-brand strong { font-size: 1.43rem; letter-spacing: -.055em; }
-.mq-product .mq-site-nav { display: flex; align-items: center; justify-content: flex-end; gap: clamp(6px, 2vw, 24px); }
+.mq-product .mq-site-nav { display: flex; flex-wrap: wrap; max-width: 100%; align-items: center; justify-content: flex-end; gap: clamp(6px, 2vw, 24px); }
 .mq-product .mq-site-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; text-decoration: none; font-weight: 620; }
 .mq-product .mq-site-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 

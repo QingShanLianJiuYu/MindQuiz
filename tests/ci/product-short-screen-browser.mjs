@@ -216,7 +216,18 @@ async function rotate(browser) {
       assert.ok(await last.evaluate(node => node === document.activeElement));
       assert.equal(await last.evaluate(node => getComputedStyle(node).fontSize), '32px');
       await page.setViewportSize(viewport);
-      await page.waitForFunction(({ width, height }) => innerWidth === width && innerHeight === height, viewport);
+      const dimensions = () => page.evaluate(() => ({
+        width: innerWidth, height: innerHeight, documentWidth: document.documentElement.scrollWidth,
+        visualWidth: visualViewport?.width,
+      }));
+      try {
+        await page.waitForFunction(({ width, height }) => innerWidth === width && innerHeight === height, viewport);
+      } catch (error) {
+        console.error({ requested: viewport, measured: await dimensions() });
+        throw error;
+      }
+      const actual = await dimensions();
+      assert.ok(actual.documentWidth <= viewport.width, JSON.stringify(actual));
       await page.waitForFunction(node => {
         const rect = node.getBoundingClientRect();
         return rect.top >= 0 && rect.bottom <= innerHeight;

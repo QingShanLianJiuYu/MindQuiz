@@ -4810,6 +4810,31 @@
       "blocker": null,
       "unblock_when": null,
       "next": "复验精确提交，保留越界坐标和命中判断。"
+    },
+    {
+      "id": "MQD-153",
+      "stage": "V3.4",
+      "track": "A",
+      "title": "大字和不同中文字体下保留完整移动视口",
+      "user_value": "目录导航不再撑宽整页，转屏后仍能看清选项与操作",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "57dd5a4763c80a5b567872ce9f0f3fd3caaa2ac5",
+      "acceptance": [
+        "在文泉驿正黑下复现宽度超出和方向切换超时，保留精确尺寸与命中断言",
+        "对照 Noto CJK 和文泉驿，实测横竖屏、大小字号的目录及 D，核对最新托管结果"
+      ],
+      "files": [
+        "css/product-candidate.css",
+        "tests/ci/product-short-screen-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "允许导航和操作按可用宽度自然换行，实测 375 与 320。"
     }
   ]
 }
