@@ -4268,7 +4268,7 @@
       "depends_on": [
         "MQD-135"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "66b44b4effbc7648dfdba96e96d67641d7657328",
       "acceptance": [
         "实测另页替换同项、两页接近同时首次保存，逐页核对告知和最终条目",
@@ -4284,12 +4284,18 @@
         "tests/ci/candidate-deployment-rehearsal.mjs",
         "tests/ci/product-browser.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
+      "evidence": [
+        "docs/evidence/v34/summary/initial.md",
+        "docs/evidence/v34/before/transient-chromium.out",
+        "docs/evidence/v34/integration/webkit-product-summary-conflicts-browser-a.log",
+        "docs/evidence/v34/README.md",
+        "docs/evidence/v34/integration/results.json"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "用真实双页复现，统一保存和清除写入边界。"
+      "next": "保留同源锁协调范围。跨设备、旧页和无锁环境没有强互斥保证。"
     },
     {
       "id": "MQD-137",
@@ -4299,7 +4305,7 @@
       "user_value": "读者能理解为何会得到该角色，保留旧摘要与原始得分",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "66b44b4effbc7648dfdba96e96d67641d7657328",
       "acceptance": [
         "落实独立报告版本及主辅分依据，保持五项权重和原有题目",
@@ -4309,14 +4315,24 @@
         "js/productContent.js",
         "js/productView.js",
         "scripts/content-workbench/project-view.mjs",
-        "tests/ci/product-content.test.mjs"
+        "tests/ci/product-content.test.mjs",
+        ".github/workflows/quality.yml",
+        "css/product-candidate.css",
+        "js/productArt.js",
+        "js/productShare.js",
+        "tests/ci/product-role-journey-browser.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
+      "tested_code": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
+      "evidence": [
+        "docs/evidence/v34/integration/chromium-product-role-journey-browser-a.log",
+        "docs/evidence/v34/compat/webkit.jsonl",
+        "docs/evidence/v34/README.md",
+        "docs/evidence/v34/integration/results.json"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "落实独立报告版本及主辅分依据，保持五项权重和原有题目"
+      "next": "报告升为 v2，向前或回退不重算不覆盖不同版的摘要。按 MQ-003 待审。"
     },
     {
       "id": "MQD-138",
@@ -4326,7 +4342,7 @@
       "user_value": "让第一次来的人愿意点开测试、读懂结果并自由决定是否邀请朋友",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "66b44b4effbc7648dfdba96e96d67641d7657328",
       "acceptance": [
         "以短屏及桌面实走测试到分享路径，优先消除高影响问题",
@@ -4338,14 +4354,23 @@
         "js/productArt.js",
         "js/productShare.js",
         "tests/ci/product-role-journey-browser.mjs",
-        ".github/workflows/quality.yml"
+        ".github/workflows/quality.yml",
+        "js/productContent.js",
+        "scripts/content-workbench/project-view.mjs",
+        "tests/ci/product-content.test.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
+      "tested_code": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
+      "evidence": [
+        "docs/evidence/v34/screen/390-1-home.png",
+        "docs/evidence/v34/screen/390-8-role.png",
+        "docs/evidence/v34/integration/webkit-product-role-journey-browser-c.log",
+        "docs/evidence/v34/README.md",
+        "docs/evidence/v34/integration/results.json"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "以短屏及桌面实走测试到分享路径，优先消除高影响问题"
+      "next": "验证默认不带角色、主动加入和下载。答题短屏另办 MQD-146。"
     },
     {
       "id": "MQD-139",
@@ -4355,7 +4380,7 @@
       "user_value": "避免入口仍指向旧交接版本和过期报告",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "701c70cc186b18042b577855dd80caa016b2f43a",
       "acceptance": [
         "将原脚本锁到独立检出的功能提交和三套静态清单，保留原版入口",
@@ -4367,12 +4392,15 @@
         ".github/workflows/windows-delivery.yml",
         "docs/RC15.md"
       ],
-      "tested_code": null,
-      "evidence": [],
+      "tested_code": "cb88f8d2ee0445d68b941eafd62eebdcee5f1ad1",
+      "evidence": [
+        "docs/evidence/v34/integration/hosted.json",
+        "docs/evidence/v34/README.md"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "将原脚本锁到独立检出的功能提交和三套静态清单，保留原版入口"
+      "next": "旧版固定源 701c70c，Windows 48998010908。新入口见 MQD-145。"
     },
     {
       "id": "MQD-140",
@@ -4382,7 +4410,7 @@
       "user_value": "保留已写的角色文案，避免人工逐项重录或直接伪造新来源",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "701c70cc186b18042b577855dd80caa016b2f43a",
       "acceptance": [
         "复现原工作台成功而新版本拒绝的已知历史稿，保留普通导入拒绝",
@@ -4395,12 +4423,17 @@
         "tests/ci/workbench-source-browser.mjs",
         ".github/workflows/quality.yml"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
+      "evidence": [
+        "docs/evidence/v34/before/committed-v2.log",
+        "docs/evidence/v34/integration/chromium-workbench-source-browser-c.log",
+        "docs/evidence/v34/README.md",
+        "docs/evidence/v34/integration/results.json"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "复现原工作台成功而新版本拒绝的已知历史稿，保留普通导入拒绝"
+      "next": "另存新稿、保持原稿，仅允许已知的来源和完整版本。"
     },
     {
       "id": "MQD-141",
@@ -4410,7 +4443,7 @@
       "user_value": "读者通过七次选择完成一段有回响的故事，拿到能和朋友聊的结局",
       "priority": "P2",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "26763b04977a76e2aff87aa207926c1b9e425085",
       "acceptance": [
         "从工作台实际录入导出，独立复核四个结局、并列和全部路径",
@@ -4418,14 +4451,26 @@
       ],
       "files": [
         "scripts/content-workbench/examples/night-shop.json",
-        "scripts/build-workbench-candidate.mjs"
+        "scripts/build-workbench-candidate.mjs",
+        ".github/workflows/quality.yml",
+        "scripts/content-workbench/admissions.json",
+        "tests/ci/workbench-build.test.mjs",
+        "tests/ci/workbench-cases-browser.mjs",
+        "tests/ci/workbench-isolation.test.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
+      "tested_code": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
+      "evidence": [
+        "docs/evidence/v34/night-shop/README.md",
+        "docs/evidence/v34/night-shop/internal-review.md",
+        "docs/evidence/v34/night-shop/first.json",
+        "docs/evidence/v34/integration/webkit-workbench-cases-browser-shop.log",
+        "docs/evidence/v34/README.md",
+        "docs/evidence/v34/integration/results.json"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "从工作台实际录入导出，独立复核四个结局、并列和全部路径"
+      "next": "保持 D 独立。插画匹配、首位并列偏好和真实读者体验均待复核。"
     },
     {
       "id": "MQD-142",
@@ -4435,7 +4480,7 @@
       "user_value": "防止改版后显示旧验证结论或无法验证新版本",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "26763b04977a76e2aff87aa207926c1b9e425085",
       "acceptance": [
         "本机复现托管 V3.1 断言失败并保留原记录",
@@ -4445,12 +4490,18 @@
         "tests/ci/content-registry.test.mjs",
         "tests/ci/fixtures/v31-649bbd25-manifest.json"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
+      "evidence": [
+        "docs/evidence/v34/registry/initial.log",
+        "docs/evidence/v34/integration/registry.log",
+        "docs/evidence/v34/integration/hosted.json",
+        "docs/evidence/v34/README.md",
+        "docs/evidence/v34/integration/results.json"
+      ],
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "本机复现托管 V3.1 断言失败并保留原记录"
+      "next": "保留历史清单和旧凭据，后续改版仍须重测真实流程。"
     },
     {
       "id": "MQD-143",
@@ -4460,7 +4511,7 @@
       "user_value": "避免显示已不存在的结果，避免点海豚却打开狐狸",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "26763b04977a76e2aff87aa207926c1b9e425085",
       "acceptance": [
         "另一页清除或改变摘要后撤销过时的成功提示并可重试，保留正在读的报告和分享预览",
@@ -4471,14 +4522,21 @@
         "js/productStorage.js",
         "js/main.js",
         "scripts/candidate-build/project-entry.mjs",
-        "tests/ci/product-summary-conflicts-browser.mjs"
+        "tests/ci/product-summary-conflicts-browser.mjs",
+        "js/productView.js"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
+      "evidence": [
+        "docs/evidence/v34/before/storage-event-chromium.out",
+        "docs/evidence/v34/before/reader-red-1.out",
+        "docs/evidence/v34/integration/chromium-product-summary-conflicts-browser-c.log",
+        "docs/evidence/v34/README.md",
+        "docs/evidence/v34/integration/results.json"
+      ],
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "另一页清除或改变摘要后撤销过时的成功提示并可重试，保留正在读的报告和分享预览"
+      "next": "保留用户当前答卷。撤下失效历史副本、同步提示和焦点。"
     },
     {
       "id": "MQD-144",
@@ -4488,21 +4546,29 @@
       "user_value": "只导出了最新版时仍能发现尚未导出的中间版本",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "26763b04977a76e2aff87aa207926c1b9e425085",
       "acceptance": [
         "真实复现 v2 未导出而 v3 已确认的切换情形，保护最新文件和旧快照",
         "双引擎核实取消、旧版保留和正常导出流程"
       ],
       "files": [
-        "scripts/content-workbench/editor.js"
+        "scripts/content-workbench/editor.js",
+        "tests/ci/workbench-cases-boundaries.mjs",
+        "tests/ci/workbench-source-browser.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
+      "evidence": [
+        "docs/evidence/v34/before/migration-webkit.out",
+        "docs/evidence/v34/integration/webkit-native.log",
+        "docs/evidence/v34/integration/webkit-workbench-source-browser-c.log",
+        "docs/evidence/v34/README.md",
+        "docs/evidence/v34/integration/results.json"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "真实复现 v2 未导出而 v3 已确认的切换情形，保护最新文件和旧快照"
+      "next": "逐份导出并确认文件。页面异常终止仍须依靠磁盘导出恢复。"
     },
     {
       "id": "MQD-145",
@@ -4512,7 +4578,7 @@
       "user_value": "让负责人只选体验内容即可复建，免手工拼接检出与构建命令",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
       "acceptance": [
         "从固定源独立复建所有范围，不给普通包增加编辑或草稿文件",
@@ -4525,12 +4591,77 @@
         "docs/evidence/v34/profiles.json",
         "docs/RC15.md"
       ],
-      "tested_code": null,
-      "evidence": [],
+      "tested_code": "b5ccd8052bc53d49a1f3da362a820adbd67bd22e",
+      "evidence": [
+        "docs/evidence/v34/owner/local.json",
+        "docs/evidence/v34/owner/windows.json",
+        "docs/evidence/v34/profiles.json",
+        "docs/evidence/v34/README.md",
+        "docs/evidence/v34/integration/hosted.json"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "重跑准确功能提交及每项入口，复核固定脚本文件。"
+      "next": "严格区分托管 Windows、Linux 退出实测与负责人接收。MQD-116 待私人渠道。"
+    },
+    {
+      "id": "MQD-146",
+      "stage": "V3.4",
+      "track": "D",
+      "title": "短屏答题不漏读末项",
+      "user_value": "在能点下一题前看清第四个选项，避免误以为只有三个选项",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-138",
+        "MQD-141"
+      ],
+      "status": "RUNNING",
+      "started_from": "b5ccd8052bc53d49a1f3da362a820adbd67bd22e",
+      "acceptance": [
+        "对照原屏坐标，375×667 和 390×844 两套题逐题看全四项，320×568 可完整读答，无遮挡和误触",
+        "复查触摸连点、键盘、放大、目录与独立候选隔离，更新精确受测和脚本固定版本"
+      ],
+      "files": [
+        "css/product-candidate.css",
+        "tests/ci/product-short-screen-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/evidence/v34/short/findings.md",
+        "docs/evidence/v34/short/questions.csv"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "复核紧凑版的布局、连续点按和跨浏览器实答。"
+    },
+    {
+      "id": "MQD-147",
+      "stage": "V3.4",
+      "track": "A",
+      "title": "浏览器调整触摸落点后仍阻止二次点按误选",
+      "user_value": "避免点一次下一题却替下一题作答",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "b5ccd8052bc53d49a1f3da362a820adbd67bd22e",
+      "acceptance": [
+        "在 Chromium 390×844 沟通风格连续点按，第二题仍未选择，答题数保持 1",
+        "复查 WebKit、320×600、正常选项、键盘与触摸取消，复建各范围并复验"
+      ],
+      "files": [
+        "scripts/candidate-build/project-entry.mjs",
+        "tests/ci/product-candidate-touch-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/evidence/v34/short/baseline-risk-0.log",
+        "docs/evidence/v34/short/baseline-risk-1.log"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "核对原始触点与合成 click 坐标，验证跨题防误选。"
     }
   ]
 }

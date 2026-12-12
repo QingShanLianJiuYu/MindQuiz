@@ -1,0 +1,126 @@
+{
+  "stage": "V3.4",
+  "branch": "codex/mindquiz-development",
+  "started_from": "66b44b4effbc7648dfdba96e96d67641d7657328",
+  "verified_source": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
+  "windows_helper": "b5ccd8052bc53d49a1f3da362a820adbd67bd22e",
+  "task_commits": {
+    "MQD-136": [
+      "2ca80c4158916f3cd46c96f6e48a4124042ef6cf"
+    ],
+    "MQD-137": [
+      "701c70cc186b18042b577855dd80caa016b2f43a"
+    ],
+    "MQD-138": [
+      "701c70cc186b18042b577855dd80caa016b2f43a"
+    ],
+    "MQD-139": [
+      "cb88f8d2ee0445d68b941eafd62eebdcee5f1ad1"
+    ],
+    "MQD-140": [
+      "26763b04977a76e2aff87aa207926c1b9e425085"
+    ],
+    "MQD-141": [
+      "7a73c0435a38b11b6406dd7f3d819c1f4c286366"
+    ],
+    "MQD-142": [
+      "f4be15886137268e8aa64c0d630821b7e8b75aaa"
+    ],
+    "MQD-143": [
+      "071dea0ec80c861e5e1d96d00c79c33f5735fd69",
+      "381a735d6a184e3693bc2b343a8f5fa3071beb69"
+    ],
+    "MQD-144": [
+      "7d35cd027d31b62e5b8dcd08ffec392108d9a561"
+    ],
+    "MQD-145": [
+      "b5ccd8052bc53d49a1f3da362a820adbd67bd22e"
+    ]
+  },
+  "changed_before_archive": [
+    ".github/workflows/quality.yml",
+    ".github/workflows/windows-delivery.yml",
+    "css/product-candidate.css",
+    "docs/BASELINE.md",
+    "docs/TASK_QUEUE.json",
+    "docs/evidence/v34/night-shop/0-1/command",
+    "docs/evidence/v34/night-shop/0-1/error.log",
+    "docs/evidence/v34/night-shop/0-1/exit",
+    "docs/evidence/v34/night-shop/0-1/results.jsonl",
+    "docs/evidence/v34/night-shop/1-1/command",
+    "docs/evidence/v34/night-shop/1-1/error.log",
+    "docs/evidence/v34/night-shop/1-1/exit",
+    "docs/evidence/v34/night-shop/1-1/results.jsonl",
+    "docs/evidence/v34/night-shop/README.md",
+    "docs/evidence/v34/night-shop/audit.mjs",
+    "docs/evidence/v34/night-shop/browser.mjs",
+    "docs/evidence/v34/night-shop/command",
+    "docs/evidence/v34/night-shop/copy.mjs",
+    "docs/evidence/v34/night-shop/first.exit",
+    "docs/evidence/v34/night-shop/first.json",
+    "docs/evidence/v34/night-shop/internal-review.md",
+    "docs/evidence/v34/night-shop/mapping.json",
+    "docs/evidence/v34/profiles.json",
+    "docs/evidence/v34/registry/initial.log",
+    "docs/evidence/v34/summary/chromium-held.jsonl",
+    "docs/evidence/v34/summary/chromium-held.stderr",
+    "docs/evidence/v34/summary/chromium-initial.jsonl",
+    "docs/evidence/v34/summary/chromium-initial.stderr",
+    "docs/evidence/v34/summary/chromium-internal.jsonl",
+    "docs/evidence/v34/summary/chromium-internal.stderr",
+    "docs/evidence/v34/summary/initial-driver.patch",
+    "docs/evidence/v34/summary/initial.md",
+    "docs/evidence/v34/summary/internal-driver.patch",
+    "docs/evidence/v34/summary/webkit-held.jsonl",
+    "docs/evidence/v34/summary/webkit-held.stderr",
+    "docs/evidence/v34/summary/webkit-initial.jsonl",
+    "docs/evidence/v34/summary/webkit-initial.stderr",
+    "docs/evidence/v34/summary/webkit-internal.jsonl",
+    "docs/evidence/v34/summary/webkit-internal.stderr",
+    "js/main.js",
+    "js/productArt.js",
+    "js/productContent.js",
+    "js/productHistory.js",
+    "js/productShare.js",
+    "js/productStorage.js",
+    "js/productView.js",
+    "scripts/build-workbench-candidate.mjs",
+    "scripts/candidate-build/project-entry.mjs",
+    "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+    "scripts/content-workbench/admissions.json",
+    "scripts/content-workbench/editor.js",
+    "scripts/content-workbench/examples/night-shop.json",
+    "scripts/content-workbench/index.html",
+    "scripts/content-workbench/project-view.mjs",
+    "scripts/internal-candidate/relationship-extension.mjs",
+    "tests/ci/candidate-deployment-rehearsal.mjs",
+    "tests/ci/content-registry.test.mjs",
+    "tests/ci/fixtures/v31-649bbd25-manifest.json",
+    "tests/ci/product-browser.mjs",
+    "tests/ci/product-content.test.mjs",
+    "tests/ci/product-role-journey-browser.mjs",
+    "tests/ci/product-storage.test.mjs",
+    "tests/ci/product-summary-conflicts-browser.mjs",
+    "tests/ci/rebuild-candidate.ps1",
+    "tests/ci/workbench-build.test.mjs",
+    "tests/ci/workbench-cases-boundaries.mjs",
+    "tests/ci/workbench-cases-browser.mjs",
+    "tests/ci/workbench-isolation.test.mjs",
+    "tests/ci/workbench-source-browser.mjs"
+  ],
+  "evidence": "docs/evidence/v34/README.md",
+  "hosted_runs": "docs/evidence/v34/integration/hosted.json",
+  "tasks_at_review": {
+    "VERIFIED": 135,
+    "NEEDS_APPROVAL": 5,
+    "BLOCKED": 4,
+    "DEFERRED": 1,
+    "RUNNING": 2
+  },
+  "next": [
+    "MQD-146",
+    "MQD-147"
+  ],
+  "owner_received": false,
+  "released": false
+}

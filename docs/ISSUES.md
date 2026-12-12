@@ -1,5 +1,9 @@
 # MindQuiz 统一问题台账
 
+## V3.4 续办
+
+P1 · [MQD-146](evidence/v34/short/findings.md) 小店 375×667 七题都可能漏看末项，需逐题核对可读区和点按。P1 · [MQD-147](evidence/v34/short/baseline-risk-0.log) 在 Chromium 390×844 快速连按沟通风格第一题前进按钮，第二次触摸生成的 click 偏移，可能选中第二题 D。WebKit 对照未复现。两项在 `7a73c04` 后继续。MQD-136 至 145 的已验证边界与失败现场见[评审](evidence/v34/README.md)。MQ-001 至 005 和 MQD-119 的环境残项仍开放。
+
 ## V3.3 新增与续办
 
 - **P1 · MQD-119**　十二项候选的连续后退、前进、再次后退现已回到原卡。锁定 Linux WebKit 26 在两种多步刷新下崩溃，冻结版与独立静态页复现。保留受阻，需同一组合通过和单列真实 Safari 证据。[原始现场与复验](evidence/v33/navigation/README.md)

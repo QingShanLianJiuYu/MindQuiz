@@ -1,5 +1,9 @@
 # MindQuiz 原创内容与测评质量方案
 
+## V3.4 报告修订和小店
+
+灵魂动物沿用原题和权重，报告 v2 展开主辅分及对应选择。改版前的完整角色草稿用专用迁移入口，确认另存后仍为待审。[小店工作台原件、计分表和实测](evidence/v34/night-shop/README.md)与[独立审读](evidence/v34/night-shop/internal-review.md)覆盖七题四种结局，保留全部同分项。与任务恢复测试分别单独构建。两项均仅供本机审核。
+
 ## V3.3 加权内容生产
 
 [操作与恢复](HANDOFF.md) · [合同和边界](evidence/v33/contract/README.md) · [原版与修订、原创测试的独立计分](evidence/v33/cases/README.md) · [首发五项最弱依据](evidence/v33/report-basis/README.md)

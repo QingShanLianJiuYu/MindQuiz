@@ -1,0 +1,27 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"engine":"webkit","version":"26.0"}
+{"event":"control","dialogs":1,"old":"[{\"testId\":\"spirit-animal\",\"testName\":\"你的灵魂动物是什么？\",\"winners\":[{\"key\":\"dolphin\",\"name\":\"海豚\"}],\"version\":{\"content\":\"spirit-animal-p02-r01-content-v1\",\"scoring\":\"p02-r01-weighted-highest-ties-v1\",\"report\":\"spirit-animal-v33-report-trial-v3\"},\"completedAt\":\"2026-12-12T16:21:04.853Z\"}]","preserved":true,"enabled":true}
+{"event":"one failed read","errors":1,"dialogs":0,"now":"[{\"testId\":\"spirit-animal\",\"testName\":\"你的灵魂动物是什么？\",\"winners\":[{\"key\":\"fox\",\"name\":\"狐狸\"}],\"version\":{\"content\":\"spirit-animal-p02-r01-content-v1\",\"scoring\":\"p02-r01-weighted-highest-ties-v1\",\"report\":\"spirit-animal-v33-report-trial-v3\"},\"completedAt\":\"2026-12-12T16:21:06.230Z\"}]","preserved":false,"enabled":false,"notice":["已保存结果摘要到本机历史。"]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: A failed read must never authorize replacing existing history
++ actual - expected
+
++ '[{"testId":"spirit-animal","testName":"你的灵魂动物是什么？","winners":[{"key":"fox","name":"狐狸"}],"version":{"content":"spirit-animal-p02-r01-content-v1","scoring":"p02-r01-weighted-highest-ties-v1","report":"spirit-animal-v33-report-trial-v3"},"completedAt":"2026-12-12T16:21:06.230Z"}]'
+- '[{"testId":"spirit-animal","testName":"你的灵魂动物是什么？","winners":[{"key":"dolphin","name":"海豚"}],"version":{"content":"spirit-animal-p02-r01-content-v1","scoring":"p02-r01-weighted-highest-ties-v1","report":"spirit-animal-v33-report-trial-v3"},"completedAt":"2026-12-12T16:21:04.853Z"}]'
+
+    at file:///workspace/work/v34-qa/transient.mjs:56:10
+    at runNextTicks (node:internal/process/task_queues:64:5)
+    at process.processImmediate (node:internal/timers:452:9)
+    at process.callbackTrampoline (node:internal/async_hooks:130:17) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '[{"testId":"spirit-animal","testName":"你的灵魂动物是什么？","winners":[{"key":"fox","name":"狐狸"}],"version":{"content":"spirit-animal-p02-r01-content-v1","scoring":"p02-r01-weighted-highest-ties-v1","report":"spirit-animal-v33-report-trial-v3"},"completedAt":"2026-12-12T16:21:06.230Z"}]',
+  expected: '[{"testId":"spirit-animal","testName":"你的灵魂动物是什么？","winners":[{"key":"dolphin","name":"海豚"}],"version":{"content":"spirit-animal-p02-r01-content-v1","scoring":"p02-r01-weighted-highest-ties-v1","report":"spirit-animal-v33-report-trial-v3"},"completedAt":"2026-12-12T16:21:04.853Z"}]',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

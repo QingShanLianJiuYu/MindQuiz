@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: readonly registry reports actual V3 catalog, variants and related-only practice
+ok 1 - readonly registry reports actual V3 catalog, variants and related-only practice
+  ---
+  duration_ms: 45.082198
+  type: 'test'
+  ...
+# Subtest: registry rejects duplicate test ID
+ok 2 - registry rejects duplicate test ID
+  ---
+  duration_ms: 1.79217
+  type: 'test'
+  ...
+# Subtest: registry rejects duplicate registration ID
+ok 3 - registry rejects duplicate registration ID
+  ---
+  duration_ms: 0.460364
+  type: 'test'
+  ...
+# Subtest: registry rejects wrong route
+ok 4 - registry rejects wrong route
+  ---
+  duration_ms: 1.410855
+  type: 'test'
+  ...
+# Subtest: registry rejects unreviewed route leak
+ok 5 - registry rejects unreviewed route leak
+  ---
+  duration_ms: 0.719234
+  type: 'test'
+  ...
+# Subtest: registry rejects review status missing
+ok 6 - registry rejects review status missing
+  ---
+  duration_ms: 0.600745
+  type: 'test'
+  ...
+# Subtest: registry rejects unsupported formal privacy status
+ok 7 - registry rejects unsupported formal privacy status
+  ---
+  duration_ms: 0.611281
+  type: 'test'
+  ...
+# Subtest: registry rejects unsupported formal release permission
+ok 8 - registry rejects unsupported formal release permission
+  ---
+  duration_ms: 0.773805
+  type: 'test'
+  ...
+# Subtest: registry rejects missing content version
+ok 9 - registry rejects missing content version
+  ---
+  duration_ms: 28.857555
+  type: 'test'
+  ...
+# Subtest: registry rejects different valid WebP at the reviewed path
+ok 10 - registry rejects different valid WebP at the reviewed path
+  ---
+  duration_ms: 17.756977
+  type: 'test'
+  ...
+# Subtest: registry rejects publication handed through
+ok 11 - registry rejects publication handed through
+  ---
+  duration_ms: 0.669328
+  type: 'test'
+  ...
+# Subtest: registry rejects asset rights absent
+ok 12 - registry rejects asset rights absent
+  ---
+  duration_ms: 13.929023
+  type: 'test'
+  ...
+# Subtest: registry rejects incorrect cover
+ok 13 - registry rejects incorrect cover
+  ---
+  duration_ms: 16.888188
+  type: 'test'
+  ...
+# Subtest: registry rejects missing resource
+ok 14 - registry rejects missing resource
+  ---
+  duration_ms: 13.230799
+  type: 'test'
+  ...
+# Subtest: registry rejects incorrect format
+ok 15 - registry rejects incorrect format
+  ---
+  duration_ms: 27.620324
+  type: 'test'
+  ...
+# Subtest: registry rejects invalid recommendation
+ok 16 - registry rejects invalid recommendation
+  ---
+  duration_ms: 1.369282
+  type: 'test'
+  ...
+# Subtest: registry rejects duplicate theme
+ok 17 - registry rejects duplicate theme
+  ---
+  duration_ms: 1.102781
+  type: 'test'
+  ...
+# Subtest: registry rejects versions crossed
+ok 18 - registry rejects versions crossed
+  ---
+  duration_ms: 31.052684
+  type: 'test'
+  ...
+# Subtest: registry rejects wrong engine
+ok 19 - registry rejects wrong engine
+  ---
+  duration_ms: 21.809641
+  type: 'test'
+  ...
+# Subtest: registry rejects wrong weighted key
+ok 20 - registry rejects wrong weighted key
+  ---
+  duration_ms: 35.034201
+  type: 'test'
+  ...
+# Subtest: registry rejects wrong storage scope
+ok 21 - registry rejects wrong storage scope
+  ---
+  duration_ms: 2.305453
+  type: 'test'
+  ...
+# Subtest: V3.1 registry reads the new real branches, observation key and seeded memory policy
+ok 22 - V3.1 registry reads the new real branches, observation key and seeded memory policy
+  ---
+  duration_ms: 349.991547
+  type: 'test'
+  ...
+# Subtest: a new V3.1 build does not inherit receipts from the archived V3.1 run
+ok 23 - a new V3.1 build does not inherit receipts from the archived V3.1 run
+  ---
+  duration_ms: 363.142476
+  type: 'test'
+  ...
+# Subtest: V3.1 registry rejects branch, visual key and generated scorer changes
+ok 24 - V3.1 registry rejects branch, visual key and generated scorer changes
+  ---
+  duration_ms: 512.139534
+  type: 'test'
+  ...
+# Subtest: only archived bytes match V3.1 receipts and a storage contradiction still fails
+ok 25 - only archived bytes match V3.1 receipts and a storage contradiction still fails
+  ---
+  duration_ms: 23.594509
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2200.414155

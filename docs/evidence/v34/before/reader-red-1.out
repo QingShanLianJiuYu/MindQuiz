@@ -1,0 +1,35 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"event":"start","engine":"webkit","version":"26.0","digest":"cc5fc78d57d33369361cb631f9a35456c0221e48cdfaac7734ebb03848010fed","origin":"http://127.0.0.1:39017"}
+{"event":"while-dialog-open","replace":false,"prompt":"本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？","old":{"key":"dolphin","hash":"14784f0e90dfcdb605830b33e50a49b66bbf021bd2d0673945d78cd73af81415"},"beforeAccept":null}
+{"event":"readback","title":null,"stored":null}
+{"event":"after-confirm","replace":false,"stored":null,"feedbackA":{"message":"本机摘要已有变化，本次没有保存。请核对后再保存。","enabled":true,"success":false}}
+{"event":"pass","scenario":"clear"}
+{"event":"while-dialog-open","replace":true,"prompt":"本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？","old":{"key":"dolphin","hash":"ead973e7a5dd2147ce3aef7cfe5b7e69ee6c7690cd45c6bc4dabc4b13a1a185a"},"beforeAccept":{"key":"wolf","hash":"62d65548150a978ca99dfb69316281e70d8aff72abbcf729eb14e932bc09e662"}}
+{"event":"readback","title":"狼","stored":{"key":"wolf","hash":"62d65548150a978ca99dfb69316281e70d8aff72abbcf729eb14e932bc09e662"}}
+{"event":"after-confirm","replace":true,"stored":{"key":"wolf","hash":"62d65548150a978ca99dfb69316281e70d8aff72abbcf729eb14e932bc09e662"},"feedbackA":{"message":"本机摘要已有变化，本次没有保存。请核对后再保存。","enabled":true,"success":false}}
+{"event":"pass","scenario":"replace"}
+{"event":"readback","title":"海豚","stored":{"key":"dolphin","hash":"cccc6911d20ef629b2db5cc8f3d2c8d8f57e1d38fe2e1b72ccc6cb1d3fd005e2"}}
+{"event":"first-saves","roles":["dolphin","fox"],"prompts":[[],[]],"notices":[{"message":"已保存结果摘要到本机历史。","enabled":false,"success":true},{"message":"其他页面正在更新摘要，请稍后再保存。","enabled":true,"success":false}],"stored":{"key":"dolphin","hash":"cccc6911d20ef629b2db5cc8f3d2c8d8f57e1d38fe2e1b72ccc6cb1d3fd005e2"}}
+{"event":"pass","scenario":"first"}
+{"event":"held-lock","notice":{"message":"其他页面正在更新摘要，请稍后再保存。","enabled":true,"success":false},"stored":null}
+{"event":"readback","title":"狐狸","stored":{"key":"fox","hash":"edac5d9ce7677977672f778dc9be96d3d33a5ffc5ec7af1327eaccd7e1c5f9eb"}}
+{"event":"after-release-retry","notice":{"message":"已保存结果摘要到本机历史。","enabled":false,"success":true},"stored":{"key":"fox","hash":"edac5d9ce7677977672f778dc9be96d3d33a5ffc5ec7af1327eaccd7e1c5f9eb"}}
+{"event":"pass","scenario":"held-lock"}
+saved-clear locator.waitFor: Timeout 8000ms exceeded.
+Call log:
+[2m  - waiting for locator('#modal-content').locator('.mq-history-reader h2').filter({ hasText: '这条摘要已在其他页面清除' }) to be visible[22m
+
+    at checkExpiredReader (/workspace/work/v34-review/reader-suite.mjs:158:46)
+    at async afterSave (/workspace/work/v34-review/reader-suite.mjs:198:3)
+    at async file:///workspace/work/v34-review/reader-suite.mjs:308:47 {
+  name: 'TimeoutError'
+}
+saved-replace locator.waitFor: Timeout 8000ms exceeded.
+Call log:
+[2m  - waiting for locator('#modal-content').locator('.mq-history-reader h2').filter({ hasText: '这条摘要已在其他页面更新' }) to be visible[22m
+
+    at checkExpiredReader (/workspace/work/v34-review/reader-suite.mjs:158:46)
+    at async afterSave (/workspace/work/v34-review/reader-suite.mjs:198:3)
+    at async file:///workspace/work/v34-review/reader-suite.mjs:308:47 {
+  name: 'TimeoutError'
+}

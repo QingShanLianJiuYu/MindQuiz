@@ -1,5 +1,19 @@
 # MindQuiz 研发恢复
 
+## V3.4 体验和恢复
+
+Windows 按[六入口说明](RC15.md)操作。开发恢复先核对 `git status -sb`、`git rev-parse HEAD` 和 [任务队列](TASK_QUEUE.json)，保留未提交工作。产品检查点为 `7a73c0435a38b11b6406dd7f3d819c1f4c286366`，在独立检出下运行下列命令。可将文件名换成 `resume-task.json` 体验前一份 D。
+
+```sh
+npm ci --prefix scripts/candidate-build --no-audit --no-fund
+out=$(mktemp -d)
+node scripts/build-workbench-candidate.mjs scripts/content-workbench/examples/night-shop.json "$out/shop"
+node scripts/build-workbench-candidate.mjs --verify "$out/shop"
+node scripts/build-workbench-candidate.mjs --serve "$out/shop"
+```
+
+打开终端显示的环回地址，每步成功再继续。选 4、2、3、1、3、2、1，查看补星修伞铺。工作台继续用下方内部十二项及检查器命令。历史灵魂动物试稿须从「迁移旧版角色草稿」确认另存。普通导入保留严格版本检查。逐版导出和核对。先复验 [MQD-146](evidence/v34/short/findings.md) 与 [MQD-147](evidence/v34/short/baseline-risk-0.log)。以下 V3.3 说明仅适用于其标明的提交。
+
 ## V3.3 体验和恢复
 
 当前功能源为 `beeb059dc7858e6e59323870e0602913703f7e42`。证据归档另有后续提交。先在 `codex/mindquiz-development` 核对 `git status --short --branch` 和远端 SHA，保留既有工作。需要准确重建时使用新目录的独立检出。以下命令在该提交的项目根目录、Node.js 22 和 Bash 下执行。Windows 使用者体验固定五项可直接看 [PowerShell 复建](RC15.md)。那份脚本锁定旧源码，仅复建原有范围。

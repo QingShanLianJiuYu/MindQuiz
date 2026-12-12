@@ -1,5 +1,9 @@
 # MindQuiz 持续研发状态
 
+## V3.4 可体验版本
+
+从 `66b44b4` 接续。产品 `7a73c04` 已通过本机双引擎、Linux 六作业和 Windows。六入口脚本 `b5ccd80` 单独通过 Windows。[体验说明](RC15.md) · [证据和已知问题](evidence/v34/README.md) · [任务提交](V3.4.review.json)。角色报告和分享、跨页历史、工作台旧版迁移和逐份导出、第二份独立小店故事已入研发线。继续修 MQD-146 短屏漏读和 MQD-147 连击误选。MQD-017、019、116、119 保留各自阻塞，MQD-018 暂缓。五项正式批准仍开放。
+
 ## V3.3 当前工作
 
 统一研发线 `codex/mindquiz-development` 从 `88ad931188ad04a1eaab490e167144fd4a151fbe` 开工。功能验收固定到 `beeb059dc7858e6e59323870e0602913703f7e42`。之后的记录、审读和隔离试作请按 [V3.3 评审](V3.3.review.json) 及 [任务队列](TASK_QUEUE.json) 区分。未合并 main、发布站点或上传内部包。
