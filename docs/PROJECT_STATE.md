@@ -1,12 +1,14 @@
 # MindQuiz 持续研发状态
 
-## 分享卡验收
+## 当前产品与复建 · 2026-12-13 上海
 
-[试用入口](RC15.md)与[分享复核](evidence/v34/cards/README.md)固定到产品 1969c7f、同屏练习 be2e3ad 及复建脚本 360e974。MQD-161 已验证。MQD-162 以 23aa99d 和 5cf612f 复验，旧日期字段保持原样。
+[上手实屏](../README.md) · [Windows 使用步骤](RC15.md) · [验收和复跑](evidence/v34/notice/README.md) · [任务队列](TASK_QUEUE.json) · [恢复](HANDOFF.md)
 
-## 交付核验 · 2026-12-13
+从 `66b44b4` 继续。主产品与编辑器 `23aa99d`，同屏单题 `be2e3ad`，七入口脚本 `5cf612f`。候选源码、脚本与证据归档分开。新增 MQD-136 至 162 均在相应技术范围内验证。最新产品源的 60 个本机进程、另测 64 条浏览器检查、Linux 六项和 Windows 通过。固定脚本在 Windows 实跑七个入口。
 
-从 [V3.4 记录](V3.4.review.json) 恢复。MQD-155 至 160 已验证。[答卷复核与续答](evidence/v34/score/README.md) 对应 2d19c62，[同屏练习](evidence/v34/pair/README.md) 对应 be2e3ad，[七入口脚本](evidence/v34/turn/README.md) 对应 bb40109。旧包中两类卡同名，[实包复核](evidence/v34/receipt/README.md)已保留。MQD-161 测试 1969c7f 和 360e974 的新文件名，正式批准和收件人体验仍未取得。
+本轮保留[故事与角色](evidence/v34/README.md)、[跨页与还原](evidence/v34/conflict/README.md)、[评分](evidence/v34/score/README.md)、[同屏](evidence/v34/pair/README.md)、[七入口](evidence/v34/turn/README.md)、[撤回](evidence/v34/receipt/README.md)、[卡片区分](evidence/v34/cards/README.md)和[提示校准](evidence/v34/notice/README.md)。以前的发布条件仍有效。
+
+队列 162 项，其中 152 项技术验证、5 项待审批、4 项受阻、1 项暂缓。MQD-116 需要负责人设备上的实际复建或获准的精确私有交付与接收记录。MQD-017 需要真机、真实 Safari 与完整读屏，MQD-019 需要控制台映射，MQD-119 保留锁定 WebKit 26 的独立刷新问题。MQD-018 须获同意并具备观察条件。先核对[外部体验任务](RC10-EXTERNAL-ACCEPTANCE.md)首个阻点，独立决定[五项签收](RC21-RELEASE-DECISIONS.md)。未合并 main、公开部署或外传内部体验包。
 
 ## 早期移动体验版本
 

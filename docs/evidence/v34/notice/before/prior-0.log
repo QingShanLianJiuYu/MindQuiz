@@ -1,0 +1,141 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"engine":"chromium","version":"141.0.7390.37","digest":"88024c7908879b94003f2c46c55bf54ffecfb7b422a213364da6ee8fac85a7b8"}
+{"scenario":"intro","passed":true}
+finish AssertionError [ERR_ASSERTION]: The input did not match the regular expression /结果摘要只包含.*保存时间.*续答进度单独保存/. Input:
+
+'本机只保存测试和最高分结果的名称与标识、完成时间，以及题目、计分和解释版本。'
+
+    at staleAnswer (tests/ci/product-draft-conflicts-browser.mjs:103:12)
+    at async tests/ci/product-draft-conflicts-browser.mjs:194:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '本机只保存测试和最高分结果的名称与标识、完成时间，以及题目、计分和解释版本。',
+  expected: /结果摘要只包含.*保存时间.*续答进度单独保存/,
+  operator: 'match',
+  diff: 'simple'
+}
+finish-saved AssertionError [ERR_ASSERTION]: The input did not match the regular expression /结果摘要只包含.*保存时间.*续答进度单独保存/. Input:
+
+'本机只保存测试和最高分结果的名称与标识、完成时间，以及题目、计分和解释版本。'
+
+    at staleAnswer (tests/ci/product-draft-conflicts-browser.mjs:103:12)
+    at async tests/ci/product-draft-conflicts-browser.mjs:194:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '本机只保存测试和最高分结果的名称与标识、完成时间，以及题目、计分和解释版本。',
+  expected: /结果摘要只包含.*保存时间.*续答进度单独保存/,
+  operator: 'match',
+  diff: 'simple'
+}
+edit AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /需要重新开始/. Input:
+
+'本次答题未保存，下次打开时需要重新开始。'
+
+    at staleAnswer (tests/ci/product-draft-conflicts-browser.mjs:119:12)
+    at async tests/ci/product-draft-conflicts-browser.mjs:194:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '本次答题未保存，下次打开时需要重新开始。',
+  expected: /需要重新开始/,
+  operator: 'doesNotMatch',
+  diff: 'simple'
+}
+go-back AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /需要重新开始/. Input:
+
+'本次答题未保存，下次打开时需要重新开始。'
+
+    at staleAnswer (tests/ci/product-draft-conflicts-browser.mjs:119:12)
+    at async tests/ci/product-draft-conflicts-browser.mjs:194:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '本次答题未保存，下次打开时需要重新开始。',
+  expected: /需要重新开始/,
+  operator: 'doesNotMatch',
+  diff: 'simple'
+}
+next-question AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /需要重新开始/. Input:
+
+'本次答题未保存，下次打开时需要重新开始。'
+
+    at staleAnswer (tests/ci/product-draft-conflicts-browser.mjs:119:12)
+    at async tests/ci/product-draft-conflicts-browser.mjs:194:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '本次答题未保存，下次打开时需要重新开始。',
+  expected: /需要重新开始/,
+  operator: 'doesNotMatch',
+  diff: 'simple'
+}
+disable AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /需要重新开始/. Input:
+
+'本次答题未保存，下次打开时需要重新开始。'
+
+    at staleAnswer (tests/ci/product-draft-conflicts-browser.mjs:119:12)
+    at async tests/ci/product-draft-conflicts-browser.mjs:194:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '本次答题未保存，下次打开时需要重新开始。',
+  expected: /需要重新开始/,
+  operator: 'doesNotMatch',
+  diff: 'simple'
+}
+{"scenario":"restart","passed":true}
+{"scenario":"revised-restart","passed":true}
+revised-resume AssertionError [ERR_ASSERTION]: Do not jump to an unseen draft
+
+1 !== 0
+
+    at revisedResume (tests/ci/product-draft-conflicts-browser.mjs:138:10)
+    at async tests/ci/product-draft-conflicts-browser.mjs:193:46 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+cleared-resume AssertionError [ERR_ASSERTION]: The input did not match the regular expression /本机进度已改变/. Input:
+
+'MindQuiz\n' +
+  '心测\n' +
+  '返回测试目录\n' +
+  '\n' +
+  '趣味故事\n' +
+  '\n' +
+  '你的灵魂动物是什么？\n' +
+  '\n' +
+  '在十个故事情境里做选择，找到这一次最贴近的动物角色。\n' +
+  '\n' +
+  '题目\n' +
+  '10 题\n' +
+  '时间\n' +
+  '约 3 分钟\n' +
+  '报告\n' +
+  '免登录 · 免费完整报告\n' +
+  '适合谁\n' +
+  '\n' +
+  '喜欢想象故事、想轻松玩一会儿，或想跟朋友比较虚构角色的人。\n' +
+  '\n' +
+  '做完会看到什么\n' +
+  '\n' +
+  '体验不同角色做选择的方式，拿到一张有故事依据、可自行选择分享的角色卡。\n' +
+  '\n' +
+  '开始答题\n' +
+  '\n' +
+  '续答草稿和结果摘要都需你主动保存，留在此浏览器。\n' +
+  '\n' +
+  '方法与使用范围\n' +
+  '\n' +
+  '每个选项为一个或多个角色累加不同权重，全部题目答完后取最高分。最高分并列时，完整呈现这些角色。\n' +
+  '\n' +
+  '这是趣味故事匹配。结果由本次选择和固定规则产生。权重与角色原始满分各异，分数没有概率、人格能力或排名含义。'
+
+    at revisedResume (tests/ci/product-draft-conflicts-browser.mjs:139:10)
+    at async tests/ci/product-draft-conflicts-browser.mjs:193:46 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'MindQuiz\n心测\n返回测试目录\n\n趣味故事\n\n你的灵魂动物是什么？\n\n在十个故事情境里做选择，找到这一次最贴近的动物角色。\n\n...',
+  expected: /本机进度已改变/,
+  operator: 'match',
+  diff: 'simple'
+}

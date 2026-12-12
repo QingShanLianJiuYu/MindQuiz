@@ -2,8 +2,8 @@
   "stage": "V3.4",
   "branch": "codex/mindquiz-development",
   "started_from": "66b44b4effbc7648dfdba96e96d67641d7657328",
-  "verified_source": "1969c7f26609d4cea5961bd4abb0d74a7ccfcf72",
-  "windows_helper": "360e974a8e25d85b5b91f081cb771b5ee517730e",
+  "verified_source": "23aa99dcb348e64523440fabc9286c30109ad2bc",
+  "windows_helper": "5cf612f7fff04dd7445cfdb91f09675ca68506ae",
   "task_commits": {
     "MQD-136": [
       "2ca80c4158916f3cd46c96f6e48a4124042ef6cf"
@@ -90,6 +90,10 @@
     "MQD-161": [
       "1969c7f26609d4cea5961bd4abb0d74a7ccfcf72",
       "360e974a8e25d85b5b91f081cb771b5ee517730e"
+    ],
+    "MQD-162": [
+      "23aa99dcb348e64523440fabc9286c30109ad2bc",
+      "5cf612f7fff04dd7445cfdb91f09675ca68506ae"
     ]
   },
   "changed_before_archive": [
@@ -166,24 +170,24 @@
   "evidence": "docs/evidence/v34/README.md",
   "hosted_runs": "docs/evidence/v34/integration/hosted.json",
   "tasks_at_review": {
-    "VERIFIED": 151,
+    "VERIFIED": 152,
     "NEEDS_APPROVAL": 5,
     "BLOCKED": 4,
-    "DEFERRED": 1,
-    "RUNNING": 1
+    "DEFERRED": 1
   },
   "next": [
-    "MQD-162"
+    "MQD-116",
+    "MQD-017",
+    "MQD-018"
   ],
   "owner_received": false,
   "released": false,
   "first_verified_source": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
-  "latest_evidence": "docs/evidence/v34/cards/README.md",
-  "latest_runs": "docs/evidence/v34/cards/hosted.json",
+  "latest_evidence": "docs/evidence/v34/notice/README.md",
+  "latest_runs": "docs/evidence/v34/notice/hosted.json",
   "changed_code_since_start": [
     ".github/workflows/quality.yml",
     ".github/workflows/windows-delivery.yml",
-    "README.md",
     "css/product-candidate.css",
     "css/product-pair-turn.css",
     "js/main.js",
@@ -234,5 +238,27 @@
     "tests/ci/workbench-source-browser.mjs"
   ],
   "pair_source": "be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b",
-  "pair_runs": "docs/evidence/v34/pair/hosted.json"
+  "pair_runs": "docs/evidence/v34/pair/hosted.json",
+  "changed_project_documents": [
+    "AGENTS.md",
+    "README.md",
+    "docs/BASELINE.md",
+    "docs/CONTENT.md",
+    "docs/DECISIONS.md",
+    "docs/DESIGN.md",
+    "docs/HANDOFF.md",
+    "docs/ISSUES.md",
+    "docs/PROJECT_STATE.md",
+    "docs/QA.md",
+    "docs/RC10-EXTERNAL-ACCEPTANCE.md",
+    "docs/RC15.md",
+    "docs/RC21-RELEASE-DECISIONS.md",
+    "docs/RC26-CANDIDATE-SCOPES.md",
+    "docs/ROADMAP.md",
+    "docs/TASK_QUEUE.json",
+    "docs/V3.4.review.json"
+  ],
+  "owner_guide": "docs/evidence/v34/notice/owner-guide.json",
+  "release_review": "docs/RC21-RELEASE-DECISIONS.md",
+  "owner_and_device_acceptance": "docs/RC10-EXTERNAL-ACCEPTANCE.md"
 }

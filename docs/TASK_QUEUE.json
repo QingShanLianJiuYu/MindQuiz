@@ -3676,12 +3676,20 @@
         "docs/evidence/v32/final/private-delivery-status.json",
         "docs/evidence/v32/final/windows-hosted-summary.json",
         "docs/evidence/v32/final/v32-browser-download.jsonl",
-        "docs/evidence/v33/delivery/README.md"
+        "docs/evidence/v33/delivery/README.md",
+        "docs/evidence/v34/notice/owner-guide.json",
+        "docs/evidence/v34/notice/windows.json"
       ],
       "attempts": 4,
       "blocker": "云环境可本机浏览器下载，Google Drive 外传被自动审批拒绝，负责人电脑直收尚无可验证渠道。",
-      "unblock_when": "明确授权把该精确内部 ZIP 上传到指定的仅所有者可见私有位置，并由负责人核对所得摘要。",
-      "next": "按 RC15 在负责人设备由本人复建、启动和停止并核实结果，或取得指定接收方、目的地及制品的私有授权。"
+      "unblock_when": "本人在获准设备按固定脚本复建，核对清单并反馈启动与停止，或明确指定内部制品、收件人和私有目的地后执行交付、核对摘要与接收。两条路径分别记录。",
+      "next": "核对负责人设备上的真实复建与停止记录。仅收到操作反馈时，外部 ZIP 仍标未交付。",
+      "current_rebuild": {
+        "script": "5cf612f7fff04dd7445cfdb91f09675ca68506ae",
+        "source": "23aa99dcb348e64523440fabc9286c30109ad2bc",
+        "checks": "docs/evidence/v34/notice/windows.json",
+        "owner_received": false
+      }
     },
     {
       "id": "MQD-117",
@@ -5168,7 +5176,7 @@
       "depends_on": [
         "MQD-155"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "b47a1f4747e612d392ef7d6dde5d2ca0e1559c81",
       "acceptance": [
         "点击旧续答先展示新进度，明确确认后再进入实际题号，不改写另一页记录",
@@ -5180,14 +5188,40 @@
         "js/productView.js",
         "scripts/internal-candidate/relationship-extension.mjs",
         "tests/ci/product-draft-conflicts-browser.mjs",
-        "tests/ci/product-browser.mjs"
+        "tests/ci/product-browser.mjs",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "23aa99dcb348e64523440fabc9286c30109ad2bc",
+      "evidence": [
+        "docs/evidence/v34/notice/README.md",
+        "docs/evidence/v34/notice/before/prior-0.log",
+        "docs/evidence/v34/notice/before/prior-1.log",
+        "docs/evidence/v34/notice/before/green-0.log",
+        "docs/evidence/v34/notice/audit/README.md",
+        "docs/evidence/v34/notice/expiry/chromium.jsonl",
+        "docs/evidence/v34/notice/expiry/webkit.jsonl",
+        "docs/evidence/v34/notice/versions/chromium.jsonl",
+        "docs/evidence/v34/notice/versions/webkit.jsonl",
+        "docs/evidence/v34/notice/simultaneous/chromium.jsonl",
+        "docs/evidence/v34/notice/simultaneous/webkit.jsonl",
+        "docs/evidence/v34/notice/readback/chromium-1.jsonl",
+        "docs/evidence/v34/notice/scores/status",
+        "docs/evidence/v34/notice/regression/results.json",
+        "docs/evidence/v34/notice/guarded.log",
+        "docs/evidence/v34/notice/hosted.json",
+        "docs/evidence/v34/notice/windows.json",
+        "docs/evidence/v34/notice/local.json",
+        "docs/evidence/v34/notice/owner-guide.json",
+        "docs/evidence/v34/notice/profiles.json",
+        "docs/evidence/v34/notice/actual-chromium.jsonl",
+        "docs/evidence/v34/notice/actual-webkit.jsonl"
+      ],
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "用旧 A 首先复现旧续答显示与实际进入位置不一致和冲突退出。"
+      "next": "优先核对 MQD-116 负责人复建和 MQD-017 真机查看的首个阻点，随后按 MQD-018 的同意条件独立观察。"
     }
   ]
 }

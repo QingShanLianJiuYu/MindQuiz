@@ -1,6 +1,14 @@
 # P00-R02/R03 自动化测试说明与回归证据
 
-## 移动复验
+## 五项、独立练习和 Windows 复建
+
+[MQD-162 的产品源、命令、失败及重跑](evidence/v34/notice/README.md)以 23aa99d 为准，脚本为 5cf612f。44 个 A/C 双页场景覆盖旧继续按钮、清除和报告。额外复验跨夜保存、过期、同题改选和跨版本恢复。
+
+[MQD-155 的并发缺陷](evidence/v34/conflict/README.md) · [156 和 157 的报告和大字](evidence/v34/score/README.md) · [158 的换手](evidence/v34/pair/README.md) · [159 的七入口](evidence/v34/turn/README.md) · [160 的下载撤回](evidence/v34/receipt/README.md) · [161 的区分命名](evidence/v34/cards/README.md)。回环操作、模拟时钟及 Linux WebKit 不抵扣真实 Windows 收件、手机、Safari 和完整读屏。
+
+[托管运行警告](evidence/v34/notice/hosted-warning.log)提示 checkout@v4 和 setup-node@v4 已由 GitHub 改在 Node.js 24 执行。它涉及 Actions 自身的运行环境。仓库的复建工具仍要求 Node.js 22 以上，Windows 保留 20.19 的旧版拒绝夹具。后续维护应在隔离分支验证官方支持版本的检出行为、只读权限、七个入口及回退，再调整工作流引用。
+
+## 早期移动复验
 
 [MQD-146、147](evidence/v34/mobile/README.md)从 `805130e` 复核短屏和前进。[MQD-148 至 154](evidence/v34/final/README.md)精确产品 `fa321db` 的 56 个本机进程、Linux 六作业和 Windows 通过。脚本 `9d3696e` 在 Windows 另验六个入口。保留旧回退、字号与托管失败。后续双页须单独重验。
 

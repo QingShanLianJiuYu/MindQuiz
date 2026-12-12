@@ -1,6 +1,12 @@
 # MindQuiz 统一问题台账
 
-## 新增进度风险
+## 进度冲突与下载识别
+
+- P0 · MQD-155。在受测 A、C 已保护多页草稿，原始失败见下文，修复见[并发复核](evidence/v34/conflict/README.md)。无 Web Locks 时无法保证同时抢写的原子性。发行审批 MQ-001 至 005 继续开放。
+- P1 · MQD-156、157。拒绝[计分错配](evidence/v34/score/checks.md)，常规续答的清除按钮在 200% 根字号可见。多页变动时额外提示优先显示，按钮可向下滚动到达。
+- MQD-158、159。同屏换手、清空及七入口隔离已核验。P1 · MQD-160、161、162。[下载撤回和文件区分](evidence/v34/cards/README.md)与[续答位置、摘要和日期说明](evidence/v34/notice/README.md)已过实测。MQD-119 的独立刷新崩溃、MQD-017 的设备和 MQD-116 的收件证明继续单列。
+
+## 历史复现 · fa321db
 
 P0 · MQD-155。两个标签页同时开灵魂动物，一页保存六题回到第四题，另一页点「开始答题」会[清除原草稿](evidence/v34/conflict/before/)。在 `fa321db` 的两个引擎均已复现。使用此版请仅保留一页。MQD-146 至 154 的[原始失败与复测](evidence/v34/final/README.md)另存。
 

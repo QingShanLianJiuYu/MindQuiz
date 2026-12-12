@@ -1,6 +1,16 @@
 # MindQuiz 研发恢复
 
-## 最新体验与工作现场
+## 当前体验与研发恢复
+
+[看实屏](../README.md) · [Windows 使用步骤](RC15.md) · [最新证据](evidence/v34/notice/README.md) · [任务](TASK_QUEUE.json)
+
+- 先比对 `git status -sb`、`git rev-parse HEAD` 和 `git ls-remote origin refs/heads/codex/mindquiz-development refs/heads/main`。研发沿用远端统一分支，保留本地未提交工作。下列 SHA 用于独立复建和对照。
+- 产品与工作台 `23aa99dcb348e64523440fabc9286c30109ad2bc`，命令见下文 V3.4 与 V3.3 节。独立练习 `be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b` 使用 `node scripts/serve-content-practice.mjs pair-turn`。Windows 固定脚本 `5cf612f7fff04dd7445cfdb91f09675ca68506ae` 另行校验。
+- 下一步先确认 [RC10](RC10-EXTERNAL-ACCEPTANCE.md) 的设备、负责人试跑及同意条件。取得授权后按当前清单核对外部环境，有问题保留具体失败动作和对应版本。在同一时刻只用一个候选版本写同源记录。出现历史页、隐私或分享回归先回到 [MQD-162](evidence/v34/notice/README.md) 的模拟用例复现。
+
+以下各节是早期独立检查点，保留用于复核。
+
+## 早期体验 · fa321db
 
 [先看实屏](../README.md)。Windows 见 [RC15](RC15.md)。需要复现产品时检出 `fa321db633f268429f3724c748eed70d2c4785c0`，沿用本页 V3.4 小店、V3.3 十二项目录及检查器命令。启动脚本单独取 `9d3696e8a93eddee452d56487f9818238e387994`。研发前比对 `git status -sb`、`git rev-parse HEAD` 和 `git ls-remote origin refs/heads/codex/mindquiz-development`。优先 [MQD-155](evidence/v34/conflict/before/)。在独立测试目录中用旧 A 复现，再用匹配源和制品复测。后面的文档提交仅用于取证。
 

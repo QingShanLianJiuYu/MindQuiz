@@ -1,6 +1,10 @@
 # 首发范围评审
 
-[本次各范围清单和增量](evidence/v34/final/profiles.json)对应产品 `fa321db`。A、B、C 的目录和两个 D 的单项身份没有改变。保留各自旧清单用于回归比对。
+## 本次范围和差异
+
+[清单及逐文件差异](evidence/v34/notice/profiles.json)对应 23aa99d。A 仍为五项，B 六项，C 十二项。两个 D 单项分别独立运行，只有共用介绍提示排列改变。检查工作台需明确选择 workbench。[同屏练习](evidence/v34/pair/README.md)只取 be2e3ad 的 15 个响应，不进入 A、B、C 或两个 D 单项。没有变更正式准入。
+
+[更早的各范围清单和增量](evidence/v34/final/profiles.json)对应产品 `fa321db`。A、B、C 的目录和两个 D 的单项身份没有改变。保留各自旧清单用于回归比对。
 
 ## V3.4 范围变化
 

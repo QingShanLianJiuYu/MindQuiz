@@ -1,10 +1,10 @@
 # MindQuiz 心测
 
-一封快到站的消息，一条快要看不清的林间小路。你会怎么选？做完可以回看哪些决定改变了结局，也可以把屏幕交给朋友，听听对方怎么猜。
+森林快入夜了，来时的路已经看不清。你会先找地标，还是挑个方向走一段？从一个选择开始，看看自己更像哪个故事角色。也可以把屏幕交给朋友，让对方先猜。
 
-**[在 Windows 上开始](docs/RC15.md)**　[两个人先玩一道](#两个人先玩一道)　[试着改一题](#用工作台改一题)　[当前验收](docs/evidence/v34/cards/README.md)　[研发恢复](docs/HANDOFF.md)
+**[在 Windows 上开始](docs/RC15.md)**　[两个人先玩一道](#两个人先玩一道)　[试着改一题](#用工作台改一题)　[当前验收](docs/evidence/v34/notice/README.md)　[研发恢复](docs/HANDOFF.md)
 
-<img src="docs/evidence/v34/cards/tour/home.png" width="214" alt="首发五项的入口"> <img src="docs/evidence/v34/cards/tour/choice.png" width="214" alt="小店故事的第七题"> <img src="docs/evidence/v34/cards/tour/umbrella.png" width="214" alt="补星修伞铺结局"> <img src="docs/evidence/v34/cards/screens/chromium-role.png" width="214" alt="主动勾选后生成的狐狸角色卡">
+<img src="docs/evidence/v34/notice/tour/home.png" width="214" alt="首发五项的入口"> <img src="docs/evidence/v34/notice/tour/choice.png" width="214" alt="小店故事的第七题"> <img src="docs/evidence/v34/notice/tour/umbrella.png" width="214" alt="补星修伞铺结局"> <img src="docs/evidence/v34/notice/screens/chromium-role.png" width="214" alt="主动勾选后生成的狐狸角色卡">
 
 ## 第一次玩
 
@@ -33,6 +33,6 @@
 
 想看小店的结构，可以在工作台导入[小店原稿](scripts/content-workbench/examples/night-shop.json)，再打开「题目与权重」。退出前分别导出并核对需要保留的版本。[新稿和独立候选的操作步骤](docs/HANDOFF.md)
 
-<img src="docs/evidence/v34/cards/tour/editor.png" width="930" alt="工作台导入小店后，第一题的题干和选项编辑区">
+<img src="docs/evidence/v34/notice/tour/editor.png" width="930" alt="工作台导入小店后，第一题的题干和选项编辑区">
 
 当前建议首发范围只含五项。小店、打断恢复、工作台和同屏玩法各有独立入口。所有内容仅用于自我探索和内部评审。[发行签收清单](docs/RC21-RELEASE-DECISIONS.md)仍然开放。
