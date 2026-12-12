@@ -1,5 +1,6 @@
-import { hasCandidateSummary, observeCandidateHistory, removeCandidateSummaries, readCandidateHistory } from './productStorage.js';
-import { renderCandidateHistory } from './productView.js';
+import { candidateHistoryPractices, hasCandidateSummary, observeCandidateHistory, removeCandidateSummaries, readCandidateHistory } from './productStorage.js';
+import { getCandidateTest } from './productContent.js';
+import { renderCandidateHistory, renderRemovalPrompt } from './productView.js';
 
 // Update just the save receipt. A background tab must not reset scroll, keyboard
 // focus, an open explanation or the user's choice on the share screen.
@@ -19,14 +20,19 @@ function reconcileSavedReport(attempt, modalContent, history) {
 
 // A legacy or conflicting list may contain more than one row for the same
 // test. Preserve the order that was actually displayed, including duplicates.
-function historyRows(records) {
+function historyRows(records, partial) {
   const counts = new Map();
   const rows = records.map(record => {
     const ordinal = counts.get(record.testId) ?? 0;
     counts.set(record.testId, ordinal + 1);
     return { record, ordinal };
   });
-  return rows.map(row => ({ ...row, count: counts.get(row.record.testId) }));
+  return rows.map((row, index) => {
+    const { record } = row;
+    const count = counts.get(record.testId);
+    const practices = count === 1 && !partial ? candidateHistoryPractices(record, getCandidateTest(record.testId)) : [];
+    return { ...row, index, count, practices, partial: !!partial };
+  });
 }
 
 function sameRow(matches, row) {
@@ -41,6 +47,8 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
   const readers = new WeakMap();
   const entries = new WeakMap();
   let displayedHistory = null;
+  let pending = null;
+  let removing = false;
 
   function reconcileReader({ records, readable, partial }) {
     const reader = modalContent.querySelector('.mq-history-reader');
@@ -64,39 +72,85 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
       observeCandidateHistory(refresh);
     }
     const focused = container.contains(document.activeElement) ? document.activeElement : null;
+    const previousRow = entries.get(focused);
     const history = readCandidateHistory({ forClear: true });
     const { records, readable, partial } = history;
     displayedHistory = history.raw ?? null;
     if (readable) reconcileSavedReport(lifecycle.current, modalContent, history);
     reconcileReader(history);
-    const rows = historyRows(records);
+    if (pending && !removing) notice = '本机历史已更新，已取消移除。请重新核对。';
+    pending = null;
+    const rows = historyRows(records, partial);
     renderCandidateHistory(rows, container, {
       partial,
       notice: [notice, partial ? '有摘要无法识别，当前只显示能读取的记录，暂时不能保存或清除。'
         : readable ? '' : '当前浏览器无法读取本机历史。'].filter(Boolean).join(''),
     });
-    container.querySelectorAll('[data-action="candidate-history"]').forEach((entry, i) =>
-      entries.set(entry, { ...rows[i], partial: !!partial }));
+    container.querySelectorAll('[data-action="candidate-history"]').forEach((entry, i) => {
+      entries.set(entry, rows[i]);
+      const remove = entry.closest('li').querySelector('[data-action="candidate-remove-one"]');
+      if (remove) entries.set(remove, rows[i]);
+    });
     notice = '';
     if (focused) {
-      const replacement = Array.from(container.querySelectorAll('button')).find(button =>
-        button.dataset.action === focused.dataset.action && button.id === focused.id);
-      (replacement ?? container.querySelector('h2'))?.focus({ preventScroll: true });
+      // Do not move a destructive control onto another record during refresh.
+      const replacement = Array.from(container.querySelectorAll('button')).find(button => {
+        if (button.dataset.action !== focused.dataset.action) return false;
+        if (button.dataset.action === 'candidate-history') return button.id === focused.id;
+        const row = entries.get(button);
+        return row?.count === 1 && previousRow?.count === 1 &&
+          JSON.stringify(row.record) === JSON.stringify(previousRow.record);
+      });
+      const next = replacement ?? container.querySelector('h2');
+      next?.focus({ preventScroll: true });
+      next?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     }
   }
 
+  function cancelRemoval(refocus) {
+    if (!pending) return;
+    const { panel, button } = pending;
+    pending = null;
+    panel.remove();
+    button.setAttribute('aria-expanded', 'false');
+    if (refocus) button.focus();
+  }
+
+  container.addEventListener('keydown', event => {
+    if (!pending || removing || event.key !== 'Escape') return;
+    event.preventDefault();
+    cancelRemoval(true);
+  });
+
   container.addEventListener('click', async (event) => {
-    const clear = event.target.closest('[data-action="candidate-clear-history"]');
-    if (clear && !clear.disabled) {
-      clear.disabled = true;
-      notice = await removeCandidateSummaries(displayedHistory) ? '已清除本机历史。'
-        : '未能清除。请核对当前列表后重试。';
+    const button = event.target.closest('button');
+    if (!button || removing) return;
+    const { action } = button.dataset;
+    if (action === 'candidate-remove-cancel') return cancelRemoval(true);
+    if (action === 'candidate-remove-confirm') {
+      if (!pending?.panel.contains(button)) return;
+      const { row, total, expected } = pending;
+      removing = true;
+      const removed = await removeCandidateSummaries(expected, row?.index ?? null);
+      pending = null;
+      removing = false;
+      notice = !removed ? '未能移除。请核对当前列表后重试。'
+        : row ? '已移除这条摘要。其他摘要和续答进度未变。'
+        : `已清除本机历史中的全部 ${total} 条摘要。续答进度单独保留。`;
       refresh();
-      const heading = container.querySelector('h2');
-      if (heading) {
-        heading.tabIndex = -1;
-        heading.focus();
-      }
+      const status = container.querySelector('[role="status"]');
+      status.focus({ preventScroll: true });
+      status.scrollIntoView({ block: 'center', behavior: 'instant' });
+      return;
+    }
+    if (button === pending?.button) return cancelRemoval(true);
+    cancelRemoval(false);
+    if (action === 'candidate-clear-history' || action === 'candidate-remove-one') {
+      const row = entries.get(button);
+      if (action === 'candidate-remove-one' && !row) return;
+      const total = container.querySelectorAll('[data-action="candidate-history"]').length;
+      const panel = renderRemovalPrompt(button, row, total);
+      pending = { panel, button, row, total, expected: displayedHistory };
       return;
     }
     const saved = event.target.closest('[data-action="candidate-history"]');
@@ -109,9 +163,9 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
       return refresh();
     }
     saved.focus({ preventScroll: true });
-    const practices = openRecord(row.record, row.count === 1 && !partial);
+    openRecord(row.record, row.practices);
     const reader = modalContent.querySelector('.mq-history-reader');
-    if (reader) readers.set(reader, { ...row, practices });
+    if (reader) readers.set(reader, row);
   });
 
   modalContent.addEventListener('click', event => {

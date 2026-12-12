@@ -205,6 +205,42 @@ test('a clear compares the displayed bytes inside the lock and never retries a c
   assert.equal(storage.removeItem.mock.callCount(), 1);
 });
 
+test('single removal requires a valid index within the same complete list, even for duplicate test IDs', async context => {
+  const storage = useLocalStorage(context);
+  assert.equal(saveCandidateReport(quiz, complete(quiz)), true);
+  const { raw, records: [original] } = readCandidateHistory({ forClear: true });
+  const sibling = { ...original, completedAt: '2026-12-01T00:00:00.000Z' };
+  const pair = JSON.stringify([sibling, original]);
+  storage.setItem(historyKey, pair);
+  for (const index of [-1, 0.5, '1', 2, NaN]) {
+    assert.equal(await removeCandidateSummaries(pair, index), false);
+  }
+  assert.equal(await removeCandidateSummaries(raw, 0), false);
+  assert.equal(storage.getItem(historyKey), pair);
+  assert.equal(await removeCandidateSummaries(pair, 0), true);
+  assert.equal(storage.getItem(historyKey), raw);
+  assert.equal(await removeCandidateSummaries(raw, 0), false);
+  assert.equal(storage.setItem.mock.callCount(), 3);
+  assert.equal(storage.removeItem.mock.callCount(), 0);
+});
+
+test('a single deletion cannot retarget a row when the order changes while acquiring the lock', async context => {
+  const storage = useLocalStorage(context);
+  const other = getCandidateTest('happiness-source');
+  assert.equal(saveCandidateReport(quiz, complete(quiz)), true);
+  assert.equal(saveCandidateReport(other, complete(other)), true);
+  const { raw, records } = readCandidateHistory({ forClear: true });
+  const reordered = JSON.stringify(records.reverse());
+  useLocks(context, async (name, options, run) => {
+    storage.setItem(historyKey, reordered);
+    return run({ name });
+  });
+  assert.equal(await removeCandidateSummaries(raw, 1), false);
+  assert.equal(storage.getItem(historyKey), reordered);
+  assert.equal(storage.setItem.mock.callCount(), 3);
+  assert.equal(storage.removeItem.mock.callCount(), 0);
+});
+
 test('mixed unknown history is read-only, including a hidden sibling and a late invalid row', async context => {
   const storage = useLocalStorage(context);
   const report = complete(quiz);

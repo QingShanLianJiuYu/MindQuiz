@@ -832,14 +832,12 @@ function updateNavActive(category) {
   });
 }
 
-function openCandidateHistoryRecord(record, unique) {
+function openCandidateHistoryRecord(record, practices) {
   product.routes.endPreview();
   cancelAttempt();
   currentTestData = findTestById(record.testId);
-  const practices = unique ? product.storage.candidateHistoryPractices(record, currentTestData) : [];
   product.view.renderCandidateHistoryRecord(record, modalContent, practices);
   openModal();
-  return practices;
 }
 
 /**

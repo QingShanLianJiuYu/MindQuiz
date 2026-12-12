@@ -91,6 +91,8 @@ async function check(browser, answers, winners) {
     const other = await context.newPage();
     await other.goto(history);
     await other.locator('[data-action="candidate-clear-history"]').click();
+    assert.equal(await read(other), raw);
+    await other.locator('[data-action="candidate-remove-confirm"]').click();
     await page.bringToFront();
     await reader.getByText('这条摘要已在其他页面清除', { exact: true }).waitFor();
     assert.equal(await reader.locator('button, summary').count(), 0);

@@ -235,8 +235,8 @@ export async function saveCandidateSummary(test, report, expected, active) {
   });
 }
 
-export async function removeCandidateSummaries(expected = readCandidateHistory({ forClear: true }).raw) {
-  return (await withHistoryLock(() => clearCandidateHistory(expected))) === true;
+export async function removeCandidateSummaries(expected = readCandidateHistory({ forClear: true }).raw, index = null) {
+  return (await withHistoryLock(() => clearCandidateHistory(expected, index))) === true;
 }
 
 export function saveCandidateReport(test, report, accept = () => true) {
@@ -263,10 +263,18 @@ export function saveCandidateReport(test, report, accept = () => true) {
   }
 }
 
-function clearCandidateHistory(expected) {
+function clearCandidateHistory(expected, index) {
   try {
-    if (typeof expected !== 'string' || localStorage.getItem(historyKey) !== expected) return false;
-    localStorage.removeItem(historyKey);
+    const { raw, records } = readCandidateHistory({ forClear: true });
+    if (typeof expected !== 'string' || raw !== expected) return false;
+    if (index === null) {
+      localStorage.removeItem(historyKey);
+    } else {
+      // Index is meaningful only within the exact, complete list the user saw.
+      if (!Number.isInteger(index) || index < 0 || index >= records.length || records.length < 2) return false;
+      records.splice(index, 1);
+      localStorage.setItem(historyKey, JSON.stringify(records));
+    }
     return true;
   } catch {
     return false;

@@ -75,7 +75,8 @@ export function activateCandidateView() {
   footer.innerHTML = `<div class="mq-shell" id="candidate-privacy">
     <h2>方法与隐私</h2>
     <p>测试按这次的选择生成报告。开始前可以查看方法与适用范围。</p>
-    <p>开启本机续答后，最后一次保存起 24 小时内可恢复。过期草稿在下次打开对应测试时清除。主动保存的历史只有结果名称和版本等摘要，可随时清除。</p>
+    <p>开启本机续答后，最后一次保存起 24 小时内可恢复。草稿包含题号和选项。过期草稿在下次打开对应测试时清除。</p>
+    <p>结果摘要需主动保存，包含测试和结果名称、标识、保存时间与版本。在「本机历史」中移除摘要，不会删除续答进度。遇到无法识别的记录时，暂停改写和清除，避免误删。</p>
   </div>`;
 }
 
@@ -385,12 +386,43 @@ function completedDate(record) {
 }
 
 export function renderCandidateHistory(rows, container, { notice: message = '', partial = false } = {}) {
-  container.innerHTML = `<div class="mq-section-head"><h2 tabindex="-1">本机历史</h2>${rows.length && !partial ? '<button type="button" class="mq-link" data-action="candidate-clear-history">清除本机摘要</button>' : ''}</div>
-    ${rows.length ? `<ul class="mq-history-list">${rows.map(({ record, ordinal, count }) => `<li>
-      <button type="button" class="mq-link" data-action="candidate-history" id="mq-history-${ordinal}-${text(record.testId)}" data-record-id="${text(record.testId)}">${text(record.testName)} · ${text(historyResultName(record))}</button>
-      <small>${count > 1 ? `同一测试有多条摘要 · 第 ${ordinal + 1} 条` : '结果摘要'} · ${text(completedDate(record))} · 解释 ${text(record.version?.report || '未知')}</small>
+  const total = rows.length;
+  container.innerHTML = `<div class="mq-section-head"><h2 tabindex="-1">本机历史</h2></div>
+    ${notice(message)}
+    ${total ? `<ul class="mq-history-list">${rows.map(({ record, ordinal, count, practices }, index) => `<li>
+      <div>
+        <button type="button" class="mq-link" data-action="candidate-history" id="mq-history-${ordinal}-${text(record.testId)}" data-record-id="${text(record.testId)}" aria-describedby="mq-record-${index}">${text(record.testName)} · ${text(historyResultName(record))}</button>
+        <small id="mq-record-${index}"><span>${text(completedDate(record))}</span><span>${count > 1 ? `同一测试第 ${ordinal + 1} 条` : practices.length ? '摘要与小行动' : '查看结果摘要'}</span></small>
+      </div>
+      ${total > 1 && !partial ? `<button type="button" class="mq-link mq-remove" data-action="candidate-remove-one" aria-expanded="false" aria-label="移除第 ${index + 1} 条摘要，${text(historyResultName(record))}">移除</button>` : ''}
     </li>`).join('')}</ul>` : '<p>这里会显示你主动保存的测试结果摘要。</p>'}
-    ${notice(message)}`;
+    ${total && !partial ? `<button type="button" class="mq-link mq-remove" data-action="candidate-clear-history" aria-expanded="false">清除全部 ${total} 条摘要</button>` : ''}
+    <p class="mq-hint">续答进度单独保存。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。</p>`;
+}
+
+export function renderRemovalPrompt(button, row, total) {
+  const panel = document.createElement('div');
+  panel.className = 'mq-remove-panel';
+  panel.setAttribute('role', 'group');
+  panel.setAttribute('aria-labelledby', 'mq-remove-question');
+  const label = row?.record.winners.length === 1
+    ? historyResultName(row.record) : row?.record.testName;
+  const subject = row
+    ? `移除第 ${row.index + 1} 条「${text(label)}」摘要吗？`
+    : `清除全部 ${total} 条本机摘要吗？`;
+  panel.innerHTML = `<p id="mq-remove-question">${subject}</p>
+    <p id="mq-remove-effect" class="mq-hint">${row ? '只移除本条，无法恢复。' : '移除后无法恢复。'}续答进度保留。</p>
+    <div class="mq-actions">
+      <button type="button" class="mq-button" data-action="candidate-remove-cancel" aria-describedby="mq-remove-question mq-remove-effect">取消</button>
+      <button type="button" class="mq-button" data-action="candidate-remove-confirm" aria-describedby="mq-remove-question mq-remove-effect">${row ? '确认移除' : '确认清除全部'}</button>
+    </div>`;
+  button.setAttribute('aria-expanded', 'true');
+  button.after(panel);
+  const cancel = panel.querySelector('button');
+  cancel.focus({ preventScroll: true });
+  const target = panel.offsetHeight + 28 > innerHeight ? cancel.parentElement : panel;
+  target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  return panel;
 }
 
 function historyResultName(record) {

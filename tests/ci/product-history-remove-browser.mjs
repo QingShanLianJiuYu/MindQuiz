@@ -1,0 +1,141 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const [artifact, source, ...extra] = process.argv.slice(2);
+assert.ok(artifact && !extra.length, 'Usage: node tests/ci/product-history-remove-browser.mjs <artifact> [source]');
+const root = resolve(artifact);
+const internal = existsSync(resolve(root, 'internal-manifest.json'));
+const manifest = await readFile(resolve(root, internal ? 'internal-manifest.json' : 'artifact-manifest.json'));
+const scripts = source ? pathToFileURL(resolve(source, 'scripts') + '/') : new URL('../../scripts/', import.meta.url);
+const requireBrowser = createRequire(process.env.QA_BROWSER_DIR
+  ? resolve(process.env.QA_BROWSER_DIR, 'package.json') : import.meta.url);
+const { chromium, webkit } = requireBrowser('playwright');
+const engine = process.env.MQ_INTERNAL_WEBKIT === '1' ? webkit : chromium;
+const executablePath = engine === webkit ? process.env.MQ_WEBKIT_EXECUTABLE : process.env.MQ_CHROMIUM_EXECUTABLE;
+const site = internal
+  ? await (await import(new URL('serve-internal-candidate.mjs', scripts))).startInternalCandidate(root, { profile: 'v32' })
+  : await (await import(new URL('serve-candidate-artifact.mjs', scripts))).startCandidateArtifact({ root });
+
+const url = site.origin + '/candidate/#history-section';
+const historyKey = 'mindquiz.p02-r01.history';
+function summary(testId, testName, key, name) {
+  return {
+    testId, testName, winners: [{ key, name }],
+    version: {
+      content: testId + '-p02-r01-content-v1', scoring: 'p02-r01-weighted-highest-ties-v1',
+      report: testId + '-p02-r02-report-v2',
+    },
+    completedAt: '2026-12-01T09:00:00.000Z',
+  };
+}
+const direct = summary('communication-style', '你的沟通风格是什么？', 'direct', '先讲重点');
+const fox = summary('spirit-animal', '你的灵魂动物是什么？', 'fox', '狐狸');
+const initial = JSON.stringify([direct, fox], null, 2);
+const keep = {
+  'mindquiz.p02-r01.draft.spirit-animal': JSON.stringify({
+    contentVersion: fox.version.content, scoringVersion: fox.version.scoring,
+    questionId: 'A-02', choices: { 'A-01': 'A-01-B' }, expiresAt: Date.now() + 3600000,
+  }),
+  'unrelated.setting': 'keep this value',
+};
+
+async function check(browser) {
+  const localStorage = Object.entries({ ...keep, [historyKey]: initial }).map(([name, value]) => ({ name, value }));
+  const context = await browser.newContext({
+    viewport: { width: 375, height: 812 }, reducedMotion: 'reduce',
+    storageState: { cookies: [], origins: [{ origin: site.origin, localStorage }] },
+  });
+  context.setDefaultTimeout(6000);
+  const errors = [];
+  context.on('page', tab => tab.on('pageerror', error => errors.push(error.message)));
+  const page = await context.newPage();
+  const section = page.locator('#history-section');
+  const action = name => section.locator('[data-action="candidate-' + name + '"]');
+  const target = page.locator('[data-action="candidate-history"][data-record-id="spirit-animal"]').filter({ hasText: '狐狸' });
+  const remove = section.locator('li').filter({ has: target }).locator('[data-action="candidate-remove-one"]');
+  const confirm = action('remove-confirm');
+  const cancel = action('remove-cancel');
+  const focus = async button => assert.ok(await button.evaluate(node => node === document.activeElement), String(button));
+  const verify = async raw => assert.deepEqual(await page.evaluate(() => ({ ...window.localStorage })),
+    { ...keep, [historyKey]: raw });
+  async function begin(button, subject) {
+    await button.press('Enter');
+    await section.getByRole('group', { name: subject }).waitFor();
+    assert.equal(await button.getAttribute('aria-expanded'), 'true');
+    await focus(cancel);
+    await verify(initial);
+  }
+  try {
+    await page.goto(url);
+    await target.waitFor();
+    assert.equal(await action('history').count(), 2);
+    assert.equal(await action('remove-one').count(), 2, 'Expected one removal control per row');
+    for (const method of ['escape', 'cancel']) {
+      await begin(remove, /狐狸/);
+      if (method === 'escape') await page.keyboard.press('Escape');
+      else await cancel.click();
+      await confirm.waitFor({ state: 'hidden' });
+      assert.equal(await remove.getAttribute('aria-expanded'), 'false');
+      await focus(remove);
+      await verify(initial);
+    }
+    await begin(remove, /狐狸/);
+    await confirm.click();
+    await target.waitFor({ state: 'hidden' });
+    assert.match(await section.getByRole('status').innerText(), /已移除/);
+    await action('history').filter({ hasText: '先讲重点' }).waitFor();
+    assert.equal(await action('remove-one').count(), 0);
+    await verify(JSON.stringify([direct]));
+
+    const other = await context.newPage();
+    await other.goto(url);
+    const write = value => other.evaluate(([key, raw]) => window.localStorage.setItem(key, raw), [historyKey, value]);
+    await write(initial);
+    await page.bringToFront();
+    await target.waitFor();
+    // An unrelated update must not transfer the focused removal control to another row.
+    await target.press('Tab');
+    await focus(remove);
+    const analytical = { ...direct, winners: [{ key: 'analytical', name: '先核对信息' }] };
+    await write(JSON.stringify([analytical, fox]));
+    await action('history').filter({ hasText: '先核对信息' }).waitFor();
+    await focus(remove);
+    const changed = JSON.stringify([direct, { ...fox, winners: [{ key: 'wolf', name: '狼' }] }]);
+    await write(changed);
+    const wolf = action('history').filter({ hasText: '狼' });
+    await wolf.waitFor();
+    await focus(section.getByRole('heading', { name: '本机历史' }));
+
+    // Keep the count unchanged while confirming. A list-length check alone is insufficient.
+    await write(initial);
+    await target.waitFor();
+    await begin(action('clear-history'), /全部\s*2\s*条/);
+    await write(changed);
+    await wolf.waitFor();
+    assert.match(await section.getByRole('status').innerText(), /取消/);
+    await confirm.waitFor({ state: 'hidden' });
+    await cancel.waitFor({ state: 'hidden' });
+    assert.equal(await section.locator('h2:focus, [role="status"]:focus, [data-action="candidate-history"]:focus').count(), 1);
+    await verify(changed);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ cancelled: 2, removed: 1, focusRechecked: true, batchInvalidated: true, draftPreserved: true }));
+  } finally {
+    await context.close();
+  }
+}
+
+let browser;
+try {
+  browser = await engine.launch({ executablePath });
+  console.log(JSON.stringify({ scope: internal ? 'C' : 'A', engine: engine.name(), version: browser.version(),
+    digest: createHash('sha256').update(manifest).digest('hex') }));
+  await check(browser);
+} finally {
+  await browser?.close();
+  await site.close();
+}

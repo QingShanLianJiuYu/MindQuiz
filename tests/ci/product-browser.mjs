@@ -768,7 +768,9 @@ async function verifyHistory(page, site, filename, id, expected) {
   }
   await page.locator('#history-container [data-action="candidate-clear-history"]').click();
   const confirm = page.getByRole('button', { name: /确认清除/ });
-  if (await confirm.isVisible()) await confirm.click();
+  await confirm.waitFor();
+  assert.equal(await stored(), storedResult, 'requesting removal still requires confirmation');
+  await confirm.click();
   await page.locator('#history-container [role="status"]').filter({ hasText: /已清除本机历史/ }).waitFor();
   await entries.first().waitFor({ state: 'hidden' });
   assert.equal(await stored(), null, 'clear removed the summary before reloading');

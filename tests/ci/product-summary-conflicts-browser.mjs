@@ -104,6 +104,8 @@ async function changeFromOtherTab(tab, replace) {
     return next;
   }
   await control(tab, 'candidate-clear-history').click({ timeout: 4000 });
+  assert.ok(await history(tab));
+  await control(tab, 'candidate-remove-confirm').click({ timeout: 4000 });
   await control(tab, 'candidate-history').waitFor({ state: 'detached', timeout: 4000 });
   assert.equal(await control(tab, 'candidate-history').count(), 0);
   assert.equal(await history(tab), null);
