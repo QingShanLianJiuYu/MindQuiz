@@ -4980,6 +4980,36 @@
       "blocker": null,
       "unblock_when": null,
       "next": "原版大字时末字需下滚 26 或 28 像素，缩短动作文案并把题号作为一组换行。"
+    },
+    {
+      "id": "MQD-158",
+      "stage": "V3.4",
+      "track": "D",
+      "title": "两人同屏各选一次，换手后一起揭晓",
+      "user_value": "不用发链接或上传答卷。先由一人选择，再交给朋友猜，两人用一道题聊聊自己的理由",
+      "priority": "P2",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "2fe6fecf3bf6ca249402cd7e979a2608b95372d6",
+      "acceptance": [
+        "仅在隔离的本机练习入口提供，复用五项第一题和在用插画，不复制权重和计分",
+        "换手与共同揭晓前不暴露选择；两人均可改选或清空退出，重开不续答、不留历史、不请求外站",
+        "两引擎实测一致和不同结果、大字、键盘、返回及隔离；不计算默契分，不根据模拟操作声称真实口碑"
+      ],
+      "files": [
+        "scripts/serve-content-practice.mjs",
+        "js/productPairTurn.js",
+        "css/product-pair-turn.css",
+        "tests/ci/product-pair-turn-browser.mjs",
+        "tests/ci/product-pair-turn.test.mjs",
+        ".github/workflows/quality.yml"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "从只留在本页内存的一题开始，双人现场轮流选择。"
     }
   ]
 }
