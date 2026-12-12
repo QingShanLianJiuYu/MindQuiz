@@ -168,6 +168,80 @@ async function revisedRestart(first, writer) {
   await checkProgress(first, 2, 2, 'A');
 }
 
+async function revisedExit(first, writer, scenario) {
+  const original = await prepare(first, 2);
+  await press(first, 'close-modal');
+  const dialog = first.locator('.confirm-dialog');
+  const exit = dialog.locator('[data-confirm="exit"]');
+  const stay = dialog.locator('[data-confirm="cancel"]');
+  assert.match(await dialog.locator('p').innerText(), /可以在测试介绍页继续/);
+
+  // The other page changes the draft *after* the promise was shown. Confirm
+  // directly after the writer's receipt, without waiting for a storage event.
+  await intro(writer);
+  await press(writer, 'resume-test');
+  await checkProgress(writer, 2, 2, fox[1]);
+  const repeat = scenario === 'exit-repeat';
+  let latest = null;
+  if (repeat) {
+    await select(writer, 'A');
+    await writer.locator('.mq-draft:not([aria-busy="true"])').waitFor();
+    latest = await read(writer);
+    assert.ok(latest && latest !== original);
+  } else {
+    await draft(writer).uncheck();
+    await writer.locator('[data-candidate-draft-status]').filter({ hasText: '已清除本机草稿' }).waitFor();
+    assert.equal(await read(writer), null);
+  }
+  await first.bringToFront();
+  if (repeat) {
+    const box = await exit.boundingBox();
+    const point = [Math.floor(box.x + box.width / 2), Math.floor(box.y + box.height / 2)];
+    await first.touchscreen.tap(...point);
+    const target = await first.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('[data-confirm]')?.textContent, point);
+    assert.equal(target, '放弃并退出');
+    await first.touchscreen.tap(...point);
+  } else {
+    await exit.press('Enter');
+  }
+  assert.ok(await dialog.isVisible(), 'An outdated promise to resume must not authorize exit');
+  const warning = await dialog.locator('p').innerText();
+  assert.match(warning, /无法确认/);
+  assert.match(warning, /本机进度/);
+  assert.doesNotMatch(warning, /可以在测试介绍页继续/);
+  assert.ok(await stay.evaluate(node => document.activeElement === node));
+  await checkProgress(first, 2, 2, fox[1]);
+  assert.equal(await draft(first).isChecked(), false);
+  assert.equal(await read(first), latest);
+
+  if (scenario !== 'exit-confirm') {
+    await first.keyboard.press('Enter');
+    await dialog.waitFor({ state: 'detached' });
+    await checkProgress(first, 2, 2, fox[1]);
+    assert.match(await first.locator('[data-candidate-draft-status]').innerText(), /停止保存/);
+    await press(first, 'go-back');
+    await checkProgress(first, 1, 2, fox[0]);
+    await first.locator('.mq-draft:not([aria-busy="true"])').waitFor();
+  } else {
+    await exit.press('Enter');
+    await dialog.waitFor({ state: 'detached' });
+    await first.locator('#test-modal').waitFor({ state: 'hidden' });
+  }
+  for (const page of [first, writer]) assert.equal(await read(page), latest);
+}
+
+async function largeExit(page) {
+  await prepare(page, 1, false);
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await press(page, 'close-modal');
+  const exit = page.locator('[data-confirm="exit"]');
+  await exit.scrollIntoViewIfNeeded();
+  const rect = await exit.boundingBox();
+  assert.ok(rect.y >= 0 && rect.y + rect.height <= page.viewportSize().height, 'Exit must be reachable at double text size');
+  await exit.tap();
+  await page.locator('#test-modal').waitFor({ state: 'hidden' });
+}
+
 async function restart(first, writer) {
   const other = 'communication-style';
   const keep = await prepare(writer, 1, true, other);
@@ -185,8 +259,11 @@ async function restart(first, writer) {
 console.log(JSON.stringify({ engine: engine.name(), version: browser.version(),
   digest: createHash('sha256').update(manifest).digest('hex') }));
 try {
-  for (const scenario of ['intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'revised-restart', 'revised-resume', 'cleared-resume']) {
-    const context = await browser.newContext({ viewport: { width: 375, height: 812 } });
+  for (const scenario of ['intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart',
+    'revised-restart', 'revised-resume', 'cleared-resume', 'exit-continue', 'exit-confirm', 'exit-repeat', 'large-exit']) {
+    const viewport = scenario === 'large-exit' ? { width: 320, height: 568 } : { width: 375, height: 812 };
+    const touch = scenario === 'large-exit' || scenario === 'exit-repeat';
+    const context = await browser.newContext({ viewport, hasTouch: touch, isMobile: touch });
     context.setDefaultTimeout(4000);
     try {
       const first = await context.newPage();
@@ -195,6 +272,8 @@ try {
       else if (scenario === 'restart') await restart(first, writer);
       else if (scenario === 'revised-restart') await revisedRestart(first, writer);
       else if (scenario.endsWith('-resume')) await revisedResume(first, writer, scenario === 'cleared-resume');
+      else if (scenario.startsWith('exit-')) await revisedExit(first, writer, scenario);
+      else if (scenario === 'large-exit') await largeExit(first);
       else await staleAnswer(first, writer, scenario);
       console.log(JSON.stringify({ scenario, passed: true }));
     } catch (error) {

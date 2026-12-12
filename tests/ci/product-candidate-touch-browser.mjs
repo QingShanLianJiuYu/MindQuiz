@@ -46,36 +46,44 @@ async function repeatStart() {
   }
 }
 
-async function repeatResume() {
-  const viewport = { width: 320, height: 568 };
-  const page = await browser.newPage({ viewport, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+const draftKey = 'mindquiz.p02-r01.draft.spirit-animal';
+const readDraft = page => page.evaluate(key => localStorage.getItem(key), draftKey);
+
+async function saveTwoAnswers(page) {
   const modal = page.locator('#modal-content');
   const action = name => modal.locator(`[data-action="${name}"]`).first();
   const option = id => modal.locator(`[data-option-id="${id}"]`);
   const saved = async (question, choices) => {
     await modal.locator('.mq-draft:not([aria-busy="true"])').waitFor();
-    const raw = await page.evaluate(() => localStorage.getItem('mindquiz.p02-r01.draft.spirit-animal'));
+    const raw = await readDraft(page);
     const record = JSON.parse(raw);
     assert.equal(record.questionId, question);
     assert.deepEqual(record.choices, choices);
     return raw;
   };
+  await page.goto(site.origin + '/candidate/tests/spirit-animal/');
+  await action('start-test').tap();
+  await action('candidate-draft').tap();
+  // Opt-in announces success. Later questions redraw the panel, so check
+  // the completed write itself after every transition.
+  await modal.locator('[data-candidate-draft-status]').filter({ hasText: '本机已保存进度' }).waitFor();
+  await saved('A-01', {});
+  await option('A-01-C').tap();
+  await saved('A-01', { 'A-01': 'A-01-C' });
+  await action('next-question').tap();
+  await saved('A-02', { 'A-01': 'A-01-C' });
+  await option('A-02-B').tap();
+  return saved('A-02', { 'A-01': 'A-01-C', 'A-02': 'A-02-B' });
+}
+
+async function repeatResume() {
+  const viewport = { width: 320, height: 568 };
+  const page = await browser.newPage({ viewport, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  const modal = page.locator('#modal-content');
   try {
-    await page.goto(site.origin + '/candidate/tests/spirit-animal/');
-    await action('start-test').tap();
-    await action('candidate-draft').tap();
-    // Opt-in announces success. Later questions redraw the panel, so check
-    // the completed write itself after every transition.
-    await modal.locator('[data-candidate-draft-status]').filter({ hasText: '本机已保存进度' }).waitFor();
-    await saved('A-01', {});
-    await option('A-01-C').tap();
-    await saved('A-01', { 'A-01': 'A-01-C' });
-    await action('next-question').tap();
-    await saved('A-02', { 'A-01': 'A-01-C' });
-    await option('A-02-B').tap();
-    const before = await saved('A-02', { 'A-01': 'A-01-C', 'A-02': 'A-02-B' });
+    const before = await saveTwoAnswers(page);
     await page.reload();
-    const resume = action('resume-test');
+    const resume = modal.locator('[data-action="resume-test"]');
     await resume.scrollIntoViewIfNeeded();
     const box = await resume.boundingBox();
     const point = [Math.floor(box.x + box.width / 2), Math.floor(box.y + box.height - 4)];
@@ -85,11 +93,66 @@ async function repeatResume() {
     assert.equal(target, 'A-02-A', 'the repeated touch would land on another answer');
     await page.touchscreen.tap(...point);
     await modal.locator('.mq-draft:not([aria-busy="true"])').waitFor();
-    assert.equal(await option('A-02-B').getAttribute('aria-pressed'), 'true');
-    assert.equal(await page.evaluate(() => localStorage.getItem('mindquiz.p02-r01.draft.spirit-animal')), before);
+    assert.equal(await modal.locator('[data-option-id="A-02-B"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await readDraft(page), before);
     console.log(JSON.stringify({ profile, engine: engine.name(), viewport, repeatResume: true, draftPreserved: true, result: 'pass' }));
   } finally {
     await page.close();
+  }
+}
+
+async function repeatStaleStart() {
+  const viewport = { width: 320, height: 568 };
+  const context = await browser.newContext({ viewport, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  try {
+    const page = await context.newPage();
+    if (engine === chromium) {
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Page.setFontSizes', { fontSizes: { standard: 32 } });
+    }
+    await page.goto(site.origin + '/candidate/tests/spirit-animal/');
+    const start = page.locator('[data-action="start-test"]');
+    await start.waitFor();
+    if (engine === webkit) await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+
+    const other = await context.newPage();
+    const before = await saveTwoAnswers(other);
+    await page.bringToFront();
+    assert.equal(await readDraft(page), before);
+    // Large text stacks Continue and Clear. Scroll until Start is fully visible at the bottom.
+    const point = await start.evaluate(button => {
+      button.scrollIntoView({ block: 'end', behavior: 'instant' });
+      const box = button.getBoundingClientRect();
+      window.startTouches = [];
+      document.addEventListener('pointerdown', event => {
+        if (event.isTrusted && event.pointerType === 'touch') {
+          window.startTouches.push([event.target.closest('[data-action]')?.dataset.action, event.timeStamp]);
+        }
+      }, { capture: true });
+      return [Math.floor(box.x + box.width / 2), Math.floor(box.y + box.height / 2)];
+    });
+    await page.touchscreen.tap(...point);
+    const target = await page.evaluate(([x, y]) =>
+      document.elementFromPoint(x, y)?.closest('[data-action]')?.dataset.action, point);
+    assert.equal(target, 'restart-test', 'The stale Start must be replaced by the Clear action under the finger');
+    await page.touchscreen.tap(...point);
+    const touches = await page.evaluate(() => window.startTouches);
+    assert.deepEqual(touches.map(([action]) => action), ['start-test', 'restart-test']);
+    const gap = touches[1][1] - touches[0][1];
+    assert.ok(gap <= 350, 'The second touch must be within the repeat window');
+    // Wait behind any asynchronous clear before checking the bytes or reloading.
+    await page.evaluate(key => navigator.locks?.request(key, () => {}), draftKey);
+    assert.equal(await readDraft(page), before, 'Repeating Start on an old tab must not clear the new draft');
+    assert.equal(await readDraft(other), before);
+    await page.reload();
+    await page.locator('[data-action="resume-test"]').tap();
+    assert.equal(await page.locator('[data-quiz-current]').innerText(), '2');
+    assert.equal(await page.locator('[data-quiz-answered]').innerText(), '2');
+    assert.equal(await page.locator('[data-option-id="A-02-B"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await readDraft(page), before);
+    console.log(JSON.stringify({ profile, engine: engine.name(), viewport, repeatStaleStart: true, point, target, gap, draftPreserved: true, result: 'pass' }));
+  } finally {
+    await context.close();
   }
 }
 
@@ -136,6 +199,7 @@ try {
   browser = await engine.launch({ executablePath });
   await repeatStart();
   await repeatResume();
+  await repeatStaleStart();
   await repeatNext(320, 600);
   await repeatNext(390, 844);
 } finally {

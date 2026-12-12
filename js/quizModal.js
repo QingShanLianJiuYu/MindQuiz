@@ -10,7 +10,7 @@ globalThis.matchMedia?.('(orientation: landscape)')?.addEventListener?.('change'
 });
 
 const touchGuardedPanels = new WeakSet();
-const repeatWindowMs = 350;
+export const repeatWindowMs = 350;
 const repeatRadiusPx = 6;
 
 function sameTouchPoint(first, second) {
@@ -48,9 +48,12 @@ export function guardQuizAdvanceTap(content) {
 
     const action = event.target.closest('[data-action]')?.dataset.action;
     const question = content.querySelector('[data-quiz-current]')?.textContent;
-    // A question redraw or a long report jump can put another control under
-    // the pointer. Match physical presses, not the browser-adjusted click.
-    const moved = previousMove?.jump || (trustedTouch && question && previousMove && previousMove.question !== question);
+    // A stale Start can repaint the intro with "clear and restart" under
+    // the same finger or mouse. No question number changes on that path.
+    const entry = !question && (action === 'start-test' || action === 'resume-test' ||
+      action === 'restart-test' || action === 'retry-test');
+    const moved = previousMove?.jump || (previousMove?.entry && entry) ||
+      (trustedTouch && question && previousMove && previousMove.question !== question);
     if (moved
         && event.timeStamp - previousMove.timeStamp <= repeatWindowMs && sameTouchPoint(previousMove, down)) {
       event.preventDefault();
@@ -61,14 +64,9 @@ export function guardQuizAdvanceTap(content) {
 
     const jump = action === 'candidate-report-actions'
       ? content.querySelector('.mq-report-tools button, [data-action="restart-test"]') : null;
-    // At entry there is no prior question number. Only suppress a repeat
-    // once a question actually replaced the intro or report, so a stale
-    // draft notice that keeps the user on the intro remains operable.
-    const entersQuiz = !question && (action === 'start-test' || action === 'resume-test' ||
-      action === 'restart-test' || action === 'retry-test');
     const movesQuiz = question && (action === 'next-question' || action === 'go-back');
-    previousMove = jump || (trustedTouch && (entersQuiz || movesQuiz))
-      ? { question, jump, timeStamp: event.timeStamp, clientX: down.clientX, clientY: down.clientY }
+    previousMove = jump || entry || (trustedTouch && movesQuiz)
+      ? { question, entry, jump, timeStamp: event.timeStamp, clientX: down.clientX, clientY: down.clientY }
       : undefined;
   }, { capture: true });
 }

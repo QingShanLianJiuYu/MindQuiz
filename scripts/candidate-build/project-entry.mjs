@@ -61,8 +61,8 @@ export function projectCandidateEntry(js, parseModule) {
     ]),
     transformed('draftExitNotice'),
     transformed('showConfirmDialog', [[
-      "isResearchTest(currentTestData) ? '退出会清除这次作答，下次需要重新开始。' : draftExitNotice(attemptLifecycle.current)",
-      'draftExitNotice(attemptLifecycle.current)',
+      "isResearchTest(currentTestData) ? { message: '退出会清除这次作答，下次需要重新开始。' } : draftExitNotice(attempt)",
+      'draftExitNotice(attempt)',
     ]]),
     transformed('openTestIntro', [
       ['  if (candidateRequested && !product) return false;\n'],
@@ -105,7 +105,7 @@ export function projectCandidateEntry(js, parseModule) {
       ['  resetCombo();\n'],
       ['await finishResult(attempt, result);', 'publishCandidateReport(attempt, result);'],
     ]),
-    ...['persistCandidateDraft', 'showDraftNotice', 'setCandidateDraft', 'restartCandidate', 'publishCandidateReport',
+    ...['persistCandidateDraft', 'stopDraftSaving', 'showDraftNotice', 'setCandidateDraft', 'restartCandidate', 'publishCandidateReport',
       'handleCandidateCompleteAction'].map(name =>
         transformed(name, name === 'setCandidateDraft' ? [[' || isResearchTest(attempt.test)']] : [])),
     transformed('openCandidateHistoryRecord'),

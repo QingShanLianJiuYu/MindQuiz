@@ -37,7 +37,17 @@ button, input, select { font: inherit; color: inherit; }
 #test-modal.modal-active { opacity: 1; }
 .confirm-dialog { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; }
 .confirm-dialog .confirm-overlay { position: absolute; inset: 0; background: #1b293466; }
-.confirm-dialog .confirm-box { position: relative; width: min(90%, 360px); padding: 1.5rem; background: #fffdf7; box-shadow: 0 12px 42px #1b293433; }
+.confirm-dialog .confirm-box {
+  position: relative;
+  width: min(90%, 360px);
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: min(1.5rem, 6vw, 24px);
+  background: #fffdf7;
+  box-shadow: 0 12px 42px #1b293433;
+}
 .confirm-box h3, .confirm-box p { margin-block-end: .8rem; }
 .confirm-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
 .confirm-actions button { min-height: 44px; padding: .45rem .75rem; border: 1px solid var(--mq-line); border-radius: var(--mq-radius); }

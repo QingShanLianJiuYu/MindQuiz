@@ -141,7 +141,7 @@ import { initUserCenter } from './userCenter.js';
 import { initAuthModal } from './authModal.js';
 import { pointsApi, createOperationKey, retryNetwork } from './api.js';
 import { createQuizAttemptLifecycle } from './quizAttemptLifecycle.js';
-import { createQuizModal } from './quizModal.js';
+import { createQuizModal, repeatWindowMs } from './quizModal.js';
 
 // ===== 全局状态 =====
 const engine = new TestEngine();
@@ -275,27 +275,30 @@ function forceCloseModal() {
 }
 
 function draftExitNotice(attempt) {
-  if (!attempt?.draftEnabled) return '本次答题未保存的选择会在退出后丢失。已有进度可在测试介绍页查看。';
-  if (attempt.draftWrite) return '正在保存本机进度。请稍后再退出。';
+  if (!attempt?.draftEnabled) return { message: '本次答题未保存的选择会在退出后丢失。已有进度可在测试介绍页查看。' };
+  if (attempt.draftWrite) return { message: '正在保存本机进度。请稍后再退出。' };
   const { draft } = product.storage.readCandidateDraft(attempt.test);
   return draft && draft.raw === attempt.draftCursor.raw
-    ? '已保存的本机进度可以在测试介绍页继续。'
-    : '本页和本机进度不同。退出会丢失本页未保存的选择。';
+    ? { resumable: true, message: '已保存的本机进度若未改变，可以在测试介绍页继续。退出前会再次核对。' }
+    : { changed: true, message: '无法确认本机进度与本页一致。退出会丢失本页未保存的选择。' };
 }
 
 function showConfirmDialog() {
   if (document.querySelector('.confirm-dialog')) return;
   const previousFocus = document.activeElement;
+  const attempt = attemptLifecycle.current;
+  let notice = isResearchTest(currentTestData) ? { message: '退出会清除这次作答，下次需要重新开始。' } : draftExitNotice(attempt);
   const dialog = document.createElement('div');
   dialog.className = 'confirm-dialog';
   dialog.setAttribute('role', 'alertdialog');
   dialog.setAttribute('aria-modal', 'true');
   dialog.setAttribute('aria-labelledby', 'quiz-exit-title');
+  dialog.setAttribute('aria-describedby', 'quiz-exit-message');
   dialog.innerHTML = `
     <div class="confirm-overlay"></div>
     <div class="confirm-box">
       <h3 id="quiz-exit-title">确定要退出吗？</h3>
-      <p>${isResearchTest(currentTestData) ? '退出会清除这次作答，下次需要重新开始。' : draftExitNotice(attemptLifecycle.current)}</p>
+      <p id="quiz-exit-message" aria-live="polite"></p>
       <div class="confirm-actions">
         <button class="btn-secondary" data-confirm="cancel">继续答题</button>
         <button class="btn-primary" data-confirm="exit">确定退出</button>
@@ -303,22 +306,50 @@ function showConfirmDialog() {
     </div>
   `;
 
+  const stay = dialog.querySelector('[data-confirm="cancel"]');
+  const exit = dialog.querySelector('[data-confirm="exit"]');
+  function updateNotice() {
+    dialog.querySelector('p').textContent = notice.message;
+    if (notice.changed) {
+      stopDraftSaving(attempt, '无法确认本机进度。本页已停止保存，仍可继续答题。');
+      exit.textContent = '放弃并退出';
+    }
+  }
+  updateNotice();
   document.body.appendChild(dialog);
-  const attempt = attemptLifecycle.current;
   if (attempt?.draftWrite) {
-    const exit = dialog.querySelector('[data-confirm="exit"]');
     exit.disabled = true;
     Promise.resolve(attempt.draftWrite).then(() => {
       if (!dialog.isConnected || !isCurrentAttempt(attempt)) return;
-      dialog.querySelector('p').textContent = draftExitNotice(attempt);
+      notice = draftExitNotice(attempt);
+      updateNotice();
       exit.disabled = false;
     });
   }
-  dialog.querySelector('[data-confirm="cancel"]').focus();
+  stay.focus();
+  let revisedAt;
   dialog.addEventListener('click', (event) => {
     const button = event.target.closest('[data-confirm]');
     const isBackdrop = event.target.classList.contains('confirm-overlay');
     if (!button && !isBackdrop) return;
+    // Focus protects keyboard users. A double tap can still land on the
+    // newly relabelled button. Require a separate pointer decision.
+    if (button === exit && revisedAt !== undefined && event.detail > 0 &&
+        event.timeStamp - revisedAt <= repeatWindowMs) {
+      stay.focus();
+      return;
+    }
+    // An open prompt is not a lease on the draft. Another tab may have
+    // replaced or removed it before its storage event reaches this tab.
+    if (button === exit && notice.resumable) {
+      notice = draftExitNotice(attempt);
+      if (!notice.resumable) {
+        revisedAt = event.timeStamp;
+        updateNotice();
+        stay.focus();
+        return;
+      }
+    }
     dialog.remove();
     if (button?.dataset.confirm === 'exit') forceCloseModal();
     else previousFocus?.focus({ preventScroll: true });
@@ -701,10 +732,14 @@ async function persistCandidateDraft(attempt, announce = false) {
     }
     return;
   }
-  attempt.draftEnabled = false;
-  attempt.draftNotice = saved === 'changed'
+  stopDraftSaving(attempt, saved === 'changed'
     ? '本机进度已在别处更改。本页已停止保存，仍可继续答题。'
-    : '当前浏览器不能保存进度。可在本次会话完成测试。';
+    : '当前浏览器不能保存进度。可在本次会话完成测试。');
+}
+
+function stopDraftSaving(attempt, message) {
+  attempt.draftEnabled = false;
+  attempt.draftNotice = message;
   const control = modalContent.querySelector('[data-action="candidate-draft"]');
   if (control) control.checked = false;
   showDraftNotice(attempt.draftNotice);
