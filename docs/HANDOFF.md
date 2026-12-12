@@ -2,17 +2,17 @@
 
 ## 当前体验与研发恢复
 
-[看实屏](../README.md) · [Windows 使用步骤](RC15.md) · [最新证据](evidence/v37/README.md) · [任务](TASK_QUEUE.json)
+[看实屏](../README.md) · [Windows 使用步骤](RC15.md) · [最新证据](evidence/v38/README.md) · [任务](TASK_QUEUE.json)
 
 - 先比对 `git status -sb`、`git rev-parse HEAD` 和 `git ls-remote origin refs/heads/codex/mindquiz-development refs/heads/main`。研发沿用远端统一分支，保留本地未提交工作。下列 SHA 用于独立复建和对照。
-- 产品与工作台 `bd982d5dcd1cb4a9a9d597dcb2bdc0134b41a5e0`，命令见下文 V3.4 与 V3.3 节。独立练习 `be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b` 使用 `node scripts/serve-content-practice.mjs pair-turn`。Windows 固定脚本 `3447a7a8790c1ed6a5e61d1ee2c2bb1a05182131` 另行校验。
-- 当前 MQD-172。用两份虚构答卷对照首发五项默认图片与实际下载，在 320 宽检查第一屏。真实观察先确认 [RC10](RC10-EXTERNAL-ACCEPTANCE.md) 的设备、负责人试跑及同意条件。取得授权后按当前清单核对外部环境，有问题保留具体失败动作和对应版本。在同一时刻只用一个候选版本写同源记录。出现历史页、隐私或分享回归先回到 [MQD-162](evidence/v34/notice/README.md) 的模拟用例复现。
+- 产品与工作台 `1a58182572f446300b0aebc161a0847348e54dbc`，命令见下文 V3.4 与 V3.3 节。独立练习 `be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b` 使用 `node scripts/serve-content-practice.mjs pair-turn`。Windows 固定脚本 `a97ee08dde4941f3d0d78d6b23f19c1ba0de2236` 另行校验。
+- 当前 MQD-174 至 176。复现狼的实际选择和幸福来源同例不同分，核对旧摘要、工作台旧稿和未完成进度。真实观察先确认 [RC10](RC10-EXTERNAL-ACCEPTANCE.md) 的设备、负责人试跑及同意条件。取得授权后按当前清单核对外部环境，有问题保留具体失败动作和对应版本。在同一时刻只用一个候选版本写同源记录。出现历史页、隐私或分享回归先回到 [MQD-162](evidence/v34/notice/README.md) 的模拟用例复现。
 
 **当前路径**　按 [RC15](RC15.md) 选择 `five`。狐狸报告的「继续探索」先进入介绍。返回应回到同一张情境卡，开始或续答下一项后不再保留上一份完整报告。此前 `23aa99d` 在这一步只回到介绍。
 
 从报告手动保存一次，关闭标签页。保留服务并在同一地址重开，从「本机历史」打开狐狸，展开建议。并列时检查一次只打开一条，跨页清除后检查旧内容消失。[异常行、错位和锁竞争复验](evidence/v37/README.md)。
 
-**复现修正**　在 `bd982d5` 的干净检出中使用 Node.js 22，准备带 Chromium 和 WebKit 的 Playwright 1.56.1，将 QA_BROWSER_DIR 指向其安装目录。选择不存在的输出目录。
+**复现修正**　在 `1a58182` 的干净检出中使用 Node.js 22，准备带 Chromium 和 WebKit 的 Playwright 1.56.1，将 QA_BROWSER_DIR 指向其安装目录。选择不存在的输出目录。
 
 ```sh
 npm ci --prefix scripts/candidate-build --no-audit --no-fund
@@ -28,6 +28,8 @@ do
   MQ_INTERNAL_WEBKIT=1 node tests/ci/product-report-return-browser.mjs "$dir"
 done
 ```
+
+运行 [V3.8 移动预览、两份不同答卷和实际下载](evidence/v38/README.md) 时不要跳过退潮邮亭的可访问名称校验。
 
 以下各节是早期独立检查点，保留用于复核。
 

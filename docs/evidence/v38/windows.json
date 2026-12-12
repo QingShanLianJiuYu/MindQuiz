@@ -1,0 +1,247 @@
+{
+  "run": 49019946085,
+  "job": 150778908328,
+  "checks": [
+    {
+      "check": "real Windows extraction and bundled integrity check",
+      "result": "pass",
+      "details": {
+        "zipBytes": 2192287,
+        "node": "v22.23.5",
+        "zipSha256": "aeea1b56bbcaedec84d4bc6fe38800fc76f61f79392fd7a2a77a678d25e03b7d",
+        "os": "Microsoft Windows NT 10.0.20348.0",
+        "exactSource": "a97ee08dde4941f3d0d78d6b23f19c1ba0de2236",
+        "staticFiles": 92,
+        "chineseAndSpaces": true,
+        "tests": 12,
+        "manifestSha256": "fe13093b6c874a2aa0d1395e06a2100779d2f44c732d56d1d11b5843e1d98509"
+      }
+    },
+    {
+      "check": "launcher prerequisites",
+      "result": "pass",
+      "details": {
+        "missingPackageExit": 1,
+        "olderNodeExit": 1,
+        "missingNodeExit": 1,
+        "oldNode": "v20.19.0"
+      }
+    },
+    {
+      "check": "integrity rejection and recovery",
+      "result": "pass",
+      "details": {
+        "damagedAssetExit": 1,
+        "restoredBytes": true,
+        "damagedManifestExit": 1
+      }
+    },
+    {
+      "check": "two real cmd launchers select distinct free loopback ports",
+      "result": "pass",
+      "details": {
+        "bind": "127.0.0.1",
+        "portsDiffer": true,
+        "listenerCount": 2,
+        "differentWorkingDirectory": true
+      }
+    },
+    {
+      "check": "foreground Ctrl+C and occupied-port recovery",
+      "result": "pass",
+      "details": {
+        "listenersStopped": 3,
+        "remainingListeners": 0
+      }
+    },
+    {
+      "check": "owner foreground rebuild",
+      "os": "Microsoft Windows NT 10.0.20348.0",
+      "pwsh": "7.6.10",
+      "source": "1a58182572f446300b0aebc161a0847348e54dbc",
+      "scope": "five",
+      "manifestSha256": "12be3446e123f18de373901810d25c630af0dbc920eefa4ae13f20ecd99bf583",
+      "practiceSha256": null,
+      "files": 46,
+      "zipSha256": "76730d68977c865f984bcbcec4bbaadc0b500d431452f1b3e86f43951a970a0c",
+      "route": "/candidate/",
+      "editor": false,
+      "contentId": null,
+      "isolatedPaths": 23,
+      "rejected": [
+        "unreviewed",
+        "GIT_WORK_TREE",
+        "production",
+        "missing Git"
+      ],
+      "oldNodeChecked": true,
+      "loopback": "127.0.0.1",
+      "home": 200,
+      "foreignHost": 403,
+      "post": 405,
+      "privateFiles": 404
+    },
+    {
+      "check": "owner foreground rebuild",
+      "os": "Microsoft Windows NT 10.0.20348.0",
+      "pwsh": "7.6.10",
+      "source": "1a58182572f446300b0aebc161a0847348e54dbc",
+      "scope": "six",
+      "manifestSha256": "913ca0c4cf7bb4dccaf275724dfc8868ff837f2f27202a446458864276a6581b",
+      "practiceSha256": null,
+      "files": 52,
+      "zipSha256": "c93ac74e55a5a3c81eb8f1734ef4aeae0d71b08f7ffa7e59181a9f4aeabd2f33",
+      "route": "/candidate/",
+      "editor": false,
+      "contentId": null,
+      "isolatedPaths": 23,
+      "rejected": [
+        "unreviewed",
+        "GIT_WORK_TREE",
+        "production",
+        "missing Git"
+      ],
+      "oldNodeChecked": true,
+      "loopback": "127.0.0.1",
+      "home": 200,
+      "foreignHost": 403,
+      "post": 405,
+      "privateFiles": 404
+    },
+    {
+      "check": "owner foreground rebuild",
+      "os": "Microsoft Windows NT 10.0.20348.0",
+      "pwsh": "7.6.10",
+      "source": "1a58182572f446300b0aebc161a0847348e54dbc",
+      "scope": "v32",
+      "manifestSha256": "fe13093b6c874a2aa0d1395e06a2100779d2f44c732d56d1d11b5843e1d98509",
+      "practiceSha256": null,
+      "files": 92,
+      "zipSha256": "f882079f45d58d043a0b64899d2d482feea44d7794445fea7b979d608253c038",
+      "route": "/candidate/",
+      "editor": false,
+      "contentId": null,
+      "isolatedPaths": 23,
+      "rejected": [
+        "unreviewed",
+        "GIT_WORK_TREE",
+        "production",
+        "missing Git"
+      ],
+      "oldNodeChecked": true,
+      "loopback": "127.0.0.1",
+      "home": 200,
+      "foreignHost": 403,
+      "post": 405,
+      "privateFiles": 404
+    },
+    {
+      "check": "owner foreground rebuild",
+      "os": "Microsoft Windows NT 10.0.20348.0",
+      "pwsh": "7.6.10",
+      "source": "1a58182572f446300b0aebc161a0847348e54dbc",
+      "scope": "night-shop",
+      "manifestSha256": "00990c9fc4c7d6bef8e97236336b06d029081572d6a00ee34604c92433406a1c",
+      "practiceSha256": null,
+      "files": 22,
+      "zipSha256": null,
+      "route": "/",
+      "editor": false,
+      "contentId": "night-shop",
+      "isolatedPaths": 24,
+      "rejected": [
+        "unreviewed",
+        "GIT_WORK_TREE",
+        "production",
+        "missing Git"
+      ],
+      "oldNodeChecked": true,
+      "loopback": "127.0.0.1",
+      "home": 200,
+      "foreignHost": 403,
+      "post": 405,
+      "privateFiles": 404
+    },
+    {
+      "check": "owner foreground rebuild",
+      "os": "Microsoft Windows NT 10.0.20348.0",
+      "pwsh": "7.6.10",
+      "source": "1a58182572f446300b0aebc161a0847348e54dbc",
+      "scope": "resume-task",
+      "manifestSha256": "83a75ee08131dfbebe444f688e2a16937c7d94ed6615b4c9f11cbf390f85d901",
+      "practiceSha256": null,
+      "files": 20,
+      "zipSha256": null,
+      "route": "/",
+      "editor": false,
+      "contentId": "resume-task",
+      "isolatedPaths": 24,
+      "rejected": [
+        "unreviewed",
+        "GIT_WORK_TREE",
+        "production",
+        "missing Git"
+      ],
+      "oldNodeChecked": true,
+      "loopback": "127.0.0.1",
+      "home": 200,
+      "foreignHost": 403,
+      "post": 405,
+      "privateFiles": 404
+    },
+    {
+      "check": "owner foreground rebuild",
+      "os": "Microsoft Windows NT 10.0.20348.0",
+      "pwsh": "7.6.10",
+      "source": "1a58182572f446300b0aebc161a0847348e54dbc",
+      "scope": "workbench",
+      "manifestSha256": "fe13093b6c874a2aa0d1395e06a2100779d2f44c732d56d1d11b5843e1d98509",
+      "practiceSha256": null,
+      "files": 92,
+      "zipSha256": null,
+      "route": "/content-inspector/",
+      "editor": true,
+      "contentId": null,
+      "isolatedPaths": 23,
+      "rejected": [
+        "unreviewed",
+        "GIT_WORK_TREE",
+        "production",
+        "missing Git"
+      ],
+      "oldNodeChecked": true,
+      "loopback": "127.0.0.1",
+      "home": 200,
+      "foreignHost": 403,
+      "post": 405,
+      "privateFiles": 404
+    },
+    {
+      "check": "owner foreground rebuild",
+      "os": "Microsoft Windows NT 10.0.20348.0",
+      "pwsh": "7.6.10",
+      "source": "be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b",
+      "scope": "pair-turn",
+      "manifestSha256": null,
+      "practiceSha256": "0ed2d1ae4bb94f9a8f2371b26e25d2b70ccaee77368d768a55efaa1673453d5d",
+      "files": 15,
+      "zipSha256": null,
+      "route": "/candidate/research/pair-turn/",
+      "editor": false,
+      "contentId": null,
+      "isolatedPaths": 29,
+      "rejected": [
+        "unreviewed",
+        "GIT_WORK_TREE",
+        "production",
+        "missing Git"
+      ],
+      "oldNodeChecked": true,
+      "loopback": "127.0.0.1",
+      "home": 200,
+      "foreignHost": 403,
+      "post": 405,
+      "privateFiles": 404
+    }
+  ]
+}

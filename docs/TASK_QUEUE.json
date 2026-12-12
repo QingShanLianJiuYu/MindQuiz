@@ -5677,12 +5677,28 @@
         "tests/ci/product-content.test.mjs",
         "tests/ci/product-browser.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "tested_code": "1a58182572f446300b0aebc161a0847348e54dbc",
+      "evidence": [
+        "docs/evidence/v38/README.md",
+        "docs/evidence/v38/profiles.json",
+        "docs/evidence/v38/regression/results.json",
+        "docs/evidence/v38/exits.json",
+        "docs/evidence/v38/local.json",
+        "docs/evidence/v38/windows.json",
+        "docs/evidence/v38/cards/baseline/chromium.jsonl",
+        "docs/evidence/v38/cards/screen-trial/screen.jsonl",
+        "docs/evidence/v38/cards/screen-live/screen.jsonl",
+        "docs/evidence/v38/cards/live/chromium.jsonl",
+        "docs/evidence/v38/cards/live/webkit.jsonl",
+        "docs/evidence/v38/initial/failure.log",
+        "docs/evidence/v38/initial/hosted.json",
+        "docs/evidence/v38/regression/chromium-product-tide-story-browser-1.log",
+        "docs/evidence/v38/regression/webkit-product-story-experience-browser-c.log"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "在 bd982d5 的五项真实答题后核对卡片与手持宽度，再对照试验。"
+      "next": "等待 Linux 运行 49019877930，逐项比对来源与结论。"
     },
     {
       "id": "MQD-173",
@@ -5706,12 +5722,113 @@
         "css/product-candidate.css",
         "tests/ci/product-browser.mjs"
       ],
+      "tested_code": "1a58182572f446300b0aebc161a0847348e54dbc",
+      "evidence": [
+        "docs/evidence/v38/README.md",
+        "docs/evidence/v38/profiles.json",
+        "docs/evidence/v38/regression/results.json",
+        "docs/evidence/v38/exits.json",
+        "docs/evidence/v38/local.json",
+        "docs/evidence/v38/windows.json",
+        "docs/evidence/v38/nav/revised-gate/chromium/results.jsonl",
+        "docs/evidence/v38/nav/revised-gate/webkit/results.jsonl",
+        "docs/evidence/v38/nav/live/chromium/results.jsonl",
+        "docs/evidence/v38/nav/live/webkit/results.jsonl",
+        "docs/evidence/v38/tour/chromium.jsonl",
+        "docs/evidence/v38/tour/webkit.jsonl"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "等待 Linux 运行 49019877930，逐项比对来源与结论。"
+    },
+    {
+      "id": "MQD-174",
+      "stage": "V3.9",
+      "track": "D",
+      "title": "先用本次真实选择回答为什么是这个角色",
+      "user_value": "读完报告后能说清是哪些选择影响了这个角色。",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-162"
+      ],
+      "status": "RUNNING",
+      "started_from": "ebfc62ee2c0c2268b3be137b38137312781bd14b",
+      "acceptance": [
+        "用狼和猫头鹰相差一题的两份合成答卷复验理由、题号和加分",
+        "保留全辅分和真实并列，不把故事设定写成本人的特点，检查移动设备字号和展开阅读",
+        "不改题目、权重或胜者，新解释单独标识版本，默认邀请卡不受影响"
+      ],
+      "files": [
+        "js/productView.js",
+        "js/productContent.js",
+        "tests/ci/product-content.test.mjs"
+      ],
       "tested_code": null,
       "evidence": [],
       "attempts": 0,
       "blocker": null,
       "unblock_when": null,
-      "next": "用三项并列的合成结果核对下载前后的可见范围与无障碍说明。"
+      "next": "用 a9c5c2b 独立制品及合成答卷复现，核对对应报告和旧记录。"
+    },
+    {
+      "id": "MQD-175",
+      "stage": "V3.9",
+      "track": "D",
+      "title": "公开幸福和沟通两项结果的真实主分与辅分",
+      "user_value": "看到决定是否并列的那一分从哪儿来，分清规则和现实含义。",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-162"
+      ],
+      "status": "RUNNING",
+      "started_from": "ebfc62ee2c0c2268b3be137b38137312781bd14b",
+      "acceptance": [
+        "逐向量核对所有分数、最高名单、加分和并列，保留原权重",
+        "核对 H-02-A 和 C 两种解释，含同一选择同时给不同项加不同分值",
+        "不同版报告、旧授权范围、其他目录及候选隔离继续验证"
+      ],
+      "files": [
+        "js/productView.js",
+        "js/productContent.js",
+        "tests/ci/product-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "用 a9c5c2b 独立制品及合成答卷复现，核对对应报告和旧记录。"
+    },
+    {
+      "id": "MQD-176",
+      "stage": "V3.9",
+      "track": "D",
+      "title": "升级解释时保留旧建议并为草稿提供迁移",
+      "user_value": "查看已经保存的建议或继续编辑旧稿时，不会误套当前版本。",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-162"
+      ],
+      "status": "RUNNING",
+      "started_from": "ebfc62ee2c0c2268b3be137b38137312781bd14b",
+      "acceptance": [
+        "只按明确的旧版名单读取当时的建议，无写入，异常行保护不变",
+        "旧稿和未完稿严格隔离，显式确认后另存，普通导入及候选不放宽",
+        "对照新旧版本与不支持的情况，核对导出、预览、恢复及跨页删除"
+      ],
+      "files": [
+        "js/productStorage.js",
+        "scripts/content-workbench/editor.js",
+        "tests/ci/workbench-source-browser.mjs",
+        "tests/ci/product-storage.test.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "用 a9c5c2b 独立制品及合成答卷复现，核对对应报告和旧记录。"
     }
   ]
 }

@@ -1,0 +1,90 @@
+{
+  "commit": "a9c5c2bdca1b951b112d36ca72d60635f0f0f423",
+  "profiles": [
+    {
+      "name": "five",
+      "manifest_sha256": "a04c1b7568df0676772e6fac7198989088565fc486c3ab0fb0c1023cf09a4c5d",
+      "file_count": 46,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "changed_from_bd982d5": [
+        "css/product-candidate.css",
+        "js/productShare.js",
+        "js/productView.js"
+      ]
+    },
+    {
+      "name": "six",
+      "manifest_sha256": "2a576ca3d25cd2d58b73b4761d013e5497e0ae77eb2a64b513d8a41f2ef65a3d",
+      "file_count": 52,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "tide-letter-story"
+      ],
+      "changed_from_bd982d5": [
+        "css/product-candidate.css",
+        "js/productShare.js",
+        "js/productView.js"
+      ]
+    },
+    {
+      "name": "v32",
+      "manifest_sha256": "dda406f85548781c08066db72219d62d9e07b02164dc0b921e3d7cc7d544acfa",
+      "file_count": 92,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice",
+        "observation-challenge",
+        "tide-letter-story"
+      ],
+      "report_only": [
+        "daily-reset-reflection"
+      ],
+      "changed_from_bd982d5": [
+        "css/product-candidate.css",
+        "js/productShare.js",
+        "js/productView.js"
+      ]
+    },
+    {
+      "name": "resume-task",
+      "manifest_sha256": "83a75ee08131dfbebe444f688e2a16937c7d94ed6615b4c9f11cbf390f85d901",
+      "file_count": 20,
+      "catalog": [
+        "resume-task"
+      ],
+      "changed_from_bd982d5": [
+        "css/product-candidate.css"
+      ]
+    },
+    {
+      "name": "night-shop",
+      "manifest_sha256": "00990c9fc4c7d6bef8e97236336b06d029081572d6a00ee34604c92433406a1c",
+      "catalog": [
+        "night-shop"
+      ],
+      "file_count": 22,
+      "changed_from_bd982d5": [
+        "css/product-candidate.css"
+      ]
+    }
+  ],
+  "compared_with": "bd982d5dcd1cb4a9a9d597dcb2bdc0134b41a5e0"
+}
