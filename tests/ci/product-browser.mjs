@@ -889,6 +889,7 @@ async function verifyInterruptedSessions(page, context, site, id, fixture) {
   await choose(page, fixture, 0, 'A');
   await action(page, 'next-question').click();
   await currentQuestion(page, 1);
+  await page.locator('.mq-draft:not([aria-busy="true"])').waitFor();
   const retained = JSON.parse(await draftEntry());
   assert.ok(retained.expiresAt - Date.now() > 23 * 60 * 60 * 1000 && retained.expiresAt - Date.now() <= 24 * 60 * 60 * 1000,
     'enabled draft is capped at 24 hours');
@@ -900,11 +901,13 @@ async function verifyInterruptedSessions(page, context, site, id, fixture) {
   await currentQuestion(page, 0);
   assert.equal(await option(page, fixture, 0, 'A').getAttribute('aria-pressed'), 'true');
   await draft.uncheck();
+  await page.locator('[data-candidate-draft-status]').filter({ hasText: '已清除本机草稿' }).waitFor();
   await page.reload();
   await start.waitFor();
   assert.equal(await resume.count(), 0, 'turning off draft removes the stored draft');
   await start.click();
   await draft.check();
+  await page.locator('[data-candidate-draft-status]').filter({ hasText: '本机已保存进度' }).waitFor();
   await page.evaluate(key => {
     const draft = JSON.parse(localStorage.getItem(key));
     draft.expiresAt = Date.now() - 1000;

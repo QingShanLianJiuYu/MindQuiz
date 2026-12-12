@@ -146,6 +146,7 @@ import { createQuizModal } from './quizModal.js';
 // ===== 全局状态 =====
 const engine = new TestEngine();
 const attemptLifecycle = createQuizAttemptLifecycle();
+const reviewedDrafts = new WeakMap();
 const candidateIntroPath = '/candidate/tests/';
 const scaleResearchPath = '/candidate/research/big-five/';
 const careerResearchPath = '/candidate/research/career-interests/';
@@ -272,6 +273,15 @@ function forceCloseModal() {
   closeModal(true);
 }
 
+function draftExitNotice(attempt) {
+  if (!attempt?.draftEnabled) return '本次答题未保存，下次打开时需要重新开始。';
+  if (attempt.draftWrite) return '正在保存本机进度。请稍后再退出。';
+  const { draft } = product.storage.readCandidateDraft(attempt.test);
+  return draft && draft.raw === attempt.draftCursor.raw
+    ? '已保存的本机进度可以在测试介绍页继续。'
+    : '本页和本机进度不同。退出会丢失本页未保存的选择。';
+}
+
 function showConfirmDialog() {
   if (document.querySelector('.confirm-dialog')) return;
   const previousFocus = document.activeElement;
@@ -284,9 +294,7 @@ function showConfirmDialog() {
     <div class="confirm-overlay"></div>
     <div class="confirm-box">
       <h3 id="quiz-exit-title">确定要退出吗？</h3>
-      <p>${isResearchTest(currentTestData) ? '退出会清除这次作答，下次需要重新开始。' : attemptLifecycle.current?.draftEnabled
-        ? '已保存的本机进度可以在测试介绍页继续。'
-        : '本次答题未保存，下次打开时需要重新开始。'}</p>
+      <p>${isResearchTest(currentTestData) ? '退出会清除这次作答，下次需要重新开始。' : draftExitNotice(attemptLifecycle.current)}</p>
       <div class="confirm-actions">
         <button class="btn-secondary" data-confirm="cancel">继续答题</button>
         <button class="btn-primary" data-confirm="exit">确定退出</button>
@@ -295,6 +303,16 @@ function showConfirmDialog() {
   `;
 
   document.body.appendChild(dialog);
+  const attempt = attemptLifecycle.current;
+  if (attempt?.draftWrite) {
+    const exit = dialog.querySelector('[data-confirm="exit"]');
+    exit.disabled = true;
+    Promise.resolve(attempt.draftWrite).then(() => {
+      if (!dialog.isConnected || !isCurrentAttempt(attempt)) return;
+      dialog.querySelector('p').textContent = draftExitNotice(attempt);
+      exit.disabled = false;
+    });
+  }
   dialog.querySelector('[data-confirm="cancel"]').focus();
   dialog.addEventListener('click', (event) => {
     const button = event.target.closest('[data-confirm]');
@@ -321,7 +339,7 @@ function findTestById(testId) {
 /**
  * 打开测试介绍页
  */
-function openTestIntro(testId, updateRoute = true) {
+function openTestIntro(testId, updateRoute = true, message = '') {
   if (candidateRequested && !product) return false;
   const test = findTestById(testId);
   if (!test) return false;
@@ -335,7 +353,9 @@ function openTestIntro(testId, updateRoute = true) {
       research.renderIntro(test, modalContent, { stageBar: product.view.stageBar });
     } else {
       const { draft, notice } = product.storage.readCandidateDraft(test);
-      product.view.renderCandidateIntro(test, modalContent, { canResume: Boolean(draft), notice });
+      const progress = draft ? { count: draft.answers.length, question: draft.index + 1 } : null;
+      product.view.renderCandidateIntro(test, modalContent, { progress, notice: message || notice });
+      if (draft) reviewedDrafts.set(modalContent.querySelector('[data-action="restart-test"]'), draft.raw);
       if (updateRoute) product.routes.pushIntro(testId);
     }
   } else {
@@ -348,22 +368,23 @@ function openTestIntro(testId, updateRoute = true) {
 function startAnswering(draft = null) {
   if (!currentTestData || ['answering', 'submitting'].includes(attemptLifecycle.current?.phase)) return;
   const research = isResearchTest(currentTestData);
+  if (product && !research && !draft && product.storage.readCandidateDraft(currentTestData).draft) {
+    openTestIntro(currentTestData.id, false);
+    return;
+  }
   const attempt = attemptLifecycle.start({
     id: createOperationKey(),
     phase: 'answering',
     test: currentTestData,
     authRevision: getAuthRevision(),
     draftEnabled: !research && Boolean(draft),
+    draftCursor: { raw: draft?.raw ?? null },
   });
   if (!product) playSound('success');
   engine.startTest(currentTestData);
-  if (product && !research) {
-    if (draft) {
-      draft.answers.forEach(({ questionIndex, optionIndex }) => engine.selectAnswer(questionIndex, optionIndex));
-      engine.currentIndex = draft.index;
-    } else if (!product.storage.clearCandidateDraft(currentTestData)) {
-      attempt.draftNotice = '当前浏览器未允许清除旧草稿。仍可完成本次测试。';
-    }
+  if (product && !research && draft) {
+    draft.answers.forEach(({ questionIndex, optionIndex }) => engine.selectAnswer(questionIndex, optionIndex));
+    engine.currentIndex = draft.index;
   }
   showCurrentQuestion();
 }
@@ -389,6 +410,7 @@ function showCurrentQuestion(message = '') {
       notice: attempt.draftNotice,
       renderVisual: research?.renderVisual,
     });
+    if (attempt.draftWrite) modalContent.querySelector('.mq-draft')?.setAttribute('aria-busy', 'true');
   } else {
     renderQuestion(currentTestData, engine.currentIndex, selected, modalContent);
   }
@@ -645,11 +667,26 @@ async function finishResult(attempt, result) {
   publishResult(attempt, result, recommended, locked);
 }
 
-function persistCandidateDraft(attempt) {
-  if (!attempt.draftEnabled || product.storage.writeCandidateDraft(attempt.test, engine)) return;
+async function persistCandidateDraft(attempt, announce = false) {
+  if (!attempt.draftEnabled) return;
+  const write = product.storage.writeCandidateDraft(attempt.test, engine, attempt.draftCursor);
+  attempt.draftWrite = write;
+  modalContent.querySelector('.mq-draft')?.setAttribute('aria-busy', 'true');
+  const saved = await write;
+  if (write !== attempt.draftWrite) return;
+  attempt.draftWrite = null;
+  if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering' || !attempt.draftEnabled) return;
+  modalContent.querySelector('.mq-draft')?.removeAttribute('aria-busy');
+  if (saved === true) {
+    if (announce || modalContent.querySelector('[data-candidate-draft-status]')) {
+      showDraftNotice('本机已保存进度。最后保存起 24 小时内可继续。');
+    }
+    return;
+  }
   attempt.draftEnabled = false;
-  product.storage.clearCandidateDraft(attempt.test);
-  attempt.draftNotice = '当前浏览器不能保存进度。可在本次会话完成测试。';
+  attempt.draftNotice = saved === 'changed'
+    ? '本机进度已在别处更改。本页已停止保存，仍可继续答题。'
+    : '当前浏览器不能保存进度。可在本次会话完成测试。';
   const control = modalContent.querySelector('[data-action="candidate-draft"]');
   if (control) control.checked = false;
   showDraftNotice(attempt.draftNotice);
@@ -667,32 +704,56 @@ function showDraftNotice(message) {
   status.textContent = message;
 }
 
-function setCandidateDraft(enabled) {
+async function setCandidateDraft(enabled) {
   const attempt = attemptLifecycle.current;
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering' || isResearchTest(attempt.test)) return;
   attempt.draftEnabled = enabled;
   if (enabled) {
     attempt.draftNotice = '';
-    persistCandidateDraft(attempt);
-    if (attempt.draftEnabled) showDraftNotice('本机已保存进度。最后保存起 24 小时内可继续。');
+    showDraftNotice('正在保存本机进度…');
+    await persistCandidateDraft(attempt, true);
   } else {
-    attempt.draftNotice = product.storage.clearCandidateDraft(attempt.test)
-      ? '已清除本机草稿。' : '浏览器未允许清除本机草稿，可稍后重试。';
+    attempt.draftWrite = null;
+    modalContent.querySelector('.mq-draft')?.removeAttribute('aria-busy');
+    showDraftNotice('正在清除本机草稿…');
+    const cleared = await product.storage.clearCandidateDraft(attempt.test, attempt.draftCursor);
+    if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering' || attempt.draftEnabled) return;
+    attempt.draftNotice = cleared === true ? '已清除本机草稿。'
+      : cleared === 'changed' ? '本页已停止保存。其他页面更改的进度未被清除。'
+        : '浏览器未允许清除本机草稿，可稍后重试。';
     showDraftNotice(attempt.draftNotice);
   }
 }
 
-function publishCandidateReport(attempt, result) {
+async function restartCandidate(target) {
+  if (reviewedDrafts.has(target)) {
+    const cursor = { raw: reviewedDrafts.get(target) };
+    const cleared = await product.storage.clearCandidateDraft(currentTestData, cursor);
+    if (!modalContent.contains(target)) return;
+    if (cleared !== true) {
+      openTestIntro(currentTestData.id, false, cleared === 'changed'
+        ? '本机进度已改变，请确认后再操作。' : '暂时无法清除进度。请稍后重试。');
+      return;
+    }
+  }
+  startAnswering();
+}
+
+async function publishCandidateReport(attempt, result) {
   const report = product.content.buildCandidateReport(attempt.test, result, engine.answers);
   if (!report) {
     attempt.phase = 'answering';
     showCurrentQuestion('这次结果无法生成，可以返回核对选择或重新开始。');
     return;
   }
+  const cleared = attempt.draftEnabled
+    ? await product.storage.clearCandidateDraft(attempt.test, attempt.draftCursor) : true;
+  if (!isCurrentAttempt(attempt)) return;
   attempt.phase = 'complete';
   attempt.report = report;
-  attempt.reportNotice = product.storage.clearCandidateDraft(attempt.test) ? ''
-    : '浏览器未允许移除本机草稿。可在重开时再次清除。';
+  attempt.reportNotice = cleared === true ? ''
+    : cleared === 'changed' ? '已保留其他页面更改的进度。'
+      : '浏览器未允许移除本机草稿。可在重开时再次清除。';
   product.reportPresentation.show(attempt);
 }
 
@@ -921,7 +982,7 @@ if (modalContent) {
       }
 
       case 'restart-test':
-        if (product) startAnswering();
+        if (product) restartCandidate(target);
         break;
 
       case 'retry-test':

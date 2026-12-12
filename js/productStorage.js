@@ -31,42 +31,96 @@ export function readCandidateDraft(test) {
         return { questionIndex, optionIndex };
       });
       if (answers.every(({ questionIndex, optionIndex }) => questionIndex >= 0 && optionIndex >= 0)) {
-        return { draft: { index, answers }, notice: '' };
+        return { draft: { index, answers, raw }, notice: '' };
       }
     }
-    localStorage.removeItem(key);
+    if (localStorage.getItem(key) === raw) localStorage.removeItem(key);
     return { draft: null, notice: '旧草稿已过期或与当前版本不符，请重新开始。' };
   } catch {
     return { draft: null, notice: '当前浏览器无法读取草稿，可以直接开始。' };
   }
 }
 
-export function writeCandidateDraft(test, engine) {
+// Only the browser storage record is persistent. An attempt keeps the exact
+// value it last saw, including expiry, and can only replace that version.
+function updateDraft(test, cursor, next) {
+  if (!cursor || cursor.raw === undefined) return false;
+  if (cursor.conflict) return 'changed';
+  const key = draftPrefix + test.id;
+  function commit() {
+    if (localStorage.getItem(key) !== cursor.raw) return 'changed';
+    if (next !== null) localStorage.setItem(key, next);
+    else if (cursor.raw !== null) localStorage.removeItem(key);
+    cursor.raw = next;
+    return true;
+  }
+
+  // A fast selection followed by Next or Back can arrive during our own
+  // write. Keep just the latest snapshot and apply it under that same lock.
+  if (cursor.batch) {
+    const batch = cursor.batch;
+    batch.commit = commit;
+    if (batch.active) batch.flush();
+    return batch.done;
+  }
+  const batch = {
+    commit,
+    flush() {
+      try {
+        this.result = this.commit();
+      } catch {
+        this.result = false;
+      }
+      this.active = this.result === true;
+    },
+  };
+  cursor.batch = batch;
+  async function write() {
+    const locks = globalThis.navigator?.locks;
+    if (!locks) {
+      batch.flush();
+      return batch.result;
+    }
+    // Do not queue a second page behind a competing writer. Its storage
+    // cache may still contain the preceding version when a lock is granted.
+    return locks.request(key, { mode: 'exclusive', ifAvailable: true }, async lock => {
+      if (!lock) return 'changed';
+      batch.flush();
+      if (batch.active) await new Promise(resolve => setTimeout(resolve, 16));
+      batch.active = false;
+      delete cursor.batch;
+      if (batch.result !== true) return batch.result;
+      return localStorage.getItem(key) === cursor.raw ? true : 'changed';
+    });
+  }
+  batch.done = write().catch(() => false).then(result => {
+    if (result === 'changed') cursor.conflict = true;
+    if (cursor.batch === batch) delete cursor.batch;
+    return result;
+  });
+  return batch.done;
+}
+
+export function writeCandidateDraft(test, engine, cursor) {
   try {
     const choices = Object.fromEntries(engine.answers.map(({ questionIndex, optionIndex }) => {
       const question = test.questions[questionIndex];
       return [question.id, question.options[optionIndex].id];
     }));
-    localStorage.setItem(draftPrefix + test.id, JSON.stringify({
+    return updateDraft(test, cursor, JSON.stringify({
       contentVersion: test.versions.content,
       scoringVersion: test.versions.scoring,
       questionId: test.questions[engine.currentIndex].id,
       expiresAt: Date.now() + draftLifetime,
       choices,
     }));
-    return true;
   } catch {
     return false;
   }
 }
 
-export function clearCandidateDraft(test) {
-  try {
-    localStorage.removeItem(draftPrefix + test.id);
-    return true;
-  } catch {
-    return false;
-  }
+export function clearCandidateDraft(test, cursor) {
+  return updateDraft(test, cursor, null);
 }
 
 export function observeCandidateHistory(refresh) {

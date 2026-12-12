@@ -25,7 +25,7 @@ function describeDirectory(files) {
 function describeStoryAndObservation(files) {
   replace(files, view, '${test.questions.length} 题 · 约 ${text(test.duration)} 分钟',
     "${test.questions.length} ${test.id === 'twilight-station-story' ? '幕' : '题'} · 约 ${text(test.duration)} 分钟");
-  const intro = 'export function renderCandidateIntro(test, container, { canResume = false, notice: message = \'\' } = {}) {';
+  const intro = 'export function renderCandidateIntro(test, container, { progress = null, notice: message = \'\' } = {}) {';
   replace(files, view, intro, `${intro}\n  const story = test.id === 'twilight-station-story';`);
   replace(files, view,
     '<dl class="mq-facts"><div><dt>题目</dt><dd>${test.questions.length} 题</dd></div><div><dt>时间</dt><dd>约 ${text(test.duration)} 分钟</dd></div><div><dt>报告</dt><dd>免登录 · 免费完整报告</dd></div></dl>',

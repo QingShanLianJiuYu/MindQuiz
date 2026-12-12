@@ -37,7 +37,7 @@ export function projectCandidateEntry(js, parseModule) {
     "import { createCandidateRoutes } from './productRoutes.js';",
     "import { createCandidateReportPresentation } from './productReportPresentation.js';",
     "import { mountCandidateHistory } from './productHistory.js';",
-    ...['engine', 'attemptLifecycle', 'candidateIntroPath', 'currentTestData',
+    ...['engine', 'attemptLifecycle', 'reviewedDrafts', 'candidateIntroPath', 'currentTestData',
       'testCardsGrid', 'testModal', 'modalOverlay', 'modalContent', 'quizModal', 'historyContainer']
       .map(name => nodeText(take(program.body, node => node.type === 'VariableDeclaration' &&
         node.declarations.length === 1 && node.declarations[0].id.name === name, name))),
@@ -59,9 +59,10 @@ export function projectCandidateEntry(js, parseModule) {
       ['  if (product && returnToCatalog && product.routes.returnToCatalog() && clearingResearch) refreshHistory();',
         '  if (returnToCatalog) product.routes.returnToCatalog();'],
     ]),
+    transformed('draftExitNotice'),
     transformed('showConfirmDialog', [[
-      "isResearchTest(currentTestData) ? '退出会清除这次作答，下次需要重新开始。' : attemptLifecycle.current?.draftEnabled",
-      'attemptLifecycle.current?.draftEnabled',
+      "isResearchTest(currentTestData) ? '退出会清除这次作答，下次需要重新开始。' : draftExitNotice(attemptLifecycle.current)",
+      'draftExitNotice(attemptLifecycle.current)',
     ]]),
     transformed('openTestIntro', [
       ['  if (candidateRequested && !product) return false;\n'],
@@ -74,7 +75,8 @@ export function projectCandidateEntry(js, parseModule) {
       ['    authRevision: getAuthRevision(),\n'],
       ['!research && Boolean(draft)', 'Boolean(draft)'],
       ["  if (!product) playSound('success');\n"],
-      ['  if (product && !research) {','  {'],
+      ['product && !research && !draft', '!draft'],
+      ['  if (product && !research && draft) {', '  if (draft) {'],
     ]),
     transformed('isCurrentAttempt', [['    getAuthRevision() === attempt.authRevision && !testModal', '    !testModal']]),
     transformed('showCurrentQuestion', [
@@ -102,7 +104,7 @@ export function projectCandidateEntry(js, parseModule) {
       ['  resetCombo();\n'],
       ['await finishResult(attempt, result);', 'publishCandidateReport(attempt, result);'],
     ]),
-    ...['persistCandidateDraft', 'showDraftNotice', 'setCandidateDraft', 'publishCandidateReport',
+    ...['persistCandidateDraft', 'showDraftNotice', 'setCandidateDraft', 'restartCandidate', 'publishCandidateReport',
       'handleCandidateCompleteAction'].map(name =>
         transformed(name, name === 'setCandidateDraft' ? [[' || isResearchTest(attempt.test)']] : [])),
     transformed('openCandidateHistoryRecord'),
@@ -133,7 +135,7 @@ export function projectCandidateEntry(js, parseModule) {
     ['if (product && e.detail <= 1)', 'if (e.detail <= 1)'],
     ['if (product) setCandidateDraft', 'setCandidateDraft'],
     ['if (!product || !currentTestData || isResearchTest(currentTestData)) break;', 'if (!currentTestData) break;'],
-    ['if (product) startAnswering();', 'startAnswering();'],
+    ['if (product) restartCandidate(target);', 'restartCandidate(target);'],
   ]) modalEvents = replace(modalEvents, pattern, replacement);
   generated.push(modalEvents);
   generated.push(transformed('initKeyboardShortcuts', [

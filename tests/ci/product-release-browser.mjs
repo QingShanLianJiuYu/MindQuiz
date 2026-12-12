@@ -324,6 +324,7 @@ async function checkUnfinishedNavigation(page, site) {
       assert.equal(await modal(page).locator('[data-quiz-current]').innerText(), '2');
       assert.equal(await modal(page).locator('[data-quiz-answered]').innerText(), '1');
       await controls(page, 'candidate-draft').uncheck();
+      await page.locator('[data-candidate-draft-status]').filter({ hasText: '已清除本机草稿' }).waitFor();
     } else {
       await controls(page, 'start-test').waitFor();
       assert.equal(await controls(page, 'resume-test').count(), 0);
@@ -349,6 +350,7 @@ async function checkExitPromptHistory(page, site) {
     await controls(page, 'next-question').tap();
     await page.keyboard.press('Escape');
     await prompt.waitFor();
+    await prompt.locator('[data-confirm="exit"]:enabled').waitFor();
     await assertFocused(prompt.getByRole('button', { name: '继续答题' }));
     assert.match(await prompt.innerText(), retain ? /已保存的本机进度/ : /本次答题未保存/);
     const previousDraft = await page.evaluate(key => localStorage.getItem(key), draftKey);
@@ -368,7 +370,10 @@ async function checkExitPromptHistory(page, site) {
     await intro.tap();
     assert.equal(await modal(page).locator('[data-quiz-current]').innerText(), retain ? '2' : '1');
     assert.equal(await modal(page).locator('[data-quiz-answered]').innerText(), retain ? '1' : '0');
-    if (retain) await controls(page, 'candidate-draft').uncheck();
+    if (retain) {
+      await controls(page, 'candidate-draft').uncheck();
+      await page.locator('[data-candidate-draft-status]').filter({ hasText: '已清除本机草稿' }).waitFor();
+    }
     await page.keyboard.press('Escape');
     await prompt.waitFor();
     await page.keyboard.press('Escape');

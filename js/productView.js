@@ -106,7 +106,7 @@ export function stageBar(action = 'close-modal', label = '返回测试目录') {
   </div></div>`;
 }
 
-export function renderCandidateIntro(test, container, { canResume = false, notice: message = '' } = {}) {
+export function renderCandidateIntro(test, container, { progress = null, notice: message = '' } = {}) {
   useTopic(container, test.id);
   const topic = candidateTopic(test.id);
   container.innerHTML = `${stageBar()}
@@ -118,7 +118,9 @@ export function renderCandidateIntro(test, container, { canResume = false, notic
       <dl class="mq-facts"><div><dt>题目</dt><dd>${test.questions.length} 题</dd></div><div><dt>时间</dt><dd>约 ${text(test.duration)} 分钟</dd></div><div><dt>报告</dt><dd>免登录 · 免费完整报告</dd></div></dl>
       <div class="mq-intro-copy"><h3>适合谁</h3><p>${text(test.audience)}</p><h3>做完会看到什么</h3><p>${text(test.purpose)}</p></div>
       <div class="mq-actions">
-        ${canResume ? '<button type="button" class="mq-button mq-primary" data-action="resume-test">继续答题</button><button type="button" class="mq-button" data-action="restart-test">重新开始</button>' : '<button type="button" class="mq-button mq-primary" data-action="start-test">开始答题</button>'}
+        ${progress ? `<p class="mq-resume-count">已答 ${text(progress.count)} / ${test.questions.length} 题 · 回到第 ${text(progress.question)} 题</p>
+          <button type="button" class="mq-button mq-primary" data-action="resume-test">继续答题</button>
+          <button type="button" class="mq-button" data-action="restart-test">清除进度并重新开始</button>` : '<button type="button" class="mq-button mq-primary" data-action="start-test">开始答题</button>'}
       </div>
       <p class="mq-save-hint">续答草稿和结果摘要都需你主动保存，留在此浏览器。</p>
       ${notice(message)}
@@ -127,6 +129,10 @@ export function renderCandidateIntro(test, container, { canResume = false, notic
       ${topic ? `<div class="mq-intro-art" aria-hidden="true">${cover(topic.cover, 'mq-cover')}</div>` : ''}
     </aside>
   </div>`;
+  if (progress) {
+    const actions = container.querySelector('.mq-intro-main > .mq-actions');
+    container.querySelector('.mq-intro-main > h2').after(actions);
+  }
   artworkFallback(container);
 }
 

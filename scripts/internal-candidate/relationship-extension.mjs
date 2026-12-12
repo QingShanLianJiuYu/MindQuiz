@@ -59,10 +59,10 @@ function adaptFiles(files) {
   // Guard APIs as well as the visible buttons, so stale or programmatic events cannot persist choices.
   replace(files, storage, 'export function readCandidateDraft(test) {',
     `export function readCandidateDraft(test) {\n  if (test?.id === '${id}') return { draft: null, notice: '' };`);
-  replace(files, storage, 'export function writeCandidateDraft(test, engine) {',
-    `export function writeCandidateDraft(test, engine) {\n  if (test?.id === '${id}') return false;`);
-  replace(files, storage, 'export function clearCandidateDraft(test) {',
-    `export function clearCandidateDraft(test) {\n  if (test?.id === '${id}') return true;`);
+  replace(files, storage, 'export function writeCandidateDraft(test, engine, cursor) {',
+    `export function writeCandidateDraft(test, engine, cursor) {\n  if (test?.id === '${id}') return false;`);
+  replace(files, storage, 'export function clearCandidateDraft(test, cursor) {',
+    `export function clearCandidateDraft(test, cursor) {\n  if (test?.id === '${id}') return true;`);
   replace(files, storage, 'export function saveCandidateReport(test, report, accept = () => true) {',
     `export function saveCandidateReport(test, report, accept = () => true) {\n  if (test?.id === '${id}') return false;`);
 

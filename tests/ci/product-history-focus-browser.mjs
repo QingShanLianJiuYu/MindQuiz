@@ -133,6 +133,7 @@ async function draft(page, { refreshBeforeResume = true, refreshAfterClear = tru
   const retain = action(page, 'candidate-draft');
   await retain.tap();
   assert.equal(await retain.isChecked(), true);
+  await page.locator('[data-candidate-draft-status]').filter({ hasText: '本机已保存进度' }).waitFor();
   const key = 'mindquiz.p02-r01.draft.' + id;
   assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), [key]);
   await page.goBack();
@@ -150,6 +151,7 @@ async function draft(page, { refreshBeforeResume = true, refreshAfterClear = tru
   assert.equal(await action(page, 'select-option').first().getAttribute('aria-pressed'), 'true');
   await retain.tap();
   assert.equal(await retain.isChecked(), false);
+  await page.locator('[data-candidate-draft-status]').filter({ hasText: '已清除本机草稿' }).waitFor();
   assert.equal(await page.evaluate(() => localStorage.length), 0);
   if (refreshAfterClear) {
     await page.reload();

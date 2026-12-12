@@ -5,6 +5,7 @@ import { buildCandidateReport, getCandidateTest } from '../../js/productContent.
 import { bigFiveTest } from '../../js/productBigFive.js';
 import { scoreScale } from '../../js/productScale.js';
 import {
+  clearCandidateDraft, readCandidateDraft, writeCandidateDraft,
   candidateSummarySnapshot, readCandidateHistory, removeCandidateSummaries, saveCandidateReport, saveCandidateSummary,
 } from '../../js/productStorage.js';
 import { TestEngine } from '../../js/tests.js';
@@ -239,4 +240,103 @@ test('without Web Locks a later task rechecks consent and cannot undo a clear', 
   assert.equal(await saveCandidateSummary(quiz, report, null, () => true), 'saved');
   assert.equal(await removeCandidateSummaries(), true);
   assert.equal(storage.getItem(historyKey), null);
+});
+
+test('cooperating drafts capture the answer at input time and compare under the test lock', async context => {
+  const key = 'mindquiz.p02-r01.draft.' + quiz.id;
+  const storage = useLocalStorage(context);
+  const callbacks = [];
+  useLocks(context, (name, options, run) => {
+    assert.equal(name, key);
+    assert.equal(options.mode, 'exclusive');
+    return new Promise(resolve => callbacks.push(() => resolve(run({ name }))));
+  });
+  const engine = new TestEngine();
+  engine.startTest(quiz);
+  engine.selectAnswer(0, 0);
+  const cursor = { raw: null };
+  const write = writeCandidateDraft(quiz, engine, cursor);
+  engine.selectAnswer(0, 1);
+  callbacks.shift()();
+  assert.equal(await write, true);
+  assert.equal(cursor.raw, storage.getItem(key));
+  assert.equal(readCandidateDraft(quiz).draft.answers[0].optionIndex, 0);
+  const stale = { raw: cursor.raw };
+  const update = writeCandidateDraft(quiz, engine, cursor);
+  callbacks.shift()();
+  assert.equal(await update, true);
+  const clear = clearCandidateDraft(quiz, stale);
+  callbacks.shift()();
+  assert.equal(await clear, 'changed');
+  assert.equal(storage.getItem(key), cursor.raw);
+  assert.equal(storage.removeItem.mock.callCount(), 0);
+});
+
+test('without Web Locks a stale tab neither overwrites nor resurrects a removed record', async context => {
+  useLocks(context);
+  const storage = useLocalStorage(context);
+  const engine = new TestEngine();
+  engine.startTest(quiz);
+  const owner = { raw: null };
+  assert.equal(await writeCandidateDraft(quiz, engine, owner), true);
+  const stale = { raw: owner.raw };
+  assert.equal(await writeCandidateDraft(quiz, engine, { raw: null }), 'changed');
+  assert.equal(await clearCandidateDraft(quiz, owner), true);
+  assert.equal(await writeCandidateDraft(quiz, engine, stale), 'changed');
+  assert.equal(readCandidateDraft(quiz).draft, null);
+  assert.equal(storage.setItem.mock.callCount(), 1);
+  assert.equal(storage.removeItem.mock.callCount(), 1);
+});
+
+test('denied reads and failed writes leave the last good draft alone', async context => {
+  const key = 'mindquiz.p02-r01.draft.' + quiz.id;
+  const storage = useLocalStorage(context);
+  const engine = new TestEngine();
+  engine.startTest(quiz);
+  const cursor = { raw: null };
+  useLocks(context);
+  assert.equal(await writeCandidateDraft(quiz, engine, cursor), true);
+  const raw = cursor.raw;
+  const deny = () => { throw new Error('denied'); };
+  const get = context.mock.method(storage, 'getItem', deny);
+  assert.equal(await clearCandidateDraft(quiz, cursor), false);
+  get.mock.restore();
+  storage.setItem.mock.mockImplementation(deny);
+  assert.equal(await writeCandidateDraft(quiz, engine, cursor), false);
+  assert.equal(storage.getItem(key), raw);
+  assert.equal(cursor.raw, raw);
+  assert.equal(storage.removeItem.mock.callCount(), 0);
+});
+
+test('a busy draft lock rejects changes without touching storage', async context => {
+  const storage = useLocalStorage(context);
+  useLocks(context, (key, options, run) => {
+    assert.equal(options.ifAvailable, true);
+    return run(null);
+  });
+  const engine = new TestEngine();
+  engine.startTest(quiz);
+  const cursor = { raw: null };
+  assert.equal(await writeCandidateDraft(quiz, engine, cursor), 'changed');
+  assert.equal(await clearCandidateDraft(quiz, cursor), 'changed');
+  assert.equal(storage.setItem.mock.callCount(), 0);
+  assert.equal(storage.removeItem.mock.callCount(), 0);
+});
+
+test('fast edits and opting out share one in-flight lock and never recreate a cleared draft', async context => {
+  const storage = useLocalStorage(context);
+  const request = useLocks(context, (name, options, run) => run({ name }));
+  const engine = new TestEngine();
+  engine.startTest(quiz);
+  const cursor = { raw: null };
+  const first = writeCandidateDraft(quiz, engine, cursor);
+  engine.selectAnswer(0, 1);
+  const second = writeCandidateDraft(quiz, engine, cursor);
+  const clear = clearCandidateDraft(quiz, cursor);
+  assert.equal(first, second);
+  assert.equal(first, clear);
+  assert.equal(await clear, true);
+  assert.equal(request.mock.callCount(), 1);
+  assert.equal(storage.removeItem.mock.callCount(), 1);
+  assert.equal(readCandidateDraft(quiz).draft, null);
 });
