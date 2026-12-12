@@ -148,10 +148,31 @@ async function duringConfirm(tabs, replace) {
   assert.equal(feedbackA.message, changed);
 }
 
+const historyRow = tab => tab.locator('[data-action="candidate-history"][data-record-id="spirit-animal"]');
+
+async function checkExpiredReader(reader, replace) {
+  await reader.bringToFront();
+  const modal = reader.locator('#modal-content');
+  const heading = modal.locator('.mq-history-reader h2');
+  const message = replace ? '这条摘要已在其他页面更新' : '这条摘要已在其他页面清除';
+  await heading.filter({ hasText: message }).waitFor();
+  assert.equal(await heading.innerText(), message);
+  assert.doesNotMatch(await modal.innerText(), /海豚|记录版本|查看测试介绍/);
+  assert.equal(await modal.locator('button:visible, a:visible, summary:visible').count(), 1);
+  await modal.getByRole('button', { name: '返回本机历史', exact: true }).click();
+  await reader.locator('#test-modal').waitFor({ state: 'hidden' });
+  const target = replace ? historyRow(reader) : reader.locator('#history-container h2');
+  assert.ok(await target.evaluate(node => node === document.activeElement), 'Focus must return to the updated history');
+  if (replace) assert.match(await target.innerText(), /狼$/);
+  else assert.equal(await historyRow(reader).count(), 0);
+  log('expired-reader', { replace, message, returnedTo: await target.innerText() });
+  await reader.close();
+}
+
 async function afterSave(tabs, replace) {
   const [first, second] = tabs;
   const saved = status(first).filter({ hasText: '已保存结果摘要' });
-  const row = first.locator('[data-action="candidate-history"][data-record-id="spirit-animal"]');
+  const row = historyRow(first);
   await answer(first, 'dolphin');
   await save(first).click();
   await saved.waitFor();
@@ -162,12 +183,19 @@ async function afterSave(tabs, replace) {
   await first.bringToFront();
   assert.deepEqual(await feedback(first), original, 'Opening a second page does not invalidate a save');
 
+  // One write must update both the open result and an already open history reader.
+  const reader = await first.context().newPage();
+  await reader.goto(url);
+  await historyRow(reader).focus();
+  await reader.keyboard.press('Enter');
+  await reader.locator('.mq-history-reader h2').filter({ hasText: '海豚' }).waitFor();
   const latest = await changeFromOtherTab(second, replace);
   await first.bringToFront();
   await status(first).filter({ hasText: '其他页面' }).waitFor();
   const expired = await feedback(first);
   assert.ok(expired.enabled && !expired.success);
   assert.deepEqual(await readBoth(tabs), latest);
+  await checkExpiredReader(reader, replace);
   if (!replace) {
     await row.waitFor({ state: 'detached' });
     await save(first).click();

@@ -248,6 +248,7 @@ function closeModal(force = false, returnToCatalog = true) {
   }
 
   const clearingResearch = isResearchTest(currentTestData);
+  const returnsFromHistory = product && modalContent.querySelector('.mq-history-reader');
   const returnsFromCandidateDetail = product && returnToCatalog && location.pathname.startsWith(candidateIntroPath);
   quizModal.close(() => {
     cancelAttempt();
@@ -258,8 +259,8 @@ function closeModal(force = false, returnToCatalog = true) {
       modalContent.removeAttribute(product.research.attribute);
     }
     resetCombo();
-  }, returnsFromCandidateDetail ? () => {
-    const heading = document.querySelector('#tests-section h2');
+  }, returnsFromHistory || returnsFromCandidateDetail ? () => {
+    const heading = returnsFromHistory ? historyContainer.querySelector('h2') : document.querySelector('#tests-section h2');
     if (!heading) return;
     heading.tabIndex = -1;
     heading.focus();

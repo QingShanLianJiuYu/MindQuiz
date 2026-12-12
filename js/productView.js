@@ -344,7 +344,7 @@ function completedDate(record) {
 export function renderCandidateHistory(records, container, { notice: message = '' } = {}) {
   container.innerHTML = `<div class="mq-section-head"><h2 tabindex="-1">本机历史</h2>${records.length ? '<button type="button" class="mq-link" data-action="candidate-clear-history">清除本机摘要</button>' : ''}</div>
     ${records.length ? `<ul class="mq-history-list">${records.map(record => `<li>
-      <button type="button" class="mq-link" data-action="candidate-history" data-record-id="${text(record.testId)}">${text(record.testName)} · ${text(historyResultName(record))}</button>
+      <button type="button" class="mq-link" data-action="candidate-history" id="mq-history-${text(record.testId)}" data-record-id="${text(record.testId)}">${text(record.testName)} · ${text(historyResultName(record))}</button>
       <small>结果摘要 · ${text(completedDate(record))} · 解释 ${text(record.version?.report || '未知')}</small>
     </li>`).join('')}</ul>` : '<p>这里会显示你主动保存的测试结果摘要。</p>'}
     ${notice(message)}`;

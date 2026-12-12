@@ -26,6 +26,22 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
   if (!container) return () => {};
   let notice = '';
   let observing = false;
+  const readers = new WeakMap();
+
+  function reconcileReader(records) {
+    const reader = modalContent.querySelector('.mq-history-reader');
+    const previous = readers.get(reader);
+    if (!previous) return;
+    const current = records.find(row => row.testId === previous.testId);
+    if (JSON.stringify(current) === JSON.stringify(previous)) return;
+    readers.delete(reader);
+    const focused = reader.contains(document.activeElement);
+    const heading = reader.querySelector('h2');
+    heading.textContent = current ? '这条摘要已在其他页面更新' : '这条摘要已在其他页面清除';
+    heading.setAttribute('role', 'status');
+    reader.replaceChildren(heading);
+    if (focused) heading.focus({ preventScroll: true });
+  }
 
   function refresh() {
     if (!observing) {
@@ -34,7 +50,10 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     }
     const focused = container.contains(document.activeElement) ? document.activeElement : null;
     const { records, readable } = readCandidateHistory();
-    if (readable) reconcileSavedReport(lifecycle.current, modalContent, records);
+    if (readable) {
+      reconcileSavedReport(lifecycle.current, modalContent, records);
+      reconcileReader(records);
+    }
     renderCandidateHistory(records, container, {
       notice: notice || (readable ? '' : '当前浏览器无法读取本机历史。'),
     });
@@ -63,7 +82,11 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     if (!saved) return;
     const { records } = readCandidateHistory();
     const record = records.find(item => item.testId === saved.dataset.recordId);
-    if (record) openRecord(record);
+    if (!record) return refresh();
+    saved.focus({ preventScroll: true });
+    openRecord(record);
+    const reader = modalContent.querySelector('.mq-history-reader');
+    if (reader) readers.set(reader, record);
   });
 
   return refresh;
