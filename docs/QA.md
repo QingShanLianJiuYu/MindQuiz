@@ -1,5 +1,23 @@
 # P00-R02/R03 自动化测试说明与回归证据
 
+## V3.3 复验索引
+
+| 功能源 | 本轮执行与失败处理 | 原件 |
+| --- | --- | --- |
+| `8e0038e` | 六组本机流程共 57 步。首次总退出 1。Prisma 两处受日志环境影响，Nginx 浏览器检查受 Headless Shell 代理影响。使用 `RUST_LOG=error,schema_engine=info` 和同版本完整 Chromium 复跑原断言。复验通过，含 344 项 Node 测试、旧站 30 条路径与 13 条可靠性检查。 | [命令、环境及退出](evidence/v33/linux/quality.json) · [初次失败](evidence/v33/linux/first-failures.json) |
+| `cafe356` | 两个锁定引擎各过六条导航。历史前进后刷新及连续刷新在 Linux WebKit 26 仍崩溃，最小静态夹具同样失败。27.2 另做对照，保留原锁定版本。 | [实测、命令及复现](evidence/v33/navigation/README.md) |
+| `65811a7` | Windows 首次短路径比较失败。以原生路径比较后本机三种范围和真实 Windows 作业通过。 | [脚本与交付证据](evidence/v33/delivery/README.md) |
+| `968fe42` | 两案例由界面实际录入。初测字段命名、无效数字、窄屏触控、按钮换行、文本实体、报告归因分别纠正。 | [合同](evidence/v33/contract/README.md) · [预览](evidence/v33/runtime/README.md) · [案例](evidence/v33/cases/README.md) |
+| `b8b962f` | 独立检出 23 条命令退出 0，含 65 项 Node、14 次浏览器进程。托管 Linux 及 Windows 通过。 | [本机](evidence/v33/integration/b8b962f.json) · [托管](evidence/v33/integration/hosted-b8b962f.json) · [Windows 输出](evidence/v33/integration/windows-b8b962f.jsonl) |
+| `5742d9b` | 跨页倒序导入多份、保护取消、拒绝整批冲突、保留旧版并回退。原失败及修正后均留档。 | [多版本回读](evidence/v33/recovery/README.md) |
+| `beeb059` | 干净检出 26 条命令退出 0，含 68 项 Node 和 16 次浏览器进程。另独立构建及复验 A/B。D 从真实下载 JSON 重建与登记原件生成的 20 份文件完全相同。 | [准确命令及退出](evidence/v33/integration/beeb059.json) · [清单](evidence/v33/integration/profiles-beeb059.json) · [D 准入](evidence/v33/integration/D-beeb059.json) · [进度回读](evidence/v33/progress/README.md) · [Windows 原始检查](evidence/v33/integration/windows-beeb059.jsonl) |
+
+本机依赖初装时默认 npm 缓存不可用，构建依赖与服务依赖命令各退 254、Playwright 退 1。用独立可写缓存和已锁定版本重新安装后均退 0。Linux 用户目录补齐浏览器运行库后，两种引擎均真实启动。D 构建测试首次以未还原 HTML 实体的字符串比较嵌入数据，退出 1，修正测试读取方式并保留精确对象断言。[首败及原件摘要](evidence/v33/integration/first-build.log) · [CI 实际步骤](../.github/workflows/quality.yml)
+
+用 [交接命令](HANDOFF.md) 准备候选，用 [生产案例](evidence/v33/cases/README.md) 中的双引擎命令复验。完整矩阵按上表 JSON 的 command 原样运行，目录相对独立检出的源码根，输出位于相邻新目录。Node.js 22.23.5，`QA_BROWSER_DIR` 指向 Playwright 1.56.1 的安装目录。工作流分别由 `gh workflow run quality.yml --ref codex/mindquiz-development` 和 `gh workflow run windows-delivery.yml --ref codex/mindquiz-development` 在推送受测版本后触发，使用运行记录的 headSha 归属结果。后续证据归档不会改变受测源码。
+
+## 早期基线
+
 ## 目标
 
 建立每次代码变更后的可重复质量检查。测试通过仅代表用例所覆盖的行为符合断言，不能替代上线、安全、心理测量效度或商业规则验收。

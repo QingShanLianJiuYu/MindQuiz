@@ -4060,7 +4060,7 @@
       "depends_on": [
         "MQD-120"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "beeb059dc7858e6e59323870e0602913703f7e42",
       "acceptance": [
         "以实际五项权重脱离产品评分程序穷举，分开唯一最高、并列和主辅分证据",
@@ -4069,12 +4069,14 @@
       "files": [
         "docs/evidence/v33/report-basis/"
       ],
-      "tested_code": null,
-      "evidence": [],
+      "tested_code": "beeb059dc7858e6e59323870e0602913703f7e42",
+      "evidence": [
+        "docs/evidence/v33/report-basis/README.md"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "从五项已实际使用的计分数据取证，不改变冻结首发内容。"
+      "next": "MQD-130 解释纯辅分，MQD-131 对照同权重的展示次序。"
     },
     {
       "id": "MQD-130",
@@ -4087,7 +4089,7 @@
         "MQD-120",
         "MQD-122"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "e4fe928baf61dc62539f15490af788e4308fdc92",
       "acceptance": [
         "以工作台实际修订并回读，保留题目、权重、来源与既有结果，只变报告说明和报告摘要",
@@ -4097,11 +4099,13 @@
         "docs/evidence/v33/report-trial/"
       ],
       "tested_code": "beeb059dc7858e6e59323870e0602913703f7e42",
-      "evidence": [],
+      "evidence": [
+        "docs/evidence/v33/report-trial/README.md"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "依据 MQD-129 最弱答卷实测，核对动态辅分标志和原版对照。"
+      "next": "保留两份受测文件，继续单独核验报告证据的选择次序。"
     },
     {
       "id": "MQD-131",

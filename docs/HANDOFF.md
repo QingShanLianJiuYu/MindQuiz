@@ -1,6 +1,40 @@
 # MindQuiz 研发恢复
 
-## V3.2 恢复入口
+## V3.3 体验和恢复
+
+当前功能源为 `beeb059dc7858e6e59323870e0602913703f7e42`。证据归档另有后续提交。先在 `codex/mindquiz-development` 核对 `git status --short --branch` 和远端 SHA，保留既有工作。需要准确重建时使用新目录的独立检出。以下命令在该提交的项目根目录、Node.js 22 和 Bash 下执行。Windows 使用者体验固定五项可直接看 [PowerShell 复建](RC15.md)。那份脚本锁定旧源码，仅复建原有范围。
+
+### 直接体验新测试
+
+```sh
+npm ci --prefix scripts/candidate-build --no-audit --no-fund
+out=$(mktemp -d)
+node scripts/build-workbench-candidate.mjs scripts/content-workbench/examples/resume-task.json "$out/d"
+node scripts/build-workbench-candidate.mjs --verify "$out/d"
+node scripts/build-workbench-candidate.mjs --serve "$out/d"
+```
+
+每步成功再继续。在本机浏览器打开终端打印的完整环回地址。六题依次选择第 1、3、2、1、3、2 项，结果为「找回上一步」。重做时六题全选第一项，得到三项并列。关闭标签页并在原终端按 Ctrl+C。目录要放在仓库外，校验和服务会重新对照源码、登记与审读记录。没有允许外传的安装包或公网入口。
+
+### 体验工作台
+
+沿用上面的终端和输出目录。若单独开始，先执行上面安装依赖和新建目录的两行。
+
+```sh
+node scripts/build-internal-candidate.mjs --internal-v32 "$out/v32"
+node scripts/build-internal-candidate.mjs --verify-internal-v32 "$out/v32"
+node scripts/serve-content-inspector.mjs v32 "$out/v32"
+```
+
+1. 打开终端打印的地址，选「打开草稿工作台」。选沟通风格后点「修订原测试」。改第一题 A 的「先听清彼此需求」辅分，由 1 调至 2。校验、预览，前五题选 A、第六题选 B，原先三项并列变为倾听方向 8 分独占。用「恢复为新版本」恢复最初快照，重新答题可见原结论。要看新题库，导入 `scripts/content-workbench/examples/resume-task.json`。另可在新标签导入[动物报告 v2 试稿](evidence/v33/report-trial/spirit-animal-v2.json)，选择 CDBADBBCAC，查看狐狸为什么能只靠辅分排第一。
+2. 空白新建或复制时填入新 ID。编辑中可「暂回编辑」保留进行中的旧预览，另开新预览需要放弃旧答卷。完成稿选「导出 JSON」，确认磁盘收到后点「已核对下载的文件」。未完成稿用「另存未完成稿」，保留 `.progress.json` 后缀，补齐后才可运行。保留所需的各版本文件，关页后同时选择同一测试的 1–12 个完整版本，或单独选择一份进度文件。
+3. 结束前先保留需要的文件，再关页并按 Ctrl+C。工作台不会自动保存答卷、草稿或云端副本。需要清理时核对本次 `out` 的实际目录和自行下载的草稿，分别在本机清理。环回服务只在本机可信会话使用。
+
+Windows 上也可在已核对的准确源码目录用 PowerShell 7 运行上述 Node 命令。把建立目录的一行替换为 `$out = node -p "require('fs').realpathSync.native(require('fs').mkdtempSync(require('path').join(require('os').tmpdir(),'mindquiz-')))"`。工作台与 D 的浏览器验收在 Linux 执行，Windows 托管验收范围见 [QA](QA.md)。
+
+[范围及回退](RC26-CANDIDATE-SCOPES.md) · [正在处理的任务](TASK_QUEUE.json) · [精确复验](V3.3.review.json) · [原生返回与刷新](evidence/v33/navigation/README.md) · [首发审批](RC21-RELEASE-DECISIONS.md)
+
+## V3.2 历史交接
 
 在 `codex/mindquiz-development` 检查工作区。开工源码 `d5b7f69`，精确功能源 `c43418cad4ea7b05b8f0207129012478ddbf9097`。要继续体验，用 Node.js 22、已锁定的构建依赖和新输出目录。A 用 `build-candidate.mjs`，B 用 `--internal-six`，C 用 `--internal-v32`。五项、七项、九项、V3、V3.1 保留各自的独立合同。 [范围与启动](RC26-CANDIDATE-SCOPES.md) · [本机 ZIP](RC15.md)
 

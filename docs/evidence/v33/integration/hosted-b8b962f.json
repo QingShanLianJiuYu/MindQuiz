@@ -1,0 +1,204 @@
+{
+  "linux": {
+    "conclusion": "success",
+    "createdAt": "2026-12-12T15:33:15Z",
+    "databaseId": 48992104470,
+    "headBranch": "codex/mindquiz-development",
+    "headSha": "b8b962f4f8a7fce693893f7125ffcd11f744d9db",
+    "jobs": [
+      {
+        "id": 150688802557,
+        "name": "Legacy staged desktop and mobile browser",
+        "startedAt": "2026-12-12T15:33:18Z",
+        "completedAt": "2026-12-12T15:42:08Z",
+        "conclusion": "success",
+        "steps": {
+          "Set up job": "success",
+          "Run actions/checkout@v4": "success",
+          "Run actions/setup-node@v4": "success",
+          "Install pinned browser test dependency": "success",
+          "Run real browser clicks on loopback-only static server": "success",
+          "Post Run actions/setup-node@v4": "success",
+          "Post Run actions/checkout@v4": "success",
+          "Complete job": "success"
+        }
+      },
+      {
+        "id": 150688802727,
+        "name": "Opted-in research browser",
+        "startedAt": "2026-12-12T15:33:18Z",
+        "completedAt": "2026-12-12T15:35:19Z",
+        "conclusion": "success",
+        "steps": {
+          "Set up job": "success",
+          "Run actions/checkout@v4": "success",
+          "Run actions/setup-node@v4": "success",
+          "Install pinned research browser dependency": "success",
+          "Test the research scale and memory-only session": "success",
+          "Test the interactive logic challenge and report": "success",
+          "Test the memory practice, visibility, and local-only session": "success",
+          "Test career interests and shared scale boundaries": "success",
+          "Test the paired activity privacy and release flow": "success",
+          "Test the decision check and its static alternative": "success",
+          "Test standalone research loading and recovery": "success",
+          "Test keyboard focus in research source details": "success",
+          "Test that research pages do not start account synchronization": "success",
+          "Test the two separate authored content exercises": "success",
+          "Post Run actions/setup-node@v4": "success",
+          "Post Run actions/checkout@v4": "success",
+          "Complete job": "success"
+        }
+      },
+      {
+        "id": 150688802766,
+        "name": "Isolated SQLite API smoke",
+        "startedAt": "2026-12-12T15:33:18Z",
+        "completedAt": "2026-12-12T15:33:37Z",
+        "conclusion": "success",
+        "steps": {
+          "Set up job": "success",
+          "Run actions/checkout@v4": "success",
+          "Run actions/setup-node@v4": "success",
+          "Install locked server dependencies": "success",
+          "Generate Prisma client": "success",
+          "Test isolated local API": "success",
+          "Post Run actions/setup-node@v4": "success",
+          "Post Run actions/checkout@v4": "success",
+          "Complete job": "success"
+        }
+      },
+      {
+        "id": 150688802769,
+        "name": "Guarded candidate and isolated accounts browser",
+        "startedAt": "2026-12-12T15:33:18Z",
+        "completedAt": "2026-12-12T15:37:24Z",
+        "conclusion": "success",
+        "steps": {
+          "Set up job": "success",
+          "Run actions/checkout@v4": "success",
+          "Run actions/setup-node@v4": "success",
+          "Install pinned guarded browser dependency": "success",
+          "Test the five-content isolated product candidate": "success",
+          "Test candidate catalog layouts with isolated fixtures": "success",
+          "Install locked server dependencies for account browser checks": "success",
+          "Generate Prisma client for account browser checks": "success",
+          "Test accounts with the real API and isolated SQLite": "success",
+          "Post Run actions/setup-node@v4": "success",
+          "Post Run actions/checkout@v4": "success",
+          "Complete job": "success"
+        }
+      },
+      {
+        "id": 150688802816,
+        "name": "Quiz data and scoring",
+        "startedAt": "2026-12-12T15:33:18Z",
+        "completedAt": "2026-12-12T15:33:30Z",
+        "conclusion": "success",
+        "steps": {
+          "Set up job": "success",
+          "Run actions/checkout@v4": "success",
+          "Run actions/setup-node@v4": "success",
+          "Check JavaScript syntax": "success",
+          "All registered quiz regression tests": "success",
+          "Research scale scoring and key contracts": "success",
+          "Research logic scoring and independent answer key": "success",
+          "Story scoring, fixed paths and share privacy": "success",
+          "Research sequence recall state and per-position scoring": "success",
+          "Check branching story paths, observation keys and generated memory material": "success",
+          "Career interest scoring, fixed vectors and scale bank isolation": "success",
+          "Relationship overlap, fixed vectors and historical content isolation": "success",
+          "Pair activity consent, withdrawal and expiry contracts": "success",
+          "Verify the public static staging boundary": "success",
+          "Post Run actions/setup-node@v4": "success",
+          "Post Run actions/checkout@v4": "success",
+          "Complete job": "success"
+        }
+      },
+      {
+        "id": 150688802857,
+        "name": "Standalone candidate build and browser",
+        "startedAt": "2026-12-12T15:33:18Z",
+        "completedAt": "2026-12-12T15:40:34Z",
+        "conclusion": "success",
+        "steps": {
+          "Set up job": "success",
+          "Run actions/checkout@v4": "success",
+          "Run actions/setup-node@v4": "success",
+          "Install locked artifact build dependencies": "success",
+          "Test the build contract and isolated HTTP boundary": "success",
+          "Test exact-source candidate provenance and mismatch rejection": "success",
+          "Build and verify the standalone candidate from the checkout": "success",
+          "Independently rebuild from the exact workflow commit": "success",
+          "Archive the digest receipt for this workflow commit": "success",
+          "Install pinned candidate browser dependency": "success",
+          "Test all five candidates against the standalone artifact": "success",
+          "Test real double taps across candidate questions on both engines": "success",
+          "Test WebKit recovery after a real stylesheet HTTP failure": "success",
+          "Test report and history version focus in the standalone artifact": "success",
+          "Test the shared version focus in the guarded candidate": "success",
+          "Rehearse static deployment, repair, and rollback": "success",
+          "Verify the candidate Nginx deployment shape": "success",
+          "Verify the seven-item internal practice profile separately": "success",
+          "Verify the separate internal extension and relationship journey": "success",
+          "Verify V3 catalog and practice journeys on both engines": "success",
+          "Verify exact-source V3 ZIP and private loopback startup": "success",
+          "Verify guarded scale touch transitions on WebKit": "success",
+          "Build and inspect the V3.1 content contract": "success",
+          "Verify V3.1 images, story, observation, memory and short intro": "success",
+          "Verify the V3.1 ZIP and Windows launcher contract": "success",
+          "Verify the six-item boundary and combined V3.2 content registry": "success",
+          "Verify V3.2 language, story, layout and inspection on both engines": "success",
+          "Verify the V3.2 exact-source ZIP and loopback boundary": "success",
+          "Verify local weighted authoring, draft isolation and the reviewed D candidate": "success",
+          "Post Run actions/setup-node@v4": "success",
+          "Post Run actions/checkout@v4": "success",
+          "Complete job": "success"
+        }
+      }
+    ],
+    "status": "completed",
+    "updatedAt": "2026-12-12T15:42:09Z",
+    "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/48992104470",
+    "workflowName": "MindQuiz regression checks",
+    "uploaded_artifacts": [
+      {
+        "id": 16624336545,
+        "name": "mindquiz-candidate-provenance",
+        "size": 684
+      }
+    ]
+  },
+  "windows": {
+    "conclusion": "success",
+    "createdAt": "2026-12-12T15:33:16Z",
+    "databaseId": 48992107085,
+    "headBranch": "codex/mindquiz-development",
+    "headSha": "b8b962f4f8a7fce693893f7125ffcd11f744d9db",
+    "jobs": [
+      {
+        "id": 150688810608,
+        "name": "Windows loopback package and launcher",
+        "startedAt": "2026-12-12T15:33:20Z",
+        "completedAt": "2026-12-12T15:34:47Z",
+        "conclusion": "success",
+        "steps": {
+          "Set up job": "success",
+          "Run actions/checkout@v4": "success",
+          "Run actions/setup-node@v4": "success",
+          "Capture the supported old-version test fixture": "success",
+          "Install locked candidate build dependencies": "success",
+          "Rebuild, unpack and test the exact V3.2 local bundle": "success",
+          "Verify the separate pinned owner rebuild and live five-test preview": "success",
+          "Post Run actions/setup-node@v4": "success",
+          "Post Run actions/checkout@v4": "success",
+          "Complete job": "success"
+        }
+      }
+    ],
+    "status": "completed",
+    "updatedAt": "2026-12-12T15:34:47Z",
+    "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/48992107085",
+    "workflowName": "MindQuiz Windows local delivery",
+    "uploaded_artifacts": []
+  }
+}

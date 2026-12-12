@@ -1,0 +1,87 @@
+{
+  "sha": "beeb059dc7858e6e59323870e0602913703f7e42",
+  "scopes": {
+    "A": {
+      "build": {
+        "command": "node scripts/build-candidate.mjs ../a",
+        "exit": 0,
+        "stdout_sha256": "571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf"
+      },
+      "verify": {
+        "command": "node scripts/build-candidate.mjs --verify ../a",
+        "exit": 0,
+        "stdout_sha256": "571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf"
+      },
+      "files": 46,
+      "manifest": "artifact-manifest.json",
+      "manifest_sha256": "571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf",
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "strings_found": []
+    },
+    "B": {
+      "build": {
+        "command": "node scripts/build-internal-candidate.mjs --internal-six ../b",
+        "exit": 0,
+        "stdout_sha256": "96e3cd554c688e4989881aa4975004731657dcbb6c4f9d98c54f533f86263189"
+      },
+      "verify": {
+        "command": "node scripts/build-internal-candidate.mjs --verify-internal-six ../b",
+        "exit": 0,
+        "stdout_sha256": "96e3cd554c688e4989881aa4975004731657dcbb6c4f9d98c54f533f86263189"
+      },
+      "files": 52,
+      "manifest": "internal-manifest.json",
+      "manifest_sha256": "96e3cd554c688e4989881aa4975004731657dcbb6c4f9d98c54f533f86263189",
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "tide-letter-story"
+      ],
+      "strings_found": []
+    },
+    "C": {
+      "processes": "beeb059.json",
+      "files": 92,
+      "manifest": "internal-manifest.json",
+      "manifest_sha256": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a",
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice",
+        "observation-challenge",
+        "tide-letter-story"
+      ],
+      "strings_found": []
+    },
+    "D": {
+      "processes": "beeb059.json",
+      "files": 20,
+      "manifest": "internal-manifest.json",
+      "manifest_sha256": "278fcf86b26c6ea7cf29e7da9cb0f1d2ac0bf5282f37db168e2e80c9ee06fb17",
+      "catalog": [
+        "resume-task"
+      ],
+      "strings_found": [
+        "resume-task"
+      ]
+    }
+  },
+  "browser_json_sha256": "24f6556f909c00d860e3bd3a5431b1b895255dacdcea7f2fc40225cabec2ac50",
+  "D_byte_compare": 0
+}

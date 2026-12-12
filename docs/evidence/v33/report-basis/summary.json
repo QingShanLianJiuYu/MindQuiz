@@ -1,0 +1,1909 @@
+{
+  "source": {
+    "productContent.js": "632a63cd586ab689f9dc33402b99ee5a65b77e6f1751e54d007b974ae5d37506",
+    "productSocialContent.js": "be6caf27f63836cdc331e5cd2ad0b2c424f04c614d6718f8ef33f0ead30a3c7b",
+    "productTeamContent.js": "561322a5918738bfcb204dc3834f9d1e936fb88709b409a36b9eb31aecdfb0ae",
+    "tests.js": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b",
+    "productView.js": "75b42aeba6ceec344a2e7dfc4013e96188a460648957f363f758b03039fa0765"
+  },
+  "checked": 58,
+  "results": [
+    {
+      "id": "spirit-animal",
+      "versions": {
+        "content": "spirit-animal-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "spirit-animal-p02-r02-report-v1"
+      },
+      "vectors": 1048576,
+      "sole": 822819,
+      "tied": 225757,
+      "display": {
+        "sole": {
+          "bothPrimary": 653105,
+          "mixed": 150398,
+          "onlySecondary": 19316,
+          "onePrimary": 0,
+          "hiddenPrimary": 10079,
+          "example": {
+            "key": "dolphin",
+            "letters": "AAAAAACDCB"
+          }
+        },
+        "tied": {
+          "bothPrimary": 299399,
+          "mixed": 185919,
+          "onlySecondary": 29035,
+          "onePrimary": 0,
+          "hiddenPrimary": 14738,
+          "example": {
+            "key": "dolphin",
+            "letters": "AAAAAAAACB"
+          }
+        }
+      },
+      "anySecondaryOnly": {
+        "sole": 9237,
+        "tied": 14186
+      },
+      "occurrences": {
+        "sole": {
+          "wins": 822819,
+          "byPrimary": {
+            "0": 9237,
+            "1": 75005,
+            "2": 320906,
+            "3": 339358,
+            "4": 74243,
+            "5": 4070
+          },
+          "minimum": 0
+        },
+        "tied": {
+          "wins": 514353,
+          "byPrimary": {
+            "0": 14297,
+            "1": 109371,
+            "2": 278304,
+            "3": 108167,
+            "4": 4190,
+            "5": 24
+          },
+          "minimum": 0
+        }
+      },
+      "results": [
+        {
+          "key": "wolf",
+          "name": "狼",
+          "sole": {
+            "wins": 128889,
+            "byPrimary": {
+              "0": 6,
+              "1": 6694,
+              "2": 52490,
+              "3": 55060,
+              "4": 13627,
+              "5": 1012
+            },
+            "minimum": 0,
+            "vector": "ADBDABCAAC",
+            "score": 7,
+            "winners": [
+              "wolf"
+            ],
+            "evidence": [
+              [
+                "A-01-A",
+                "secondary"
+              ],
+              [
+                "A-02-D",
+                "secondary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 60732,
+            "byPrimary": {
+              "0": 69,
+              "1": 11166,
+              "2": 34680,
+              "3": 13807,
+              "4": 998,
+              "5": 12
+            },
+            "minimum": 0,
+            "vector": "ADADDBAAAA",
+            "score": 8,
+            "winners": [
+              "wolf",
+              "owl",
+              "dolphin",
+              "lion"
+            ],
+            "evidence": [
+              [
+                "A-01-A",
+                "secondary"
+              ],
+              [
+                "A-02-D",
+                "secondary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "eagle",
+          "name": "鹰",
+          "sole": {
+            "wins": 45184,
+            "byPrimary": {
+              "0": 543,
+              "1": 11028,
+              "2": 24900,
+              "3": 8713
+            },
+            "minimum": 0,
+            "vector": "AACCDDABDA",
+            "score": 8,
+            "winners": [
+              "eagle"
+            ],
+            "evidence": [
+              [
+                "A-03-C",
+                "secondary"
+              ],
+              [
+                "A-07-A",
+                "secondary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 31059,
+            "byPrimary": {
+              "0": 941,
+              "1": 11601,
+              "2": 15788,
+              "3": 2729
+            },
+            "minimum": 0,
+            "vector": "AACACDABDB",
+            "score": 8,
+            "winners": [
+              "eagle",
+              "lion"
+            ],
+            "evidence": [
+              [
+                "A-03-C",
+                "secondary"
+              ],
+              [
+                "A-07-A",
+                "secondary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "bear",
+          "name": "熊",
+          "sole": {
+            "wins": 46747,
+            "byPrimary": {
+              "0": 8246,
+              "1": 26079,
+              "2": 12422
+            },
+            "minimum": 0,
+            "vector": "AAAAAACCAA",
+            "score": 8,
+            "winners": [
+              "bear"
+            ],
+            "evidence": [
+              [
+                "A-06-A",
+                "secondary"
+              ],
+              [
+                "A-07-C",
+                "secondary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 43966,
+            "byPrimary": {
+              "0": 11697,
+              "1": 24327,
+              "2": 7942
+            },
+            "minimum": 0,
+            "vector": "AAAAAACCAC",
+            "score": 7,
+            "winners": [
+              "wolf",
+              "bear",
+              "dolphin"
+            ],
+            "evidence": [
+              [
+                "A-06-A",
+                "secondary"
+              ],
+              [
+                "A-07-C",
+                "secondary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "fox",
+          "name": "狐狸",
+          "sole": {
+            "wins": 38774,
+            "byPrimary": {
+              "0": 1,
+              "1": 3002,
+              "2": 24529,
+              "3": 11242
+            },
+            "minimum": 0,
+            "vector": "CDBADBBCAC",
+            "score": 7,
+            "winners": [
+              "fox"
+            ],
+            "evidence": [
+              [
+                "A-06-B",
+                "secondary"
+              ],
+              [
+                "A-07-B",
+                "secondary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 30945,
+            "byPrimary": {
+              "0": 34,
+              "1": 7330,
+              "2": 21241,
+              "3": 2340
+            },
+            "minimum": 0,
+            "vector": "BABADBBBAC",
+            "score": 7,
+            "winners": [
+              "fox",
+              "deer"
+            ],
+            "evidence": [
+              [
+                "A-06-B",
+                "secondary"
+              ],
+              [
+                "A-07-B",
+                "secondary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "owl",
+          "name": "猫头鹰",
+          "sole": {
+            "wins": 97382,
+            "byPrimary": {
+              "1": 336,
+              "2": 28400,
+              "3": 53268,
+              "4": 14354,
+              "5": 1024
+            },
+            "minimum": 1,
+            "vector": "ABAAAACCBD",
+            "score": 8,
+            "winners": [
+              "owl"
+            ],
+            "evidence": [
+              [
+                "A-01-A",
+                "primary"
+              ],
+              [
+                "A-02-B",
+                "secondary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 57049,
+            "byPrimary": {
+              "1": 3565,
+              "2": 37911,
+              "3": 14960,
+              "4": 613
+            },
+            "minimum": 1,
+            "vector": "AACAAACDBD",
+            "score": 7,
+            "winners": [
+              "wolf",
+              "bear",
+              "fox",
+              "owl",
+              "leopard"
+            ],
+            "evidence": [
+              [
+                "A-01-A",
+                "primary"
+              ],
+              [
+                "A-04-A",
+                "secondary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "dolphin",
+          "name": "海豚",
+          "sole": {
+            "wins": 131934,
+            "byPrimary": {
+              "0": 31,
+              "1": 7151,
+              "2": 51373,
+              "3": 57741,
+              "4": 14617,
+              "5": 1021
+            },
+            "minimum": 0,
+            "vector": "BAAAAABBCC",
+            "score": 7,
+            "winners": [
+              "dolphin"
+            ],
+            "evidence": [
+              [
+                "A-02-A",
+                "secondary"
+              ],
+              [
+                "A-03-A",
+                "secondary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 60519,
+            "byPrimary": {
+              "0": 248,
+              "1": 12317,
+              "2": 34403,
+              "3": 13119,
+              "4": 429,
+              "5": 3
+            },
+            "minimum": 0,
+            "vector": "AAAAAADACD",
+            "score": 9,
+            "winners": [
+              "dolphin",
+              "deer"
+            ],
+            "evidence": [
+              [
+                "A-02-A",
+                "secondary"
+              ],
+              [
+                "A-03-A",
+                "secondary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "deer",
+          "name": "鹿",
+          "sole": {
+            "wins": 72600,
+            "byPrimary": {
+              "0": 6,
+              "1": 5643,
+              "2": 35285,
+              "3": 27885,
+              "4": 3781
+            },
+            "minimum": 0,
+            "vector": "ADCCDDDCDA",
+            "score": 7,
+            "winners": [
+              "deer"
+            ],
+            "evidence": [
+              [
+                "A-04-C",
+                "secondary"
+              ],
+              [
+                "A-08-C",
+                "secondary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 46992,
+            "byPrimary": {
+              "0": 173,
+              "1": 11342,
+              "2": 27220,
+              "3": 8087,
+              "4": 170
+            },
+            "minimum": 0,
+            "vector": "ABACBDDCAA",
+            "score": 7,
+            "winners": [
+              "wolf",
+              "owl",
+              "dolphin",
+              "deer",
+              "butterfly",
+              "lion"
+            ],
+            "evidence": [
+              [
+                "A-04-C",
+                "secondary"
+              ],
+              [
+                "A-08-C",
+                "secondary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "leopard",
+          "name": "豹",
+          "sole": {
+            "wins": 41654,
+            "byPrimary": {
+              "1": 936,
+              "2": 14551,
+              "3": 22305,
+              "4": 3862
+            },
+            "minimum": 1,
+            "vector": "AAAAADCBBD",
+            "score": 8,
+            "winners": [
+              "leopard"
+            ],
+            "evidence": [
+              [
+                "A-07-C",
+                "primary"
+              ],
+              [
+                "A-06-D",
+                "secondary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 30514,
+            "byPrimary": {
+              "0": 4,
+              "1": 2864,
+              "2": 17691,
+              "3": 9816,
+              "4": 139
+            },
+            "minimum": 0,
+            "vector": "BADBCDBBBA",
+            "score": 6,
+            "winners": [
+              "wolf",
+              "bear",
+              "owl",
+              "dolphin",
+              "leopard",
+              "lion"
+            ],
+            "evidence": [
+              [
+                "A-06-D",
+                "secondary"
+              ],
+              [
+                "A-08-B",
+                "secondary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "butterfly",
+          "name": "蝴蝶",
+          "sole": {
+            "wins": 54372,
+            "byPrimary": {
+              "1": 509,
+              "2": 14828,
+              "3": 32132,
+              "4": 6903
+            },
+            "minimum": 1,
+            "vector": "AADBDBADBA",
+            "score": 7,
+            "winners": [
+              "butterfly"
+            ],
+            "evidence": [
+              [
+                "A-05-D",
+                "primary"
+              ],
+              [
+                "A-04-B",
+                "secondary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 37089,
+            "byPrimary": {
+              "0": 1,
+              "1": 2244,
+              "2": 19704,
+              "3": 14559,
+              "4": 581
+            },
+            "minimum": 0,
+            "vector": "DBDBCCADCD",
+            "score": 6,
+            "winners": [
+              "wolf",
+              "bear",
+              "dolphin",
+              "deer",
+              "butterfly",
+              "turtle"
+            ],
+            "evidence": [
+              [
+                "A-04-B",
+                "secondary"
+              ],
+              [
+                "A-02-B",
+                "secondary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "turtle",
+          "name": "龟",
+          "sole": {
+            "wins": 44431,
+            "byPrimary": {
+              "0": 404,
+              "1": 11177,
+              "2": 24097,
+              "3": 8753
+            },
+            "minimum": 0,
+            "vector": "AABACACADD",
+            "score": 10,
+            "winners": [
+              "turtle"
+            ],
+            "evidence": [
+              [
+                "A-03-B",
+                "secondary"
+              ],
+              [
+                "A-05-C",
+                "secondary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 33917,
+            "byPrimary": {
+              "0": 1029,
+              "1": 13652,
+              "2": 16564,
+              "3": 2672
+            },
+            "minimum": 0,
+            "vector": "AAAACACADD",
+            "score": 8,
+            "winners": [
+              "owl",
+              "dolphin",
+              "turtle",
+              "snake"
+            ],
+            "evidence": [
+              [
+                "A-05-C",
+                "secondary"
+              ],
+              [
+                "A-08-A",
+                "secondary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "lion",
+          "name": "狮子",
+          "sole": {
+            "wins": 78984,
+            "byPrimary": {
+              "1": 1030,
+              "2": 21225,
+              "3": 42254,
+              "4": 13462,
+              "5": 1013
+            },
+            "minimum": 1,
+            "vector": "AAAAAAADBC",
+            "score": 8,
+            "winners": [
+              "lion"
+            ],
+            "evidence": [
+              [
+                "A-07-A",
+                "primary"
+              ],
+              [
+                "A-05-A",
+                "secondary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 41861,
+            "byPrimary": {
+              "0": 1,
+              "1": 2924,
+              "2": 22770,
+              "3": 15212,
+              "4": 945,
+              "5": 9
+            },
+            "minimum": 0,
+            "vector": "ADACABBDDD",
+            "score": 6,
+            "winners": [
+              "wolf",
+              "bear",
+              "owl",
+              "dolphin",
+              "lion"
+            ],
+            "evidence": [
+              [
+                "A-05-A",
+                "secondary"
+              ],
+              [
+                "A-08-D",
+                "secondary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "snake",
+          "name": "蛇",
+          "sole": {
+            "wins": 41868,
+            "byPrimary": {
+              "1": 1420,
+              "2": 16806,
+              "3": 20005,
+              "4": 3637
+            },
+            "minimum": 1,
+            "vector": "AAACBCADDC",
+            "score": 7,
+            "winners": [
+              "snake"
+            ],
+            "evidence": [
+              [
+                "A-09-D",
+                "primary"
+              ],
+              [
+                "A-06-C",
+                "secondary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 39710,
+            "byPrimary": {
+              "0": 100,
+              "1": 6039,
+              "2": 22390,
+              "3": 10866,
+              "4": 315
+            },
+            "minimum": 0,
+            "vector": "AABBBCADBC",
+            "score": 7,
+            "winners": [
+              "eagle",
+              "owl",
+              "deer",
+              "snake"
+            ],
+            "evidence": [
+              [
+                "A-06-C",
+                "secondary"
+              ],
+              [
+                "A-09-B",
+                "secondary"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "communication-style",
+      "versions": {
+        "content": "communication-style-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "communication-style-p02-r02-report-v2"
+      },
+      "vectors": 4096,
+      "sole": 3100,
+      "tied": 996,
+      "display": {
+        "sole": {
+          "bothPrimary": 3100,
+          "mixed": 0,
+          "onlySecondary": 0,
+          "onePrimary": 0,
+          "hiddenPrimary": 0
+        },
+        "tied": {
+          "bothPrimary": 1992,
+          "mixed": 12,
+          "onlySecondary": 0,
+          "onePrimary": 0,
+          "hiddenPrimary": 0
+        }
+      },
+      "anySecondaryOnly": {
+        "sole": 0,
+        "tied": 0
+      },
+      "occurrences": {
+        "sole": {
+          "wins": 3100,
+          "byPrimary": {
+            "2": 552,
+            "3": 1932,
+            "4": 540,
+            "5": 72,
+            "6": 4
+          },
+          "minimum": 2
+        },
+        "tied": {
+          "wins": 2004,
+          "byPrimary": {
+            "1": 12,
+            "2": 1796,
+            "3": 196
+          },
+          "minimum": 1
+        }
+      },
+      "results": [
+        {
+          "key": "direct",
+          "name": "先讲重点",
+          "sole": {
+            "wins": 848,
+            "byPrimary": {
+              "2": 210,
+              "3": 484,
+              "4": 135,
+              "5": 18,
+              "6": 1
+            },
+            "minimum": 2,
+            "vector": "AAAAAA",
+            "score": 8,
+            "winners": [
+              "direct"
+            ],
+            "evidence": [
+              [
+                "C-01-A",
+                "primary"
+              ],
+              [
+                "C-05-A",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 450,
+            "byPrimary": {
+              "2": 410,
+              "3": 40
+            },
+            "minimum": 2,
+            "vector": "AAAAAB",
+            "score": 7,
+            "winners": [
+              "direct",
+              "expressive",
+              "amiable"
+            ],
+            "evidence": [
+              [
+                "C-01-A",
+                "primary"
+              ],
+              [
+                "C-05-A",
+                "primary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "analytical",
+          "name": "先核对信息",
+          "sole": {
+            "wins": 626,
+            "byPrimary": {
+              "3": 472,
+              "4": 135,
+              "5": 18,
+              "6": 1
+            },
+            "minimum": 3,
+            "vector": "AAAADA",
+            "score": 9,
+            "winners": [
+              "analytical"
+            ],
+            "evidence": [
+              [
+                "C-02-A",
+                "primary"
+              ],
+              [
+                "C-05-D",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 436,
+            "byPrimary": {
+              "2": 384,
+              "3": 52
+            },
+            "minimum": 2,
+            "vector": "BAAABD",
+            "score": 7,
+            "winners": [
+              "analytical",
+              "expressive"
+            ],
+            "evidence": [
+              [
+                "C-01-B",
+                "primary"
+              ],
+              [
+                "C-02-A",
+                "primary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "expressive",
+          "name": "先说感受与意图",
+          "sole": {
+            "wins": 694,
+            "byPrimary": {
+              "2": 60,
+              "3": 480,
+              "4": 135,
+              "5": 18,
+              "6": 1
+            },
+            "minimum": 2,
+            "vector": "AAAABA",
+            "score": 7,
+            "winners": [
+              "expressive"
+            ],
+            "evidence": [
+              [
+                "C-03-A",
+                "primary"
+              ],
+              [
+                "C-05-B",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 606,
+            "byPrimary": {
+              "2": 546,
+              "3": 60
+            },
+            "minimum": 2,
+            "vector": "AAAAAB",
+            "score": 7,
+            "winners": [
+              "direct",
+              "expressive",
+              "amiable"
+            ],
+            "evidence": [
+              [
+                "C-03-A",
+                "primary"
+              ],
+              [
+                "C-06-B",
+                "primary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "amiable",
+          "name": "先听清彼此需求",
+          "sole": {
+            "wins": 932,
+            "byPrimary": {
+              "2": 282,
+              "3": 496,
+              "4": 135,
+              "5": 18,
+              "6": 1
+            },
+            "minimum": 2,
+            "vector": "AAAAAC",
+            "score": 9,
+            "winners": [
+              "amiable"
+            ],
+            "evidence": [
+              [
+                "C-04-A",
+                "primary"
+              ],
+              [
+                "C-06-C",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 512,
+            "byPrimary": {
+              "1": 12,
+              "2": 456,
+              "3": 44
+            },
+            "minimum": 1,
+            "vector": "AAAAAB",
+            "score": 7,
+            "winners": [
+              "direct",
+              "expressive",
+              "amiable"
+            ],
+            "evidence": [
+              [
+                "C-04-A",
+                "primary"
+              ],
+              [
+                "C-01-A",
+                "secondary"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "happiness-source",
+      "versions": {
+        "content": "happiness-source-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "happiness-source-p02-r02-report-v1"
+      },
+      "vectors": 4096,
+      "sole": 2856,
+      "tied": 1240,
+      "display": {
+        "sole": {
+          "bothPrimary": 2856,
+          "mixed": 0,
+          "onlySecondary": 0,
+          "onePrimary": 0,
+          "hiddenPrimary": 0
+        },
+        "tied": {
+          "bothPrimary": 2480,
+          "mixed": 0,
+          "onlySecondary": 0,
+          "onePrimary": 0,
+          "hiddenPrimary": 0
+        }
+      },
+      "anySecondaryOnly": {
+        "sole": 0,
+        "tied": 0
+      },
+      "occurrences": {
+        "sole": {
+          "wins": 2856,
+          "byPrimary": {
+            "2": 300,
+            "3": 1940,
+            "4": 540,
+            "5": 72,
+            "6": 4
+          },
+          "minimum": 2
+        },
+        "tied": {
+          "wins": 2480,
+          "byPrimary": {
+            "2": 2280,
+            "3": 200
+          },
+          "minimum": 2
+        }
+      },
+      "results": [
+        {
+          "key": "relational",
+          "name": "连接与陪伴",
+          "sole": {
+            "wins": 764,
+            "byPrimary": {
+              "2": 120,
+              "3": 490,
+              "4": 135,
+              "5": 18,
+              "6": 1
+            },
+            "minimum": 2,
+            "vector": "CABADD",
+            "score": 8,
+            "winners": [
+              "relational"
+            ],
+            "evidence": [
+              [
+                "H-02-A",
+                "primary"
+              ],
+              [
+                "H-04-A",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 580,
+            "byPrimary": {
+              "2": 540,
+              "3": 40
+            },
+            "minimum": 2,
+            "vector": "CDBADA",
+            "score": 8,
+            "winners": [
+              "relational",
+              "serenity"
+            ],
+            "evidence": [
+              [
+                "H-04-A",
+                "primary"
+              ],
+              [
+                "H-06-A",
+                "primary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "achievement",
+          "name": "推进与完成",
+          "sole": {
+            "wins": 664,
+            "byPrimary": {
+              "2": 30,
+              "3": 480,
+              "4": 135,
+              "5": 18,
+              "6": 1
+            },
+            "minimum": 2,
+            "vector": "CABBDD",
+            "score": 7,
+            "winners": [
+              "achievement"
+            ],
+            "evidence": [
+              [
+                "H-03-B",
+                "primary"
+              ],
+              [
+                "H-04-B",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 690,
+            "byPrimary": {
+              "2": 630,
+              "3": 60
+            },
+            "minimum": 2,
+            "vector": "CDBADB",
+            "score": 7,
+            "winners": [
+              "achievement",
+              "serenity"
+            ],
+            "evidence": [
+              [
+                "H-03-B",
+                "primary"
+              ],
+              [
+                "H-06-B",
+                "primary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "freedom",
+          "name": "探索与选择",
+          "sole": {
+            "wins": 794,
+            "byPrimary": {
+              "2": 150,
+              "3": 490,
+              "4": 135,
+              "5": 18,
+              "6": 1
+            },
+            "minimum": 2,
+            "vector": "CABADC",
+            "score": 8,
+            "winners": [
+              "freedom"
+            ],
+            "evidence": [
+              [
+                "H-01-C",
+                "primary"
+              ],
+              [
+                "H-06-C",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 620,
+            "byPrimary": {
+              "2": 570,
+              "3": 50
+            },
+            "minimum": 2,
+            "vector": "CDBADC",
+            "score": 7,
+            "winners": [
+              "freedom",
+              "serenity"
+            ],
+            "evidence": [
+              [
+                "H-01-C",
+                "primary"
+              ],
+              [
+                "H-06-C",
+                "primary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "serenity",
+          "name": "安静与舒缓",
+          "sole": {
+            "wins": 634,
+            "byPrimary": {
+              "3": 480,
+              "4": 135,
+              "5": 18,
+              "6": 1
+            },
+            "minimum": 3,
+            "vector": "CDBADD",
+            "score": 10,
+            "winners": [
+              "serenity"
+            ],
+            "evidence": [
+              [
+                "H-02-D",
+                "primary"
+              ],
+              [
+                "H-05-D",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 590,
+            "byPrimary": {
+              "2": 540,
+              "3": 50
+            },
+            "minimum": 2,
+            "vector": "CDBADB",
+            "score": 7,
+            "winners": [
+              "achievement",
+              "serenity"
+            ],
+            "evidence": [
+              [
+                "H-02-D",
+                "primary"
+              ],
+              [
+                "H-05-D",
+                "primary"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ei-person",
+      "versions": {
+        "content": "ei-person-p03-r01-content-v1",
+        "scoring": "ei-person-p03-r01-scoring-v1",
+        "report": "ei-person-p03-r01-report-v1"
+      },
+      "vectors": 16384,
+      "sole": 12184,
+      "tied": 4200,
+      "display": {
+        "sole": {
+          "bothPrimary": 12184,
+          "mixed": 0,
+          "onlySecondary": 0,
+          "onePrimary": 0,
+          "hiddenPrimary": 0
+        },
+        "tied": {
+          "bothPrimary": 10920,
+          "mixed": 0,
+          "onlySecondary": 0,
+          "onePrimary": 0,
+          "hiddenPrimary": 0
+        }
+      },
+      "anySecondaryOnly": {
+        "sole": 0,
+        "tied": 0
+      },
+      "occurrences": {
+        "sole": {
+          "wins": 12184,
+          "byPrimary": {
+            "3": 7560,
+            "4": 3780,
+            "5": 756,
+            "6": 84,
+            "7": 4
+          },
+          "minimum": 3
+        },
+        "tied": {
+          "wins": 10920,
+          "byPrimary": {
+            "2": 7560,
+            "3": 3360
+          },
+          "minimum": 2
+        }
+      },
+      "results": [
+        {
+          "key": "solo",
+          "name": "先留一点自己的时间",
+          "sole": {
+            "wins": 3046,
+            "byPrimary": {
+              "3": 1890,
+              "4": 945,
+              "5": 189,
+              "6": 21,
+              "7": 1
+            },
+            "minimum": 3,
+            "vector": "AAAAAAD",
+            "score": 3,
+            "winners": [
+              "solo"
+            ],
+            "evidence": [
+              [
+                "SR-01-A",
+                "primary"
+              ],
+              [
+                "SR-05-A",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 2730,
+            "byPrimary": {
+              "2": 1890,
+              "3": 840
+            },
+            "minimum": 2,
+            "vector": "AAAAAAA",
+            "score": 2,
+            "winners": [
+              "solo",
+              "familiar",
+              "open"
+            ],
+            "evidence": [
+              [
+                "SR-01-A",
+                "primary"
+              ],
+              [
+                "SR-05-A",
+                "primary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "familiar",
+          "name": "和熟悉的人待一会儿",
+          "sole": {
+            "wins": 3046,
+            "byPrimary": {
+              "3": 1890,
+              "4": 945,
+              "5": 189,
+              "6": 21,
+              "7": 1
+            },
+            "minimum": 3,
+            "vector": "AAAAAAB",
+            "score": 3,
+            "winners": [
+              "familiar"
+            ],
+            "evidence": [
+              [
+                "SR-02-A",
+                "primary"
+              ],
+              [
+                "SR-06-A",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 2730,
+            "byPrimary": {
+              "2": 1890,
+              "3": 840
+            },
+            "minimum": 2,
+            "vector": "AAAAAAA",
+            "score": 2,
+            "winners": [
+              "solo",
+              "familiar",
+              "open"
+            ],
+            "evidence": [
+              [
+                "SR-02-A",
+                "primary"
+              ],
+              [
+                "SR-06-A",
+                "primary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "open",
+          "name": "轻松接触一点新鲜感",
+          "sole": {
+            "wins": 3046,
+            "byPrimary": {
+              "3": 1890,
+              "4": 945,
+              "5": 189,
+              "6": 21,
+              "7": 1
+            },
+            "minimum": 3,
+            "vector": "AAAAABA",
+            "score": 3,
+            "winners": [
+              "open"
+            ],
+            "evidence": [
+              [
+                "SR-03-A",
+                "primary"
+              ],
+              [
+                "SR-06-B",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 2730,
+            "byPrimary": {
+              "2": 1890,
+              "3": 840
+            },
+            "minimum": 2,
+            "vector": "AAAAAAA",
+            "score": 2,
+            "winners": [
+              "solo",
+              "familiar",
+              "open"
+            ],
+            "evidence": [
+              [
+                "SR-03-A",
+                "primary"
+              ],
+              [
+                "SR-07-A",
+                "primary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "mixed",
+          "name": "把恢复分成两段",
+          "sole": {
+            "wins": 3046,
+            "byPrimary": {
+              "3": 1890,
+              "4": 945,
+              "5": 189,
+              "6": 21,
+              "7": 1
+            },
+            "minimum": 3,
+            "vector": "AAAAADC",
+            "score": 3,
+            "winners": [
+              "mixed"
+            ],
+            "evidence": [
+              [
+                "SR-04-A",
+                "primary"
+              ],
+              [
+                "SR-06-D",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 2730,
+            "byPrimary": {
+              "2": 1890,
+              "3": 840
+            },
+            "minimum": 2,
+            "vector": "AAAAAAC",
+            "score": 2,
+            "winners": [
+              "solo",
+              "familiar",
+              "mixed"
+            ],
+            "evidence": [
+              [
+                "SR-04-A",
+                "primary"
+              ],
+              [
+                "SR-07-C",
+                "primary"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "meeting-role",
+      "versions": {
+        "content": "meeting-role-p03-r01-content-v1",
+        "scoring": "meeting-role-p03-r01-scoring-v1",
+        "report": "meeting-role-p03-r01-report-v1"
+      },
+      "vectors": 3125,
+      "sole": 2105,
+      "tied": 1020,
+      "display": {
+        "sole": {
+          "bothPrimary": 2105,
+          "mixed": 0,
+          "onlySecondary": 0,
+          "onePrimary": 0,
+          "hiddenPrimary": 0
+        },
+        "tied": {
+          "bothPrimary": 1800,
+          "mixed": 0,
+          "onlySecondary": 0,
+          "onePrimary": 600,
+          "hiddenPrimary": 0
+        }
+      },
+      "anySecondaryOnly": {
+        "sole": 0,
+        "tied": 0
+      },
+      "occurrences": {
+        "sole": {
+          "wins": 2105,
+          "byPrimary": {
+            "2": 1200,
+            "3": 800,
+            "4": 100,
+            "5": 5
+          },
+          "minimum": 2
+        },
+        "tied": {
+          "wins": 2400,
+          "byPrimary": {
+            "1": 600,
+            "2": 1800
+          },
+          "minimum": 1
+        }
+      },
+      "results": [
+        {
+          "key": "framing",
+          "name": "明确议题",
+          "sole": {
+            "wins": 421,
+            "byPrimary": {
+              "2": 240,
+              "3": 160,
+              "4": 20,
+              "5": 1
+            },
+            "minimum": 2,
+            "vector": "ACEBA",
+            "score": 2,
+            "winners": [
+              "framing"
+            ],
+            "evidence": [
+              [
+                "T-01-A",
+                "primary"
+              ],
+              [
+                "T-05-A",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 480,
+            "byPrimary": {
+              "1": 120,
+              "2": 360
+            },
+            "minimum": 1,
+            "vector": "ACEBD",
+            "score": 1,
+            "winners": [
+              "framing",
+              "alternatives",
+              "verification",
+              "coordination",
+              "handoff"
+            ],
+            "evidence": [
+              [
+                "T-01-A",
+                "primary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "alternatives",
+          "name": "提出备选",
+          "sole": {
+            "wins": 421,
+            "byPrimary": {
+              "2": 240,
+              "3": 160,
+              "4": 20,
+              "5": 1
+            },
+            "minimum": 2,
+            "vector": "ACEBB",
+            "score": 2,
+            "winners": [
+              "alternatives"
+            ],
+            "evidence": [
+              [
+                "T-04-B",
+                "primary"
+              ],
+              [
+                "T-05-B",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 480,
+            "byPrimary": {
+              "1": 120,
+              "2": 360
+            },
+            "minimum": 1,
+            "vector": "ACEBD",
+            "score": 1,
+            "winners": [
+              "framing",
+              "alternatives",
+              "verification",
+              "coordination",
+              "handoff"
+            ],
+            "evidence": [
+              [
+                "T-04-B",
+                "primary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "verification",
+          "name": "核实信息",
+          "sole": {
+            "wins": 421,
+            "byPrimary": {
+              "2": 240,
+              "3": 160,
+              "4": 20,
+              "5": 1
+            },
+            "minimum": 2,
+            "vector": "ACEBC",
+            "score": 2,
+            "winners": [
+              "verification"
+            ],
+            "evidence": [
+              [
+                "T-02-C",
+                "primary"
+              ],
+              [
+                "T-05-C",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 480,
+            "byPrimary": {
+              "1": 120,
+              "2": 360
+            },
+            "minimum": 1,
+            "vector": "ACEBD",
+            "score": 1,
+            "winners": [
+              "framing",
+              "alternatives",
+              "verification",
+              "coordination",
+              "handoff"
+            ],
+            "evidence": [
+              [
+                "T-02-C",
+                "primary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "coordination",
+          "name": "协调需求",
+          "sole": {
+            "wins": 421,
+            "byPrimary": {
+              "2": 240,
+              "3": 160,
+              "4": 20,
+              "5": 1
+            },
+            "minimum": 2,
+            "vector": "ACEDD",
+            "score": 2,
+            "winners": [
+              "coordination"
+            ],
+            "evidence": [
+              [
+                "T-04-D",
+                "primary"
+              ],
+              [
+                "T-05-D",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 480,
+            "byPrimary": {
+              "1": 120,
+              "2": 360
+            },
+            "minimum": 1,
+            "vector": "ACEBD",
+            "score": 1,
+            "winners": [
+              "framing",
+              "alternatives",
+              "verification",
+              "coordination",
+              "handoff"
+            ],
+            "evidence": [
+              [
+                "T-05-D",
+                "primary"
+              ]
+            ]
+          }
+        },
+        {
+          "key": "handoff",
+          "name": "落实交接",
+          "sole": {
+            "wins": 421,
+            "byPrimary": {
+              "2": 240,
+              "3": 160,
+              "4": 20,
+              "5": 1
+            },
+            "minimum": 2,
+            "vector": "ACEBE",
+            "score": 2,
+            "winners": [
+              "handoff"
+            ],
+            "evidence": [
+              [
+                "T-03-E",
+                "primary"
+              ],
+              [
+                "T-05-E",
+                "primary"
+              ]
+            ]
+          },
+          "tied": {
+            "wins": 480,
+            "byPrimary": {
+              "1": 120,
+              "2": 360
+            },
+            "minimum": 1,
+            "vector": "ACEBD",
+            "score": 1,
+            "winners": [
+              "framing",
+              "alternatives",
+              "verification",
+              "coordination",
+              "handoff"
+            ],
+            "evidence": [
+              [
+                "T-03-E",
+                "primary"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

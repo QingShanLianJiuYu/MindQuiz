@@ -1,0 +1,356 @@
+{
+  "source": "beeb059dc7858e6e59323870e0602913703f7e42",
+  "checkedFiles": [
+    "js/productContent.js",
+    "scripts/content-inspector/index.html",
+    "scripts/content-inspector/inspector.css",
+    "scripts/content-inspector/inspector.js",
+    "scripts/content-workbench/candidate.html",
+    "scripts/content-workbench/contract.js",
+    "scripts/content-workbench/editor.css",
+    "scripts/content-workbench/editor.js",
+    "scripts/content-workbench/examples/resume-task.json",
+    "scripts/content-workbench/index.html",
+    "scripts/content-workbench/project-view.mjs",
+    "scripts/content-workbench/runtime.css",
+    "scripts/content-workbench/runtime.js",
+    "scripts/content-workbench/site.mjs",
+    "scripts/content-workbench/start.js",
+    "scripts/serve-content-inspector.mjs"
+  ],
+  "manifestSha256": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a",
+  "basisSha256": "35f18f8cc7eb1499570df620f8ec413eb34171cf2c27ab478aa0a068a2008b2e",
+  "node": "22.23.5",
+  "playwright": "1.56.1",
+  "scriptSha256": "3648f24740b225ef2ef5cbc349307a1bd0688f7af7406ffdab5e5c815c2edef2",
+  "runs": [
+    {
+      "attempt": 1,
+      "command": "MQ_INTERNAL_WEBKIT=0 node docs/evidence/v33/report-trial/browser.mjs ../work/studio/beeb059dc/source ../work/studio/beeb059dc/v32 ../work/cases/report-0-1",
+      "exit": 0,
+      "stdout": [
+        {
+          "engine": "chromium",
+          "solo": [
+            "wolf",
+            "eagle",
+            "bear",
+            "fox",
+            "dolphin",
+            "deer",
+            "turtle"
+          ],
+          "tied": [
+            "leopard",
+            "butterfly",
+            "lion",
+            "snake"
+          ],
+          "unchanged": "owl",
+          "original": {
+            "content": "spirit-animal-workbench-content-033d9061ab1b1ad3fe411b60fe02d03f88f0b0825952c1a37dba69db5c00fe78",
+            "scoring": "spirit-animal-workbench-scoring-a67cc2a2e78f90cee39f31bbb2e0fe08f9701fc5b519c6169b2978dfca742711",
+            "report": "spirit-animal-workbench-report-57298b22d1286ec11f39094d1edcee1ea169fcdc823c0727d77fb952c5d5b83b"
+          },
+          "revised": {
+            "content": "spirit-animal-workbench-content-033d9061ab1b1ad3fe411b60fe02d03f88f0b0825952c1a37dba69db5c00fe78",
+            "scoring": "spirit-animal-workbench-scoring-a67cc2a2e78f90cee39f31bbb2e0fe08f9701fc5b519c6169b2978dfca742711",
+            "report": "spirit-animal-workbench-report-ff29cf92b2f9dd6a45a4dd38553faa798dcfb39118f50c9354170f64b1c2ba27"
+          },
+          "revision": 2,
+          "sha256": "18a6b1c603d38b6ca218db8a32a5692390086846947829eac4f3fc5c1da82a0e"
+        },
+        {
+          "engine": "chromium",
+          "letters": "CDBADBBCAC",
+          "winners": [
+            "fox"
+          ],
+          "target": "fox",
+          "score": 7,
+          "contributions": [
+            [
+              "A-06-B",
+              2,
+              "secondary"
+            ],
+            [
+              "A-07-B",
+              2,
+              "secondary"
+            ],
+            [
+              "A-04-A",
+              1,
+              "secondary"
+            ],
+            [
+              "A-05-D",
+              1,
+              "secondary"
+            ],
+            [
+              "A-10-C",
+              1,
+              "secondary"
+            ]
+          ],
+          "checkedLabels": "all winners",
+          "result": "pass"
+        },
+        {
+          "engine": "chromium",
+          "letters": "AABBBCADBC",
+          "winners": [
+            "eagle",
+            "owl",
+            "deer",
+            "snake"
+          ],
+          "target": "snake",
+          "score": 7,
+          "contributions": [
+            [
+              "A-06-C",
+              2,
+              "secondary"
+            ],
+            [
+              "A-09-B",
+              2,
+              "secondary"
+            ],
+            [
+              "A-01-A",
+              1,
+              "secondary"
+            ],
+            [
+              "A-03-B",
+              1,
+              "secondary"
+            ],
+            [
+              "A-10-C",
+              1,
+              "secondary"
+            ]
+          ],
+          "checkedLabels": "all winners",
+          "result": "pass"
+        },
+        {
+          "engine": "chromium",
+          "letters": "AAACACAAAA",
+          "winners": [
+            "owl"
+          ],
+          "target": "owl",
+          "score": 11,
+          "contributions": [
+            [
+              "A-01-A",
+              3,
+              "primary"
+            ],
+            [
+              "A-06-C",
+              3,
+              "primary"
+            ],
+            [
+              "A-08-A",
+              3,
+              "primary"
+            ],
+            [
+              "A-10-A",
+              2,
+              "primary"
+            ]
+          ],
+          "checkedLabels": "all winners",
+          "result": "pass"
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "storage": 0,
+          "api": 0,
+          "result": "pass"
+        }
+      ],
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n",
+      "sha256": {
+        "roundtrip.json": "18a6b1c603d38b6ca218db8a32a5692390086846947829eac4f3fc5c1da82a0e",
+        "spirit-animal-v1.json": "13befc671853fb116a8f1e6a3e2a52079d7d467289d593d06179cb019efc7a53",
+        "spirit-animal-v2.json": "18a6b1c603d38b6ca218db8a32a5692390086846947829eac4f3fc5c1da82a0e",
+        "fox.png": "ac2404f3e5aabb017e707964c427633879b224d8bf7ceba997e2da37d4de08bd"
+      }
+    },
+    {
+      "attempt": 1,
+      "command": "MQ_INTERNAL_WEBKIT=1 node docs/evidence/v33/report-trial/browser.mjs ../work/studio/beeb059dc/source ../work/studio/beeb059dc/v32 ../work/cases/report-1-1",
+      "exit": 0,
+      "stdout": [
+        {
+          "engine": "webkit",
+          "solo": [
+            "wolf",
+            "eagle",
+            "bear",
+            "fox",
+            "dolphin",
+            "deer",
+            "turtle"
+          ],
+          "tied": [
+            "leopard",
+            "butterfly",
+            "lion",
+            "snake"
+          ],
+          "unchanged": "owl",
+          "original": {
+            "content": "spirit-animal-workbench-content-033d9061ab1b1ad3fe411b60fe02d03f88f0b0825952c1a37dba69db5c00fe78",
+            "scoring": "spirit-animal-workbench-scoring-a67cc2a2e78f90cee39f31bbb2e0fe08f9701fc5b519c6169b2978dfca742711",
+            "report": "spirit-animal-workbench-report-57298b22d1286ec11f39094d1edcee1ea169fcdc823c0727d77fb952c5d5b83b"
+          },
+          "revised": {
+            "content": "spirit-animal-workbench-content-033d9061ab1b1ad3fe411b60fe02d03f88f0b0825952c1a37dba69db5c00fe78",
+            "scoring": "spirit-animal-workbench-scoring-a67cc2a2e78f90cee39f31bbb2e0fe08f9701fc5b519c6169b2978dfca742711",
+            "report": "spirit-animal-workbench-report-ff29cf92b2f9dd6a45a4dd38553faa798dcfb39118f50c9354170f64b1c2ba27"
+          },
+          "revision": 2,
+          "sha256": "18a6b1c603d38b6ca218db8a32a5692390086846947829eac4f3fc5c1da82a0e"
+        },
+        {
+          "engine": "webkit",
+          "letters": "CDBADBBCAC",
+          "winners": [
+            "fox"
+          ],
+          "target": "fox",
+          "score": 7,
+          "contributions": [
+            [
+              "A-06-B",
+              2,
+              "secondary"
+            ],
+            [
+              "A-07-B",
+              2,
+              "secondary"
+            ],
+            [
+              "A-04-A",
+              1,
+              "secondary"
+            ],
+            [
+              "A-05-D",
+              1,
+              "secondary"
+            ],
+            [
+              "A-10-C",
+              1,
+              "secondary"
+            ]
+          ],
+          "checkedLabels": "all winners",
+          "result": "pass"
+        },
+        {
+          "engine": "webkit",
+          "letters": "AABBBCADBC",
+          "winners": [
+            "eagle",
+            "owl",
+            "deer",
+            "snake"
+          ],
+          "target": "snake",
+          "score": 7,
+          "contributions": [
+            [
+              "A-06-C",
+              2,
+              "secondary"
+            ],
+            [
+              "A-09-B",
+              2,
+              "secondary"
+            ],
+            [
+              "A-01-A",
+              1,
+              "secondary"
+            ],
+            [
+              "A-03-B",
+              1,
+              "secondary"
+            ],
+            [
+              "A-10-C",
+              1,
+              "secondary"
+            ]
+          ],
+          "checkedLabels": "all winners",
+          "result": "pass"
+        },
+        {
+          "engine": "webkit",
+          "letters": "AAACACAAAA",
+          "winners": [
+            "owl"
+          ],
+          "target": "owl",
+          "score": 11,
+          "contributions": [
+            [
+              "A-01-A",
+              3,
+              "primary"
+            ],
+            [
+              "A-06-C",
+              3,
+              "primary"
+            ],
+            [
+              "A-08-A",
+              3,
+              "primary"
+            ],
+            [
+              "A-10-A",
+              2,
+              "primary"
+            ]
+          ],
+          "checkedLabels": "all winners",
+          "result": "pass"
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "storage": 0,
+          "api": 0,
+          "result": "pass"
+        }
+      ],
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n",
+      "sha256": {
+        "roundtrip.json": "18a6b1c603d38b6ca218db8a32a5692390086846947829eac4f3fc5c1da82a0e",
+        "spirit-animal-v1.json": "13befc671853fb116a8f1e6a3e2a52079d7d467289d593d06179cb019efc7a53",
+        "spirit-animal-v2.json": "18a6b1c603d38b6ca218db8a32a5692390086846947829eac4f3fc5c1da82a0e",
+        "snake.png": "7889ed059c185e6a3b438d11a90895600dc9612caecce543f011e032f95ea999"
+      }
+    }
+  ]
+}
