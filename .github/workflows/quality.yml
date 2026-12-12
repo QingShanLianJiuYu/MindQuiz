@@ -294,7 +294,7 @@ jobs:
           node scripts/build-workbench-candidate.mjs --verify "$isolated"
           for engine in 0 1; do
             export MQ_INTERNAL_WEBKIT="$engine"
-            for script in workbench-runtime-browser workbench-editor-browser workbench-progress-browser workbench-cases-boundaries workbench-cases-browser; do
+            for script in workbench-source-browser workbench-runtime-browser workbench-editor-browser workbench-progress-browser workbench-cases-boundaries workbench-cases-browser; do
               node "tests/ci/$script.mjs" "$v32"
             done
             node tests/ci/workbench-cases-browser.mjs --candidate "$isolated"

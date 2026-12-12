@@ -20,7 +20,8 @@
       <a href="/content-inspector/">返回内容检查</a>
       <span class="local">仅在本机编辑</span>
     </header>
-    <main class="desk">
+    <p id="loading" role="status">正在加载本机工作台。若长时间未打开，请刷新页面或返回内容检查。</p>
+    <main class="desk" hidden>
       <aside class="shelf">
         <h1>草稿工作台</h1>
         <p>加权测试 · 仅供内部复核</p>
@@ -30,6 +31,11 @@
         <div class="row"><button id="blank">空白新建</button><button id="copy">复制来源</button></div>
         <label class="upload">导入本机 JSON<input type="file" id="import-file" multiple accept=".json,application/json"></label>
         <p>可同时选取同一测试的 1 至 12 个完整版本，按版本号打开最新版。未完成的进度文件请单独导入。</p>
+        <details>
+          <summary>迁移旧版角色草稿</summary>
+          <p>灵魂动物的报告解释已升级到 v2。若完整草稿来自 v1，可保留你的文字和权重，另存为新版本。请保留旧文件。</p>
+          <label>选择一份完整草稿<input type="file" id="upgrade-file" accept=".json,application/json"></label>
+        </details>
         <section id="revisions" hidden>
           <h2>版本记录</h2>
           <p id="source-info"></p>

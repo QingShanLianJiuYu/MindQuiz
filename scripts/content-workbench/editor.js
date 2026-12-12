@@ -170,13 +170,47 @@ function restore() {
   feedback('已恢复 v' + item.revision + '，另存为本页 v' + restored.revision + '。');
 }
 
-async function readDraft(file, progress = false) {
+async function readJson(file) {
   if (!file || file.size > MAX_BYTES || !/\.json$/iu.test(file.name)) throw new Error('请选择不超过 256 KiB 的 JSON 文件。');
-  const json = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+  return new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+}
+
+async function readDraft(file, progress = false) {
+  const json = await readJson(file);
   const item = progress ? await parseProgress(json) : parseDraft(json);
   inspectSource(item);
   if (!progress && !await verifyVersions(item)) throw new Error('内容与版本摘要不一致。请从原工作台重新导出。');
   return item;
+}
+
+// Only the editor can propose this migration. Ordinary import and candidate
+// admission still require an exact current source. Never mix revision histories.
+async function upgradeReport(file) {
+  const old = parseDraft(await readJson(file));
+  if (!await verifyVersions(old)) throw new Error('内容与版本摘要不一致，请检查旧文件。');
+  const current = tests.find(test => test.id === 'spirit-animal');
+  const previous = old.source?.versions;
+  if (!current || old.source?.id !== current.id ||
+      previous.content !== 'spirit-animal-p02-r01-content-v1' ||
+      previous.scoring !== 'p02-r01-weighted-highest-ties-v1' ||
+      previous.report !== 'spirit-animal-p02-r02-report-v1' ||
+      current.versions.report !== 'spirit-animal-p02-r02-report-v2') {
+    throw new Error('仅支持由灵魂动物报告 v1 创建的完整草稿。当前版本请使用普通导入。');
+  }
+  if (old.id === draft?.id) throw new Error('这项测试已在编辑，请在独立标签页迁移。');
+  const candidate = structuredClone(old);
+  candidate.revision++;
+  candidate.source.versions.report = current.versions.report;
+  inspectSource(candidate);
+  const next = await versionDraft(candidate);
+  if (next.versions.report !== old.versions.report || next.versions.scoring !== old.versions.scoring) {
+    throw new Error('迁移会改变草稿的报告或计分，已取消。');
+  }
+  const prompt = `将 ${old.id} 的草稿 v${old.revision} 迁移为 v${next.revision}？\n` +
+    '上游报告从 v1 更新到 v2。草稿的文字、选项和计分保持原样。新版本仍待审核，需要另行导出。';
+  if (!confirm(prompt) || !canLeave()) return;
+  openDraft(next, false);
+  feedback(`已将旧稿 v${old.revision} 迁移为 v${next.revision}，请预览核对并另行导出。旧文件未变。`);
 }
 
 async function importDrafts(files) {
@@ -546,3 +580,12 @@ bind('import-file', async () => {
   $('import-file').value = '';
   if (files.length) await importDrafts(files);
 }, 'onchange');
+bind('upgrade-file', async () => {
+  const [file] = $('upgrade-file').files;
+  $('upgrade-file').value = '';
+  if (file) await upgradeReport(file);
+}, 'onchange');
+
+// A file chosen before the change handlers exist would be silently ignored.
+$('loading').hidden = true;
+document.querySelector('main.desk').hidden = false;
