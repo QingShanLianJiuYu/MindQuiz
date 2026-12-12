@@ -175,13 +175,13 @@ async function importDraft(file) {
   if (!await verifyVersions(item)) throw new Error('内容与版本摘要不一致。请从原工作台重新导出。');
   const same = item.id === draft?.id;
   const collision = same && snapshots.find(old => old.revision === item.revision);
-  if (collision && !equal(collision, item)) throw new Error('版本冲突，同一版本有不同内容，导入已取消。请回到来源另存新版本。');
+  if (collision && Object.keys(item.versions).some(axis => collision.versions[axis] !== item.versions[axis])) throw new Error('版本冲突，同一版本有不同内容，导入已取消。请回到来源另存新版本。');
   if (same && snapshots.length && item.revision < last().revision) {
     throw new Error('这是较早的版本。请从本页快照恢复，或在新标签页独立打开。');
   }
-  if (same && !equal(item.source, draft.source)) throw new Error('来源冲突，请在新标签页核对。');
+  if (same && item.source?.id !== draft.source?.id) throw new Error('来源冲突，请在新标签页核对。');
   if (!canLeave()) return;
-  openDraft(item, true, same);
+  openDraft(collision || item, true, same);
 }
 
 function download(item) {
@@ -216,10 +216,11 @@ function field(path, label, type = 'textarea', choices) {
   const parts = path.split('.');
   const key = parts.pop();
   const parent = parts.reduce((obj, part) => obj[part], draft);
-  input.value = parent[key] ?? '';
+  input.value = Number.isNaN(parent[key]) ? '' : parent[key] ?? '';
   input.dataset.path = path;
   input.oninput = () => {
-    if (type === 'number' && !input.value && path !== 'duration') delete parent[key];
+    if (type === 'number' && input.validity.badInput) parent[key] = NaN;
+    else if (type === 'number' && !input.value && path !== 'duration') delete parent[key];
     else parent[key] = type === 'number' || path === 'nearScoreGap' ? Number(input.value) : input.value;
     setDirty();
     indicate();
