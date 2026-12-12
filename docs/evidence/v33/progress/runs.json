@@ -1,0 +1,196 @@
+{
+  "issue": "MQD-128",
+  "baseline": "adccbd38095fee08bfc29acf820ffe09dc678725",
+  "tested": "beeb059dc7858e6e59323870e0602913703f7e42",
+  "script": "tests/ci/workbench-progress-browser.mjs",
+  "environment": {
+    "node": "22.23.5",
+    "playwright": "1.56.1",
+    "platform": "Linux",
+    "viewport": [
+      1180,
+      820
+    ],
+    "setup": "source /workspace/work/qa-tools/env",
+    "QA_BROWSER_DIR": "/workspace/work/browser",
+    "PLAYWRIGHT_BROWSERS_PATH": "/workspace/work/browsers",
+    "PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS": "1",
+    "LD_LIBRARY_PATH_prepend": "/workspace/work/deps/usr/lib/x86_64-linux-gnu"
+  },
+  "v32_manifest_sha256": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a",
+  "before_change_new_test_overlay": {
+    "setup": [
+      [
+        "git archive adccbd38095fee08bfc29acf820ffe09dc678725 | tar -xf - -C ../work/progress/pre",
+        0
+      ],
+      [
+        "cd ../work/progress/pre && npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+        0
+      ]
+    ],
+    "script_sha256": "ac595551b595f1ccf36d7f23c2f0313c286bb21e198e00dcd20476e046a674ca",
+    "command": "node ../work/progress/pre/tests/ci/workbench-progress-browser.mjs ../work/studio/v32",
+    "exit": 1,
+    "log": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n{\"errors\":[],\"feedback\":[\"\"],\"status\":[\"recovery-note  /  草稿 v1 · 有未保存修改\"]}\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\npage.waitForEvent: Timeout 7000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================\n    at download (/workspace/work/progress/pre/tests/ci/workbench-progress-browser.mjs:51:42)\n    at incompleteBank (/workspace/work/progress/pre/tests/ci/workbench-progress-browser.mjs:125:26)\n    at async file:///workspace/work/progress/pre/tests/ci/workbench-progress-browser.mjs:271:17 {\n  name: 'TimeoutError'\n}\n\nNode.js v22.23.5"
+  },
+  "workspace": [
+    {
+      "command": "node ./tests/ci/workbench-progress-browser.mjs /workspace/work/studio/v32",
+      "script_sha256": "ac595551b595f1ccf36d7f23c2f0313c286bb21e198e00dcd20476e046a674ca",
+      "exit": 0,
+      "log_sha256": "b300dd02e8dbd85af08cbe2479fdce433cc6afd0998306e0bfadf38412080eb7",
+      "matches_archive_log": true
+    },
+    {
+      "command": "MQ_INTERNAL_WEBKIT=1 node ./tests/ci/workbench-progress-browser.mjs /workspace/work/studio/v32",
+      "script_sha256": "ac595551b595f1ccf36d7f23c2f0313c286bb21e198e00dcd20476e046a674ca",
+      "exit": 0,
+      "log_sha256": "43e18f844e59dc0763cefd66e3df5dbd04dac4ff7aa7f02f3ce32ffd62dd6910",
+      "matches_archive_log": true
+    },
+    {
+      "command": "node ./tests/ci/workbench-progress-browser.mjs /workspace/work/studio/v32",
+      "script_sha256": "da3557093da4a0832866a3601d8a43554dd240dd15901927f5dc24d160f1f8cc",
+      "exit": 0,
+      "log_sha256": "b300dd02e8dbd85af08cbe2479fdce433cc6afd0998306e0bfadf38412080eb7",
+      "matches_archive_log": true
+    },
+    {
+      "command": "MQ_INTERNAL_WEBKIT=1 node ./tests/ci/workbench-progress-browser.mjs /workspace/work/studio/v32",
+      "script_sha256": "da3557093da4a0832866a3601d8a43554dd240dd15901927f5dc24d160f1f8cc",
+      "exit": 0,
+      "log_sha256": "43e18f844e59dc0763cefd66e3df5dbd04dac4ff7aa7f02f3ce32ffd62dd6910",
+      "matches_archive_log": true
+    }
+  ],
+  "exact_archive": {
+    "setup": [
+      [
+        "mkdir ../work/progress/exact && git archive beeb059 | tar -xf - -C ../work/progress/exact",
+        0
+      ],
+      [
+        "cd ../work/progress/exact && npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+        0
+      ],
+      [
+        "node scripts/build-internal-candidate.mjs --internal-v32 ../v32",
+        0
+      ],
+      [
+        "node scripts/build-internal-candidate.mjs --verify-internal-v32 ../v32",
+        0
+      ],
+      [
+        "sha256sum ../v32/internal-manifest.json tests/ci/workbench-progress-browser.mjs",
+        0
+      ]
+    ],
+    "cwd": "/workspace/work/progress/exact",
+    "runs": [
+      {
+        "command": "node tests/ci/workbench-progress-browser.mjs /workspace/work/progress/v32",
+        "script_sha256": "da3557093da4a0832866a3601d8a43554dd240dd15901927f5dc24d160f1f8cc",
+        "exit": 0,
+        "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+        "record": {
+          "browser": "chromium",
+          "version": "141.0.7390.37",
+          "blank": {
+            "file": "recovery-note-v1.progress.json",
+            "bytes": 1411,
+            "checksum": "ba97297f4601e69404fcf66094c7d05ad23ff145e4cd2f2c80f4c76399003434",
+            "retained": [
+              "q2",
+              "q1"
+            ],
+            "normalVersion": 1,
+            "tied": [
+              "r1",
+              "r2"
+            ]
+          },
+          "copy": {
+            "file": "recovery-dialogue-v2.progress.json",
+            "checksum": "6523fce0add782151080d9e71f8b87daf92e69c2d189eaa714a27aa9e0df462d",
+            "normalVersion": 2,
+            "previousVersion": 1,
+            "tied": [
+              "direct",
+              "expressive",
+              "amiable"
+            ]
+          },
+          "isolation": {
+            "rejected": {
+              "mixed": "请单独选择一份未完成稿。",
+              "reverse": "请单独选择一份未完成稿。",
+              "renamed": "草稿：草稿的层级或字段数量超过限制。",
+              "disguised": "未完成草稿文件格式不受支持。",
+              "stale": "未完成草稿摘要不一致。",
+              "weight": "questions.0.options.0.scores：至少给一个结果加分，权重须为 1 至 9 的整数，无分请移除该方向。",
+              "rights": "rights：不支持此格式、计分、素材来源、保存或发行策略。",
+              "release": "publication：不支持此格式、计分、素材来源、保存或发行策略。",
+              "art": "theme：请选择本地主题素材。"
+            },
+            "mixedPreservesChanges": true,
+            "deniedBuilds": 2
+          },
+          "result": "pass"
+        }
+      },
+      {
+        "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-progress-browser.mjs /workspace/work/progress/v32",
+        "script_sha256": "da3557093da4a0832866a3601d8a43554dd240dd15901927f5dc24d160f1f8cc",
+        "exit": 0,
+        "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+        "record": {
+          "browser": "webkit",
+          "version": "26.0",
+          "blank": {
+            "file": "recovery-note-v1.progress.json",
+            "bytes": 1411,
+            "checksum": "ba97297f4601e69404fcf66094c7d05ad23ff145e4cd2f2c80f4c76399003434",
+            "retained": [
+              "q2",
+              "q1"
+            ],
+            "normalVersion": 1,
+            "tied": [
+              "r1",
+              "r2"
+            ]
+          },
+          "copy": {
+            "file": "recovery-dialogue-v2.progress.json",
+            "checksum": "6523fce0add782151080d9e71f8b87daf92e69c2d189eaa714a27aa9e0df462d",
+            "normalVersion": 2,
+            "previousVersion": 1,
+            "tied": [
+              "direct",
+              "expressive",
+              "amiable"
+            ]
+          },
+          "isolation": {
+            "rejected": {
+              "mixed": "请单独选择一份未完成稿。",
+              "reverse": "请单独选择一份未完成稿。",
+              "renamed": "草稿：草稿的层级或字段数量超过限制。",
+              "disguised": "未完成草稿文件格式不受支持。",
+              "stale": "未完成草稿摘要不一致。",
+              "weight": "questions.0.options.0.scores：至少给一个结果加分，权重须为 1 至 9 的整数，无分请移除该方向。",
+              "rights": "rights：不支持此格式、计分、素材来源、保存或发行策略。",
+              "release": "publication：不支持此格式、计分、素材来源、保存或发行策略。",
+              "art": "theme：请选择本地主题素材。"
+            },
+            "mixedPreservesChanges": true,
+            "deniedBuilds": 2
+          },
+          "result": "pass"
+        }
+      }
+    ]
+  }
+}

@@ -4028,7 +4028,7 @@
       "depends_on": [
         "MQD-127"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "5742d9bcea87542aedd182ad274fe980c42f58fb",
       "acceptance": [
         "只允许未填正文、题组和待配分等可恢复缺项，危险输入与伪造版本仍拒绝",
@@ -4041,11 +4041,14 @@
         "tests/ci/workbench-progress-browser.mjs"
       ],
       "tested_code": "beeb059dc7858e6e59323870e0602913703f7e42",
-      "evidence": [],
-      "attempts": 1,
+      "evidence": [
+        "docs/evidence/v33/progress/README.md",
+        "docs/evidence/v33/integration/beeb059.json"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "核对新旧源码的进度回读、严格校验与生产隔离结果。"
+      "next": "未完成稿须单独打开，完整稿通过常规校验后方可预览。继续 MQD-129。"
     },
     {
       "id": "MQD-129",
@@ -4072,6 +4075,33 @@
       "blocker": null,
       "unblock_when": null,
       "next": "从五项已实际使用的计分数据取证，不改变冻结首发内容。"
+    },
+    {
+      "id": "MQD-130",
+      "stage": "V3.3",
+      "track": "D",
+      "title": "用灵魂动物隔离修订稿验证纯辅分报告的解释",
+      "user_value": "读者可以分辨某次选择是主要还是次要计分依据，理解为何多个辅分也能排第一",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-120",
+        "MQD-122"
+      ],
+      "status": "RUNNING",
+      "started_from": "e4fe928baf61dc62539f15490af788e4308fdc92",
+      "acceptance": [
+        "以工作台实际修订并回读，保留题目、权重、来源与既有结果，只变报告说明和报告摘要",
+        "真实双引擎检验纯辅分独胜、并列和主分对照，未经批准不替换五项静态版"
+      ],
+      "files": [
+        "docs/evidence/v33/report-trial/"
+      ],
+      "tested_code": "beeb059dc7858e6e59323870e0602913703f7e42",
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "依据 MQD-129 最弱答卷实测，核对动态辅分标志和原版对照。"
     }
   ]
 }
