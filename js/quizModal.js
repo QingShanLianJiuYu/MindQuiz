@@ -6,8 +6,8 @@ function sameTouchPoint(first, second) {
   return Math.hypot(first.clientX - second.clientX, first.clientY - second.clientY) <= repeatRadiusPx;
 }
 
-// Safari and WebKit may report a trusted touch click as mouse with detail 1.
-// Match it to the preceding pointerdown, then check whether Next replaced the question.
+// Chromium can snap a touch click to a nearby button. Pair by pointer ID
+// and compare the original presses. WebKit may emit a mouse click instead.
 export function guardQuizAdvanceTap(content) {
   if (touchGuardedPanels.has(content)) return;
   touchGuardedPanels.add(content);
@@ -19,8 +19,10 @@ export function guardQuizAdvanceTap(content) {
   }, { capture: true });
   content.addEventListener('pointercancel', () => { touchDown = undefined; }, { capture: true });
   content.addEventListener('click', event => {
-    const trustedTouch = event.isTrusted && touchDown && sameTouchPoint(touchDown, event);
+    const down = touchDown;
     touchDown = undefined;
+    const trustedTouch = event.isTrusted && down && (event.pointerType === 'touch'
+      ? down.pointerId === event.pointerId : sameTouchPoint(down, event));
     if (!trustedTouch) {
       previousAdvance = undefined;
       return;
@@ -29,14 +31,14 @@ export function guardQuizAdvanceTap(content) {
     const action = event.target.closest('[data-action]')?.dataset.action;
     const question = content.querySelector('[data-quiz-current]')?.textContent;
     if (action === 'select-option' && question && previousAdvance && previousAdvance.question !== question
-        && event.timeStamp - previousAdvance.timeStamp <= repeatWindowMs && sameTouchPoint(previousAdvance, event)) {
+        && event.timeStamp - previousAdvance.timeStamp <= repeatWindowMs && sameTouchPoint(previousAdvance, down)) {
       event.preventDefault();
       event.stopImmediatePropagation();
       return;
     }
 
     previousAdvance = action === 'next-question' && question
-      ? { question, timeStamp: event.timeStamp, clientX: event.clientX, clientY: event.clientY }
+      ? { question, timeStamp: event.timeStamp, clientX: down.clientX, clientY: down.clientY }
       : undefined;
   }, { capture: true });
 }

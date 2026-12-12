@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createQuizAttemptLifecycle } from '../../js/quizAttemptLifecycle.js';
+import { guardQuizAdvanceTap } from '../../js/quizModal.js';
 
 function captureTimers(mock) {
   const scheduled = [];
@@ -74,4 +75,45 @@ test('a stale attempt cannot replace a new attempt timer', ({ mock }) => {
   scheduled[0].callback();
   scheduled[1].callback();
   assert.equal(advanced, true);
+});
+
+test('a rapid repeat on Next compares raw touch positions even when the click is relocated', () => {
+  function blocked({ down = {}, click = {}, cancel = false, question = '2' } = {}) {
+    const listeners = {};
+    const current = { textContent: '1' };
+    guardQuizAdvanceTap({
+      addEventListener(name, handler) { listeners[name] = handler; },
+      querySelector() { return current; },
+    });
+    const touch = { isTrusted: true, pointerType: 'touch', pointerId: 4, clientX: 328.5, clientY: 596.25 };
+    const target = action => ({ closest: () => ({ dataset: { action } }) });
+    listeners.pointerdown(touch);
+    listeners.click({ ...touch, target: target('next-question'), clientX: 329, clientY: 596, timeStamp: 100 });
+    current.textContent = question;
+    listeners.pointerdown({ ...touch, pointerId: 5, ...down });
+    if (cancel) listeners.pointercancel();
+    let prevented = false, stopped = false;
+    listeners.click({
+      ...touch, pointerId: 5, target: target('select-option'), clientX: 328, clientY: 587, timeStamp: 120,
+      preventDefault() { prevented = true; },
+      stopImmediatePropagation() { stopped = true; },
+      ...click,
+    });
+    assert.equal(prevented, stopped);
+    return prevented;
+  }
+
+  assert.equal(blocked(), true);
+  assert.equal(blocked({ down: { clientY: 590.25 } }), true);
+  assert.equal(blocked({ down: { clientY: 589.25 }, click: { clientY: 591 } }), false);
+  assert.equal(blocked({ click: { timeStamp: 450 } }), true);
+  assert.equal(blocked({ click: { timeStamp: 451 } }), false);
+  assert.equal(blocked({ click: { pointerType: 'mouse', pointerId: 1, clientY: 596, detail: 1 } }), true);
+  assert.equal(blocked({ click: { pointerType: '', pointerId: -1, clientX: 0, clientY: 0, detail: 0 } }), false);
+  assert.equal(blocked({ down: { pointerType: 'mouse' } }), false);
+  assert.equal(blocked({ question: '1' }), false);
+  assert.equal(blocked({ cancel: true }), false);
+  assert.equal(blocked({ click: { pointerId: 6 } }), false);
+  assert.equal(blocked({ down: { isTrusted: false } }), false);
+  assert.equal(blocked({ click: { isTrusted: false } }), false);
 });

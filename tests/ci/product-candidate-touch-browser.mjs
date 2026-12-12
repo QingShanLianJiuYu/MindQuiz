@@ -15,9 +15,8 @@ const executablePath = engine === webkit ? process.env.MQ_WEBKIT_EXECUTABLE : pr
 const root = resolve(artifact);
 const site = profile === 'five' ? await startCandidateArtifact({ root }) : await startInternalCandidate(root, { profile });
 let browser;
-try {
-  browser = await engine.launch({ executablePath });
-  const page = await browser.newPage({ viewport: { width: 320, height: 600 }, hasTouch: true, isMobile: true });
+async function repeatNext(width, height) {
+  const page = await browser.newPage({ viewport: { width, height }, hasTouch: true, isMobile: true });
   const modal = page.locator('#modal-content');
   const action = name => modal.locator(`[data-action="${name}"]`).first();
   const selected = modal.locator('[data-action="select-option"][aria-pressed="true"]');
@@ -33,7 +32,9 @@ try {
   const point = [bounds.x + bounds.width / 2, bounds.y + bounds.height / 2];
   await page.touchscreen.tap(...point);
   const newTarget = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('[data-action]')?.dataset.action, point);
-  assert.equal(newTarget, 'select-option', 'The second tap must actually hit an option in the newly drawn question.');
+  // The shorter screen hits a button directly. On a taller screen Chromium
+  // can adjust a touch in the gap onto the last option of the new question.
+  if (width === 320) assert.equal(newTarget, 'select-option', 'The second tap must actually hit an option in the newly drawn question.');
   await page.touchscreen.tap(...point);
   assert.equal(await question.innerText(), '2');
   assert.equal(await answered.innerText(), '1', 'A tap intended for Next must never record an answer on the newly drawn question.');
@@ -49,7 +50,14 @@ try {
   assert.equal(await question.innerText(), '3');
   assert.equal(await answered.innerText(), '2');
   assert.equal(await selected.count(), 0);
-  console.log(JSON.stringify({ profile, engine: engine.name(), viewport: [320, 600], point, result: 'pass' }));
+  console.log(JSON.stringify({ profile, engine: engine.name(), viewport: [width, height], point, result: 'pass' }));
+  await page.close();
+}
+
+try {
+  browser = await engine.launch({ executablePath });
+  await repeatNext(320, 600);
+  await repeatNext(390, 844);
 } finally {
   await browser?.close();
   await site.close();
