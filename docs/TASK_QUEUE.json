@@ -4117,7 +4117,7 @@
       "depends_on": [
         "MQD-120"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "8c9c7bde9f9845f002eb24cc8dbe80dc28956310",
       "acceptance": [
         "针对 AAAAAACDCB 与 AAAAAAAACB 复现，临时副本试验相同权重优先主分，答题顺序稳定",
@@ -4126,12 +4126,40 @@
       "files": [
         "docs/evidence/v33/report-order/"
       ],
+      "tested_code": "beeb059dc7858e6e59323870e0602913703f7e42",
+      "evidence": [
+        "docs/evidence/v33/report-order/README.md"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "采用 minimal.patch 做隔离浏览器及历史兼容试验，未改发行源。"
+    },
+    {
+      "id": "MQD-132",
+      "stage": "V3.3",
+      "track": "C",
+      "title": "动物报告试作的旧记录兼容与界面复验",
+      "user_value": "换版和回退时能保留已有摘要，分清本次主要和辅助计分的选择",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-131"
+      ],
+      "status": "RUNNING",
+      "started_from": "5a8059c7a7f0b225ab3ea6c65430f6c76eea838c",
+      "acceptance": [
+        "原版与试作同源切换，核对主分补位、纯辅分提示和明确报告版本",
+        "用合成历史验证切换及回退，旧记录不重算，保留隔离复验与差异"
+      ],
+      "files": [
+        "docs/evidence/v33/report-compat/"
+      ],
       "tested_code": null,
       "evidence": [],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "在临时副本进行按报告版本选择的排序实验，先验证再决定是否推广。"
+      "next": "只在独立测试目录进行操作，核实试作解释不会代替原有摘要。"
     }
   ]
 }

@@ -1,0 +1,24 @@
+--- a/js/productContent.js
++++ b/js/productContent.js
+@@ -440,14 +440,20 @@
+   if (max <= 0) return null;
+ 
+   const winnerKeys = resultKeys.filter(key => scoreByKey.get(key) === max);
++  const preferPrimary = test.id === 'spirit-animal' &&
++    test.versions?.report === 'spirit-animal-v33-report-trial-v2';
+   function entry(key) {
++    const primary = preferPrimary ? new Set() : null;
+     const evidence = [];
+     test.questions.forEach((question, questionIndex) => {
+       const option = choices.get(questionIndex);
+       const weight = option.scores[key];
++      if (primary && weight === Math.max(...Object.values(option.scores))) primary.add(question.id);
+       if (weight > 0) evidence.push({ questionId: question.id, optionId: option.id, text: option.text, weight });
+     });
+-    evidence.sort((a, b) => b.weight - a.weight);
++    // Equal weight and equal role retain authored question order.
++    evidence.sort((a, b) => b.weight - a.weight ||
++      (primary ? Number(primary.has(b.questionId)) - Number(primary.has(a.questionId)) : 0));
+     return { key, ...test.results[key], evidence: evidence.slice(0, 2) };
+   }
+   const winners = winnerKeys.map(entry);

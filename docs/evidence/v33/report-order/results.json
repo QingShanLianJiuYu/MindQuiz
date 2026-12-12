@@ -1,0 +1,139 @@
+{
+  "source": "beeb059dc7858e6e59323870e0602913703f7e42",
+  "version": "spirit-animal-v33-report-trial-v2",
+  "originalSha256": "632a63cd586ab689f9dc33402b99ee5a65b77e6f1751e54d007b974ae5d37506",
+  "trialSha256": "643a31ca69a978ed80e39b1cb628bdc8dc6cd7e533be33fa4e91ef5f97baf730",
+  "patchSha256": "c265e6d4b312bcb8188dc9bf655521c998e9419051b3c9033e54967ec3aafd07",
+  "examples": [
+    {
+      "letters": "AAAAAACDCB",
+      "winners": [
+        "dolphin"
+      ],
+      "score": 8,
+      "dolphinBefore": [
+        "A-02-A",
+        "A-03-A"
+      ],
+      "dolphinAfter": [
+        "A-10-B",
+        "A-02-A"
+      ]
+    },
+    {
+      "letters": "AAAAAAAACB",
+      "winners": [
+        "owl",
+        "dolphin",
+        "lion"
+      ],
+      "score": 8,
+      "dolphinBefore": [
+        "A-02-A",
+        "A-03-A"
+      ],
+      "dolphinAfter": [
+        "A-10-B",
+        "A-02-A"
+      ]
+    }
+  ],
+  "realEngineRuns": 60,
+  "exhaustive": [
+    {
+      "id": "spirit-animal",
+      "sole": {
+        "vectors": 822819,
+        "winningRoles": 822819,
+        "uncoveredPrimary": 10079,
+        "stillHidden": 0,
+        "genuinelySecondary": 9237,
+        "changedPairs": 95595
+      },
+      "tied": {
+        "vectors": 225757,
+        "winningRoles": 514353,
+        "uncoveredPrimary": 14738,
+        "stillHidden": 0,
+        "genuinelySecondary": 14297,
+        "changedPairs": 106534
+      }
+    },
+    {
+      "id": "communication-style",
+      "sole": {
+        "vectors": 3100,
+        "winningRoles": 3100,
+        "uncoveredPrimary": 0,
+        "stillHidden": 0,
+        "genuinelySecondary": 0,
+        "changedPairs": 0
+      },
+      "tied": {
+        "vectors": 996,
+        "winningRoles": 2004,
+        "uncoveredPrimary": 0,
+        "stillHidden": 0,
+        "genuinelySecondary": 0,
+        "changedPairs": 0
+      }
+    },
+    {
+      "id": "happiness-source",
+      "sole": {
+        "vectors": 2856,
+        "winningRoles": 2856,
+        "uncoveredPrimary": 0,
+        "stillHidden": 0,
+        "genuinelySecondary": 0,
+        "changedPairs": 0
+      },
+      "tied": {
+        "vectors": 1240,
+        "winningRoles": 2480,
+        "uncoveredPrimary": 0,
+        "stillHidden": 0,
+        "genuinelySecondary": 0,
+        "changedPairs": 0
+      }
+    },
+    {
+      "id": "ei-person",
+      "sole": {
+        "vectors": 12184,
+        "winningRoles": 12184,
+        "uncoveredPrimary": 0,
+        "stillHidden": 0,
+        "genuinelySecondary": 0,
+        "changedPairs": 0
+      },
+      "tied": {
+        "vectors": 4200,
+        "winningRoles": 10920,
+        "uncoveredPrimary": 0,
+        "stillHidden": 0,
+        "genuinelySecondary": 0,
+        "changedPairs": 0
+      }
+    },
+    {
+      "id": "meeting-role",
+      "sole": {
+        "vectors": 2105,
+        "winningRoles": 2105,
+        "uncoveredPrimary": 0,
+        "stillHidden": 0,
+        "genuinelySecondary": 0,
+        "changedPairs": 0
+      },
+      "tied": {
+        "vectors": 1020,
+        "winningRoles": 2400,
+        "uncoveredPrimary": 0,
+        "stillHidden": 0,
+        "genuinelySecondary": 0,
+        "changedPairs": 0
+      }
+    }
+  ]
+}
