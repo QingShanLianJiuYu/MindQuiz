@@ -1,0 +1,87 @@
+{
+  "commit": "f66d9178676bb41db198bd3df9ef64459d838d98",
+  "profiles": [
+    {
+      "name": "five",
+      "manifest_sha256": "13cabde7554b455e7a30d6aed5d06f78faee17b789962eb1895d803dc3dfdb72",
+      "file_count": 46,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "changed_from_86e0f4c": [
+        "js/candidate-entry.js",
+        "js/quizModal.js"
+      ]
+    },
+    {
+      "name": "six",
+      "manifest_sha256": "e396360839123189af01257fcc2551f613ed762f6c37cdcefa520049cbf0d653",
+      "file_count": 52,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "tide-letter-story"
+      ],
+      "changed_from_86e0f4c": [
+        "js/candidate-entry.js",
+        "js/quizModal.js"
+      ]
+    },
+    {
+      "name": "v32",
+      "manifest_sha256": "88ac0e14998d1d29a159e2b56c147aeb89ecdf1e16237699353a2e8e5527a0b6",
+      "file_count": 92,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice",
+        "observation-challenge",
+        "tide-letter-story"
+      ],
+      "report_only": [
+        "daily-reset-reflection"
+      ],
+      "changed_from_86e0f4c": [
+        "js/candidate-entry.js",
+        "js/quizModal.js"
+      ]
+    },
+    {
+      "name": "resume-task",
+      "manifest_sha256": "b4749ae6b52d55e66566ff7daa4531e21e9f967c86037d575ffcc3fd0c0e6d98",
+      "file_count": 20,
+      "catalog": [
+        "resume-task"
+      ],
+      "changed_from_86e0f4c": [
+        "js/quizModal.js"
+      ]
+    },
+    {
+      "name": "night-shop",
+      "manifest_sha256": "37e595b1d800852ed117faa1627c9774fcf4ce054c9bc06db21f8dff2daf866b",
+      "catalog": [
+        "night-shop"
+      ],
+      "file_count": 22,
+      "changed_from_86e0f4c": [
+        "js/quizModal.js"
+      ]
+    }
+  ],
+  "compared_with": "86e0f4cab5f0def4a6ad58f916bd59c8a9ec3122"
+}
