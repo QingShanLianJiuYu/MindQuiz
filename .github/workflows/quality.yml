@@ -184,7 +184,7 @@ jobs:
           MQ_INTERNAL_WEBKIT=1 node tests/ci/product-candidate-touch-browser.mjs "$RUNNER_TEMP/mindquiz-candidate"
       - name: Check concurrent summary writes and the private role card journey
         run: |
-          for script in product-summary-conflicts-browser product-role-journey-browser; do
+          for script in product-summary-conflicts-browser product-role-journey-browser product-short-screen-browser; do
             node "tests/ci/$script.mjs" "$RUNNER_TEMP/mindquiz-candidate"
             MQ_INTERNAL_WEBKIT=1 node "tests/ci/$script.mjs" "$RUNNER_TEMP/mindquiz-candidate"
           done
@@ -302,6 +302,7 @@ jobs:
             done
             node tests/ci/workbench-cases-browser.mjs --candidate "$isolated"
             node tests/ci/workbench-cases-browser.mjs --candidate "$shop"
+            node tests/ci/product-short-screen-browser.mjs --candidate "$shop"
           done
 
   research-browser:
