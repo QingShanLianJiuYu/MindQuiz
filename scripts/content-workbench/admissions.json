@@ -1,0 +1,33 @@
+[
+  {
+    "id": "resume-task",
+    "file": "resume-task.json",
+    "sha256": "24f6556f909c00d860e3bd3a5431b1b895255dacdcea7f2fc40225cabec2ac50",
+    "review": "docs/evidence/v33/cases/internal-review.md",
+    "scope": "internal-only",
+    "vectors": [
+      [[0, 2, 1, 0, 2, 1], [6, 0, 0]],
+      [[1, 0, 2, 2, 1, 0], [0, 6, 0]],
+      [[2, 1, 0, 1, 0, 2], [0, 0, 6]],
+      [[0, 0, 0, 0, 0, 0], [2, 2, 2]],
+      [[0, 0, 0, 0, 0, 2], [2, 1, 3]],
+      [[1, 0, 2, 2, 0, 0], [0, 5, 1]]
+    ]
+  },
+  {
+    "id": "night-shop",
+    "file": "night-shop.json",
+    "sha256": "1d5fd81a3ed17c8b1fa8cacfcf05099f5362dee7c92ad238df491d8256fab117",
+    "review": "docs/evidence/v34/night-shop/internal-review.md",
+    "scope": "internal-only",
+    "vectors": [
+      [[0, 2, 1, 3, 0, 3, 2], [7, 0, 0, 0]],
+      [[1, 3, 0, 2, 1, 0, 3], [0, 7, 0, 0]],
+      [[2, 0, 3, 1, 3, 2, 1], [0, 0, 7, 0]],
+      [[3, 1, 2, 0, 2, 1, 0], [0, 0, 0, 7]],
+      [[0, 2, 1, 2, 1, 0, 1], [3, 3, 1, 0]],
+      [[0, 0, 0, 0, 0, 0, 0], [2, 2, 1, 2]],
+      [[2, 0, 2, 0, 2, 3, 3], [1, 1, 2, 3]]
+    ]
+  }
+]

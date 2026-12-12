@@ -14,7 +14,7 @@ import { MAX_BYTES, parseDraft, reachability, toTest, validateSource, verifyVers
 
 const root = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const workbench = join(root, 'scripts/content-workbench');
-const register = 'docs/evidence/v33/cases/admissions.json';
+const register = 'scripts/content-workbench/admissions.json';
 const metadata = 'internal-manifest.json';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const proof = (path, buffer) => ({ path, bytes: buffer.length, sha256: sha(buffer) });
@@ -36,11 +36,14 @@ async function regular(path, limit = MAX_BYTES) {
 // review path, script, score oracle or storage permission from an import.
 async function admission(digest) {
   const rows = JSON.parse(await regular(join(root, register)));
+  for (const key of ['id', 'file', 'sha256']) {
+    assert.equal(new Set(rows.map(row => row[key])).size, rows.length, '重复的内部候选登记字段 ' + key);
+  }
   const matches = rows.filter(row => row.sha256 === digest);
   assert.equal(matches.length, 1, '找不到对应原始文件摘要的独立准入记录。');
   const row = matches[0];
   assert.ok(row.scope === 'internal-only' && /^[\w-]+\.json$/u.test(row.file) &&
-    /^docs\/evidence\/v33\/(?:[\w-]+\/)+[\w-]+\.md$/u.test(row.review));
+    /^docs\/evidence\/v[0-9]+\/(?:[\w-]+\/)+[\w-]+\.md$/u.test(row.review));
   const review = await regular(join(root, row.review));
   assert.deepEqual(review.toString().split(/\r?\n/u).filter(line => line.startsWith('D-SHA256 ')), ['D-SHA256 ' + row.sha256], '审读记录未绑定此文件。');
   const original = await regular(join(workbench, 'examples', row.file));

@@ -1,0 +1,8 @@
+# Node v22.23.5 | 26763b04977a76e2aff87aa207926c1b9e425085
+SRC=/workspace/work/v34/26763b049/source
+SHOP=/workspace/work/v34/shop
+node --check audit.mjs
+node audit.mjs "$SRC" "$SHOP" "$SHOP/0-1/night-shop.json" "$SHOP/1-1/night-shop.json" > first.json 2> first.stderr
+echo $? > first.exit
+cmp "$SHOP/0-1/night-shop.json" "$SHOP/night-shop.json"
+cmp "$SHOP/1-1/night-shop.json" "$SHOP/night-shop.json"

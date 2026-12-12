@@ -1,0 +1,12 @@
+{"event":"start","engine":"chromium","version":"141.0.7390.37","manifest":"023d44f5840f144309ddbe3dce009e8a49009e40861e2f75dff7c910a567150f"}
+{"event":"validated","engine":"chromium","status":"night-shop / 草稿 v1 · 仅在本页，尚未导出","reach":["夜班面馆 · 已证明可达 · 独占最高，选项序号 1 / 1 / 1 / 1 / 1 / 1 / 3","失物照相馆 · 已证明可达 · 独占最高，选项序号 1 / 1 / 1 / 1 / 1 / 1 / 4","借风书店 · 已证明可达 · 独占最高，选项序号 1 / 1 / 1 / 1 / 1 / 3 / 2","补星修伞铺 · 已证明可达 · 独占最高，选项序号 1 / 1 / 1 / 1 / 1 / 2 / 1"]}
+{"event":"download","engine":"chromium","bytes":9009,"sha256":"1d5fd81a3ed17c8b1fa8cacfcf05099f5362dee7c92ad238df491d8256fab117","versions":{"content":"night-shop-workbench-content-18eebec457ffddce6f17d1e25253ec7bb4480da14556b640b9aee023264760ea","scoring":"night-shop-workbench-scoring-f56003991042770d5b06b68e055c97c2c45305d583fabe68b51455ff27a325bc","report":"night-shop-workbench-report-56f5025c063f94401a896a8848df22f93c700ac7c2efe49d8a070bf60ef4d0fe"}}
+{"event":"enumerated","engine":"chromium","vectors":16384,"actual":{"r1":3046,"r2":3046,"r3":3046,"r4":3046,"two":1680,"three":2520}}
+{"event":"preview","engine":"chromium","letters":"ACBDADC","scores":[7,0,0,0],"winners":["r1"]}
+{"event":"preview","engine":"chromium","letters":"BDACBAD","scores":[0,7,0,0],"winners":["r2"]}
+{"event":"preview","engine":"chromium","letters":"CADBDCB","scores":[0,0,7,0],"winners":["r3"]}
+{"event":"preview","engine":"chromium","letters":"DBCACBA","scores":[0,0,0,7],"winners":["r4"]}
+{"event":"preview","engine":"chromium","letters":"ACBCBAB","scores":[3,3,1,0],"winners":["r1","r2"]}
+{"event":"preview","engine":"chromium","letters":"AAAAAAA","scores":[2,2,1,2],"winners":["r1","r2","r4"]}
+{"event":"preview","engine":"chromium","letters":"CACACDD","scores":[1,1,2,3],"winners":["r4"]}
+{"event":"done","engine":"chromium","roundtrip":true,"network":"loopback GET only","errors":[],"storage":0}

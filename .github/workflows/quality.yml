@@ -292,12 +292,16 @@ jobs:
           isolated="$RUNNER_TEMP/mindquiz-workbench"
           node scripts/build-workbench-candidate.mjs scripts/content-workbench/examples/resume-task.json "$isolated"
           node scripts/build-workbench-candidate.mjs --verify "$isolated"
+          shop="$RUNNER_TEMP/mindquiz-night-shop"
+          node scripts/build-workbench-candidate.mjs scripts/content-workbench/examples/night-shop.json "$shop"
+          node scripts/build-workbench-candidate.mjs --verify "$shop"
           for engine in 0 1; do
             export MQ_INTERNAL_WEBKIT="$engine"
             for script in workbench-source-browser workbench-runtime-browser workbench-editor-browser workbench-progress-browser workbench-cases-boundaries workbench-cases-browser; do
               node "tests/ci/$script.mjs" "$v32"
             done
             node tests/ci/workbench-cases-browser.mjs --candidate "$isolated"
+            node tests/ci/workbench-cases-browser.mjs --candidate "$shop"
           done
 
   research-browser:

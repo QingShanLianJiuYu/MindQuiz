@@ -32,12 +32,13 @@ const pathways = [
   // Regression from editorial review. The user did not select the time cue in Q5.
   ['BACCAA', [0, 5, 1], ['r2']],
 ];
-const number = letter => 'ABCD'.indexOf(letter);
+const number = letter => 'ABCDEFGH'.indexOf(letter);
 const log = (step, data) => console.log(JSON.stringify({ browser: engine.name(), step, ...data }));
 
 function checkTotals(draft, letters, totals) {
   const keys = draft.id === 'communication-style'
-    ? ['direct', 'analytical', 'expressive', 'amiable'] : ['r1', 'r2', 'r3'];
+    ? ['direct', 'analytical', 'expressive', 'amiable'] : Object.keys(draft.results);
+  assert.equal(keys.length, totals.length);
   assert.deepEqual(Object.keys(draft.results), keys);
   const actual = keys.map(key => draft.questions.reduce((sum, question, i) =>
     sum + (question.options[number(letters[i])].scores[key] ?? 0), 0));
@@ -311,10 +312,28 @@ async function create(page) {
 
 async function candidate(page) {
   assert.equal(await page.locator('#open-workbench, #new-id, #export').count(), 0);
-  await play(page, copy, pathways[0], { change: true });
-  await checkFit(page);
-  await shot(page, 'D-report');
-  for (const sample of pathways.slice(1)) await play(page, copy, sample, { retry: true });
+  // The build has independently verified the file, admission and scope. Derive
+  // expected winners only from the editor's fixed totals, never the runtime.
+  const registrations = JSON.parse(await readFile(new URL('../../scripts/content-workbench/admissions.json', import.meta.url)));
+  const manifest = JSON.parse(await readFile(join(folder, 'internal-manifest.json')));
+  const row = registrations.find(record => record.sha256 === manifest.registration.source.draftSha256);
+  const draft = JSON.parse(await readFile(new URL(row.file, example)));
+  const keys = Object.keys(draft.results);
+  const samples = row.vectors.map(([indices, totals]) => {
+    const top = Math.max(...totals);
+    const winners = keys.filter((_, i) => totals[i] === top);
+    const near = keys.filter((_, i) => winners.length === 1 && draft.nearScoreGap === 1 &&
+      totals[i] > 0 && totals[i] === top - 1);
+    return [indices.map(i => 'ABCDEFGH'[i]).join(''), totals, winners, near];
+  });
+  if (draft.id === copy.id) {
+    assert.deepEqual(samples, pathways.map(([letters, totals, winners, near = []]) => [letters, totals, winners, near]));
+  }
+  for (const [index, sample] of samples.entries()) {
+    await play(page, draft, sample, { change: index === 0, retry: index > 0 });
+    await checkFit(page);
+    if (index === 0) await shot(page, 'D-report');
+  }
 }
 
 async function journey(browser, site, task, touch) {

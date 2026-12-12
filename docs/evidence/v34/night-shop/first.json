@@ -1,0 +1,173 @@
+{
+  "exportSHA256": "1d5fd81a3ed17c8b1fa8cacfcf05099f5362dee7c92ad238df491d8256fab117",
+  "bytes": 9009,
+  "identicalExports": 2,
+  "textSHA256": "f9993bef355424af2f66897c52620936a8566cafa59ec39bdb2c44d4f418c64a",
+  "mapSHA256": "81a5bc1fd4b7e40ba24dcefbcfa2d3989fd97c626b5e4301c9182f520fc00360",
+  "versions": {
+    "content": "night-shop-workbench-content-18eebec457ffddce6f17d1e25253ec7bb4480da14556b640b9aee023264760ea",
+    "scoring": "night-shop-workbench-scoring-f56003991042770d5b06b68e055c97c2c45305d583fabe68b51455ff27a325bc",
+    "report": "night-shop-workbench-report-56f5025c063f94401a896a8848df22f93c700ac7c2efe49d8a070bf60ef4d0fe"
+  },
+  "assets": {
+    "assets/p02-r02/woodland.webp": "9f9c89eb4f42f8db58180462aef319b29d87ec529ec6b67ca32948ef5d5e5cbf",
+    "assets/p02-r02/conversation.webp": "153ec6eb51ebea34a5f2905a26697dcf6164b4d63fc7330484c8a0a6a6c08070",
+    "assets/p03-r01/social-recovery.webp": "101fbba261a52c28a67eee642b809543438cc4ce3738282720236c4e4cd701da",
+    "assets/p02-r02/everyday.webp": "488bc7322943466da1c3efa6c8ae49921a1c165f03714b2ca74635bcee426c68",
+    "assets/p03-r01/team-contribution.webp": "edc7e2ea7a54237e9181cac52d4fe42d34b224d0e6c742a20e010a83d6b32435"
+  },
+  "rows": [
+    "1234",
+    "3412",
+    "2143",
+    "4321",
+    "1243",
+    "2431",
+    "4312"
+  ],
+  "designExamplesChecked": 7,
+  "engineAndReportPaths": 16384,
+  "sole": {
+    "r1": 3046,
+    "r2": 3046,
+    "r3": 3046,
+    "r4": 3046
+  },
+  "two": 1680,
+  "three": 2520,
+  "four": 0,
+  "histogram": {
+    "r1+r2+r4": 630,
+    "r1+r2+r3": 630,
+    "r1": 3046,
+    "r2": 3046,
+    "r4": 3046,
+    "r1+r3+r4": 630,
+    "r3": 3046,
+    "r2+r3+r4": 630,
+    "r1+r3": 280,
+    "r2+r3": 280,
+    "r1+r2": 280,
+    "r1+r4": 280,
+    "r3+r4": 280,
+    "r2+r4": 280
+  },
+  "shown": {
+    "r1": 5776,
+    "r2": 5776,
+    "r3": 5776,
+    "r4": 5776
+  },
+  "first": {
+    "r1": 5776,
+    "r2": 4236,
+    "r3": 3326,
+    "r4": 3046
+  },
+  "position": {
+    "r1": [
+      2,
+      1,
+      2,
+      2
+    ],
+    "r2": [
+      2,
+      2,
+      1,
+      2
+    ],
+    "r3": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "r4": [
+      2,
+      2,
+      2,
+      1
+    ]
+  },
+  "fixed": {
+    "AAAAAAA": {
+      "scores": [
+        2,
+        2,
+        1,
+        2
+      ],
+      "winners": [
+        "r1",
+        "r2",
+        "r4"
+      ]
+    },
+    "BBBBBBB": {
+      "scores": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "winners": [
+        "r2",
+        "r3",
+        "r4"
+      ]
+    },
+    "CCCCCCC": {
+      "scores": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "winners": [
+        "r1",
+        "r3",
+        "r4"
+      ]
+    },
+    "DDDDDDD": {
+      "scores": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "winners": [
+        "r1",
+        "r2",
+        "r3"
+      ]
+    }
+  },
+  "minSupport": {
+    "r1": {
+      "single": 3,
+      "tied": 2
+    },
+    "r2": {
+      "single": 3,
+      "tied": 2
+    },
+    "r3": {
+      "single": 3,
+      "tied": 2
+    },
+    "r4": {
+      "single": 3,
+      "tied": 2
+    }
+  },
+  "byWinnerScore": {
+    "2": 2520,
+    "3": 9240,
+    "4": 3780,
+    "5": 756,
+    "6": 84,
+    "7": 4
+  }
+}

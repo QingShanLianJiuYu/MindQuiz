@@ -18,7 +18,7 @@ const cli = join(repository, 'scripts/build-workbench-candidate.mjs');
 const input = join(base, 'examples/resume-task.json');
 const original = await readFile(input);
 const draft = JSON.parse(original);
-const register = JSON.parse(await readFile(join(repository, 'docs/evidence/v33/cases/admissions.json')));
+const register = JSON.parse(await readFile(join(base, 'admissions.json')));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const metadata = 'internal-manifest.json';
 const work = await mkdtemp(join(await realpath(tmpdir()), 'mindquiz-standalone-d-'));
@@ -100,7 +100,7 @@ test('the local server exposes verified bytes, never the manifest, editor or a w
   const csp = home.headers.get('content-security-policy');
   for (const policy of ["default-src 'none'", "script-src 'self'", "connect-src 'none'", "frame-ancestors 'none'",
     "object-src 'none'", "form-action 'none'", "base-uri 'none'"]) assert.ok(csp.includes(policy));
-  for (const path of [metadata, 'docs/evidence/v33/cases/admissions.json', 'internal/editor.js', 'content-workbench/',
+  for (const path of [metadata, 'scripts/content-workbench/admissions.json', 'docs/evidence/v33/cases/admissions.json', 'internal/editor.js', 'content-workbench/',
     'content-workbench/runtime.js', 'content-inspector/', 'candidate/', 'js/data.js', 'js/productStorage.js',
     'scripts/content-workbench/examples/resume-task.json', 'api/health', 'admin.html', 'recharge.html',
     '%2e%2e%2findex.html', 'internal/%2e%2e%2findex.html']) {
