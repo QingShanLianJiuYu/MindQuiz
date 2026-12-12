@@ -1,0 +1,101 @@
+{
+  "node": "v22.23.5",
+  "baseline": "a9c5c2bdca1b951b112d36ca72d60635f0f0f423",
+  "old": {
+    "manifest": "a04c1b7568df0676772e6fac7198989088565fc486c3ab0fb0c1023cf09a4c5d",
+    "tests": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b",
+    "productContent": "6b05c61f7066f349fd2ef0369c9ab62e8816d72b1b00c5e3ef255651f74db80b"
+  },
+  "current": {
+    "manifest": "0ee2dba0694dd8b4ce69d957bb3260e71d3570a537f121f17296062d1e0fda8b",
+    "tests": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b",
+    "productContent": "49b0e5a433a4d8cb3b3c962ee13369037d26b2addb51e38c4dd0043c6b0eb3b1"
+  },
+  "onlyReportChanges": {
+    "spirit-animal": [
+      2,
+      3
+    ],
+    "communication-style": [
+      2,
+      3
+    ],
+    "happiness-source": [
+      1,
+      2
+    ],
+    "ei-person": "unchanged",
+    "meeting-role": "unchanged"
+  },
+  "cases": {
+    "communication-style": {
+      "vectors": 4096,
+      "byWinnerCount": {
+        "1": 3100,
+        "2": 984,
+        "3": 12
+      },
+      "winners": 5104,
+      "byWinningScore": {
+        "7": 1056,
+        "8": 1158,
+        "9": 780,
+        "10": 938,
+        "11": 468,
+        "12": 330,
+        "13": 236,
+        "14": 62,
+        "15": 48,
+        "16": 24,
+        "18": 4
+      },
+      "contributions": 20004,
+      "primary": 13636,
+      "secondary": 6368,
+      "byQuestion": [
+        3408,
+        3297,
+        3297,
+        3297,
+        3408,
+        3297
+      ],
+      "winnersWithSecondary": 4170,
+      "basisSha256": "85e5cf781f6309a8601e9a6867d515bfb43a2dbb6ca212c78d50805d1ea26cc9"
+    },
+    "happiness-source": {
+      "vectors": 4096,
+      "byWinnerCount": {
+        "1": 2856,
+        "2": 1240
+      },
+      "winners": 5336,
+      "byWinningScore": {
+        "7": 1230,
+        "8": 1290,
+        "9": 690,
+        "10": 960,
+        "11": 470,
+        "12": 320,
+        "13": 240,
+        "14": 60,
+        "15": 48,
+        "16": 24,
+        "18": 4
+      },
+      "contributions": 20638,
+      "primary": 14124,
+      "secondary": 6514,
+      "byQuestion": [
+        3426,
+        3508,
+        3426,
+        3426,
+        3426,
+        3426
+      ],
+      "winnersWithSecondary": 4414,
+      "basisSha256": "436925b18b9332b89965122e67a312d2a4e9ebd4407507e321766383de1f72a3"
+    }
+  }
+}

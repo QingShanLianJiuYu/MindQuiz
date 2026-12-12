@@ -1,0 +1,175 @@
+TAP version 13
+# Subtest: candidate score and evidence: spirit-animal mixed fox
+ok 1 - candidate score and evidence: spirit-animal mixed fox
+  ---
+  duration_ms: 3.832647
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: spirit-animal four-way tie
+ok 2 - candidate score and evidence: spirit-animal four-way tie
+  ---
+  duration_ms: 0.541536
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: spirit-animal all final choices
+ok 3 - candidate score and evidence: spirit-animal all final choices
+  ---
+  duration_ms: 0.295085
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style mixed analytical
+ok 4 - candidate score and evidence: communication-style mixed analytical
+  ---
+  duration_ms: 0.450339
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style three-way tie
+ok 5 - candidate score and evidence: communication-style three-way tie
+  ---
+  duration_ms: 0.489007
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: communication-style every selection prioritizes the same method
+ok 6 - candidate score and evidence: communication-style every selection prioritizes the same method
+  ---
+  duration_ms: 0.487575
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source mixed freedom
+ok 7 - candidate score and evidence: happiness-source mixed freedom
+  ---
+  duration_ms: 0.354915
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source two-way tie
+ok 8 - candidate score and evidence: happiness-source two-way tie
+  ---
+  duration_ms: 0.338961
+  type: 'test'
+  ...
+# Subtest: candidate score and evidence: happiness-source same original option across varied display positions
+ok 9 - candidate score and evidence: happiness-source same original option across varied display positions
+  ---
+  duration_ms: 0.85587
+  type: 'test'
+  ...
+# Subtest: candidate content has stable option IDs and inherits legacy weights without replacing the legacy catalog
+ok 10 - candidate content has stable option IDs and inherits legacy weights without replacing the legacy catalog
+  ---
+  duration_ms: 1.661294
+  type: 'test'
+  ...
+# Subtest: happiness-source rotates displayed positions while keeping stable option IDs
+ok 11 - happiness-source rotates displayed positions while keeping stable option IDs
+  ---
+  duration_ms: 0.281885
+  type: 'test'
+  ...
+# Subtest: five public invitations offer distinct conversation starters without reading the report
+ok 12 - five public invitations offer distinct conversation starters without reading the report
+  ---
+  duration_ms: 1.818851
+  type: 'test'
+  ...
+# Subtest: opted-in role and tie cards and extension topics keep their original invitations
+ok 13 - opted-in role and tie cards and extension topics keep their original invitations
+  ---
+  duration_ms: 1.183243
+  type: 'test'
+  ...
+# Subtest: new advice has its own report version and preserves completed-record names
+not ok 14 - new advice has its own report version and preserves completed-record names
+  ---
+  duration_ms: 1.571999
+  type: 'test'
+  location: 'repo/tests/ci/product-content.test.mjs:190:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+        content: 'spirit-animal-p02-r01-content-v1',
+    +   report: 'spirit-animal-p02-r02-report-v2',
+    -   report: 'spirit-animal-p02-r02-report-v3',
+        scoring: 'p02-r01-weighted-highest-ties-v1'
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    content: 'spirit-animal-p02-r01-content-v1'
+    scoring: 'p02-r01-weighted-highest-ties-v1'
+    report: 'spirit-animal-p02-r02-report-v3'
+  actual:
+    content: 'spirit-animal-p02-r01-content-v1'
+    scoring: 'p02-r01-weighted-highest-ties-v1'
+    report: 'spirit-animal-p02-r02-report-v2'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (repo/tests/ci/product-content.test.mjs:198:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: similar answers keep the result but show different actual responses
+ok 15 - similar answers keep the result but show different actual responses
+  ---
+  duration_ms: 0.503519
+  type: 'test'
+  ...
+# Subtest: the second question can break a tie on an otherwise unseen secondary point
+not ok 16 - the second question can break a tie on an otherwise unseen secondary point
+  ---
+  duration_ms: 0.49758
+  type: 'test'
+  location: 'repo/tests/ci/product-content.test.mjs:235:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'primary')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (repo/tests/ci/product-content.test.mjs:242:24)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: animal v2 and v3 keep top weights, surface co-primary evidence and account for every point
+ok 17 - animal v2 and v3 keep top weights, surface co-primary evidence and account for every point
+  ---
+  duration_ms: 1.520522
+  type: 'test'
+  ...
+# Subtest: a unique animal winner can come entirely from secondary contributions
+ok 18 - a unique animal winner can come entirely from secondary contributions
+  ---
+  duration_ms: 0.38466
+  type: 'test'
+  ...
+# Subtest: communication-style rejects a real score table from different choices, even if every winner has evidence
+ok 19 - communication-style rejects a real score table from different choices, even if every winner has evidence
+  ---
+  duration_ms: 0.607916
+  type: 'test'
+  ...
+# Subtest: happiness-source rejects a real score table from different choices, even if every winner has evidence
+ok 20 - happiness-source rejects a real score table from different choices, even if every winner has evidence
+  ---
+  duration_ms: 0.349677
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 18
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 138.648557

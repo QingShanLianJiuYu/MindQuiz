@@ -1,0 +1,13 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForResponse: Timeout 8000ms exceeded while waiting for event "response"
+    at openHistory (qa/v39/practices/upgrade.mjs:117:23)
+    at session (qa/v39/practices/upgrade.mjs:216:11)
+    at async qa/v39/practices/upgrade.mjs:271:33 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5

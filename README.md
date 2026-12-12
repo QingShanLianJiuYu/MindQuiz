@@ -2,7 +2,7 @@
 
 森林快入夜了，来时的路已经看不清。你会先找地标，还是挑个方向走一段？从一个选择开始，看看自己更像哪个故事角色。也可以把屏幕交给朋友，让对方先猜。
 
-**[在 Windows 上开始](docs/RC15.md)**　[两个人先玩一道](#两个人先玩一道)　[试着改一题](#用工作台改一题)　[当前验收](docs/evidence/v38/README.md)　[研发恢复](docs/HANDOFF.md)
+**[在 Windows 上开始](docs/RC15.md)**　[两个人先玩一道](#两个人先玩一道)　[试着改一题](#用工作台改一题)　[当前验收](docs/evidence/v39/README.md)　[研发恢复](docs/HANDOFF.md)
 
 <img src="docs/evidence/v34/notice/tour/home.png" width="214" alt="首发五项的入口"> <img src="docs/evidence/v34/notice/tour/choice.png" width="214" alt="小店故事的第七题"> <img src="docs/evidence/v34/notice/tour/umbrella.png" width="214" alt="补星修伞铺结局"> <img src="docs/evidence/v34/notice/screens/chromium-role.png" width="214" alt="主动勾选后生成的狐狸角色卡">
 
@@ -18,6 +18,14 @@
 | 更多故事和练习 | `six` 或 `v32` | 六项里有《退潮邮亭》。十二项里还能体验互动故事、印样观察和记忆练习。 |
 | 接上被打断的事 | `resume-task` | 六个选择后，给下一次接手的自己留一条提示。 |
 | 修改测试 | `workbench` | 从检查页打开工作台，修改题目、权重和报告，校验、存版、预览并导出。 |
+
+### 为什么这次是狼？
+
+按从上到下的位置选 1、2、2、2、2、2、3、2、4、1。核对地图、向往森林、相信直觉，三次选择一共给了狼 8 分。只把第 8 题改成第 1 项，结果就会变成猫头鹰。展开「查看全部 3 次加分」，能看到每笔分值和原来的选项。
+
+有些选择会同时给几个方向加分。比如把冷场的气氛聊开，海豚得到主分，狐狸也能拿到辅分。[换一道题试试](docs/RC15.md) · [计分核对与局限](docs/evidence/v39/README.md)
+
+<img src="docs/evidence/v39/tour/chromium-reason.png" width="210" alt="狐狸七分来自五次辅分"> <img src="docs/evidence/v39/live/chromium/chromium-AADBCC-detail.png" width="210" alt="探索与选择第 2 题的 1 分"> <img src="docs/evidence/v39/live/chromium/chromium-ADABCC-detail.png" width="210" alt="交换第 2、3 题的选择后，两项同为 7 分">
 
 ### 先看介绍，再决定要不要玩
 

@@ -1,0 +1,191 @@
+{
+  "node": "v22.23.5",
+  "manifest": "d70624627c5bd56716c7188f5f88c7cbf9d01bc9b4c68d0855235d0709b65da0",
+  "fingerprints": {
+    "productContent": "6b05c61f7066f349fd2ef0369c9ab62e8816d72b1b00c5e3ef255651f74db80b",
+    "productView": "f8a8fef04fbf0dd3be3bdb235d90a33b21edd9bd2075b0fab2ff940af0f8a8d9",
+    "tests": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b"
+  },
+  "versions": {
+    "content": "happiness-source-p02-r01-content-v1",
+    "scoring": "p02-r01-weighted-highest-ties-v1",
+    "report": "happiness-source-p02-r02-report-v1"
+  },
+  "keys": [
+    "relational",
+    "achievement",
+    "freedom",
+    "serenity"
+  ],
+  "distribution": {
+    "freedom→achievement": 6,
+    "relational→serenity": 5,
+    "serenity→relational": 6,
+    "achievement→freedom": 6,
+    "relational→freedom": 1
+  },
+  "realEngineReports": 4096,
+  "withH02A": 1024,
+  "swaps": 3840,
+  "changedPairs": 1350,
+  "uniqueWithH02A": 320,
+  "uniqueWithoutH02A": 890,
+  "affected": {
+    "freedom": 160,
+    "relational": 130,
+    "achievement": 30
+  },
+  "pairs": {
+    "freedom => relational+freedom": 270,
+    "relational => relational+serenity": 510,
+    "freedom => achievement+freedom": 270,
+    "achievement => achievement+serenity": 150,
+    "freedom => freedom+serenity": 150
+  },
+  "direct": {
+    "freedom => relational+freedom": 70,
+    "freedom => achievement+freedom": 60
+  },
+  "hiddenDecisive": 130,
+  "redirected": {
+    "freedom => relational+freedom": 70,
+    "relational => relational+serenity": 130,
+    "freedom => achievement+freedom": 60,
+    "achievement => achievement+serenity": 30,
+    "freedom => freedom+serenity": 30
+  },
+  "soleFreedom": 160,
+  "soleOther": 160,
+  "removeOnePoint": {
+    "relational+freedom": 70,
+    "achievement+freedom": 60,
+    "freedom": 30
+  },
+  "missingDecisiveFreedomPoint": 130,
+  "sharedEvidencePairs": 450,
+  "uniqueWithSameEvidence": 180,
+  "identicalFreedomEvidencePairs": 360,
+  "identicalFreedomEvidenceDistinctWithA": 150,
+  "witnesses": [
+    {
+      "id": "AADBCC",
+      "primary": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "secondary": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "totals": [
+        7,
+        5,
+        8,
+        4
+      ],
+      "top": "freedom",
+      "shown": {
+        "freedom": [
+          "H-05-C",
+          "H-06-C"
+        ]
+      }
+    },
+    {
+      "id": "ADABCC",
+      "primary": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "secondary": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "totals": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "top": "relational+freedom",
+      "shown": {
+        "relational": [
+          "H-01-A",
+          "H-03-A"
+        ],
+        "freedom": [
+          "H-05-C",
+          "H-06-C"
+        ]
+      }
+    },
+    {
+      "id": "AAACCC",
+      "primary": [
+        3,
+        0,
+        3,
+        0
+      ],
+      "secondary": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "totals": [
+        9,
+        3,
+        10,
+        2
+      ],
+      "top": "freedom",
+      "shown": {
+        "freedom": [
+          "H-04-C",
+          "H-05-C"
+        ]
+      }
+    },
+    {
+      "id": "ACAACC",
+      "primary": [
+        3,
+        0,
+        3,
+        0
+      ],
+      "secondary": [
+        0,
+        3,
+        0,
+        3
+      ],
+      "totals": [
+        9,
+        3,
+        9,
+        3
+      ],
+      "top": "relational+freedom",
+      "shown": {
+        "relational": [
+          "H-01-A",
+          "H-03-A"
+        ],
+        "freedom": [
+          "H-02-C",
+          "H-05-C"
+        ]
+      }
+    }
+  ]
+}

@@ -5766,12 +5766,27 @@
         "js/productContent.js",
         "tests/ci/product-content.test.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "tested_code": "e26d03798f31329e5cec34cbf91842aeb993db02",
+      "evidence": [
+        "docs/evidence/v39/README.md",
+        "docs/evidence/v39/profiles.json",
+        "docs/evidence/v39/regression/results.json",
+        "docs/evidence/v39/exits.json",
+        "docs/evidence/v39/local.json",
+        "docs/evidence/v39/windows.json",
+        "docs/evidence/v39/cases/baseline/chromium.log",
+        "docs/evidence/v39/cases/baseline/webkit.log",
+        "docs/evidence/v39/live/chromium/size-100.jsonl",
+        "docs/evidence/v39/live/chromium/size-200.jsonl",
+        "docs/evidence/v39/live/webkit/size-100.jsonl",
+        "docs/evidence/v39/live/webkit/size-200.jsonl",
+        "docs/evidence/v39/tour/chromium.jsonl",
+        "docs/evidence/v39/tour/webkit.jsonl"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "用 a9c5c2b 独立制品及合成答卷复现，核对对应报告和旧记录。"
+      "next": "等待 Linux 运行 49020648206，逐项比对来源与结论。"
     },
     {
       "id": "MQD-175",
@@ -5795,12 +5810,24 @@
         "js/productContent.js",
         "tests/ci/product-browser.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "tested_code": "e26d03798f31329e5cec34cbf91842aeb993db02",
+      "evidence": [
+        "docs/evidence/v39/README.md",
+        "docs/evidence/v39/profiles.json",
+        "docs/evidence/v39/regression/results.json",
+        "docs/evidence/v39/exits.json",
+        "docs/evidence/v39/local.json",
+        "docs/evidence/v39/windows.json",
+        "docs/evidence/v39/before.log",
+        "docs/evidence/v39/content/counts.json",
+        "docs/evidence/v39/live/basis.json",
+        "docs/evidence/v39/live/chromium/display.jsonl",
+        "docs/evidence/v39/live/webkit/display.jsonl"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "用 a9c5c2b 独立制品及合成答卷复现，核对对应报告和旧记录。"
+      "next": "等待 Linux 运行 49020648206，逐项比对来源与结论。"
     },
     {
       "id": "MQD-176",
@@ -5825,12 +5852,54 @@
         "tests/ci/workbench-source-browser.mjs",
         "tests/ci/product-storage.test.mjs"
       ],
+      "tested_code": "e26d03798f31329e5cec34cbf91842aeb993db02",
+      "evidence": [
+        "docs/evidence/v39/README.md",
+        "docs/evidence/v39/profiles.json",
+        "docs/evidence/v39/regression/results.json",
+        "docs/evidence/v39/exits.json",
+        "docs/evidence/v39/local.json",
+        "docs/evidence/v39/windows.json",
+        "docs/evidence/v39/live/chromium/prior.jsonl",
+        "docs/evidence/v39/live/webkit/prior.jsonl",
+        "docs/evidence/v39/regression/chromium-workbench-source-browser-c.log",
+        "docs/evidence/v39/regression/webkit-workbench-source-browser-c.log",
+        "docs/evidence/v39/regression/webkit-workbench-progress-browser-c.log",
+        "docs/evidence/v39/regression/chromium-workbench-cases-browser-c.log"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "等待 Linux 运行 49020648206，逐项比对来源与结论。"
+    },
+    {
+      "id": "MQD-177",
+      "title": "小屏等待、脚本禁用和失败重试都能看清",
+      "user_value": "网络较慢或浏览器禁用脚本时能直接知道发生了什么、下一步可以做什么。",
+      "stage": "V4.0",
+      "track": "D",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-162"
+      ],
+      "status": "RUNNING",
+      "started_from": "4058dfd3261611924fb459fef98b4b46bc9d52f9",
+      "acceptance": [
+        "320×568 两倍字号，加载阶段标题不截断，等待、重试及禁用脚本的页面均无横滚",
+        "禁用脚本时不再同时显示正在加载，明确启用方法与同址刷新。失败时焦点仍到原因，恢复后直接进原介绍",
+        "对比双引擎、多种字体、慢载与强制失败、键盘触屏、各独立范围，保留默认字号体验、直达与历史锚点"
+      ],
+      "files": [
+        "scripts/candidate-build/shell.css",
+        "scripts/candidate-build/shell.html",
+        "tests/ci/product-stable-boot-browser.mjs"
+      ],
       "tested_code": null,
       "evidence": [],
       "attempts": 0,
       "blocker": null,
       "unblock_when": null,
-      "next": "用 a9c5c2b 独立制品及合成答卷复现，核对对应报告和旧记录。"
+      "next": "用 e26d037 的三组旧版复现，分别验证延迟 15 秒、两次故障后重试与禁用脚本。"
     }
   ]
 }

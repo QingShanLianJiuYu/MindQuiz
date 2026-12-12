@@ -1,0 +1,189 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"digest":"a04c1b7568df0676772e6fac7198989088565fc486c3ab0fb0c1023cf09a4c5d","engine":"chromium","version":"141.0.7390.37","viewport":{"width":320,"height":568}}
+{"answers":"ABBBBBCBDA","choices":{"1":{"id":"A-01-A","text":"停下来核对地图，找一处能确认位置的地标"},"2":{"id":"A-02-B","text":"找一个能联络到懂得照护动物的人的办法"},"3":{"id":"A-03-B","text":"找个安静的位置，等聊得来的人开口"},"4":{"id":"A-04-B","text":"飞行——在天空中自由翱翔"},"5":{"id":"A-05-B","text":"幽深森林，与自然万物为伴"},"6":{"id":"A-06-B","text":"想把有点冷场的气氛聊开"},"7":{"id":"A-07-C","text":"执行者——高效完成分配的任务"},"8":{"id":"A-08-B","text":"跟随内心的直觉，相信第一感觉"},"9":{"id":"A-09-D","text":"先观察变化，再选一个合适的时机表态"},"10":{"id":"A-10-A","text":"独处充电——安静地读书、思考、创作"}}}
+{"answers":"ABBBBBCBDA","animal":"wolf","why":"照应同伴、兑现约定或陪伴家人的选择，都可能为狼加分。","note":"狼的 8 分来自 2 次主分和 1 次辅分。","shown":["A-05-B","A-08-B"],"credits":["幽深森林，与自然万物为伴主分+3","跟随内心的直觉，相信第一感觉主分+3","停下来核对地图，找一处能确认位置的地标辅分+2"],"overflow":[],"issues":["generic rationale","missing choice 5","missing choice 8","question number 1","question number 5","question number 8"]}
+{"answers":"ABBBBBCADA","choices":{"1":{"id":"A-01-A","text":"停下来核对地图，找一处能确认位置的地标"},"2":{"id":"A-02-B","text":"找一个能联络到懂得照护动物的人的办法"},"3":{"id":"A-03-B","text":"找个安静的位置，等聊得来的人开口"},"4":{"id":"A-04-B","text":"飞行——在天空中自由翱翔"},"5":{"id":"A-05-B","text":"幽深森林，与自然万物为伴"},"6":{"id":"A-06-B","text":"想把有点冷场的气氛聊开"},"7":{"id":"A-07-C","text":"执行者——高效完成分配的任务"},"8":{"id":"A-08-A","text":"收集大量信息，理性分析利弊后再决定"},"9":{"id":"A-09-D","text":"先观察变化，再选一个合适的时机表态"},"10":{"id":"A-10-A","text":"独处充电——安静地读书、思考、创作"}}}
+{"answers":"ABBBBBCADA","animal":"owl","why":"核对地图、梳理复杂问题或收集信息再决定，都可能为猫头鹰加分。","note":"猫头鹰的 10 分来自 3 次主分和 1 次辅分。","shown":["A-01-A","A-08-A"],"credits":["停下来核对地图，找一处能确认位置的地标主分+3","收集大量信息，理性分析利弊后再决定主分+3","找一个能联络到懂得照护动物的人的办法辅分+2","独处充电——安静地读书、思考、创作主分+2"],"overflow":[],"issues":["generic rationale","missing choice 1","missing choice 8","question number 1","question number 2","question number 8","question number 10"]}
+{"answers":"CDBADBBCAC","choices":{"1":{"id":"A-01-C","text":"挑一个自己信得过的方向，先往前走一小段"},"2":{"id":"A-02-D","text":"提醒同伴留出一块安静的地方，等待有人来照看"},"3":{"id":"A-03-B","text":"找个安静的位置，等聊得来的人开口"},"4":{"id":"A-04-A","text":"读心术——洞悉他人内心的真实想法"},"5":{"id":"A-05-D","text":"繁花似锦的大花园，穿梭在色彩与香气之间"},"6":{"id":"A-06-B","text":"想把有点冷场的气氛聊开"},"7":{"id":"A-07-B","text":"智囊团——提供创意和解决方案"},"8":{"id":"A-08-C","text":"征求亲朋好友的意见，综合考虑"},"9":{"id":"A-09-A","text":"挺身而出，直接为弱者发声"},"10":{"id":"A-10-C","text":"探索未知——去没去过的地方，尝试新事物"}}}
+{"answers":"CDBADBBCAC","animal":"fox","why":"寻找外援、观察可用机会或整理不同线索，都可能为狐狸加分。","note":"狐狸的 7 分全部来自 5 次辅分。","shown":["A-06-B","A-07-B"],"credits":["想把有点冷场的气氛聊开辅分+2","智囊团——提供创意和解决方案辅分+2","读心术——洞悉他人内心的真实想法辅分+1","繁花似锦的大花园，穿梭在色彩与香气之间辅分+1","探索未知——去没去过的地方，尝试新事物辅分+1"],"overflow":[],"issues":["generic rationale","missing choice 6","missing choice 7","question number 4","question number 5","question number 6","question number 7","question number 10"]}
+{"answers":"AAAAAAAACB","choices":{"1":{"id":"A-01-A","text":"停下来核对地图，找一处能确认位置的地标"},"2":{"id":"A-02-A","text":"在不打扰它的位置守一会儿，留意它是否有变化"},"3":{"id":"A-03-A","text":"在人群中穿梭，和不同圈子都聊上几句"},"4":{"id":"A-04-A","text":"读心术——洞悉他人内心的真实想法"},"5":{"id":"A-05-A","text":"高山之巅，俯瞰云海与大地"},"6":{"id":"A-06-A","text":"想把一件约好的事踏实做完"},"7":{"id":"A-07-A","text":"领导者——制定方向，统筹全局"},"8":{"id":"A-08-A","text":"收集大量信息，理性分析利弊后再决定"},"9":{"id":"A-09-C","text":"先安抚受害者的情绪，再想办法"},"10":{"id":"A-10-B","text":"社交狂欢——和朋友聚会、旅行、冒险"}}}
+{"answers":"AAAAAAAACB","animal":"owl","why":"核对地图、梳理复杂问题或收集信息再决定，都可能为猫头鹰加分。","note":"猫头鹰的 8 分来自 2 次主分和 1 次辅分。","shown":["A-01-A","A-08-A"],"credits":["停下来核对地图，找一处能确认位置的地标主分+3","收集大量信息，理性分析利弊后再决定主分+3","读心术——洞悉他人内心的真实想法辅分+2"],"overflow":[],"issues":["generic rationale","missing choice 1","missing choice 8","question number 1","question number 4","question number 8"]}
+{"answers":"AAAAAAAACB","animal":"dolphin","why":"聊开气氛、询问亲友意见或让伙伴参与，都可能为海豚加分。","note":"海豚的 8 分来自 1 次主分和 3 次辅分。","shown":["A-02-A","A-10-B"],"credits":["在不打扰它的位置守一会儿，留意它是否有变化辅分+2","在人群中穿梭，和不同圈子都聊上几句辅分+2","先安抚受害者的情绪，再想办法辅分+2","社交狂欢——和朋友聚会、旅行、冒险主分+2"],"overflow":[],"issues":["generic rationale","missing choice 2","missing choice 10","question number 2","question number 3","question number 9","question number 10"]}
+{"answers":"AAAAAAAACB","animal":"lion","why":"召集同伴、主动带动小组或提出方向，都可能为狮子加分。","note":"狮子的 8 分来自 2 次主分和 2 次辅分。","shown":["A-07-A","A-05-A"],"credits":["领导者——制定方向，统筹全局主分+3","高山之巅，俯瞰云海与大地辅分+2","社交狂欢——和朋友聚会、旅行、冒险主分+2","在人群中穿梭，和不同圈子都聊上几句辅分+1"],"overflow":[],"issues":["generic rationale","missing choice 7","missing choice 5","question number 3","question number 5","question number 7","question number 10"]}
+{"journeys":4,"entries":6,"failures":6}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   [
++     'ABBBBBCBDA',
++     'wolf',
++     [
++       'generic rationale',
++       'missing choice 5',
++       'missing choice 8',
++       'question number 1',
++       'question number 5',
++       'question number 8'
++     ]
++   ],
++   [
++     'ABBBBBCADA',
++     'owl',
++     [
++       'generic rationale',
++       'missing choice 1',
++       'missing choice 8',
++       'question number 1',
++       'question number 2',
++       'question number 8',
++       'question number 10'
++     ]
++   ],
++   [
++     'CDBADBBCAC',
++     'fox',
++     [
++       'generic rationale',
++       'missing choice 6',
++       'missing choice 7',
++       'question number 4',
++       'question number 5',
++       'question number 6',
++       'question number 7',
++       'question number 10'
++     ]
++   ],
++   [
++     'AAAAAAAACB',
++     'owl',
++     [
++       'generic rationale',
++       'missing choice 1',
++       'missing choice 8',
++       'question number 1',
++       'question number 4',
++       'question number 8'
++     ]
++   ],
++   [
++     'AAAAAAAACB',
++     'dolphin',
++     [
++       'generic rationale',
++       'missing choice 2',
++       'missing choice 10',
++       'question number 2',
++       'question number 3',
++       'question number 9',
++       'question number 10'
++     ]
++   ],
++   [
++     'AAAAAAAACB',
++     'lion',
++     [
++       'generic rationale',
++       'missing choice 7',
++       'missing choice 5',
++       'question number 3',
++       'question number 5',
++       'question number 7',
++       'question number 10'
++     ]
++   ]
++ ]
+- []
+
+    at qa/v39/cases/review.mjs:96:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    [
+      'ABBBBBCBDA',
+      'wolf',
+      [
+        'generic rationale',
+        'missing choice 5',
+        'missing choice 8',
+        'question number 1',
+        'question number 5',
+        'question number 8'
+      ]
+    ],
+    [
+      'ABBBBBCADA',
+      'owl',
+      [
+        'generic rationale',
+        'missing choice 1',
+        'missing choice 8',
+        'question number 1',
+        'question number 2',
+        'question number 8',
+        'question number 10'
+      ]
+    ],
+    [
+      'CDBADBBCAC',
+      'fox',
+      [
+        'generic rationale',
+        'missing choice 6',
+        'missing choice 7',
+        'question number 4',
+        'question number 5',
+        'question number 6',
+        'question number 7',
+        'question number 10'
+      ]
+    ],
+    [
+      'AAAAAAAACB',
+      'owl',
+      [
+        'generic rationale',
+        'missing choice 1',
+        'missing choice 8',
+        'question number 1',
+        'question number 4',
+        'question number 8'
+      ]
+    ],
+    [
+      'AAAAAAAACB',
+      'dolphin',
+      [
+        'generic rationale',
+        'missing choice 2',
+        'missing choice 10',
+        'question number 2',
+        'question number 3',
+        'question number 9',
+        'question number 10'
+      ]
+    ],
+    [
+      'AAAAAAAACB',
+      'lion',
+      [
+        'generic rationale',
+        'missing choice 7',
+        'missing choice 5',
+        'question number 3',
+        'question number 5',
+        'question number 7',
+        'question number 10'
+      ]
+    ]
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

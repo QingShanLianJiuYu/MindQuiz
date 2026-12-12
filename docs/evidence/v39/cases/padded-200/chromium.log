@@ -1,0 +1,31 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"digest":"3884bac41324fb2c3ecc12a64624f8b8c44862d6ce6c2f0d71462e1a31abeae1","engine":"chromium","version":"141.0.7390.37","viewport":{"width":320,"height":568},"rootFontPercent":200}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   height: 590,
+-   height: 568,
+    px: '32px',
++   width: 332
+-   width: 320
+  }
+
+    at check (qa/v39/cases/sized.mjs:46:12)
+    at runNextTicks (node:internal/process/task_queues:64:5)
+    at process.processImmediate (node:internal/timers:452:9)
+    at process.callbackTrampoline (node:internal/async_hooks:130:17)
+    at async qa/v39/cases/sized.mjs:131:32 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: { px: '32px', width: 332, height: 590 },
+  expected: { px: '32px', width: 320, height: 568 },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

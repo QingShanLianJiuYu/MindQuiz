@@ -1,0 +1,16 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.scrollIntoViewIfNeeded: Timeout 8000ms exceeded.
+Call log:
+[2m  - waiting for locator('#history-section li').filter({ has: locator('#history-section [data-record-id="spirit-animal"]') }).locator('[data-action="candidate-remove-one"]')[22m
+
+    at visible (qa/v39/practices/upgrade.mjs:48:17)
+    at session (qa/v39/practices/upgrade.mjs:227:11)
+    at async qa/v39/practices/upgrade.mjs:272:33 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5
