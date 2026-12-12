@@ -1,0 +1,422 @@
+{
+  "sha": "7f4de093f84b969c1d3ff0341b31466f6b470125",
+  "node": "v22.23.5",
+  "playwright": "1.56.1",
+  "processes": {
+    "a": {
+      "command": "node scripts/build-candidate.mjs  ../a",
+      "exit": 0,
+      "log_sha256": "ae2b26d20e4a9910a1fef69ae7cf5efea511a51191a526a61db64d17495c634c"
+    },
+    "a-verify": {
+      "command": "node scripts/build-candidate.mjs --verify ../a",
+      "exit": 0,
+      "log_sha256": "ae2b26d20e4a9910a1fef69ae7cf5efea511a51191a526a61db64d17495c634c"
+    },
+    "b": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-six ../b",
+      "exit": 0,
+      "log_sha256": "77e4aace4efb9b10a32234a393b638f1706965c0da40de15be81634acbfda63e"
+    },
+    "b-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-six ../b",
+      "exit": 0,
+      "log_sha256": "77e4aace4efb9b10a32234a393b638f1706965c0da40de15be81634acbfda63e"
+    },
+    "c": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-v32 ../c",
+      "exit": 0,
+      "log_sha256": "dc2de3f317c42c61abd13b61ab38af7be695d72a9e18c302394329db9bf2e6ff"
+    },
+    "c-verify": {
+      "command": "node scripts/build-internal-candidate.mjs --verify-internal-v32 ../c",
+      "exit": 0,
+      "log_sha256": "dc2de3f317c42c61abd13b61ab38af7be695d72a9e18c302394329db9bf2e6ff"
+    },
+    "candidate-from-ui": {
+      "command": "node scripts/build-workbench-candidate.mjs ../downloads/resume-task.json ../rebuild && diff -r ../d ../rebuild",
+      "exit": 0,
+      "log_sha256": "5039d1cee936d78167c53ed34f3d3d28fee250ab1a4777a4d1ba0cdddfdc60b7"
+    },
+    "chromium-content-inspector-browser-1": {
+      "command": "node tests/ci/content-inspector-browser.mjs ../c ../v31 v32 v31",
+      "exit": 0,
+      "log_sha256": "bb3783db43be376bd2d79d3170272225589cc699a90da6eb595e8d2d8de092a2"
+    },
+    "chromium-product-candidate-touch-browser-a": {
+      "command": "node tests/ci/product-candidate-touch-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "61d87612f94fd46cc33404a7a6c93efeabcd5293293d57079bcf55ec4647eb21"
+    },
+    "chromium-product-draft-conflicts-browser-a": {
+      "command": "node tests/ci/product-draft-conflicts-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "afa9ea84dc0f85146be01b98d247396682a992bbd3ed5d09a108892bfbc79b59"
+    },
+    "chromium-product-draft-conflicts-browser-c": {
+      "command": "node tests/ci/product-draft-conflicts-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "e2e48ec52ebde0f86c37c1498e00853e2c7237112abbe6cad10c73ad8b48966f"
+    },
+    "chromium-product-expansion-scope-browser-b": {
+      "command": "node tests/ci/product-expansion-scope-browser.mjs ../b",
+      "exit": 0,
+      "log_sha256": "dabb9f8c59a800a332191f7f538bf5a67f54a5cc34c2b91a82e21a294b0e8124"
+    },
+    "chromium-product-history-focus-browser-c": {
+      "command": "node tests/ci/product-history-focus-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "c6a73deefbb2b472fdd488d960272ee3dd992ebcf1b2fbf95188cab29066f478"
+    },
+    "chromium-product-history-practice-browser-a": {
+      "command": "node tests/ci/product-history-practice-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "1b0828c5a207eb92a7a0aa6bb7cb6e7689be7c1fc17baf91cce6d7d9c5d02e3a"
+    },
+    "chromium-product-history-practice-browser-c": {
+      "command": "node tests/ci/product-history-practice-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "a5ceb711e1413cc3df379379258002c7ecb54d28cd71175840899c0e4923a1a1"
+    },
+    "chromium-product-history-remove-browser-a": {
+      "command": "node tests/ci/product-history-remove-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "883784acba2432651b26106657a471262720317075dab462e742698ac201cf6f"
+    },
+    "chromium-product-history-remove-browser-c": {
+      "command": "node tests/ci/product-history-remove-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "ce6c77510d48404c4a5bbe4698e5d5c34f9b3c4387bcde6b4708b246bb492987"
+    },
+    "chromium-product-report-return-browser-a": {
+      "command": "node tests/ci/product-report-return-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "90c53366a1eccc390b8ecb37c1b339108d9c6247a5afe80a373833000b95c036"
+    },
+    "chromium-product-report-return-browser-c": {
+      "command": "node tests/ci/product-report-return-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "d0a56415c332acbccf702af07cafc0bab948e4e90f9bf1936c979c64a9924790"
+    },
+    "chromium-product-role-journey-browser-a": {
+      "command": "node tests/ci/product-role-journey-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "a30147b73d726d54e621b737f118f27cbfae4b30d0ae54291bec79962b0b1f8d"
+    },
+    "chromium-product-role-journey-browser-c": {
+      "command": "node tests/ci/product-role-journey-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "6930cec4ee32e13807b37c10e4a8c7d2d9537c3fbc732ae18cc3bacdf418a7a6"
+    },
+    "chromium-product-short-screen-browser-a": {
+      "command": "node tests/ci/product-short-screen-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "7387aee995051a2723123c40d0e5a5ed8f8ab01cd59f0ab56876b7b5f393b524"
+    },
+    "chromium-product-short-screen-browser-shop": {
+      "command": "node tests/ci/product-short-screen-browser.mjs --candidate ../shop",
+      "exit": 0,
+      "log_sha256": "b12a22ee130f0d521bee17c1473cc39c20c5e6a8128a1b0afee05dbb10fc6092"
+    },
+    "chromium-product-stable-boot-browser-c": {
+      "command": "node tests/ci/product-stable-boot-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "50ebf9c16701942fe3f000ea3e020071cdc17dd211a6e40d69bbc14c50537695"
+    },
+    "chromium-product-story-experience-browser-c": {
+      "command": "node tests/ci/product-story-experience-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "3de229ef9a7745d9ef8da2e4d00ec9649fcfb0536600cc7768d147958f2b0e05"
+    },
+    "chromium-product-summary-conflicts-browser-a": {
+      "command": "node tests/ci/product-summary-conflicts-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "1129fd17070ad4b3af93e9d2e1d8435a6b4c57e872bb0120ba82aeaa8af10aa2"
+    },
+    "chromium-product-summary-conflicts-browser-c": {
+      "command": "node tests/ci/product-summary-conflicts-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "30ce9eb3406593f43fea76818576632a9b47627e6fcd1f29e2511c62a7eee393"
+    },
+    "chromium-product-tide-story-browser-1": {
+      "command": "node tests/ci/product-tide-story-browser.mjs ../v31",
+      "exit": 0,
+      "log_sha256": "db3d93ce0d24301fea991987a67583d270f4016a9fd098fc1256ca6e0b976ab7"
+    },
+    "chromium-workbench-cases-boundaries-c": {
+      "command": "node tests/ci/workbench-cases-boundaries.mjs ../c",
+      "exit": 0,
+      "log_sha256": "229bcfdede871bf146d12b0ddcc5eda8216a66b6ccb7cf45219e914bf5626ec1"
+    },
+    "chromium-workbench-cases-browser-c": {
+      "command": "MQ_WORKBENCH_EVIDENCE_DIR=../downloads node tests/ci/workbench-cases-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "9a2bcef8095d1054e42e952ea0685afcff8a72925297a2dd6db78cc534639889"
+    },
+    "chromium-workbench-cases-browser-d": {
+      "command": "node tests/ci/workbench-cases-browser.mjs --candidate ../d",
+      "exit": 0,
+      "log_sha256": "89501cc769c44bbc49bc41ba0d4397634795d4b37ba88f0059e78d9466a894ee"
+    },
+    "chromium-workbench-cases-browser-shop": {
+      "command": "node tests/ci/workbench-cases-browser.mjs --candidate ../shop",
+      "exit": 0,
+      "log_sha256": "ae6f43a061b5b939a3d85f1c50f583bfda140c1af5468625b91f640c03d98485"
+    },
+    "chromium-workbench-editor-browser-c": {
+      "command": "node tests/ci/workbench-editor-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "47a1f4ab9b17e23fc76a342fafb90c7e7387f1e115ce62df5ff9f201824b4ca5"
+    },
+    "chromium-workbench-progress-browser-c": {
+      "command": "node tests/ci/workbench-progress-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "7d99e72404d004ab2945dec7a3fc25136f0ef6dd2e6dd5cffb1597227a0e15f6"
+    },
+    "chromium-workbench-runtime-browser-c": {
+      "command": "node tests/ci/workbench-runtime-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "dc93cb46bc04598e0bf1be510e5612e0f8cda0f406524a847ef19b50891a92bb"
+    },
+    "chromium-workbench-source-browser-c": {
+      "command": "node tests/ci/workbench-source-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "33519567a58361d25cbb640c263815677faece017a8d6d6b3b6b44f6a8bca6e2"
+    },
+    "core": {
+      "command": "node --test tests/ci/{quiz,product-content,product-expansion,product-storage,content-contracts,legacy-match-display,quiz-attempt-lifecycle,workbench-*,content-inspector,candidate-build,content-registry}.test.mjs",
+      "exit": 0,
+      "log_sha256": "409ccbebd5e09b57833b4fb9bfeff45ea5b4fe17e368eebaa769d30c3207c59d",
+      "summary": [
+        "# tests 259",
+        "# suites 0",
+        "# pass 259",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 6770.489078"
+      ]
+    },
+    "d": {
+      "command": "node scripts/build-workbench-candidate.mjs scripts/content-workbench/examples/resume-task.json ../d",
+      "exit": 0,
+      "log_sha256": "5039d1cee936d78167c53ed34f3d3d28fee250ab1a4777a4d1ba0cdddfdc60b7"
+    },
+    "d-verify": {
+      "command": "node scripts/build-workbench-candidate.mjs --verify ../d",
+      "exit": 0,
+      "log_sha256": "5039d1cee936d78167c53ed34f3d3d28fee250ab1a4777a4d1ba0cdddfdc60b7"
+    },
+    "guard": {
+      "command": "test -z \"$(git status --porcelain)\" && test \"$(git rev-parse HEAD)\" = \"7f4de093f84b969c1d3ff0341b31466f6b470125\" && node -v",
+      "exit": 0,
+      "log_sha256": "17e666b140e321b57eec7d7066da9f774ad2457620dc275d6386b5224ab416ac"
+    },
+    "guarded-focus": {
+      "command": "node tests/ci/product-version-focus-browser.mjs --guarded",
+      "exit": 0,
+      "log_sha256": "a46a08b796a562a27ddb8918e7e9bf9ba3c285b9cce28e75ab34a80afba0dd64"
+    },
+    "install": {
+      "command": "npm ci --prefix scripts/candidate-build --no-fund --no-audit",
+      "exit": 0,
+      "log_sha256": "6e2c53a83f88bb0d785fbe083a1c88f9f4b79cdc241e657f70956a099019cea7"
+    },
+    "post": {
+      "command": "test -z \"$(git status --porcelain)\"",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "registry": {
+      "command": "MQ_REGISTRY_V31_ARTIFACT=../v31 node --test tests/ci/content-registry.test.mjs",
+      "exit": 0,
+      "log_sha256": "16f4e3091ca719f2c8e76be7647fdf68ee1ff2b9c178b31a32e43b12ab06897c",
+      "summary": [
+        "# tests 25",
+        "# suites 0",
+        "# pass 25",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 2161.667043"
+      ]
+    },
+    "release": {
+      "command": "node tests/ci/product-release-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "ce75048ca380e55df1f96737bfab64187ee028d093f7fbcef7cd6a6c9fd2b54a"
+    },
+    "shop": {
+      "command": "node scripts/build-workbench-candidate.mjs scripts/content-workbench/examples/night-shop.json ../shop",
+      "exit": 0,
+      "log_sha256": "366ca516cd103cfbb8cae79596d7454e59f01da9fcc73bf4c2aa6b3b3b2da1db"
+    },
+    "shop-verify": {
+      "command": "node scripts/build-workbench-candidate.mjs --verify ../shop",
+      "exit": 0,
+      "log_sha256": "366ca516cd103cfbb8cae79596d7454e59f01da9fcc73bf4c2aa6b3b3b2da1db"
+    },
+    "unchanged-story": {
+      "command": "cmp scripts/content-workbench/examples/night-shop.json ../../7a73c0435/source/scripts/content-workbench/examples/night-shop.json && cmp scripts/content-workbench/examples/resume-task.json ../../7a73c0435/source/scripts/content-workbench/examples/resume-task.json",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v31": {
+      "command": "node scripts/build-internal-candidate.mjs --internal-v31 ../v31",
+      "exit": 0,
+      "log_sha256": "494a4bb8c08cbb924ce99c2cf701549170559af927c586bb62d98f5bd2b00b89"
+    },
+    "version-focus": {
+      "command": "node tests/ci/product-version-focus-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "a46a08b796a562a27ddb8918e7e9bf9ba3c285b9cce28e75ab34a80afba0dd64"
+    },
+    "webkit-content-inspector-browser-1": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/content-inspector-browser.mjs ../c ../v31 v32 v31",
+      "exit": 0,
+      "log_sha256": "0660be76502dc4647a2bbf3b5e5fc7867d2db03e3a36de3caad68ecef1b08a61"
+    },
+    "webkit-product-candidate-touch-browser-a": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-candidate-touch-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "f0ff2ca9c1cf4f9fa6890fb16819db1238070e73596acbf3a7fea855c76232d0"
+    },
+    "webkit-product-draft-conflicts-browser-a": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-draft-conflicts-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "948102ffcbaf4eb1da961c27fac0d62d91d850eb6ed80cfaaf78ec93e63c5f90"
+    },
+    "webkit-product-draft-conflicts-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-draft-conflicts-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "1c29eb01dbb0807ad369811a83fd0e67d5cdad33a7c0e2c5b7679e66b3318723"
+    },
+    "webkit-product-expansion-scope-browser-b": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-expansion-scope-browser.mjs ../b",
+      "exit": 0,
+      "log_sha256": "8e0ad64c9aca7f43d71fcb878789a0a26ae91001dbefbbbd6deae49b605851a7"
+    },
+    "webkit-product-history-focus-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "28fbd72db5703f3a2983672b48872de8d327b7e2d850b0ab69c27b982383873b"
+    },
+    "webkit-product-history-practice-browser-a": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-practice-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "946d1e3dcc5c776a04bbb43f83b93197f11d1dbd6d61e803947d09e932bb25ff"
+    },
+    "webkit-product-history-practice-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-practice-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "52d88000d1207e96b3d6f79fd6e25c046aa85e2acdc81e391b09b5990699dcc5"
+    },
+    "webkit-product-history-remove-browser-a": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-remove-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "bad3b56afa8f7056fcfb93a27d1cf76325b5b31b2e2b06d93401c0a86b763f89"
+    },
+    "webkit-product-history-remove-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-remove-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "e8333a9346266d8b0852053c4d0a80bd06cca1bc18dd8dd69fee2e6edd5c5e8c"
+    },
+    "webkit-product-report-return-browser-a": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-report-return-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "6e2089f4e56e5cf10765c068828438297770623da0b5b9cff0be64db0ade6ab3"
+    },
+    "webkit-product-report-return-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-report-return-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "b922d036e5270665356260c5cb8122fd822faf6ad599eee11e93855e7ada1aa5"
+    },
+    "webkit-product-role-journey-browser-a": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-role-journey-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "fe4f85683ff5f4f537e3fe997b6fa57f95efc1784fb7d6ef14275b79189ffde3"
+    },
+    "webkit-product-role-journey-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-role-journey-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "5ebb72d0aceb233a462fac9bfb771f6fc7aecaa59d826d84d9acf693e2687806"
+    },
+    "webkit-product-short-screen-browser-a": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-short-screen-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "1b16cf76fe209d977b439f9d03f15972de479d0bce7610e6ea5d19ad29d47cc8"
+    },
+    "webkit-product-short-screen-browser-shop": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-short-screen-browser.mjs --candidate ../shop",
+      "exit": 0,
+      "log_sha256": "f9516510a9f0117596670f6587d03bb26804e77fbc1209bb28915fed5c47d477"
+    },
+    "webkit-product-stable-boot-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-stable-boot-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "77e91eb66834f1df6ac29efcf104a952f8d5ae9dd56ea3503fc9da732f68f846"
+    },
+    "webkit-product-story-experience-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-story-experience-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "2f7a8294e9f57a37a10b6fbc0a60105f34dc72c6ae4104e4fef439ed9e7deb33"
+    },
+    "webkit-product-summary-conflicts-browser-a": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-summary-conflicts-browser.mjs ../a",
+      "exit": 0,
+      "log_sha256": "08fbbf37e5a19c5ef38e44e466e0f2713e43e6960f43f6d28686c8606c20b9b9"
+    },
+    "webkit-product-summary-conflicts-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-summary-conflicts-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "7a76c98ef7358aabdf154556506b8e9e59c0c9ba71791c21652d8b042f10d14f"
+    },
+    "webkit-product-tide-story-browser-1": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-tide-story-browser.mjs ../v31",
+      "exit": 0,
+      "log_sha256": "0e350a7ee83a71eb849c2f38ecabbf9946acebf32bb830d801d3708673a31899"
+    },
+    "webkit-workbench-cases-boundaries-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-boundaries.mjs ../c",
+      "exit": 0,
+      "log_sha256": "6c331929080359d2ef412cad24985fa8ed4a678115d0b02114cf864a4df1fc41"
+    },
+    "webkit-workbench-cases-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "b7fd1f1553ecc5cdebe806141ad4a9dc310203c3d1f67eff5ed12a48a63982bc"
+    },
+    "webkit-workbench-cases-browser-d": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-browser.mjs --candidate ../d",
+      "exit": 0,
+      "log_sha256": "f6c601507fc250c19df9bf0e366d1218e569c34774edae7ccbe8dd0cbd78f393"
+    },
+    "webkit-workbench-cases-browser-shop": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-browser.mjs --candidate ../shop",
+      "exit": 0,
+      "log_sha256": "913f9128e59951025841f4ef60aa25548d3a7498174600beb050f53db41ea443"
+    },
+    "webkit-workbench-editor-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-editor-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "b5145deb5df6becd45e0a9aac94ea299bcbafcc0e2a1dce9b62ec7fb95646c4d"
+    },
+    "webkit-workbench-progress-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-progress-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "60076a02a253fcc226387ae5b91fa3970f87ffbf10dec7510948d6336642a228"
+    },
+    "webkit-workbench-runtime-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-runtime-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "370255420d49a5fd327bddb3e340f30aabd97dd048f4ffcd57311c3e2fff28a2"
+    },
+    "webkit-workbench-source-browser-c": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-source-browser.mjs ../c",
+      "exit": 0,
+      "log_sha256": "a87d3d81d3dc63eb7634bcbcfe98cc2c229ac4ed7d1f89d622327ce2c0880f79"
+    }
+  }
+}

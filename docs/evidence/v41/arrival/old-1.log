@@ -1,0 +1,23 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Repeated Start must not answer the first question
+
+'1' !== '0'
+
+    at repeatStart (tests/ci/product-candidate-touch-browser.mjs:37:12)
+    at runNextTicks (node:internal/process/task_queues:64:5)
+    at process.processImmediate (node:internal/timers:452:9)
+    at process.callbackTrampoline (node:internal/async_hooks:130:17)
+    at async tests/ci/product-candidate-touch-browser.mjs:90:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '1',
+  expected: '0',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

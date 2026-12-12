@@ -1,0 +1,81 @@
+{
+  "script_sha256": "67fa054272a0911051f6ff3995d704b66a5c77611cc82bae77de5239b30995ae",
+  "same_files_by_path_and_sha256": {
+    "trial_a": 46,
+    "fixed_a": 46,
+    "extracted_a": 46,
+    "manifest": "ae2b26d20e4a9910a1fef69ae7cf5efea511a51191a526a61db64d17495c634c"
+  },
+  "runs": [
+    {
+      "commit": "75f82bd775e215bd125bffe5ff4d0448f8cee853",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "digest": "0d56da58fc778f96b7db3e04299756a620116cb210c888b45ce1a96c070dc828",
+      "log": "chromium-prior.log",
+      "exit": 1,
+      "cases": 7,
+      "failed": {
+        "repeat": [
+          "answer"
+        ],
+        "resume-blank": [
+          "answer",
+          "draft"
+        ],
+        "resume-selected": [
+          "answer",
+          "draft"
+        ],
+        "restart": [
+          "answer"
+        ]
+      }
+    },
+    {
+      "commit": "7f4de093f84b969c1d3ff0341b31466f6b470125",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "digest": "ae2b26d20e4a9910a1fef69ae7cf5efea511a51191a526a61db64d17495c634c",
+      "log": "chromium-live.log",
+      "exit": 0,
+      "cases": 7,
+      "failed": {}
+    },
+    {
+      "commit": "75f82bd775e215bd125bffe5ff4d0448f8cee853",
+      "engine": "webkit",
+      "version": "26.0",
+      "digest": "0d56da58fc778f96b7db3e04299756a620116cb210c888b45ce1a96c070dc828",
+      "log": "webkit-prior.log",
+      "exit": 1,
+      "cases": 7,
+      "failed": {
+        "repeat": [
+          "answer"
+        ],
+        "resume-blank": [
+          "answer",
+          "draft"
+        ],
+        "resume-selected": [
+          "answer",
+          "draft"
+        ],
+        "restart": [
+          "answer"
+        ]
+      }
+    },
+    {
+      "commit": "7f4de093f84b969c1d3ff0341b31466f6b470125",
+      "engine": "webkit",
+      "version": "26.0",
+      "digest": "ae2b26d20e4a9910a1fef69ae7cf5efea511a51191a526a61db64d17495c634c",
+      "log": "webkit-live.log",
+      "exit": 0,
+      "cases": 7,
+      "failed": {}
+    }
+  ]
+}

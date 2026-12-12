@@ -1,0 +1,61 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"engine":"chromium","version":"141.0.7390.37","digest":"0d56da58fc778f96b7db3e04299756a620116cb210c888b45ce1a96c070dc828"}
+{"mode":"single","viewport":{"width":375,"height":667},"gap":null,"expected":null,"presses":[{"x":60,"y":434,"t":418,"trusted":true,"action":"start-test"}],"question":"1","count":"0","selected":null,"draft":false,"error":null,"draftSame":true,"issues":[],"errors":[]}
+{"mode":"repeat","viewport":{"width":375,"height":667},"gap":128,"expected":null,"presses":[{"x":60,"y":434,"t":389,"trusted":true,"action":"start-test"},{"x":60,"y":434,"t":517,"trusted":true,"action":"select-option","option":"A-01-D"}],"question":"1","count":"1","selected":"A-01-D","draft":false,"error":null,"draftSame":true,"issues":["answer"],"errors":[]}
+{"mode":"elsewhere","viewport":{"width":375,"height":667},"gap":156,"expected":"A-01-B","presses":[{"x":60,"y":434,"t":511,"trusted":true,"action":"start-test"},{"x":187.5,"y":300.8900146484375,"t":667,"trusted":true,"action":"select-option","option":"A-01-B"}],"question":"1","count":"1","selected":"A-01-B","draft":false,"error":null,"draftSame":true,"issues":[],"errors":[]}
+{"mode":"late","viewport":{"width":375,"height":667},"gap":527,"expected":"A-01-D","presses":[{"x":60,"y":434,"t":432,"trusted":true,"action":"start-test"},{"x":60,"y":434,"t":959,"trusted":true,"action":"select-option","option":"A-01-D"}],"question":"1","count":"1","selected":"A-01-D","draft":false,"error":null,"draftSame":true,"issues":[],"errors":[]}
+{"mode":"resume-blank","viewport":{"width":320,"height":568},"gap":170,"expected":null,"presses":[{"x":60,"y":209,"t":250,"trusted":true,"action":"resume-test"},{"x":60,"y":209,"t":420,"trusted":true,"action":"select-option","option":"A-02-A"}],"question":"2","count":"2","selected":"A-02-A","draft":true,"error":null,"draftSame":false,"before":{"A-01":"A-01-C"},"after":{"A-01":"A-01-C","A-02":"A-02-A"},"issues":["answer","draft"],"errors":[]}
+{"mode":"resume-selected","viewport":{"width":320,"height":568},"gap":136,"expected":"A-02-B","presses":[{"x":60,"y":209,"t":227,"trusted":true,"action":"resume-test"},{"x":60,"y":209,"t":363,"trusted":true,"action":"select-option","option":"A-02-A"}],"question":"2","count":"2","selected":"A-02-A","draft":true,"error":null,"draftSame":false,"before":{"A-01":"A-01-C","A-02":"A-02-B"},"after":{"A-01":"A-01-C","A-02":"A-02-A"},"issues":["answer","draft"],"errors":[]}
+{"mode":"restart","viewport":{"width":320,"height":500},"gap":108,"expected":null,"presses":[{"x":65,"y":433,"t":1943,"trusted":true,"action":"restart-test"},{"x":65,"y":433,"t":2051,"trusted":true,"action":"select-option","option":"A-01-D"}],"question":"1","count":"1","selected":"A-01-D","draft":false,"error":null,"draftSame":true,"issues":["answer"],"errors":[]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   {
++     issues: [
++       'answer'
++     ],
++     mode: 'repeat'
++   },
++   {
++     issues: [
++       'answer',
++       'draft'
++     ],
++     mode: 'resume-blank'
++   },
++   {
++     issues: [
++       'answer',
++       'draft'
++     ],
++     mode: 'resume-selected'
++   },
++   {
++     issues: [
++       'answer'
++     ],
++     mode: 'restart'
++   }
++ ]
+- []
+
+    at arrival/transitions.mjs:111:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    { mode: 'repeat', issues: [ 'answer' ] },
+    { mode: 'resume-blank', issues: [ 'answer', 'draft' ] },
+    { mode: 'resume-selected', issues: [ 'answer', 'draft' ] },
+    { mode: 'restart', issues: [ 'answer' ] }
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

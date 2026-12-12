@@ -5941,12 +5941,27 @@
         "js/productView.js",
         "tests/ci/product-candidate-touch-browser.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "7f4de093f84b969c1d3ff0341b31466f6b470125",
+      "evidence": [
+        "docs/evidence/v41/README.md",
+        "docs/evidence/v41/profiles.json",
+        "docs/evidence/v41/regression/results.json",
+        "docs/evidence/v41/exits.json",
+        "docs/evidence/v41/local.json",
+        "docs/evidence/v41/windows.json",
+        "docs/evidence/v41/arrival/transitions.mjs",
+        "docs/evidence/v41/arrival/chromium-prior.log",
+        "docs/evidence/v41/arrival/webkit-prior.log",
+        "docs/evidence/v41/arrival/chromium-live.log",
+        "docs/evidence/v41/arrival/webkit-live.log",
+        "docs/evidence/v41/arrival/comparison.json",
+        "docs/evidence/v41/regression/chromium-product-candidate-touch-browser-a.log",
+        "docs/evidence/v41/regression/webkit-product-candidate-touch-browser-a.log"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "先在 75f82bd 上证实 375×667 首次连点开始会选 D，再核对同一坐标和跨页恢复。"
+      "next": "等待 Linux 运行 49022850583，逐项比对来源与结论。"
     },
     {
       "id": "MQD-179",

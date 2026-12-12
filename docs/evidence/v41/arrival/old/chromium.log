@@ -1,0 +1,53 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"engine":"chromium","version":"141.0.7390.37","digest":"0ee2dba0694dd8b4ce69d957bb3260e71d3570a537f121f17296062d1e0fda8b"}
+{"width":375,"height":667,"id":"spirit-animal","mode":"single","delay":null,"expect":null,"ok":true,"actions":[{"x":60,"y":434,"at":877,"trusted":true,"type":"touch","action":"start-test"}],"question":"1","count":"0","selected":null,"error":null}
+{"width":375,"height":667,"id":"spirit-animal","mode":"repeat","delay":133,"expect":null,"ok":false,"actions":[{"x":60,"y":434,"at":561,"trusted":true,"type":"touch","action":"start-test"},{"x":60,"y":434,"at":694,"trusted":true,"type":"touch","action":"select-option","id":"A-01-D"}],"question":"1","count":"1","selected":"A-01-D","error":null}
+{"width":375,"height":667,"id":"spirit-animal","mode":"late","delay":541,"expect":"A-01-D","ok":true,"actions":[{"x":60,"y":434,"at":506,"trusted":true,"type":"touch","action":"start-test"},{"x":60,"y":434,"at":1047,"trusted":true,"type":"touch","action":"select-option","id":"A-01-D"}],"question":"1","count":"1","selected":"A-01-D","error":null}
+{"width":375,"height":667,"id":"spirit-animal","mode":"elsewhere","delay":207,"expect":"A-01-B","ok":true,"actions":[{"x":60,"y":434,"at":594,"trusted":true,"type":"touch","action":"start-test"},{"x":187.5,"y":300.8900146484375,"at":801,"trusted":true,"type":"touch","action":"select-option","id":"A-01-B"}],"question":"1","count":"1","selected":"A-01-B","error":null}
+{"width":375,"height":667,"id":"communication-style","mode":"repeat","delay":160,"expect":null,"ok":true,"actions":[{"x":60,"y":434,"at":509,"trusted":true,"type":"touch","action":"start-test"},{"x":60,"y":434,"at":669,"trusted":true,"type":"touch","action":"go-back"}],"question":"1","count":"0","selected":null,"error":null}
+{"width":375,"height":667,"id":"happiness-source","mode":"repeat","delay":144,"expect":null,"ok":true,"actions":[{"x":60,"y":434,"at":1039,"trusted":true,"type":"touch","action":"start-test"},{"x":60,"y":434,"at":1183,"trusted":true,"type":"touch","action":"go-back"}],"question":"1","count":"0","selected":null,"error":null}
+{"width":375,"height":667,"id":"ei-person","mode":"repeat","delay":131,"expect":null,"ok":false,"actions":[{"x":60,"y":434,"at":385,"trusted":true,"type":"touch","action":"start-test"},{"x":60,"y":434,"at":516,"trusted":true,"type":"touch","action":"select-option","id":"SR-01-D"}],"question":"1","count":"1","selected":"SR-01-D","error":null}
+{"width":375,"height":667,"id":"meeting-role","mode":"repeat","delay":127,"expect":null,"ok":false,"actions":[{"x":60,"y":434,"at":441,"trusted":true,"type":"touch","action":"start-test"},{"x":60,"y":434,"at":568,"trusted":true,"type":"touch","action":"select-option","id":"T-01-D"}],"question":"1","count":"1","selected":"T-01-D","error":null}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   [
++     'spirit-animal',
++     'repeat',
++     'A-01-D',
++     null
++   ],
++   [
++     'ei-person',
++     'repeat',
++     'SR-01-D',
++     null
++   ],
++   [
++     'meeting-role',
++     'repeat',
++     'T-01-D',
++     null
++   ]
++ ]
+- []
+
+    at arrival/cross.mjs:71:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    [ 'spirit-animal', 'repeat', 'A-01-D', null ],
+    [ 'ei-person', 'repeat', 'SR-01-D', null ],
+    [ 'meeting-role', 'repeat', 'T-01-D', null ]
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

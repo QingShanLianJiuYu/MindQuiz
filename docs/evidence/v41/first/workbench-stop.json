@@ -1,0 +1,26 @@
+{
+  "scope": "workbench",
+  "source": "7f4de093f84b969c1d3ff0341b31466f6b470125",
+  "first": {
+    "stage": "git",
+    "excerpt": [
+      "error: RPC failed; HTTP 503 curl 22 The requested URL returned error: 503",
+      "fatal: expected 'packfile'"
+    ],
+    "gitExit": 128,
+    "exit": 1,
+    "ctrlCReached": false
+  },
+  "rerun": {
+    "exit": 0,
+    "stop": {
+      "scope": "workbench",
+      "manifest": "dc2de3f317c42c61abd13b61ab38af7be695d72a9e18c302394329db9bf2e6ff",
+      "response": 200,
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    }
+  }
+}
