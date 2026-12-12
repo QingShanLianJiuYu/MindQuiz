@@ -5885,7 +5885,7 @@
       "depends_on": [
         "MQD-162"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "4058dfd3261611924fb459fef98b4b46bc9d52f9",
       "acceptance": [
         "320×568 两倍字号，加载阶段标题不截断，等待、重试及禁用脚本的页面均无横滚",
@@ -5911,12 +5911,13 @@
         "docs/evidence/v40/layout/live/default/chromium.jsonl",
         "docs/evidence/v40/layout/live/wqy/webkit.jsonl",
         "docs/evidence/v40/regression/chromium-product-stable-boot-browser-c.log",
-        "docs/evidence/v40/regression/webkit-product-stable-boot-browser-c.log"
+        "docs/evidence/v40/regression/webkit-product-stable-boot-browser-c.log",
+        "docs/evidence/v40/hosted.json"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "等待 Linux 运行 49021832734，逐项比对来源与结论。"
+      "next": "按 MQD-178 修复触屏连点误选，获准后再以 RC10 收集真实反馈。"
     },
     {
       "id": "MQD-178",
@@ -5946,6 +5947,62 @@
       "blocker": null,
       "unblock_when": null,
       "next": "先在 75f82bd 上证实 375×667 首次连点开始会选 D，再核对同一坐标和跨页恢复。"
+    },
+    {
+      "id": "MQD-179",
+      "title": "旧介绍更新后不能用同一连点清除另一页的新进度",
+      "user_value": "即使别页刚刚存过，我点开始也不会顺手删掉新进度。",
+      "stage": "V4.2",
+      "track": "D",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-162"
+      ],
+      "status": "RUNNING",
+      "started_from": "055c9d06afc60148fc306198a1e011bd4f676fdf",
+      "acceptance": [
+        "大字、窄屏两页，确认原位置由开始变为清除进度并重答，连续真实触屏不会清空两项选择",
+        "保留单点、延后主动重答、跨题、不同位置与键盘操作，刷新后仍能恢复原答案"
+      ],
+      "files": [
+        "js/quizModal.js",
+        "tests/ci/product-candidate-touch-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "用 7f4de09 的实际双页操作复现，复查新候选及 CI。"
+    },
+    {
+      "id": "MQD-180",
+      "title": "退出确认前复查本机进度，提示失效时保留本页答卷",
+      "user_value": "另一页撤回保存后，我可以先继续完成本页，再决定是否放弃。",
+      "stage": "V4.2",
+      "track": "D",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-162"
+      ],
+      "status": "RUNNING",
+      "started_from": "055c9d06afc60148fc306198a1e011bd4f676fdf",
+      "acceptance": [
+        "同源另一页在退出框打开后清除或更改，首次退出需拦下并说明原因，安全操作得到焦点",
+        "继续时保留选择且停止写回，明确再次确认可以退出，不影响其他页面、摘要与无保存路径",
+        "双引擎复查候选与隔离环境，验证小屏大字对话框能操作"
+      ],
+      "files": [
+        "js/main.js",
+        "scripts/candidate-build/project-entry.mjs",
+        "tests/ci/product-draft-conflicts-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "用 7f4de09 的实际双页操作复现，复查新候选及 CI。"
     }
   ]
 }

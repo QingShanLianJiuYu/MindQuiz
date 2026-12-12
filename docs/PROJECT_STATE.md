@@ -4,7 +4,7 @@
 
 [体验](RC15.md) · [证据](evidence/v40/README.md) · [队列](TASK_QUEUE.json) · [恢复](HANDOFF.md)
 
-从 `4058dfd3261611924fb459fef98b4b46bc9d52f9` 开始调查，`0f4bee2` 后提交功能。受测源 `75f82bd775e215bd125bffe5ff4d0448f8cee853`，七入口脚本 `24b3de2695faab8c77ce1f3005ab75e53eb7cb36`，独立练习 `be2e3ad`。两次 Windows 通过。Linux 49021832734 仍在运行。
+从 `4058dfd3261611924fb459fef98b4b46bc9d52f9` 开始调查，`0f4bee2` 后提交功能。受测源 `75f82bd775e215bd125bffe5ff4d0448f8cee853`，七入口脚本 `24b3de2695faab8c77ce1f3005ab75e53eb7cb36`，独立练习 `be2e3ad`。[工作流](evidence/v40/hosted.json)的 Linux 六项和两次 Windows 检查通过。
 
 下一步 MQD-178。触屏原位连点可能改变已保存的选择，复验新题、续答及重测。H-02-A 权重依据、真机、读屏、负责人试跑和自发复访仍需[独立复核](RC10-EXTERNAL-ACCEPTANCE.md)。
 

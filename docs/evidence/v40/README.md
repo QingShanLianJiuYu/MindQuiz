@@ -1,6 +1,6 @@
 # 等待时也能看见刷新入口
 
-**MQD-177**　[体验步骤](../../RC15.md) · [五个清单](profiles.json) · [完整命令](regression/results.json) · [退出状态](exits.json) · [命令原文校验](owner-guide.json)
+**MQD-177**　[体验步骤](../../RC15.md) · [五个清单](profiles.json) · [完整命令](regression/results.json) · [退出状态](exits.json) · [命令原文校验](owner-guide.json) · [Linux 和 Windows 托管运行](hosted.json)
 
 在 320×568 设为两倍字号，先把测试入口模块的响应留住 15 秒。旧版英文名会越过屏幕右边，禁用脚本后也一直提示正在加载。下面左图是旧版，另外两张是同一大小的新页面。
 
