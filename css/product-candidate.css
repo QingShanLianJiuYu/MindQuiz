@@ -419,6 +419,7 @@ body.mq-product {
 .mq-product .mq-report-tools .mq-button:focus-visible { scroll-margin-block: 7px; }
 .mq-product .mq-draft[aria-busy="true"] input { cursor: progress; }
 .mq-product .mq-resume-count { flex: 1 1 100%; margin: 0; color: var(--mq-accent); font-weight: 600; }
+.mq-product .mq-resume-count span { display: inline-block; }
 .mq-product .mq-report-tools .mq-actions { margin-top: 10px; }
 .mq-product .mq-save-hint { margin-top: 8px; font-size: .82rem; }
 

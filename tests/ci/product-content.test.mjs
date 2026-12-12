@@ -220,3 +220,25 @@ test('a unique animal winner can come entirely from secondary contributions', ()
   assert.equal(fox.basis.primary, 0);
   assert.deepEqual(fox.basis.contributions.map(row => row.weight), [2, 2, 1, 1, 1]);
 });
+
+for (const [testId, other, equivalent] of [
+  ['communication-style', 'AAAAAB', 'ABADAD'],
+  ['happiness-source', 'AAAAAA', 'ABABCD'],
+]) {
+  test(testId + ' rejects a real score table from different choices, even if every winner has evidence', () => {
+    const { quiz, engine, result } = complete({ testId, letters: 'ABCDAB' });
+    const swapped = complete({ testId, letters: other });
+    const valid = buildCandidateReport(quiz, result, engine.answers);
+    const elsewhere = buildCandidateReport(quiz, swapped.result, swapped.engine.answers);
+    assert.notDeepEqual(valid.winners.map(w => w.key), elsewhere.winners.map(w => w.key));
+    assert.equal(buildCandidateReport(quiz, swapped.result, engine.answers), null);
+    const equal = complete({ testId, letters: equivalent });
+    const totals = data => Object.fromEntries(data.allScores.map(({ key, score }) => [key, score]));
+    assert.deepEqual(totals(equal.result), totals(result));
+    assert.deepEqual(buildCandidateReport(quiz, equal.result, engine.answers), valid,
+      'the current choices, not the order or source of matching totals, supply the report evidence');
+    const nonWinner = result.allScores.find(row => !valid.winners.some(w => w.key === row.key));
+    nonWinner.score += 0.5;
+    assert.equal(buildCandidateReport(quiz, result, engine.answers), null);
+  });
+}

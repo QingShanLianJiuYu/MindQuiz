@@ -4929,6 +4929,57 @@
       "blocker": null,
       "unblock_when": null,
       "next": "双页复现旧开始删除六题。保存、取消与完结时均需核对草稿是否仍为本页的版本。"
+    },
+    {
+      "id": "MQD-156",
+      "stage": "V3.4",
+      "track": "A",
+      "title": "让每份加权报告都与本次选项一致",
+      "user_value": "一份答卷不能套用另一份答卷的最高分结果。计分和解释不相符时保留核对入口",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "eefdaeaf0c2acd7db1501ffb6146af6ff7285269",
+      "acceptance": [
+        "从两套有效答案交换分数，任何一个分量与选项不一致都拒绝生成报告；实测无效、正常、并列及不同选项但相同得分的边界",
+        "验证五项和 C 内部加权题、工作台及两个 D。复用现有核对方式，内容、分值、版号、结果排序和存储不改"
+      ],
+      "files": [
+        "js/productContent.js",
+        "tests/ci/product-content.test.mjs",
+        "tests/ci/workbench-contract.test.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "保存原有沟通和幸福两项返回不一致报告的输入，独立核对已生成的制品。"
+    },
+    {
+      "id": "MQD-157",
+      "stage": "V3.4",
+      "track": "A",
+      "title": "让 200% 字号下的续答和清除操作同时出现在首屏",
+      "user_value": "移动端重开时先看清两个动作及其后果，保留已有字号和触控尺寸",
+      "priority": "P2",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "eefdaeaf0c2acd7db1501ffb6146af6ff7285269",
+      "acceptance": [
+        "320×568 正常与 200% 字号，双引擎实测进度和两个按钮在首屏完整可见，逐行可读，清除只作用于当前测试",
+        "实测继续后恢复所有原答案，方法及使用范围可滚动阅读，另核对独立会话无保存选项"
+      ],
+      "files": [
+        "js/productView.js",
+        "css/product-candidate.css"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "原版大字时末字需下滚 26 或 28 像素，缩短动作文案并把题号作为一组换行。"
     }
   ]
 }

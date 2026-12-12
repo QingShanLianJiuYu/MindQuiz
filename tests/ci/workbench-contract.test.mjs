@@ -371,3 +371,17 @@ test('progress envelope binds revision, result order and body, and applies file 
   assert.equal(Buffer.byteLength(JSON.stringify(large)), MAX_BYTES - 1);
   await assert.rejects(serializeProgress(large), /256 KiB/);
 });
+
+test('preview rejects scores left over from an earlier draft when the leading direction still matches', () => {
+  const draft = clone();
+  const before = run(draft, [0, 0, 0, 0, 0, 0]);
+  const result = before.engine.calculateResult();
+  const revised = structuredClone(draft);
+  revised.questions[0].options[0].scores.amiable += 1;
+  const after = run(revised, [0, 0, 0, 0, 0, 0]);
+  const current = after.engine.calculateResult();
+  assert.notDeepEqual(current.allScores, result.allScores);
+  assert.equal(current.allScores[0].key, result.allScores[0].key);
+  assert.ok(buildCandidateReport(after.bank, current, after.engine.answers));
+  assert.equal(buildCandidateReport(after.bank, result, after.engine.answers), null);
+});

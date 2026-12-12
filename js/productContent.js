@@ -431,12 +431,11 @@ export function buildCandidateReport(test, result, answers) {
   if (scoreByKey.size !== resultKeys.length) return null;
   const explainWeights = test.reportKind === 'character' &&
     test.versions?.report === 'spirit-animal-p02-r02-report-v2';
-  if (explainWeights || test.nearScoreGap !== undefined) {
-    for (const key of resultKeys) {
-      let total = 0;
-      for (const option of choices.values()) total += option.scores[key] ?? 0;
-      if (scoreByKey.get(key) !== total) return null;
-    }
+  // Every report must match this answer set, even when it hides the score table.
+  for (const key of resultKeys) {
+    let total = 0;
+    for (const option of choices.values()) total += option.scores[key] ?? 0;
+    if (scoreByKey.get(key) !== total) return null;
   }
   const max = Math.max(...scoreByKey.values());
   if (max <= 0) return null;
