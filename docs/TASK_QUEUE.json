@@ -5250,12 +5250,12 @@
         "js/productStorage.js",
         "scripts/candidate-build/project-entry.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "34335261b73095c88c744895b41ac8c22c79955a",
       "evidence": [],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "从干净受测提交复建。核对跨页摘要、大字、前进后退、CI 和负责人脚本。"
+      "next": "保留已测检查点。实机和签收仍分开，交叉复测 MQD-165 的小屏修正。"
     },
     {
       "id": "MQD-164",
@@ -5282,12 +5282,41 @@
         "scripts/internal-candidate/relationship-extension.mjs",
         "scripts/internal-candidate/twilight-story-extension.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "34335261b73095c88c744895b41ac8c22c79955a",
       "evidence": [],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "从干净受测提交复建。核对跨页摘要、大字、前进后退、CI 和负责人脚本。"
+      "next": "保留已测检查点。实机和签收仍分开，交叉复测 MQD-165 的小屏修正。"
+    },
+    {
+      "id": "MQD-165",
+      "stage": "V3.5",
+      "track": "A",
+      "title": "短屏介绍保留开始与返回操作",
+      "user_value": "320×568 从推荐进入时不需要先滚动找开始按钮，续答入口不被挪走。",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-163"
+      ],
+      "status": "RUNNING",
+      "started_from": "967ed34ce0aeb4bddd3de4857d42fa239e62407c",
+      "acceptance": [
+        "同引擎同尺寸对比，从目录与推荐进入，七项普通介绍的开始与续答均可见且能点",
+        "放大时滚动可达且无横向溢出。保留适用说明、隐私提示和键盘顺序",
+        "从新源码重建并核对产品、工作台、助手及 CI"
+      ],
+      "files": [
+        "js/productView.js",
+        "scripts/internal-candidate/short-intro-extension.mjs",
+        "tests/ci/product-report-return-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "在 A 用团队协作复现 320×568 开始按钮出屏，与目录入口对照。"
     }
   ]
 }

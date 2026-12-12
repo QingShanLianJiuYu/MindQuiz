@@ -8,7 +8,7 @@ const responsiveIntro = `const shortIntroViewport = window.matchMedia('(max-widt
 
 function positionCandidateIntroAction(container) {
   const details = container?.querySelector('.mq-intro-main > .mq-intro-copy');
-  if (!details || details.parentElement.querySelector('[data-action="resume-test"]')) return;
+  if (!details || details.parentElement.querySelector('[data-action="resume-test"], [data-report-return]')) return;
   const actions = container.querySelector('.mq-intro-main > .mq-actions');
   const privacy = container.querySelector('.mq-intro-main > .mq-save-hint');
   const focused = document.activeElement;

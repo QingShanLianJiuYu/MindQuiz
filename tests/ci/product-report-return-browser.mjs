@@ -74,6 +74,29 @@ async function check(browser, scenario) {
     await checkRoute(page, original);
     const body = await report.textContent();
     assert.ok(body.includes('辅分') && body.includes('7 分'));
+    if (scenario === 'short') {
+      await page.setViewportSize({ width: 320, height: 568 });
+      const id = internal ? 'twilight-station-story' : 'meeting-role';
+      await modal.locator('.mq-related [data-test-id="' + id + '"]').press('Enter');
+      await checkRoute(page, id);
+      await page.evaluate(() => document.fonts.ready);
+      for (const control of [back, action('start-test')]) {
+        assert.ok(await control.evaluate(el => {
+          const { top, bottom, left, width } = el.getBoundingClientRect();
+          return top >= 0 && bottom <= innerHeight && el.closest('#modal-content').scrollTop === 0 &&
+            [top + 2, bottom - 2].every(y => el.contains(document.elementFromPoint(left + width / 2, y)));
+        }), 'Preview actions must be fully reachable on a short screen');
+      }
+      await page.keyboard.press('Tab');
+      assert.ok(await back.evaluate(node => document.activeElement === node));
+      await page.keyboard.press('Tab');
+      assert.ok(await action('start-test').evaluate(node => document.activeElement === node));
+      await page.keyboard.press('Enter');
+      await modal.locator('[data-quiz-current]').waitFor();
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify({ scenario, passed: true }));
+      return;
+    }
     const card = await cardDetails(sourceLink);
     await sourceLink.press('Enter');
     await action('start-test').waitFor();
@@ -135,7 +158,7 @@ try {
   browser = await engine.launch({ executablePath });
   console.log(JSON.stringify({ scope: internal ? 'C' : 'A', engine: engine.name(), version: browser.version(),
     digest: createHash('sha256').update(manifest).digest('hex') }));
-  for (const scenario of ['button', 'back', 'catalog', 'start', 'reload']) await check(browser, scenario);
+  for (const scenario of ['button', 'back', 'catalog', 'start', 'reload', 'short']) await check(browser, scenario);
 } finally {
   await browser?.close();
   await site.close();

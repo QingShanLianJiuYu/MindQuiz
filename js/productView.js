@@ -112,7 +112,13 @@ export function showReportReturn(container, back) {
   row.innerHTML = `<button type="button" class="mq-link" data-report-return aria-describedby="mq-return-hint">返回上一份报告</button>
     <span id="mq-return-hint">开始下一项、返回目录或刷新后，上一份完整报告会关闭。</span>`;
   row.querySelector('button').addEventListener('click', back, { once: true });
-  container.querySelector('.mq-intro-main h2').after(row);
+  const main = container.querySelector('.mq-intro-main');
+  main.querySelector('h2').after(row);
+  // A preview adds a second way out. Keep Start with the time commitment,
+  // before the longer audience notes. Resume already sits beside the title.
+  if (main.querySelector('[data-action="start-test"]')) {
+    main.querySelector('.mq-save-hint').after(main.querySelector('.mq-intro-copy'));
+  }
   return row;
 }
 
