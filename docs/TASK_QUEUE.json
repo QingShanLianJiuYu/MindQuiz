@@ -4260,7 +4260,7 @@
     },
     {
       "id": "MQD-136",
-      "stage": "V3.3",
+      "stage": "V3.4",
       "track": "A",
       "title": "多标签主动保存同项摘要的冲突边界",
       "user_value": "避免两次主动保存相互覆盖后两页同时显示成功",
@@ -4268,22 +4268,77 @@
       "depends_on": [
         "MQD-135"
       ],
-      "status": "READY",
-      "started_from": null,
+      "status": "RUNNING",
+      "started_from": "66b44b4effbc7648dfdba96e96d67641d7657328",
       "acceptance": [
         "实测另页替换同项、两页接近同时首次保存，逐页核对告知和最终条目",
         "比较写入序列化和冲突拒绝的范围，保护现有单条历史、主动清除、隐私和旧版回退"
       ],
       "files": [
-        "docs/evidence/v33/report-concurrency/two-tabs.mjs",
-        "docs/evidence/v33/combined/prepare.sh"
+        "js/productStorage.js",
+        "js/productHistory.js",
+        "js/main.js",
+        "tests/ci/product-summary-conflicts-browser.mjs",
+        "tests/ci/product-storage.test.mjs"
       ],
       "tested_code": null,
       "evidence": [],
-      "attempts": 0,
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "从 MQD-135 组合副本开始。保留清除用例，新增两个实际同源页分别主动保存不同角色的路径。"
+      "next": "用真实双页复现，统一保存和清除写入边界。"
+    },
+    {
+      "id": "MQD-137",
+      "stage": "V3.4",
+      "track": "C",
+      "title": "把角色依据修订纳入实际候选",
+      "user_value": "读者能理解为何会得到该角色，保留旧摘要与原始得分",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "66b44b4effbc7648dfdba96e96d67641d7657328",
+      "acceptance": [
+        "落实独立报告版本及主辅分依据，保持五项权重和原有题目",
+        "覆盖实际答题、旧版读取与 D 工作台投影，复验 A/B/C/D 和托管门禁"
+      ],
+      "files": [
+        "js/productContent.js",
+        "js/productView.js",
+        "scripts/content-workbench/project-view.mjs",
+        "tests/ci/product-content.test.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "落实独立报告版本及主辅分依据，保持五项权重和原有题目"
+    },
+    {
+      "id": "MQD-138",
+      "stage": "V3.4",
+      "track": "D",
+      "title": "从第一次进入到主动分享的移动体验",
+      "user_value": "让第一次来的人愿意点开测试、读懂结果并自由决定是否邀请朋友",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "66b44b4effbc7648dfdba96e96d67641d7657328",
+      "acceptance": [
+        "以短屏及桌面实走测试到分享路径，优先消除高影响问题",
+        "实际渲染核对，保护默认隐私、完整结果、回退和无分享路径"
+      ],
+      "files": [
+        "js/productView.js",
+        "css/product-candidate.css"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "以短屏及桌面实走测试到分享路径，优先消除高影响问题"
     }
   ]
 }
