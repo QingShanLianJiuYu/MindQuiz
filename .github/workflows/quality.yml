@@ -267,10 +267,13 @@ jobs:
         run: |
           v31="$RUNNER_TEMP/mindquiz-internal-v31"
           v32="$RUNNER_TEMP/mindquiz-internal-v32"
-          for script in product-mixed-content-browser product-story-experience-browser product-stable-boot-browser; do
+          for script in product-mixed-content-browser product-story-experience-browser product-stable-boot-browser product-history-focus-browser; do
             node "tests/ci/$script.mjs" "$v32"
             MQ_INTERNAL_WEBKIT=1 node "tests/ci/$script.mjs" "$v32"
           done
+          # WebKit 26 Linux also crashes on the script-free history/reload control (MQD-119).
+          node tests/ci/product-history-focus-browser.mjs "$v32" --forward-reload
+          node tests/ci/product-history-focus-browser.mjs "$v32" --reopen-reload
           node tests/ci/content-inspector-browser.mjs "$v32" "$v31" v32 v31
           MQ_INTERNAL_WEBKIT=1 node tests/ci/content-inspector-browser.mjs "$v32" "$v31" v32 v31
       - name: Verify the V3.2 exact-source ZIP and loopback boundary
