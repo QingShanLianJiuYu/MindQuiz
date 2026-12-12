@@ -1,0 +1,225 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { buildCandidateReport, getCandidateTest, listCandidateTests } from '../../js/productContent.js';
+import { TestEngine } from '../../js/tests.js';
+import { validateBank } from '../../scripts/content-registry/validate.mjs';
+import {
+  MAX_BYTES, THEMES, blankDraft, fromTest, parseDraft, reachability, toTest,
+  validateDraft, validateSource, verifyVersions, versionDraft,
+} from '../../scripts/content-workbench/contract.js';
+
+const original = getCandidateTest('communication-style');
+const clone = () => fromTest(original, 'conversation-copy');
+function run(draft, positions) {
+  const bank = toTest(draft);
+  const engine = new TestEngine();
+  engine.startTest(bank);
+  positions.forEach((choice, i) => assert.equal(engine.selectAnswer(i, choice), true));
+  return { bank, engine };
+}
+
+function check({ bank, engine }, expected, winners, near = []) {
+  const result = engine.calculateResult();
+  assert.deepEqual(Object.fromEntries(result.allScores.map(({ key, score }) => [key, score])), expected);
+  const report = buildCandidateReport(bank, result, engine.answers);
+  assert.deepEqual(report.version, bank.versions);
+  assert.deepEqual(report.winners.map(entry => entry.key), winners);
+  assert.deepEqual(report.near?.map(entry => entry.key) ?? [], near);
+}
+
+test('blank drafts remain editable but cannot be run, exported as valid or admitted', async () => {
+  const blank = blankDraft('daily-choice');
+  assert.equal(blank.source, null);
+  assert.deepEqual(Object.keys(blank.results), ['r1', 'r2']);
+  const paths = validateDraft(blank).errors.map(e => e.path);
+  for (const key of ['name', 'authorNote', 'questions', 'results.r2.action']) assert.ok(paths.includes(key));
+  assert.throws(() => toTest(blank));
+  assert.throws(() => parseDraft(JSON.stringify(blank)));
+  await assert.rejects(versionDraft(blank));
+  assert.equal(await verifyVersions(blank), false);
+});
+
+test('the five editable banks pass the actual registry, keep source identity and prove each report with a real answer vector', async () => {
+  const sources = listCandidateTests();
+  assert.deepEqual(THEMES, sources.map(source => source.id));
+  for (const source of sources) {
+    const frozen = structuredClone(source);
+    const draft = await versionDraft(fromTest(source));
+    assert.equal(validateSource(draft, sources), true);
+    assert.equal(draft.id, source.id);
+    assert.deepEqual(draft.source.versions, source.versions);
+    assert.notDeepEqual(draft.versions, source.versions);
+    assert.deepEqual(parseDraft(JSON.stringify(draft, null, 2)), draft);
+    const bank = toTest(draft);
+    assert.deepEqual(validateBank(bank, 'weighted', bank.id).items.ids, source.questions.map(q => q.id));
+    assert.equal(bank.nearScoreGap, source.nearScoreGap ?? 0);
+    assert.deepEqual(bank.questions, source.questions.map(({ id, question, options }) => ({
+      id, question, options: options.map(({ id, text, scores }) => ({ id, text, scores })),
+    })));
+    const outcomes = reachability(draft);
+    assert.deepEqual(Object.keys(outcomes), Object.keys(source.results));
+    for (const [key, { status, witness }] of Object.entries(outcomes)) {
+      assert.equal(status, 'reachable');
+      const { engine } = run(draft, witness);
+      const report = buildCandidateReport(bank, engine.calculateResult(), engine.answers);
+      assert.ok(report.winners.some(winner => winner.key === key));
+    }
+    draft.questions[0].options[0].scores = {};
+    draft.results[Object.keys(draft.results)[0]].action = '草稿专用';
+    draft.source.versions.report = 'other';
+    assert.deepEqual(source, frozen);
+    assert.deepEqual(bank, toTest(await versionDraft(fromTest(source))));
+  }
+});
+
+test('a copy has a distinct identity, cannot borrow another bank ID or substitute source versions', () => {
+  const draft = clone();
+  assert.notEqual(draft.id, original.id);
+  assert.equal(draft.source.id, original.id);
+  assert.equal(validateSource(draft, listCandidateTests()), true);
+  draft.source.versions.scoring = 'previous';
+  assert.throws(() => validateSource(draft, listCandidateTests()));
+  assert.throws(() => validateSource({ ...clone(), id: 'ei-person' }, listCandidateTests()));
+  assert.throws(() => fromTest({ id: 'sequence-memory' }));
+});
+
+test('axis digests separate text, scores, explanations and row order, and are rechecked after import', async () => {
+  const draft = await versionDraft(clone());
+  assert.equal(await verifyVersions(draft), true);
+  const unchanged = await versionDraft({ ...draft, revision: 7 });
+  assert.deepEqual(unchanged.versions, draft.versions);
+  for (const [change, changed] of [
+    [value => { value.questions[0].options[0].text += '。'; }, ['content']],
+    [value => { value.questions[0].options[0].scores.amiable = 2; }, ['scoring']],
+    [value => { value.nearScoreGap = 1; }, ['scoring']],
+    [value => { value.results.amiable.example += '。'; }, ['report']],
+    [value => { value.results.amiable.asset = 'spirit-animal'; }, ['report']],
+    [value => { value.questions[0].options.reverse(); }, ['content', 'scoring']],
+    [value => { value.questions.reverse(); }, ['content', 'scoring']],
+  ]) {
+    const imported = structuredClone(draft);
+    change(imported);
+    assert.equal(await verifyVersions(parseDraft(JSON.stringify(imported))), false);
+    const next = await versionDraft(imported);
+    assert.deepEqual(Object.keys(draft.versions).filter(axis => draft.versions[axis] !== next.versions[axis]), changed);
+    assert.equal(await verifyVersions(next), true);
+    assert.equal(await verifyVersions(draft), true);
+  }
+});
+
+test('field errors reject invalid IDs, scores, directions, themes, policies and proof claims before real scoring', () => {
+  for (const [path, replacement] of [
+    ['id', '../unsafe'], ['id', 'constructor'], ['id', 'x'.repeat(49)], ['revision', 0], ['mode', 'scale'],
+    ['name', ' '], ['summary', 10], ['duration', -2], ['format', 2], ['authorNote', ''],
+    ['purpose', 'x'.repeat(601)], ['theme', 'https://invalid.example'], ['source.id', 'unknown'],
+    ['source.versions.content', ''], ['versions.report', 'copied'], ['nearScoreGap', 2], ['ties', 'first'],
+    ['assetSource', 'remote'], ['storage', 'persistent'], ['publication', 'approved'], ['rights', 'approved'],
+    ['scope', 'public'], ['questions.1.id', 'C-01'], ['questions.1.question', ''],
+    ['questions.1.options.1.id', 'C-01-A'], ['questions.1.options.0.text', ''],
+    ['questions.1.options', []], ['results.direct.rationale', ' '], ['results.amiable.asset', '../image.svg'],
+    ...[{}, { unknown: 1 }, { direct: '3' }, { direct: 0 }, { direct: -1 }, { direct: 1.5 },
+      { direct: 10 }, { direct: Infinity }, { direct: NaN }, { direct: 2, amiable: 2 }]
+      .map(value => ['questions.0.options.0.scores', value]),
+  ]) {
+    const draft = clone();
+    const fields = path.split('.');
+    const last = fields.pop();
+    fields.reduce((value, field) => value[field], draft)[last] = replacement;
+    assert.ok(validateDraft(draft).errors.some(e => e.path === path), path);
+    assert.throws(() => toTest(draft));
+    assert.throws(() => parseDraft(JSON.stringify(draft)));
+  }
+  const unused = clone();
+  unused.results.extra = { ...unused.results.direct };
+  assert.ok(validateDraft(unused).errors.some(error => error.path === 'results.extra'));
+});
+
+test('untrusted JSON keys, duplicate fields, oversized values and unsupported shapes cannot become executable content', () => {
+  const json = JSON.stringify(clone());
+  const withField = text => '{' + text + ',' + json.slice(1);
+  for (const invalid of [
+    '', 'null', '{', '{}', '[]', ' '.repeat(MAX_BYTES + 1), '字'.repeat(MAX_BYTES / 3 + 1),
+    withField('"__proto__":{"injected":true}'), withField('"constructor":{"prototype":{}}'),
+    withField('"approvals":{"rights":"approved"}'), withField('"preview":"file:///tmp/test"'),
+    withField('"format":0'), withField('"for\\u006dat":0'), withField('"module":"./anything.js"'),
+    withField('"extra":[[[[[[[1]]]]]]]'), withField('"extra":[' + '1,'.repeat(6000) + '1]'),
+  ]) assert.throws(() => parseDraft(invalid));
+  assert.equal({}.injected, undefined);
+  const draft = clone();
+  draft.summary = '<b onclick="bad()">普通文本 {}</b> } {"field": "value"}';
+  assert.equal(parseDraft(JSON.stringify(draft)).summary, draft.summary);
+});
+
+test('text risks and design warnings are distinct from structural errors', () => {
+  const draft = clone();
+  draft.results.direct.headline = '天生就是这类人';
+  draft.questions[0].options[0].scores.amiable = 2;
+  const { errors, risks, warnings } = validateDraft(draft);
+  assert.deepEqual(errors, []);
+  assert.ok(risks.some(risk => risk.includes('results.direct.headline')));
+  assert.ok(warnings.some(warning => warning.includes('总量')));
+});
+
+// Calculated from the published P01-R02 table, independently of TestEngine.
+// AAAAAB yields direct 3+1+3, expressive 3+1+3, amiable 1+1+3+1+1.
+// Changing just C-01-A's amiable weight adds one to the last total.
+test('ordinary, extreme and three-way tie vectors, retained IDs after reorder, modified auxiliary and near scores', () => {
+  const draft = clone();
+  function withLetters(letters) {
+    return run(draft, draft.questions.map((q, i) => q.options.findIndex(o => o.id === q.id + '-' + letters[i])));
+  }
+  check(withLetters('BADBCD'), { direct: 6, analytical: 10, expressive: 4, amiable: 4 }, ['analytical']);
+  check(withLetters('ABCDAD'), { direct: 18, analytical: 4, expressive: 0, amiable: 2 }, ['direct']);
+  check(withLetters('AAAAAB'), { direct: 7, analytical: 3, expressive: 7, amiable: 7 }, ['direct', 'expressive', 'amiable']);
+  draft.questions[0].options[0].scores.amiable = 2;
+  draft.questions[0].options.reverse();
+  const expected = { direct: 7, analytical: 3, expressive: 7, amiable: 8 };
+  check(withLetters('AAAAAB'), expected, ['amiable']);
+  draft.nearScoreGap = 1;
+  const attempt = withLetters('AAAAAB');
+  check(attempt, expected, ['amiable'], ['direct', 'expressive']);
+  assert.equal(attempt.engine.selectAnswer(0, 3), true); // Re-selecting C-01-A must not double count.
+  check(attempt, expected, ['amiable'], ['direct', 'expressive']);
+  assert.equal(attempt.engine.selectAnswer(0, 2), true); // C-01-B adds analytical 3, direct 1.
+  check(attempt, { direct: 5, analytical: 6, expressive: 7, amiable: 6 }, ['expressive'], ['analytical', 'amiable']);
+});
+
+test('missing, illegal, duplicate and mismatched answers cannot produce a product report', () => {
+  const { bank, engine } = run(clone(), [0, 0, 0, 0, 0]);
+  for (const [question, option] of [[5, -1], [5, 4], [5, '0'], [5, NaN], [6, 0]]) {
+    assert.equal(engine.selectAnswer(question, option), false);
+    assert.equal(engine.calculateResult(), null);
+  }
+  assert.equal(engine.selectAnswer(5, 1), true);
+  const result = engine.calculateResult();
+  const answers = structuredClone(engine.answers);
+  const changed = structuredClone(result);
+  changed.allScores[0].score++;
+  assert.equal(buildCandidateReport(bank, changed, answers), null);
+  engine.answers[5] = engine.answers[0];
+  assert.equal(engine.calculateResult(), null);
+  assert.equal(buildCandidateReport(bank, result, engine.answers), null);
+  answers[1].optionIndex = 51;
+  assert.equal(buildCandidateReport(bank, result, answers), null);
+});
+
+test('reachability proves small impossibility, uses strict margins for large spaces and never guesses from missed witnesses', () => {
+  const draft = clone();
+  delete draft.results.amiable;
+  function rows(count, dominated) {
+    draft.questions = Array.from({ length: count }, (_, i) => ({
+      id: 'q' + i, question: '场景' + i, options: [
+        { id: 'a' + i, text: '选甲', scores: { direct: 3, expressive: 1 } },
+        { id: 'b' + i, text: '选乙', scores: { analytical: 3, expressive: 1, ...(dominated ? { direct: 2 } : {}) } },
+      ],
+    }));
+    return reachability(draft);
+  }
+  assert.equal(rows(4, false).expressive.status, 'unreachable');
+  assert.equal(rows(32, true).expressive.status, 'unreachable');
+  assert.equal(rows(32, false).expressive.status, 'unknown');
+  // The first two tied leaders are both shown; a tie is a valid witness.
+  const proof = rows(3, false);
+  assert.equal(proof.direct.status, 'reachable');
+  assert.equal(proof.analytical.status, 'reachable');
+});

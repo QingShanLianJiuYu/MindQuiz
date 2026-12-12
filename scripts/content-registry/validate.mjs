@@ -196,7 +196,7 @@ function validateQuestions(bank, mode) {
   return { unit: 'questions', count: ids.length, ids };
 }
 
-function validateBank(bank, mode, engineId) {
+export function validateBank(bank, mode, engineId) {
   assert.equal(bank?.id, engineId, `${engineId}: wrong content export`);
   assert.ok(present(bank.name), `${engineId}: missing name`);
   if (['memory', 'correctness', 'observation'].includes(mode)) {
