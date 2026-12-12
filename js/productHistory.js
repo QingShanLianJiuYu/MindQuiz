@@ -1,16 +1,49 @@
-import { removeCandidateSummaries, readCandidateHistory } from './productStorage.js';
+import { observeCandidateHistory, removeCandidateSummaries, readCandidateHistory } from './productStorage.js';
 import { renderCandidateHistory } from './productView.js';
 
-export function mountCandidateHistory(container, openRecord) {
+// Update just the save receipt. A background tab must not reset scroll, keyboard
+// focus, an open explanation or the user's choice on the share screen.
+function reconcileSavedReport(attempt, modalContent, records) {
+  if (!attempt?.saved) return;
+  const row = records.find(record => record.testId === attempt.test.id);
+  const { winners, version } = attempt.report;
+  if (row && row.winners.length === winners.length &&
+      row.winners.every(({ key, name }, i) => key === winners[i].key && name === winners[i].name) &&
+      Object.keys(version).every(key => row.version[key] === version[key])) return;
+  attempt.saved = false;
+  attempt.reportNotice = '其他页面已更新本机历史。这份结果可以重新保存。';
+  if (attempt.screen !== 'report') return;
+  const save = modalContent.querySelector('[data-action="candidate-save"]');
+  if (save) {
+    save.disabled = false;
+    save.textContent = '保存结果摘要';
+  }
+  const status = modalContent.querySelector('.mq-report-tools [role="status"]');
+  if (status) status.textContent = attempt.reportNotice;
+}
+
+export function mountCandidateHistory(container, openRecord, lifecycle, modalContent) {
   if (!container) return () => {};
   let notice = '';
+  let observing = false;
 
   function refresh() {
+    if (!observing) {
+      observing = true;
+      observeCandidateHistory(refresh);
+    }
+    const focused = container.contains(document.activeElement) ? document.activeElement : null;
     const { records, readable } = readCandidateHistory();
+    if (readable) reconcileSavedReport(lifecycle.current, modalContent, records);
     renderCandidateHistory(records, container, {
       notice: notice || (readable ? '' : '当前浏览器无法读取本机历史。'),
     });
     notice = '';
+    if (focused) {
+      const replacement = Array.from(container.querySelectorAll('button')).find(button =>
+        button.dataset.action === focused.dataset.action && button.dataset.recordId === focused.dataset.recordId);
+      (replacement ?? container.querySelector('h2'))?.focus({ preventScroll: true });
+    }
   }
 
   container.addEventListener('click', async (event) => {

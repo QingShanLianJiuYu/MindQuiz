@@ -69,6 +69,12 @@ export function clearCandidateDraft(test) {
   }
 }
 
+export function observeCandidateHistory(refresh) {
+  window.addEventListener('storage', event => {
+    if (event.key === historyKey || event.key === null) refresh();
+  });
+}
+
 export function readCandidateHistory() {
   try {
     const entries = JSON.parse(localStorage.getItem(historyKey) ?? '[]');

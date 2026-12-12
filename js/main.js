@@ -1439,7 +1439,7 @@ if (decisionChecklistRequested) {
         isCurrentAttempt, focusHeading: focusModalHeading, renderReport: reportPresentation.show,
       }),
       routes: createCandidateRoutes(candidateIntroPath),
-      refreshHistory: mountCandidateHistory(historyContainer, openCandidateHistoryRecord),
+      refreshHistory: mountCandidateHistory(historyContainer, openCandidateHistoryRecord, attemptLifecycle, modalContent),
     };
     init();
   }).catch(showCandidateLoadFailure);

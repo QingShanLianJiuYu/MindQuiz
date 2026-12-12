@@ -30,7 +30,7 @@ const changed = '本机摘要已有变化，本次没有保存。请核对后再
 const busy = '其他页面正在更新摘要，请稍后再保存。';
 const sha = value => createHash('sha256').update(value).digest('hex');
 const log = (event, details) => console.log(JSON.stringify({ event, ...details }));
-const answers = { dolphin: 'AAAAAACDCB', fox: 'CDBADBBCAC', wolf: 'ADBDABCAAC' };
+const answers = { dolphin: 'AAAAAACDCB', fox: 'CDBADBBCAC', wolf: 'ADBDABCAAC', direct: 'AAAAAA' };
 const control = (tab, action) => tab.locator('[data-action="' + action + '"]');
 const save = tab => control(tab, 'candidate-save');
 const status = tab => tab.locator('.mq-report-tools [role="status"]');
@@ -45,8 +45,8 @@ const summary = raw => {
   assert.equal(record.winners.length, 1);
   return { key: record.winners[0].key, hash: sha(raw) };
 };
-async function answer(tab, key) {
-  await tab.goto(url + 'tests/' + id);
+async function answer(tab, key, testId = id) {
+  await tab.goto(url + 'tests/' + testId);
   await control(tab, 'start-test').click();
   for (const letter of answers[key]) {
     await tab.locator('#modal-content [data-option-id$="-' + letter + '"]').click();
@@ -88,6 +88,28 @@ async function feedback(tab) {
   return { message, enabled: await save(tab).isEnabled(), success: message.includes('已保存结果摘要') };
 }
 
+async function changeFromOtherTab(tab, replace) {
+  if (replace) {
+    const confirmation = tab.waitForEvent('dialog', { timeout: 4000 });
+    const writing = save(tab).click();
+    const other = await confirmation;
+    assert.equal(other.type(), 'confirm');
+    assert.equal(other.message(), confirmText);
+    await other.accept();
+    await writing;
+    await status(tab).waitFor();
+    assert.ok((await feedback(tab)).success);
+    const next = summary(await history(tab));
+    assert.equal(next.key, 'wolf');
+    return next;
+  }
+  await control(tab, 'candidate-clear-history').click({ timeout: 4000 });
+  await control(tab, 'candidate-history').waitFor({ state: 'detached', timeout: 4000 });
+  assert.equal(await control(tab, 'candidate-history').count(), 0);
+  assert.equal(await history(tab), null);
+  return null;
+}
+
 async function duringConfirm(tabs, replace) {
   const [first, second] = tabs;
   await answer(first, 'dolphin');
@@ -104,31 +126,10 @@ async function duringConfirm(tabs, replace) {
   const pending = await dialog;
   assert.equal(pending.type(), 'confirm');
   assert.equal(pending.message(), confirmText);
-  const intervening = async () => {
-    if (replace) {
-      const confirmation = second.waitForEvent('dialog', { timeout: 4000 });
-      const writing = save(second).click();
-      const other = await confirmation;
-      assert.equal(other.type(), 'confirm');
-      assert.equal(other.message(), confirmText);
-      await other.accept();
-      await writing;
-      await status(second).waitFor();
-      assert.ok((await feedback(second)).success);
-      const next = summary(await history(second));
-      assert.equal(next.key, 'wolf');
-      return next;
-    }
-    await control(second, 'candidate-clear-history').click({ timeout: 4000 });
-    await control(second, 'candidate-history').waitFor({ state: 'detached', timeout: 4000 });
-    assert.equal(await control(second, 'candidate-history').count(), 0);
-    assert.equal(await history(second), null);
-    return null;
-  };
   let beforeAccept;
   let timer;
   try {
-    beforeAccept = await Promise.race([intervening(), new Promise((_, reject) => {
+    beforeAccept = await Promise.race([changeFromOtherTab(second, replace), new Promise((_, reject) => {
       timer = setTimeout(() => reject(new Error('No confirmed second-tab change during the dialog')), 5500);
     })]);
     log('while-dialog-open', { replace, prompt: pending.message(), old, beforeAccept });
@@ -145,6 +146,51 @@ async function duringConfirm(tabs, replace) {
   assert.equal(feedbackA.success, false);
   assert.ok(feedbackA.enabled);
   assert.equal(feedbackA.message, changed);
+}
+
+async function afterSave(tabs, replace) {
+  const [first, second] = tabs;
+  const saved = status(first).filter({ hasText: '已保存结果摘要' });
+  const row = first.locator('[data-action="candidate-history"][data-record-id="spirit-animal"]');
+  await answer(first, 'dolphin');
+  await save(first).click();
+  await saved.waitFor();
+  const original = await feedback(first);
+  assert.equal(original.enabled, false);
+  await (replace ? answer(second, 'wolf') : second.goto(url));
+  await control(second, 'candidate-history').waitFor({ state: 'attached' });
+  await first.bringToFront();
+  assert.deepEqual(await feedback(first), original, 'Opening a second page does not invalidate a save');
+
+  const latest = await changeFromOtherTab(second, replace);
+  await first.bringToFront();
+  await status(first).filter({ hasText: '其他页面' }).waitFor();
+  const expired = await feedback(first);
+  assert.ok(expired.enabled && !expired.success);
+  assert.deepEqual(await readBoth(tabs), latest);
+  if (!replace) {
+    await row.waitFor({ state: 'detached' });
+    await save(first).click();
+    await saved.waitFor();
+    const retried = await readBoth(tabs);
+    assert.equal(retried.key, 'dolphin');
+    await answer(second, 'direct', 'communication-style');
+    await save(second).click();
+    await status(second).filter({ hasText: '已保存结果摘要' }).waitFor();
+    await first.bringToFront();
+    await first.locator('[data-action="candidate-history"][data-record-id="communication-style"]').waitFor({ state: 'attached' });
+    assert.deepEqual(await feedback(first), original, 'Saving a different test must preserve the current save');
+  }
+
+  // Use the existing page. Reloading here would conceal a stale label or dead button.
+  await control(first, 'close-modal').first().click();
+  await first.locator('#test-modal').waitFor({ state: 'hidden' });
+  const label = await row.innerText();
+  await row.click();
+  const title = await first.locator('.mq-history-reader h2').innerText();
+  assert.equal(title, replace ? '狼' : '海豚');
+  assert.ok(label.endsWith(' · ' + title), label);
+  log('after-save', { replace, expired, label, title });
 }
 
 async function firstSaves(tabs) {
@@ -224,13 +270,14 @@ async function heldLock(tabs) {
 
 log('start', { engine: engine.name(), version: browser.version(), digest: sha(manifest), origin: server.origin });
 try {
-  for (const scenario of heldOnly ? ['held-lock'] : ['clear', 'replace', 'first', 'held-lock']) {
+  for (const scenario of heldOnly ? ['held-lock'] : ['clear', 'replace', 'first', 'held-lock', 'saved-clear', 'saved-replace']) {
     const context = await browser.newContext({ viewport: { width: 375, height: 812 } });
     context.setDefaultTimeout(8000);
     try {
       const tabs = [await context.newPage(), await context.newPage()];
       if (scenario === 'first') await firstSaves(tabs);
       else if (scenario === 'held-lock') await heldLock(tabs);
+      else if (scenario.startsWith('saved-')) await afterSave(tabs, scenario === 'saved-replace');
       else await duringConfirm(tabs, scenario === 'replace');
       log('pass', { scenario });
     } catch (error) {

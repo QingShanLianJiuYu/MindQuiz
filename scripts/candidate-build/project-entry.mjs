@@ -48,7 +48,7 @@ export function projectCandidateEntry(js, parseModule) {
       '  handleShareAction: createCandidateShareActions(modalContent, {\n' +
       '    isCurrentAttempt, focusHeading: focusModalHeading, renderReport: reportPresentation.show,\n' +
       '  }),\n' +
-      '  refreshHistory: mountCandidateHistory(historyContainer, openCandidateHistoryRecord) };',
+      '  refreshHistory: mountCandidateHistory(historyContainer, openCandidateHistoryRecord, attemptLifecycle, modalContent) };',
     'function refreshCards() { product.view.renderCandidateCatalog(product.content.listCandidateTests(), testCardsGrid); }',
     'function findTestById(testId) { return product.content.getCandidateTest(testId); }',
     ...['cancelAttempt', 'forceCloseModal'].map(name => transformed(name)),
@@ -158,7 +158,7 @@ export function projectCandidateEntry(js, parseModule) {
   assert.doesNotMatch(entry, /renderCurrentCandidateReport|renderCandidateResult|data-result-heading/);
   assert.match(entry, /product\.handleShareAction\(action, target, attempt\)/);
   assert.doesNotMatch(entry, /renderCurrentCandidateShare|downloadCandidateCard|navigator\.clipboard|attempt\.downloading|case 'candidate-(?:share|download|copy-link)/);
-  assert.match(entry, /mountCandidateHistory\(historyContainer, openCandidateHistoryRecord\)/);
+  assert.match(entry, /mountCandidateHistory\(historyContainer, openCandidateHistoryRecord, attemptLifecycle, modalContent\)/);
   assert.doesNotMatch(entry, /\bhistoryNotice\b|candidate-clear-history|data-action="candidate-history"|readCandidateHistory|clearCandidateHistory|renderCandidateHistory\(/);
   assert.doesNotMatch(entry, /\b(?:popstate|pagehide|pageshow|followRoute)\b|history\.(?:pushState|replaceState)/);
   for (const method of ['mount', 'pushIntro', 'returnToCatalog']) {
