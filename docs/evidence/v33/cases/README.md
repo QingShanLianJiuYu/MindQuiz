@@ -40,3 +40,45 @@
 | AAAAAC | 2 | 1 | 3 | 第三项最高，第一项接近 |
 
 这些期望在运行工作台之前人工确定。独立求和读取实际下载的权重，浏览器断言检查报告中的结果标识、近分标识和行动内容。程序通过只能核对题库、显示和计算，无法验证专业测量效度或真人获益。
+
+## 首轮实测和修订
+
+使用 Linux 上的 Node.js 22.23.5 和 Playwright 1.56.1。首次工作区在 `65811a7` 上已有编辑器脚本，样式表仍为空。Chromium 在 1280×880 成功完成案例 A，切换 320×640 触控视口录入 B 时，「基本信息」触点落在其他元素上，进程退出 1。[首次日志](first-error.log) · [现场](first-failure.png)
+
+先在 1280×880 新建空白草稿，用浏览器填写文稿、选择本地素材、设置每项权重、校验、预览、改答和重做，实际下载 JSON。首份文件保留在 [4288066 的 Git 历史](https://github.com/QingShanLianJiuYu/MindQuiz/blob/4288066ec7b959092673bb01beb5bd2b761481bb/scripts/content-workbench/examples/resume-task.json)。补齐样式后保留原触控断言复测。为避免再维护一份题库，回归脚本从实际下载件读取展示文稿，逐字段填回空白界面，权重顺序独立预设。脚本比较完整下载对象，另核验答题前后下载的文件字节。创建新测试时没有使用文件导入或注入编辑器状态。
+
+精确存档 `4288066ec7b959092673bb01beb5bd2b761481bb` 验证了两个流程和导入边界。两个浏览器分别完成五次 A 报告检查，包含修改过程中暂停的旧答卷、回到上一题改答、在空白标签重新导入和恢复原始内容。原页保留 v1 和 v2，回退创建 v3，三条内容摘要恢复原值。B 复验保留 320×640 触控操作。两引擎各拒绝十个非法文件，验证同版本内容冲突、旧文件保护、修改取消、题目和选项调序、删除确认、非法权重及文本转义。四个进程均退出 0。[首轮命令、退出码、答卷与摘要](runs.json)
+
+[独立审读](internal-review.md) 找到一个反例。答卷 `BACCAA` 第二方向以 5 分独占最高，第五题却选了收笔。原解释可能让人以为自己选了看天色。复核后将三份解释首句改为概括方法，实际所选动作只在证据区列出。重新从空白逐项填写并导出，保留旧文件历史。两个文件均来自独立新建的第一个快照，显示 v1。区分文件应使用完整摘要。同一标签页导入相同 ID 与版本号、内容不一致的快照会提示冲突。
+
+新版文件 SHA-256 为 `24f6556f909c00d860e3bd3a5431b1b895255dacdcea7f2fc40225cabec2ac50`。与首稿逐字段对照，仅三份解释和自动计算的报告版本改变。增加答卷 `BACCAA`，预期为 0、5、1，验证新解释不再声称选择了看时间。依据实际导出文件独立枚举 729 份组合，各方向独占最高 193 份，两项并列 60 份，三项并列 90 份。360 份近分已经计入独占最高的 579 份中。组合数量不能预测真人的选择分布。
+
+## 精确复验
+
+在 `968fe4247355a953007d3103291c5db5aae1b9ad` 的 Git 存档中重跑。Chromium 141 与 Linux WebKit 26 各运行案例 A/B、边界测试、D 线独立制品三条命令，六个进程均退出 0。每个浏览器完成五份 A 报告、六份 B 预览和六份 D 报告。未发现跨域或业务请求，结束时本机存储、会话存储和 Cookie 均为空。320×640 为模拟触控视口，未做实体手机或 Safari 签收。
+
+从工作台下载件直接构建的 D，与从仓库登记文件重建的 D 对比，含清单在内 20 个文件逐字节一致。清单 SHA-256 为 `f98f2d8781a567c61be96eb2c6f151d2c04c06afefa55859d37ccb35d4bf2028`。唯一条目为 `resume-task`，无推荐，正式发行仍待批准。回退时可直接停用这份独立环回候选。A、B、C 三条发行范围没有导入这份草稿。
+
+[修订后命令、摘要、逐份答卷及退出码](reviewed-runs.json) · [权重编辑](A-weight.png) · [修订报告](A-report.png) · [新题库可达性](B-validation.png) · [新题库预览](B-report.png) · [D 线反例修复](B-scope.png)
+
+### 复跑
+
+准备 Node.js 22、Playwright 1.56.1 及对应 Chromium 和 WebKit。将环境变量 `QA_BROWSER_DIR` 设为安装 Playwright 的目录。如下命令从浏览器实际下载的 JSON 再建 D，构建脚本会检查摘要及独立准入记录。
+
+```sh
+set -eu
+npm ci --prefix scripts/candidate-build --no-audit --no-fund
+out=$(mktemp -d)
+node scripts/build-internal-candidate.mjs --internal-v32 "$out/v32"
+for engine in 0 1
+do
+  export MQ_INTERNAL_WEBKIT="$engine"
+  export MQ_WORKBENCH_EVIDENCE_DIR="$out/download-$engine"
+  node tests/ci/workbench-cases-browser.mjs "$out/v32"
+  node tests/ci/workbench-cases-boundaries.mjs "$out/v32"
+  node scripts/build-workbench-candidate.mjs "$MQ_WORKBENCH_EVIDENCE_DIR/resume-task.json" "$out/d-$engine"
+  node scripts/build-workbench-candidate.mjs --verify "$out/d-$engine"
+  node tests/ci/workbench-cases-browser.mjs --candidate "$out/d-$engine"
+done
+diff -r "$out/d-0" "$out/d-1"
+```

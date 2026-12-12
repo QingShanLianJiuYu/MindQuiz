@@ -1,0 +1,1637 @@
+{
+  "source_commit": "4288066ec7b959092673bb01beb5bd2b761481bb",
+  "environment": {
+    "node": "v22.23.5",
+    "playwright": "1.56.1",
+    "qualified": "Linux loopback. The host checker is skipped with LD_LIBRARY_PATH pointing at extracted dependencies. Both engines launch and display real UI."
+  },
+  "source_verification": [
+    [
+      "node scripts/build-internal-candidate.mjs --internal-v32 /workspace/work/cases/v32",
+      0
+    ],
+    [
+      "node scripts/build-internal-candidate.mjs --verify-internal-v32 /workspace/work/cases/v32",
+      0
+    ],
+    [
+      "git archive 4288066ec7b959092673bb01beb5bd2b761481bb | tar -x -C /workspace/work/cases/4288066",
+      0
+    ],
+    [
+      "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      0
+    ],
+    [
+      "node scripts/build-internal-candidate.mjs --verify-internal-v32 /workspace/work/cases/v32",
+      0
+    ],
+    [
+      "cmp ../v32-verified.json ../exact-v32.json",
+      0
+    ]
+  ],
+  "v32_manifest_sha256": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a",
+  "first_run_inputs": {
+    "source": "65811a7 with uncommitted editor and browser tests, before CSS",
+    "worksheet_sha256": "a80aa957d6e966e01d6579f451530e7cc52428f91166d5c47473594e321a43b5",
+    "desktop_script_sha256": "c25be335563d406ad1daaba0c23eb025190e9ffa225fa0263c141f72abee3593"
+  },
+  "first_run": {
+    "cases-1": {
+      "commands": [
+        "source /workspace/work/qa-tools/env",
+        "MQ_WORKBENCH_EVIDENCE_DIR=\"/workspace/work/cases/cases-1\" env MQ_FIRST_WORKSHEET=../work/cases/worksheet.json node tests/ci/workbench-cases-browser.mjs ../work/studio/v32 ",
+        "65811a7c0f022968c8ff182dd7208201424fcebb",
+        " M scripts/serve-content-inspector.mjs",
+        "?? scripts/content-workbench/editor.css",
+        "?? scripts/content-workbench/editor.js",
+        "?? scripts/content-workbench/index.html",
+        "?? scripts/content-workbench/project-view.mjs",
+        "?? scripts/content-workbench/runtime.css",
+        "?? scripts/content-workbench/runtime.js",
+        "?? scripts/content-workbench/site.mjs",
+        "?? tests/ci/workbench-cases-boundaries.mjs",
+        "?? tests/ci/workbench-cases-browser.mjs",
+        "80ce2e02c6bb63214d66b00465487467bbc9e3043fb083b25844fe7f600707b5  scripts/content-workbench/editor.js",
+        "52d25c84179fee9e8e932332ef8a53581a76b5eecad29da352c853e2cf83e89e  scripts/content-workbench/runtime.js",
+        "f79da846d5c0b0c5d623b1a135da6791c6d3de5a07ddb3aa78e0f463e7d9581a  scripts/content-workbench/contract.js",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  scripts/content-workbench/editor.css",
+        "b490c44535ca988abcd4bbbaaa31801297b14c711fc6f64193ceaf858aef03ee  tests/ci/workbench-cases-boundaries.mjs",
+        "74d2c342df71b71bb67506b2c522bf44bf4e3ce96e3519421fccf43d7ce502d5  tests/ci/workbench-cases-browser.mjs",
+        "v22.23.5"
+      ],
+      "exit": 1,
+      "stderr": "first-error.log",
+      "records": [
+        {
+          "browser": "chromium",
+          "step": "A-base",
+          "id": "communication-style",
+          "revision": 1,
+          "sha256": "578989ef1038b4fe9a564c2252351d485c34f8175574df9d33a13a25f61d1619"
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 1,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            7
+          ],
+          "winners": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "A-revised",
+          "id": "communication-style",
+          "revision": 2,
+          "sha256": "4b5451918aeefdf13ffa19db4072914e140e041e809596df969b8593c5e9c19d"
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 1,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            7
+          ],
+          "winners": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": true,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 2,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            8
+          ],
+          "winners": [
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": true
+        },
+        {
+          "browser": "chromium",
+          "step": "A-readback",
+          "id": "communication-style",
+          "revision": 2,
+          "sha256": "4b5451918aeefdf13ffa19db4072914e140e041e809596df969b8593c5e9c19d"
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 2,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            8
+          ],
+          "winners": [
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "A-restored",
+          "id": "communication-style",
+          "revision": 3,
+          "sha256": "2859c10d42f9d199cff1f790fec9ac909e2cbb7527167056017945eb7ec91f31"
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 3,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            7
+          ],
+          "winners": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "revise",
+          "version": "141.0.7390.37",
+          "viewport": {
+            "width": 1280,
+            "height": 880
+          },
+          "requests": 57,
+          "storage": 0,
+          "result": "pass"
+        }
+      ]
+    },
+    "desktop": {
+      "commands": [
+        "source /workspace/work/qa-tools/env",
+        "MQ_WORKBENCH_EVIDENCE_DIR=\"/workspace/work/cases/desktop\" env MQ_FIRST_WORKSHEET=../work/cases/worksheet.json node ../work/cases/create-desktop.mjs ../work/studio/v32 ",
+        "65811a7c0f022968c8ff182dd7208201424fcebb",
+        " M scripts/serve-content-inspector.mjs",
+        "?? scripts/content-workbench/editor.css",
+        "?? scripts/content-workbench/editor.js",
+        "?? scripts/content-workbench/index.html",
+        "?? scripts/content-workbench/project-view.mjs",
+        "?? scripts/content-workbench/runtime.css",
+        "?? scripts/content-workbench/runtime.js",
+        "?? scripts/content-workbench/site.mjs",
+        "?? tests/ci/workbench-cases-boundaries.mjs",
+        "?? tests/ci/workbench-cases-browser.mjs",
+        "6624977fccc83907cdf3ac8df23c15305a154c49240a8f9a26d71c36acc93979  scripts/content-workbench/editor.js",
+        "52d25c84179fee9e8e932332ef8a53581a76b5eecad29da352c853e2cf83e89e  scripts/content-workbench/runtime.js",
+        "f79da846d5c0b0c5d623b1a135da6791c6d3de5a07ddb3aa78e0f463e7d9581a  scripts/content-workbench/contract.js",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  scripts/content-workbench/editor.css",
+        "d84eb8859a5bd2f3e8300c030cddbd0de15c907f0f3dcdad9adde7b111a07423  tests/ci/workbench-cases-boundaries.mjs",
+        "357e66e623d0e3c5cd908f951353d412e2c2cd10ce74a1fc4c21a7fed18ebf47  tests/ci/workbench-cases-browser.mjs",
+        "v22.23.5"
+      ],
+      "exit": 0,
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "records": [
+        {
+          "browser": "chromium",
+          "step": "B-before",
+          "id": "resume-task",
+          "revision": 1,
+          "sha256": "83fd91ec2c83474d05e614aed808efcbd06dc26dfe85ba7df05908bc2424bf42"
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "ACBACB",
+          "totals": [
+            6,
+            0,
+            0
+          ],
+          "winners": [
+            "r1"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": true
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "BACCBA",
+          "totals": [
+            0,
+            6,
+            0
+          ],
+          "winners": [
+            "r2"
+          ],
+          "near": [],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "CBABAC",
+          "totals": [
+            0,
+            0,
+            6
+          ],
+          "winners": [
+            "r3"
+          ],
+          "near": [],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "AAAAAA",
+          "totals": [
+            2,
+            2,
+            2
+          ],
+          "winners": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "near": [],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "AAAAAC",
+          "totals": [
+            2,
+            1,
+            3
+          ],
+          "winners": [
+            "r3"
+          ],
+          "near": [
+            "r1"
+          ],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "resume-task",
+          "id": "resume-task",
+          "revision": 1,
+          "sha256": "83fd91ec2c83474d05e614aed808efcbd06dc26dfe85ba7df05908bc2424bf42"
+        },
+        {
+          "browser": "chromium",
+          "step": "downloaded-bank",
+          "combinations": 729,
+          "counts": {
+            "r1": 193,
+            "r2": 193,
+            "r3": 193,
+            "twoWay": 60,
+            "threeWay": 90,
+            "near": 360
+          }
+        },
+        {
+          "browser": "chromium",
+          "step": "create",
+          "version": "141.0.7390.37",
+          "viewport": {
+            "width": 1280,
+            "height": 880
+          },
+          "requests": 42,
+          "storage": 0,
+          "result": "pass"
+        }
+      ]
+    }
+  },
+  "second_run": {
+    "cases-2": {
+      "commands": [
+        "source /workspace/work/qa-tools/env",
+        "MQ_WORKBENCH_EVIDENCE_DIR=\"/workspace/work/cases/cases-2\" node tests/ci/workbench-cases-browser.mjs ../work/studio/v32 ",
+        "450000b67958cd290602946c30bdb7d9143cea64",
+        "?? scripts/content-workbench/examples/",
+        "?? tests/ci/workbench-cases-boundaries.mjs",
+        "?? tests/ci/workbench-cases-browser.mjs",
+        "652f30f9d844fea546d3e07730965d14cf6a16a6ce214ff4b5456d59471709b9  scripts/content-workbench/editor.js",
+        "52d25c84179fee9e8e932332ef8a53581a76b5eecad29da352c853e2cf83e89e  scripts/content-workbench/runtime.js",
+        "f79da846d5c0b0c5d623b1a135da6791c6d3de5a07ddb3aa78e0f463e7d9581a  scripts/content-workbench/contract.js",
+        "e46e7a935b192f062654f1b19ef1b0198fec9bd70e1266d06f0c6613b112cfef  scripts/content-workbench/editor.css",
+        "d84eb8859a5bd2f3e8300c030cddbd0de15c907f0f3dcdad9adde7b111a07423  tests/ci/workbench-cases-boundaries.mjs",
+        "5f7ad8e8528b1f60333fcd899c1948b499aa491a9b7a6a73c86d6abd10b600bf  tests/ci/workbench-cases-browser.mjs",
+        "v22.23.5"
+      ],
+      "exit": 0,
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "records": [
+        {
+          "browser": "chromium",
+          "step": "A-base",
+          "id": "communication-style",
+          "revision": 1,
+          "sha256": "578989ef1038b4fe9a564c2252351d485c34f8175574df9d33a13a25f61d1619"
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 1,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            7
+          ],
+          "winners": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "A-revised",
+          "id": "communication-style",
+          "revision": 2,
+          "sha256": "4b5451918aeefdf13ffa19db4072914e140e041e809596df969b8593c5e9c19d"
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 1,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            7
+          ],
+          "winners": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": true,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 2,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            8
+          ],
+          "winners": [
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": true
+        },
+        {
+          "browser": "chromium",
+          "step": "A-readback",
+          "id": "communication-style",
+          "revision": 2,
+          "sha256": "4b5451918aeefdf13ffa19db4072914e140e041e809596df969b8593c5e9c19d"
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 2,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            8
+          ],
+          "winners": [
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "A-restored",
+          "id": "communication-style",
+          "revision": 3,
+          "sha256": "2859c10d42f9d199cff1f790fec9ac909e2cbb7527167056017945eb7ec91f31"
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 3,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            7
+          ],
+          "winners": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "revise",
+          "version": "141.0.7390.37",
+          "viewport": {
+            "width": 1280,
+            "height": 880
+          },
+          "requests": 57,
+          "storage": 0,
+          "result": "pass"
+        },
+        {
+          "browser": "chromium",
+          "step": "B-before",
+          "id": "resume-task",
+          "revision": 1,
+          "sha256": "83fd91ec2c83474d05e614aed808efcbd06dc26dfe85ba7df05908bc2424bf42"
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "ACBACB",
+          "totals": [
+            6,
+            0,
+            0
+          ],
+          "winners": [
+            "r1"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": true
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "BACCBA",
+          "totals": [
+            0,
+            6,
+            0
+          ],
+          "winners": [
+            "r2"
+          ],
+          "near": [],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "CBABAC",
+          "totals": [
+            0,
+            0,
+            6
+          ],
+          "winners": [
+            "r3"
+          ],
+          "near": [],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "AAAAAA",
+          "totals": [
+            2,
+            2,
+            2
+          ],
+          "winners": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "near": [],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "AAAAAC",
+          "totals": [
+            2,
+            1,
+            3
+          ],
+          "winners": [
+            "r3"
+          ],
+          "near": [
+            "r1"
+          ],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "resume-task",
+          "id": "resume-task",
+          "revision": 1,
+          "sha256": "83fd91ec2c83474d05e614aed808efcbd06dc26dfe85ba7df05908bc2424bf42"
+        },
+        {
+          "browser": "chromium",
+          "step": "downloaded-bank",
+          "combinations": 729,
+          "counts": {
+            "r1": 193,
+            "r2": 193,
+            "r3": 193,
+            "twoWay": 60,
+            "threeWay": 90,
+            "near": 360
+          }
+        },
+        {
+          "browser": "chromium",
+          "step": "create",
+          "version": "141.0.7390.37",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "requests": 42,
+          "storage": 0,
+          "result": "pass"
+        }
+      ]
+    },
+    "cases-webkit-1": {
+      "commands": [
+        "source /workspace/work/qa-tools/env",
+        "MQ_WORKBENCH_EVIDENCE_DIR=\"/workspace/work/cases/cases-webkit-1\" env MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-browser.mjs ../work/studio/v32 ",
+        "53a10c53046bad88f7c5461d309762b11fa50f3c",
+        "?? scripts/content-workbench/examples/",
+        "?? tests/ci/workbench-cases-boundaries.mjs",
+        "?? tests/ci/workbench-cases-browser.mjs",
+        "abe299d51656600e15716e4bba2ae180779f44ae825a842f918194de02f07078  scripts/content-workbench/editor.js",
+        "52d25c84179fee9e8e932332ef8a53581a76b5eecad29da352c853e2cf83e89e  scripts/content-workbench/runtime.js",
+        "f79da846d5c0b0c5d623b1a135da6791c6d3de5a07ddb3aa78e0f463e7d9581a  scripts/content-workbench/contract.js",
+        "e46e7a935b192f062654f1b19ef1b0198fec9bd70e1266d06f0c6613b112cfef  scripts/content-workbench/editor.css",
+        "d84eb8859a5bd2f3e8300c030cddbd0de15c907f0f3dcdad9adde7b111a07423  tests/ci/workbench-cases-boundaries.mjs",
+        "5f7ad8e8528b1f60333fcd899c1948b499aa491a9b7a6a73c86d6abd10b600bf  tests/ci/workbench-cases-browser.mjs",
+        "v22.23.5"
+      ],
+      "exit": 0,
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "records": [
+        {
+          "browser": "webkit",
+          "step": "A-base",
+          "id": "communication-style",
+          "revision": 1,
+          "sha256": "578989ef1038b4fe9a564c2252351d485c34f8175574df9d33a13a25f61d1619"
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 1,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            7
+          ],
+          "winners": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "webkit",
+          "step": "A-revised",
+          "id": "communication-style",
+          "revision": 2,
+          "sha256": "4b5451918aeefdf13ffa19db4072914e140e041e809596df969b8593c5e9c19d"
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 1,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            7
+          ],
+          "winners": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": true,
+          "change": false
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 2,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            8
+          ],
+          "winners": [
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": true
+        },
+        {
+          "browser": "webkit",
+          "step": "A-readback",
+          "id": "communication-style",
+          "revision": 2,
+          "sha256": "4b5451918aeefdf13ffa19db4072914e140e041e809596df969b8593c5e9c19d"
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 2,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            8
+          ],
+          "winners": [
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "webkit",
+          "step": "A-restored",
+          "id": "communication-style",
+          "revision": 3,
+          "sha256": "2859c10d42f9d199cff1f790fec9ac909e2cbb7527167056017945eb7ec91f31"
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 3,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            7
+          ],
+          "winners": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "webkit",
+          "step": "revise",
+          "version": "26.0",
+          "viewport": {
+            "width": 1280,
+            "height": 880
+          },
+          "requests": 43,
+          "storage": 0,
+          "result": "pass"
+        },
+        {
+          "browser": "webkit",
+          "step": "B-before",
+          "id": "resume-task",
+          "revision": 1,
+          "sha256": "83fd91ec2c83474d05e614aed808efcbd06dc26dfe85ba7df05908bc2424bf42"
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "ACBACB",
+          "totals": [
+            6,
+            0,
+            0
+          ],
+          "winners": [
+            "r1"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": true
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "BACCBA",
+          "totals": [
+            0,
+            6,
+            0
+          ],
+          "winners": [
+            "r2"
+          ],
+          "near": [],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "CBABAC",
+          "totals": [
+            0,
+            0,
+            6
+          ],
+          "winners": [
+            "r3"
+          ],
+          "near": [],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "AAAAAA",
+          "totals": [
+            2,
+            2,
+            2
+          ],
+          "winners": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "near": [],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "AAAAAC",
+          "totals": [
+            2,
+            1,
+            3
+          ],
+          "winners": [
+            "r3"
+          ],
+          "near": [
+            "r1"
+          ],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "webkit",
+          "step": "resume-task",
+          "id": "resume-task",
+          "revision": 1,
+          "sha256": "83fd91ec2c83474d05e614aed808efcbd06dc26dfe85ba7df05908bc2424bf42"
+        },
+        {
+          "browser": "webkit",
+          "step": "downloaded-bank",
+          "combinations": 729,
+          "counts": {
+            "r1": 193,
+            "r2": 193,
+            "r3": 193,
+            "twoWay": 60,
+            "threeWay": 90,
+            "near": 360
+          }
+        },
+        {
+          "browser": "webkit",
+          "step": "create",
+          "version": "26.0",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "requests": 26,
+          "storage": 0,
+          "result": "pass"
+        }
+      ]
+    }
+  },
+  "exact_archive": {
+    "4288066-chromium": {
+      "commands": [
+        "MQ_WORKBENCH_EVIDENCE_DIR=\"/workspace/work/cases/4288066-chromium\" env MQ_INTERNAL_WEBKIT=0 node tests/ci/workbench-cases-browser.mjs ../v32 ",
+        "v22.23.5"
+      ],
+      "exit": 0,
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "records": [
+        {
+          "browser": "chromium",
+          "step": "A-base",
+          "id": "communication-style",
+          "revision": 1,
+          "sha256": "578989ef1038b4fe9a564c2252351d485c34f8175574df9d33a13a25f61d1619"
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 1,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            7
+          ],
+          "winners": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "A-revised",
+          "id": "communication-style",
+          "revision": 2,
+          "sha256": "4b5451918aeefdf13ffa19db4072914e140e041e809596df969b8593c5e9c19d"
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 1,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            7
+          ],
+          "winners": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": true,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 2,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            8
+          ],
+          "winners": [
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": true
+        },
+        {
+          "browser": "chromium",
+          "step": "A-readback",
+          "id": "communication-style",
+          "revision": 2,
+          "sha256": "4b5451918aeefdf13ffa19db4072914e140e041e809596df969b8593c5e9c19d"
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 2,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            8
+          ],
+          "winners": [
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "A-restored",
+          "id": "communication-style",
+          "revision": 3,
+          "sha256": "2859c10d42f9d199cff1f790fec9ac909e2cbb7527167056017945eb7ec91f31"
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 3,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            7
+          ],
+          "winners": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "revise",
+          "version": "141.0.7390.37",
+          "viewport": {
+            "width": 1280,
+            "height": 880
+          },
+          "requests": 57,
+          "storage": 0,
+          "result": "pass"
+        },
+        {
+          "browser": "chromium",
+          "step": "B-before",
+          "id": "resume-task",
+          "revision": 1,
+          "sha256": "83fd91ec2c83474d05e614aed808efcbd06dc26dfe85ba7df05908bc2424bf42"
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "ACBACB",
+          "totals": [
+            6,
+            0,
+            0
+          ],
+          "winners": [
+            "r1"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": true
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "BACCBA",
+          "totals": [
+            0,
+            6,
+            0
+          ],
+          "winners": [
+            "r2"
+          ],
+          "near": [],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "CBABAC",
+          "totals": [
+            0,
+            0,
+            6
+          ],
+          "winners": [
+            "r3"
+          ],
+          "near": [],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "AAAAAA",
+          "totals": [
+            2,
+            2,
+            2
+          ],
+          "winners": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "near": [],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "AAAAAC",
+          "totals": [
+            2,
+            1,
+            3
+          ],
+          "winners": [
+            "r3"
+          ],
+          "near": [
+            "r1"
+          ],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "chromium",
+          "step": "resume-task",
+          "id": "resume-task",
+          "revision": 1,
+          "sha256": "83fd91ec2c83474d05e614aed808efcbd06dc26dfe85ba7df05908bc2424bf42"
+        },
+        {
+          "browser": "chromium",
+          "step": "downloaded-bank",
+          "combinations": 729,
+          "counts": {
+            "r1": 193,
+            "r2": 193,
+            "r3": 193,
+            "twoWay": 60,
+            "threeWay": 90,
+            "near": 360
+          }
+        },
+        {
+          "browser": "chromium",
+          "step": "create",
+          "version": "141.0.7390.37",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "requests": 42,
+          "storage": 0,
+          "result": "pass"
+        }
+      ]
+    },
+    "4288066-webkit": {
+      "commands": [
+        "MQ_WORKBENCH_EVIDENCE_DIR=\"/workspace/work/cases/4288066-webkit\" env MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-browser.mjs ../v32 ",
+        "v22.23.5"
+      ],
+      "exit": 0,
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "records": [
+        {
+          "browser": "webkit",
+          "step": "A-base",
+          "id": "communication-style",
+          "revision": 1,
+          "sha256": "578989ef1038b4fe9a564c2252351d485c34f8175574df9d33a13a25f61d1619"
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 1,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            7
+          ],
+          "winners": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "webkit",
+          "step": "A-revised",
+          "id": "communication-style",
+          "revision": 2,
+          "sha256": "4b5451918aeefdf13ffa19db4072914e140e041e809596df969b8593c5e9c19d"
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 1,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            7
+          ],
+          "winners": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": true,
+          "change": false
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 2,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            8
+          ],
+          "winners": [
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": true
+        },
+        {
+          "browser": "webkit",
+          "step": "A-readback",
+          "id": "communication-style",
+          "revision": 2,
+          "sha256": "4b5451918aeefdf13ffa19db4072914e140e041e809596df969b8593c5e9c19d"
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 2,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            8
+          ],
+          "winners": [
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "webkit",
+          "step": "A-restored",
+          "id": "communication-style",
+          "revision": 3,
+          "sha256": "2859c10d42f9d199cff1f790fec9ac909e2cbb7527167056017945eb7ec91f31"
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "communication-style",
+          "revision": 3,
+          "letters": "AAAAAB",
+          "totals": [
+            7,
+            3,
+            7,
+            7
+          ],
+          "winners": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "webkit",
+          "step": "revise",
+          "version": "26.0",
+          "viewport": {
+            "width": 1280,
+            "height": 880
+          },
+          "requests": 43,
+          "storage": 0,
+          "result": "pass"
+        },
+        {
+          "browser": "webkit",
+          "step": "B-before",
+          "id": "resume-task",
+          "revision": 1,
+          "sha256": "83fd91ec2c83474d05e614aed808efcbd06dc26dfe85ba7df05908bc2424bf42"
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "ACBACB",
+          "totals": [
+            6,
+            0,
+            0
+          ],
+          "winners": [
+            "r1"
+          ],
+          "near": [],
+          "retry": false,
+          "resume": false,
+          "change": true
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "BACCBA",
+          "totals": [
+            0,
+            6,
+            0
+          ],
+          "winners": [
+            "r2"
+          ],
+          "near": [],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "CBABAC",
+          "totals": [
+            0,
+            0,
+            6
+          ],
+          "winners": [
+            "r3"
+          ],
+          "near": [],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "AAAAAA",
+          "totals": [
+            2,
+            2,
+            2
+          ],
+          "winners": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "near": [],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "webkit",
+          "step": "report",
+          "id": "resume-task",
+          "revision": 1,
+          "letters": "AAAAAC",
+          "totals": [
+            2,
+            1,
+            3
+          ],
+          "winners": [
+            "r3"
+          ],
+          "near": [
+            "r1"
+          ],
+          "retry": true,
+          "resume": false,
+          "change": false
+        },
+        {
+          "browser": "webkit",
+          "step": "resume-task",
+          "id": "resume-task",
+          "revision": 1,
+          "sha256": "83fd91ec2c83474d05e614aed808efcbd06dc26dfe85ba7df05908bc2424bf42"
+        },
+        {
+          "browser": "webkit",
+          "step": "downloaded-bank",
+          "combinations": 729,
+          "counts": {
+            "r1": 193,
+            "r2": 193,
+            "r3": 193,
+            "twoWay": 60,
+            "threeWay": 90,
+            "near": 360
+          }
+        },
+        {
+          "browser": "webkit",
+          "step": "create",
+          "version": "26.0",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "requests": 26,
+          "storage": 0,
+          "result": "pass"
+        }
+      ]
+    },
+    "4288066-chromium-boundary": {
+      "commands": [
+        "MQ_WORKBENCH_EVIDENCE_DIR=\"/workspace/work/cases/4288066-chromium-boundary\" env MQ_INTERNAL_WEBKIT=0 node tests/ci/workbench-cases-boundaries.mjs ../v32 ",
+        "v22.23.5"
+      ],
+      "exit": 0,
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "records": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "invalidFiles": 10,
+          "conflictsRejected": true,
+          "modifiedDraftRetained": true,
+          "markupInert": true,
+          "orderPreservedIds": true,
+          "confirmAndCancel": [
+            "question",
+            "option",
+            "result"
+          ],
+          "invalidScoreBlocked": true,
+          "result": "pass"
+        }
+      ]
+    },
+    "4288066-webkit-boundary": {
+      "commands": [
+        "MQ_WORKBENCH_EVIDENCE_DIR=\"/workspace/work/cases/4288066-webkit-boundary\" env MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-boundaries.mjs ../v32 ",
+        "v22.23.5"
+      ],
+      "exit": 0,
+      "stderr": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "records": [
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "invalidFiles": 10,
+          "conflictsRejected": true,
+          "modifiedDraftRetained": true,
+          "markupInert": true,
+          "orderPreservedIds": true,
+          "confirmAndCancel": [
+            "question",
+            "option",
+            "result"
+          ],
+          "invalidScoreBlocked": true,
+          "result": "pass"
+        }
+      ]
+    }
+  },
+  "exported_example_sha256": "83fd91ec2c83474d05e614aed808efcbd06dc26dfe85ba7df05908bc2424bf42"
+}

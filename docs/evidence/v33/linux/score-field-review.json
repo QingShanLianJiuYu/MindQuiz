@@ -1,0 +1,60 @@
+{
+  "finding": "合法结果 ID 与编辑器字段同名时，评分输入错误触发插图更新，清空某项权重误设为 0。导入后键盘焦点丢在页面根部。",
+  "initial_command": "node /workspace/work/qa-tools/field-probe.mjs",
+  "initial_setup": "在沟通风格隔离副本中将 direct 改为 theme，amiable 改为 duration。用浏览器文件输入导入，调整第一题首选项 theme 权重为 5，清空 duration，点击校验并存版。",
+  "before": {
+    "source": "未提交编辑器，按 editor.js SHA-256 标识",
+    "exit": 1,
+    "sha": "6624977fccc83907cdf3ac8df23c15305a154c49240a8f9a26d71c36acc93979",
+    "errors": [
+      "Cannot read properties of null (reading 'cover')"
+    ],
+    "focus": "BODY",
+    "feedback": "还有 1 处结构错误。选择下方问题定位字段。questions.0.options.0.scores · 至少给一个结果加分，权重须为 1 至 9 的整数，无分请移除该方向。"
+  },
+  "fix": "按字段完整路径区分编辑动作，在解除 inert 后再聚焦标题。",
+  "after": {
+    "source": "450000b67958cd290602946c30bdb7d9143cea64",
+    "exit": 0,
+    "sha": "652f30f9d844fea546d3e07730965d14cf6a16a6ce214ff4b5456d59471709b9",
+    "errors": [],
+    "focus": "title",
+    "feedback": "结构校验通过 · 草稿 v2。可达性与复核提示见编辑区下方。"
+  },
+  "extra_checks": {
+    "source": "53a10c53046bad88f7c5461d309762b11fa50f3c",
+    "command": "MQ_INTERNAL_WEBKIT=<0|1> node docs/evidence/v33/linux/score-field-check.mjs <verified-v32-directory>",
+    "script_sha256": "d3f0c509ce78d933c75c116ea8fb7426ee19a34e63f624c490cccee9a724bf26",
+    "scope": "增加 asset 和 name 两个同名方向、实际导出 JSON 回读，断言主题、时长、名称与报告不变，独立变化计分版本。",
+    "results": [
+      {
+        "exit": 0,
+        "engine": "chromium",
+        "version": "141.0.7390.37",
+        "focus": "title",
+        "errors": [],
+        "scores": {
+          "theme": 5,
+          "asset": 2,
+          "name": 1
+        },
+        "editor_sha256": "abe299d51656600e15716e4bba2ae180779f44ae825a842f918194de02f07078",
+        "manifest_sha256": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a"
+      },
+      {
+        "exit": 0,
+        "engine": "webkit",
+        "version": "26.0",
+        "focus": "title",
+        "errors": [],
+        "scores": {
+          "theme": 5,
+          "asset": 2,
+          "name": 1
+        },
+        "editor_sha256": "abe299d51656600e15716e4bba2ae180779f44ae825a842f918194de02f07078",
+        "manifest_sha256": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a"
+      }
+    ]
+  }
+}

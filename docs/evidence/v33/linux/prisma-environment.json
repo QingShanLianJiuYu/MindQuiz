@@ -1,0 +1,26 @@
+[
+  {
+    "RUST_LOG": "inherited",
+    "command": "node_modules/@prisma/engines/schema-engine-debian-openssl-3.0.x cli --datasource file:$TEMPDIR/qa.db can-connect-to-database",
+    "exit": 1,
+    "output": "{\"timestamp\":\"2026-12-12T15:25:33.61874921Z\",\"level\":\"ERROR\",\"fields\":{\"is_panic\":false,\"error_code\":\"P1003\",\"message\":\"Database `qa.db` does not exist at `$TEMPDIR/qa.db`.\"},\"target\":\"schema_engine::logger\"}\n"
+  },
+  {
+    "RUST_LOG": "inherited",
+    "command": "node node_modules/prisma/build/index.js migrate deploy",
+    "exit": 1,
+    "output": "Prisma schema loaded from prisma/schema.prisma\nDatasource \"db\": SQLite database \"qa.db\" at \"file:$TEMPDIR/qa.db\"\n\nError: Schema engine error:\n\n"
+  },
+  {
+    "RUST_LOG": "schema_engine=info",
+    "command": "node_modules/@prisma/engines/schema-engine-debian-openssl-3.0.x cli --datasource file:$TEMPDIR/qa.db can-connect-to-database",
+    "exit": 1,
+    "output": "{\"timestamp\":\"2026-12-12T15:25:34.196295665Z\",\"level\":\"INFO\",\"fields\":{\"message\":\"Starting schema engine CLI\",\"git_hash\":\"605197351a3c8bdd595af2d2a9bc3025bca48ea2\"},\"target\":\"schema_engine\"}\n{\"timestamp\":\"2026-12-12T15:25:34.196439703Z\",\"level\":\"ERROR\",\"fields\":{\"is_panic\":false,\"error_code\":\"P1003\",\"message\":\"Database `qa.db` does not exist at `$TEMPDIR/qa.db`.\"},\"target\":\"schema_engine::logger\"}\n"
+  },
+  {
+    "RUST_LOG": "schema_engine=info",
+    "command": "node node_modules/prisma/build/index.js migrate deploy",
+    "exit": 0,
+    "output": "Prisma schema loaded from prisma/schema.prisma\nDatasource \"db\": SQLite database \"qa.db\" at \"file:$TEMPDIR/qa.db\"\n\nSQLite database qa.db created at file:$TEMPDIR/qa.db\n\n2 migrations found in prisma/migrations\n\nApplying migration `20260507123055_init`\nApplying migration `20261201090000_add_mutation_receipts`\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20260507123055_init/\n    └─ migration.sql\n  └─ 20261201090000_add_mutation_receipts/\n    └─ migration.sql\n      \nAll migrations have been successfully applied.\n"
+  }
+]

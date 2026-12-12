@@ -1,0 +1,873 @@
+{
+  "source_commit": "8e0038e856037d716be2d29a48784471f078ba67",
+  "source_tree": "98d4671180c9b4ca0845bdb4faf1e398afd03e76",
+  "workflow": ".github/workflows/quality.yml",
+  "workflow_sha256": "185b51764f266c695aadcbdc6113369526ef076fddcfe1df71c6af5726507d16",
+  "environment": {
+    "os": "Debian 13 amd64",
+    "node": "22.23.5",
+    "npm": "11.19.1",
+    "playwright": "1.56.1",
+    "chromium": "141.0.7390.37",
+    "webkit": "26.0 (Linux)",
+    "nginx": "1.26.3",
+    "nginx_deb_sha256": "222f1f296cb91a67323fdca0e37c4f34a7be78d14de043f15b2f76acdd8750a9",
+    "local_only": true,
+    "runner": "bash -e -o pipefail -x",
+    "notes": [
+      "独立干净 Git 工作树。GITHUB_SHA 为受测完整提交，RUNNER_TEMP 为本轮空临时目录。工作流从该提交读取，各步骤按依赖并行。",
+      "本机复用同版 Playwright 安装，四个浏览器安装步骤实际运行版本校验。Debian 依赖在用户目录，ldconfig 不显示本地库，设置 PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 后检查两引擎真实启动。Nginx 来自 Debian 签名索引核验的本机解包。",
+      "browser 与 guarded-browser 设置 NODE_USE_ENV_PROXY=1，沿用仓库 CDN 白名单。隔离数据库、合成账号和订单。未运行 GitHub 专用检出、安装 Node 或上传步骤。",
+      "保留失败的原命令、退出码、证据和复验。各步骤耗时取整至 0.01 秒。设计更改后的独立工作台、额外浏览器与托管结果由各自的受测提交记录。",
+      "原始失败进程 stdout 与 stderr 合并并保存在 first-failures.json 对应键中。首次驱动保留非零退出；单独复验同一命令。",
+      "脚本保留初始错误。首次 API 与隔离账号的 Prisma CLI 在新临时数据库建库前失败。对照 prisma-environment.json，空数据库两次检查均按预期给出 P1003，继承环境缺少 schema_engine 启动记录时 migrate deploy 退出 1。仅对复验设置 RUST_LOG=error,schema_engine=info，两个迁移成功，原 API 与账号命令分别退出 0。",
+      "首次 Nginx 默认 HTTP 已通过。Chromium 141 Headless Shell 访问合成 HTTPS 映射时报 ERR_PROXY_CONNECTION_FAILED，服务端请求、清单和回滚成功。随后使用同版本完整 Chromium 的无头模式，保持原平台网络设置和脚本断言，重新检查相同制品及整个工作流步骤。浏览器断言实际地址为 127.0.0.1。"
+    ],
+    "prisma_control": {
+      "cwd": "server",
+      "DATABASE_URL": "file:$TEMPDIR/qa.db",
+      "temp_directory": "fresh empty folder for each RUST_LOG setting",
+      "artifact": "prisma-environment.json",
+      "alternate_RUST_LOG": "error,schema_engine=info"
+    }
+  },
+  "checks": {
+    "quiz": {
+      "run_steps": 11,
+      "executed": 11,
+      "initial_failures": 0,
+      "failed_after_followup": [],
+      "remaining": [],
+      "node_tests": 255,
+      "node_passes": 255
+    },
+    "api": {
+      "run_steps": 3,
+      "executed": 3,
+      "initial_failures": 1,
+      "failed_after_followup": [],
+      "remaining": [],
+      "node_tests": 22,
+      "node_passes": 22
+    },
+    "browser": {
+      "run_steps": 2,
+      "executed": 2,
+      "initial_failures": 0,
+      "failed_after_followup": [],
+      "remaining": [],
+      "guest_paths": 30
+    },
+    "guarded-browser": {
+      "run_steps": 6,
+      "executed": 6,
+      "initial_failures": 1,
+      "failed_after_followup": [],
+      "remaining": []
+    },
+    "candidate-artifact": {
+      "run_steps": 24,
+      "executed": 24,
+      "initial_failures": 1,
+      "failed_after_followup": [],
+      "remaining": [],
+      "node_tests": 67,
+      "node_passes": 67
+    },
+    "research-browser": {
+      "run_steps": 11,
+      "executed": 11,
+      "initial_failures": 0,
+      "failed_after_followup": [],
+      "remaining": []
+    }
+  },
+  "candidate_provenance": {
+    "version": 1,
+    "source": {
+      "commit": "8e0038e856037d716be2d29a48784471f078ba67",
+      "tree": "98d4671180c9b4ca0845bdb4faf1e398afd03e76",
+      "checkoutDirty": false
+    },
+    "build": {
+      "node": "v22.23.5",
+      "npm": "11.19.1",
+      "publicOrigin": null,
+      "lockPath": "scripts/candidate-build/package-lock.json",
+      "lockSha256": "90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258",
+      "packages": [
+        {
+          "path": "node_modules/acorn",
+          "version": "8.15.0",
+          "integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg=="
+        }
+      ]
+    },
+    "artifact": {
+      "comparedFiles": 46,
+      "manifestSha256": "571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf"
+    }
+  },
+  "profiles": {
+    "five": {
+      "manifest_sha256": "571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf",
+      "static_files": 46,
+      "catalog_items": 5,
+      "same_manifest_as_c43418c": true
+    },
+    "six": {
+      "manifest_sha256": "96e3cd554c688e4989881aa4975004731657dcbb6c4f9d98c54f533f86263189",
+      "static_files": 52,
+      "catalog_items": 6,
+      "same_manifest_as_c43418c": true
+    },
+    "seven": {
+      "manifest_sha256": "590eeb9a49ed6bdc104db6d1ea8a4bd652a22ef835548e564b59ba71494323c2",
+      "static_files": 60,
+      "catalog_items": 7,
+      "same_manifest_as_c43418c": true
+    },
+    "extension": {
+      "manifest_sha256": "15014f867df384532258603514bd07156032fec28353dacece53469736f5048d",
+      "static_files": 72,
+      "catalog_items": 9,
+      "same_manifest_as_c43418c": true
+    },
+    "v3": {
+      "manifest_sha256": "0bd257d3a9453d1598f3cd0f8b07740cc1dd4e2f4ec0a82c2d30ae13ca00675f",
+      "static_files": 79,
+      "catalog_items": 10,
+      "same_manifest_as_c43418c": true
+    },
+    "v31": {
+      "manifest_sha256": "649bbd25b64cf65968a901704e6f85c3524cfd25391883b2997d7d35dd009035",
+      "static_files": 91,
+      "catalog_items": 12,
+      "same_manifest_as_c43418c": true
+    },
+    "v32": {
+      "manifest_sha256": "81dff9e3cc4b3bdd547eaf973dd290d63dc358a5518bb9f4dfefba02d54bec8a",
+      "static_files": 92,
+      "catalog_items": 12,
+      "same_manifest_as_c43418c": false
+    }
+  },
+  "processes": [
+    {
+      "job": "local",
+      "name": "Pinned runtime and clean HEAD",
+      "command": "test -z \"$(git status --porcelain)\"\ntest \"$(git rev-parse HEAD)\" = \"$GITHUB_SHA\"\nnode --version\nnpm --version\nnginx -v\nnode -e 'const pw=require(process.env.QA_BROWSER_DIR+\"/node_modules/playwright\"); (async()=>{for(const b of [pw.chromium,pw.webkit]){const h=await b.launch();console.log(b.name(),h.version());await h.close()}})()'",
+      "started_utc": "2026-12-12T15:21:34Z",
+      "exit": 0,
+      "seconds": 0.74
+    },
+    {
+      "job": "browser",
+      "name": "Verify shared Playwright version",
+      "command": "node -e 'const assert=require(\"node:assert/strict\"),pw=process.env.QA_BROWSER_DIR+\"/node_modules/playwright\";assert.equal(require(pw+\"/package.json\").version,\"1.56.1\");console.log(require(pw+\"/package.json\").version)'",
+      "started_utc": "2026-12-12T15:21:34Z",
+      "exit": 0,
+      "seconds": 0.07
+    },
+    {
+      "job": "research-browser",
+      "name": "Verify shared Playwright version",
+      "command": "node -e 'const assert=require(\"node:assert/strict\"),pw=process.env.QA_BROWSER_DIR+\"/node_modules/playwright\";assert.equal(require(pw+\"/package.json\").version,\"1.56.1\");console.log(require(pw+\"/package.json\").version)'",
+      "started_utc": "2026-12-12T15:21:34Z",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Install locked artifact build dependencies",
+      "command": "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "started_utc": "2026-12-12T15:21:34Z",
+      "exit": 0,
+      "seconds": 0.54
+    },
+    {
+      "job": "api",
+      "name": "Install locked server dependencies",
+      "cwd": "server",
+      "command": "npm ci --no-audit --no-fund",
+      "started_utc": "2026-12-12T15:21:34Z",
+      "exit": 0,
+      "seconds": 5.2
+    },
+    {
+      "job": "research-browser",
+      "name": "Test the research scale and memory-only session",
+      "command": "node --experimental-default-type=module tests/ci/product-scale-browser.mjs",
+      "started_utc": "2026-12-12T15:21:34Z",
+      "exit": 0,
+      "seconds": 80.22
+    },
+    {
+      "job": "browser",
+      "name": "Run real browser clicks on loopback-only static server",
+      "command": "# Expose only public UI files in a temporary test directory.\nsite=\"$RUNNER_TEMP/mindquiz-site\"\nnode scripts/stage-public-site.mjs \"$site\" --admin\npython3 -m http.server 5500 --bind 127.0.0.1 --directory \"$site\" >\"$RUNNER_TEMP/mindquiz-http.log\" 2>&1 &\npid=$!\ntrap 'kill \"$pid\" 2>/dev/null || true' EXIT\nfor i in {1..20}; do\n  if curl --silent --fail http://127.0.0.1:5500/ >/dev/null; then break; fi\n  sleep 1\ndone\ncurl --silent --fail http://127.0.0.1:5500/ >/dev/null\nQA_ALL_QUIZZES=1 node --experimental-default-type=module tests/ci/browser.mjs\nnode --experimental-default-type=module tests/ci/reliability-browser.mjs\nnode --experimental-default-type=module tests/ci/admin-browser.mjs",
+      "started_utc": "2026-12-12T15:21:34Z",
+      "exit": 0,
+      "seconds": 595.19,
+      "guest_paths": 30,
+      "guest_indices": [
+        "spirit-animal",
+        "mbti-simple",
+        "love-animal",
+        "career-power",
+        "emotion-energy",
+        "color-personality",
+        "dessert-personality",
+        "social-role",
+        "mental-age",
+        "attachment-type",
+        "past-life",
+        "enneagram-simple",
+        "ghibli-character",
+        "ei-person",
+        "love-ideal-type",
+        "thinking-patterns",
+        "decision-style",
+        "learning-style",
+        "stress-coping",
+        "inner-animal",
+        "work-animal",
+        "company-fit",
+        "meeting-role",
+        "love-weakness",
+        "love-color",
+        "life-movie",
+        "breakup-recovery",
+        "communication-style",
+        "happiness-source",
+        "inner-child"
+      ],
+      "reliability": [
+        "anonymous catalog refresh keeps the focused Start control",
+        "keyboard focus and exit cancellation follow question stage",
+        "double click on first and middle questions advances once each",
+        "repeated key activation advances once",
+        "simulated mobile touch double tap advances once",
+        "invalid indices and no selection cannot advance or complete",
+        "missing required answer rejects final submission after nine valid answers",
+        "last-question duplicate produces one report, one history write and one quota write",
+        "locked guest report shows the existing offer without invented statistics",
+        "back edits the answer before one correct completion",
+        "refresh abandons unfinished attempt and reopens with no answer",
+        "pending old answer and close timers do not move a new test",
+        "pending old completion cannot affect a new test after exit"
+      ],
+      "admin": [
+        "PASS admin browser: order evidence, audit details, and API errors retain punctuation"
+      ]
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Test the build contract and isolated HTTP boundary",
+      "command": "node --test tests/ci/candidate-build.test.mjs tests/ci/candidate-artifact-http.test.mjs",
+      "started_utc": "2026-12-12T15:21:35Z",
+      "exit": 0,
+      "seconds": 4.16,
+      "tests": 18,
+      "pass": 18,
+      "fail": 0
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Test exact-source candidate provenance and mismatch rejection",
+      "command": "node --test tests/ci/candidate-provenance.test.mjs",
+      "started_utc": "2026-12-12T15:21:39Z",
+      "exit": 0,
+      "seconds": 26.95,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0
+    },
+    {
+      "job": "api",
+      "name": "Generate Prisma client",
+      "cwd": "server",
+      "command": "npx --no-install prisma generate",
+      "started_utc": "2026-12-12T15:21:40Z",
+      "exit": 0,
+      "seconds": 1.95
+    },
+    {
+      "job": "api",
+      "name": "Test isolated local API",
+      "command": "node --test tests/ci/api.test.cjs tests/ci/security.test.cjs tests/ci/csv.test.cjs tests/ci/ledger.test.cjs tests/ci/privacy.test.cjs",
+      "started_utc": "2026-12-12T15:21:42Z",
+      "exit": 1,
+      "seconds": 1.82,
+      "tests": 11,
+      "pass": 7,
+      "fail": 4,
+      "attempt": 1,
+      "failure_log": "api-4.log",
+      "log_sha256": "cd0c0db7730939a57fa2cc754579a0cbedf3323eb0507fa6ddd3e190e2ae3252",
+      "diagnosis": "prisma-environment.json"
+    },
+    {
+      "job": "quiz",
+      "name": "Check JavaScript syntax",
+      "command": "for f in js/*.js; do node --experimental-default-type=module --check \"$f\" || exit 1; done\nfind server -name '*.js' -not -path '*/node_modules/*' -print0 | xargs -0 -r -n 1 node --check",
+      "started_utc": "2026-12-12T15:21:43Z",
+      "exit": 0,
+      "seconds": 4.15
+    },
+    {
+      "job": "quiz",
+      "name": "All registered quiz regression tests",
+      "command": "node --experimental-default-type=module --test tests/ci/quiz.test.mjs tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs tests/ci/product-storage.test.mjs tests/ci/content-contracts.test.mjs tests/ci/legacy-match-display.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs",
+      "started_utc": "2026-12-12T15:21:48Z",
+      "exit": 0,
+      "seconds": 1.07,
+      "tests": 154,
+      "pass": 154,
+      "fail": 0
+    },
+    {
+      "job": "quiz",
+      "name": "Research scale scoring and key contracts",
+      "command": "node --experimental-default-type=module --test tests/ci/product-scale.test.mjs",
+      "started_utc": "2026-12-12T15:21:49Z",
+      "exit": 0,
+      "seconds": 0.34,
+      "tests": 17,
+      "pass": 17,
+      "fail": 0
+    },
+    {
+      "job": "quiz",
+      "name": "Research logic scoring and independent answer key",
+      "command": "node --experimental-default-type=module --test tests/ci/product-correctness.test.mjs tests/ci/product-logic-second-set.test.mjs",
+      "started_utc": "2026-12-12T15:21:49Z",
+      "exit": 0,
+      "seconds": 0.26,
+      "tests": 16,
+      "pass": 16,
+      "fail": 0
+    },
+    {
+      "job": "quiz",
+      "name": "Story scoring, fixed paths and share privacy",
+      "command": "node --experimental-default-type=module --test tests/ci/product-twilight-story.test.mjs",
+      "started_utc": "2026-12-12T15:21:49Z",
+      "exit": 0,
+      "seconds": 0.2,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0
+    },
+    {
+      "job": "quiz",
+      "name": "Research sequence recall state and per-position scoring",
+      "command": "node --experimental-default-type=module --test tests/ci/product-memory.test.mjs",
+      "started_utc": "2026-12-12T15:21:49Z",
+      "exit": 0,
+      "seconds": 0.22,
+      "tests": 18,
+      "pass": 18,
+      "fail": 0
+    },
+    {
+      "job": "quiz",
+      "name": "Check branching story paths, observation keys and generated memory material",
+      "command": "node --test tests/ci/product-tide-story.test.mjs tests/ci/product-observation.test.mjs tests/ci/product-memory-continuation.test.mjs",
+      "started_utc": "2026-12-12T15:21:50Z",
+      "exit": 0,
+      "seconds": 0.99,
+      "tests": 13,
+      "pass": 13,
+      "fail": 0
+    },
+    {
+      "job": "quiz",
+      "name": "Career interest scoring, fixed vectors and scale bank isolation",
+      "command": "node --experimental-default-type=module --test tests/ci/product-interest.test.mjs",
+      "started_utc": "2026-12-12T15:21:51Z",
+      "exit": 0,
+      "seconds": 0.24,
+      "tests": 11,
+      "pass": 11,
+      "fail": 0
+    },
+    {
+      "job": "quiz",
+      "name": "Relationship overlap, fixed vectors and historical content isolation",
+      "command": "node --experimental-default-type=module --test tests/ci/product-relationship.test.mjs",
+      "started_utc": "2026-12-12T15:21:51Z",
+      "exit": 0,
+      "seconds": 0.2,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0
+    },
+    {
+      "job": "quiz",
+      "name": "Pair activity consent, withdrawal and expiry contracts",
+      "command": "node --experimental-default-type=module --test tests/ci/product-pair-plan.test.mjs",
+      "started_utc": "2026-12-12T15:21:51Z",
+      "exit": 0,
+      "seconds": 0.28,
+      "tests": 16,
+      "pass": 16,
+      "fail": 0
+    },
+    {
+      "job": "quiz",
+      "name": "Verify the public static staging boundary",
+      "command": "node --test tests/ci/public-files.test.mjs",
+      "started_utc": "2026-12-12T15:21:51Z",
+      "exit": 0,
+      "seconds": 0.39,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0
+    },
+    {
+      "job": "guarded-browser",
+      "name": "Verify shared Playwright version",
+      "command": "node -e 'const assert=require(\"node:assert/strict\"),pw=process.env.QA_BROWSER_DIR+\"/node_modules/playwright\";assert.equal(require(pw+\"/package.json\").version,\"1.56.1\");console.log(require(pw+\"/package.json\").version)'",
+      "started_utc": "2026-12-12T15:21:52Z",
+      "exit": 0,
+      "seconds": 0.06
+    },
+    {
+      "job": "guarded-browser",
+      "name": "Test the five-content isolated product candidate",
+      "command": "MQ_CANDIDATE_PHASE=5 node --experimental-default-type=module tests/ci/product-browser.mjs",
+      "started_utc": "2026-12-12T15:21:52Z",
+      "exit": 0,
+      "seconds": 225.98
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Build and verify the standalone candidate from the checkout",
+      "command": "artifact=\"$RUNNER_TEMP/mindquiz-candidate\"\nnode scripts/build-candidate.mjs \"$artifact\"\nnode scripts/build-candidate.mjs --verify \"$artifact\"",
+      "started_utc": "2026-12-12T15:22:06Z",
+      "exit": 0,
+      "seconds": 0.54
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Independently rebuild from the exact workflow commit",
+      "command": "test -z \"$(git status --porcelain)\"\nreceipt=\"$RUNNER_TEMP/mindquiz-candidate-provenance.json\"\nnode scripts/provenance/candidate.mjs \"$GITHUB_SHA\" \"$RUNNER_TEMP/mindquiz-candidate\" > \"$receipt\"\ncat \"$receipt\"",
+      "started_utc": "2026-12-12T15:22:07Z",
+      "exit": 0,
+      "seconds": 3.39
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Verify shared Playwright version",
+      "command": "node -e 'const assert=require(\"node:assert/strict\"),pw=process.env.QA_BROWSER_DIR+\"/node_modules/playwright\";assert.equal(require(pw+\"/package.json\").version,\"1.56.1\");console.log(require(pw+\"/package.json\").version)'",
+      "started_utc": "2026-12-12T15:22:10Z",
+      "exit": 0,
+      "seconds": 0.14
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Verify V3 catalog and practice journeys on both engines",
+      "command": "v3=\"$RUNNER_TEMP/mindquiz-internal-v3\"\nnode scripts/build-internal-candidate.mjs --internal-v3 \"$v3\" > \"$RUNNER_TEMP/mindquiz-v3-manifest.json\"\nnode scripts/build-internal-candidate.mjs --verify-internal-v3 \"$v3\" > /dev/null\nfor script in product-v3-browser product-memory-materials-browser product-logic-second-set-browser; do\n  node \"tests/ci/$script.mjs\" \"$v3\"\n  MQ_INTERNAL_WEBKIT=1 node \"tests/ci/$script.mjs\" \"$v3\"\ndone\nexport MQ_STORY_ARTIFACT_DIR=\"$v3\"\nnode --test tests/ci/product-twilight-story-browser.mjs\nMQ_INTERNAL_WEBKIT=1 node --test tests/ci/product-twilight-story-browser.mjs",
+      "started_utc": "2026-12-12T15:22:10Z",
+      "exit": 0,
+      "seconds": 142.87,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0
+    },
+    {
+      "job": "api",
+      "name": "Test isolated local API",
+      "command": "node --test tests/ci/api.test.cjs tests/ci/security.test.cjs tests/ci/csv.test.cjs tests/ci/ledger.test.cjs tests/ci/privacy.test.cjs",
+      "started_utc": "2026-12-12T15:22:31Z",
+      "exit": 0,
+      "seconds": 9.23,
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "attempt": 2,
+      "RUST_LOG": "error,schema_engine=info"
+    },
+    {
+      "job": "research-browser",
+      "name": "Test the interactive logic challenge and report",
+      "command": "node --experimental-default-type=module tests/ci/product-logic-browser.mjs",
+      "started_utc": "2026-12-12T15:22:55Z",
+      "exit": 0,
+      "seconds": 52.88
+    },
+    {
+      "job": "research-browser",
+      "name": "Test the memory practice, visibility, and local-only session",
+      "command": "node --experimental-default-type=module tests/ci/product-memory-browser.mjs",
+      "started_utc": "2026-12-12T15:23:48Z",
+      "exit": 0,
+      "seconds": 23.1
+    },
+    {
+      "job": "research-browser",
+      "name": "Test career interests and shared scale boundaries",
+      "command": "node --experimental-default-type=module tests/ci/product-interest-browser.mjs",
+      "started_utc": "2026-12-12T15:24:11Z",
+      "exit": 0,
+      "seconds": 24.34
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Verify exact-source V3 ZIP and private loopback startup",
+      "command": "MQ_DELIVERY_PROFILE=v3 node --test tests/ci/candidate-delivery.test.mjs",
+      "started_utc": "2026-12-12T15:24:33Z",
+      "exit": 0,
+      "seconds": 4.06,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    {
+      "job": "research-browser",
+      "name": "Test the paired activity privacy and release flow",
+      "command": "node --experimental-default-type=module tests/ci/product-pair-plan-browser.mjs",
+      "started_utc": "2026-12-12T15:24:35Z",
+      "exit": 0,
+      "seconds": 20.19
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Verify guarded scale touch transitions on WebKit",
+      "command": "MQ_INTEREST_WEBKIT=1 node --experimental-default-type=module tests/ci/product-interest-browser.mjs",
+      "started_utc": "2026-12-12T15:24:37Z",
+      "exit": 0,
+      "seconds": 29.26
+    },
+    {
+      "job": "research-browser",
+      "name": "Test the decision check and its static alternative",
+      "command": "node --experimental-default-type=module tests/ci/product-decision-checklist-browser.mjs",
+      "started_utc": "2026-12-12T15:24:55Z",
+      "exit": 0,
+      "seconds": 5.85
+    },
+    {
+      "job": "research-browser",
+      "name": "Test standalone research loading and recovery",
+      "command": "node --experimental-default-type=module tests/ci/product-standalone-bootstrap-browser.mjs",
+      "started_utc": "2026-12-12T15:25:01Z",
+      "exit": 0,
+      "seconds": 3.57
+    },
+    {
+      "job": "research-browser",
+      "name": "Test keyboard focus in research source details",
+      "command": "node --experimental-default-type=module tests/ci/product-research-focus-browser.mjs",
+      "started_utc": "2026-12-12T15:25:05Z",
+      "exit": 0,
+      "seconds": 7.12
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Build and inspect the V3.1 content contract",
+      "command": "v31=\"$RUNNER_TEMP/mindquiz-internal-v31\"\nv3=\"$RUNNER_TEMP/mindquiz-internal-v3\"\nnode scripts/build-internal-candidate.mjs --internal-v31 \"$v31\" > \"$RUNNER_TEMP/mindquiz-v31-manifest.json\"\nnode scripts/inspect-content-registry.mjs v31 \"$v31\" --compare-v3 \"$v3\" > \"$RUNNER_TEMP/mindquiz-v31-content.json\"\nMQ_REGISTRY_V31_ARTIFACT=\"$v31\" node --test tests/ci/content-registry.test.mjs",
+      "started_utc": "2026-12-12T15:25:06Z",
+      "exit": 0,
+      "seconds": 5.09,
+      "tests": 24,
+      "pass": 24,
+      "fail": 0
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Verify V3.1 images, story, observation, memory and short intro",
+      "command": "v31=\"$RUNNER_TEMP/mindquiz-internal-v31\"\nv3=\"$RUNNER_TEMP/mindquiz-internal-v3\"\nexport MQ_OBSERVATION_ARTIFACT=\"$v31\"\nfor script in directory-images-browser product-tide-story-browser product-observation-browser product-memory-continuation-browser product-short-intro-browser; do\n  node \"tests/ci/$script.mjs\" \"$v31\" \"$v3\"\n  MQ_INTERNAL_WEBKIT=1 node \"tests/ci/$script.mjs\" \"$v31\" \"$v3\"\ndone",
+      "started_utc": "2026-12-12T15:25:11Z",
+      "exit": 0,
+      "seconds": 174.92
+    },
+    {
+      "job": "research-browser",
+      "name": "Test that research pages do not start account synchronization",
+      "command": "node --experimental-default-type=module tests/ci/product-auth-isolation-browser.mjs",
+      "started_utc": "2026-12-12T15:25:12Z",
+      "exit": 0,
+      "seconds": 3.71
+    },
+    {
+      "job": "research-browser",
+      "name": "Test the two separate authored content exercises",
+      "command": "node tests/ci/product-content-practice-browser.mjs",
+      "started_utc": "2026-12-12T15:25:15Z",
+      "exit": 0,
+      "seconds": 9.05
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Test all five candidates against the standalone artifact",
+      "command": "node tests/ci/product-release-browser.mjs \"$RUNNER_TEMP/mindquiz-candidate\"",
+      "started_utc": "2026-12-12T15:25:24Z",
+      "exit": 0,
+      "seconds": 106.75,
+      "checks_passed": 32
+    },
+    {
+      "job": "guarded-browser",
+      "name": "Test candidate catalog layouts with isolated fixtures",
+      "command": "MQ_CANDIDATE_PHASE=5 node --experimental-default-type=module tests/ci/product-catalog-browser.mjs",
+      "started_utc": "2026-12-12T15:25:38Z",
+      "exit": 0,
+      "seconds": 69.44
+    },
+    {
+      "job": "guarded-browser",
+      "name": "Install locked server dependencies for account browser checks",
+      "cwd": "server",
+      "command": "npm ci --no-audit --no-fund",
+      "started_utc": "2026-12-12T15:26:47Z",
+      "exit": 0,
+      "seconds": 4.51
+    },
+    {
+      "job": "guarded-browser",
+      "name": "Generate Prisma client for account browser checks",
+      "cwd": "server",
+      "command": "npx --no-install prisma generate",
+      "started_utc": "2026-12-12T15:26:52Z",
+      "exit": 0,
+      "seconds": 1.78
+    },
+    {
+      "job": "guarded-browser",
+      "name": "Test accounts with the real API and isolated SQLite",
+      "command": "node --experimental-default-type=module tests/ci/account-browser.mjs",
+      "started_utc": "2026-12-12T15:26:54Z",
+      "exit": 1,
+      "seconds": 0.98,
+      "attempt": 1,
+      "failure_log": "guarded-browser-7.log",
+      "log_sha256": "d302389c0d4f941ce25193829f502392658c25861bc7fb639e7d0839d37856ea",
+      "diagnosis": "prisma-environment.json"
+    },
+    {
+      "job": "guarded-browser",
+      "name": "Test accounts with the real API and isolated SQLite",
+      "command": "node --experimental-default-type=module tests/ci/account-browser.mjs",
+      "started_utc": "2026-12-12T15:27:03Z",
+      "exit": 0,
+      "seconds": 77.39,
+      "attempt": 2,
+      "RUST_LOG": "error,schema_engine=info",
+      "result": "PASS real browser/API: accounts, guest and tab isolation, retest confirmation, and synthetic order creation"
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Test real double taps across candidate questions on both engines",
+      "command": "node tests/ci/product-candidate-touch-browser.mjs \"$RUNNER_TEMP/mindquiz-candidate\"\nMQ_INTERNAL_WEBKIT=1 node tests/ci/product-candidate-touch-browser.mjs \"$RUNNER_TEMP/mindquiz-candidate\"",
+      "started_utc": "2026-12-12T15:27:11Z",
+      "exit": 0,
+      "seconds": 9.33
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Test WebKit recovery after a real stylesheet HTTP failure",
+      "command": "node tests/ci/candidate-recovery-http-browser.mjs \"$RUNNER_TEMP/mindquiz-candidate\"",
+      "started_utc": "2026-12-12T15:27:21Z",
+      "exit": 0,
+      "seconds": 4.1
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Test report and history version focus in the standalone artifact",
+      "command": "node tests/ci/product-version-focus-browser.mjs \"$RUNNER_TEMP/mindquiz-candidate\"",
+      "started_utc": "2026-12-12T15:27:25Z",
+      "exit": 0,
+      "seconds": 13.43
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Test the shared version focus in the guarded candidate",
+      "command": "node tests/ci/product-version-focus-browser.mjs --guarded",
+      "started_utc": "2026-12-12T15:27:38Z",
+      "exit": 0,
+      "seconds": 15.94
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Rehearse static deployment, repair, and rollback",
+      "command": "node tests/ci/candidate-deployment-rehearsal.mjs \"$RUNNER_TEMP\"",
+      "started_utc": "2026-12-12T15:27:54Z",
+      "exit": 0,
+      "seconds": 13.46
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Verify the V3.1 ZIP and Windows launcher contract",
+      "command": "MQ_DELIVERY_PROFILE=v31 node --test tests/ci/candidate-delivery.test.mjs",
+      "started_utc": "2026-12-12T15:28:06Z",
+      "exit": 0,
+      "seconds": 7.45,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Verify the candidate Nginx deployment shape",
+      "command": "if ! command -v nginx >/dev/null; then\n  sudo apt-get update\n  sudo apt-get install --no-install-recommends -y nginx\nfi\nnode tests/ci/candidate-nginx-browser.mjs \"$RUNNER_TEMP/mindquiz-candidate\" \"$RUNNER_TEMP\"\nfixture_origin=https://mindquiz.example\nMQ_CANDIDATE_PUBLIC_ORIGIN=\"$fixture_origin\" node scripts/build-candidate.mjs \"$RUNNER_TEMP/mindquiz-nginx-configured\"\nnode tests/ci/candidate-nginx-browser.mjs \"$RUNNER_TEMP/mindquiz-nginx-configured\" \"$RUNNER_TEMP\" \"$fixture_origin\"",
+      "started_utc": "2026-12-12T15:28:08Z",
+      "exit": 1,
+      "seconds": 8.44,
+      "attempt": 1,
+      "failure_log": "candidate-artifact-15.log",
+      "log_sha256": "c9680da31da3467f97a10ebd4ea13e37a7fa63971fa6b48232dd3613b417bf3f"
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Verify the six-item boundary and combined V3.2 content registry",
+      "command": "six=\"$RUNNER_TEMP/mindquiz-internal-six\"\nv31=\"$RUNNER_TEMP/mindquiz-internal-v31\"\nv32=\"$RUNNER_TEMP/mindquiz-internal-v32\"\nnode scripts/build-internal-candidate.mjs --internal-six \"$six\" > /dev/null\nnode scripts/build-internal-candidate.mjs --verify-internal-six \"$six\" > /dev/null\nnode scripts/build-internal-candidate.mjs --internal-v32 \"$v32\" > \"$RUNNER_TEMP/mindquiz-v32-manifest.json\"\nnode scripts/build-internal-candidate.mjs --verify-internal-v32 \"$v32\" > /dev/null\nnode scripts/inspect-content-registry.mjs v32 \"$v32\" --compare-v31 \"$v31\" > \"$RUNNER_TEMP/mindquiz-v32-content.json\"\nnode --test tests/ci/content-inspector.test.mjs\nnode tests/ci/product-expansion-scope-browser.mjs \"$six\"\nMQ_INTERNAL_WEBKIT=1 node tests/ci/product-expansion-scope-browser.mjs \"$six\"",
+      "started_utc": "2026-12-12T15:28:14Z",
+      "exit": 0,
+      "seconds": 16.59,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Verify the seven-item internal practice profile separately",
+      "command": "node --test tests/ci/internal-candidate.test.mjs\ninternal=\"$RUNNER_TEMP/mindquiz-internal-seven\"\nnode scripts/build-internal-candidate.mjs --internal-seven \"$internal\"\nnode tests/ci/product-internal-browser.mjs \"$internal\"\nMQ_INTERNAL_WEBKIT=1 node tests/ci/product-internal-browser.mjs \"$internal\"",
+      "started_utc": "2026-12-12T15:28:16Z",
+      "exit": 0,
+      "seconds": 56.73,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Verify V3.2 language, story, layout and inspection on both engines",
+      "command": "v31=\"$RUNNER_TEMP/mindquiz-internal-v31\"\nv32=\"$RUNNER_TEMP/mindquiz-internal-v32\"\nfor script in product-mixed-content-browser product-story-experience-browser product-stable-boot-browser; do\n  node \"tests/ci/$script.mjs\" \"$v32\"\n  MQ_INTERNAL_WEBKIT=1 node \"tests/ci/$script.mjs\" \"$v32\"\ndone\nnode tests/ci/content-inspector-browser.mjs \"$v32\" \"$v31\" v32 v31\nMQ_INTERNAL_WEBKIT=1 node tests/ci/content-inspector-browser.mjs \"$v32\" \"$v31\" v32 v31",
+      "started_utc": "2026-12-12T15:28:30Z",
+      "exit": 0,
+      "seconds": 70.58
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Verify the separate internal extension and relationship journey",
+      "command": "extension=\"$RUNNER_TEMP/mindquiz-internal-extension\"\nnode scripts/build-internal-candidate.mjs --internal-extension \"$extension\"\nnode tests/ci/product-internal-extension-browser.mjs \"$extension\"\nMQ_INTERNAL_WEBKIT=1 node tests/ci/product-internal-extension-browser.mjs \"$extension\"\nexport MQ_RELATIONSHIP_ARTIFACT_DIR=\"$extension\"\nnode --test tests/ci/product-relationship-browser.mjs\nMQ_INTERNAL_WEBKIT=1 node --test tests/ci/product-relationship-browser.mjs",
+      "started_utc": "2026-12-12T15:29:13Z",
+      "exit": 0,
+      "seconds": 57.45,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Verify the candidate Nginx deployment shape",
+      "command": "if ! command -v nginx >/dev/null; then\n  sudo apt-get update\n  sudo apt-get install --no-install-recommends -y nginx\nfi\nnode tests/ci/candidate-nginx-browser.mjs \"$RUNNER_TEMP/mindquiz-candidate\" \"$RUNNER_TEMP\"\nfixture_origin=https://mindquiz.example\nMQ_CANDIDATE_PUBLIC_ORIGIN=\"$fixture_origin\" node scripts/build-candidate.mjs \"$RUNNER_TEMP/mindquiz-nginx-configured\"\nnode tests/ci/candidate-nginx-browser.mjs \"$RUNNER_TEMP/mindquiz-nginx-configured\" \"$RUNNER_TEMP\" \"$fixture_origin\"",
+      "started_utc": "2026-12-12T15:29:23Z",
+      "exit": 0,
+      "seconds": 14.67,
+      "attempt": 2,
+      "MQ_CHROMIUM_EXECUTABLE": "$PLAYWRIGHT_BROWSERS_PATH/chromium-1194/chrome-linux/chrome",
+      "same_configured_artifact_bytes_as_first_attempt": true,
+      "configured_file_count": 46,
+      "configured_manifest_sha256": "0accec4defab9eacbe58ef4ae3f26f3472405e005c02eabef7c52355559a4ac2",
+      "results": [
+        {
+          "check": "browser direct and reload through actual nginx, resource 404 recovery",
+          "result": "pass",
+          "address": {
+            "ipAddress": "127.0.0.1",
+            "port": 38625
+          },
+          "missing": 404,
+          "restored": 200,
+          "viewport": [
+            320,
+            600
+          ]
+        },
+        {
+          "check": "actual candidate invitation origin contract",
+          "result": "pass",
+          "configuredClipboard": null,
+          "pngPreviewRetained": true
+        },
+        {
+          "check": "nginx browser network scope and repaired artifact integrity",
+          "result": "pass",
+          "staticRequests": 98,
+          "repairedMatchesManifest": true
+        },
+        {
+          "check": "browser direct and reload through actual nginx, resource 404 recovery",
+          "result": "pass",
+          "address": {
+            "ipAddress": "127.0.0.1",
+            "port": 35609
+          },
+          "missing": 404,
+          "restored": 200,
+          "viewport": [
+            320,
+            600
+          ]
+        },
+        {
+          "check": "actual candidate invitation origin contract",
+          "result": "pass",
+          "configuredClipboard": "https://mindquiz.example/candidate/tests/spirit-animal/",
+          "pngPreviewRetained": true
+        },
+        {
+          "check": "nginx browser network scope and repaired artifact integrity",
+          "result": "pass",
+          "staticRequests": 127,
+          "repairedMatchesManifest": true
+        }
+      ]
+    },
+    {
+      "job": "candidate-artifact",
+      "name": "Verify the V3.2 exact-source ZIP and loopback boundary",
+      "command": "MQ_DELIVERY_PROFILE=v32 node --test tests/ci/candidate-delivery.test.mjs",
+      "started_utc": "2026-12-12T15:29:41Z",
+      "exit": 0,
+      "seconds": 4.99,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    {
+      "job": "local",
+      "name": "Clean source after tests",
+      "command": "test -z \"$(git status --porcelain)\" && test \"$(git rev-parse HEAD)\" = \"$GITHUB_SHA\"",
+      "started_utc": "2026-12-12T15:31:30Z",
+      "exit": 0,
+      "seconds": 0.01
+    }
+  ],
+  "nginx_probe": {
+    "command": "MQ_CHROMIUM_EXECUTABLE=$PLAYWRIGHT_BROWSERS_PATH/chromium-1194/chrome-linux/chrome node tests/ci/candidate-nginx-browser.mjs ../tmp/mindquiz-nginx-configured ../tmp https://mindquiz.example",
+    "exit": 0,
+    "log_sha256": "eb1e4fe44adb0cb1617802f83de165e4ad4ed335e91d162e2f179d6bfef29d67"
+  },
+  "initial_driver_exit": 1,
+  "rechecked_steps": [
+    {
+      "job": "api",
+      "step": "Test isolated local API",
+      "exit": 0
+    },
+    {
+      "job": "guarded-browser",
+      "step": "Test accounts with the real API and isolated SQLite",
+      "exit": 0
+    },
+    {
+      "job": "candidate-artifact",
+      "step": "Verify the candidate Nginx deployment shape",
+      "exit": 0
+    }
+  ]
+}

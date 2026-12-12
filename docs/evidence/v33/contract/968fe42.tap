@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: blank drafts remain editable but cannot be run, exported as valid or admitted
+ok 1 - blank drafts remain editable but cannot be run, exported as valid or admitted
+  ---
+  duration_ms: 6.448526
+  type: 'test'
+  ...
+# Subtest: the five editable banks pass the actual registry, keep source identity and prove each report with a real answer vector
+ok 2 - the five editable banks pass the actual registry, keep source identity and prove each report with a real answer vector
+  ---
+  duration_ms: 65.455564
+  type: 'test'
+  ...
+# Subtest: a copy has a distinct identity, cannot borrow another bank ID or substitute source versions
+ok 3 - a copy has a distinct identity, cannot borrow another bank ID or substitute source versions
+  ---
+  duration_ms: 0.45266
+  type: 'test'
+  ...
+# Subtest: axis digests separate text, scores, explanations and row order, and are rechecked after import
+ok 4 - axis digests separate text, scores, explanations and row order, and are rechecked after import
+  ---
+  duration_ms: 27.132145
+  type: 'test'
+  ...
+# Subtest: field errors reject invalid IDs, scores, directions, themes, policies and proof claims before real scoring
+ok 5 - field errors reject invalid IDs, scores, directions, themes, policies and proof claims before real scoring
+  ---
+  duration_ms: 18.992889
+  type: 'test'
+  ...
+# Subtest: untrusted JSON keys, duplicate fields, oversized values and unsupported shapes cannot become executable content
+ok 6 - untrusted JSON keys, duplicate fields, oversized values and unsupported shapes cannot become executable content
+  ---
+  duration_ms: 3.759747
+  type: 'test'
+  ...
+# Subtest: text risks and design warnings are distinct from structural errors
+ok 7 - text risks and design warnings are distinct from structural errors
+  ---
+  duration_ms: 0.421373
+  type: 'test'
+  ...
+# Subtest: ordinary, extreme and three-way tie vectors, retained IDs after reorder, modified auxiliary and near scores
+ok 8 - ordinary, extreme and three-way tie vectors, retained IDs after reorder, modified auxiliary and near scores
+  ---
+  duration_ms: 1.635887
+  type: 'test'
+  ...
+# Subtest: missing, illegal, duplicate and mismatched answers cannot produce a product report
+ok 9 - missing, illegal, duplicate and mismatched answers cannot produce a product report
+  ---
+  duration_ms: 0.736947
+  type: 'test'
+  ...
+# Subtest: reachability proves small impossibility, uses strict margins for large spaces and never guesses from missed witnesses
+ok 10 - reachability proves small impossibility, uses strict margins for large spaces and never guesses from missed witnesses
+  ---
+  duration_ms: 1.195255
+  type: 'test'
+  ...
+# Subtest: search prefers a sole winner when found, while preserving genuine tie witnesses
+ok 11 - search prefers a sole winner when found, while preserving genuine tie witnesses
+  ---
+  duration_ms: 0.961865
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 240.264647

@@ -3675,12 +3675,13 @@
         "docs/evidence/v32/final/delivery.json",
         "docs/evidence/v32/final/private-delivery-status.json",
         "docs/evidence/v32/final/windows-hosted-summary.json",
-        "docs/evidence/v32/final/v32-browser-download.jsonl"
+        "docs/evidence/v32/final/v32-browser-download.jsonl",
+        "docs/evidence/v33/delivery/README.md"
       ],
       "attempts": 4,
       "blocker": "云环境可本机浏览器下载，Google Drive 外传被自动审批拒绝，负责人电脑直收尚无可验证渠道。",
       "unblock_when": "明确授权把该精确内部 ZIP 上传到指定的仅所有者可见私有位置，并由负责人核对所得摘要。",
-      "next": "干净制品、真实浏览器下载、Windows 托管均通过；保留负责人直收待审批。"
+      "next": "按 RC15 在负责人设备由本人复建、启动和停止并核实结果，或取得指定接收方、目的地及制品的私有授权。"
     },
     {
       "id": "MQD-117",
@@ -3755,24 +3756,27 @@
       "depends_on": [
         "MQD-118"
       ],
-      "status": "RUNNING",
+      "status": "BLOCKED",
       "acceptance": [
         "复现旧 V3.1 与当前窄屏实例及独立桌面对照",
         "真实 Back→Forward→Back 后焦点与滚动回到原触发卡",
         "重开保持新答卷，保持真实点击和直达回退"
       ],
       "files": [
-        "scripts/internal-candidate/stable-boot-extension.mjs"
+        "scripts/internal-candidate/stable-boot-extension.mjs",
+        "tests/ci/product-history-focus-browser.mjs",
+        ".github/workflows/quality.yml"
       ],
-      "tested_code": "4badf89af2e42db9552c02a9fe36c99324c27167",
+      "tested_code": "cafe356347ac5fd4afbd5f37ed499ceb89abdea9",
       "evidence": [
         "docs/evidence/v32/layout/rapid-native-focus/",
-        "docs/evidence/v32/layout/mqd119/README.md"
+        "docs/evidence/v32/layout/mqd119/README.md",
+        "docs/evidence/v33/navigation/README.md"
       ],
-      "attempts": 2,
-      "blocker": null,
-      "unblock_when": null,
-      "next": "核验补丁、原生连续历史、短屏、清理与续答。对照静态 WebKit，保留未决组合。",
+      "attempts": 3,
+      "blocker": "Linux WebKit 26 在两种连续刷新组合中崩溃，冻结版和独立 HTML 均复现。真实 Safari 待验。",
+      "unblock_when": "锁定浏览器环境修正或确认支持版本后重验两个刷新组合及三组夹具。设备单列 MQD-017。",
+      "next": "保留十二项焦点修复。27.2 独立对照已通过，不能据此关闭整项。",
       "resumed_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
       "track": "A"
     },
@@ -3784,7 +3788,7 @@
       "user_value": "用同一题库完成校验和真实计分",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
       "acceptance": [
         "拒绝未知字段、非法引用及伪造批准",
@@ -3794,12 +3798,14 @@
         "scripts/content-workbench/contract.js",
         "tests/ci/workbench-contract.test.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "968fe4247355a953007d3103291c5db5aae1b9ad",
+      "evidence": [
+        "docs/evidence/v33/contract/README.md"
+      ],
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "拒绝未知字段、非法引用及伪造批准"
+      "next": "在修改引擎或格式时复验独立计分和可达性边界。"
     },
     {
       "id": "MQD-121",
@@ -3811,7 +3817,7 @@
       "depends_on": [
         "MQD-120"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
       "acceptance": [
         "五项可复制与修订，空白可新建",
@@ -3821,12 +3827,15 @@
         "scripts/content-workbench/",
         "scripts/serve-content-inspector.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "968fe4247355a953007d3103291c5db5aae1b9ad",
+      "evidence": [
+        "docs/evidence/v33/cases/README.md",
+        "docs/evidence/v33/contract/README.md"
+      ],
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "五项可复制与修订，空白可新建"
+      "next": "已支持单稿回读和页内回退。跨会话多个快照的恢复由 MQD-127 跟进。"
     },
     {
       "id": "MQD-122",
@@ -3838,7 +3847,7 @@
       "depends_on": [
         "MQD-120"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
       "acceptance": [
         "复用生命周期、引擎与报告",
@@ -3847,12 +3856,15 @@
       "files": [
         "scripts/content-workbench/runtime.js"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "968fe4247355a953007d3103291c5db5aae1b9ad",
+      "evidence": [
+        "docs/evidence/v33/runtime/README.md",
+        "docs/evidence/v33/cases/reviewed-runs.json"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "复用生命周期、引擎与报告"
+      "next": "保持预览与 D 同一投影。真实设备与读屏按 MQD-017。"
     },
     {
       "id": "MQD-123",
@@ -3865,21 +3877,28 @@
         "MQD-120",
         "MQD-122"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
       "acceptance": [
         "限定来源、摘要与批准范围，拒绝篡改",
         "A/B/C、普通制品和编辑器隔离"
       ],
       "files": [
-        "scripts/build-workbench-candidate.mjs"
+        "scripts/build-workbench-candidate.mjs",
+        "scripts/candidate-build/policy.mjs",
+        "scripts/content-workbench/start.js",
+        "scripts/content-workbench/candidate.html"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "968fe4247355a953007d3103291c5db5aae1b9ad",
+      "evidence": [
+        "docs/evidence/v33/cases/README.md",
+        "docs/evidence/v33/cases/admissions.json",
+        "docs/evidence/v33/cases/internal-review.md"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "限定来源、摘要与批准范围，拒绝篡改"
+      "next": "固定单项 D。替换文件需新摘要、独立预期与审读。"
     },
     {
       "id": "MQD-124",
@@ -3893,7 +3912,7 @@
         "MQD-122",
         "MQD-123"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
       "acceptance": [
         "逐项比较十二项，完整界面创建及导出",
@@ -3903,12 +3922,14 @@
         "tests/ci/workbench-cases-browser.mjs",
         "scripts/content-workbench/examples/"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "968fe4247355a953007d3103291c5db5aae1b9ad",
+      "evidence": [
+        "docs/evidence/v33/cases/README.md"
+      ],
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "逐项比较十二项，完整界面创建及导出"
+      "next": "在获同意的观察中确认三个方向的实际可理解性。"
     },
     {
       "id": "MQD-125",
@@ -3918,7 +3939,7 @@
       "user_value": "用可信精确提交在独立目录体验",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
       "acceptance": [
         "三种范围校验，环回启动、停止和清理",
@@ -3927,14 +3948,18 @@
       "files": [
         "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
         "docs/RC15.md",
-        "docs/RC21-RELEASE-DECISIONS.md"
+        "docs/RC21-RELEASE-DECISIONS.md",
+        ".github/workflows/windows-delivery.yml",
+        "tests/ci/rebuild-candidate.ps1"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 1,
+      "tested_code": "65811a7c0f022968c8ff182dd7208201424fcebb",
+      "evidence": [
+        "docs/evidence/v33/delivery/README.md"
+      ],
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "三种范围校验，环回启动、停止和清理"
+      "next": "负责人实机独立走 MQD-116，五个 P0 均未签收。"
     },
     {
       "id": "MQD-126",
@@ -3954,12 +3979,42 @@
         ".github/workflows/quality.yml",
         "docs/V3.3.review.json"
       ],
+      "tested_code": "b8b962f4f8a7fce693893f7125ffcd11f744d9db",
+      "evidence": [
+        "docs/evidence/v33/linux/quality.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "核对 b8b962f 两个工作流及本机独立复验。"
+    },
+    {
+      "id": "MQD-127",
+      "stage": "V3.3",
+      "track": "B",
+      "title": "跨会话合并已导出版本并安全回退",
+      "user_value": "重新打开工作台后可对照不同日期的文件，不再需要保留原标签页",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-121"
+      ],
+      "status": "RUNNING",
+      "started_from": "b8b962f4f8a7fce693893f7125ffcd11f744d9db",
+      "acceptance": [
+        "乱序选取同一题库的多份文件，按草稿版本回读、比较和恢复为新版本",
+        "拒绝异源、损坏、冲突和超限批次，保护未保存修改，双引擎复验"
+      ],
+      "files": [
+        "scripts/content-workbench/editor.js",
+        "scripts/content-workbench/index.html",
+        "tests/ci/workbench-cases-boundaries.mjs"
+      ],
       "tested_code": null,
       "evidence": [],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "精确记录 Linux 六项及 Windows 状态"
+      "next": "界面一次选择最多 12 个已导出文件，全部复核通过后再改变编辑状态。"
     }
   ]
 }
