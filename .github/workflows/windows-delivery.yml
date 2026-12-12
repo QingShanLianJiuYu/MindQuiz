@@ -9,7 +9,7 @@ on:
       - 'tests/ci/rebuild-candidate.ps1'
       - 'scripts/package-candidate.mjs'
       - 'scripts/candidate-delivery/**'
-      - 'docs/evidence/v38/profiles.json'
+      - 'docs/evidence/v39/profiles.json'
       - 'scripts/build-candidate.mjs'
       - 'scripts/build-internal-candidate.mjs'
       - 'scripts/internal-candidate/**'
