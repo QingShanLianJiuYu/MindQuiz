@@ -1,0 +1,104 @@
+{
+  "commit": "11831eade4ee9c75928e7d637a6e4c0b1effb2c9",
+  "profiles": [
+    {
+      "name": "five",
+      "manifest_sha256": "b2d47feff3ffbd12e33c291e647a0fdd36452bf9e1da9bbaa846fedb713fd8e4",
+      "file_count": 46,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "changed_from_0a2c541": [
+        "css/product-candidate.css",
+        "js/candidate-entry.js",
+        "js/productReportPresentation.js",
+        "js/productView.js",
+        "js/quizModal.js"
+      ]
+    },
+    {
+      "name": "six",
+      "manifest_sha256": "3c53807efd82e2ab24b2f6148b5179fd0fa7bd958a65b76b62a0939b89dbc10f",
+      "file_count": 52,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "tide-letter-story"
+      ],
+      "changed_from_0a2c541": [
+        "css/product-candidate.css",
+        "js/candidate-entry.js",
+        "js/productReportPresentation.js",
+        "js/productView.js",
+        "js/quizModal.js"
+      ]
+    },
+    {
+      "name": "v32",
+      "manifest_sha256": "1224a6d793453b9aebd2bcbda87154152b8ede6f1ade2372b9d129edb8b06904",
+      "file_count": 92,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice",
+        "observation-challenge",
+        "tide-letter-story"
+      ],
+      "report_only": [
+        "daily-reset-reflection"
+      ],
+      "changed_from_0a2c541": [
+        "css/product-candidate.css",
+        "js/candidate-entry.js",
+        "js/productReportPresentation.js",
+        "js/productView.js",
+        "js/quizModal.js"
+      ]
+    },
+    {
+      "name": "resume-task",
+      "manifest_sha256": "66e8265fe64cf2de6b14b4eb9afa528a428e97876122a3697ac9db90068efb14",
+      "file_count": 20,
+      "catalog": [
+        "resume-task"
+      ],
+      "changed_from_0a2c541": [
+        "css/product-candidate.css",
+        "internal/runtime.js",
+        "js/productReportPresentation.js",
+        "js/productView.js",
+        "js/quizModal.js"
+      ]
+    },
+    {
+      "name": "night-shop",
+      "manifest_sha256": "9013897937b4f5484474a6d2aa4237450eb95d1988956f586de49de522ad476f",
+      "catalog": [
+        "night-shop"
+      ],
+      "file_count": 22,
+      "changed_from_0a2c541": [
+        "css/product-candidate.css",
+        "internal/runtime.js",
+        "js/productReportPresentation.js",
+        "js/productView.js",
+        "js/quizModal.js"
+      ]
+    }
+  ],
+  "compared_with": "0a2c54196ccb82f0324b7c2de95a69e9cec1c3c5"
+}
