@@ -1,0 +1,110 @@
+{
+  "base": "196bec8dbf627c4664da1450e36253f69a8d5d57",
+  "original": "beeb059dc7858e6e59323870e0602913703f7e42",
+  "trial": {
+    "trial": {
+      "files": 46,
+      "sha256": "5ccb95cae2a52e0a81b4692ea0b3c9c6a52f741caddb9cc34e842f92bb0e9c01",
+      "changed": [
+        "js/candidate-entry.js",
+        "js/productContent.js",
+        "js/productStorage.js",
+        "js/productView.js"
+      ]
+    },
+    "C": {
+      "files": 92,
+      "sha256": "7568d3901455d499955ddaec68c421deae4feadba4b61dd59867145f9a7ee13d",
+      "changed": [
+        "js/candidate-entry.js",
+        "js/productContent.js",
+        "js/productStorage.js",
+        "js/productView.js"
+      ]
+    },
+    "D": {
+      "files": 20,
+      "sha256": "0b2a604db83f2ef4488c0fafbcac6ec8ac835dc170cd2aa8bfb6ddbd51b2b358",
+      "changed": [
+        "js/productContent.js"
+      ]
+    }
+  },
+  "commands": {
+    "unit": {
+      "command": "node --test tests/ci/workbench-*.test.mjs tests/ci/content-inspector.test.mjs tests/ci/candidate-build.test.mjs tests/ci/content-registry.test.mjs",
+      "exit": 0,
+      "sha256": "afcfa0a4e464ab0d6cb4df48c93fcde38a49b174e05e8076a2ac86ccd246608a",
+      "tests": [
+        "# tests 68",
+        "# suites 0",
+        "# pass 68",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 5370.247324"
+      ]
+    },
+    "chromium-old-and-new": {
+      "command": "node ../history.mjs \"/workspace/work/studio/beeb059dc/source\" \"/workspace/work/studio/beeb059dc/a\" .. chromium",
+      "exit": 0,
+      "sha256": "74ff7e747a515702a6d9c74246bcb9a99df8146d5d8b14e80ac1bc13ea377499"
+    },
+    "webkit-old-and-new": {
+      "command": "node ../history.mjs \"/workspace/work/studio/beeb059dc/source\" \"/workspace/work/studio/beeb059dc/a\" .. webkit",
+      "exit": 0,
+      "sha256": "89fd08ba91fb614d76a6f6f5978ffb08ffdb9b57ab5a764bb6d893b2df8728f3"
+    },
+    "chromium-two-tabs-A": {
+      "command": "node \"/workspace/MindQuiz/docs/evidence/v33/report-concurrency/two-tabs.mjs\" .. chromium",
+      "exit": 0,
+      "sha256": "3eefc9d804f402835743b53e69082ca89cfce81474265e8b7d61908820d7ac17"
+    },
+    "webkit-two-tabs-A": {
+      "command": "node \"/workspace/MindQuiz/docs/evidence/v33/report-concurrency/two-tabs.mjs\" .. webkit",
+      "exit": 0,
+      "sha256": "3810d713eb35a6dc2896b8adccc6a849330bd7cdd1f36460120cb71b81a04680"
+    },
+    "chromium-two-tabs-C": {
+      "command": "node ../internal.mjs .. chromium",
+      "exit": 0,
+      "sha256": "35d0da533d74a0c7d958150e845d78087e0936a1c9ed76a24a35c204725153ed"
+    },
+    "webkit-two-tabs-C": {
+      "command": "node ../internal.mjs .. webkit",
+      "exit": 0,
+      "sha256": "af5ceadba24337dcb125db50cb38942dbc260969acea194c41f4f384ed54c5e5"
+    },
+    "chromium-rapid-C": {
+      "command": "node tests/ci/product-history-focus-browser.mjs ../C",
+      "exit": 0,
+      "sha256": "76b70e1ab03cf282a593bf0bfb73b8f2cdf110f65995178a611c485515efec56"
+    },
+    "webkit-rapid-C": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs ../C",
+      "exit": 0,
+      "sha256": "3781ec636d7434623047fca3ffa676e86c723cb847b090d0eac725e30c0c399c"
+    },
+    "chromium-editor": {
+      "command": "node tests/ci/workbench-cases-browser.mjs ../C",
+      "exit": 0,
+      "sha256": "17872e6539a39c74994f9be19f837bbcc37d8aa3e33f4dbca589695a3f9df3d8"
+    },
+    "chromium-play-D": {
+      "command": "node tests/ci/workbench-cases-browser.mjs --candidate ../D",
+      "exit": 0,
+      "sha256": "89501cc769c44bbc49bc41ba0d4397634795d4b37ba88f0059e78d9466a894ee"
+    },
+    "webkit-editor": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-browser.mjs ../C",
+      "exit": 0,
+      "sha256": "8f5be1d3afcdb21da68e715c19e0580ce5da75e6fc7c07684ef9caf7d395599a"
+    },
+    "webkit-play-D": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-browser.mjs --candidate ../D",
+      "exit": 0,
+      "sha256": "f6c601507fc250c19df9bf0e366d1218e569c34774edae7ccbe8dd0cbd78f393"
+    }
+  }
+}

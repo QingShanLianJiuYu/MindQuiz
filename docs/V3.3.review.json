@@ -495,22 +495,45 @@
       "stage": "V3.3",
       "track": "C",
       "title": "报告依据和摘要保护在独立候选中的组合回归",
+      "status": "VERIFIED",
+      "started_from": "196bec8dbf627c4664da1450e36253f69a8d5d57",
+      "tested_commit": "196bec8dbf627c4664da1450e36253f69a8d5d57",
+      "files": [
+        "docs/evidence/v33/combined/"
+      ],
+      "evidence": [
+        "docs/evidence/v33/combined/README.md",
+        "docs/evidence/v33/combined/matrix.json"
+      ],
+      "problem": "在同一份可运行版本中确认解释依据、保存和清除互不干扰，再决定晋升范围",
+      "simplification_and_reuse": "合用隔离补丁，沿用原始构建与浏览器路径",
+      "cost_and_rollback": "视图提取依赖源码结构，调整新增条件后仍逐项核验，停用副本即可回退",
+      "privacy_and_history": "旧摘要保持原始版本，双页清除后拒绝过期确认",
+      "path": "68 项 Node 与 12 次浏览器进程，三范围分别重建和比对",
+      "limits": "仅限试作，六项、完整托管、实体机和同时保存待验",
+      "next": "继续确认期间另一页保存新摘要与两页首次保存。组合副本不得沿用原版本托管结论。"
+    },
+    {
+      "task": "MQD-136",
+      "stage": "V3.3",
+      "track": "A",
+      "title": "多标签主动保存同项摘要的冲突边界",
       "status": "READY",
       "started_from": null,
       "tested_commit": null,
       "files": [
-        "docs/evidence/v33/report-compat/prepare.sh",
-        "docs/evidence/v33/report-concurrency/prepare.sh"
+        "docs/evidence/v33/report-concurrency/two-tabs.mjs",
+        "docs/evidence/v33/combined/prepare.sh"
       ],
       "evidence": [],
-      "problem": "在同一份可运行版本中确认解释依据、保存和清除互不干扰，再决定晋升范围",
-      "next": "从当前分支干净副本合用 MQD-131 窄版与 MQD-132、133、134 补丁。核对 D 提取锚点及新旧版本行为后再决定集成。"
+      "problem": "避免两次主动保存相互覆盖后两页同时显示成功",
+      "next": "从 MQD-135 组合副本开始。保留清除用例，新增两个实际同源页分别主动保存不同角色的路径。"
     }
   ],
   "task_queue": {
-    "total": 135,
+    "total": 136,
     "by_status": {
-      "VERIFIED": 124,
+      "VERIFIED": 125,
       "NEEDS_APPROVAL": 5,
       "BLOCKED": 4,
       "DEFERRED": 1,
@@ -582,6 +605,14 @@
     "docs/evidence/v33/cases/internal-review.md",
     "docs/evidence/v33/cases/reviewed-runs.json",
     "docs/evidence/v33/cases/runs.json",
+    "docs/evidence/v33/combined/README.md",
+    "docs/evidence/v33/combined/check.py",
+    "docs/evidence/v33/combined/driver-first.log",
+    "docs/evidence/v33/combined/first-matrix.json",
+    "docs/evidence/v33/combined/first.log",
+    "docs/evidence/v33/combined/matrix.json",
+    "docs/evidence/v33/combined/prepare.sh",
+    "docs/evidence/v33/combined/projection.patch",
     "docs/evidence/v33/contract/691dc2a.jsonl",
     "docs/evidence/v33/contract/691dc2a.tap",
     "docs/evidence/v33/contract/907ecae.tap",

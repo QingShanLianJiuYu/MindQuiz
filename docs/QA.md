@@ -22,6 +22,8 @@
 
 另在 `beeb059` 干净检出执行两次 `node docs/evidence/v33/integration/keyboard.mjs "$S/source" "$S/v32" "$engine"`，其中 `S` 为含源码和制品的外部目录，`engine` 分别是 chromium 和 webkit，均退出 0。[焦点记录](evidence/v33/integration/keyboard.jsonl)覆盖从页面起点依次用 Tab、Enter、Shift+Tab、键盘文本输入和数字键完成修订、改名、实际下载 v2、人工确认按钮、预览和首题选择。无鼠标点击，程序校验了原始下载内容。这里没有运行读屏软件。
 
+[MQD-135 本机组合试验](evidence/v33/combined/README.md)用 `196bec8` 加五个试作补丁在独立目录重建。68 项测试和 12 次双浏览器进程均通过。实际代码由基线及补丁共同确定，未进入常规制品。原始投影检查失败、驱动错误和无效测试地址另附。
+
 ## 早期基线
 
 ## 目标

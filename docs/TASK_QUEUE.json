@@ -4239,22 +4239,51 @@
         "MQD-132",
         "MQD-134"
       ],
-      "status": "READY",
-      "started_from": null,
+      "status": "VERIFIED",
+      "started_from": "196bec8dbf627c4664da1450e36253f69a8d5d57",
       "acceptance": [
         "对照独立五项和十二项候选，核对报告与历史各版本、正常保存、取消及跨页冲突",
         "核对题库、资产、历史、D 投影与回退，任何集成均须先过完整门禁，原制品可重建"
       ],
       "files": [
-        "docs/evidence/v33/report-compat/prepare.sh",
-        "docs/evidence/v33/report-concurrency/prepare.sh"
+        "docs/evidence/v33/combined/"
+      ],
+      "tested_code": "196bec8dbf627c4664da1450e36253f69a8d5d57",
+      "evidence": [
+        "docs/evidence/v33/combined/README.md",
+        "docs/evidence/v33/combined/matrix.json"
+      ],
+      "attempts": 4,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "继续确认期间另一页保存新摘要与两页首次保存。组合副本不得沿用原版本托管结论。"
+    },
+    {
+      "id": "MQD-136",
+      "stage": "V3.3",
+      "track": "A",
+      "title": "多标签主动保存同项摘要的冲突边界",
+      "user_value": "避免两次主动保存相互覆盖后两页同时显示成功",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-135"
+      ],
+      "status": "READY",
+      "started_from": null,
+      "acceptance": [
+        "实测另页替换同项、两页接近同时首次保存，逐页核对告知和最终条目",
+        "比较写入序列化和冲突拒绝的范围，保护现有单条历史、主动清除、隐私和旧版回退"
+      ],
+      "files": [
+        "docs/evidence/v33/report-concurrency/two-tabs.mjs",
+        "docs/evidence/v33/combined/prepare.sh"
       ],
       "tested_code": null,
       "evidence": [],
       "attempts": 0,
       "blocker": null,
       "unblock_when": null,
-      "next": "从当前分支干净副本合用 MQD-131 窄版与 MQD-132、133、134 补丁。核对 D 提取锚点及新旧版本行为后再决定集成。"
+      "next": "从 MQD-135 组合副本开始。保留清除用例，新增两个实际同源页分别主动保存不同角色的路径。"
     }
   ]
 }

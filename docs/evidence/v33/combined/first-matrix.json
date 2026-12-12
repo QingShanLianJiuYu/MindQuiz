@@ -1,0 +1,112 @@
+{
+  "base": "196bec8dbf627c4664da1450e36253f69a8d5d57",
+  "original": "beeb059dc7858e6e59323870e0602913703f7e42",
+  "trial": {
+    "trial": {
+      "files": 46,
+      "sha256": "5ccb95cae2a52e0a81b4692ea0b3c9c6a52f741caddb9cc34e842f92bb0e9c01",
+      "changed": [
+        "js/candidate-entry.js",
+        "js/productContent.js",
+        "js/productStorage.js",
+        "js/productView.js"
+      ]
+    },
+    "C": {
+      "files": 92,
+      "sha256": "7568d3901455d499955ddaec68c421deae4feadba4b61dd59867145f9a7ee13d",
+      "changed": [
+        "js/candidate-entry.js",
+        "js/productContent.js",
+        "js/productStorage.js",
+        "js/productView.js"
+      ]
+    },
+    "D": {
+      "files": 20,
+      "sha256": "0b2a604db83f2ef4488c0fafbcac6ec8ac835dc170cd2aa8bfb6ddbd51b2b358",
+      "changed": [
+        "js/productContent.js"
+      ]
+    }
+  },
+  "commands": {
+    "unit": {
+      "command": "node --test tests/ci/workbench-*.test.mjs tests/ci/content-inspector.test.mjs tests/ci/candidate-build.test.mjs tests/ci/content-registry.test.mjs",
+      "exit": 0,
+      "sha256": "07aa93bb61a71aa176aa90d6e2bdc0b51405f8e41c95ea827e53360c0832e152",
+      "tests": [
+        "# tests 68",
+        "# suites 0",
+        "# pass 68",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 3532.298875"
+      ]
+    },
+    "chromium-old-and-new": {
+      "command": "node ../history.mjs \"/workspace/work/studio/beeb059dc/source\" \"/workspace/work/studio/beeb059dc/a\" .. chromium",
+      "exit": 0,
+      "sha256": "1289f291794c1551dce5e00eec8611d0ac4239896a42840e72329cffe48f762f"
+    },
+    "webkit-old-and-new": {
+      "command": "node ../history.mjs \"/workspace/work/studio/beeb059dc/source\" \"/workspace/work/studio/beeb059dc/a\" .. webkit",
+      "exit": 0,
+      "sha256": "d8d2dd26b0be9a3e3ec1361f0d302507bb4365fbab3e907c907b25d082694a77"
+    },
+    "chromium-two-tabs-A": {
+      "command": "node \"/workspace/MindQuiz/docs/evidence/v33/report-concurrency/two-tabs.mjs\" .. chromium",
+      "exit": 0,
+      "sha256": "c7a92a695fd9da9e3327f7fee8ec121052f8e6b703b9edc05f6a45d742184606"
+    },
+    "chromium-two-tabs-C": {
+      "command": "node ../internal.mjs .. chromium",
+      "exit": 1,
+      "sha256": "750804a6d33956580ada884350263a17e62b700b3279a6572d82065b4b2256e3",
+      "error": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n{\"engine\":\"chromium\",\"version\":\"141.0.7390.37\",\"digest\":\"7568d3901455d499955ddaec68c421deae4feadba4b61dd59867145f9a7ee13d\",\"origin\":\"http://127.0.0.1:40791\"}\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\npage.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"undefinedtests/spirit-animal\", waiting until \"load\"\u001b[22m\n\n    at answer (/workspace/work/studio/combined2/internal.mjs:29:14)\n    at /workspace/work/studio/combined2/internal.mjs:44:9 {\n  name: 'Error'\n}\n\nNode.js v22.23.5\n"
+    },
+    "webkit-two-tabs-A": {
+      "command": "node \"/workspace/MindQuiz/docs/evidence/v33/report-concurrency/two-tabs.mjs\" .. webkit",
+      "exit": 0,
+      "sha256": "dc7b0d27f37144daddcded12723df2e24be1dc0bed21b7714811f3e274d47629"
+    },
+    "webkit-two-tabs-C": {
+      "command": "node ../internal.mjs .. webkit",
+      "exit": 1,
+      "sha256": "1448398fe34636c630b32fc531db3cdab56ebc4db66dd45eea504d9363503a3e",
+      "error": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n{\"engine\":\"webkit\",\"version\":\"26.0\",\"digest\":\"7568d3901455d499955ddaec68c421deae4feadba4b61dd59867145f9a7ee13d\",\"origin\":\"http://127.0.0.1:36719\"}\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\npage.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"undefinedtests/spirit-animal\", waiting until \"load\"\u001b[22m\n\n    at answer (/workspace/work/studio/combined2/internal.mjs:29:14)\n    at /workspace/work/studio/combined2/internal.mjs:44:9 {\n  name: 'Error'\n}\n\nNode.js v22.23.5\n"
+    },
+    "chromium-rapid-C": {
+      "command": "node tests/ci/product-history-focus-browser.mjs ../C",
+      "exit": 0,
+      "sha256": "76b70e1ab03cf282a593bf0bfb73b8f2cdf110f65995178a611c485515efec56"
+    },
+    "webkit-rapid-C": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-focus-browser.mjs ../C",
+      "exit": 0,
+      "sha256": "3781ec636d7434623047fca3ffa676e86c723cb847b090d0eac725e30c0c399c"
+    },
+    "chromium-editor": {
+      "command": "node tests/ci/workbench-cases-browser.mjs ../C",
+      "exit": 0,
+      "sha256": "17872e6539a39c74994f9be19f837bbcc37d8aa3e33f4dbca589695a3f9df3d8"
+    },
+    "chromium-play-D": {
+      "command": "node tests/ci/workbench-cases-browser.mjs --candidate ../D",
+      "exit": 0,
+      "sha256": "89501cc769c44bbc49bc41ba0d4397634795d4b37ba88f0059e78d9466a894ee"
+    },
+    "webkit-editor": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-browser.mjs ../C",
+      "exit": 0,
+      "sha256": "8f5be1d3afcdb21da68e715c19e0580ce5da75e6fc7c07684ef9caf7d395599a"
+    },
+    "webkit-play-D": {
+      "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/workbench-cases-browser.mjs --candidate ../D",
+      "exit": 0,
+      "sha256": "f6c601507fc250c19df9bf0e366d1218e569c34774edae7ccbe8dd0cbd78f393"
+    }
+  }
+}

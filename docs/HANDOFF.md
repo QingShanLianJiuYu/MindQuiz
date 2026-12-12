@@ -36,7 +36,7 @@ Windows 上也可在已核对的准确源码目录用 PowerShell 7 运行上述 
 
 ### 研发恢复点
 
-按 [MQD-135](TASK_QUEUE.json) 继续。以干净副本组合[动物报告呈现](evidence/v33/report-compat/README.md)与[摘要保护](evidence/v33/report-concurrency/README.md)的试作，先核对实际差异、D 视图提取与新旧版本回退。普通五项仍按同一测试仅留最新一次主动保存摘要，尚无替换确认。恢复前核对最新分支、[任务状态](TASK_QUEUE.json)和受测 SHA。
+从 [MQD-135 的复建命令](evidence/v33/combined/README.md) 恢复，先核对最新分支、[任务状态](TASK_QUEUE.json)及受测 SHA。在同一浏览器上下文的两个页面扩展[已有清除场景](evidence/v33/report-concurrency/two-tabs.mjs)，另行验证第二页替换同项和两页同时首次保存。保留各自报告提示和最终历史字段。普通五项仍按同一测试仅留最新一次主动保存摘要，当前发行源尚无替换确认。
 
 ## V3.2 历史交接
 

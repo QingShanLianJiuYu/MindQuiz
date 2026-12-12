@@ -1,0 +1,13 @@
+--- a/scripts/content-workbench/project-view.mjs
++++ b/scripts/content-workbench/project-view.mjs
+@@ -52,8 +52,9 @@
+   }
+   change('useTopic(container, test.id)', 'useTopic(container, test.theme)', 3);
+   change('candidateTopic(test.id)', 'candidateTopic(test.theme)');
++  change("(test.reportKind === 'communication' || (test.reportKind === 'character' &&\n" +
++    "      test.versions.report === 'spirit-animal-v33-report-trial-v3'))", "test.reportKind === 'workbench'");
+   change("test.reportKind === 'character'", "test.reportKind === 'workbench'", 3);
+-  change("test.reportKind === 'communication'", "test.reportKind === 'workbench'");
+   change('candidateCharacterArt(winner.key)', 'candidateTopic(winner.asset)?.cover');
+   change('的原创角色插画', '的主题插画');
+   change('续答草稿和结果摘要都需你主动保存，留在此浏览器。', '本次作答仅在当前页面有效。退出或刷新后清除。');

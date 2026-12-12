@@ -7,7 +7,7 @@
 - **P1 · MQD-129 至 131**　动物结果可能只靠辅分居首，同权重的主分有时未进入前两条依据。已在[原候选](evidence/v33/report-basis/README.md)复现，提供[可导入解释试稿](evidence/v33/report-trial/README.md)。正式版本维持原状。需另验旧记录、正式版本标识及新版显示，才可在对应候选关闭此风险。
 - **发布**　MQ-001 至 MQ-005 保持开放。[RC21](RC21-RELEASE-DECISIONS.md) 按项区分可继续的工程工作和外部决定。MQD-017 需实机与读屏，018 需参与者同意，019 需项目映射，116 需负责人实机接收证据。未向其他项目写入。
 
-- **P1 · MQD-133、134**　原版同项再次保存会替换上次摘要。[隔离试作](evidence/v33/report-replace/README.md)已通过首次、取消、确认、回退和清除。[两页冲突](evidence/v33/report-concurrency/README.md)已验证指定时序下的保护。事件任务后重读无法提供跨进程原子写保证。普通制品未更换，MQD-135 继续组合验证。
+- **P1 · MQD-133、134**　原版同项再次保存会替换上次摘要。[隔离试作](evidence/v33/report-replace/README.md)已通过首次、取消、确认、回退和清除。[两页冲突](evidence/v33/report-concurrency/README.md)已验证指定时序下的保护。事件任务后重读无法提供跨进程原子写保证。[MQD-135 组合副本](evidence/v33/combined/README.md)通过限定范围。普通制品未更换，MQD-136 跟进两页主动保存竞争。
 
 ## 既有问题与处理经过
 

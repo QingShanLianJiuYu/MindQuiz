@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/MindQuiz/docs/evidence/v33/combined/check.py", line 49, in <module>
+    run('unit','node --test tests/ci/workbench-*.test.mjs tests/ci/content-inspector.test.mjs tests/ci/candidate-build.test.mjs tests/ci/content-registry.test.mjs')
+  File "/workspace/MindQuiz/docs/evidence/v33/combined/check.py", line 31, in run
+    result=subprocess.run(cmd,cwd=out/'source',shell=True,capture_output=True,stderr=subprocess.STDOUT,timeout=120)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 543, in run
+    raise ValueError('stdout and stderr arguments may not be used '
+ValueError: stdout and stderr arguments may not be used with capture_output.

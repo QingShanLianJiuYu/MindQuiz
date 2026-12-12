@@ -1,0 +1,25 @@
+
+added 1 package in 296ms
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Unexpected product view: test.reportKind === 'character'
+
+4 !== 3
+
+    at change (file:///workspace/work/studio/combined1/source/scripts/content-workbench/project-view.mjs:50:12)
+    at projectView (file:///workspace/work/studio/combined1/source/scripts/content-workbench/project-view.mjs:55:3)
+    at runtimeFiles (file:///workspace/work/studio/combined1/source/scripts/content-workbench/site.mjs:32:42)
+    at async materialize (file:///workspace/work/studio/combined1/source/scripts/build-workbench-candidate.mjs:116:33)
+    at async buildWorkbenchCandidate (file:///workspace/work/studio/combined1/source/scripts/build-workbench-candidate.mjs:144:31)
+    at async file:///workspace/work/studio/combined1/source/scripts/build-workbench-candidate.mjs:209:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 4,
+  expected: 3,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5
