@@ -1,0 +1,25 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+358 !== 320
+
+    at checkLargeBoot (file://qa/before.mjs:82:10)
+    at runNextTicks (node:internal/process/task_queues:64:5)
+    at process.processImmediate (node:internal/timers:452:9)
+    at process.callbackTrampoline (node:internal/async_hooks:130:17)
+    at async sample.width (file://qa/before.mjs:94:19)
+    at async sample (file://qa/before.mjs:41:21)
+    at async file://qa/before.mjs:91:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 358,
+  expected: 320,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

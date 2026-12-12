@@ -5897,12 +5897,55 @@
         "scripts/candidate-build/shell.html",
         "tests/ci/product-stable-boot-browser.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
-      "attempts": 0,
+      "tested_code": "75f82bd775e215bd125bffe5ff4d0448f8cee853",
+      "evidence": [
+        "docs/evidence/v40/README.md",
+        "docs/evidence/v40/profiles.json",
+        "docs/evidence/v40/regression/results.json",
+        "docs/evidence/v40/exits.json",
+        "docs/evidence/v40/local.json",
+        "docs/evidence/v40/windows.json",
+        "docs/evidence/v40/before-0.log",
+        "docs/evidence/v40/before-1.log",
+        "docs/evidence/v40/layout/original/wqy/chromium.jsonl",
+        "docs/evidence/v40/layout/live/default/chromium.jsonl",
+        "docs/evidence/v40/layout/live/wqy/webkit.jsonl",
+        "docs/evidence/v40/regression/chromium-product-stable-boot-browser-c.log",
+        "docs/evidence/v40/regression/webkit-product-stable-boot-browser-c.log"
+      ],
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "用 e26d037 的三组旧版复现，分别验证延迟 15 秒、两次故障后重试与禁用脚本。"
+      "next": "等待 Linux 运行 49021832734，逐项比对来源与结论。"
+    },
+    {
+      "id": "MQD-178",
+      "title": "避免确认开始时的第二次触摸替用户作答",
+      "user_value": "我能先看题再选，续答时之前选过的答案也不应被连点改掉。",
+      "stage": "V4.1",
+      "track": "D",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-162"
+      ],
+      "status": "RUNNING",
+      "started_from": "72d5bff8bc8114e47d8a312735d6134c5eb1aa99",
+      "acceptance": [
+        "从介绍触屏原位连点开始，确认真实选项正好在原按钮下时，第一题仍无选中且计数为 0",
+        "覆盖续答、重新测试、同址草稿已选与未选状态。原位延迟、立即异位、键盘输入和继续导航不受影响",
+        "复验共享模块与独立候选、题间保护、同页冲突和两个浏览器。自动化不代替手机验收"
+      ],
+      "files": [
+        "js/quizModal.js",
+        "js/productView.js",
+        "tests/ci/product-candidate-touch-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "先在 75f82bd 上证实 375×667 首次连点开始会选 D，再核对同一坐标和跨页恢复。"
     }
   ]
 }

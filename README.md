@@ -2,13 +2,13 @@
 
 森林快入夜了，来时的路已经看不清。你会先找地标，还是挑个方向走一段？从一个选择开始，看看自己更像哪个故事角色。也可以把屏幕交给朋友，让对方先猜。
 
-**[在 Windows 上开始](docs/RC15.md)**　[两个人先玩一道](#两个人先玩一道)　[试着改一题](#用工作台改一题)　[当前验收](docs/evidence/v39/README.md)　[研发恢复](docs/HANDOFF.md)
+**[在 Windows 上开始](docs/RC15.md)**　[两个人先玩一道](#两个人先玩一道)　[试着改一题](#用工作台改一题)　[当前验收](docs/evidence/v40/README.md)　[研发恢复](docs/HANDOFF.md)
 
 <img src="docs/evidence/v34/notice/tour/home.png" width="214" alt="首发五项的入口"> <img src="docs/evidence/v34/notice/tour/choice.png" width="214" alt="小店故事的第七题"> <img src="docs/evidence/v34/notice/tour/umbrella.png" width="214" alt="补星修伞铺结局"> <img src="docs/evidence/v34/notice/screens/chromium-role.png" width="214" alt="主动勾选后生成的狐狸角色卡">
 
 ## 第一次玩
 
-在[本机复建说明](docs/RC15.md)里选一个入口。脚本只在这台电脑上启动。以下都是研发分支上的内部体验。
+在[本机复建说明](docs/RC15.md)里选一个入口。脚本只在这台电脑上启动。以下都是研发分支上的内部体验。触屏请只点一次开始、续答或重测。原地连点可能改变答案，正在按 MQD-178 修复。
 
 | 想玩什么 | 脚本选项 | 试一试 |
 | --- | --- | --- |
