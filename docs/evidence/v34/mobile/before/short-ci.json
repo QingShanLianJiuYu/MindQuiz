@@ -1,0 +1,280 @@
+{
+  "sha256": "c9cdb6bd10a5c9c2688d8c32f07726c51c19dcaa1b3da57734078afbfb6cd77e",
+  "scope": "Linux loopback only. Chromium and WebKit mobile touch emulation. Native upward drag via Chromium CDP. WebKit only requests scrollIntoViewIfNeeded when a control is off-screen at 320x568.",
+  "runs": [
+    {
+      "directory": "red3",
+      "manifests": [
+        "e074dedb1649224a3d09b586798a9627681cbec12baf7f9d424446c01ab2a502",
+        "e7ebf7255a709984a35fd7bd7f5d47936479ae179786ffe338dca313e58d0ce7"
+      ],
+      "tests": [
+        {
+          "command": "MQ_INTERNAL_WEBKIT=0 node tests/ci/product-short-screen-browser.mjs <a>",
+          "log": "red3/logs/a-0.out",
+          "sha256": "4883882436af41c3cb019037fa64cd3a29d3d7546853cb2d40f94e71294d7b0a",
+          "exit": 1,
+          "firstError": "AssertionError [ERR_ASSERTION]: 375x667 Q1 D {\"top\":550.8125,\"bottom\":624,\"visible\":false,\"point\":[187.5,587.40625],\"height\":73.1875}",
+          "passes": [
+            {
+              "engine": "chromium",
+              "width": 320,
+              "height": 568,
+              "answers": "DDDDDDDDDD",
+              "drags": 11,
+              "scrolls": 11,
+              "results": [
+                "bear"
+              ]
+            }
+          ]
+        },
+        {
+          "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-short-screen-browser.mjs <a>",
+          "log": "red3/logs/a-1.out",
+          "sha256": "62b9f15cb2ae5fd8faf3c1ba8b358e59dd2b715b3a75f3ce1d8b90c42e5cc801",
+          "exit": 1,
+          "firstError": "AssertionError [ERR_ASSERTION]: 375x667 Q1 D {\"top\":545,\"bottom\":617,\"visible\":false,\"point\":[187.5,581],\"height\":72}",
+          "passes": [
+            {
+              "engine": "webkit",
+              "width": 320,
+              "height": 568,
+              "answers": "DDDDDDDDDD",
+              "drags": 0,
+              "scrolls": 16,
+              "results": [
+                "bear"
+              ]
+            }
+          ]
+        },
+        {
+          "command": "MQ_INTERNAL_WEBKIT=0 node tests/ci/product-short-screen-browser.mjs --candidate <shop>",
+          "log": "red3/logs/shop-0.out",
+          "sha256": "bb741a9b2d7c648ac90416aa738e72711179fa123a5ca9c9bf91e7d52d379060",
+          "exit": 1,
+          "firstError": "AssertionError [ERR_ASSERTION]: 375x667 Q1 C {\"top\":547.8125,\"bottom\":621,\"visible\":false,\"point\":[187.5,584.40625],\"height\":73.1875}",
+          "passes": [
+            {
+              "engine": "chromium",
+              "width": 320,
+              "height": 568,
+              "answers": "DDDDDDD",
+              "drags": 10,
+              "scrolls": 10,
+              "results": [
+                "r1",
+                "r2",
+                "r3"
+              ]
+            }
+          ]
+        },
+        {
+          "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-short-screen-browser.mjs --candidate <shop>",
+          "log": "red3/logs/shop-1.out",
+          "sha256": "168dce3007bded6b5e8a2bf8567eb92bec2440a52b4d52b6032fcc4921c8b56d",
+          "exit": 1,
+          "firstError": "AssertionError [ERR_ASSERTION]: 375x667 Q1 C {\"top\":542,\"bottom\":614,\"visible\":false,\"point\":[187.5,578],\"height\":72}",
+          "passes": [
+            {
+              "engine": "webkit",
+              "width": 320,
+              "height": 568,
+              "answers": "DDDDDDD",
+              "drags": 0,
+              "scrolls": 8,
+              "results": [
+                "r1",
+                "r2",
+                "r3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "directory": "v3-3",
+      "manifests": [
+        "13fe0be8dd57722ecdfa13f54cb29eb139ba5d0b861ed29d505f403298ee4905",
+        "8010e1f605b82659dc45af0fedbf8ff1b13248fdbc866c8f965020a275057970"
+      ],
+      "tests": [
+        {
+          "command": "MQ_INTERNAL_WEBKIT=0 node tests/ci/product-short-screen-browser.mjs <a>",
+          "log": "v3-3/logs/a-0.out",
+          "sha256": "b39630560c70126e34a9fb001a42c270e6dc553c6a21d5b8a68bb122b7f5ec95",
+          "exit": 0,
+          "firstError": null,
+          "passes": [
+            {
+              "engine": "chromium",
+              "width": 320,
+              "height": 568,
+              "answers": "DDDDDDDDDD",
+              "drags": 1,
+              "scrolls": 0,
+              "results": [
+                "bear"
+              ]
+            },
+            {
+              "engine": "chromium",
+              "width": 375,
+              "height": 667,
+              "answers": "CDBADBBCAC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "fox"
+              ]
+            },
+            {
+              "engine": "chromium",
+              "width": 390,
+              "height": 844,
+              "answers": "CDBADBBCAC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "fox"
+              ]
+            }
+          ]
+        },
+        {
+          "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-short-screen-browser.mjs <a>",
+          "log": "v3-3/logs/a-1.out",
+          "sha256": "06e6b2791190461a64dbdb85de6992351da9ca527700872be776f0f552fc4feb",
+          "exit": 0,
+          "firstError": null,
+          "passes": [
+            {
+              "engine": "webkit",
+              "width": 320,
+              "height": 568,
+              "answers": "DDDDDDDDDD",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "bear"
+              ]
+            },
+            {
+              "engine": "webkit",
+              "width": 375,
+              "height": 667,
+              "answers": "CDBADBBCAC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "fox"
+              ]
+            },
+            {
+              "engine": "webkit",
+              "width": 390,
+              "height": 844,
+              "answers": "CDBADBBCAC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "fox"
+              ]
+            }
+          ]
+        },
+        {
+          "command": "MQ_INTERNAL_WEBKIT=0 node tests/ci/product-short-screen-browser.mjs --candidate <shop>",
+          "log": "v3-3/logs/shop-0.out",
+          "sha256": "38f2cd87b5dcef7d2d87844e6e11242e72f16c9c831a06777f1a2acefbf81314",
+          "exit": 0,
+          "firstError": null,
+          "passes": [
+            {
+              "engine": "chromium",
+              "width": 320,
+              "height": 568,
+              "answers": "DDDDDDD",
+              "drags": 1,
+              "scrolls": 0,
+              "results": [
+                "r1",
+                "r2",
+                "r3"
+              ]
+            },
+            {
+              "engine": "chromium",
+              "width": 375,
+              "height": 667,
+              "answers": "ACBDADC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "r1"
+              ]
+            },
+            {
+              "engine": "chromium",
+              "width": 390,
+              "height": 844,
+              "answers": "ACBDADC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "r1"
+              ]
+            }
+          ]
+        },
+        {
+          "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-short-screen-browser.mjs --candidate <shop>",
+          "log": "v3-3/logs/shop-1.out",
+          "sha256": "701aec348aba75b58f747c7868e0d9f1b29d819160483c4342f65f0429eae1e3",
+          "exit": 0,
+          "firstError": null,
+          "passes": [
+            {
+              "engine": "webkit",
+              "width": 320,
+              "height": 568,
+              "answers": "DDDDDDD",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "r1",
+                "r2",
+                "r3"
+              ]
+            },
+            {
+              "engine": "webkit",
+              "width": 375,
+              "height": 667,
+              "answers": "ACBDADC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "r1"
+              ]
+            },
+            {
+              "engine": "webkit",
+              "width": 390,
+              "height": 844,
+              "answers": "ACBDADC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "r1"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

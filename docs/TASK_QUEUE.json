@@ -4615,7 +4615,7 @@
         "MQD-138",
         "MQD-141"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "b5ccd8052bc53d49a1f3da362a820adbd67bd22e",
       "acceptance": [
         "对照原屏坐标，375×667 和 390×844 两套题逐题看全四项，320×568 可完整读答，无遮挡和误触",
@@ -4630,15 +4630,19 @@
         ".github/workflows/windows-delivery.yml",
         "docs/evidence/v34/mobile/profiles.json"
       ],
-      "tested_code": null,
+      "tested_code": "805130e3e2ae0baf2eacf203d2581c5bd60dce89",
       "evidence": [
         "docs/evidence/v34/short/findings.md",
-        "docs/evidence/v34/short/questions.csv"
+        "docs/evidence/v34/short/questions.csv",
+        "docs/evidence/v34/mobile/README.md",
+        "docs/evidence/v34/mobile/regression/results.json",
+        "docs/evidence/v34/mobile/hosted.json",
+        "docs/evidence/v34/mobile/before/short-ci.json"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "复核紧凑版的布局、连续点按和跨浏览器实答。"
+      "next": "短屏与前进复测通过。继续按 MQD-148、149 修正反向触摸与大字号。"
     },
     {
       "id": "MQD-147",
@@ -4648,7 +4652,7 @@
       "user_value": "避免点一次下一题却替下一题作答",
       "priority": "P1",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "b5ccd8052bc53d49a1f3da362a820adbd67bd22e",
       "acceptance": [
         "在 Chromium 390×844 沟通风格连续点按，第二题仍未选择，答题数保持 1",
@@ -4659,15 +4663,19 @@
         "tests/ci/product-candidate-touch-browser.mjs",
         "tests/ci/quiz-attempt-lifecycle.test.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "805130e3e2ae0baf2eacf203d2581c5bd60dce89",
       "evidence": [
         "docs/evidence/v34/short/baseline-risk-0.log",
-        "docs/evidence/v34/short/baseline-risk-1.log"
+        "docs/evidence/v34/short/baseline-risk-1.log",
+        "docs/evidence/v34/mobile/README.md",
+        "docs/evidence/v34/mobile/regression/results.json",
+        "docs/evidence/v34/mobile/hosted.json",
+        "docs/evidence/v34/mobile/confirm/summary.json"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "核对原始触点与合成 click 坐标，验证跨题防误选。"
+      "next": "短屏与前进复测通过。继续按 MQD-148、149 修正反向触摸与大字号。"
     },
     {
       "id": "MQD-148",
@@ -4720,6 +4728,32 @@
       "blocker": null,
       "unblock_when": null,
       "next": "将整体候选正文改为相对于根字号并验证。"
+    },
+    {
+      "id": "MQD-150",
+      "stage": "V3.4",
+      "track": "D",
+      "title": "让长报告中的并列结果和常用操作容易找到",
+      "user_value": "读完一个结局能快速查看其他并列项，也能找到分享或再测入口",
+      "priority": "P2",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "291f29b6df840db409566b9db160a7aecc558180",
+      "acceptance": [
+        "在两种字号下从目录角色和独立小店三项并列结果逐项跳转、回到顶部，记录焦点和操作距离",
+        "实测适用的短路径，保留完整解释、所有结局、显式分享和 D 隔离"
+      ],
+      "files": [
+        "js/productView.js",
+        "js/productReportPresentation.js",
+        "scripts/content-workbench/project-view.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "量化三个结局下的跳转路径，优先确认可读性和焦点。"
     }
   ]
 }

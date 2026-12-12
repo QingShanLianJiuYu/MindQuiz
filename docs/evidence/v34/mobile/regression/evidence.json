@@ -1,0 +1,1501 @@
+{
+  "issue": "MQD-147",
+  "scope": "Linux Playwright 1.56.1 mobile emulation, Node 22.23.5",
+  "directory": "/workspace/work/v34/tap",
+  "scriptSha256": {
+    "probe.mjs": "7e964ff0c43afdc72ec66a6edcc7e6616a9aa6bb7ca509fad8f6aebfc676ba8a",
+    "extras.mjs": "7f260d65f104173f4fb7407f4d19345fa43ee734365dba770a65259a283ba460",
+    "shop.patch": "7da19a50efe7ca1ae48ad8489614189df5691c592933e6f69acabcad47f96f40",
+    "source/tests/ci/product-short-screen-browser.mjs": "71c031d7b5d75168df81cc863eb3c9aed16d045da25ba985653c9e8bd056e8e4"
+  },
+  "testOverlay": "shop.patch against 805130e3e. No candidate source overlay.",
+  "firstRed": [
+    {
+      "command": "node --experimental-default-type=module --test tests/ci/quiz-attempt-lifecycle.test.mjs",
+      "exit": 1,
+      "logSha256": "f0fab880cf688918f1ac031e008f98c7670f3cb1ab90264aa8b3aa6c6fdf3e5a",
+      "error": "TAP version 13\n# Subtest: start keeps the supplied attempt identity and cancel invalidates it\nok 1 - start keeps the supplied attempt identity and cancel invalidates it\n  ---\n  duration_ms: 0.855221\n  type: 'test'\n  ...\n# Subtest: a newer selection replaces the scheduled advance and only fires once\nok 2 - a newer selection replaces the scheduled advance and only fires once\n  ---\n  duration_ms: 1.144337\n  type: 'test'\n  ...\n# Subtest: question redraw and cancel prevent callbacks even if an old delivery still arrives\nok 3 - question redraw and cancel prevent callbacks even if an old delivery still arrives\n  ---\n  duration_ms: 1.254953\n  type: 'test'\n  ...\n# Subtest: a stale attempt cannot replace a new attempt timer\nok 4 - a stale attempt cannot replace a new attempt timer\n  ---\n  duration_ms: 0.302586\n  type: 'test'\n  ...\n# Subtest: a rapid repeat on Next compares raw touch positions even when the click is relocated\nnot ok 5 - a rapid repeat on Next compares raw touch positions even when the click is relocated\n  ---\n  duration_ms: 0.907029\n  type: 'test'\n  location: '/workspace/work/v34/tap/source/tests/ci/quiz-attempt-lifecycle.test.mjs:80:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    false !== true\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: false\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///workspace/work/v34/tap/source/tests/ci/quiz-attempt-lifecycle.test.mjs:106:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 4\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 72.428943\n",
+      "source": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
+      "cwd": "source",
+      "testOverlaySha256": "7d924dabbe56d2bedc0c3391898ff15727b2ade5e62e260c181d552980d0df35"
+    },
+    {
+      "command": "MQ_INTERNAL_WEBKIT=0 node tests/ci/product-candidate-touch-browser.mjs ../../7a73c0435/a",
+      "exit": 1,
+      "logSha256": "a0723f93dd328da0586b5412854ae02ab0a87760b97534c6988a7a9113f6755d",
+      "error": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n{\"profile\":\"five\",\"engine\":\"chromium\",\"viewport\":[320,600],\"point\":[260,441.140625],\"result\":\"pass\"}\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: A tap intended for Next must never record an answer on the newly drawn question.\n\n'2' !== '1'\n\n    at repeatNext (file:///workspace/work/v34/tap/source/tests/ci/product-candidate-touch-browser.mjs:40:10)\n    at async file:///workspace/work/v34/tap/source/tests/ci/product-candidate-touch-browser.mjs:60:3 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: '2',\n  expected: '1',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.5\n",
+      "source": "7a73c0435a38b11b6406dd7f3d819c1f4c286366",
+      "cwd": "source",
+      "testOverlaySha256": "4467a2e4cbbcff1f86b9c3712608d9aeb8b582e8693b4a47ff1e3db46d2f8024"
+    }
+  ],
+  "artifacts": [
+    {
+      "sha": "b5dc60d4b6bc0fcc653730646c8118e160617bd9",
+      "manifestSha256": {
+        "five": "27d6aeeda3b34751306015e6b87d446de2156404e0b7eaea065ab16a28739a43",
+        "night-shop": "ecf9ae45bcfb1f07a65f4d31482a372a2c2d9d2f84a1c8a1873a5c546263b641"
+      },
+      "runs": [
+        {
+          "command": "MQ_INTERNAL_WEBKIT=0 node probe.mjs b5dc60d '[[390,844]]'",
+          "exit": 0,
+          "logSha256": "54ca963707ba35708da18d57e392533a6a629edac501315eb32ba407cf0cece5",
+          "observationOnly": {
+            "variant": "b5dc60d",
+            "engine": "chromium",
+            "width": 390,
+            "height": 844,
+            "before": {
+              "q": [
+                19.5,
+                206.6875,
+                351,
+                51.34375
+              ],
+              "rows": [
+                55,
+                55,
+                55,
+                55
+              ],
+              "next": [
+                286.5,
+                574.25,
+                84,
+                44
+              ],
+              "last": [
+                19.5,
+                496.25,
+                351,
+                55
+              ],
+              "target": null
+            },
+            "after": {
+              "q": [
+                19.5,
+                206.6875,
+                351,
+                51.34375
+              ],
+              "rows": [
+                73.1875,
+                55,
+                55,
+                73.1875
+              ],
+              "next": [
+                286.5,
+                610.625,
+                84,
+                44
+              ],
+              "last": [
+                19.5,
+                514.4375,
+                351,
+                73.1875
+              ]
+            },
+            "point": [
+              328.5,
+              596.25
+            ],
+            "state": {
+              "events": [
+                {
+                  "name": "pointerdown",
+                  "type": "touch",
+                  "id": 4,
+                  "detail": 0,
+                  "trust": true,
+                  "t": 684.6999999992549,
+                  "x": 328.5,
+                  "y": 596.25,
+                  "hit": "next-question"
+                },
+                {
+                  "name": "pointerup",
+                  "type": "touch",
+                  "id": 4,
+                  "detail": 0,
+                  "trust": true,
+                  "t": 684.6999999992549,
+                  "x": 328.5,
+                  "y": 596.25,
+                  "hit": "next-question"
+                },
+                {
+                  "name": "click",
+                  "type": "touch",
+                  "id": 4,
+                  "detail": 1,
+                  "trust": true,
+                  "t": 684.6999999992549,
+                  "x": 329,
+                  "y": 596,
+                  "hit": "next-question"
+                },
+                {
+                  "name": "pointerdown",
+                  "type": "touch",
+                  "id": 5,
+                  "detail": 0,
+                  "trust": true,
+                  "t": 710,
+                  "x": 328.5,
+                  "y": 596.25,
+                  "hit": "select-option",
+                  "option": "C-02-D"
+                },
+                {
+                  "name": "pointerup",
+                  "type": "touch",
+                  "id": 5,
+                  "detail": 0,
+                  "trust": true,
+                  "t": 710,
+                  "x": 328.5,
+                  "y": 596.25,
+                  "hit": "select-option",
+                  "option": "C-02-D"
+                },
+                {
+                  "name": "click",
+                  "type": "touch",
+                  "id": 5,
+                  "detail": 2,
+                  "trust": true,
+                  "t": 710,
+                  "x": 328,
+                  "y": 587,
+                  "hit": "select-option",
+                  "option": "C-02-D"
+                }
+              ],
+              "q": "2",
+              "answered": "2",
+              "selected": 1,
+              "alert": ""
+            }
+          }
+        },
+        {
+          "command": "MQ_INTERNAL_WEBKIT=0 node extras.mjs b5dc60d",
+          "exit": 1,
+          "logSha256": "cd7a9b781b4904e58965074632c0feee4f8ee108bbc40b7b099f9233d9c6d6da",
+          "error": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'night-shop'\n+ ]\n- []\n\n    at file:///workspace/work/v34/tap/extras.mjs:79:10 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ 'night-shop' ],\n  expected: [],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.5",
+          "records": [
+            {
+              "engine": "chromium",
+              "variant": "b5dc60d",
+              "viewport": {
+                "width": 375,
+                "height": 667
+              },
+              "kind": "night-shop",
+              "point": [
+                320,
+                490.890625
+              ],
+              "current": "6",
+              "answered": "6",
+              "selected": 1,
+              "proper": false,
+              "durationMs": 21.0,
+              "events": [
+                {
+                  "name": "pointerdown",
+                  "t": 1270.1000000005588,
+                  "x": 320,
+                  "y": 490.890625,
+                  "pointerId": 12,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "next-question"
+                },
+                {
+                  "name": "click",
+                  "t": 1270.1000000005588,
+                  "x": 320,
+                  "y": 491,
+                  "pointerId": 12,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "next-question"
+                },
+                {
+                  "name": "pointerdown",
+                  "t": 1291.1000000005588,
+                  "x": 320,
+                  "y": 490.890625,
+                  "pointerId": 13,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "select-option",
+                  "option": "q6-o4"
+                },
+                {
+                  "name": "click",
+                  "t": 1291.1000000005588,
+                  "x": 320,
+                  "y": 483,
+                  "pointerId": 13,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "select-option",
+                  "option": "q6-o4"
+                }
+              ]
+            },
+            {
+              "engine": "chromium",
+              "variant": "b5dc60d",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "repeat",
+              "point": [
+                265,
+                469.671875
+              ],
+              "current": "2",
+              "answered": "1",
+              "selected": 0,
+              "proper": true,
+              "durationMs": 30.5
+            },
+            {
+              "engine": "chromium",
+              "variant": "b5dc60d",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "offset",
+              "point": [
+                265,
+                469.671875
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 12.2,
+              "events": [
+                {
+                  "name": "pointerdown",
+                  "t": 1091.0999999996275,
+                  "x": 265,
+                  "y": 469.671875,
+                  "pointerId": 4,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "next-question"
+                },
+                {
+                  "name": "click",
+                  "t": 1091.2999999998137,
+                  "x": 265,
+                  "y": 470,
+                  "pointerId": 4,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "next-question"
+                },
+                {
+                  "name": "pointerdown",
+                  "t": 1103.0999999996275,
+                  "x": 258,
+                  "y": 469.671875,
+                  "pointerId": 5,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "select-option",
+                  "option": "C-02-D"
+                },
+                {
+                  "name": "click",
+                  "t": 1103.2999999998137,
+                  "x": 258,
+                  "y": 470,
+                  "pointerId": 5,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "select-option",
+                  "option": "C-02-D"
+                }
+              ]
+            },
+            {
+              "engine": "chromium",
+              "variant": "b5dc60d",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "keyboard",
+              "point": [
+                265,
+                469.671875
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 36.3
+            },
+            {
+              "engine": "chromium",
+              "variant": "b5dc60d",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "mouse",
+              "point": [
+                265,
+                469.671875
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 44.0
+            },
+            {
+              "engine": "chromium",
+              "variant": "b5dc60d",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "synthetic",
+              "point": [
+                265,
+                469.671875
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 46.1
+            },
+            {
+              "engine": "chromium",
+              "variant": "b5dc60d",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "elapsed",
+              "point": [
+                265,
+                469.671875
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 401.2
+            }
+          ]
+        },
+        {
+          "command": "MQ_INTERNAL_WEBKIT=0 node b5dc60d/source/tests/ci/product-short-screen-browser.mjs --candidate b5dc60d/shop",
+          "exit": 1,
+          "logSha256": "cc95769a80063d521dfdd33deb5e12176d217cd84dedeb8e2b57d3e418ce9798",
+          "error": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'6' !== '5'\n\n    at journey (file:///workspace/work/v34/tap/b5dc60d/source/tests/ci/product-short-screen-browser.mjs:80:14)\n    at async file:///workspace/work/v34/tap/b5dc60d/source/tests/ci/product-short-screen-browser.mjs:106:83 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: '6',\n  expected: '5',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.5",
+          "records": [
+            {
+              "engine": "chromium",
+              "width": 320,
+              "height": 568,
+              "answers": "DDDDDDD",
+              "drags": 1,
+              "scrolls": 0,
+              "results": [
+                "r1",
+                "r2",
+                "r3"
+              ]
+            }
+          ]
+        },
+        {
+          "command": "MQ_INTERNAL_WEBKIT=1 node extras.mjs b5dc60d",
+          "exit": 0,
+          "logSha256": "e95a7db4c7c95d4cadab9ed6c61d1e8d5063422d4fa1c263098f2d9b91fbe599",
+          "records": [
+            {
+              "engine": "webkit",
+              "variant": "b5dc60d",
+              "viewport": {
+                "width": 375,
+                "height": 667
+              },
+              "kind": "night-shop",
+              "point": [
+                320,
+                489
+              ],
+              "current": "6",
+              "answered": "5",
+              "selected": 0,
+              "proper": true,
+              "durationMs": 29,
+              "events": [
+                {
+                  "name": "pointerdown",
+                  "t": 1598,
+                  "x": 320,
+                  "y": 489,
+                  "pointerId": 0,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "next-question"
+                },
+                {
+                  "name": "click",
+                  "t": 1599,
+                  "x": 320,
+                  "y": 489,
+                  "pointerId": 1,
+                  "type": "mouse",
+                  "trusted": true,
+                  "target": "next-question"
+                },
+                {
+                  "name": "pointerdown",
+                  "t": 1624,
+                  "x": 320,
+                  "y": 489,
+                  "pointerId": 0,
+                  "type": "touch",
+                  "trusted": true
+                },
+                {
+                  "name": "click",
+                  "t": 1627,
+                  "x": 320,
+                  "y": 489,
+                  "pointerId": 1,
+                  "type": "mouse",
+                  "trusted": true
+                }
+              ]
+            },
+            {
+              "engine": "webkit",
+              "variant": "b5dc60d",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "repeat",
+              "point": [
+                265,
+                467
+              ],
+              "current": "2",
+              "answered": "1",
+              "selected": 0,
+              "proper": true,
+              "durationMs": 19
+            },
+            {
+              "engine": "webkit",
+              "variant": "b5dc60d",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "offset",
+              "point": [
+                265,
+                467
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 36,
+              "events": [
+                {
+                  "name": "pointerdown",
+                  "t": 1315,
+                  "x": 265,
+                  "y": 467,
+                  "pointerId": 0,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "next-question"
+                },
+                {
+                  "name": "click",
+                  "t": 1318,
+                  "x": 265,
+                  "y": 467,
+                  "pointerId": 1,
+                  "type": "mouse",
+                  "trusted": true,
+                  "target": "next-question"
+                },
+                {
+                  "name": "pointerdown",
+                  "t": 1350,
+                  "x": 258,
+                  "y": 467,
+                  "pointerId": 0,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "select-option",
+                  "option": "C-02-D"
+                },
+                {
+                  "name": "click",
+                  "t": 1351,
+                  "x": 258,
+                  "y": 467,
+                  "pointerId": 1,
+                  "type": "mouse",
+                  "trusted": true,
+                  "target": "select-option",
+                  "option": "C-02-D"
+                }
+              ]
+            },
+            {
+              "engine": "webkit",
+              "variant": "b5dc60d",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "keyboard",
+              "point": [
+                265,
+                467
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 29.0
+            },
+            {
+              "engine": "webkit",
+              "variant": "b5dc60d",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "mouse",
+              "point": [
+                265,
+                467
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 14
+            },
+            {
+              "engine": "webkit",
+              "variant": "b5dc60d",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "synthetic",
+              "point": [
+                265,
+                467
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 48.0
+            },
+            {
+              "engine": "webkit",
+              "variant": "b5dc60d",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "elapsed",
+              "point": [
+                265,
+                467
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 422
+            }
+          ]
+        },
+        {
+          "command": "MQ_INTERNAL_WEBKIT=1 node b5dc60d/source/tests/ci/product-short-screen-browser.mjs --candidate b5dc60d/shop",
+          "exit": 0,
+          "logSha256": "96901e9b053bd42113e5681ab2a8c7f3593376b2b5045825f7b86d79885d7e33",
+          "records": [
+            {
+              "engine": "webkit",
+              "width": 320,
+              "height": 568,
+              "answers": "DDDDDDD",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "r1",
+                "r2",
+                "r3"
+              ]
+            },
+            {
+              "engine": "webkit",
+              "width": 375,
+              "height": 667,
+              "answers": "ACBDADC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "r1"
+              ]
+            },
+            {
+              "engine": "webkit",
+              "width": 360,
+              "height": 740,
+              "answers": "ACBDADC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "r1"
+              ]
+            },
+            {
+              "engine": "webkit",
+              "width": 390,
+              "height": 844,
+              "answers": "ACBDADC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "r1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sha": "805130e3e2ae0baf2eacf203d2581c5bd60dce89",
+      "manifestSha256": {
+        "five": "fa509171c5f44de8d2524bfc363fdf6476e90ef9a94a9aeeb91b022146858044",
+        "night-shop": "a9f53be4c42c89d01a3f814f1ea9f211dc542a5a2d82e72ffcc8d52b5a60d409"
+      },
+      "runs": [
+        {
+          "command": "MQ_INTERNAL_WEBKIT=0 node probe.mjs ../805130e3e '[[390,844]]'",
+          "exit": 0,
+          "logSha256": "d21cd1c24aaa4e25107d31b5a6654e50f1731963fb295dcea64ad74106380b26",
+          "observationOnly": {
+            "variant": "../805130e3e",
+            "engine": "chromium",
+            "width": 390,
+            "height": 844,
+            "before": {
+              "q": [
+                19.5,
+                206.6875,
+                351,
+                51.34375
+              ],
+              "rows": [
+                55,
+                55,
+                55,
+                55
+              ],
+              "next": [
+                286.5,
+                574.25,
+                84,
+                44
+              ],
+              "last": [
+                19.5,
+                496.25,
+                351,
+                55
+              ],
+              "target": null
+            },
+            "after": {
+              "q": [
+                19.5,
+                206.6875,
+                351,
+                51.34375
+              ],
+              "rows": [
+                73.1875,
+                55,
+                55,
+                73.1875
+              ],
+              "next": [
+                286.5,
+                610.625,
+                84,
+                44
+              ],
+              "last": [
+                19.5,
+                514.4375,
+                351,
+                73.1875
+              ]
+            },
+            "point": [
+              328.5,
+              596.25
+            ],
+            "state": {
+              "events": [
+                {
+                  "name": "pointerdown",
+                  "type": "touch",
+                  "id": 4,
+                  "detail": 0,
+                  "trust": true,
+                  "t": 762.5999999996275,
+                  "x": 328.5,
+                  "y": 596.25,
+                  "hit": "next-question"
+                },
+                {
+                  "name": "pointerup",
+                  "type": "touch",
+                  "id": 4,
+                  "detail": 0,
+                  "trust": true,
+                  "t": 762.7000000001863,
+                  "x": 328.5,
+                  "y": 596.25,
+                  "hit": "next-question"
+                },
+                {
+                  "name": "click",
+                  "type": "touch",
+                  "id": 4,
+                  "detail": 1,
+                  "trust": true,
+                  "t": 762.7000000001863,
+                  "x": 329,
+                  "y": 596,
+                  "hit": "next-question"
+                },
+                {
+                  "name": "pointerdown",
+                  "type": "touch",
+                  "id": 5,
+                  "detail": 0,
+                  "trust": true,
+                  "t": 791.5,
+                  "x": 328.5,
+                  "y": 596.25,
+                  "hit": "select-option",
+                  "option": "C-02-D"
+                },
+                {
+                  "name": "pointerup",
+                  "type": "touch",
+                  "id": 5,
+                  "detail": 0,
+                  "trust": true,
+                  "t": 791.5999999996275,
+                  "x": 328.5,
+                  "y": 596.25,
+                  "hit": "select-option",
+                  "option": "C-02-D"
+                },
+                {
+                  "name": "click",
+                  "type": "touch",
+                  "id": 5,
+                  "detail": 2,
+                  "trust": true,
+                  "t": 791.5999999996275,
+                  "x": 328,
+                  "y": 587,
+                  "hit": "select-option",
+                  "option": "C-02-D"
+                }
+              ],
+              "q": "2",
+              "answered": "1",
+              "selected": 0,
+              "alert": ""
+            }
+          }
+        },
+        {
+          "command": "MQ_INTERNAL_WEBKIT=0 node extras.mjs ../805130e3e",
+          "exit": 0,
+          "logSha256": "13e3f9eb37f1617145ef390c47f9de2c4addb029f6467e563ddfcd6f35f473d7",
+          "records": [
+            {
+              "engine": "chromium",
+              "variant": "../805130e3e",
+              "viewport": {
+                "width": 375,
+                "height": 667
+              },
+              "kind": "night-shop",
+              "point": [
+                320,
+                490.890625
+              ],
+              "current": "6",
+              "answered": "5",
+              "selected": 0,
+              "proper": true,
+              "durationMs": 24.3,
+              "events": [
+                {
+                  "name": "pointerdown",
+                  "t": 1468.5,
+                  "x": 320,
+                  "y": 490.890625,
+                  "pointerId": 12,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "next-question"
+                },
+                {
+                  "name": "click",
+                  "t": 1468.6000000005588,
+                  "x": 320,
+                  "y": 491,
+                  "pointerId": 12,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "next-question"
+                },
+                {
+                  "name": "pointerdown",
+                  "t": 1492.7000000001863,
+                  "x": 320,
+                  "y": 490.890625,
+                  "pointerId": 13,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "select-option",
+                  "option": "q6-o4"
+                },
+                {
+                  "name": "click",
+                  "t": 1492.800000000745,
+                  "x": 320,
+                  "y": 483,
+                  "pointerId": 13,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "select-option",
+                  "option": "q6-o4"
+                }
+              ]
+            },
+            {
+              "engine": "chromium",
+              "variant": "../805130e3e",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "repeat",
+              "point": [
+                265,
+                469.671875
+              ],
+              "current": "2",
+              "answered": "1",
+              "selected": 0,
+              "proper": true,
+              "durationMs": 23.7
+            },
+            {
+              "engine": "chromium",
+              "variant": "../805130e3e",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "offset",
+              "point": [
+                265,
+                469.671875
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 43.9,
+              "events": [
+                {
+                  "name": "pointerdown",
+                  "t": 664.7999999998137,
+                  "x": 265,
+                  "y": 469.671875,
+                  "pointerId": 4,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "next-question"
+                },
+                {
+                  "name": "click",
+                  "t": 664.7999999998137,
+                  "x": 265,
+                  "y": 470,
+                  "pointerId": 4,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "next-question"
+                },
+                {
+                  "name": "pointerdown",
+                  "t": 708.5999999996275,
+                  "x": 258,
+                  "y": 469.671875,
+                  "pointerId": 5,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "select-option",
+                  "option": "C-02-D"
+                },
+                {
+                  "name": "click",
+                  "t": 708.7000000001863,
+                  "x": 258,
+                  "y": 470,
+                  "pointerId": 5,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "select-option",
+                  "option": "C-02-D"
+                }
+              ]
+            },
+            {
+              "engine": "chromium",
+              "variant": "../805130e3e",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "keyboard",
+              "point": [
+                265,
+                469.671875
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 62.1
+            },
+            {
+              "engine": "chromium",
+              "variant": "../805130e3e",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "mouse",
+              "point": [
+                265,
+                469.671875
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 41.4
+            },
+            {
+              "engine": "chromium",
+              "variant": "../805130e3e",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "synthetic",
+              "point": [
+                265,
+                469.671875
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 44.0
+            },
+            {
+              "engine": "chromium",
+              "variant": "../805130e3e",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "elapsed",
+              "point": [
+                265,
+                469.671875
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 421.1
+            }
+          ]
+        },
+        {
+          "command": "MQ_INTERNAL_WEBKIT=0 node source/tests/ci/product-short-screen-browser.mjs --candidate ../805130e3e/shop",
+          "exit": 0,
+          "logSha256": "72091e777ec75162917b4aaddbdf08d96f476f7e6d0ea7bb63a07e3ecd6034d0",
+          "records": [
+            {
+              "engine": "chromium",
+              "width": 320,
+              "height": 568,
+              "answers": "DDDDDDD",
+              "drags": 1,
+              "scrolls": 0,
+              "results": [
+                "r1",
+                "r2",
+                "r3"
+              ]
+            },
+            {
+              "engine": "chromium",
+              "width": 375,
+              "height": 667,
+              "answers": "ACBDADC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "r1"
+              ]
+            },
+            {
+              "engine": "chromium",
+              "width": 360,
+              "height": 740,
+              "answers": "ACBDADC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "r1"
+              ]
+            },
+            {
+              "engine": "chromium",
+              "width": 390,
+              "height": 844,
+              "answers": "ACBDADC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "r1"
+              ]
+            }
+          ]
+        },
+        {
+          "command": "MQ_INTERNAL_WEBKIT=0 node source/tests/ci/product-short-screen-browser.mjs ../805130e3e/a",
+          "exit": 0,
+          "logSha256": "e9a7064907d8267b1b485b9bc51bb05310ccaf6323e3c9e2c130a320f299c14c",
+          "records": [
+            {
+              "engine": "chromium",
+              "width": 320,
+              "height": 568,
+              "answers": "DDDDDDDDDD",
+              "drags": 1,
+              "scrolls": 0,
+              "results": [
+                "bear"
+              ]
+            },
+            {
+              "engine": "chromium",
+              "width": 375,
+              "height": 667,
+              "answers": "CDBADBBCAC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "fox"
+              ]
+            },
+            {
+              "engine": "chromium",
+              "width": 360,
+              "height": 740,
+              "answers": "CDBADBBCAC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "fox"
+              ]
+            },
+            {
+              "engine": "chromium",
+              "width": 390,
+              "height": 844,
+              "answers": "CDBADBBCAC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "fox"
+              ]
+            }
+          ]
+        },
+        {
+          "command": "MQ_INTERNAL_WEBKIT=1 node extras.mjs ../805130e3e",
+          "exit": 0,
+          "logSha256": "277203116f62ad0c4682916d8e76562e56beabe11f1d149b9bb987ac5878d136",
+          "records": [
+            {
+              "engine": "webkit",
+              "variant": "../805130e3e",
+              "viewport": {
+                "width": 375,
+                "height": 667
+              },
+              "kind": "night-shop",
+              "point": [
+                320,
+                489
+              ],
+              "current": "6",
+              "answered": "5",
+              "selected": 0,
+              "proper": true,
+              "durationMs": 14.0,
+              "events": [
+                {
+                  "name": "pointerdown",
+                  "t": 1648.0000000000002,
+                  "x": 320,
+                  "y": 489,
+                  "pointerId": 0,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "next-question"
+                },
+                {
+                  "name": "click",
+                  "t": 1648.0000000000002,
+                  "x": 320,
+                  "y": 489,
+                  "pointerId": 1,
+                  "type": "mouse",
+                  "trusted": true,
+                  "target": "next-question"
+                },
+                {
+                  "name": "pointerdown",
+                  "t": 1659,
+                  "x": 320,
+                  "y": 489,
+                  "pointerId": 0,
+                  "type": "touch",
+                  "trusted": true
+                },
+                {
+                  "name": "click",
+                  "t": 1662.0000000000002,
+                  "x": 320,
+                  "y": 489,
+                  "pointerId": 1,
+                  "type": "mouse",
+                  "trusted": true
+                }
+              ]
+            },
+            {
+              "engine": "webkit",
+              "variant": "../805130e3e",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "repeat",
+              "point": [
+                265,
+                467
+              ],
+              "current": "2",
+              "answered": "1",
+              "selected": 0,
+              "proper": true,
+              "durationMs": 26
+            },
+            {
+              "engine": "webkit",
+              "variant": "../805130e3e",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "offset",
+              "point": [
+                265,
+                467
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 15,
+              "events": [
+                {
+                  "name": "pointerdown",
+                  "t": 1588,
+                  "x": 265,
+                  "y": 467,
+                  "pointerId": 0,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "next-question"
+                },
+                {
+                  "name": "click",
+                  "t": 1589,
+                  "x": 265,
+                  "y": 467,
+                  "pointerId": 1,
+                  "type": "mouse",
+                  "trusted": true,
+                  "target": "next-question"
+                },
+                {
+                  "name": "pointerdown",
+                  "t": 1601,
+                  "x": 258,
+                  "y": 467,
+                  "pointerId": 0,
+                  "type": "touch",
+                  "trusted": true,
+                  "target": "select-option",
+                  "option": "C-02-D"
+                },
+                {
+                  "name": "click",
+                  "t": 1603,
+                  "x": 258,
+                  "y": 467,
+                  "pointerId": 1,
+                  "type": "mouse",
+                  "trusted": true,
+                  "target": "select-option",
+                  "option": "C-02-D"
+                }
+              ]
+            },
+            {
+              "engine": "webkit",
+              "variant": "../805130e3e",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "keyboard",
+              "point": [
+                265,
+                467
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 46
+            },
+            {
+              "engine": "webkit",
+              "variant": "../805130e3e",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "mouse",
+              "point": [
+                265,
+                467
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 7
+            },
+            {
+              "engine": "webkit",
+              "variant": "../805130e3e",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "synthetic",
+              "point": [
+                265,
+                467
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 24
+            },
+            {
+              "engine": "webkit",
+              "variant": "../805130e3e",
+              "viewport": {
+                "width": 320,
+                "height": 600
+              },
+              "kind": "elapsed",
+              "point": [
+                265,
+                467
+              ],
+              "current": "2",
+              "answered": "2",
+              "selected": 1,
+              "proper": true,
+              "durationMs": 414.0
+            }
+          ]
+        },
+        {
+          "command": "MQ_INTERNAL_WEBKIT=1 node source/tests/ci/product-short-screen-browser.mjs --candidate ../805130e3e/shop",
+          "exit": 0,
+          "logSha256": "96901e9b053bd42113e5681ab2a8c7f3593376b2b5045825f7b86d79885d7e33",
+          "records": [
+            {
+              "engine": "webkit",
+              "width": 320,
+              "height": 568,
+              "answers": "DDDDDDD",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "r1",
+                "r2",
+                "r3"
+              ]
+            },
+            {
+              "engine": "webkit",
+              "width": 375,
+              "height": 667,
+              "answers": "ACBDADC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "r1"
+              ]
+            },
+            {
+              "engine": "webkit",
+              "width": 360,
+              "height": 740,
+              "answers": "ACBDADC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "r1"
+              ]
+            },
+            {
+              "engine": "webkit",
+              "width": 390,
+              "height": 844,
+              "answers": "ACBDADC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "r1"
+              ]
+            }
+          ]
+        },
+        {
+          "command": "MQ_INTERNAL_WEBKIT=1 node source/tests/ci/product-short-screen-browser.mjs ../805130e3e/a",
+          "exit": 0,
+          "logSha256": "0d29490f759ff52b7d78f5fc4cd2c00b32827a259890719a10c48c4cce5fe932",
+          "records": [
+            {
+              "engine": "webkit",
+              "width": 320,
+              "height": 568,
+              "answers": "DDDDDDDDDD",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "bear"
+              ]
+            },
+            {
+              "engine": "webkit",
+              "width": 375,
+              "height": 667,
+              "answers": "CDBADBBCAC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "fox"
+              ]
+            },
+            {
+              "engine": "webkit",
+              "width": 360,
+              "height": 740,
+              "answers": "CDBADBBCAC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "fox"
+              ]
+            },
+            {
+              "engine": "webkit",
+              "width": 390,
+              "height": 844,
+              "answers": "CDBADBBCAC",
+              "drags": 0,
+              "scrolls": 0,
+              "results": [
+                "fox"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

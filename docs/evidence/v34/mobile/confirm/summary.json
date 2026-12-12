@@ -1,0 +1,49 @@
+{
+  "source": "805130e3e",
+  "sha256": {
+    "a/artifact-manifest.json": "fa509171c5f44de8d2524bfc363fdf6476e90ef9a94a9aeeb91b022146858044",
+    "shop/internal-manifest.json": "a9f53be4c42c89d01a3f814f1ea9f211dc542a5a2d82e72ffcc8d52b5a60d409"
+  },
+  "runs": [
+    {
+      "log": "repeated-0.jsonl",
+      "engine": "chromium",
+      "journeys": 6,
+      "pairs": 45,
+      "optionHits": 6,
+      "unexpected": 0,
+      "maxMs": 67,
+      "sha256": "9f67e9f04fe966ac8b6389111e8b21bf7a33c0a96fe839452fcb8cd41c190dfc"
+    },
+    {
+      "log": "repeated-1.jsonl",
+      "engine": "webkit",
+      "journeys": 6,
+      "pairs": 45,
+      "optionHits": 5,
+      "unexpected": 0,
+      "maxMs": 82,
+      "sha256": "a98e221fa584f3898b12a563f4205436f4cee2be1dc9a9d3e36f85e425e0240f"
+    },
+    {
+      "log": "repeated-touch-0.jsonl",
+      "engine": "chromium",
+      "journeys": 6,
+      "pairs": 45,
+      "optionHits": 6,
+      "unexpected": 0,
+      "maxMs": 76.69999999925494,
+      "sha256": "9e9612b5b8da3d0f3795cf3cd2a19313bcf765d677fe527222523f83ee8be6a1"
+    },
+    {
+      "log": "repeated-touch-1.jsonl",
+      "engine": "webkit",
+      "journeys": 6,
+      "pairs": 45,
+      "optionHits": 5,
+      "unexpected": 0,
+      "maxMs": 63,
+      "sha256": "d968bdabf4cbc1a99b3fe94ffdbac68939f18f6599110359cafcfba542edcf37"
+    }
+  ]
+}

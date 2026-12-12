@@ -1,0 +1,22 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"engine":"webkit","width":320,"height":568,"answers":"DDDDDDDDDD","drags":0,"scrolls":16,"results":["bear"]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 375x667 Q1 D {"top":545,"bottom":617,"visible":false,"point":[187.5,581],"height":72}
+    at check (file:///workspace/work/v34/short/red3/tests/ci/product-short-screen-browser.mjs:59:12)
+    at runNextTicks (node:internal/process/task_queues:64:5)
+    at process.processImmediate (node:internal/timers:452:9)
+    at process.callbackTrampoline (node:internal/async_hooks:130:17)
+    at async journey (file:///workspace/work/v34/short/red3/tests/ci/product-short-screen-browser.mjs:78:37)
+    at async file:///workspace/work/v34/short/red3/tests/ci/product-short-screen-browser.mjs:100:71 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.5
