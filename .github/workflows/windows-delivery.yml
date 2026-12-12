@@ -57,6 +57,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Exact packaging failed ($LASTEXITCODE)." }
           $receipt = Get-Content (Join-Path $env:RUNNER_TEMP 'mindquiz-receipt.json') -Raw | ConvertFrom-Json
           tests/ci/candidate-delivery-windows.ps1 -Archive $receipt.archive -Sha256 $receipt.zipSha256 -Commit $env:GITHUB_SHA -OldNodeDirectory $env:MQ_WINDOWS_OLD_NODE_DIR
-      - name: Verify the separate pinned owner rebuild and live five-test preview
+      - name: Verify pinned owner rebuilds and live previews for all three scopes
         shell: pwsh
-        run: tests/ci/rebuild-candidate.ps1 -OldNodeDirectory $env:MQ_WINDOWS_OLD_NODE_DIR
+        run: |
+          foreach ($scope in 'five', 'six', 'v32') {
+            tests/ci/rebuild-candidate.ps1 -Scope $scope -OldNodeDirectory $env:MQ_WINDOWS_OLD_NODE_DIR
+          }

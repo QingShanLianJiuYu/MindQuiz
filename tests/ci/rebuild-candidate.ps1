@@ -9,9 +9,10 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $entry = Join-Path $PSScriptRoot '../../scripts/candidate-delivery/Rebuild-MindQuiz.ps1'
-$source = '88ad931188ad04a1eaab490e167144fd4a151fbe'
-$profiles = Get-Content (Join-Path $PSScriptRoot '../../docs/evidence/v32/final/profiles.json') -Raw | ConvertFrom-Json
+$source = '701c70cc186b18042b577855dd80caa016b2f43a'
+$profiles = Get-Content (Join-Path $PSScriptRoot '../../docs/evidence/v34/profiles.json') -Raw | ConvertFrom-Json
 $expected = $profiles.profiles | Where-Object name -CEQ $Scope
+if ($profiles.commit -cne $source -or @($expected).Count -ne 1) { throw 'Pinned source or scope mismatch.' }
 
 function Assert-Refused([hashtable]$Options, [string]$Pattern) {
     try {

@@ -1,7 +1,7 @@
 #Requires -Version 7.2
 <#
 .SYNOPSIS
-    Rebuild a reviewed V3.2 bundle in a fresh directory and start the local launcher.
+    Rebuild a pinned local candidate in a fresh directory and start the local launcher.
 .EXAMPLE
     ./Rebuild-MindQuiz.ps1 -Scope five
 .EXAMPLE
@@ -18,13 +18,13 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # Pin both the source and the static bytes. Never follow a moving branch.
-$commit = '88ad931188ad04a1eaab490e167144fd4a151fbe'
+$commit = '701c70cc186b18042b577855dd80caa016b2f43a'
 $repository = 'https://github.com/QingShanLianJiuYu/MindQuiz.git'
 $lock = '90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258'
 $expected = @{
-    five = @{ Count = 5;  Files = 46; Digest = '571c0f2c29c1208d8ef04b44b2699e52f06c7e8876f38b74eb2534a5e3fc8bdf' }
-    six  = @{ Count = 6;  Files = 52; Digest = '96e3cd554c688e4989881aa4975004731657dcbb6c4f9d98c54f533f86263189' }
-    v32  = @{ Count = 12; Files = 92; Digest = '107695a983b824ff1bf44c8affd0928235db324b2930fe93c2892228f24c485d' }
+    five = @{ Count = 5;  Files = 46; Digest = '3f45addbfc55e98bf7bef72c71bc573c170a4be78c849a3f9736c8ab898429a0' }
+    six  = @{ Count = 6;  Files = 52; Digest = '7c52cd3f0bf8a0d8db969a592d948ca55f0efa846e47d92da2ce293c6f9642ee' }
+    v32  = @{ Count = 12; Files = 92; Digest = '023d44f5840f144309ddbe3dce009e8a49009e40861e2f75dff7c910a567150f' }
 }
 
 function Resolve-MindQuizTool([string]$Name) {

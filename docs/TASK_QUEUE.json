@@ -4279,7 +4279,10 @@
         "js/productHistory.js",
         "js/main.js",
         "tests/ci/product-summary-conflicts-browser.mjs",
-        "tests/ci/product-storage.test.mjs"
+        "tests/ci/product-storage.test.mjs",
+        "scripts/internal-candidate/relationship-extension.mjs",
+        "tests/ci/candidate-deployment-rehearsal.mjs",
+        "tests/ci/product-browser.mjs"
       ],
       "tested_code": null,
       "evidence": [],
@@ -4331,7 +4334,11 @@
       ],
       "files": [
         "js/productView.js",
-        "css/product-candidate.css"
+        "css/product-candidate.css",
+        "js/productArt.js",
+        "js/productShare.js",
+        "tests/ci/product-role-journey-browser.mjs",
+        ".github/workflows/quality.yml"
       ],
       "tested_code": null,
       "evidence": [],
@@ -4339,6 +4346,61 @@
       "blocker": null,
       "unblock_when": null,
       "next": "以短屏及桌面实走测试到分享路径，优先消除高影响问题"
+    },
+    {
+      "id": "MQD-139",
+      "stage": "V3.4",
+      "track": "C",
+      "title": "让 Windows 负责人复建本次可体验版本",
+      "user_value": "避免入口仍指向旧交接版本和过期报告",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "701c70cc186b18042b577855dd80caa016b2f43a",
+      "acceptance": [
+        "将原脚本锁到独立检出的功能提交和三套静态清单，保留原版入口",
+        "实测五、六、十二项的前台启动、环回保护、旧环境拒绝和停止，另核对 Windows 托管结果"
+      ],
+      "files": [
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml",
+        "docs/RC15.md"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "将原脚本锁到独立检出的功能提交和三套静态清单，保留原版入口"
+    },
+    {
+      "id": "MQD-140",
+      "stage": "V3.4",
+      "track": "B",
+      "title": "在上游解释升级后找回旧版完整草稿",
+      "user_value": "保留已写的角色文案，避免人工逐项重录或直接伪造新来源",
+      "priority": "P1",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "701c70cc186b18042b577855dd80caa016b2f43a",
+      "acceptance": [
+        "复现原工作台成功而新版本拒绝的已知历史稿，保留普通导入拒绝",
+        "仅针对可信来源的相邻解释升级，经主动确认另存新版本，保护取消、冲突和拒绝路径",
+        "用实际试稿重导入，复算摘要，保留旧文件，确认普通候选与 D 隔离"
+      ],
+      "files": [
+        "scripts/content-workbench/contract.js",
+        "scripts/content-workbench/editor.js",
+        "scripts/content-workbench/index.html",
+        "tests/ci/workbench-source-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "复现原工作台成功而新版本拒绝的已知历史稿，保留普通导入拒绝"
     }
   ]
 }
