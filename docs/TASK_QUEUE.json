@@ -6254,12 +6254,12 @@
       "track": "A",
       "priority": "P1",
       "user_value": "一次按键不应多保存一份个人图，也不应在切换焦点后自动批准退出或清除。",
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "depends_on": [
         "MQD-186"
       ],
       "started_from": "1c2e569fddfe99105e684e51f797c965cda20880",
-      "tested_code": null,
+      "tested_code": "5927266d40b2a00fcc79b2ba81b3cb1b39cf6ec5",
       "acceptance": [
         "双引擎长按下载只产生一次文件，松手再按仍有效，文件与勾选的预览一致",
         "确认关闭和历史删除时，Tab 移动后的 repeat 不能执行，单独确认仍有效",
@@ -6272,12 +6272,18 @@
       ],
       "evidence": [
         "docs/evidence/v47/download-before-0.jsonl",
-        "docs/evidence/v47/confirm-before-0.jsonl"
+        "docs/evidence/v47/confirm-before-0.jsonl",
+        "docs/evidence/v47/held-0.jsonl",
+        "docs/evidence/v47/held-1.jsonl",
+        "docs/evidence/v47/confirm-0.jsonl",
+        "docs/evidence/v47/confirm-1.jsonl",
+        "docs/evidence/v47/repeat-0.jsonl",
+        "docs/evidence/v47/repeat-1.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已从集成制品复现，先在触控与键盘测试中加重复触发的失败断言。"
+      "next": "两引擎已复测，后续集成复验，物理键盘待实机。"
     },
     {
       "id": "MQD-188",
@@ -6286,7 +6292,7 @@
       "track": "D",
       "priority": "P2",
       "user_value": "看分享、浏览下一项介绍和保存摘要后还能接着核对并列和接近项。",
-      "status": "READY",
+      "status": "RUNNING",
       "depends_on": [
         "MQD-186"
       ],
@@ -6304,10 +6310,40 @@
         "docs/evidence/v47/sections-before-0.jsonl",
         "docs/evidence/v47/sections-before-1.jsonl"
       ],
-      "attempts": 0,
+      "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "运行 node docs/evidence/v47/sections.mjs \"$FIVE\" 对照团队并列和社交接近。"
+      "next": "已复现六项，补推荐返回与分享/保存切换的固定回归，按完整报告局部记住选择。"
+    },
+    {
+      "id": "MQD-189",
+      "title": "保证横屏和大字下新问题及校验焦点可见",
+      "stage": "V4.7",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "答题和制作预览时始终看得见当前问题与报错后的操作。",
+      "status": "RUNNING",
+      "depends_on": [
+        "MQD-187"
+      ],
+      "started_from": "5927266d40b2a00fcc79b2ba81b3cb1b39cf6ec5",
+      "tested_code": null,
+      "acceptance": [
+        "横屏 568×320 根字号 200% 下换题与未选提示不丢失焦点",
+        "五项与独立预览复测，保留普通屏上下文，检查真实可见区域"
+      ],
+      "files": [
+        "js/quizModal.js",
+        "js/main.js",
+        "scripts/content-workbench/runtime.js"
+      ],
+      "evidence": [
+        "docs/evidence/v47/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "从 5927266 分离检出补失败断言，复核横屏与普通视口滚动。"
     }
   ]
 }
