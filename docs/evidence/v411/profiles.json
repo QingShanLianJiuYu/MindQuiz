@@ -1,0 +1,115 @@
+{
+  "commit": "b4f36c0b89af037f01c6befa3170f1f97fb0f3d3",
+  "compared_with": "e5d580d3c296a6d2968cac67678e548d2b79450e",
+  "profiles": [
+    {
+      "name": "five",
+      "manifest_sha256": "609f289c3904f501d57b607123ea3effe64ca38bd65e0d1a22be987f3107e2a1",
+      "file_count": 46,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "changed_from_e5d580d": [
+        "css/product-candidate.css",
+        "js/candidate-entry.js",
+        "js/productView.js"
+      ]
+    },
+    {
+      "name": "six",
+      "manifest_sha256": "f6b896bc99b8f7056e99db6140f5ccfde1b9f363df5db179b45e43f6cde395b2",
+      "file_count": 52,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "tide-letter-story"
+      ],
+      "changed_from_e5d580d": [
+        "css/product-candidate.css",
+        "js/candidate-entry.js",
+        "js/productView.js"
+      ]
+    },
+    {
+      "name": "v32",
+      "manifest_sha256": "571f5926ee0bf7f3a6b0edc744ce2760518a94fc189c17f69db08504f25f8483",
+      "file_count": 92,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice",
+        "observation-challenge",
+        "tide-letter-story"
+      ],
+      "changed_from_e5d580d": [
+        "css/product-candidate.css",
+        "js/candidate-entry.js",
+        "js/productRelationshipContent.js",
+        "js/productView.js"
+      ]
+    },
+    {
+      "name": "resume-task",
+      "manifest_sha256": "a703e8315be43dbf9a1bd90eaf766ce7a548a68db8bb32908d8ef2fb440f22ce",
+      "file_count": 20,
+      "catalog": [
+        "resume-task"
+      ],
+      "changed_from_e5d580d": [
+        "css/product-candidate.css",
+        "internal/contract.js",
+        "js/productView.js"
+      ]
+    },
+    {
+      "name": "night-shop",
+      "manifest_sha256": "08d29d7cbc3666241228aa0d644882c84781fb093c8f3e7a6296393bdb4cda2b",
+      "file_count": 22,
+      "catalog": [
+        "night-shop"
+      ],
+      "changed_from_e5d580d": [
+        "css/product-candidate.css",
+        "internal/contract.js",
+        "js/productView.js"
+      ]
+    },
+    {
+      "name": "rain-radio",
+      "manifest_sha256": "3076d3fa350a183bb8d6f320a2215c945b7531422e21f13faa9773d591a64b5f",
+      "file_count": 20,
+      "catalog": [
+        "rain-radio"
+      ],
+      "changed_from_e5d580d": [
+        "css/product-candidate.css",
+        "internal/contract.js",
+        "js/productView.js"
+      ]
+    }
+  ],
+  "workbench_assets": {
+    "editor.css": "b0e33013f51f04282190e4e2bc3c58bf837ecd24dd499a09945dcb993c4997b1",
+    "editor.js": "ec89095d8ee476d83094eeab5c64262a193df505641f8f6c0ebeca4f01ce9e9c",
+    "contract.js": "10105d5bdf7e85debe8d324bead07e45dce20f1dca6e4db5be12acdd6c678068",
+    "runtime.js": "4e2c246320a2d9397e5948a26d97ad0c2a4430f7caf5b5429db977deceaa5dd0",
+    "runtime.css": "22f7f029ccb905213531fe905429b4f882661c1b9145d7f7039d3e5645e0f617"
+  },
+  "editor_css_sha256": "b0e33013f51f04282190e4e2bc3c58bf837ecd24dd499a09945dcb993c4997b1",
+  "workbench_template_sha256": "6609d6a14126ee06fce2accd2536837d289a70ca83867d79df7501112a1971fc",
+  "workbench_entry_sha256": "1313684ad3f90b0b9e35689157c81c87b8afcd84b43910f30fc3c1399d63d901"
+}
