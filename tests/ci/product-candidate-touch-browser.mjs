@@ -142,20 +142,38 @@ async function repeatStart() {
     await start.scrollIntoViewIfNeeded();
     const box = await start.boundingBox();
     const point = [Math.floor(box.x + box.width / 2), Math.floor(box.y + box.height / 2)];
-    await page.touchscreen.tap(...point);
-    const underFinger = await page.evaluate(([x, y]) => {
-      const button = document.elementFromPoint(x, y)?.closest('[data-action="select-option"]');
-      return button?.dataset.optionIndex;
+    // Observe the hit target inside the page. A round trip between the taps
+    // can turn a rapid gesture into two distinct actions on a busy runner.
+    await page.evaluate(([x, y]) => {
+      window.startEvents = [];
+      for (const type of ['pointerdown', 'click']) {
+        document.addEventListener(type, event => {
+          if (!event.isTrusted) return;
+          const hit = document.elementFromPoint(x, y)?.closest('[data-action]');
+          window.startEvents.push({ type, time: event.timeStamp, action: hit?.dataset.action,
+            option: hit?.dataset.optionIndex, x: event.clientX, y: event.clientY });
+        }, { capture: true });
+      }
     }, point);
-    assert.notEqual(underFinger, undefined, 'The start button must have given way to a real answer target');
     await page.touchscreen.tap(...point);
-    assert.equal(await answered.innerText(), '0', 'Repeated Start must not answer the first question');
+    await page.touchscreen.tap(...point);
+    const events = await page.evaluate(() => window.startEvents);
+    const touches = events.filter(event => event.type === 'pointerdown');
+    const clicks = events.filter(event => event.type === 'click');
+    const context = JSON.stringify(events);
+    assert.deepEqual(touches.map(event => event.action), ['start-test', 'select-option'], context);
+    assert.equal(clicks.length, 2, context);
+    const underFinger = touches[1].option;
+    assert.notEqual(underFinger, undefined, 'The start button must have given way to a real answer target');
+    const gap = clicks[1].time - clicks[0].time;
+    assert.ok(gap <= 350, 'Expected two taps within the repeat window: ' + context);
+    assert.equal(await answered.innerText(), '0', 'Repeated Start must not answer the first question: ' + context);
     assert.equal(await modal.locator('[aria-pressed="true"][data-action="select-option"]').count(), 0);
     const deliberate = options.nth(underFinger === '0' ? 1 : 0);
     await deliberate.tap();
     assert.equal(await deliberate.getAttribute('aria-pressed'), 'true');
     assert.equal(await answered.innerText(), '1');
-    console.log(JSON.stringify({ profile, engine: engine.name(), viewport, repeatStart: true, underFinger, result: 'pass' }));
+    console.log(JSON.stringify({ profile, engine: engine.name(), viewport, repeatStart: true, underFinger, gap, result: 'pass' }));
   } finally {
     await page.close();
   }

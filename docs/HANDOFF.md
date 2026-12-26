@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　固定产品 1c2e569、脚本 c6aa97c、指南 35a1175，[八入口实测](evidence/v46/README.md)。MQD-187 代码 5927266，两引擎各通过七组触控键盘检查、下载和跨确认复验。该增量尚未切换固定入口。MQD-188、189 已开始，未集成。按下文命令另建当前 HEAD 的检出复建 five。回研发树运行 `node docs/evidence/v47/sections.mjs ../mq-five`，旧版预期六项均丢失展开状态。新版本须双引擎核对，另复查 Linux 51888559497。
+**当前断点**　固定产品 1c2e569、脚本 c6aa97c、指南 35a1175，[八入口](evidence/v46/README.md)和[Linux 六项、Windows 打包及复建](evidence/v46/hosted.json)通过。后续 5927266 及 b7e8686 另验重复确认及展开状态，尚未切换固定入口。恢复后核对研发树和分离树，MQD-189 横屏与 MQD-190 工作台排序尚未集成。下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。按下文命令另从 HEAD 复建五项，再用 `node docs/evidence/v47/sections.mjs ../mq-five` 核对六条返回路径。集成横屏与编辑器后从新源码复验。
 
 ## 当前体验与研发恢复
 

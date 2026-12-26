@@ -1,6 +1,10 @@
 # MindQuiz 持续研发状态
 
-## 持续研发 · V4.6 交付复核
+## 持续研发 · V4.7
+
+固定体验和待验增量分列。V4.6 Linux 六项及指南 Windows 全过，[按提交核对](evidence/v46/hosted.json)。当前研发提交 5927266、b7e8686 另修重复确认与报告阅读状态。继续横屏答题和工作台排序。见[复评](evidence/v47/README.md)。
+
+## V4.6 · 固定入口
 
 [固定入口](RC15.md) · [复建清单](evidence/v46/profiles.json) · [五项内容复核](evidence/v45/content/README.md) · [交接](HANDOFF.md) · [队列](TASK_QUEUE.json)
 

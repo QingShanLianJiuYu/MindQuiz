@@ -6240,12 +6240,13 @@
         "docs/evidence/v46/README.md",
         "docs/evidence/v46/owner-guide.json",
         "docs/evidence/v46/recovery.json",
-        "docs/evidence/v46/gates/README.md"
+        "docs/evidence/v46/gates/README.md",
+        "docs/evidence/v46/hosted.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "固定入口本机与 Windows 托管复核完成。继续核对 Linux 完整质量门。负责人实机按 MQD-116，产品后续按 MQD-187、188。"
+      "next": "1c2e569 的 Linux 六项通过。指南 35a1175 的 Windows 通过。负责人签收按 MQD-116 独立核实。"
     },
     {
       "id": "MQD-187",
@@ -6292,12 +6293,12 @@
       "track": "D",
       "priority": "P2",
       "user_value": "看分享、浏览下一项介绍和保存摘要后还能接着核对并列和接近项。",
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "depends_on": [
         "MQD-186"
       ],
       "started_from": "1c2e569fddfe99105e684e51f797c965cda20880",
-      "tested_code": null,
+      "tested_code": "b7e868641252ad3777d5188ffd19d70642f36d39",
       "acceptance": [
         "三条路径保留指定展开项和折叠项，焦点正确",
         "重答、离开、刷新后不恢复，不记入存储、网址或授权状态"
@@ -6308,12 +6309,15 @@
       ],
       "evidence": [
         "docs/evidence/v47/sections-before-0.jsonl",
-        "docs/evidence/v47/sections-before-1.jsonl"
+        "docs/evidence/v47/sections-before-1.jsonl",
+        "docs/evidence/v47/reading/summary.json",
+        "docs/evidence/v47/reading/sections-0.jsonl",
+        "docs/evidence/v47/reading/sections-1.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已复现六项，补推荐返回与分享/保存切换的固定回归，按完整报告局部记住选择。"
+      "next": "双引擎返回、摘要与隔离检查通过。MQD-119 的多次导航后刷新在纯静态 WebKit 也可复现，实机另验。"
     },
     {
       "id": "MQD-189",
@@ -6344,6 +6348,35 @@
       "blocker": null,
       "unblock_when": null,
       "next": "从 5927266 分离检出补失败断言，复核横屏与普通视口滚动。"
+    },
+    {
+      "id": "MQD-190",
+      "title": "调整草稿顺序后保持编辑焦点，检查窄屏横溢",
+      "stage": "V4.7",
+      "track": "B",
+      "priority": "P2",
+      "user_value": "移动一题或一个选项后可以继续核对它，无需从第一题重新寻找。",
+      "depends_on": [
+        "MQD-185"
+      ],
+      "status": "RUNNING",
+      "started_from": "5927266d40b2a00fcc79b2ba81b3cb1b39cf6ec5",
+      "tested_code": null,
+      "acceptance": [
+        "键盘上移、下移和边界操作后仍在对应题目或选项，校验实际导出",
+        "双引擎窄屏和大字检查控件位置，保留正常工作台流程"
+      ],
+      "files": [
+        "scripts/content-workbench/editor.js",
+        "scripts/content-workbench/editor.css"
+      ],
+      "evidence": [
+        "docs/evidence/v47/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "隔离编辑器复现排序焦点，补回归并检查移动后导出的题序。"
     }
   ]
 }

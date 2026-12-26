@@ -1,0 +1,12 @@
+{"engine":"webkit","version":"26.0","manifest":"5e2e2e7b43befe6af45d02daf99c9747dc00283dba9364d6655eb8416db49eb1","scope":"five"}
+{"answers":"1111111132","step":"share-included","expected":["dolphin:breakdown","lion:breakdown","lion:context","owl:context","version"],"actual":[],"pass":false}
+{"answers":"1111111132","step":"share-revoked","expected":["lion:breakdown","lion:context","owl:breakdown"],"actual":[],"pass":false}
+{"answers":"1111111132","step":"browser-back","expected":["dolphin:breakdown","lion:breakdown","lion:context","owl:breakdown","version"],"actual":[],"pass":false}
+{"answers":"1111111132","step":"share-default","expected":[],"actual":[],"pass":true}
+{"answers":"1111111132","step":"restart-and-new-quiz","emptyStorage":true,"pass":true}
+{"answers":"3443422143","step":"share-included","expected":["owl:breakdown","snake:breakdown","snake:context","version","wolf:context"],"actual":[],"pass":false}
+{"answers":"3443422143","step":"share-revoked","expected":["snake:breakdown","snake:context","wolf:breakdown"],"actual":[],"pass":false}
+{"answers":"3443422143","step":"browser-back","expected":["owl:breakdown","snake:breakdown","snake:context","version","wolf:breakdown"],"actual":[],"pass":false}
+{"answers":"3443422143","step":"share-default","expected":[],"actual":[],"pass":true}
+{"answers":"3443422143","step":"plain-forward","emptyStorage":true,"pass":true}
+{"answers":"3443422143","step":"reload-opted-in","emptyStorage":true,"pass":true}

@@ -15,7 +15,7 @@
 
 1. 在干净分离检出按 [交接](../../HANDOFF.md)锁定安装。用 build-candidate.mjs 及 --verify，build-internal-candidate.mjs 的 --internal-six、--internal-v32 与对应 --verify-internal-*，build-workbench-candidate.mjs 的三个原件与 --verify 独立复建。核查目录文件集、题库 ID、逐文件摘要及清单自身。首次拿未包含组合键保护的中间版本清单比对，cmp 退出 1，定位到 candidate-entry.js。对齐源和受测目录后相同。V4.3 与当前差异保留在 profiles.json。
 2. 在 Linux PowerShell 7.4.19，逐次原样执行指南首段八次，仅改变 scope。每次独立中文空格临时目录、真实下载固定脚本并验证摘要、按固定提交取得源码、启动并请求终端地址、发送 Ctrl+C，确认进程结束且原端口拒绝连接。five、six、v32 另核 ZIP 解包回执的来源和静态文件数，其他入口未生成外发包。浏览器检查限定上节列出的范围。
-3. [Windows 托管运行 51888810587](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51888810587) 通过。指南断言、该检出的 v32 打包和本机启动、八个入口复建、五份编辑器与预览文件的真实响应摘要均通过。托管运行使用检出脚本，Linux 才走实际 raw 下载。独立[完整回归](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51888559497)按自身受测 SHA 记录。
+3. [Windows 托管运行 51888810587](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51888810587) 通过。指南断言、该检出的 v32 打包和本机启动、八个入口复建、五份编辑器与预览文件的真实响应摘要均通过。托管运行使用检出脚本，Linux 才走实际 raw 下载。独立[完整回归](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51888559497)在产品 1c2e569 上六个作业全部通过，含新增原创和回滚，[两次托管明细](hosted.json)。
 4. 干净检出运行 `node tests/ci/candidate-deployment-rehearsal.mjs "$OUT"`。[六项工程恢复](recovery.json)涵盖残缺拒收、入口 404 修复、同源重启及仅换图标的 A→B→A。使用临时环回进程，观测摘要和保留记录。没有操作生产环境。回到旧产品时在另一目录使用 RC15 链接的对应整套脚本和清单。
 5. 复跑浏览器时设置 QA_BROWSER_DIR。执行 `node tour.mjs "$url" "$preview" "$out" chromium`，preview 指脚本临时目录下含 receipt.json 的 preview，输出另选新目录。five 可改用 webkit。另在脚本下载的 source 目录使用 [工作台驱动](../v43/workbench.mjs)并设置 MQ_EDITOR_URL，或 [原创驱动](../v45/production/listen.mjs) 的第三个参数传当前独立入口网址。其它复跑见 [V4.4](../v44/README.md)。
 
