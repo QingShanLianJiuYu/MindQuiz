@@ -85,6 +85,7 @@ async function play(page, draft, [letters, totals, winners, near = []], { retry,
   assert.equal(await revision.getAttribute('data-preview-revision'), String(draft.revision));
   if (!resume && !retry) {
     assert.equal(await heading.innerText(), draft.name);
+    if (draft.source?.id !== draft.id) assert.equal(await page.locator('.mq-intro-main .mq-category').innerText(), '本次测试');
     assert.equal(await page.locator('.mq-lead').innerText(), draft.summary);
     await page.locator('.mq-intro-art img').evaluate(image => image.decode());
     await action('start-test').click();
@@ -114,6 +115,7 @@ async function play(page, draft, [letters, totals, winners, near = []], { retry,
   assert.deepEqual(await keys('[data-result-key]', 'data-result-key'), winners);
   assert.deepEqual(await keys('[data-near-key]', 'data-near-key'), near);
   assert.equal(await heading.innerText(), winners.length > 1 ? '并列结果' : draft.results[winners[0]].name);
+  if (draft.source?.id !== draft.id) assert.equal(await page.locator('.mq-report-heading .mq-category').innerText(), '本次测试结果');
   for (const key of winners) {
     const entry = page.locator('[data-result-key="' + key + '"]');
     assert.equal(await entry.locator('[data-report-block=action] p').innerText(), draft.results[key].action);
@@ -334,6 +336,28 @@ async function candidate(page) {
     await checkFit(page);
     if (index === 0) await shot(page, 'D-report');
   }
+
+  // Unloading a report must not re-fetch the intro artwork during pagehide.
+  // Both Chromium and WebKit reject that late request under connect-src 'none'.
+  const failed = [];
+  page.on('requestfailed', request => failed.push(new URL(request.url()).pathname));
+  await page.reload();
+  const start = page.locator('[data-action=start-test]');
+  await start.waitFor();
+  await page.locator('.mq-intro-art img').evaluate(image => image.decode());
+  assert.deepEqual(failed, []);
+  assert.equal(await page.locator('[data-result-key]').count(), 0);
+
+  // Exercise the cached-page lifecycle even when the test browser disables bfcache.
+  await start.click();
+  await page.locator('[data-option-index="0"]').click();
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+  assert.equal(await page.locator('[data-preview-revision] > *').count(), 0);
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+  await start.click();
+  assert.equal(await page.locator('[data-quiz-answered]').innerText(), '0');
+  assert.equal(await page.locator('[data-option-index][aria-pressed=true]').count(), 0);
+  log('reset', { id: draft.id, reload: 'intro', simulatedRestore: 'empty answer sheet', failed });
 }
 
 async function journey(browser, site, task, touch) {

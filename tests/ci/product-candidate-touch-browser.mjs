@@ -27,6 +27,23 @@ async function numericShortcuts() {
       assert.equal(await action('select-option').count(), count);
       await page.keyboard.press('4');
       assert.deepEqual(await picked(), [4]);
+      for (const chord of ['Control+1', 'Alt+2', 'Meta+3']) {
+        await page.keyboard.press(chord);
+        assert.deepEqual(await picked(), [4], 'a modified key must not change an answer: ' + chord);
+      }
+      const ignored = await page.evaluate(() => {
+        const dispatch = options => {
+          const event = new KeyboardEvent('keydown', { key: '2', bubbles: true, cancelable: true, ...options });
+          return document.activeElement.dispatchEvent(event);
+        };
+        const composing = dispatch({ isComposing: true });
+        const ime = dispatch({ keyCode: 229 });
+        document.activeElement.addEventListener('keydown', event => event.preventDefault(), { once: true });
+        const consumed = dispatch({});
+        return { composing, ime, consumed };
+      });
+      assert.deepEqual(ignored, { composing: true, ime: true, consumed: false });
+      assert.deepEqual(await picked(), [4]);
       await page.keyboard.press('5');
       assert.deepEqual(await picked(), [count], 'digit 5 selects only a displayed fifth option');
       await action('next-question').press('Enter');

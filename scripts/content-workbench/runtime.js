@@ -42,9 +42,20 @@ export function mountPreview(container, draft, onExit) {
     heading.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   }
 
-  function intro() {
+  function clearSession() {
     lifecycle.cancel();
     engine.reset();
+    content.replaceChildren();
+  }
+
+  // Unload must not start a new cover request. Restore a fresh introduction
+  // only when the browser actually brings this document back from its cache.
+  function restoreSession(event) {
+    if (event.persisted) intro();
+  }
+
+  function intro() {
+    clearSession();
     renderCandidateIntro(test, content);
     focusHeading();
   }
@@ -142,12 +153,11 @@ export function mountPreview(container, draft, onExit) {
   function dispose() {
     if (mounts.get(container) !== dispose) return;
     mounts.delete(container);
-    window.removeEventListener('pagehide', intro);
+    window.removeEventListener('pagehide', clearSession);
+    window.removeEventListener('pageshow', restoreSession);
     content.removeEventListener('click', action);
     content.removeEventListener('keydown', shortcut);
-    lifecycle.cancel();
-    engine.reset();
-    content.replaceChildren();
+    clearSession();
     content.remove();
     container.classList.remove('mq-product', 'mq-session');
   }
@@ -155,7 +165,8 @@ export function mountPreview(container, draft, onExit) {
   mounts.set(container, dispose);
   content.addEventListener('click', action);
   content.addEventListener('keydown', shortcut);
-  window.addEventListener('pagehide', intro);
+  window.addEventListener('pagehide', clearSession);
+  window.addEventListener('pageshow', restoreSession);
   intro();
   return dispose;
 }

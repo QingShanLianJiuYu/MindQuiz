@@ -123,11 +123,41 @@ try {
   assert.equal(await aux.getAttribute('aria-invalid'), 'true');
   assert.equal(await history.count(), 1);
 
+  // A malformed weight in the last column must not send an author to the
+  // first direction or mark the entire row as erroneous.
+  await feedback.getByRole('button').first().press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.path), 'questions.0.options.0.scores.duration');
+  assert.equal(await page.locator('[aria-invalid=true]').count(), 1);
+  await aux.fill('10');
+  await score(0, 'asset').fill('-2');
+  await page.locator('#validate').click();
+  assert.equal(await page.locator('[aria-invalid=true]').count(), 2);
+  assert.equal(await score(0, 'theme').getAttribute('aria-invalid'), 'false');
+  assert.equal(await history.count(), 1);
+  const correctAsset = feedback.getByRole('button').filter({ hasText: draft.results.asset.name });
+  assert.match(await correctAsset.innerText(), /第 1 题.*选项 1/);
+  await correctAsset.press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.path), 'questions.0.options.0.scores.asset');
+  await score(0, 'asset').fill('');
+  assert.equal(await page.locator('[aria-invalid=true]').count(), 1);
+
   // Deliberate deletion is different from an unfinished numeric edit.
   await aux.fill('1');
   await aux.fill('');
   await score(0, 'theme').fill('4');
   await score(1, 'asset').fill('5');
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.locator('#validate').click();
+  await page.locator('#jump-checks').press('Enter');
+  assert.ok(await page.locator('#checks h3').evaluate(node => {
+    const rect = node.getBoundingClientRect();
+    return node === document.activeElement && rect.y >= 0 && rect.bottom <= innerHeight;
+  }));
+  await page.locator('#return-validation').press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'validate');
+  await score(0, 'theme').fill('5');
+  await score(0, 'theme').fill('4');
+  assert.equal(await page.locator('#jump-checks, #return-validation').count(), 0);
   const [file] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
   const actual = JSON.parse(await readFile(await file.path(), 'utf8'));
   assert.equal(await verifyVersions(actual), true);
@@ -140,7 +170,7 @@ try {
   assert.equal(await history.count(), 2);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ browser: engine.name(), version: browser.version(), embeddedBytes, invalidFiles: 3,
-    reorderedKeys: 'same version', incompleteWeight: 'blocked', scoreKeys: ['theme', 'asset', 'duration'],
+    reorderedKeys: 'same version', incompleteWeight: 'blocked', weightFocus: 'precise', narrowCheckJump: true, scoreKeys: ['theme', 'asset', 'duration'],
     exportedRevision: actual.revision, pageErrors: errors.length }));
 } finally {
   await browser?.close();

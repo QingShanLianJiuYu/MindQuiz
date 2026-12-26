@@ -16,11 +16,12 @@ import { allTests } from '../../js/data.js';
 
 const work = await mkdtemp(join(await realpath(tmpdir()), 'mq-authoring-boundary-'));
 test.after(() => rm(work, { recursive: true, force: true }));
-const leaked = /content-workbench|resume-task|night-shop|打烊前，你会为朋友|打断之后，怎样接上手头的事|editor\.js|workbench-|admissions\.json|草稿工作台|internal\/runtime/u;
+const leaked = /content-workbench|resume-task|night-shop|rain-radio|雨停之前，你会留下哪段|打烊前，你会为朋友|打断之后，怎样接上手头的事|editor\.js|workbench-|admissions\.json|草稿工作台|internal\/runtime/u;
 const hidden = ['/content-workbench/', '/content-workbench/editor.js', '/content-workbench/contract.js',
   '/internal/start.js', '/internal/runtime.js', '/candidate/tests/resume-task/', '/docs/evidence/v33/cases/admissions.json',
   '/scripts/content-workbench/examples/resume-task.json', '/scripts/content-workbench/admissions.json',
-  '/scripts/content-workbench/examples/night-shop.json', '/candidate/tests/night-shop/'];
+  '/scripts/content-workbench/examples/night-shop.json', '/candidate/tests/night-shop/',
+  '/scripts/content-workbench/examples/rain-radio.json', '/candidate/tests/rain-radio/'];
 
 async function checkFiles(folder, paths) {
   for (const path of paths) {

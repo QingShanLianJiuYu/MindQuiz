@@ -94,7 +94,7 @@ function status() {
 }
 function setDirty() {
   dirty = !equal(draft, partial ?? last());
-  errors = errors.length ? validateDraft(draft).errors : [];
+  errors = errors.length ? fieldErrors(validateDraft(draft)) : [];
   $('checks').replaceChildren();
   feedback('');
   status();
@@ -344,6 +344,20 @@ function download(item, progressJson) {
   status();
 }
 
+function fieldErrors(report) {
+  return report.errors.flatMap(error => {
+    const { path, message, invalidKeys } = error;
+    if (!invalidKeys) return [error];
+    const [, question, , option] = path.split('.');
+    return invalidKeys.map(key => ({
+      path: path + '.' + key,
+      label: '第 ' + (Number(question) + 1) + ' 题 · 选项 ' + (Number(option) + 1) +
+        ' · ' + (draft.results[key]?.name || key),
+      message,
+    }));
+  });
+}
+
 function indicate() {
   for (const field of $('fields').querySelectorAll('[data-path]')) {
     const error = errors.find(({ path }) => field.dataset.path === path ||
@@ -538,13 +552,16 @@ function showChecks({ risks, warnings }) {
   area.replaceChildren();
   if (errors.length) {
     feedback('还有 ' + errors.length + ' 处结构错误。选择下方问题定位字段。', true);
-    for (const { path, message } of errors) {
-      $('feedback').append(button((path || '草稿') + ' · ' + message, () => locate(path)));
+    for (const { path, label, message } of errors) {
+      $('feedback').append(button((label || path || '草稿') + ' · ' + message, () => locate(path)));
     }
     indicate();
     return;
   }
-  area.append(text('h3', '最高分可达性（含并列）'));
+  const heading = text('h3', '最高分可达性（含并列）');
+  heading.tabIndex = -1;
+  heading.id = 'checks-title';
+  area.append(heading);
   const proof = reachability(draft);
   for (const [id, { status, witness, sole }] of Object.entries(proof)) {
     const note = { reachable: '已证明可达', unreachable: '已证明不可达', unknown: '尚未充分验证' }[status];
@@ -553,7 +570,8 @@ function showChecks({ risks, warnings }) {
   }
   for (const risk of risks) area.append(text('p', '内容复核 · ' + risk, 'risk'));
   for (const warning of warnings) area.append(text('p', '设计提示 · ' + warning));
-  area.append(text('p', '结构通过仅允许预览与导出。内容、素材和使用范围须另行复核。'));
+  area.append(text('p', '结构通过仅允许预览与导出。内容、素材和使用范围须另行复核。'),
+    button('返回校验与存版', () => $('validate').focus(), 'return-validation'));
 }
 function showSession(visible) {
   $('editor').hidden = visible;
@@ -568,7 +586,7 @@ $('pause-preview').onclick = () => showSession(false);
 $('resume-preview').onclick = () => showSession(true);
 async function check(kind) {
   const report = validateDraft(draft);
-  errors = report.errors;
+  errors = fieldErrors(report);
   showChecks(report);
   if (errors.length) return;
   inspectSource(draft);
@@ -581,7 +599,11 @@ async function check(kind) {
     dirty = false;
     drawHistory();
   }
-  feedback('结构校验通过 · 草稿 v' + draft.revision + '。可达性与复核提示见编辑区下方。');
+  feedback('结构校验通过 · 草稿 v' + draft.revision + '。');
+  $('feedback').append(button('查看可达性与复核提示', () => {
+    $('checks-title').focus({ preventScroll: true });
+    $('checks-title').scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, 'jump-checks'));
   indicate();
   status();
   if (kind === 'export') return download(last());

@@ -213,8 +213,18 @@ function inspectDraft(draft, progress) {
       if (!record(option.scores, scores)) continue;
       const weights = Object.values(option.scores);
       if (progress && !weights.length) continue;
-      if (!weights.length || !weights.every(weight => Number.isInteger(weight) && weight >= 1 && weight <= LIMITS.weight)) {
-        fail(scores, '至少给一个结果加分，权重须为 1 至 9 的整数，无分请移除该方向。');
+      if (!weights.length) {
+        fail(scores, '请至少给一个结果加分。');
+        continue;
+      }
+      const invalidKeys = Object.keys(option.scores).filter(key => {
+        const weight = option.scores[key];
+        return !Number.isInteger(weight) || weight < 1 || weight > LIMITS.weight;
+      });
+      if (invalidKeys.length) {
+        // Preserve the group path for import diagnostics. The editor can focus
+        // individual cells without duplicating the validation rules.
+        errors.push({ path: scores, invalidKeys, message: '权重须为 1 至 ' + LIMITS.weight + ' 的整数，无分请留空。' });
         continue;
       }
       for (const key of Object.keys(option.scores)) {
@@ -310,7 +320,9 @@ export function toTest(draft) {
     nearScoreGap, questions, results } = structuredClone(draft);
   return {
     id, name, summary, purpose, audience, limitations, duration, theme, versions, nearScoreGap,
-    questions, results, questionCount: questions.length, reportKind: 'workbench', claimStatus: labels[theme],
+    questions, results, questionCount: questions.length, reportKind: 'workbench',
+    // Cover art does not establish a topic. Only a same-ID revision inherits it.
+    claimStatus: draft.source?.id === id ? labels[id] : '本次测试',
     method: '每题选择一项，按选项权重分别累计各方向的分数。最高分并列时全部展示。' +
       (nearScoreGap ? '只有一个最高分时，也列出相差 1 分且有得分的方向。' : ''),
   };

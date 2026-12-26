@@ -1,0 +1,817 @@
+{
+  "node": "v22.24.0",
+  "manifest": "57fe46a370f5b1ea040ada85e8d19243535b555283fe47e85b17ae3f7b62c0ad",
+  "fingerprints": {
+    "tests": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b",
+    "productContent": "455542350d4859ef4d6359ea5876d58ae0103a41a4590fca747c38ed8dbb9d95",
+    "productSocialContent": "be6caf27f63836cdc331e5cd2ad0b2c424f04c614d6718f8ef33f0ead30a3c7b",
+    "productTeamContent": "561322a5918738bfcb204dc3834f9d1e936fb88709b409a36b9eb31aecdfb0ae"
+  },
+  "completeEvidenceChecked": true,
+  "rows": [
+    {
+      "id": "spirit-animal",
+      "versions": {
+        "content": "spirit-animal-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "spirit-animal-p02-r02-report-v3"
+      },
+      "bank": "874d86110fb6af4e8ed14d7d4497828c380c93d75a21ef35613e360fcc9168b0",
+      "keys": [
+        "wolf",
+        "eagle",
+        "bear",
+        "fox",
+        "owl",
+        "dolphin",
+        "deer",
+        "leopard",
+        "butterfly",
+        "turtle",
+        "lion",
+        "snake"
+      ],
+      "shapes": {
+        "3+2+1": 35,
+        "3+1+1": 1,
+        "2+2+2+1+1": 4
+      },
+      "frozenWeightMatches": 40,
+      "rewrittenOptions": 17,
+      "sheets": 1048576,
+      "wins": {
+        "wolf": 128889,
+        "eagle": 45184,
+        "bear": 46747,
+        "fox": 38774,
+        "owl": 97382,
+        "dolphin": 131934,
+        "deer": 72600,
+        "leopard": 41654,
+        "butterfly": 54372,
+        "turtle": 44431,
+        "lion": 78984,
+        "snake": 41868
+      },
+      "ties": 225757,
+      "hist": {
+        "1": 822819,
+        "2": 175762,
+        "3": 39561,
+        "4": 8458,
+        "5": 1631,
+        "6": 274,
+        "7": 54,
+        "8": 16,
+        "9": 1
+      },
+      "near": 0,
+      "overtake": {
+        "wolf": 31931,
+        "eagle": 25933,
+        "bear": 45573,
+        "fox": 8526,
+        "owl": 10024,
+        "dolphin": 27508,
+        "deer": 21527,
+        "leopard": 6503,
+        "butterfly": 7637,
+        "turtle": 24432,
+        "lion": 6978,
+        "snake": 6472
+      },
+      "secondaryOnly": {
+        "wolf": 6,
+        "eagle": 543,
+        "bear": 8246,
+        "fox": 1,
+        "owl": 0,
+        "dolphin": 31,
+        "deer": 6,
+        "leopard": 0,
+        "butterfly": 0,
+        "turtle": 404,
+        "lion": 0,
+        "snake": 0
+      },
+      "pairsPerQuestion": 1572864,
+      "changedPairs": {
+        "A-01": 823773,
+        "A-02": 783717,
+        "A-03": 877379,
+        "A-04": 812589,
+        "A-05": 833920,
+        "A-06": 861142,
+        "A-07": 852094,
+        "A-08": 879896,
+        "A-09": 800772,
+        "A-10": 766476
+      },
+      "fixed": [
+        {
+          "vector": "3421422313",
+          "score": 7,
+          "detail": [
+            {
+              "key": "fox",
+              "main": 0,
+              "secondary": 7,
+              "reported": 5
+            }
+          ],
+          "near": []
+        },
+        {
+          "vector": "1222223241",
+          "score": 8,
+          "detail": [
+            {
+              "key": "wolf",
+              "main": 6,
+              "secondary": 2,
+              "reported": 3
+            }
+          ],
+          "near": []
+        },
+        {
+          "vector": "1222223141",
+          "score": 10,
+          "detail": [
+            {
+              "key": "owl",
+              "main": 8,
+              "secondary": 2,
+              "reported": 4
+            }
+          ],
+          "near": []
+        },
+        {
+          "vector": "1111113311",
+          "score": 8,
+          "detail": [
+            {
+              "key": "bear",
+              "main": 0,
+              "secondary": 8,
+              "reported": 6
+            }
+          ],
+          "near": []
+        },
+        {
+          "vector": "3443422143",
+          "score": 6,
+          "detail": [
+            {
+              "key": "wolf",
+              "main": 3,
+              "secondary": 3,
+              "reported": 3
+            },
+            {
+              "key": "eagle",
+              "main": 2,
+              "secondary": 4,
+              "reported": 3
+            },
+            {
+              "key": "bear",
+              "main": 3,
+              "secondary": 3,
+              "reported": 3
+            },
+            {
+              "key": "fox",
+              "main": 0,
+              "secondary": 6,
+              "reported": 4
+            },
+            {
+              "key": "owl",
+              "main": 6,
+              "secondary": 0,
+              "reported": 2
+            },
+            {
+              "key": "leopard",
+              "main": 5,
+              "secondary": 1,
+              "reported": 3
+            },
+            {
+              "key": "butterfly",
+              "main": 5,
+              "secondary": 1,
+              "reported": 3
+            },
+            {
+              "key": "turtle",
+              "main": 3,
+              "secondary": 3,
+              "reported": 3
+            },
+            {
+              "key": "snake",
+              "main": 3,
+              "secondary": 3,
+              "reported": 4
+            }
+          ],
+          "near": []
+        }
+      ],
+      "copies": [
+        {
+          "option": "A-06-B",
+          "key": "fox",
+          "before": 2,
+          "delta": -1,
+          "selected": 262144,
+          "changed": 21503,
+          "transitions": {
+            "tie→tie": 3985,
+            "tie→solo": 8783,
+            "solo→tie": 8735
+          },
+          "witness": {
+            "vector": "3421422313",
+            "before": [
+              "fox"
+            ],
+            "after": [
+              "fox",
+              "dolphin",
+              "deer",
+              "butterfly",
+              "snake"
+            ],
+            "totals": [
+              5,
+              4,
+              5,
+              7,
+              5,
+              6,
+              6,
+              5,
+              6,
+              2,
+              4,
+              6
+            ],
+            "alternate": [
+              5,
+              4,
+              5,
+              6,
+              5,
+              6,
+              6,
+              5,
+              6,
+              2,
+              4,
+              6
+            ]
+          }
+        },
+        {
+          "option": "A-06-B",
+          "key": "fox",
+          "before": 2,
+          "delta": -2,
+          "selected": 262144,
+          "changed": 27176,
+          "transitions": {
+            "tie→tie": 3985,
+            "tie→solo": 8783,
+            "solo→tie": 8620,
+            "solo→solo": 5788
+          },
+          "witness": {
+            "vector": "3421422313",
+            "before": [
+              "fox"
+            ],
+            "after": [
+              "dolphin",
+              "deer",
+              "butterfly",
+              "snake"
+            ],
+            "totals": [
+              5,
+              4,
+              5,
+              7,
+              5,
+              6,
+              6,
+              5,
+              6,
+              2,
+              4,
+              6
+            ],
+            "alternate": [
+              5,
+              4,
+              5,
+              5,
+              5,
+              6,
+              6,
+              5,
+              6,
+              2,
+              4,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "communication-style",
+      "versions": {
+        "content": "communication-style-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "communication-style-p02-r02-report-v3"
+      },
+      "bank": "1a63509b8fee1f592bf8893ba7da8312de7018f7a17f04446ca08970973f851c",
+      "keys": [
+        "direct",
+        "analytical",
+        "expressive",
+        "amiable"
+      ],
+      "shapes": {
+        "3+1": 24
+      },
+      "frozenWeightMatches": 24,
+      "rewrittenOptions": 24,
+      "sheets": 4096,
+      "wins": {
+        "direct": 848,
+        "analytical": 626,
+        "expressive": 694,
+        "amiable": 932
+      },
+      "ties": 996,
+      "hist": {
+        "1": 3100,
+        "2": 984,
+        "3": 12
+      },
+      "near": 0,
+      "overtake": {
+        "direct": 0,
+        "analytical": 0,
+        "expressive": 0,
+        "amiable": 0
+      },
+      "secondaryOnly": {
+        "direct": 0,
+        "analytical": 0,
+        "expressive": 0,
+        "amiable": 0
+      },
+      "pairsPerQuestion": 6144,
+      "changedPairs": {
+        "C-01": 3456,
+        "C-02": 3359,
+        "C-03": 3359,
+        "C-04": 3359,
+        "C-05": 3456,
+        "C-06": 3359
+      },
+      "fixed": [
+        {
+          "vector": "214234",
+          "score": 10,
+          "detail": [
+            {
+              "key": "analytical",
+              "main": 9,
+              "secondary": 1,
+              "reported": 4
+            }
+          ],
+          "near": []
+        },
+        {
+          "vector": "123414",
+          "score": 18,
+          "detail": [
+            {
+              "key": "direct",
+              "main": 18,
+              "secondary": 0,
+              "reported": 6
+            }
+          ],
+          "near": []
+        },
+        {
+          "vector": "111112",
+          "score": 7,
+          "detail": [
+            {
+              "key": "direct",
+              "main": 6,
+              "secondary": 1,
+              "reported": 3
+            },
+            {
+              "key": "expressive",
+              "main": 6,
+              "secondary": 1,
+              "reported": 3
+            },
+            {
+              "key": "amiable",
+              "main": 3,
+              "secondary": 4,
+              "reported": 5
+            }
+          ],
+          "near": []
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "happiness-source",
+      "versions": {
+        "content": "happiness-source-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "happiness-source-p02-r02-report-v2"
+      },
+      "bank": "a95f76bb637d03fabc1ea68c9d72e347cf96d780b44dbf9d44349637d77950d9",
+      "keys": [
+        "relational",
+        "achievement",
+        "freedom",
+        "serenity"
+      ],
+      "shapes": {
+        "3+1": 24
+      },
+      "frozenWeightMatches": 24,
+      "rewrittenOptions": 16,
+      "sheets": 4096,
+      "wins": {
+        "relational": 764,
+        "achievement": 664,
+        "freedom": 794,
+        "serenity": 634
+      },
+      "ties": 1240,
+      "hist": {
+        "1": 2856,
+        "2": 1240
+      },
+      "near": 0,
+      "overtake": {
+        "relational": 0,
+        "achievement": 0,
+        "freedom": 0,
+        "serenity": 0
+      },
+      "secondaryOnly": {
+        "relational": 0,
+        "achievement": 0,
+        "freedom": 0,
+        "serenity": 0
+      },
+      "pairsPerQuestion": 6144,
+      "changedPairs": {
+        "H-01": 3558,
+        "H-02": 3690,
+        "H-03": 3558,
+        "H-04": 3558,
+        "H-05": 3558,
+        "H-06": 3558
+      },
+      "fixed": [
+        {
+          "vector": "232323",
+          "score": 8,
+          "detail": [
+            {
+              "key": "freedom",
+              "main": 6,
+              "secondary": 2,
+              "reported": 4
+            }
+          ],
+          "near": []
+        },
+        {
+          "vector": "214323",
+          "score": 7,
+          "detail": [
+            {
+              "key": "relational",
+              "main": 6,
+              "secondary": 1,
+              "reported": 3
+            },
+            {
+              "key": "freedom",
+              "main": 6,
+              "secondary": 1,
+              "reported": 3
+            }
+          ],
+          "near": []
+        },
+        {
+          "vector": "212323",
+          "score": 7,
+          "detail": [
+            {
+              "key": "freedom",
+              "main": 6,
+              "secondary": 1,
+              "reported": 3
+            },
+            {
+              "key": "serenity",
+              "main": 6,
+              "secondary": 1,
+              "reported": 3
+            }
+          ],
+          "near": []
+        }
+      ],
+      "copies": [
+        {
+          "option": "H-02-A",
+          "key": "freedom",
+          "before": 1,
+          "delta": -1,
+          "selected": 1024,
+          "changed": 130,
+          "transitions": {
+            "solo→tie": 130
+          },
+          "witness": {
+            "vector": "232323",
+            "before": [
+              "freedom"
+            ],
+            "after": [
+              "relational",
+              "freedom"
+            ],
+            "totals": [
+              7,
+              5,
+              8,
+              4
+            ],
+            "alternate": [
+              7,
+              5,
+              7,
+              4
+            ]
+          }
+        },
+        {
+          "option": "H-02-A",
+          "key": "freedom",
+          "before": 1,
+          "delta": -1,
+          "shiftTo": "serenity",
+          "selected": 1024,
+          "changed": 320,
+          "transitions": {
+            "solo→tie": 320
+          },
+          "witness": {
+            "vector": "232323",
+            "before": [
+              "freedom"
+            ],
+            "after": [
+              "relational",
+              "freedom"
+            ],
+            "totals": [
+              7,
+              5,
+              8,
+              4
+            ],
+            "alternate": [
+              7,
+              5,
+              7,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ei-person",
+      "versions": {
+        "content": "ei-person-p03-r01-content-v1",
+        "scoring": "ei-person-p03-r01-scoring-v1",
+        "report": "ei-person-p03-r01-report-v1"
+      },
+      "bank": "35c358fa53c8473c48a467ee2be3da8fb5366c2fd81422cf4afd2d7d105f190a",
+      "keys": [
+        "solo",
+        "familiar",
+        "open",
+        "mixed"
+      ],
+      "shapes": {
+        "1": 28
+      },
+      "sheets": 16384,
+      "wins": {
+        "solo": 3046,
+        "familiar": 3046,
+        "open": 3046,
+        "mixed": 3046
+      },
+      "ties": 4200,
+      "hist": {
+        "1": 12184,
+        "2": 1680,
+        "3": 2520
+      },
+      "near": 7980,
+      "overtake": {
+        "solo": 0,
+        "familiar": 0,
+        "open": 0,
+        "mixed": 0
+      },
+      "secondaryOnly": {
+        "solo": 0,
+        "familiar": 0,
+        "open": 0,
+        "mixed": 0
+      },
+      "pairsPerQuestion": 24576,
+      "changedPairs": {
+        "SR-01": 13560,
+        "SR-02": 13560,
+        "SR-03": 13560,
+        "SR-04": 13560,
+        "SR-05": 13560,
+        "SR-06": 13560,
+        "SR-07": 13560
+      },
+      "fixed": [
+        {
+          "vector": "2143312",
+          "score": 7,
+          "detail": [
+            {
+              "key": "familiar",
+              "main": 7,
+              "secondary": 0,
+              "reported": 7
+            }
+          ],
+          "near": []
+        },
+        {
+          "vector": "1114331",
+          "score": 3,
+          "detail": [
+            {
+              "key": "solo",
+              "main": 3,
+              "secondary": 0,
+              "reported": 3
+            }
+          ],
+          "near": [
+            "familiar",
+            "open"
+          ]
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "meeting-role",
+      "versions": {
+        "content": "meeting-role-p03-r01-content-v1",
+        "scoring": "meeting-role-p03-r01-scoring-v1",
+        "report": "meeting-role-p03-r01-report-v1"
+      },
+      "bank": "3c7c419772c4ed0b6ab47a9cb1763ff32db7407ba20675efa12e7fec104f542c",
+      "keys": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "shapes": {
+        "1": 25
+      },
+      "sheets": 3125,
+      "wins": {
+        "framing": 421,
+        "alternatives": 421,
+        "verification": 421,
+        "coordination": 421,
+        "handoff": 421
+      },
+      "ties": 1020,
+      "hist": {
+        "1": 2105,
+        "2": 900,
+        "5": 120
+      },
+      "near": 1400,
+      "overtake": {
+        "framing": 0,
+        "alternatives": 0,
+        "verification": 0,
+        "coordination": 0,
+        "handoff": 0
+      },
+      "secondaryOnly": {
+        "framing": 0,
+        "alternatives": 0,
+        "verification": 0,
+        "coordination": 0,
+        "handoff": 0
+      },
+      "pairsPerQuestion": 6250,
+      "changedPairs": {
+        "T-01": 4140,
+        "T-02": 4140,
+        "T-03": 4140,
+        "T-04": 4140,
+        "T-05": 4140
+      },
+      "fixed": [
+        {
+          "vector": "11111",
+          "score": 1,
+          "detail": [
+            {
+              "key": "framing",
+              "main": 1,
+              "secondary": 0,
+              "reported": 1
+            },
+            {
+              "key": "alternatives",
+              "main": 1,
+              "secondary": 0,
+              "reported": 1
+            },
+            {
+              "key": "verification",
+              "main": 1,
+              "secondary": 0,
+              "reported": 1
+            },
+            {
+              "key": "coordination",
+              "main": 1,
+              "secondary": 0,
+              "reported": 1
+            },
+            {
+              "key": "handoff",
+              "main": 1,
+              "secondary": 0,
+              "reported": 1
+            }
+          ],
+          "near": []
+        },
+        {
+          "vector": "14253",
+          "score": 5,
+          "detail": [
+            {
+              "key": "framing",
+              "main": 5,
+              "secondary": 0,
+              "reported": 5
+            }
+          ],
+          "near": []
+        }
+      ],
+      "copies": []
+    }
+  ]
+}

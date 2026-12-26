@@ -385,3 +385,18 @@ test('preview rejects scores left over from an earlier draft when the leading di
   assert.ok(buildCandidateReport(after.bank, current, after.engine.answers));
   assert.equal(buildCandidateReport(after.bank, result, after.engine.answers), null);
 });
+
+test('weight errors retain the option path and identify only malformed cells', () => {
+  const draft = clone();
+  const group = 'questions.0.options.0.scores';
+  const errors = scores => {
+    draft.questions[0].options[0].scores = scores;
+    return validateDraft(draft).errors.filter(row => row.path === group);
+  };
+  const bad = errors({ direct: 3, amiable: 10, analytical: NaN, expressive: -2 });
+  assert.equal(bad.length, 1);
+  assert.deepEqual(bad[0].invalidKeys, ['amiable', 'analytical', 'expressive']);
+  assert.equal(errors({})[0].invalidKeys, undefined);
+  assert.equal(errors({ direct: 2, amiable: 2 })[0].invalidKeys, undefined);
+  assert.deepEqual(errors({ direct: 3, amiable: 1 }), []);
+});

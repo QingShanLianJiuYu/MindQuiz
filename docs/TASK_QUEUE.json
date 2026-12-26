@@ -6133,12 +6133,15 @@
       ],
       "tested_code": null,
       "evidence": [
-        "docs/evidence/v44/before/screens.jsonl"
+        "docs/evidence/v44/before/screens.jsonl",
+        "docs/evidence/v44/after/chromium.jsonl",
+        "docs/evidence/v44/sharing/share-review.md",
+        "docs/evidence/v44/keys/before-0.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已在 9f20476 复现分享歧义和团队缺少明细。先补断言，再按需展开计分。"
+      "next": "已实现待验证。413871c 和 104c1df 分别核过分享和窄屏，复现 Ctrl+数字改写保留的答卷。合并后复测双页冲突、主流程与历史。"
     },
     {
       "id": "MQD-184",
@@ -6150,7 +6153,7 @@
       "depends_on": [
         "MQD-181"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "9f204765419cae6db54c9502582f0901505c1e49",
       "acceptance": [
         "逐题核查五项，独立枚举可达、并列、反超和单题变化",
@@ -6159,12 +6162,16 @@
       "files": [
         "docs/evidence/v45/content"
       ],
-      "tested_code": null,
-      "evidence": [],
+      "tested_code": "413871cee8d6f26a126a296e5a3f506aedd7c929",
+      "evidence": [
+        "docs/evidence/v45/content/README.md",
+        "docs/evidence/v45/content/results.json",
+        "docs/evidence/v45/content/details.json"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "隔离检出 9f20476 复算既有答卷并核对各项题干。"
+      "next": "正式权重不变。H-02-A、A-06-B 交 MQD-014 作者复核。"
     },
     {
       "id": "MQD-185",
@@ -6187,11 +6194,44 @@
         "scripts/build-workbench-candidate.mjs"
       ],
       "tested_code": null,
+      "evidence": [
+        "docs/evidence/v45/production/internal-review.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。用合并后 v32 从空白重放制作，再核对单项独立报告和刷新。"
+    },
+    {
+      "id": "MQD-186",
+      "title": "复建、验证和识别 V4.6 本机交付",
+      "stage": "V4.6",
+      "track": "C",
+      "priority": "P1",
+      "user_value": "负责人用固定入口得到与实测一致的五项，其他内容可独立试用。",
+      "depends_on": [
+        "MQD-183",
+        "MQD-184",
+        "MQD-185"
+      ],
+      "status": "RUNNING",
+      "started_from": "104c1dfef411d817e71c279d82655bd1222ba460",
+      "acceptance": [
+        "从干净检出重建并逐份核对清单与真实资源",
+        "固定命令验证源码、摘要、默认五项与独立范围，实测停止",
+        "核对 MQ-001 至 005、恢复及回滚，区分托管与真机"
+      ],
+      "files": [
+        "docs/RC15.md",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1"
+      ],
+      "tested_code": null,
       "evidence": [],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "从隔离检出空白新建 rain-radio，保留导出原件和校验记录。"
+      "next": "从集成提交新建干净工作树，执行锁定安装和六套制品复建。"
     }
   ]
 }

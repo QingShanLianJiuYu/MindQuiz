@@ -295,6 +295,9 @@ jobs:
           shop="$RUNNER_TEMP/mindquiz-night-shop"
           node scripts/build-workbench-candidate.mjs scripts/content-workbench/examples/night-shop.json "$shop"
           node scripts/build-workbench-candidate.mjs --verify "$shop"
+          radio="$RUNNER_TEMP/mindquiz-rain-radio"
+          node scripts/build-workbench-candidate.mjs scripts/content-workbench/examples/rain-radio.json "$radio"
+          node scripts/build-workbench-candidate.mjs --verify "$radio"
           for engine in 0 1; do
             export MQ_INTERNAL_WEBKIT="$engine"
             for script in workbench-source-browser workbench-runtime-browser workbench-editor-browser workbench-progress-browser workbench-cases-boundaries workbench-cases-browser; do
@@ -302,6 +305,7 @@ jobs:
             done
             node tests/ci/workbench-cases-browser.mjs --candidate "$isolated"
             node tests/ci/workbench-cases-browser.mjs --candidate "$shop"
+            node tests/ci/workbench-cases-browser.mjs --candidate "$radio"
             node tests/ci/product-short-screen-browser.mjs --candidate "$shop"
           done
 

@@ -1331,6 +1331,9 @@ function initBackToTop() {
 function initKeyboardShortcuts() {
   const keys = ['1', '2', '3', '4', '5'];
   document.addEventListener('keydown', (event) => {
+    // Browser shortcuts and IME candidate selection must not modify saved answers.
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
+        event.ctrlKey || event.altKey || event.metaKey) return;
     if (testModal.classList.contains('hidden') || testModal.classList.contains('modal-leave')) return;
     const dialog = document.querySelector('.points-confirm-modal, .points-insufficient-modal, .paywall-modal, .confirm-dialog');
     if (event.key === 'Tab' && (!dialog || dialog.classList.contains('confirm-dialog'))) {
@@ -1359,6 +1362,7 @@ function initKeyboardShortcuts() {
     }
     const attempt = attemptLifecycle.current;
     if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
+    if (event.target?.isContentEditable || event.target?.closest?.('textarea,select,input:not([type="checkbox"])')) return;
     const optionKeys = keys.slice(0, product ? attempt.test.questions[engine.currentIndex].options.length : 4);
     if (event.repeat && (event.key === 'Enter' || event.key === ' ' || optionKeys.includes(event.key) ||
         event.key === 'Backspace' || event.key === 'ArrowLeft')) {
