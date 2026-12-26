@@ -187,11 +187,48 @@ async function check(browser, scenario) {
   }
 }
 
+async function reverseFromReport(browser) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
+  page.setDefaultTimeout(9000);
+  const modal = page.locator('#modal-content');
+  const action = name => modal.locator('[data-action="' + name + '"]');
+  async function reverseTo(target, message) {
+    await page.keyboard.press('Shift+Tab');
+    assert.ok(await target.evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      return document.activeElement === node && rect.top >= 0 && rect.bottom <= innerHeight;
+    }), message);
+  }
+  try {
+    await page.goto(catalog + 'tests/meeting-role');
+    await action('start-test').press('Enter');
+    for (let i = 0; i < 5; i++) {
+      await page.keyboard.press('1');
+      await action('next-question').press('Enter');
+    }
+    const jumps = action('candidate-report-jump');
+    await jumps.first().waitFor();
+    assert.equal(await jumps.count(), 5);
+    await jumps.first().press('Enter');
+    await modal.locator('[data-result-key=framing] [data-result-heading]:focus').waitFor();
+    await reverseTo(jumps.last(), 'reverse from first result reaches the last jump link');
+    await action('candidate-save').press('Enter');
+    await modal.locator('.mq-report-tools [role=status]:focus').waitFor();
+    await reverseTo(action('candidate-share'), 'reverse from saved status skips disabled Save');
+    await action('close-modal').first().focus();
+    await reverseTo(action('close-modal').last(), 'first control still wraps to last');
+    await page.keyboard.press('Tab');
+    assert.ok(await action('close-modal').first().evaluate(node => document.activeElement === node));
+    console.log(JSON.stringify({ scenario: 'reverse-from-report', passed: true }));
+  } finally { await page.close(); }
+}
+
 let browser;
 try {
   browser = await engine.launch({ executablePath });
   console.log(JSON.stringify({ scope: internal ? 'C' : 'A', engine: engine.name(), version: browser.version(),
     digest: createHash('sha256').update(manifest).digest('hex') }));
+  await reverseFromReport(browser);
   for (const scenario of ['button', 'back', 'catalog', 'start', 'reload', 'short']) await check(browser, scenario);
 } finally {
   await browser?.close();

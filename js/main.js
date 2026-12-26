@@ -1354,9 +1354,12 @@ function initKeyboardShortcuts() {
         .filter(element => element.getClientRects().length && !element.closest('details:not([open]) > :not(summary)'));
       const first = focusable[0];
       const last = focusable.at(-1);
-      if (first && (event.shiftKey
-        ? document.activeElement === first || !focusable.includes(document.activeElement)
-        : document.activeElement === last)) {
+      const active = document.activeElement;
+      // A heading or status with tabindex=-1 is still inside the dialog.
+      // Let the browser move to the previous control unless none precedes it.
+      const canReverse = first && scope.contains(active) &&
+        (first.compareDocumentPosition(active) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (first && (event.shiftKey ? !canReverse : active === last)) {
         event.preventDefault();
         (event.shiftKey ? last : first).focus();
       }
