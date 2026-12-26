@@ -31,8 +31,8 @@ function adaptFiles(files) {
   },`);
 
   // Preserve the normal answer flow, but omit storage controls for this private reflection.
-  replace(files, view, '      <p class="mq-save-hint">续答草稿和结果摘要都需你主动保存，留在此浏览器。</p>',
-    `      <p class="mq-save-hint">\${test.id === '${id}' ? '本次作答和报告只在当前页面使用。分享卡只含测试介绍。' : '续答草稿和结果摘要都需你主动保存，留在此浏览器。'}</p>`);
+  replace(files, view, '      <p class="mq-save-hint">草稿和摘要需主动保存到本机。浏览器后退或刷新时，未保存的选择会丢失。</p>',
+    `      <p class="mq-save-hint">\${test.id === '${id}' ? '本次作答和报告只在当前页面使用。分享卡只含测试介绍。' : '草稿和摘要需主动保存到本机。浏览器后退或刷新时，未保存的选择会丢失。'}</p>`);
   replace(files, view, "${showDraftControl ? `<div class=\"mq-draft\">",
     "${showDraftControl && test.id !== 'relationship-plans' ? `<div class=\"mq-draft\">");
   replace(files, view, 'const reportFormats = {', `const reportFormats = {

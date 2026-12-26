@@ -7022,16 +7022,17 @@
         "js/productView.js",
         "js/main.js",
         "scripts/content-workbench/project-view.mjs",
-        "tests/ci/product-release-browser.mjs"
+        "tests/ci/product-release-browser.mjs",
+        "scripts/internal-candidate/relationship-extension.mjs"
       ],
       "evidence": [
         "docs/evidence/v411/README.md",
         "docs/evidence/v411/navigation/README.md"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。新断言在 e5d580d 介绍处失败。19 项构建测试通过，继续复验完整五项后退路径与独立预览。"
+      "next": "已实现待验证。4da6ff3 默认构建通过，v32 生成时旧介绍文案定位失败，退出 1。同步关系练习生成检查的源文字后重建，保留独立练习禁写规则和匹配次数。"
     }
   ]
 }
