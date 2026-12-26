@@ -309,10 +309,17 @@ async function checkUnfinishedNavigation(page, site) {
   for (const retain of [false, true]) {
     await page.goto(site.url);
     await page.locator(`.mq-test[data-test-id="${id}"]`).tap();
+    assert.match(await modal(page).locator('.mq-save-hint').innerText(), /浏览器后退.*刷新.*未保存.*丢失/);
     await controls(page, 'start-test').tap();
-    if (retain) await controls(page, 'candidate-draft').check();
+    const draft = controls(page, 'candidate-draft');
+    assert.equal(await draft.isChecked(), false);
+    const guidance = await draft.getAttribute('aria-describedby');
+    assert.equal(guidance, 'candidate-draft-hint');
+    assert.match(await modal(page).locator('#' + guidance).innerText(), /保存成功.*继续.*取消.*清除/);
+    if (retain) await draft.check();
     await modal(page).locator('[data-option-id="C-01-A"]').tap();
     await controls(page, 'next-question').tap();
+    assert.match(await modal(page).locator('#candidate-question-hint').innerText(), /上一题.*浏览器后退.*退出/);
     await page.goBack();
     await page.locator('#test-modal').waitFor({ state: 'hidden' });
     const stored = await page.evaluate(key => localStorage.getItem(key), draftKey);

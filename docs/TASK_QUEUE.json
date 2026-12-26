@@ -6998,6 +6998,40 @@
       "blocker": null,
       "unblock_when": null,
       "next": "已实现待验证。旧进度校验应列两处权重实际 0 个定位按钮。干净检出实测双引擎定位、改名、恢复和独立构建边界。"
+    },
+    {
+      "id": "MQD-208",
+      "stage": "V4.11",
+      "track": "A",
+      "priority": "P1",
+      "title": "明确上一题、浏览器后退和续答的不同后果",
+      "user_value": "修改答案时知道用哪个按钮，离开前知道未保存答卷会丢失。",
+      "depends_on": [
+        "MQD-200",
+        "MQD-201"
+      ],
+      "status": "RUNNING",
+      "started_from": "9ff835177ef57f99558bbe3e866240539b10ba35",
+      "tested_code": null,
+      "acceptance": [
+        "五项用键盘完成到离开前，介绍提示浏览器后退和刷新会丢失未保存的选择，选项组能读到上一题入口和后退后果",
+        "未勾选时不承诺可恢复；明示成功后续答条件、取消会清除，空记录退出无已保存暗示",
+        "不增加历史条目或默认存储，复验后退前进、退出、保留、刷新、窄屏触摸与独立测试边界"
+      ],
+      "files": [
+        "js/productView.js",
+        "js/main.js",
+        "scripts/content-workbench/project-view.mjs",
+        "tests/ci/product-release-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v411/README.md",
+        "docs/evidence/v411/navigation/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。新断言在 e5d580d 介绍处失败。19 项构建测试通过，继续复验完整五项后退路径与独立预览。"
     }
   ]
 }

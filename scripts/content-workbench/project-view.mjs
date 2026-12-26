@@ -56,7 +56,7 @@ const reportFormats = {
   change("test.reportKind === 'communication'", "test.reportKind === 'workbench'");
   change('candidateCharacterArt(winner.key)', 'candidateTopic(winner.asset)?.cover');
   change('的原创角色插画', '的主题插画');
-  change('续答草稿和结果摘要都需你主动保存，留在此浏览器。', '本次作答仅在当前页面有效。退出或刷新后清除。');
+  change('草稿和摘要需主动保存到本机。浏览器后退或刷新时，未保存的选择会丢失。', '本次作答仅在当前页面有效。退出或刷新后清除。');
   const tools = view.match(/<div class="mq-report-tools">[\s\S]*?\$\{notice\(message\)\}\s*<\/div>/gu);
   assert.equal(tools?.length, 1, 'Unexpected report tools');
   change(tools[0], '');

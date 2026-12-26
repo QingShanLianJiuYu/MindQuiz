@@ -142,7 +142,7 @@ export function renderCandidateIntro(test, container, { progress = null, notice:
           <button type="button" class="mq-button mq-primary" data-action="resume-test">继续答题</button>
           <button type="button" class="mq-button" data-action="restart-test">清除进度并重答</button>` : '<button type="button" class="mq-button mq-primary" data-action="start-test">开始答题</button>'}
       </div>
-      <p class="mq-save-hint">续答草稿和结果摘要都需你主动保存，留在此浏览器。</p>
+      <p class="mq-save-hint">草稿和摘要需主动保存到本机。浏览器后退或刷新时，未保存的选择会丢失。</p>
     </div>
     <aside class="mq-aside"><h3>方法与使用范围</h3><p>${text(test.method)}</p><p>${text(test.limitations)}</p>
       ${topic ? `<div class="mq-intro-art" aria-hidden="true">${cover(topic.cover, 'mq-cover')}</div>` : ''}
@@ -161,6 +161,9 @@ export function renderCandidateQuestion(test, index, selectedOption, container, 
 } = {}) {
   guardQuizAdvanceTap(container);
   const question = test.questions[index];
+  const hint = showDraftControl
+    ? (index ? '用「上一题」修改。浏览器后退会退出答题。' : '选一项后继续。浏览器后退会退出答题。')
+    : '选中一项后继续。你可以返回修改。';
   const total = test.questions.length;
   const label = index + 1 === total ? '查看结果' : '下一题';
   const visual = question.visual && renderVisual ? renderVisual(question.visual) : '';
@@ -175,7 +178,7 @@ export function renderCandidateQuestion(test, index, selectedOption, container, 
     </aside>
     <div class="mq-question-body">
       <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${text(question.question)}</h2>
-      <p id="candidate-question-hint" class="mq-hint">${text(test.responsePrompt ?? '选中一项后继续。你可以返回修改。')}</p>${visual ? `\n      ${visual}` : ''}
+      <p id="candidate-question-hint" class="mq-hint">${text(test.responsePrompt ?? hint)}</p>${visual ? `\n      ${visual}` : ''}
       <div class="mq-options" role="group" aria-labelledby="test-modal-title" aria-describedby="candidate-question-hint">
         ${question.options.map((option, optionIndex) => {
           const choiceVisual = option.visual && renderVisual ? renderVisual(option.visual, { compact: true }) : '';
@@ -191,7 +194,7 @@ export function renderCandidateQuestion(test, index, selectedOption, container, 
         <button type="button" class="mq-button" data-action="go-back" ${index === 0 ? 'disabled' : ''}>上一题</button>
         <button type="button" class="mq-button mq-primary" data-action="next-question">${label}</button>
       </div>
-      ${showDraftControl ? `<div class="mq-draft"><label><input type="checkbox" data-action="candidate-draft"${draftEnabled ? ' checked' : ''}> 在本机保留进度（24 小时）</label><p>可随时关闭和清除。下次可从测试介绍继续。</p></div>` : ''}
+      ${showDraftControl ? `<div class="mq-draft"><label><input type="checkbox" data-action="candidate-draft" aria-describedby="candidate-draft-hint"${draftEnabled ? ' checked' : ''}> 在本机保留进度（24 小时）</label><p id="candidate-draft-hint">勾选并保存成功后，可从介绍页继续。取消勾选会清除进度。</p></div>` : ''}
       ${notice(message, showDraftControl)}
     </div>
   </div>`;
