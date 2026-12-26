@@ -7292,9 +7292,9 @@
         "MQD-193",
         "MQD-195"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "b4f36c0b89af037f01c6befa3170f1f97fb0f3d3",
-      "tested_code": null,
+      "tested_code": "2b7d26b509d56e7e1fc014e84a5db9d22f96a706",
       "acceptance": [
         "先复现五向并列小行动在另一页撤回时正向 Tab 进入遮罩后的链接。检查删除、替换和读异常",
         "键盘正反向聚焦弹窗内的可见返回，Enter 回到更新后的历史，不能展开已失效的摘要或改写记录",
@@ -7310,12 +7310,13 @@
         "docs/evidence/v412/after/README.md",
         "docs/evidence/v412/denied/chromium-denied.jsonl",
         "docs/evidence/v412/denied/webkit-denied.jsonl",
-        "docs/evidence/v412/removal/README.md"
+        "docs/evidence/v412/removal/README.md",
+        "docs/evidence/v412/after/hosted.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。旧版键盘误开介绍，受测 2b7d26b。核验两引擎、读异常、报告跳转与托管 51900596240。"
+      "next": "两个引擎均通过清空、替换、读异常，六个托管作业通过。连续导航的引擎阻塞仍单列。"
     },
     {
       "id": "MQD-216",
@@ -7328,9 +7329,9 @@
         "MQD-183",
         "MQD-187"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "2b7d26b509d56e7e1fc014e84a5db9d22f96a706",
-      "tested_code": null,
+      "tested_code": "259b0fe3f3a1f1400ee89efab09099e967a32f93",
       "acceptance": [
         "320×568、568×320 根字号 200% 下用键盘操作狐狸与九角色并列。可容纳时选择框、角色范围和下载按钮同屏",
         "撤回后名单消失，下载成功和模拟失败时按钮与状态同屏。在别处操作时不得触发迟到的滚动",
@@ -7341,12 +7342,21 @@
         "tests/ci/product-role-journey-browser.mjs"
       ],
       "evidence": [
-        "docs/evidence/v412/README.md"
+        "docs/evidence/v412/README.md",
+        "docs/evidence/v412/share/README.md",
+        "docs/evidence/v412/share/POINTER.md",
+        "docs/evidence/v412/share/initial.json",
+        "docs/evidence/v412/share/final-0.jsonl",
+        "docs/evidence/v412/share/final-1.jsonl",
+        "docs/evidence/v412/share/revised-0.jsonl",
+        "docs/evidence/v412/share/revised-1.jsonl",
+        "docs/evidence/v412/share/role-0.jsonl",
+        "docs/evidence/v412/share/role-1.jsonl"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。原版 568×320 勾选后范围可见 0px，先以独立横竖屏驱动检查，再跑实际下载及同点触控。"
+      "next": "键盘可见性与下载字节、48 次混合输入及 16 次延迟反馈已核验。指针操作不挪动勾选位置。"
     },
     {
       "id": "MQD-217",
@@ -7369,15 +7379,19 @@
       "files": [
         "js/main.js",
         "js/productReportPresentation.js",
-        "tests/ci/product-draft-conflicts-browser.mjs"
+        "tests/ci/product-draft-conflicts-browser.mjs",
+        "scripts/candidate-build/project-entry.mjs"
       ],
       "evidence": [
-        "docs/evidence/v412/README.md"
+        "docs/evidence/v412/README.md",
+        "docs/evidence/v412/clear/README.md",
+        "docs/evidence/v412/clear/old-assertions.json",
+        "docs/evidence/v412/clear/unit.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "在 2b7d26b 已确认移除被拒后交卷会丢失警告，介绍仍能续答第 2 题。补回归断言并实现仅重试清除。"
+      "next": "已实现待验证。1601f9b 的 75 项单测及延迟拒绝检查通过。继续验证并发、窄屏和托管 51902090073。"
     }
   ]
 }

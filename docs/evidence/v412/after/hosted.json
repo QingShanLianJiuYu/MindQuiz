@@ -1,0 +1,39 @@
+{
+  "conclusion": "success",
+  "event": "workflow_dispatch",
+  "headBranch": "codex/mindquiz-development",
+  "headSha": "2b7d26b509d56e7e1fc014e84a5db9d22f96a706",
+  "jobs": [
+    {
+      "name": "Isolated SQLite API smoke",
+      "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51900596240/job/160462906670",
+      "conclusion": "success"
+    },
+    {
+      "name": "Quiz data and scoring",
+      "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51900596240/job/160462906988",
+      "conclusion": "success"
+    },
+    {
+      "name": "Opted-in research browser",
+      "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51900596240/job/160462907005",
+      "conclusion": "success"
+    },
+    {
+      "name": "Standalone candidate build and browser",
+      "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51900596240/job/160462907034",
+      "conclusion": "success"
+    },
+    {
+      "name": "Guarded candidate and isolated accounts browser",
+      "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51900596240/job/160462907057",
+      "conclusion": "success"
+    },
+    {
+      "name": "Legacy staged desktop and mobile browser",
+      "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51900596240/job/160462907147",
+      "conclusion": "success"
+    }
+  ],
+  "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51900596240"
+}

@@ -1,5 +1,20 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.12 · 焦点、分享和清除
+
+按下文准备 Playwright 和构建目录。受测版本与实际结果见 [V4.12](evidence/v412/README.md)。2b7d26b 的历史，259b0fe 的分享与 1601f9b 的草稿均须使用对应提交重建。每次运行使用空的输出目录。
+
+```sh
+for i in 0 1; do
+  for p in five v32; do
+    MQ_INTERNAL_WEBKIT=$i node tests/ci/product-history-practice-browser.mjs "$OUT/$p"
+    MQ_INTERNAL_WEBKIT=$i node tests/ci/product-draft-conflicts-browser.mjs "$OUT/$p"
+  done
+  MQ_INTERNAL_WEBKIT=$i node tests/ci/product-role-journey-browser.mjs "$OUT/five"
+done
+node --test tests/ci/product-storage.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs tests/ci/workbench-*.test.mjs tests/ci/candidate-guide.test.mjs
+```
+
 ## V4.11 · 中断与返回
 
 按下文 V4.7 的准备步骤安装依赖，使用相应受测提交和新目录重建。工作台最初复验在 9ff8351，五项与十二项在 179dba2，命令均从对应根目录运行。[详细回执与独立复查](evidence/v411/README.md)。

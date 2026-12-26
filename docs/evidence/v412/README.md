@@ -17,3 +17,23 @@ b4f36c0 的 five 用两页虚构团队答卷重现。在第一页保存 11111，
 ## MQD-216、217 · 实际操作中的确认
 
 568×320 双倍字号勾选加入角色，狐狸与九角色的范围文字均在视口外，预览与下载字节匹配也不能保证读者先看清内容。另查取消保留时浏览器拒绝一次清除，旧的两题在报告和摘要完成后仍可恢复，但提示消失。分别核对分享内容与本机清除。
+
+[MQD-215 托管结果](after/hosted.json)为 2b7d26b 六项通过，单列后续变更。
+
+### MQD-216 · 259b0fe
+
+[实测基线](share/README.md) · [新增断言的首次失败](share/initial.json) · [键盘与指针混用](share/POINTER.md)。两个引擎各 8 处本可同时显示的内容遭裁切。第一稿靠 :focus-visible 识别输入方式，按 Tab 后改用手指，浏览器仍匹配此状态，按钮会移动到手指下方。16 组在框心连按有 12 次意外下载、4 次未能撤回。第一稿仅在隔离制品复现，未作为产品提交。[两组](share/draft-0.jsonl)[初稿取样](share/draft-1.jsonl)与[意外下载时的屏幕](share/draft/chromium/568-nine-touch-checkbox-twice.png)单列。
+
+只在空格键操作且未介入指针时调整位置。纯指针操作后可手动滚动。焦点离开下载按钮后，迟到的回执不调整位置。九项横屏若容不下全部内容，先显示范围和按钮，下载后先显示按钮和状态。
+
+| 同一操作 | 原版 | 修后 |
+| --- | --- | --- |
+| 勾选九个角色 | [仅见勾选](share/base/chromium/568-nine-included.png) | [范围与下载](share/final/chromium/568-nine-included.png) |
+| 竖屏狐狸 | [角色名被裁切](share/base/webkit/320-fox-included.png) | [角色名可见](share/final/webkit/320-fox-included.png) |
+| 撤回后导出失败 | [回执下方被裁切](share/base/webkit/568-nine-invite-failed.png) | [可见重试提示](share/final/webkit/568-nine-invite-failed.png) |
+
+[Chromium](share/final-0.jsonl) 与 [WebKit](share/final-1.jsonl) 同一套 80 个屏幕状态复验，没有可避免的裁切。16 次实际 PNG 下载与预览字节一致，另测 16 次模拟编码失败。独立[混合输入](share/revised-0.jsonl)[双引擎](share/revised-1.jsonl)共 48 次，含按住空格再介入指针。所有连按都原地撤回，没有误下载，16 次有意延迟的导出均未抢焦点或滚动。[角色常规回归](share/role-0.jsonl)[两个引擎](share/role-1.jsonl)另含窄屏触摸与桌面。259b0fe 从新目录重建的 five 与修订稿清单逐字节一致。
+
+### MQD-217 · 1601f9b
+
+[两次旧版实跑](clear/README.md)与[新增三条断言](clear/old-assertions.json)确认移除失败后没有直接重试入口，报告不再提醒。[单测](clear/unit.json)75 项通过。重试只用本页上次核对过的草稿原文作条件。另一页已改写时保留新值。报告上的提醒独立于摘要回执，查看推荐时只携带本次提醒，不把草稿复制到摘要或历史。

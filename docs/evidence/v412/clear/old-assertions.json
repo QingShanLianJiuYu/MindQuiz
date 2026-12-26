@@ -1,0 +1,11 @@
+{
+  "source": "2b7d26b509d56e7e1fc014e84a5db9d22f96a706",
+  "engine": "Chromium",
+  "exit": 1,
+  "scenarios": [
+    "refused-clear AssertionError [ERR_ASSERTION]: Offer a retry without enabling draft writes",
+    "refused-replaced AssertionError [ERR_ASSERTION]: Offer a retry without enabling draft writes",
+    "refused-finish AssertionError [ERR_ASSERTION]: Finishing must not conceal a failed clear"
+  ],
+  "scope": "Only the three initial refused-* scenarios from product-draft-conflicts-browser.mjs"
+}
