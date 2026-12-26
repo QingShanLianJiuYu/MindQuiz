@@ -29,8 +29,8 @@ function artworkFallback(container) {
   }
 }
 
-function notice(value) {
-  return value ? `<p class="mq-notice" role="status" tabindex="-1">${text(value)}</p>` : '';
+function notice(value, draftStatus = false) {
+  return value ? `<p class="mq-notice" role="status" tabindex="-1"${draftStatus ? ' data-candidate-draft-status' : ''}>${text(value)}</p>` : '';
 }
 
 /** Swap only the presentation in the existing app shell. Called after candidate entry is authorized. */
@@ -192,7 +192,7 @@ export function renderCandidateQuestion(test, index, selectedOption, container, 
         <button type="button" class="mq-button mq-primary" data-action="next-question">${label}</button>
       </div>
       ${showDraftControl ? `<div class="mq-draft"><label><input type="checkbox" data-action="candidate-draft"${draftEnabled ? ' checked' : ''}> 在本机保留进度（24 小时）</label><p>可随时关闭和清除。下次可从测试介绍继续。</p></div>` : ''}
-      ${notice(message)}
+      ${notice(message, showDraftControl)}
     </div>
   </div>`;
 }

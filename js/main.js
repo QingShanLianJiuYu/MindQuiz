@@ -275,7 +275,7 @@ function forceCloseModal() {
 }
 
 function draftExitNotice(attempt) {
-  const changed = { changed: true, message: '无法确认本机进度与本页一致。退出会丢失本页未保存的选择。' };
+  const changed = { changed: true, message: '无法确认本机进度与本页一致。本页未保存的选择会在退出后丢失。' };
   if (attempt?.draftInterrupted) return changed;
   if (!attempt?.draftEnabled) return { message: '本次答题未保存的选择会在退出后丢失。已有进度可在测试介绍页查看。' };
   if (attempt.draftWrite) return { message: '正在保存本机进度。请稍后再退出。' };

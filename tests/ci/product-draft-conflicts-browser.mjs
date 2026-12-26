@@ -123,6 +123,20 @@ async function idleAfterSave(first, writer, clear) {
   assert.equal(await read(writer), latest);
 }
 
+async function resumeSaving(page) {
+  await prepare(page, 2);
+  await draft(page).uncheck();
+  await page.locator('[data-candidate-draft-status]').filter({ hasText: '已清除本机草稿' }).waitFor();
+  assert.equal(await read(page), null);
+  await press(page, 'next-question');
+  await draft(page).check();
+  await saved(page);
+  const notices = await page.locator('#modal-content .mq-notice').allInnerTexts();
+  assert.ok(await read(page));
+  assert.equal(notices.length, 1, 'Only the latest draft receipt should remain: ' + notices.join(' / '));
+  assert.doesNotMatch(notices[0], /已清除|停止保存/);
+}
+
 async function staleAnswer(first, writer, action) {
   const finish = action === 'finish' || action === 'finish-saved';
   const previous = await prepare(first, finish ? 10 : 2, action !== 'finish');
@@ -308,7 +322,7 @@ async function restart(first, writer, repeated = false) {
 console.log(JSON.stringify({ engine: engine.name(), version: browser.version(),
   digest: createHash('sha256').update(manifest).digest('hex') }));
 try {
-  for (const scenario of ['idle-clear', 'idle-edit', 'intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
+  for (const scenario of ['save-again', 'idle-clear', 'idle-edit', 'intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
     'revised-restart', 'revised-resume', 'cleared-resume', 'exit-continue', 'exit-confirm', 'exit-repeat', 'large-exit']) {
     const viewport = scenario === 'large-exit' ? { width: 320, height: 568 } : { width: 375, height: 812 };
     const touch = scenario === 'large-exit' || scenario === 'exit-repeat';
@@ -317,7 +331,8 @@ try {
     try {
       const first = await context.newPage();
       const writer = await context.newPage();
-      if (scenario.startsWith('idle-')) await idleAfterSave(first, writer, scenario === 'idle-clear');
+      if (scenario === 'save-again') await resumeSaving(first);
+      else if (scenario.startsWith('idle-')) await idleAfterSave(first, writer, scenario === 'idle-clear');
       else if (scenario === 'intro') await staleIntro(first, writer);
       else if (scenario === 'restart') await restart(first, writer);
       else if (scenario === 'repeat-restart') await restart(first, writer, true);

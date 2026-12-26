@@ -6720,10 +6720,39 @@
         "docs/evidence/v49/drafts/before/chromium.jsonl",
         "docs/evidence/v49/drafts/before/webkit.jsonl"
       ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。736f02e 新增两个场景通过，原先 edit、go-back、next-question、disable 的退出文案语序断言失败。保留断言，统一提示后复验。"
+    },
+    {
+      "id": "MQD-201",
+      "stage": "V4.9",
+      "title": "同页重新开启保存只显示当前进度状态",
+      "user_value": "关闭保存再换题后重新保存，不会同时看到已清除和已保存。",
+      "track": "A",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-191"
+      ],
+      "status": "RUNNING",
+      "started_from": "736f02e115893876c4f9ff725f5cfd08565a231e",
+      "tested_code": null,
+      "acceptance": [
+        "在 736f02e 复现后修正状态节点，关闭、换题、重开只显示一种真实状态，核对实际写入",
+        "双引擎新建、修改、撤回及重开，检查拒绝和冲突路径，不改变题目、存储格式或权限"
+      ],
+      "files": [
+        "js/productView.js",
+        "tests/ci/product-draft-conflicts-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v49/README.md"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "增加收到原生存储通知后仍停留原题的断言，再复核旧提示撤回和退出路径。"
+      "next": "保留原断言并补重开测试，在新目录复建两种制品后重放。"
     }
   ]
 }
