@@ -409,6 +409,8 @@ body.mq-product {
 .mq-product .mq-option-marker { width: 17px; height: 17px; border: 1px solid var(--mq-muted); border-radius: 50%; }
 .mq-product .mq-option:is(.selected, [aria-pressed='true']) .mq-option-marker { background: white; border: 5px solid var(--mq-accent); }
 .mq-product .mq-quiz-actions { justify-content: space-between; }
+.mq-product .mq-question-body h2,
+.mq-product .mq-quiz-actions .mq-button:focus-visible { scroll-margin-block: 7px; }
 .mq-product .mq-quiz-actions .mq-button { min-width: 84px; touch-action: manipulation; }
 .mq-product .mq-draft { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--mq-line); }
 .mq-product .mq-draft label, .mq-product .mq-share-select { min-height: 44px; display: flex; align-items: center; gap: 9px; }
@@ -755,6 +757,10 @@ body.mq-product {
   .mq-product .mq-intro-main .mq-facts > div:not(:first-child) { padding-left: 7px; }
   .mq-product .mq-intro-copy p { margin-block: 3px 8px; line-height: 1.45; }
   .mq-product .mq-intro-main .mq-actions { margin-top: 12px; }
+}
+
+/* Keep the question number and answer count together above a tall prompt. */
+@media (max-width: 550px) and (max-height: 840px), (max-width: 768px) and (max-height: 400px) {
   .mq-product .mq-question-grid { gap: 10px; }
   .mq-product .mq-progress {
     grid-template-columns: auto minmax(0, 1fr) auto;

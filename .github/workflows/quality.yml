@@ -306,6 +306,7 @@ jobs:
             node tests/ci/workbench-cases-browser.mjs --candidate "$isolated"
             node tests/ci/workbench-cases-browser.mjs --candidate "$shop"
             node tests/ci/workbench-cases-browser.mjs --candidate "$radio"
+            node tests/ci/product-question-focus-browser.mjs "$RUNNER_TEMP/mindquiz-candidate" "$v32" "$radio"
             node tests/ci/product-short-screen-browser.mjs --candidate "$shop"
           done
 

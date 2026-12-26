@@ -71,6 +71,17 @@ export function guardQuizAdvanceTap(content) {
   }, { capture: true });
 }
 
+// The validation message sits above Next. Inserting it can move the focused
+// button below the viewport. Keep both in sight without moving focus.
+export function showQuestionError(content, message) {
+  const notice = content.querySelector('#candidate-question-error');
+  if (!notice) return;
+  notice.textContent = message;
+  notice.hidden = false;
+  notice.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  content.querySelector('[data-action="next-question"]')?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+}
+
 /** The shared quiz panel's focus, animation and visibility state. */
 export function createQuizModal(panel, content) {
   let closeTimer;
@@ -85,6 +96,11 @@ export function createQuizModal(panel, content) {
       heading.tabIndex = -1;
       panel.setAttribute('aria-labelledby', heading.id);
       heading.focus({ preventScroll: true });
+      // Keep as much progress context as possible on short, large-type screens.
+      if (heading.closest('.mq-question-body')) {
+        const block = heading.offsetHeight > content.clientHeight ? 'start' : 'nearest';
+        heading.scrollIntoView({ block, behavior: 'instant' });
+      }
     } else {
       panel.removeAttribute('aria-labelledby');
       panel.focus({ preventScroll: true });

@@ -141,7 +141,7 @@ import { initUserCenter } from './userCenter.js';
 import { initAuthModal } from './authModal.js';
 import { pointsApi, createOperationKey, retryNetwork } from './api.js';
 import { createQuizAttemptLifecycle } from './quizAttemptLifecycle.js';
-import { createQuizModal, repeatWindowMs } from './quizModal.js';
+import { createQuizModal, repeatWindowMs, showQuestionError } from './quizModal.js';
 
 // ===== 全局状态 =====
 const engine = new TestEngine();
@@ -510,11 +510,7 @@ function advanceQuestion() {
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
   if (engine.getSelectedOption(engine.currentIndex) === null) {
     if (product) {
-      const notice = modalContent.querySelector('#candidate-question-error');
-      if (notice) {
-        notice.textContent = '请先选择一个答案。';
-        notice.hidden = false;
-      }
+      showQuestionError(modalContent, '请先选择一个答案。');
     }
     return;
   }

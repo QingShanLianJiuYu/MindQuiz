@@ -1,3 +1,4 @@
+import { showQuestionError } from '../../js/quizModal.js';
 import { TestEngine } from '../../js/tests.js';
 import { createQuizAttemptLifecycle } from '../../js/quizAttemptLifecycle.js';
 import { buildCandidateReport } from '../../js/productContent.js';
@@ -69,10 +70,7 @@ export function mountPreview(container, draft, onExit) {
   }
 
   function error(message) {
-    const notice = content.querySelector('#candidate-question-error');
-    notice.textContent = message;
-    notice.hidden = false;
-    notice.scrollIntoView({ block: 'nearest' });
+    showQuestionError(content, message);
   }
 
   function select(button) {
