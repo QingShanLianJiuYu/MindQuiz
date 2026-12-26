@@ -1,0 +1,375 @@
+{
+  "task": "MQD-189",
+  "branch": "codex/mindquiz-development",
+  "detachedBase": "5927266d40b2a00fcc79b2ba81b3cb1b39cf6ec5",
+  "candidateChange": "working tree only",
+  "patchSha256": "181195a159ae34f4baee3503a535c56cfcdf850086e84287b65d158a96309175",
+  "candidateFiles": {
+    "js/main.js": "b81d3799020f64eeff48ef0af3cb9eb5044285d3ff6c6e254e13cbca3aa22b51",
+    "js/quizModal.js": "df0cea0bc63915fc703f9440811d5258e9c1d8eb0918aa01b1a2f53c9c581c9f",
+    "css/product-candidate.css": "1e199abe186f262070d64855809273d761612fc24579bd2ca5ad1724f81c30a3",
+    "scripts/content-workbench/runtime.js": "4e2c246320a2d9397e5948a26d97ad0c2a4430f7caf5b5429db977deceaa5dd0",
+    "tests/ci/product-question-focus-browser.mjs": "5e82c16d02056a86bf6a80398f96f7f3418903aa584fe2a9e48688c3eb3a5f48"
+  },
+  "engines": {
+    "chromium": "141.0.7390.37",
+    "webkit": "26.0"
+  },
+  "node": "22.24.0",
+  "playwright": "1.56.1",
+  "before": {
+    "manifestSha256": {
+      "five": "903c788254eded2334a71c937d4c55920e744a45eb515afdc19c48a34059e91f",
+      "v32": "d54adac2b7d5f9c9dcf5f0ae1918fde4a4143db10c6fd100388d5ad6ddeb0db8",
+      "rain-radio": "d3a5eda5c151934e5de47248380c1807784b17c0c31ecb0d1a7abf59e36ac79f"
+    },
+    "foreground": {
+      "chromium": {
+        "exit": 1,
+        "scenarios": 6,
+        "checks": 36,
+        "failed": 11,
+        "log": "before-chromium.jsonl"
+      },
+      "webkit": {
+        "exit": 1,
+        "scenarios": 6,
+        "checks": 36,
+        "failed": 11,
+        "log": "before-webkit.jsonl"
+      }
+    },
+    "screens": {
+      "before-chromium-five-second.png": "fc2ed2ef4746871560380a842cb0d50a01204b1beabb7b406b105533f54901d3",
+      "before-chromium-five-invalid.png": "6dd1bd24979918c22134cf184a3c0112987fbcf9ed5d423359a8e3a239f5d895",
+      "before-webkit-editor-invalid.png": "52c19fe994f008695e6840f8028b940a00b959a404703368f6ad9e5542fce4db",
+      "before-webkit-radio-invalid.png": "1cd3e64732e71cdde8e696ce829ee02c8fbc9cc648fabd1917703f516d2d6077"
+    }
+  },
+  "after": {
+    "manifestSha256": {
+      "five": "d2f06818c010764975d9507e1fbf7d49589df4a9d741e6283f3a59c3a1f14c0e",
+      "v32": "4ac413c63ee038b8d0d102015396a69103c288dbe44b22018e645b85ec81be82",
+      "rain-radio": "d247dd5500b486ffdc233689a7b0355c452a5cca1599acac0f04003700410d50"
+    },
+    "foreground": {
+      "chromium": {
+        "exit": 0,
+        "scenarios": 6,
+        "checks": 36,
+        "failed": 0,
+        "log": "after-chromium.jsonl"
+      },
+      "webkit": {
+        "exit": 0,
+        "scenarios": 6,
+        "checks": 36,
+        "failed": 0,
+        "log": "after-webkit.jsonl"
+      }
+    },
+    "screens": {
+      "after-chromium-five-second.png": "64f2459568bce6d926189c1e2e1e8c43ef6d66745a024439a6f26304c940ca79",
+      "after-chromium-five-invalid.png": "eb7b471d8670463bd677a984702ef18daca341f0a6dce70ec45853c0338d73fe",
+      "after-webkit-editor-invalid.png": "777f369bf6d114f38edafc6b369f148dc571d5655ad7bf0132fc1ef7608d4e4d",
+      "after-webkit-radio-invalid.png": "711afa1fcc30205a535b4f69f291df1b29b49654c11751dc1fabec2aba2730db"
+    }
+  },
+  "unit": {
+    "tests": 34,
+    "pass": 34,
+    "failed": 0
+  },
+  "regression": {
+    "chromium": {
+      "product-short-screen-browser": [
+        {
+          "engine": "chromium",
+          "shop": false,
+          "portrait": {
+            "width": 375,
+            "height": 667
+          },
+          "landscape": {
+            "width": 667,
+            "height": 375
+          },
+          "font": 32,
+          "visible": true
+        },
+        {
+          "engine": "chromium",
+          "shop": false,
+          "rootFontPx": [
+            24,
+            32
+          ],
+          "keyboard": true
+        },
+        {
+          "engine": "chromium",
+          "width": 320,
+          "height": 568,
+          "answers": "DDDDDDDDDD",
+          "drags": 1,
+          "scrolls": 0,
+          "results": [
+            "bear"
+          ]
+        },
+        {
+          "engine": "chromium",
+          "width": 375,
+          "height": 667,
+          "answers": "CDBADBBCAC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "fox"
+          ]
+        },
+        {
+          "engine": "chromium",
+          "width": 360,
+          "height": 740,
+          "answers": "CDBADBBCAC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "fox"
+          ]
+        },
+        {
+          "engine": "chromium",
+          "width": 390,
+          "height": 844,
+          "answers": "CDBADBBCAC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "fox"
+          ]
+        },
+        {
+          "engine": "chromium",
+          "width": 320,
+          "height": 568,
+          "review": "CDBADBBCAC",
+          "preserved": 10
+        },
+        {
+          "engine": "chromium",
+          "width": 375,
+          "height": 667,
+          "review": "CDBADBBCAC",
+          "preserved": 10
+        }
+      ],
+      "workbench-runtime-browser": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "touch": false,
+          "winners": [
+            "framing"
+          ],
+          "near": [
+            "alternatives",
+            "verification",
+            "coordination"
+          ],
+          "tied": [
+            "framing",
+            "alternatives",
+            "verification",
+            "coordination",
+            "handoff"
+          ],
+          "missingAndInvalidBlocked": true,
+          "isolatedSnapshot": true,
+          "exitAndRemount": true,
+          "storageWrites": 0,
+          "result": "pass"
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "viewport": {
+            "width": 320,
+            "height": 600
+          },
+          "touch": true,
+          "winners": [
+            "framing"
+          ],
+          "near": [
+            "alternatives",
+            "verification",
+            "coordination"
+          ],
+          "tied": [
+            "framing",
+            "alternatives",
+            "verification",
+            "coordination",
+            "handoff"
+          ],
+          "missingAndInvalidBlocked": true,
+          "isolatedSnapshot": true,
+          "exitAndRemount": true,
+          "storageWrites": 0,
+          "result": "pass"
+        }
+      ]
+    },
+    "webkit": {
+      "product-short-screen-browser": [
+        {
+          "engine": "webkit",
+          "shop": false,
+          "portrait": {
+            "width": 375,
+            "height": 667
+          },
+          "landscape": {
+            "width": 667,
+            "height": 375
+          },
+          "font": 32,
+          "visible": true
+        },
+        {
+          "engine": "webkit",
+          "shop": false,
+          "rootFontPx": [
+            24,
+            32
+          ],
+          "keyboard": true
+        },
+        {
+          "engine": "webkit",
+          "width": 320,
+          "height": 568,
+          "answers": "DDDDDDDDDD",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "bear"
+          ]
+        },
+        {
+          "engine": "webkit",
+          "width": 375,
+          "height": 667,
+          "answers": "CDBADBBCAC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "fox"
+          ]
+        },
+        {
+          "engine": "webkit",
+          "width": 360,
+          "height": 740,
+          "answers": "CDBADBBCAC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "fox"
+          ]
+        },
+        {
+          "engine": "webkit",
+          "width": 390,
+          "height": 844,
+          "answers": "CDBADBBCAC",
+          "drags": 0,
+          "scrolls": 0,
+          "results": [
+            "fox"
+          ]
+        },
+        {
+          "engine": "webkit",
+          "width": 320,
+          "height": 568,
+          "review": "CDBADBBCAC",
+          "preserved": 10
+        },
+        {
+          "engine": "webkit",
+          "width": 375,
+          "height": 667,
+          "review": "CDBADBBCAC",
+          "preserved": 10
+        }
+      ],
+      "workbench-runtime-browser": [
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "touch": false,
+          "winners": [
+            "framing"
+          ],
+          "near": [
+            "alternatives",
+            "verification",
+            "coordination"
+          ],
+          "tied": [
+            "framing",
+            "alternatives",
+            "verification",
+            "coordination",
+            "handoff"
+          ],
+          "missingAndInvalidBlocked": true,
+          "isolatedSnapshot": true,
+          "exitAndRemount": true,
+          "storageWrites": 0,
+          "result": "pass"
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "viewport": {
+            "width": 320,
+            "height": 600
+          },
+          "touch": true,
+          "winners": [
+            "framing"
+          ],
+          "near": [
+            "alternatives",
+            "verification",
+            "coordination"
+          ],
+          "tied": [
+            "framing",
+            "alternatives",
+            "verification",
+            "coordination",
+            "handoff"
+          ],
+          "missingAndInvalidBlocked": true,
+          "isolatedSnapshot": true,
+          "exitAndRemount": true,
+          "storageWrites": 0,
+          "result": "pass"
+        }
+      ]
+    }
+  }
+}

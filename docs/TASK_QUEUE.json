@@ -6326,12 +6326,12 @@
       "track": "A",
       "priority": "P1",
       "user_value": "答题和制作预览时始终看得见当前问题与报错后的操作。",
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "depends_on": [
         "MQD-187"
       ],
       "started_from": "5927266d40b2a00fcc79b2ba81b3cb1b39cf6ec5",
-      "tested_code": null,
+      "tested_code": "78d5748b2b20e8fe3b92c830f8e6b59af4850d68",
       "acceptance": [
         "横屏 568×320 根字号 200% 下换题与未选提示不丢失焦点",
         "五项与独立预览复测，保留普通屏上下文，检查真实可见区域"
@@ -6342,12 +6342,15 @@
         "scripts/content-workbench/runtime.js"
       ],
       "evidence": [
-        "docs/evidence/v47/README.md"
+        "docs/evidence/v47/README.md",
+        "docs/evidence/v47/question-focus/README.md",
+        "docs/evidence/v47/question-focus/combined-0.jsonl",
+        "docs/evidence/v47/question-focus/combined-1.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "从 5927266 分离检出补失败断言，复核横屏与普通视口滚动。"
+      "next": "五项、工作台和独立预览两引擎各 36 项通过，后续集成需复测。"
     },
     {
       "id": "MQD-190",
@@ -6377,6 +6380,36 @@
       "blocker": null,
       "unblock_when": null,
       "next": "隔离编辑器复现排序焦点，补回归并检查移动后导出的题序。"
+    },
+    {
+      "id": "MQD-191",
+      "title": "清除并重答只能发起一次操作",
+      "stage": "V4.7",
+      "track": "A",
+      "priority": "P2",
+      "user_value": "明确要求重答时，快速激活两次也应进入空白第一题，避免产生自相矛盾的进度变化提示。",
+      "depends_on": [
+        "MQD-187"
+      ],
+      "status": "RUNNING",
+      "started_from": "78d5748b2b20e8fe3b92c830f8e6b59af4850d68",
+      "tested_code": null,
+      "acceptance": [
+        "快速重复确认只能清除已阅进度一次，留在空白第一题",
+        "区分其他页新写入的真实冲突，未改动的单击、跨页和刷新继续通过"
+      ],
+      "files": [
+        "js/main.js",
+        "tests/ci/product-draft-conflicts-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v47/restart/before-0.jsonl",
+        "docs/evidence/v47/restart/before-1.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "复现同一帧两次激活触发两个清除请求，限制开始后可用的入口并复查并发。"
     }
   ]
 }
