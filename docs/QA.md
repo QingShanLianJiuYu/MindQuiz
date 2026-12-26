@@ -20,6 +20,7 @@ node --test tests/ci/product-storage.test.mjs tests/ci/quiz-attempt-lifecycle.te
 按下文 V4.7 的准备步骤安装依赖，使用相应受测提交和新目录重建。工作台最初复验在 9ff8351，五项与十二项在 179dba2，命令均从对应根目录运行。[详细回执与独立复查](evidence/v411/README.md)。
 
 ```sh
+node scripts/build-workbench-candidate.mjs scripts/content-workbench/examples/night-shop.json "$OUT/night-shop"
 node --test tests/ci/workbench-*.test.mjs tests/ci/product-relationship.test.mjs tests/ci/product-twilight-story.test.mjs tests/ci/candidate-guide.test.mjs
 node tests/ci/product-release-browser.mjs "$OUT/five"
 for w in 0 1; do

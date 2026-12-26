@@ -37,3 +37,7 @@ b4f36c0 的 five 用两页虚构团队答卷重现。在第一页保存 11111，
 ### MQD-217 · 1601f9b
 
 [两次旧版实跑](clear/README.md)与[新增三条断言](clear/old-assertions.json)确认移除失败后没有直接重试入口，报告不再提醒。[单测](clear/unit.json)75 项通过。重试只用本页上次核对过的草稿原文作条件。另一页已改写时保留新值。报告上的提醒独立于摘要回执，查看推荐时只携带本次提醒，不把草稿复制到摘要或历史。
+
+- 1601f9b 使用双引擎[拒绝一次移除后](clear/first/chromium.jsonl)[继续操作](clear/first/webkit.jsonl)。[交卷未清提示](clear/first/chromium-report-report.png)在报告顶部。保存摘要、从分享或推荐返回后焦点按本次操作恢复，可能要滚回顶部查看。另有[32 条产品检查](clear/first/release.json)和[两组](share/revoke-0.jsonl)[下载复验](share/revoke-1.jsonl)。[Chromium 五项](clear/first/0-five.jsonl)与[内部目录](clear/first/0-v32.jsonl)各通过 25 条。WebKit 五项[24 条通过](clear/first/five-webkit.json)，exit-confirm 在按开始键时超出 4 秒，退出 1，后续本机 WebKit 内部目录该轮未执行。
+- 第一次修正把焦点交还保留框。[独立复核](clear/paired/README.md)发现这样会在连按两次空格时保存第三题，[新断言](clear/first/repeat-failure.json)在旧制品复现。b9fb908 把焦点交给清除回执。[五项 Chromium](clear/final/0-five.jsonl) 和 [WebKit](clear/final/1-five.jsonl)，[内部 Chromium](clear/final/0-v32.jsonl) 和 [WebKit](clear/final/1-v32.jsonl) 在新版本各检查这条案例。单次重试后按 Shift+Tab 可回到保留框，再主动按空格才能重新保留。直接在保留框连点两次仍会执行两次切换，本次改变的是重试后被动获得焦点的位置。
+- [干净恢复记录](../v411/combined/restore.json)从仅 main 的独立克隆恢复 1601f9b 及当时固定体验。开发预览和 b4f36c0 固定版分别运行狐狸答卷、续答、两种图片与历史。复核指出交接页断点和任务状态落后，QA 漏了小店构建，已补齐。

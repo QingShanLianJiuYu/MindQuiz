@@ -63,7 +63,9 @@ export function mountPreview(container, draft, onExit) {
 
   function question() {
     lifecycle.invalidateAdvance();
-    renderCandidateQuestion(test, engine.currentIndex, engine.getSelectedOption(engine.currentIndex), content, {
+    const responsePrompt = (engine.currentIndex ? '用「上一题」修改。' : '选一项后继续。') +
+      '浏览器后退可能丢失本次作答。';
+    renderCandidateQuestion({ ...test, responsePrompt }, engine.currentIndex, engine.getSelectedOption(engine.currentIndex), content, {
       answeredCount: engine.answers.length,
     });
     focusHeading();
@@ -133,7 +135,8 @@ export function mountPreview(container, draft, onExit) {
   }
 
   function shortcut(event) {
-    if (event.isComposing || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
+        event.altKey || event.metaKey || event.ctrlKey) return;
     if (event.key === 'Escape') {
       event.preventDefault();
       if (!event.repeat) exit();

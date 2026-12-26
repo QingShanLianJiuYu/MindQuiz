@@ -1,0 +1,396 @@
+{
+  "scope": "独立新克隆，按交接指引恢复 V4.11 固定五项并与当时的 V4.12 开发预览分别启动。仅测 Linux 本机环回与 Chromium 虚构答卷。",
+  "recordedUtc": "2026-12-26T05:23:53.963Z",
+  "environment": {
+    "node": "v22.24.0",
+    "git": "git version 2.56.1",
+    "npm": "11.19.1"
+  },
+  "repository": "QingShanLianJiuYu/MindQuiz",
+  "branch": "codex/mindquiz-development",
+  "shas": {
+    "main": "7e929d526633607d5d44b3e834f3cec807f18334",
+    "development": "1601f9bc4db7338065d10c65ecfd1e7ba335f9c5",
+    "source": "b4f36c0b89af037f01c6befa3170f1f97fb0f3d3",
+    "launcher": "345b80addbc3d4942396079f77c47cd47924e6d5",
+    "guide": "622ad94af0a6566ce4830ef28017ffcc7e2409b0"
+  },
+  "bootstrap": {
+    "initialBranches": [
+      "main",
+      "origin/main"
+    ],
+    "initialWorktrees": 1,
+    "shallow": false,
+    "mainInitiallyLacks": [
+      "AGENTS.md",
+      "docs/HANDOFF.md"
+    ],
+    "commands": [
+      "git clone --single-branch --no-tags --branch main https://github.com/QingShanLianJiuYu/MindQuiz.git main",
+      "cd main",
+      "git status --short --branch",
+      "git rev-parse HEAD",
+      "git worktree list",
+      "git ls-remote origin refs/heads/codex/mindquiz-development refs/heads/main",
+      "git fetch --no-tags origin refs/heads/codex/mindquiz-development",
+      "git show FETCH_HEAD:AGENTS.md",
+      "git show FETCH_HEAD:docs/HANDOFF.md",
+      "git rev-list --left-right --count HEAD...FETCH_HEAD",
+      "git branch --list codex/mindquiz-development",
+      "git worktree add --detach ../mq-inspect FETCH_HEAD",
+      "cd ../mq-inspect"
+    ],
+    "mainVsFetched": [
+      0,
+      333
+    ],
+    "matchesRemoteAtStart": true,
+    "mainUnchanged": true,
+    "bothWorktreesDetached": true,
+    "cleanAtStartAndEnd": true
+  },
+  "guide": {
+    "command": "node --test tests/ci/candidate-guide.test.mjs",
+    "exit": 0,
+    "passed": 2,
+    "failed": 0,
+    "guideSha256": "4ec917caaa90af0aa4034fb6f89764c34fbbb368ec0c95a1ee47fbe86127eb04",
+    "launcherSha256": "8ba12ae1e63835727829a090a070e8a94da5433d491e30a216762605ed50b2a8",
+    "checkoutGuideMatchesPinnedBlob": true,
+    "launcherMatchesPinnedBlob": true,
+    "scope": "five",
+    "links": {
+      "relativePaths": 135,
+      "pinnedGitFiles": 8
+    }
+  },
+  "build": {
+    "commands": [
+      "git worktree add --detach ../mq-verified b4f36c0b89af037f01c6befa3170f1f97fb0f3d3",
+      "cd ../mq-verified",
+      "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "node scripts/build-candidate.mjs ../mq-five"
+    ],
+    "installExit": 0,
+    "buildExit": 0,
+    "manifestMatchesProfile": true,
+    "returnedToDevelopmentWithBashCdMinus": true
+  },
+  "preview": {
+    "revision": "1601f9bc4db7338065d10c65ecfd1e7ba335f9c5",
+    "command": "node scripts/serve-product-candidate.mjs",
+    "entry": {
+      "path": "/candidate/",
+      "status": 200,
+      "bytes": 13955,
+      "sha256": "1eaf49fa079cc38578298150821df8dcc24e522c5899ad94d78a0299b48db28f"
+    },
+    "sampleResources": [
+      {
+        "path": "js/productView.js",
+        "status": 200,
+        "bytes": 36068,
+        "sha256": "c7871f11b709bbe3ca82114c6d695d134fe0c64ae25bee7340ba00869c98ac7d"
+      },
+      {
+        "path": "js/productHistory.js",
+        "status": 200,
+        "bytes": 11547,
+        "sha256": "a242858331be7bfbe60748449682de458f5815fa6803c909282dc15f4e0e9026"
+      },
+      {
+        "path": "js/productContent.js",
+        "status": 200,
+        "bytes": 31675,
+        "sha256": "e137ae9ed4858973f9fbfc2b76c121a0618f1a432874970943a9881b2de607de"
+      },
+      {
+        "path": "css/product-candidate.css",
+        "status": 200,
+        "bytes": 36492,
+        "sha256": "7eaa94182cd6700f5a8070233dd75af74d41d522e0fe61787d2fb5106c9f08c9"
+      }
+    ],
+    "browser": {
+      "engine": "Chromium",
+      "version": "141.0.7390.37",
+      "playwright": "1.56.1",
+      "viewport": [
+        390,
+        844
+      ],
+      "fixture": "synthetic spirit-animal 3421422313",
+      "fiveListed": true,
+      "savedAndResumedChoices": 2,
+      "draftRemovedAfterSubmit": true,
+      "result": "狐狸",
+      "credits": [
+        "辅分 +2",
+        "辅分 +2",
+        "辅分 +1",
+        "辅分 +1",
+        "辅分 +1"
+      ],
+      "downloads": [
+        {
+          "name": "心测-邀请卡-灵魂动物.png",
+          "sha256": "cabf86cd0ff817164d7ac8134dfaffbcafbaa18dcb15617c20d9b3d395614391",
+          "width": 960,
+          "height": 904
+        },
+        {
+          "name": "心测-角色卡-灵魂动物.png",
+          "sha256": "e960ac1fc0c4b6d407af9dfc2dda16072102fa4117eb85519f30f4e044c2b6ff",
+          "width": 960,
+          "height": 1039
+        }
+      ],
+      "reopenedSummaryAndAction": true,
+      "pageErrors": 0
+    },
+    "stop": {
+      "method": "foreground PTY Ctrl+C",
+      "exit": 0,
+      "reconnect": "ECONNREFUSED"
+    },
+    "cleanAfter": true
+  },
+  "fixed": {
+    "revision": "b4f36c0b89af037f01c6befa3170f1f97fb0f3d3",
+    "command": "node scripts/serve-candidate-artifact.mjs ../mq-five",
+    "entry": {
+      "path": "/candidate/",
+      "status": 200,
+      "bytes": 2057,
+      "sha256": "916eaf1fd2f5344a43cbf2cea319b861984090523544bd11b1e615ea0ae1dc7b"
+    },
+    "manifestSha256": "609f289c3904f501d57b607123ea3effe64ca38bd65e0d1a22be987f3107e2a1",
+    "testIds": [
+      "spirit-animal",
+      "communication-style",
+      "happiness-source",
+      "ei-person",
+      "meeting-role"
+    ],
+    "totalIncludingManifest": 46,
+    "verifiedHttp200Files": 45,
+    "sampleResources": [
+      {
+        "path": "js/productView.js",
+        "status": 200,
+        "bytes": 36068,
+        "sha256": "c7871f11b709bbe3ca82114c6d695d134fe0c64ae25bee7340ba00869c98ac7d"
+      },
+      {
+        "path": "js/productHistory.js",
+        "status": 200,
+        "bytes": 11547,
+        "sha256": "a242858331be7bfbe60748449682de458f5815fa6803c909282dc15f4e0e9026"
+      },
+      {
+        "path": "js/productContent.js",
+        "status": 200,
+        "bytes": 31675,
+        "sha256": "e137ae9ed4858973f9fbfc2b76c121a0618f1a432874970943a9881b2de607de"
+      },
+      {
+        "path": "css/product-candidate.css",
+        "status": 200,
+        "bytes": 36492,
+        "sha256": "7eaa94182cd6700f5a8070233dd75af74d41d522e0fe61787d2fb5106c9f08c9"
+      }
+    ],
+    "browser": {
+      "engine": "Chromium",
+      "version": "141.0.7390.37",
+      "playwright": "1.56.1",
+      "viewport": [
+        390,
+        844
+      ],
+      "fixture": "synthetic spirit-animal 3421422313",
+      "fiveListed": true,
+      "savedAndResumedChoices": 2,
+      "draftRemovedAfterSubmit": true,
+      "result": "狐狸",
+      "credits": [
+        "辅分 +2",
+        "辅分 +2",
+        "辅分 +1",
+        "辅分 +1",
+        "辅分 +1"
+      ],
+      "downloads": [
+        {
+          "name": "心测-邀请卡-灵魂动物.png",
+          "sha256": "cabf86cd0ff817164d7ac8134dfaffbcafbaa18dcb15617c20d9b3d395614391",
+          "width": 960,
+          "height": 904
+        },
+        {
+          "name": "心测-角色卡-灵魂动物.png",
+          "sha256": "e960ac1fc0c4b6d407af9dfc2dda16072102fa4117eb85519f30f4e044c2b6ff",
+          "width": 960,
+          "height": 1039
+        }
+      ],
+      "reopenedSummaryAndAction": true,
+      "pageErrors": 0
+    },
+    "stop": {
+      "method": "foreground PTY Ctrl+C",
+      "exit": 0,
+      "reconnect": "ECONNREFUSED"
+    },
+    "cleanAfter": true
+  },
+  "responseComparison": {
+    "note": "第二次分别启动两项服务，抽查两份有版本差异的响应。各自匹配对应工作树或静态制品。",
+    "replays": [
+      {
+        "revision": "1601f9bc4db7338065d10c65ecfd1e7ba335f9c5",
+        "sampleResources": [
+          {
+            "path": "js/productShareActions.js",
+            "status": 200,
+            "bytes": 5008,
+            "sha256": "344c6dc41131cc66456d8299daa753b637e9bcd045d5d826df3d3ad92c6ccf3f"
+          },
+          {
+            "path": "js/productReportPresentation.js",
+            "status": 200,
+            "bytes": 3331,
+            "sha256": "13d7a5e3146a3959d45e89f6cde612756a085b113e91f72783c75375fdea46d6"
+          }
+        ],
+        "stop": {
+          "method": "foreground PTY Ctrl+C",
+          "exit": 0,
+          "reconnect": "ECONNREFUSED"
+        },
+        "cleanAfter": true
+      },
+      {
+        "revision": "b4f36c0b89af037f01c6befa3170f1f97fb0f3d3",
+        "sampleResources": [
+          {
+            "path": "js/productShareActions.js",
+            "status": 200,
+            "bytes": 3029,
+            "sha256": "4a15e5b2c3b4d730f2a8aa8558e028974cb1965969b363228348d4dac38554f1"
+          },
+          {
+            "path": "js/productReportPresentation.js",
+            "status": 200,
+            "bytes": 2701,
+            "sha256": "8cf66bd6a92a580d1c9040675ce49c2e9888cb7998f9bce38a1591c77af2c2ed"
+          }
+        ],
+        "stop": {
+          "method": "foreground PTY Ctrl+C",
+          "exit": 0,
+          "reconnect": "ECONNREFUSED"
+        },
+        "cleanAfter": true
+      }
+    ]
+  },
+  "queue": {
+    "count": 217,
+    "statuses": {
+      "VERIFIED": 204,
+      "NEEDS_APPROVAL": 5,
+      "BLOCKED": 4,
+      "DEFERRED": 1,
+      "RUNNING": 3
+    },
+    "unfinished": [
+      {
+        "id": "MQD-012",
+        "status": "NEEDS_APPROVAL",
+        "title": "发布安全和历史资产签收"
+      },
+      {
+        "id": "MQD-013",
+        "status": "NEEDS_APPROVAL",
+        "title": "正式候选工程放行"
+      },
+      {
+        "id": "MQD-014",
+        "status": "NEEDS_APPROVAL",
+        "title": "内容可信度及发行权签收"
+      },
+      {
+        "id": "MQD-015",
+        "status": "NEEDS_APPROVAL",
+        "title": "收费及既有权益正式决定"
+      },
+      {
+        "id": "MQD-016",
+        "status": "NEEDS_APPROVAL",
+        "title": "隐私保留政策及新版数据处理"
+      },
+      {
+        "id": "MQD-017",
+        "status": "BLOCKED",
+        "title": "WebKit、设备和完整读屏验证"
+      },
+      {
+        "id": "MQD-018",
+        "status": "DEFERRED",
+        "title": "目录发现条件观察"
+      },
+      {
+        "id": "MQD-019",
+        "status": "BLOCKED",
+        "title": "MindQuiz 评审控制台映射"
+      },
+      {
+        "id": "MQD-116",
+        "status": "BLOCKED",
+        "title": "私有交付与 Windows 实际验证"
+      },
+      {
+        "id": "MQD-119",
+        "status": "BLOCKED",
+        "title": "连续历史导航的第二次回退恢复原卡焦点"
+      },
+      {
+        "id": "MQD-215",
+        "status": "RUNNING",
+        "title": "本机历史在另一页变化时让键盘留在摘要弹窗内"
+      },
+      {
+        "id": "MQD-216",
+        "status": "RUNNING",
+        "title": "大字预览同时看清角色范围与实际下载反馈"
+      },
+      {
+        "id": "MQD-217",
+        "status": "RUNNING",
+        "title": "移除草稿失败时可直接重试，交卷后仍告知未清除"
+      }
+    ],
+    "referencedEvidencePathsFound": 30,
+    "ownerAcceptance": {
+      "id": "MQD-116",
+      "status": "BLOCKED",
+      "script": "345b80addbc3d4942396079f77c47cd47924e6d5",
+      "source": "b4f36c0b89af037f01c6befa3170f1f97fb0f3d3",
+      "checks": "docs/evidence/v411/owner-guide.json",
+      "owner_received": false,
+      "remaining": "需负责人本人的 Windows 设备试用与停止反馈。外部 ZIP 接收单列。"
+    }
+  },
+  "handoffAtInspectedRevision": [
+    "仅 main 的初始检出可先显式 fetch 并直接查看 FETCH_HEAD 的 AGENTS.md 和 docs/HANDOFF.md。构建后返回原研发目录读取 RC15，固定产品树内的指南仍对应 V4.10。",
+    "HANDOFF 的断点记录为 2b7d26b。开发分支当时另有 259b0fe 和 1601f9b，分别涉及 MQD-216 与 MQD-217。两项待核对的实现进度应据 Git 和对应证据更新。",
+    "MQD-215、216、217 此时均为 RUNNING。正常答题流程不能替代弹窗跨页、放大后的下载反馈或拒绝清除故障专项复验。"
+  ],
+  "exclusions": [
+    "未在本轮重跑 Windows、PowerShell 下载或托管 CI。",
+    "不代替外部设备、负责人签收、ZIP 交付或正式发行批准。",
+    "未修改原研发工作树、主分支或远端。"
+  ]
+}

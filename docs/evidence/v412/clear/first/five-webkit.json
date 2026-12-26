@@ -1,0 +1,41 @@
+{
+  "source": "1601f9bc4db7338065d10c65ecfd1e7ba335f9c5",
+  "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-draft-conflicts-browser.mjs \"$OUT/five\"",
+  "exit": 1,
+  "header": {
+    "engine": "webkit",
+    "version": "26.0",
+    "digest": "7fa6c2e10966312a6dabcd658ad58d6211ffebf4340037354921d2bec2ec2597"
+  },
+  "passed": [
+    "save-again",
+    "idle-clear",
+    "idle-edit",
+    "intro",
+    "finish",
+    "finish-saved",
+    "edit",
+    "go-back",
+    "next-question",
+    "disable",
+    "restart",
+    "repeat-restart",
+    "revised-restart",
+    "revised-resume",
+    "cleared-resume",
+    "exit-continue",
+    "exit-repeat",
+    "large-exit",
+    "exit-large",
+    "large-receipt",
+    "refused-clear",
+    "refused-replaced",
+    "refused-finish",
+    "late-removal"
+  ],
+  "errors": [
+    "exit-confirm locator.press: Timeout 4000ms exceeded."
+  ],
+  "action": "start-test",
+  "result": "The local loop stopped before v32 on WebKit. The changed retry and the complete suite on the later build are recorded separately."
+}

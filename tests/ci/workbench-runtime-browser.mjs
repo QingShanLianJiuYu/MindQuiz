@@ -90,7 +90,27 @@ async function check(viewport, touch) {
     assert.equal(await page.locator('[data-result-key]').count(), 0);
     await choose(999).evaluate(button => { button.dataset.optionIndex = '0'; });
 
+    const hint = page.locator('#candidate-question-hint');
+    assert.match(await hint.innerText(), /后退/);
+    assert.doesNotMatch(await hint.innerText(), /上一题/);
     await answer(1);
+    assert.match(await hint.innerText(), /用「上一题」修改/);
+    assert.match(await hint.innerText(), /后退/);
+    assert.equal(await page.locator('.mq-options').getAttribute('aria-describedby'), 'candidate-question-hint');
+    // IMEs can report 229 before composition starts. Neither those events
+    // nor shortcuts handled by the host should change the preview session.
+    await page.locator('[data-quiz-heading]').evaluate(heading => {
+      for (const init of [{ key: '2', keyCode: 229 }, { key: '1', isComposing: true },
+        { key: '3', ctrlKey: true }, { key: 'ArrowLeft', consumed: true },
+        { key: 'Escape', keyCode: 229 }]) {
+        const event = new KeyboardEvent('keydown', { ...init, bubbles: true, cancelable: true });
+        if (init.consumed) event.preventDefault();
+        heading.dispatchEvent(event);
+      }
+    });
+    assert.equal(await page.locator('[data-quiz-current]').innerText(), '2');
+    assert.equal(await page.locator('[data-quiz-answered]').innerText(), '1');
+    assert.equal(await page.locator('[data-option-index][aria-pressed=true]').count(), 0);
     if (touch) await click(control('go-back'));
     else await page.keyboard.press('ArrowLeft');
     assert.equal(await choose(1).getAttribute('aria-pressed'), 'true');

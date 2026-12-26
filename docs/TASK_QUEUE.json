@@ -7380,18 +7380,54 @@
         "js/main.js",
         "js/productReportPresentation.js",
         "tests/ci/product-draft-conflicts-browser.mjs",
-        "scripts/candidate-build/project-entry.mjs"
+        "scripts/candidate-build/project-entry.mjs",
+        "css/product-candidate.css"
       ],
       "evidence": [
         "docs/evidence/v412/README.md",
         "docs/evidence/v412/clear/README.md",
         "docs/evidence/v412/clear/old-assertions.json",
-        "docs/evidence/v412/clear/unit.json"
+        "docs/evidence/v412/clear/unit.json",
+        "docs/evidence/v412/clear/paired/README.md",
+        "docs/evidence/v412/clear/first/release.json",
+        "docs/evidence/v412/clear/first/five-webkit.json",
+        "docs/evidence/v412/clear/first/repeat-failure.json"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。1601f9b 重试后焦点落在保留框，连按空格会写回新一题。b9fb908 改为聚焦清除回执。双引擎重放及 51902542192 托管分别核对。"
+    },
+    {
+      "id": "MQD-218",
+      "stage": "V4.13",
+      "title": "独立答题和工作台预览明确改选路径，避免误选",
+      "track": "D",
+      "priority": "P2",
+      "user_value": "试写或体验新题时，知道如何改选，不因浏览器返回丢失答卷或由输入法候选键改变选项。",
+      "depends_on": [
+        "MQD-185",
+        "MQD-208"
+      ],
+      "status": "RUNNING",
+      "started_from": "b9fb90891156a3ffc63c2596e87648ca9784b0e2",
+      "tested_code": null,
+      "acceptance": [
+        "实测原创新题第 2 题提示、真实上一题和浏览器后退再前进，区分退出预览与返回介绍，不劫持浏览器导航",
+        "核对工作台和独立构建的数字、上一题、已消费按键、输入法模拟事件，普通答案或报告不变",
+        "两个引擎、触控和键盘，三份独立登记均隔离，五项和十二项制品不变"
+      ],
+      "files": [
+        "scripts/content-workbench/runtime.js",
+        "tests/ci/workbench-runtime-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v413/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。1601f9b 的 75 项单测及延迟拒绝检查通过。继续验证并发、窄屏和托管 51902090073。"
+      "next": "已实现待验证。工作台运行程序和回归脚本已调整，核验独立三项、五项与内部十二项的制品差异。"
     }
   ]
 }
