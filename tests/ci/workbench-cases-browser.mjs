@@ -337,6 +337,20 @@ async function candidate(page) {
     if (index === 0) await shot(page, 'D-report');
   }
 
+  // Returning to a new introduction must not restore a long report's scroll.
+  async function checkIntro(stage) {
+    await page.locator('.mq-intro-art img').evaluate(image => image.decode());
+    const state = await page.locator('[data-quiz-heading]').evaluate(async heading => {
+      await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const { top, bottom } = heading.getBoundingClientRect();
+      return { focused: document.activeElement === heading, visible: top >= 0 && bottom <= innerHeight,
+        top, bottom, scrollY };
+    });
+    log(stage, { id: draft.id, ...state });
+    assert.ok(state.focused && state.visible, 'The fresh introduction heading must be focused and visible');
+  }
+  await page.locator('[data-action=restart-test]').scrollIntoViewIfNeeded();
+  assert.ok(await page.evaluate(() => scrollY > innerHeight));
   // Unloading a report must not re-fetch the intro artwork during pagehide.
   // Both Chromium and WebKit reject that late request under connect-src 'none'.
   const failed = [];
@@ -344,7 +358,7 @@ async function candidate(page) {
   await page.reload();
   const start = page.locator('[data-action=start-test]');
   await start.waitFor();
-  await page.locator('.mq-intro-art img').evaluate(image => image.decode());
+  await checkIntro('reload');
   assert.deepEqual(failed, []);
   assert.equal(await page.locator('[data-result-key]').count(), 0);
 
@@ -354,6 +368,7 @@ async function candidate(page) {
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
   assert.equal(await page.locator('[data-preview-revision] > *').count(), 0);
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+  await checkIntro('simulated-restore');
   await start.click();
   assert.equal(await page.locator('[data-quiz-answered]').innerText(), '0');
   assert.equal(await page.locator('[data-option-index][aria-pressed=true]').count(), 0);

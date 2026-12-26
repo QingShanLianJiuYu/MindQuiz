@@ -1,6 +1,10 @@
 import { mountPreview } from './runtime.js';
 import { parseDraft, verifyVersions } from './contract.js';
 
+// Reload always starts a fresh introduction. Let it position its heading
+// without the browser later restoring the discarded report's scroll offset.
+history.scrollRestoration = 'manual';
+
 const player = document.getElementById('player');
 try {
   const draft = parseDraft(document.getElementById('snapshot').textContent);
