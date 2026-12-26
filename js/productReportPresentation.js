@@ -1,7 +1,7 @@
 import { listCandidateTests } from './productContent.js';
 import { renderCandidateResult } from './productView.js';
 
-export function createCandidateReportPresentation(modalContent, focusHeading) {
+export function createCandidateReportPresentation(modalContent, focusHeading, revealLookup = () => {}) {
   // Recommendation previews reuse the same report object. Keep only section
   // names for its lifetime, separate from summaries, answers and card consent.
   const reading = new WeakMap();
@@ -29,6 +29,7 @@ export function createCandidateReportPresentation(modalContent, focusHeading) {
       notice: attempt.reportNotice,
       relatedTests,
     });
+    revealLookup();
     const expanded = reading.get(attempt.report);
     if (expanded) {
       for (const section of modalContent.querySelectorAll('details')) {

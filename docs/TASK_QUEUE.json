@@ -6798,16 +6798,19 @@
         "js/productReportPresentation.js",
         "js/productView.js",
         "tests/ci/product-summary-conflicts-browser.mjs",
-        "css/product-candidate.css"
+        "css/product-candidate.css",
+        "js/main.js",
+        "scripts/candidate-build/project-entry.mjs",
+        "tests/ci/product-version-focus-browser.mjs"
       ],
       "evidence": [
         "docs/evidence/v49/README.md",
         "docs/evidence/v49/history/before.json"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。53bcfe4 的只读核对通过两引擎独立检查，但曾保存后单次拒读的恢复仍显示旧警告。新断言已在该版复现，重建后复核全部路径。"
+      "next": "已实现待验证。88f2ebd 已通过独立读回测试，51895657498 平板键盘回归失败，43b9b48 实机脚本退出 1。仅对本项有摘要或历史读异常时提供核对，复验原断言。"
     },
     {
       "id": "MQD-203",
@@ -6842,10 +6845,10 @@
         "docs/evidence/v410/README.md",
         "docs/evidence/v410/before/README.md"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。9 项新断言在旧版失败，首版提示丢失可选回忆边界，修改后 151 项通过。复算 7221 份并复核含偏好提示的实际报告。"
+      "next": "已实现待验证。43b9b48 两项共 7221 份新旧向量通过。推进与安静两个方向的下文仍只回看过去，修正后重新核对旧版。"
     },
     {
       "id": "MQD-204",

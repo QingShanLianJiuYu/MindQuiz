@@ -45,14 +45,24 @@ function sameRow(matches, row) {
 }
 
 export function mountCandidateHistory(container, openRecord, lifecycle, modalContent) {
-  if (!container) return () => {};
+  if (!container) return { refresh() {}, revealLookup() {} };
   let notice = '';
   let observing = false;
   const readers = new WeakMap();
   const entries = new WeakMap();
   let displayedHistory = null;
+  let knownIds = new Set();
   let pending = null;
   let removing = false;
+
+  // Keep a first-time report free of unnecessary controls. Once offered,
+  // keep the button in place for this view, including when a row disappears.
+  function revealLookup() {
+    const attempt = lifecycle.current;
+    if (attempt?.screen !== 'report' || (knownIds && !knownIds.has(attempt.test.id))) return;
+    const check = modalContent.querySelector('.mq-summary-check');
+    if (check) check.hidden = false;
+  }
 
   function reconcileReader({ records, readable, partial }) {
     const reader = modalContent.querySelector('.mq-history-reader');
@@ -95,6 +105,8 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     const history = readCandidateHistory({ forClear: true });
     const { records, readable, partial } = history;
     displayedHistory = history.raw ?? null;
+    knownIds = readable && !partial ? new Set(records.map(row => row.testId)) : null;
+    revealLookup();
     retractLookup();
     reconcileSavedReport(lifecycle.current, modalContent, history);
     reconcileReader(history);
@@ -233,5 +245,5 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     button.parentElement.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   });
 
-  return refresh;
+  return { refresh, revealLookup };
 }

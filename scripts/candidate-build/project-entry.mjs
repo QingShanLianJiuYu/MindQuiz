@@ -43,12 +43,13 @@ export function projectCandidateEntry(js, parseModule) {
         node.declarations.length === 1 && node.declarations[0].id.name === name, name))),
     nodeText(take(program.body, node => node.type === 'VariableDeclaration' &&
       nodeText(node) === 'const { open: openModal, focusHeading: focusModalHeading } = quizModal;', 'shared modal method bindings')),
-    'const reportPresentation = createCandidateReportPresentation(modalContent, focusModalHeading);',
+    'const candidateHistory = mountCandidateHistory(historyContainer, openCandidateHistoryRecord, attemptLifecycle, modalContent);',
+    'const reportPresentation = createCandidateReportPresentation(modalContent, focusModalHeading, candidateHistory.revealLookup);',
     'const product = { content, view, storage, reportPresentation, routes: createCandidateRoutes(candidateIntroPath),\n' +
       '  handleShareAction: createCandidateShareActions(modalContent, {\n' +
       '    isCurrentAttempt, focusHeading: focusModalHeading, renderReport: reportPresentation.show,\n' +
       '  }),\n' +
-      '  refreshHistory: mountCandidateHistory(historyContainer, openCandidateHistoryRecord, attemptLifecycle, modalContent) };',
+      '  refreshHistory: candidateHistory.refresh };',
     'function refreshCards() { product.view.renderCandidateCatalog(product.content.listCandidateTests(), testCardsGrid); }',
     'function findTestById(testId) { return product.content.getCandidateTest(testId); }',
     ...['cancelAttempt', 'forceCloseModal'].map(name => transformed(name)),

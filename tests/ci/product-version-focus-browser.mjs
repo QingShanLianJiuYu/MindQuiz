@@ -69,6 +69,8 @@ async function verifyReport(page, fixture) {
   const firstRecommend = action(page, 'open-recommend').first();
   const first = action(page, 'close-modal').first();
   const last = action(page, 'close-modal').last();
+  assert.equal(await modal(page).getByRole('button', { name: '核对本机历史' }).count(), 0,
+    'An empty readable history must not add a report tab stop');
   await moveTo(page, summary);
   assert.equal(await summary.evaluate(node => node.parentElement.open), false);
   await page.keyboard.press('Shift+Tab');

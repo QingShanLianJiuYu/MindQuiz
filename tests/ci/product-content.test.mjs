@@ -384,3 +384,13 @@ test('verification uses the same pending label in the action and limit while coo
   const [old] = buildCandidateReport(previous, result, engine.answers).winners;
   assert.deepEqual(old.basis, current.basis);
 });
+
+test('all four preference-only prompts offer a next occasion as well as optional recall', () => {
+  for (const [letters, key] of [['ACCCDA', 'freedom'], ['ABBBDA', 'achievement'], ['CDDDCB', 'serenity'], ['CDAACB', 'relational']]) {
+    const { quiz, engine, result } = complete({ testId: 'happiness-source', letters });
+    const [entry] = buildCandidateReport(quiz, result, engine.answers).winners;
+    assert.equal(entry.key, key);
+    assert.ok(entry.preferenceOnly);
+    assert.match(entry.example, /下次|下一次|想象/);
+  }
+});

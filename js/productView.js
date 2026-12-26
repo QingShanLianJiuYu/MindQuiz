@@ -409,7 +409,7 @@ export function renderCandidateResult(test, report, container, { saved = false, 
       <div class="mq-report-entries">${winners.map(winner => reportEntry(test, winner, format, tied)).join('')}
         ${reportNear(test, near)}
         <div class="mq-report-tools">
-          <div class="mq-summary-check">
+          <div class="mq-summary-check" hidden>
             <button type="button" class="mq-link" data-check-summary aria-expanded="false" aria-controls="mq-local-summary">核对本机历史</button>
             <p id="mq-local-summary" class="mq-hint" aria-live="polite" aria-atomic="true"></p>
           </div>

@@ -18,7 +18,7 @@ for (const id of ['happiness-source', 'meeting-role']) {
   const a = previous.getCandidateTest(id);
   const b = current.getCandidateTest(id);
   const happiness = id === 'happiness-source';
-  const edits = happiness ? ['relational.example', 'freedom.example', 'freedom.strength'] : ['verification.limitation'];
+  const edits = happiness ? ['relational.example', 'achievement.example', 'freedom.example', 'serenity.example', 'freedom.strength'] : ['verification.limitation'];
   const normalized = structuredClone(b);
   for (const field of edits) {
     const [key, name] = field.split('.');
