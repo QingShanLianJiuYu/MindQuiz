@@ -407,6 +407,10 @@ export function renderCandidateResult(test, report, container, { saved = false, 
       <div class="mq-report-entries">${winners.map(winner => reportEntry(test, winner, format, tied)).join('')}
         ${reportNear(test, near)}
         <div class="mq-report-tools">
+          <div class="mq-summary-check">
+            <button type="button" class="mq-link" data-check-summary aria-expanded="false" aria-controls="mq-local-summary">核对本机历史</button>
+            <p id="mq-local-summary" class="mq-hint" aria-live="polite" aria-atomic="true"></p>
+          </div>
           <div class="mq-actions">${roleCard ? '' : '<button type="button" class="mq-button" data-action="candidate-share">预览分享</button>'}<button type="button" class="mq-button" data-action="candidate-save"${saved ? ' disabled' : ''}>${saved ? '已保存摘要' : '保存结果摘要'}</button></div>
           <p class="mq-save-hint">结果摘要只包含测试和最高分结果的名称与标识、保存时间，以及题目、计分和解释版本。续答进度单独保存。</p>
           ${notice(message)}
@@ -431,11 +435,12 @@ function completedDate(record) {
   return Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short' }).format(date) : '时间未记录';
 }
 
-export function renderCandidateHistory(rows, container, { notice: message = '', partial = false } = {}) {
+export function renderCandidateHistory(rows, container, { notice: message = '', partial = false, readable = true } = {}) {
   const total = rows.length;
   container.innerHTML = `<div class="mq-section-head"><h2 tabindex="-1">本机历史</h2></div>
     ${notice(message)}
-    ${total ? `<ul class="mq-history-list">${rows.map(({ record, ordinal, count, practices }, index) => `<li>
+    ${!readable ? '<button type="button" class="mq-button" data-action="candidate-retry-history">重新读取本机历史</button>'
+      : total ? `<ul class="mq-history-list">${rows.map(({ record, ordinal, count, practices }, index) => `<li>
       <div>
         <button type="button" class="mq-link" data-action="candidate-history" id="mq-history-${ordinal}-${text(record.testId)}" data-record-id="${text(record.testId)}" aria-describedby="mq-record-${index}">${text(record.testName)} · ${text(historyResultName(record))}</button>
         <small id="mq-record-${index}"><span>${text(completedDate(record))}</span><span>${count > 1 ? `同一测试第 ${ordinal + 1} 条` : practices.length ? '摘要与小行动' : '查看结果摘要'}</span></small>
@@ -469,6 +474,16 @@ export function renderRemovalPrompt(button, row, total) {
   const target = panel.offsetHeight + 28 > innerHeight ? cancel.parentElement : panel;
   target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   return panel;
+}
+
+export function localSummaryText(history, testId) {
+  if (!history.readable) return '暂时无法读取本机历史。请稍后再核对。';
+  if (history.partial) return '部分摘要无法识别，暂时无法核对这项测试。';
+  const matches = history.records.filter(record => record.testId === testId);
+  if (matches.length > 1) return '这项测试有多条摘要。请在本机历史中逐条核对。';
+  if (!matches.length) return '本机没有这项测试的摘要。';
+  const [record] = matches;
+  return `本机上次保存（${completedDate(record)}）为「${historyResultName(record)}」。`;
 }
 
 function historyResultName(record) {

@@ -211,6 +211,18 @@ async function afterSave(tabs, replace, denyRead = false) {
     assert.ok(!receipt.success && receipt.enabled, 'An unreadable summary must not retain a saved receipt');
     assert.match(receipt.message, /无法确认/);
     assert.deepEqual(await readBoth(tabs), latest);
+    const tools = first.locator('.mq-report-tools');
+    const lookup = tools.getByRole('button', { name: '核对本机历史', exact: true });
+    assert.equal(await lookup.count(), 1, 'Read again without leaving the active report');
+    assert.doesNotMatch(await tools.innerText(), /狼/);
+    const initial = await history(first);
+    await lookup.press('Enter');
+    assert.match(await tools.innerText(), /狼/);
+    assert.equal(await first.locator('[data-result-key="dolphin"]').count(), 1);
+    await tools.getByRole('button', { name: '收起本机摘要' }).press('Enter');
+    assert.doesNotMatch(await tools.innerText(), /狼/);
+    assert.equal(await history(first), initial, 'An explicit lookup must be read-only');
+    assert.equal(await lookup.evaluate(element => element === document.activeElement), true);
     const pending = first.waitForEvent('dialog');
     const retry = save(first).click();
     const dialog = await pending;

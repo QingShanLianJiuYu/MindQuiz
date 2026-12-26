@@ -1,6 +1,6 @@
 import { candidateHistoryPractices, hasCandidateSummary, observeCandidateHistory, removeCandidateSummaries, readCandidateHistory } from './productStorage.js';
 import { getCandidateTest } from './productContent.js';
-import { renderCandidateHistory, renderRemovalPrompt } from './productView.js';
+import { localSummaryText, renderCandidateHistory, renderRemovalPrompt } from './productView.js';
 
 // Update just the save receipt. A background tab must not reset scroll, keyboard
 // focus, an open explanation or the user's choice on the share screen.
@@ -68,6 +68,21 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     if (focused) heading.focus({ preventScroll: true });
   }
 
+  function showLookup(button, message, expanded) {
+    button.setAttribute('aria-expanded', String(expanded));
+    button.textContent = expanded ? '收起本机摘要' : '核对本机历史';
+    modalContent.querySelector('#mq-local-summary').textContent = message;
+  }
+
+  // The previous result is private. A storage event can revoke an open
+  // comparison, but it must never reveal the next result automatically.
+  function retractLookup() {
+    const button = modalContent.querySelector('[data-check-summary]');
+    if (!button) return;
+    const output = modalContent.querySelector('#mq-local-summary');
+    if (output.textContent) showLookup(button, '本机历史已刷新，请重新核对。', false);
+  }
+
   function refresh() {
     if (!observing) {
       observing = true;
@@ -78,13 +93,14 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     const history = readCandidateHistory({ forClear: true });
     const { records, readable, partial } = history;
     displayedHistory = history.raw ?? null;
+    retractLookup();
     reconcileSavedReport(lifecycle.current, modalContent, history);
     reconcileReader(history);
     if (pending && !removing) notice = '本机历史已更新，已取消移除。请重新核对。';
     pending = null;
     const rows = historyRows(records, partial);
     renderCandidateHistory(rows, container, {
-      partial,
+      partial, readable,
       notice: [notice, partial ? '有摘要无法识别，当前只显示能读取的记录，暂时不能保存或清除。'
         : readable ? '' : '当前浏览器无法读取本机历史。'].filter(Boolean).join(''),
     });
@@ -98,6 +114,7 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
       // Do not move a destructive control onto another record during refresh.
       const replacement = Array.from(container.querySelectorAll('button')).find(button => {
         if (button.dataset.action !== focused.dataset.action) return false;
+        if (button.dataset.action === 'candidate-retry-history') return true;
         if (button.dataset.action === 'candidate-history') return button.id === focused.id;
         const row = entries.get(button);
         return row?.count === 1 && previousRow?.count === 1 &&
@@ -107,6 +124,7 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
       next?.focus({ preventScroll: true });
       next?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     }
+    return history;
   }
 
   function cancelRemoval(refocus) {
@@ -132,6 +150,7 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     const button = event.target.closest('button');
     if (!button || removing) return;
     const { action } = button.dataset;
+    if (action === 'candidate-retry-history') return refresh();
     if (action === 'candidate-remove-cancel') return cancelRemoval(true);
     if (action === 'candidate-remove-confirm') {
       if (!pending?.panel.contains(button)) return;
@@ -175,6 +194,21 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
   });
 
   modalContent.addEventListener('click', event => {
+    const lookup = event.target.closest('[data-check-summary]');
+    if (lookup && modalContent.contains(lookup)) {
+      const attempt = lifecycle.current;
+      if (attempt?.screen !== 'report') return;
+      if (lookup.getAttribute('aria-expanded') === 'true') {
+        showLookup(lookup, '', false);
+      } else {
+        // Read once for both surfaces. Never reuse this as consent to replace.
+        const history = refresh();
+        showLookup(lookup, localSummaryText(history, attempt.test.id), history.readable && !history.partial);
+      }
+      lookup.focus({ preventScroll: true });
+      lookup.parentElement.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      return;
+    }
     const button = event.target.closest('[data-history-practice]');
     if (!button) return;
     // Recheck on activation, even when the other tab's event hasn't arrived.

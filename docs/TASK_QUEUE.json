@@ -6797,7 +6797,6 @@
         "js/productHistory.js",
         "js/productReportPresentation.js",
         "js/productView.js",
-        "js/main.js",
         "tests/ci/product-summary-conflicts-browser.mjs"
       ],
       "evidence": [
@@ -6807,7 +6806,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "先让历史读取失败和等待替换时可原位核对，再用两引擎验证单次拒读与过期结果。"
+      "next": "已实现待验证。原版在 saved-unreadable 新断言得到 0 个核对按钮。干净复建后重放完整驱动、键盘和并发。"
     }
   ]
 }
