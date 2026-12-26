@@ -4,11 +4,11 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　研发分支产品 59d8a14，固定体验仍为 54e70be / 664c37c。MQD-193 和 194 已验证，195 的两页读取失败已修复，检查独立复核和集成回归。托管任务 51891089192、51891856048、51892173484 分别对应 5082c49、053a0da、59d8a14。下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。复查[研发版](evidence/v48/README.md)时务必用对应提交单独复建，勿将下文固定版制品混入。未提交状态用 git status 实查。
+**当前断点**　研发分支与新入口的产品 20e116e，启动脚本 f4136a8。上一固定版 54e70be 和 664c37c 的[回执](evidence/v47/README.md)另存。已核对反向焦点、独立刷新与跨页撤回，工作台及新入口继续验证。下一条命令 `node --test tests/ci/candidate-guide.test.mjs`，再复查 51892781839 及 Windows，按下文复建。未提交及未推送情况按实查记录。其余外部条件单独挂起。
 
 ## 当前体验与研发恢复
 
-[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v47/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
+[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v48/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
 
 从仓库根目录开始，先读 [AGENTS](../AGENTS.md)。比对本地、远端及其他工作树，保护脏文件和未推送提交。研发使用 `codex/mindquiz-development`，目标仓库为 QingShanLianJiuYu/MindQuiz。
 
@@ -57,7 +57,7 @@ node scripts/serve-product-candidate.mjs
 开发者复建固定五项时，从上面的研发检出用干净目录，要求 Git 可访问固定提交、Node.js 22 与 npm。浅克隆缺提交时先按指定完整提交获取历史。最后一条启动后按 Ctrl+C。更多双引擎命令见 [QA](QA.md)。
 
 ```sh
-git worktree add --detach ../mq-verified 54e70be3bcaf4eb59b549da9324c4b4e7891318d
+git worktree add --detach ../mq-verified 20e116ef0ea8744bed799e6aacaf8d19943722a8
 cd ../mq-verified
 npm ci --prefix scripts/candidate-build --no-audit --no-fund
 node scripts/build-candidate.mjs ../mq-five

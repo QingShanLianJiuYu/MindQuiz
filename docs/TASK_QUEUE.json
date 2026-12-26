@@ -3670,7 +3670,7 @@
         "tests/ci/candidate-delivery-windows.ps1",
         "docs/RC15.md"
       ],
-      "tested_code": "54e70be3bcaf4eb59b549da9324c4b4e7891318d",
+      "tested_code": "20e116ef0ea8744bed799e6aacaf8d19943722a8",
       "evidence": [
         "docs/evidence/v32/final/delivery.json",
         "docs/evidence/v32/final/private-delivery-status.json",
@@ -3682,16 +3682,17 @@
         "docs/evidence/v43/owner-guide.json",
         "docs/evidence/v43/hosted.json",
         "docs/evidence/v46/owner-guide.json",
-        "docs/evidence/v47/owner-guide.json"
+        "docs/evidence/v47/owner-guide.json",
+        "docs/evidence/v48/owner-guide.json"
       ],
       "attempts": 4,
       "blocker": "尚无负责人在本人 Windows 设备复建、启动与停止的实测记录。未授权向外传送 ZIP。",
       "unblock_when": "本人在获准设备按固定脚本复建，核对清单并反馈启动与停止，或明确指定内部制品、收件人和私有目的地后执行交付、核对摘要与接收。两条路径分别记录。",
       "next": "按 docs/RC15.md 首段运行 five 并依 RC10 核对本人反馈。运行反馈与外部 ZIP 接收分别记录。",
       "current_rebuild": {
-        "script": "664c37c93cdc7a9e173f79623555ac4e9f7be1b5",
-        "source": "54e70be3bcaf4eb59b549da9324c4b4e7891318d",
-        "checks": "docs/evidence/v47/owner-guide.json",
+        "script": "f4136a8212bf6b180aaaeb777b22f1453bb920cd",
+        "source": "20e116ef0ea8744bed799e6aacaf8d19943722a8",
+        "checks": "docs/evidence/v48/owner-guide.json",
         "owner_received": false
       }
     },
@@ -6583,7 +6584,41 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "补同版不同进度的真实下载和切换断言，保留原有未保存提醒，复核导入与完成版。"
+      "next": "已实现待验证。20e116e 同版辨别与旧名导入双引擎通过，复核副本、独立制品、窄屏和迁移。"
+    },
+    {
+      "id": "MQD-197",
+      "title": "复核含保存提示、焦点及文件辨别的最新本机候选",
+      "stage": "V4.8",
+      "track": "C",
+      "priority": "P1",
+      "user_value": "固定入口要覆盖已经修复的报告、历史及进度识别。",
+      "depends_on": [
+        "MQD-193",
+        "MQD-194",
+        "MQD-195",
+        "MQD-196"
+      ],
+      "status": "RUNNING",
+      "started_from": "20e116ef0ea8744bed799e6aacaf8d19943722a8",
+      "tested_code": null,
+      "acceptance": [
+        "对照 54e70be 确认六套制品和工作台差异，仅用相符的提交核验",
+        "验证真实下载、默认五项及隔离、资源、回滚和停止，区分本地、托管和外部批准"
+      ],
+      "files": [
+        "docs/RC15.md",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1"
+      ],
+      "evidence": [
+        "docs/evidence/v48/profiles.json",
+        "docs/evidence/v48/owner-guide.json",
+        "docs/evidence/v48/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "运行指南断言，逐一验证 f4136a8 启动脚本实物，检查托管 Linux 51892781839 和 Windows。"
     }
   ]
 }

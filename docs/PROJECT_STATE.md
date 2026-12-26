@@ -1,12 +1,12 @@
 # MindQuiz 持续研发状态
 
-## 研发版 V4.8 · 59d8a14
+## 研发与固定体验 · V4.8
 
-[反向焦点、独立刷新和跨页摘要](evidence/v48/README.md)。053a0da 的集成焦点与独立刷新通过，59d8a14 正在复核单次读取失败。实际托管与固定体验分开记录。
+[当前指南](RC15.md) 产品 20e116e、脚本 f4136a8，[制品差异](evidence/v48/profiles.json)与[验证](evidence/v48/README.md)分开记录。焦点与历史已独立实测，制作和交付继续验证。签收条件未变。
 
-## 持续研发 · V4.7
+## 历史固定版 · V4.7
 
-[当前 Windows 入口](RC15.md)固定产品 54e70be、脚本 664c37c。[清单](evidence/v47/profiles.json)对照上一体验。重复按键、报告返回、横屏、重答和编辑焦点改动合并。复建、下载、托管和实屏按[验证记录](evidence/v47/README.md)分别核对。负责人签收继续独立挂起。
+[当时的 Windows 入口](https://github.com/QingShanLianJiuYu/MindQuiz/blob/28da0bc0968622b6da3ceb8d48a652d9470834aa/docs/RC15.md)固定产品 54e70be、脚本 664c37c。[清单](evidence/v47/profiles.json)对照上一体验。重复按键、报告返回、横屏、重答和编辑焦点改动合并。复建、下载、托管和实屏按[验证记录](evidence/v47/README.md)分别核对。负责人签收继续独立挂起。
 
 ## V4.6 · 历史固定入口
 
