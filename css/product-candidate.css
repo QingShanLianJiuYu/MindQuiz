@@ -494,6 +494,8 @@ body.mq-product {
 .mq-product .mq-evidence-list.mq-result-rationale { list-style: none; padding: 0; }
 .mq-product .mq-evidence-list.mq-result-rationale li { display: flex; flex-direction: column; }
 .mq-product .mq-evidence-list.mq-result-rationale .mq-weight { order: -1; }
+/* Preserve space for closing CJK quotes when a selected answer just fills a line. */
+.mq-product .mq-evidence-list strong { text-spacing-trim: space-all; text-wrap: balance; }
 .mq-product .mq-evidence-list span { display: block; color: var(--mq-muted); font-size: .82rem; }
 .mq-product .mq-evidence-list .mq-weight { color: var(--mq-accent); font-weight: 660; }
 .mq-product .mq-action-note { border-left: 3px solid var(--mq-accent); padding: 10px 13px; background: var(--mq-wash); }

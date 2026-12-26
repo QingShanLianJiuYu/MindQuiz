@@ -1,0 +1,51 @@
+{
+  "manifest": "f4b3b1f8a8939ffc03aaca0a1ba47b882285f44aba85903cc73a3538260e1838",
+  "source": "6d64c55e611360688b80b658d88266db8e77cbfa",
+  "share": {
+    "engine": "chromium",
+    "version": "141.0.7390.37",
+    "id": "spirit-animal",
+    "answers": "3421422313",
+    "status": "ERR_ASSERTION",
+    "actual": "预览角色卡",
+    "expected": "预览邀请卡",
+    "preview": "invite",
+    "entrySha256": "b55d89d59d527d5a2c0b7005c5c6b8405acbc7ef1c28e4bf6b81ab9de84e87ab",
+    "defaultSha256": "8006dbc193f62b4c8d76f4f3d987b8cc98cc0a4429459ca1566db8a45af5b198"
+  },
+  "keys": {
+    "id": "meeting-role",
+    "firstQuestionKeys": [
+      "4",
+      "5"
+    ],
+    "secondQuestionKey": "5",
+    "expected": {
+      "selected": [
+        "3",
+        "4"
+      ],
+      "second": 1
+    },
+    "actual": [
+      {
+        "browser": "chromium",
+        "version": "141.0.7390.37",
+        "selected": [
+          "3",
+          "3"
+        ],
+        "second": 0
+      },
+      {
+        "browser": "webkit",
+        "version": "26.0",
+        "selected": [
+          "3",
+          "3"
+        ],
+        "second": 0
+      }
+    ]
+  }
+}
