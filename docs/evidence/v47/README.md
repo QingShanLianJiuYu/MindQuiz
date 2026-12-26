@@ -2,7 +2,7 @@
 
 [本机体验](../../RC15.md) · [版本与静态变化](profiles.json) · [启动脚本](owner-guide.json) · [上一版实屏](../v46/README.md)
 
-测试源码 54e70be，脚本 664c37c。固定下载与托管 Windows 已核对，Linux 回归另查。下文按实际受测提交区分各次结果。
+测试源码 54e70be，脚本 664c37c。固定下载与托管 Windows 已核对，Linux 重跑结果见[托管记录](hosted.json)。下文按实际受测提交区分各次结果。
 
 ## 固定下载与浏览器核对
 
@@ -52,3 +52,5 @@
 - 54e70be 清除时暂时禁用本轮已核对的重答和继续按钮。针对同一题重复请求的测试在 78d5748 先失败。两引擎各[五种操作](restart/after-0.jsonl)和[对照](restart/after-1.jsonl)都进入空白第一题。包括模拟同步双激活以及驱动按两次 Enter。独立执行 product-draft-conflicts-browser，各 16 个场景通过，[Chromium](combined/drafts-0.jsonl)、[WebKit](combined/drafts-1.jsonl)。
 - [五项及存储拒绝](combined/five.json)与[横屏焦点](combined/focus-0.jsonl)、[WebKit 对照](combined/focus-1.jsonl)来自 54e70be 干净检出。已复核新增三份 D、编辑器、目录版本差异。
 - 托管 Linux [51890670126](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51890670126) 检出 54e70be。product-candidate-touch-browser 在单独制品的 heldActivation 读到空历史，退出 1。原脚本误把保存按钮禁用当成写入成功，因异步保存中也会禁用。5082c49 等待“已保存摘要”，再校验记录 ID 和数量，保留删除后字节断言。本机[两引擎](combined/keys-0.jsonl)[复测](combined/keys-1.jsonl)各七项通过。另发起 51891089192，检查源码与制品不混记。
+
+[51891089192](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51891089192) 对应 5082c49。首次独立制品作业在安装浏览器依赖时达到 22 分钟上限，只重跑受影响作业，160440046809 成功。最终 6 项均通过。固定 Windows 指南对应 28da0bc，产品仍为 54e70be。

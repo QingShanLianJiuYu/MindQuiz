@@ -27,3 +27,13 @@ Chromium 320×568、根字号 200%，团队协作 11111 通过按键保存后回
 736f02e 对同源通知做只读核对，用当前存储值过滤延迟事件，不解析或移除存档。正在写入的答卷继续走原来的写后检查。新测试 idle-clear 与 idle-edit 在 85f155c 都失败，修改后双引擎通过。首轮全套在 edit、go-back、next-question 与 disable 因退出文案语序未匹配而退出 1。统一为「本页未保存的选择会在退出后丢失」，保留原断言。
 
 额外复现 MQD-201。736f02e 灵魂动物保存两题，主动取消，读回空，下一题重新开启。实测读回有草稿，却同时显示「本机已保存进度」及「已清除本机草稿」。save-again 期望 1 个状态，实际 2 个。换题时由模板重建的提示缺少异步更新用的标识。只给答题页的进度提示补回标识，其他通知保持原样。
+
+e69ed02 干净复建。默认五项和内部十二项各 19 场景 × 两引擎，76 项通过。原来失败的四项均已保留，覆盖清除、更新、继续、重复按键、完成和退出。见[默认 Chromium](drafts/draft-five-0.jsonl)、[默认 WebKit](drafts/draft-five-1.jsonl)、[内部 Chromium](drafts/draft-v32-0.jsonl)、[内部 WebKit](drafts/draft-v32-1.jsonl)。另有 96 项单测和 18 项独立构建及 HTTP 测试通过。
+
+独立实测团队协作的[改后 Chromium](drafts/after/chromium.jsonl)与[改后 WebKit](drafts/after/webkit.jsonl)，[改答后原页](drafts/after/chromium-edit-idle.png)、[清除后原页](drafts/after/webkit-clear-idle.png)。保留本页选择和焦点，复选框回到未选，退出再次提示会丢失本页未保存的选择。另有[先打开退出框、换题后再启用保存](drafts/retry/README.md)的实屏及首次勾选边界说明。WebKit 在 736f02e 的托管 51894378304 曾在摘要并发 first 等待开始按钮超过 8 秒，和本地退出语序断言分开记录，托管另按版本追踪。
+
+## MQD-202 · 不离开报告核对旧摘要
+
+e69ed02 虚构答卷，A 完成狐狸还未保存，B 保存狼。仅在 A 的 storage 通知上模拟一次拒读。此后直接读能拿到狼，但用户取消替换后仍无法在原页核对。返回目录丢失狐狸完整报告，目录仍提示读失败，没有重试。另测首次载入失败一次。[两个引擎](history/before.json)均在重试入口断言退出 1，刷新后狼仍在，未观察到真实数据丢失。[复现驱动](history/retry-history.mjs) · [历史面板](history/before/chromium-panel.png)
+
+这会让用户在覆盖之前无法核对旧值，且切换页面要放弃当前报告。风险高于不影响行动执行的用语差异。优先以只读方式解决，沿用保存前的独立检查。随后复核 243212 探索与选择的行动和 31425 核实信息的标签。需要设备、作者或审批的事项仍独立挂起。

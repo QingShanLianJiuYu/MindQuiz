@@ -1,0 +1,145 @@
+[
+  {
+    "run": 51891856048,
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "headBranch": "codex/mindquiz-development",
+    "headSha": "053a0dab975763c668258668eccbff0ca52baa58",
+    "jobs": [
+      {
+        "name": "Quiz data and scoring",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51891856048/job/160434902828"
+      },
+      {
+        "name": "Isolated SQLite API smoke",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51891856048/job/160434903120"
+      },
+      {
+        "name": "Standalone candidate build and browser",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51891856048/job/160434903198"
+      },
+      {
+        "name": "Guarded candidate and isolated accounts browser",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51891856048/job/160434903230"
+      },
+      {
+        "name": "Legacy staged desktop and mobile browser",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51891856048/job/160434903282"
+      },
+      {
+        "name": "Opted-in research browser",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51891856048/job/160434903291"
+      }
+    ],
+    "name": "MindQuiz regression checks",
+    "status": "completed",
+    "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51891856048"
+  },
+  {
+    "run": 51892173484,
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "headBranch": "codex/mindquiz-development",
+    "headSha": "59d8a143f2db5f9483a32e0747165656b73b9f58",
+    "jobs": [
+      {
+        "name": "Guarded candidate and isolated accounts browser",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51892173484/job/160435935014"
+      },
+      {
+        "name": "Opted-in research browser",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51892173484/job/160435935103"
+      },
+      {
+        "name": "Standalone candidate build and browser",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51892173484/job/160435935160"
+      },
+      {
+        "name": "Legacy staged desktop and mobile browser",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51892173484/job/160435935262"
+      },
+      {
+        "name": "Quiz data and scoring",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51892173484/job/160435935334"
+      },
+      {
+        "name": "Isolated SQLite API smoke",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51892173484/job/160435935370"
+      }
+    ],
+    "name": "MindQuiz regression checks",
+    "status": "completed",
+    "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51892173484"
+  },
+  {
+    "run": 51892781839,
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "headBranch": "codex/mindquiz-development",
+    "headSha": "20e116ef0ea8744bed799e6aacaf8d19943722a8",
+    "jobs": [
+      {
+        "name": "Legacy staged desktop and mobile browser",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51892781839/job/160437865612"
+      },
+      {
+        "name": "Guarded candidate and isolated accounts browser",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51892781839/job/160437865794"
+      },
+      {
+        "name": "Quiz data and scoring",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51892781839/job/160437865801"
+      },
+      {
+        "name": "Opted-in research browser",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51892781839/job/160437865804"
+      },
+      {
+        "name": "Standalone candidate build and browser",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51892781839/job/160437865892"
+      },
+      {
+        "name": "Isolated SQLite API smoke",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51892781839/job/160437865950"
+      }
+    ],
+    "name": "MindQuiz regression checks",
+    "status": "completed",
+    "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51892781839"
+  },
+  {
+    "run": 51892997733,
+    "conclusion": "success",
+    "event": "push",
+    "headBranch": "codex/mindquiz-development",
+    "headSha": "40452386c1798f8edc8f71b33bf3b0c8d6d816d3",
+    "jobs": [
+      {
+        "name": "Windows loopback package and launcher",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51892997733/job/160438552272"
+      }
+    ],
+    "name": "MindQuiz Windows local delivery",
+    "status": "completed",
+    "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51892997733"
+  }
+]

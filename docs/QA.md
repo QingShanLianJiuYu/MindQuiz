@@ -1,5 +1,20 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.9 · 断点和重试
+
+[实测和限制](evidence/v49/README.md)。按下文准备两套制品，OUT 为隔离目录，使用相应检出的脚本和静态资源。e69ed02 四次进程均返回 0。独立驱动 idle-draft 以 green 核对新版，旧版用 red 保存复现。读取历史失败的复现见同页 MQD-202。
+
+```sh
+node --test tests/ci/candidate-build.test.mjs tests/ci/candidate-artifact-http.test.mjs
+for p in five v32
+do
+  node tests/ci/product-draft-conflicts-browser.mjs "$OUT/$p"
+  MQ_INTERNAL_WEBKIT=1 node tests/ci/product-draft-conflicts-browser.mjs "$OUT/$p"
+done
+node docs/evidence/v49/drafts/idle-draft.mjs "$OUT/five" "$OUT/images" chromium green
+node docs/evidence/v49/drafts/idle-draft.mjs "$OUT/five" "$OUT/images" webkit green
+```
+
 ## V4.7 交付与 V4.8 集成
 
 [固定脚本和真实响应](evidence/v47/README.md) · [反向导航、刷新与历史](evidence/v48/README.md)。从干净检出运行下列命令。OUT 为新建外部目录，QA_BROWSER_DIR 为已安装 Playwright 1.56.1、Chromium、WebKit 的独立依赖目录。每条命令均应正常退出，失败单列。另跑 [D 单项检查](evidence/v48/reload/README.md)。

@@ -1,0 +1,123 @@
+{
+  "source": "e69ed029027afae4a80ce89dec2ea1fba42925a6",
+  "profile": "five",
+  "node": "22.24.0",
+  "playwright": "1.56.1",
+  "injection": "Deny the next history read once on the viewing page, all storage writes made by the application.",
+  "engines": [
+    {
+      "engine": "chromium",
+      "events": [
+        {
+          "event": "source",
+          "digest": "0ad98c4af8474ed20f6a42b2567311154e203868ed2e448f9b8c6b0ffd24bd8d",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "event": "open-report",
+          "writer": "wolf",
+          "report": "fox",
+          "realStorageReadableAgain": true,
+          "saveEnabled": true,
+          "reportRetry": 0,
+          "reportNotice": []
+        },
+        {
+          "event": "cancel-replacement",
+          "message": "本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？",
+          "stillOnFox": true,
+          "historyRows": 0,
+          "historyStillUnreadable": true
+        },
+        {
+          "event": "history-after-return",
+          "rows": 0,
+          "buttons": [],
+          "panelRetry": 0,
+          "fullReportVisible": false,
+          "guidance": [
+            "当前浏览器无法读取本机历史。"
+          ]
+        },
+        {
+          "event": "initial-history",
+          "rows": 0,
+          "buttons": [],
+          "startRetry": 0,
+          "localHistoryStillReadable": true
+        },
+        {
+          "event": "control-reload",
+          "currentSummary": "wolf",
+          "rawUnchanged": true,
+          "fullReportVisible": false,
+          "pageErrors": 0
+        }
+      ],
+      "failure": "AssertionError [ERR_ASSERTION]: Expected a read-only history retry in the catalogue and without discarding the unsaved report",
+      "exit": 1
+    },
+    {
+      "engine": "webkit",
+      "events": [
+        {
+          "event": "source",
+          "digest": "0ad98c4af8474ed20f6a42b2567311154e203868ed2e448f9b8c6b0ffd24bd8d",
+          "engine": "webkit",
+          "version": "26.0",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "event": "open-report",
+          "writer": "wolf",
+          "report": "fox",
+          "realStorageReadableAgain": true,
+          "saveEnabled": true,
+          "reportRetry": 0,
+          "reportNotice": []
+        },
+        {
+          "event": "cancel-replacement",
+          "message": "本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？",
+          "stillOnFox": true,
+          "historyRows": 0,
+          "historyStillUnreadable": true
+        },
+        {
+          "event": "history-after-return",
+          "rows": 0,
+          "buttons": [],
+          "panelRetry": 0,
+          "fullReportVisible": false,
+          "guidance": [
+            "当前浏览器无法读取本机历史。"
+          ]
+        },
+        {
+          "event": "initial-history",
+          "rows": 0,
+          "buttons": [],
+          "startRetry": 0,
+          "localHistoryStillReadable": true
+        },
+        {
+          "event": "control-reload",
+          "currentSummary": "wolf",
+          "rawUnchanged": true,
+          "fullReportVisible": false,
+          "pageErrors": 0
+        }
+      ],
+      "failure": "AssertionError [ERR_ASSERTION]: Expected a read-only history retry in the catalogue and without discarding the unsaved report",
+      "exit": 1
+    }
+  ]
+}

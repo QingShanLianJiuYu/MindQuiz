@@ -15,7 +15,7 @@
 - 复验入口时设置 QA_BROWSER_DIR。在下载的 source 中运行 `node "$E/v46/tour.mjs" "$url" "$preview" "$out" chromium "$E/v48/profiles.json"`。E 指指南检出的 docs/evidence 绝对路径，preview 是本次启动生成的 preview 目录，url 取本次终端输出，out 用新目录。五项还可将引擎换成 webkit。固定答卷用 `node "$E/v44/reports.mjs" "$preview/artifact" "$out" "$url"`，WebKit 设置 MQ_INTERNAL_WEBKIT=1。启动器停止后会清理临时目录。
 
 - 干净源码运行 [五项工程核验](../v46/gates/check.mjs)，[回执](combined/gates.json)显示正常和拒绝存储两组各核对 45 份有效资源。用 [分享复核驱动](../v44/sharing/product-share-revocation-browser.mjs) 在 [Chromium](combined/revoke-0.jsonl)、[WebKit](combined/revoke-1.jsonl) 各落盘 20 份 PNG，预览和文件字节匹配，各 4 次撤回后阻止延迟下载。命令均传本次 five 目录，分享脚本第二参数为外部新目录。单独保存[离线实屏册核对结果](combined/gallery.json)。未取得真机和发行签收。
-- 回归另查 51891856048、51892173484 与 51892781839，依次对应焦点、历史及制稿的独立受测提交。后续开发版不使用本页的回执替代。
+- [托管结果](hosted.json)中 51891856048、51892173484 与 51892781839 依次对应 053a0da、59d8a14 与 20e116e，Linux 各 6 项通过。指南 4045238 的 Windows 作业也通过。后续开发版不使用本页的回执替代。
 
 ## 研发起点
 

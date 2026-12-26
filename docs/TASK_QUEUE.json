@@ -6433,9 +6433,9 @@
         "MQD-190",
         "MQD-191"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "54e70be3bcaf4eb59b549da9324c4b4e7891318d",
-      "tested_code": null,
+      "tested_code": "54e70be3bcaf4eb59b549da9324c4b4e7891318d",
       "acceptance": [
         "固定来源与静态字节、编辑器和指南一致，和旧版分别记录",
         "分别复核托管、真实下载、浏览器资源、虚构答卷、停止和可恢复性"
@@ -6446,12 +6446,17 @@
       ],
       "evidence": [
         "docs/evidence/v47/profiles.json",
-        "docs/evidence/v47/README.md"
+        "docs/evidence/v47/README.md",
+        "docs/evidence/v47/hosted.json",
+        "docs/evidence/v47/owner-guide.json",
+        "docs/evidence/v47/combined/recovery.json",
+        "docs/evidence/v47/combined/tour-chromium.jsonl",
+        "docs/evidence/v47/combined/tour-webkit.jsonl"
       ],
       "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。51891089192 首次独立制品作业在安装浏览器阶段超时，重跑该单项 160440046809，已越过安装。"
+      "next": "保留固定来源、托管与本机复核记录。个人设备和发行另走对应审批。"
     },
     {
       "id": "MQD-193",
@@ -6601,9 +6606,9 @@
         "MQD-195",
         "MQD-196"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "20e116ef0ea8744bed799e6aacaf8d19943722a8",
-      "tested_code": null,
+      "tested_code": "20e116ef0ea8744bed799e6aacaf8d19943722a8",
       "acceptance": [
         "对照 54e70be 确认六套制品和工作台差异，仅用相符的提交核验",
         "验证真实下载、默认五项及隔离、资源、回滚和停止，区分本地、托管和外部批准"
@@ -6615,12 +6620,16 @@
       "evidence": [
         "docs/evidence/v48/profiles.json",
         "docs/evidence/v48/owner-guide.json",
-        "docs/evidence/v48/README.md"
+        "docs/evidence/v48/README.md",
+        "docs/evidence/v48/hosted.json",
+        "docs/evidence/v48/combined/recovery.json",
+        "docs/evidence/v48/combined/tour-chromium.jsonl",
+        "docs/evidence/v48/combined/tour-webkit.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。八个真实下载、读回、实际停止、托管 Windows 51892997733 和恢复演练已通过。复核 51892781839。"
+      "next": "保留固定来源、托管与本机复核记录。个人设备和发行另走对应审批。"
     },
     {
       "id": "MQD-198",
@@ -6702,9 +6711,9 @@
         "MQD-191",
         "MQD-195"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "85f155c44477ee16c65b451892257482d4f3f93e",
-      "tested_code": null,
+      "tested_code": "e69ed029027afae4a80ce89dec2ea1fba42925a6",
       "acceptance": [
         "同源两页真实清除与改答，静止页面收到变化通知即撤回旧回执，原作答、焦点、滚动和另页字节不变",
         "不影响不同测试或当前写入，未获同意不恢复保存，不削弱退出二次确认和跨页冲突保护",
@@ -6718,12 +6727,18 @@
       "evidence": [
         "docs/evidence/v49/README.md",
         "docs/evidence/v49/drafts/before/chromium.jsonl",
-        "docs/evidence/v49/drafts/before/webkit.jsonl"
+        "docs/evidence/v49/drafts/before/webkit.jsonl",
+        "docs/evidence/v49/drafts/after/chromium.jsonl",
+        "docs/evidence/v49/drafts/after/webkit.jsonl",
+        "docs/evidence/v49/drafts/draft-five-0.jsonl",
+        "docs/evidence/v49/drafts/draft-five-1.jsonl",
+        "docs/evidence/v49/drafts/draft-v32-0.jsonl",
+        "docs/evidence/v49/drafts/draft-v32-1.jsonl"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。736f02e 新增两个场景通过，原先 edit、go-back、next-question、disable 的退出文案语序断言失败。保留断言，统一提示后复验。"
+      "next": "并入后续候选时复核同源操作。Windows 体验仍按当期固定提交单列。"
     },
     {
       "id": "MQD-201",
@@ -6735,9 +6750,9 @@
       "depends_on": [
         "MQD-191"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "736f02e115893876c4f9ff725f5cfd08565a231e",
-      "tested_code": null,
+      "tested_code": "e69ed029027afae4a80ce89dec2ea1fba42925a6",
       "acceptance": [
         "在 736f02e 复现后修正状态节点，关闭、换题、重开只显示一种真实状态，核对实际写入",
         "双引擎新建、修改、撤回及重开，检查拒绝和冲突路径，不改变题目、存储格式或权限"
@@ -6747,12 +6762,52 @@
         "tests/ci/product-draft-conflicts-browser.mjs"
       ],
       "evidence": [
-        "docs/evidence/v49/README.md"
+        "docs/evidence/v49/README.md",
+        "docs/evidence/v49/drafts/retry/green/chromium.jsonl",
+        "docs/evidence/v49/drafts/retry/green/webkit.jsonl",
+        "docs/evidence/v49/drafts/draft-five-0.jsonl",
+        "docs/evidence/v49/drafts/draft-five-1.jsonl",
+        "docs/evidence/v49/drafts/draft-v32-0.jsonl",
+        "docs/evidence/v49/drafts/draft-v32-1.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "保留原断言并补重开测试，在新目录复建两种制品后重放。"
+      "next": "并入后续候选时复核同源操作。Windows 体验仍按当期固定提交单列。"
+    },
+    {
+      "id": "MQD-202",
+      "stage": "V4.9",
+      "title": "读历史失败后直接重试，在完整报告里核对同一测试的旧摘要",
+      "user_value": "核对替换对象时保留本页完整报告和阅读位置，不需要刷新或尝试写入。",
+      "track": "A",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-195"
+      ],
+      "status": "RUNNING",
+      "started_from": "e69ed029027afae4a80ce89dec2ea1fba42925a6",
+      "tested_code": null,
+      "acceptance": [
+        "初始和更新时拒读可在原位重读，失败不冒充空历史，不写入、不清除",
+        "主动核对才显示本项结果，原选择、报告展开、分享同意和焦点独立，撤回或另页变更不保留旧值",
+        "拒读、部分损坏、并列、替换取消及双页变化在两引擎实测，复验键盘、刷新和存储字节"
+      ],
+      "files": [
+        "js/productHistory.js",
+        "js/productReportPresentation.js",
+        "js/productView.js",
+        "js/main.js",
+        "tests/ci/product-summary-conflicts-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v49/README.md",
+        "docs/evidence/v49/history/before.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "先让历史读取失败和等待替换时可原位核对，再用两引擎验证单次拒读与过期结果。"
     }
   ]
 }
