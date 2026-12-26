@@ -6450,7 +6450,7 @@
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。Linux 51890670126 中 heldActivation 过早离页，退出 1。5082c49 等待已保存摘要且核实实际内容，产品未变。复查 51891089192 与 Windows 51890909416。"
+      "next": "已实现待验证。八次下载启动与 Ctrl+C、回滚和 Windows 51890909416 通过。复查 5082c49 的 51891089192，和后续版本分开留证。"
     },
     {
       "id": "MQD-193",
@@ -6462,7 +6462,7 @@
       "depends_on": [
         "MQD-188"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "54e70be3bcaf4eb59b549da9324c4b4e7891318d",
       "acceptance": [
         "双引擎从第一项标题与保存提示反向导航回到最近可见控件",
@@ -6472,14 +6472,17 @@
         "js/main.js",
         "tests/ci/product-report-return-browser.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "053a0dab975763c668258668eccbff0ca52baa58",
       "evidence": [
-        "docs/evidence/v48/README.md"
+        "docs/evidence/v48/README.md",
+        "docs/evidence/v48/reverse/after-0.jsonl",
+        "docs/evidence/v48/reverse/after-1.jsonl",
+        "docs/evidence/v48/reverse/version-five.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "在 54e70be 五项重现从标题跳至页末，补焦点断言。"
+      "next": "干净集成复建通过，分开核对托管运行与后续保存状态变化。"
     },
     {
       "id": "MQD-194",
@@ -6492,7 +6495,7 @@
         "MQD-185",
         "MQD-189"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "54e70be3bcaf4eb59b549da9324c4b4e7891318d",
       "acceptance": [
         "从报告下方刷新，标题同时聚焦和可见，答卷不残留",
@@ -6502,14 +6505,16 @@
         "scripts/content-workbench",
         "tests/ci/workbench-cases-browser.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "053a0dab975763c668258668eccbff0ca52baa58",
       "evidence": [
-        "docs/evidence/v48/README.md"
+        "docs/evidence/v48/README.md",
+        "docs/evidence/v48/reload/README.md",
+        "docs/evidence/v48/reload/integrated.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "独立复核 D 入口的滚动恢复及刷新前后实际焦点。"
+      "next": "干净集成复建通过，分开核对托管运行与后续保存状态变化。"
     },
     {
       "id": "MQD-195",
@@ -6537,12 +6542,14 @@
       "evidence": [
         "docs/evidence/v48/README.md",
         "docs/evidence/v48/receipt-before/chromium.jsonl",
-        "docs/evidence/v48/receipt-before/webkit.jsonl"
+        "docs/evidence/v48/receipt-before/webkit.jsonl",
+        "docs/evidence/v48/receipt-after/chromium.jsonl",
+        "docs/evidence/v48/receipt-after/webkit.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "先加替换及取消断言，复现后修正刷新逻辑，回放两端真实清除。"
+      "next": "已实现待验证。59d8a14 两引擎在清除、单次拒读及分享返回后保留重试，检查部分损坏、替换、授权与托管。"
     }
   ]
 }

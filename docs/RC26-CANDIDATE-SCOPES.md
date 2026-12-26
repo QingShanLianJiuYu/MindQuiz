@@ -1,6 +1,10 @@
 # 首发范围评审
 
-## 本次范围和差异
+## 固定体验与差异
+
+[V4.7 清单](evidence/v47/profiles.json)与 V4.6 逐文件比对。三套目录 ID 和三个独立原件保持不变。阅读、按键、草稿和编辑器按[实测](evidence/v47/README.md)区分。开发中的[下一版](evidence/v48/README.md)另核对。
+
+## V4.6 范围和差异
 
 [V4.6 清单及逐文件变化](evidence/v46/profiles.json)按 [V4.3](evidence/v43/profiles.json) 复核。A 五项、B 六项、C 十二项目录 ID 不变。报告与按键改变了三套静态文件。D 的 resume-task 和 night-shop 同步更新展示、校验和退出处理。新增[雨停之前](evidence/v45/production/README.md) 仅独立准入 v1。平行修订仍需重新核对，不进入 A。工作台另验编辑器和预览文件。同屏练习保持 be2e3ad。
 

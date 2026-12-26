@@ -2,7 +2,19 @@
 
 [本机体验](../../RC15.md) · [版本与静态变化](profiles.json) · [启动脚本](owner-guide.json) · [上一版实屏](../v46/README.md)
 
-测试源码 54e70be，脚本 664c37c。MQD-192 的固定入口验证进行中。下文按实际受测提交区分各次结果。
+测试源码 54e70be，脚本 664c37c。固定下载与托管 Windows 已核对，Linux 回归另查。下文按实际受测提交区分各次结果。
+
+## 固定下载与浏览器核对
+
+产品 `54e70be3bcaf4eb59b549da9324c4b4e7891318d`，脚本 `664c37c93cdc7a9e173f79623555ac4e9f7be1b5`，指南 `28da0bc0968622b6da3ceb8d48a652d9470834aa`。默认 five，46 文件含清单。五项免费、免登录、完整报告。另七个入口的用途见 [RC15](../../RC15.md)。同屏练习另取 be2e3ad。
+
+- [桌面首页](screenshots/five-catalog-1366.png) · [平板](screenshots/five-catalog-768.png) · [窄屏](screenshots/five-catalog-390.png) · [介绍](screenshots/five-intro-390.png) · [答题](screenshots/five-answer-390.png) · [续答](screenshots/five-resume-390.png) · [狐狸](screenshots/five-report-390.png) · [完整计分](screenshots/five-report-expanded-1366.png) · [历史](screenshots/five-history-390.png) · [默认邀请](screenshots/心测-邀请卡-灵魂动物.png) · [主动加入](screenshots/心测-角色卡-灵魂动物.png)。[原图摘要](screenshots/index.json)。
+- Linux PowerShell 7.4.19 按指南对八种 scope 分别在含中文和空格的新目录下载，验脚本、源码与制品、请求入口，发送 Ctrl+C 后进程退出且端口关闭，[八份回执](owner-guide.json)。[托管 Windows](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51890909416) 用检出的脚本执行。两者均不代签 MQD-116。
+- 使用实际下载启动的服务。[Chromium](combined/tour-chromium.jsonl) 和 [WebKit](combined/tour-webkit.jsonl) 分别实测选择后修改、两题续答、狐狸五笔辅分、两种图片下载及历史，按响应字节核对样式与脚本。各有 12 份固定答卷，[Chromium](combined/reports-chromium.jsonl)、[WebKit](combined/reports-webkit.jsonl)。[十二项](screenshots/v32-catalog-1366.png)的[回执](combined/v32-tour-chromium.jsonl)、[工作台](screenshots/workbench-1366.png)的[编辑与恢复](combined/workbench-chromium.jsonl)、[独立雨声三向并列](screenshots/tied.png)的[答题实测](combined/rain-radio-listen-chromium.jsonl)单独保留。
+- 在固定产品检出运行 `node tests/ci/candidate-deployment-rehearsal.mjs "$OUT"`。使用新目录进行[六项隔离演练](combined/recovery.json)，包含拒绝残缺制品、入口恢复、同源重启和图标对照 A→B→A，虚构摘要保留。未操作生产环境。
+- 复验入口时设置 QA_BROWSER_DIR。在下载的 source 中运行 `node "$E/v46/tour.mjs" "$url" "$preview" "$out" chromium "$E/v47/profiles.json"`。E 指指南检出的 docs/evidence 绝对路径，preview 是本次启动生成的 preview 目录，url 取本次终端输出，out 用新目录。五项还可将引擎换成 webkit。固定答卷用 `node "$E/v44/reports.mjs" "$preview/artifact" "$out" "$url"`，WebKit 设置 MQ_INTERNAL_WEBKIT=1。启动器停止后会清理临时目录。
+
+## 上一版的实际问题
 
 从 V4.6 的 1c2e569 五项制品开始，使用虚构答卷和无历史的新浏览器上下文。按用户影响、可复现性、外部依赖和落地成本决定顺序。
 

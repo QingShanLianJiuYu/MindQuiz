@@ -1,5 +1,22 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.7 交付与 V4.8 集成
+
+[固定脚本和真实响应](evidence/v47/README.md) · [反向导航、刷新与历史](evidence/v48/README.md)。从干净检出运行下列命令。OUT 为新建外部目录，QA_BROWSER_DIR 为已安装 Playwright 1.56.1、Chromium、WebKit 的独立依赖目录。每条命令均应正常退出，失败单列。另跑 [D 单项检查](evidence/v48/reload/README.md)。
+
+```sh
+node --test tests/ci/candidate-guide.test.mjs
+npm ci --prefix scripts/candidate-build --no-audit --no-fund
+node scripts/build-candidate.mjs "$OUT/five"
+node scripts/build-internal-candidate.mjs --internal-v32 "$OUT/v32"
+for profile in five v32; do
+  for w in 0 1; do
+    MQ_INTERNAL_WEBKIT=$w node tests/ci/product-report-return-browser.mjs "$OUT/$profile"
+    MQ_INTERNAL_WEBKIT=$w node tests/ci/product-summary-conflicts-browser.mjs "$OUT/$profile"
+  done
+done
+```
+
 ## V4.4 至 V4.6 · 2026-12-26
 
 [报告、分享与快捷键](evidence/v44/README.md) · [逐题复算](evidence/v45/content/README.md) · [工作台重放](evidence/v45/production/README.md) · [固定交付、停止和回滚](evidence/v46/README.md)。全文区分早期失败、受测源码、集成复验与外部验收。工作区不能覆盖历史制品的验证结论。

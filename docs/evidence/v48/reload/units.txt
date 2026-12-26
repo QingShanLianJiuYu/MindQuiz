@@ -1,0 +1,207 @@
+TAP version 13
+# Subtest: D is reproducible from an exact reviewed export and never grants formal approval
+ok 1 - D is reproducible from an exact reviewed export and never grants formal approval
+  ---
+  duration_ms: 3383.878641
+  type: 'test'
+  ...
+# Subtest: the local server exposes verified bytes, never the manifest, editor or a write endpoint
+ok 2 - the local server exposes verified bytes, never the manifest, editor or a write endpoint
+  ---
+  duration_ms: 889.67351
+  type: 'test'
+  ...
+# Subtest: valid edits, stale versions, relabelled approvals and duplicate fields cannot inherit admission
+ok 3 - valid edits, stale versions, relabelled approvals and duplicate fields cannot inherit admission
+  ---
+  duration_ms: 203.564193
+  type: 'test'
+  ...
+# Subtest: existing data, repository, production mode and symlink destinations are protected
+ok 4 - existing data, repository, production mode and symlink destinations are protected
+  ---
+  duration_ms: 2831.093994
+  type: 'test'
+  ...
+# Subtest: verification rebuilds the reviewed bytes even if a modified file matches its forged manifest
+ok 5 - verification rebuilds the reviewed bytes even if a modified file matches its forged manifest
+  ---
+  duration_ms: 1169.362532
+  type: 'test'
+  ...
+# Subtest: verification rejects extra paths, missing files and symlinks even to byte-identical originals
+ok 6 - verification rejects extra paths, missing files and symlinks even to byte-identical originals
+  ---
+  duration_ms: 1312.207031
+  type: 'test'
+  ...
+# Subtest: an interrupted directory remains untouched and only one concurrent build can create a new target
+ok 7 - an interrupted directory remains untouched and only one concurrent build can create a new target
+  ---
+  duration_ms: 258.333075
+  type: 'test'
+  ...
+# Subtest: blank drafts remain editable but cannot be run, exported as valid or admitted
+ok 8 - blank drafts remain editable but cannot be run, exported as valid or admitted
+  ---
+  duration_ms: 18.376521
+  type: 'test'
+  ...
+# Subtest: the five editable banks pass the actual registry, keep source identity and prove each report with a real answer vector
+ok 9 - the five editable banks pass the actual registry, keep source identity and prove each report with a real answer vector
+  ---
+  duration_ms: 301.240251
+  type: 'test'
+  ...
+# Subtest: a copy has a distinct identity, cannot borrow another bank ID or substitute source versions
+ok 10 - a copy has a distinct identity, cannot borrow another bank ID or substitute source versions
+  ---
+  duration_ms: 2.607294
+  type: 'test'
+  ...
+# Subtest: axis digests separate text, scores, explanations and row order, and are rechecked after import
+ok 11 - axis digests separate text, scores, explanations and row order, and are rechecked after import
+  ---
+  duration_ms: 179.060634
+  type: 'test'
+  ...
+# Subtest: field errors reject invalid IDs, scores, directions, themes, policies and proof claims before real scoring
+ok 12 - field errors reject invalid IDs, scores, directions, themes, policies and proof claims before real scoring
+  ---
+  duration_ms: 120.338426
+  type: 'test'
+  ...
+# Subtest: untrusted JSON keys, duplicate fields, oversized values and unsupported shapes cannot become executable content
+ok 13 - untrusted JSON keys, duplicate fields, oversized values and unsupported shapes cannot become executable content
+  ---
+  duration_ms: 27.48471
+  type: 'test'
+  ...
+# Subtest: text risks and design warnings are distinct from structural errors
+ok 14 - text risks and design warnings are distinct from structural errors
+  ---
+  duration_ms: 4.284118
+  type: 'test'
+  ...
+# Subtest: ordinary, extreme and three-way tie vectors, retained IDs after reorder, modified auxiliary and near scores
+ok 15 - ordinary, extreme and three-way tie vectors, retained IDs after reorder, modified auxiliary and near scores
+  ---
+  duration_ms: 14.675643
+  type: 'test'
+  ...
+# Subtest: missing, illegal, duplicate and mismatched answers cannot produce a product report
+ok 16 - missing, illegal, duplicate and mismatched answers cannot produce a product report
+  ---
+  duration_ms: 3.431237
+  type: 'test'
+  ...
+# Subtest: reachability proves small impossibility, uses strict margins for large spaces and never guesses from missed witnesses
+ok 17 - reachability proves small impossibility, uses strict margins for large spaces and never guesses from missed witnesses
+  ---
+  duration_ms: 8.6648
+  type: 'test'
+  ...
+# Subtest: search prefers a sole winner when found, while preserving genuine tie witnesses
+ok 18 - search prefers a sole winner when found, while preserving genuine tie witnesses
+  ---
+  duration_ms: 4.390579
+  type: 'test'
+  ...
+# Subtest: progress is an unfinished, editable revision, separate from all executable snapshots
+ok 19 - progress is an unfinished, editable revision, separate from all executable snapshots
+  ---
+  duration_ms: 108.571425
+  type: 'test'
+  ...
+# Subtest: progress rejects invalid edits even if a new checksum was supplied by the file
+ok 20 - progress rejects invalid edits even if a new checksum was supplied by the file
+  ---
+  duration_ms: 141.256765
+  type: 'test'
+  ...
+# Subtest: progress envelope binds revision, result order and body, and applies file limits to the whole download
+ok 21 - progress envelope binds revision, result order and body, and applies file limits to the whole download
+  ---
+  duration_ms: 50.941149
+  type: 'test'
+  ...
+# Subtest: preview rejects scores left over from an earlier draft when the leading direction still matches
+ok 22 - preview rejects scores left over from an earlier draft when the leading direction still matches
+  ---
+  duration_ms: 6.351151
+  type: 'test'
+  ...
+# Subtest: weight errors retain the option path and identify only malformed cells
+ok 23 - weight errors retain the option path and identify only malformed cells
+  ---
+  duration_ms: 2.357415
+  type: 'test'
+  ...
+# Subtest: historical and research identifiers stay reserved without shipping the banks
+ok 24 - historical and research identifiers stay reserved without shipping the banks
+  ---
+  duration_ms: 204.330825
+  type: 'test'
+  ...
+# Subtest: five has no access to the editor, drafts, reviews or D runtime
+ok 25 - five has no access to the editor, drafts, reviews or D runtime
+  ---
+  duration_ms: 1465.09749
+  type: 'test'
+  ...
+# {"profile":"five","count":5,"files":45,"manifestSha256":"f619ad5677621007f5365128d04069f22a47b6031098662d1fb7ce2cc0e7f7db"}
+# Subtest: six has no access to the editor, drafts, reviews or D runtime
+ok 26 - six has no access to the editor, drafts, reviews or D runtime
+  ---
+  duration_ms: 1653.685785
+  type: 'test'
+  ...
+# {"profile":"six","count":6,"files":51,"manifestSha256":"bea85a36433ebd7898129647523a6d1196c260a8804894c6d462223cc4a8816d"}
+# Subtest: v32 has no access to the editor, drafts, reviews or D runtime
+ok 27 - v32 has no access to the editor, drafts, reviews or D runtime
+  ---
+  duration_ms: 2449.42751
+  type: 'test'
+  ...
+# {"profile":"v32","count":12,"files":91,"manifestSha256":"bcbff738c28f49bbcf7851cfb06562245c71215a2556ec06ba1440323459b721"}
+# Subtest: workbench cover artwork cannot assign a topic to an original or a copy
+ok 28 - workbench cover artwork cannot assign a topic to an original or a copy
+  ---
+  duration_ms: 33.293822
+  type: 'test'
+  ...
+# Subtest: rain-radio preserves the six listening decisions, all winning paths and the selected evidence
+ok 29 - rain-radio preserves the six listening decisions, all winning paths and the selected evidence
+  ---
+  duration_ms: 222.455346
+  type: 'test'
+  ...
+# {"id":"rain-radio","combinations":729,"sole":[193,193,193],"double":60,"triple":90,"near":360}
+# Subtest: only the reviewed rain-radio export is admitted to its isolated preview
+ok 30 - only the reviewed rain-radio export is admitted to its isolated preview
+  ---
+  duration_ms: 1784.875837
+  type: 'test'
+  ...
+# {"id":"rain-radio","files":20,"manifestSha256":"bd7016429834d467425c9cba1ec6691e42f15e36a422f4f016414aa6f505ee43"}
+# Subtest: D preserves the product engine, attempt lifecycle and report builder verbatim
+ok 31 - D preserves the product engine, attempt lifecycle and report builder verbatim
+  ---
+  duration_ms: 361.514821
+  type: 'test'
+  ...
+# Subtest: D rejects projection drift and an unregistered illustration
+ok 32 - D rejects projection drift and an unregistered illustration
+  ---
+  duration_ms: 101.377934
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21962.894724
