@@ -431,12 +431,28 @@ function selection(entries, active, data, choose) {
   }
   return list;
 }
-function mutate(change, focus) {
+// Redrawing can put another move button or an editable field under a held Enter.
+// Leave Enter (including repeat) alone when the press began in a text field.
+let buttonEnter = false;
+$('fields').addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || event.isComposing) return;
+  if (!event.repeat) buttonEnter = event.target.matches('button');
+  else if (buttonEnter) event.preventDefault();
+});
+function reveal(target) {
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'center', inline: 'nearest' });
+}
+function mutate(change, focus, move) {
   change();
   setDirty();
   draw();
-  const target = focus && Array.from($('fields').querySelectorAll('[data-path]')).find(node => node.dataset.path === focus);
-  (target ?? $('fields').querySelector('[aria-pressed=true],button'))?.focus();
+  const fields = $('fields');
+  // Keep the same move available after rebuilding the form. At an end or after
+  // deletion, focus the surviving text rather than another destructive action.
+  const repeat = move && fields.querySelector(move + ':enabled');
+  const field = focus && Array.from(fields.querySelectorAll('[data-path]')).find(node => node.dataset.path === focus);
+  reveal(repeat ?? field ?? fields.querySelector('[aria-pressed=true]') ?? $('add-question'));
 }
 function results(area) {
   const list = selection(keys().map(key => [key, draft.results[key].name || key]), result, 'r', key => result = key);
@@ -458,8 +474,9 @@ function results(area) {
     if (!confirm('删除该结果及所有选项对它的加分？删除后请重新校验。')) return;
     mutate(() => {
       for (const q of draft.questions) for (const opt of q.options) delete opt.scores[result];
+      const index = keys().indexOf(result);
       delete draft.results[result];
-      result = keys()[0];
+      result = keys()[index] ?? keys().at(-1);
     });
   }, 'delete-result');
   remove.disabled = keys().length <= 2;
@@ -473,11 +490,14 @@ function orderControls(rows, index, isQuestion) {
   for (const [key, label, step] of [['up', '上移', -1], ['down', '下移', 1], ['delete', '删除', 0]]) {
     const action = button(label, () => {
       if (!step && !confirm('确定删除' + noun + ' ' + rows[index].id + ' 吗？')) return;
+      const next = step ? index + step : Math.max(0, Math.min(index, rows.length - 2));
+      const path = isQuestion ? `questions.${next}.question` : `questions.${qi}.options.${next}.text`;
+      const move = isQuestion ? '#question-' + key : `[data-option-${key}="${next}"]`;
       mutate(() => {
         const [item] = rows.splice(index, 1);
-        if (step) rows.splice(index + step, 0, item);
-        if (isQuestion) qi = Math.max(0, Math.min(index + step, rows.length - 1));
-      });
+        if (step) rows.splice(next, 0, item);
+        if (isQuestion) qi = next;
+      }, path, step ? move : undefined);
     });
     if (isQuestion) action.id = key === 'delete' ? 'delete-question' : 'question-' + key;
     else action.dataset['option' + key[0].toUpperCase() + key.slice(1)] = index;
@@ -545,7 +565,7 @@ function locate(path) {
   draw();
   const field = Array.from($('fields').querySelectorAll('[data-path]')).find(node =>
     node.dataset.path === path || node.dataset.path.startsWith(path + '.'));
-  (field ?? $('fields').querySelector('button'))?.focus();
+  reveal(field ?? $('fields').querySelector('button') ?? $(tab));
 }
 function showChecks({ risks, warnings }) {
   const area = $('checks');

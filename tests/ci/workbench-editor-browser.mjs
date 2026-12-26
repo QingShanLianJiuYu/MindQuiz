@@ -50,6 +50,57 @@ async function checkEmbedding(page) {
   return Buffer.byteLength(text);
 }
 
+// Moving a row rebuilds its DOM. Keep the keyboard on that row, even with
+// enlarged text or repeat events from the original Enter press.
+async function checkOrdering(browser, url, errors) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
+  page.on('pageerror', error => errors.push(error.message));
+  const enter = selector => page.locator(selector).press('Enter');
+  const value = path => page.locator(`[data-path="${path}"]`).inputValue();
+  const focused = async selector => {
+    assert.ok(await page.locator(selector).evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return document.activeElement === el && rect.top >= -1 && rect.bottom <= innerHeight + 1;
+    }), selector);
+  };
+  const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await page.goto(url);
+  await page.locator('#revise').waitFor();
+  await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+  await page.locator('#source').selectOption('spirit-animal');
+  await enter('#revise');
+  await page.locator('#questions').waitFor();
+  await fits();
+  await page.setViewportSize({ width: 780, height: 840 });
+  await fits();
+  await page.setViewportSize({ width: 320, height: 568 });
+  await enter('#questions');
+  await enter('[data-q="6"]');
+  const question = await value('questions.6.question');
+  const option = await value('questions.6.options.2.text');
+  await page.locator('#question-up').focus();
+  await page.keyboard.down('Enter');
+  await page.keyboard.down('Enter');
+  await page.keyboard.up('Enter');
+  await focused('#question-up');
+  assert.equal(await value('questions.5.question'), question);
+  await enter('[data-option-up="2"]');
+  await focused('[data-option-up="1"]');
+  await page.keyboard.down('Enter');
+  await page.keyboard.down('Enter');
+  await page.keyboard.up('Enter');
+  await focused('[data-path="questions.5.options.0.text"]');
+  assert.equal(await value('questions.5.options.0.text'), option);
+  await enter('#add-option');
+  await focused('[data-path="questions.5.options.4.text"]');
+  await page.keyboard.press('Enter');
+  assert.equal(await value('questions.5.options.4.text'), '\n');
+  page.once('dialog', dialog => dialog.accept());
+  await enter('[data-option-delete="4"]');
+  await focused('[data-path="questions.5.options.3.text"]');
+  await page.close();
+}
+
 const draft = await versionDraft(original);
 const site = await startContentInspector({ profile: 'v32', directory });
 let browser;
@@ -168,8 +219,10 @@ try {
   expected.revision = 2;
   assert.deepEqual(actual, await versionDraft(expected));
   assert.equal(await history.count(), 2);
+  await checkOrdering(browser, site.origin + '/content-workbench/', errors);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ browser: engine.name(), version: browser.version(), embeddedBytes, invalidFiles: 3,
+    reorderFocus: true, heldEnter: 'single move', largeTextFits: true,
     reorderedKeys: 'same version', incompleteWeight: 'blocked', weightFocus: 'precise', narrowCheckJump: true, scoreKeys: ['theme', 'asset', 'duration'],
     exportedRevision: actual.revision, pageErrors: errors.length }));
 } finally {
