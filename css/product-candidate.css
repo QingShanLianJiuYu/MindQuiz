@@ -514,6 +514,7 @@ body.mq-product {
 .mq-product .mq-versions summary { cursor: pointer; min-height: 44px; padding-block: 10px; text-underline-offset: 3px; }
 .mq-product .mq-versions p { font-size: .84rem; }
 .mq-product .mq-history-reader { max-width: 42rem; }
+.mq-product .mq-history-reader h2 { scroll-margin-block-end: .25em; }
 .mq-product .mq-practices { margin-top: 12px; }
 .mq-product .mq-practice {
   margin-block: 10px;
@@ -712,6 +713,7 @@ body.mq-product {
 }
 
 @media (max-width: 350px) {
+  .mq-product .mq-history-reader { padding-inline: 10px; }
   .mq-product .mq-sitebar { flex-wrap: wrap; padding-block: 7px; }
   .mq-product .mq-site-nav { justify-content: flex-start; }
 }
