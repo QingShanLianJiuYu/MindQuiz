@@ -223,9 +223,31 @@ async function revisedRestart(first, writer) {
   await checkProgress(first, 2, 2, 'A');
 }
 
+async function assertExitInView(page) {
+  const dialog = page.locator('.confirm-box');
+  const measures = await dialog.evaluate(box => {
+    const bounds = box.getBoundingClientRect();
+    const inside = node => {
+      const r = node.getBoundingClientRect();
+      return r.top >= Math.max(0, bounds.top) && r.bottom <= Math.min(innerHeight, bounds.bottom) &&
+        r.left >= Math.max(0, bounds.left) && r.right <= Math.min(innerWidth, bounds.right) &&
+        (node.tagName !== 'BUTTON' || r.height >= 44);
+    };
+    return {
+      enlarged: parseFloat(getComputedStyle(box.querySelector('p')).fontSize) >= 32,
+      visible: [...box.querySelectorAll('h3, p, button')].map(inside),
+      horizontalOverflow: box.scrollWidth > box.clientWidth,
+    };
+  });
+  assert.deepEqual(measures, { enlarged: true, visible: [true, true, true, true], horizontalOverflow: false });
+}
+
 async function revisedExit(first, writer, scenario) {
   const original = await prepare(first, 2);
+  const enlarged = scenario === 'exit-large';
+  if (enlarged) await first.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   await press(first, 'close-modal');
+  if (enlarged) await assertExitInView(first);
   const dialog = first.locator('.confirm-dialog');
   const exit = dialog.locator('[data-confirm="exit"]');
   const stay = dialog.locator('[data-confirm="cancel"]');
@@ -264,6 +286,7 @@ async function revisedExit(first, writer, scenario) {
   assert.match(warning, /无法确认/);
   assert.match(warning, /本机进度/);
   assert.doesNotMatch(warning, /可以在测试介绍页继续/);
+  if (enlarged) await assertExitInView(first);
   assert.ok(await stay.evaluate(node => document.activeElement === node));
   await checkProgress(first, 2, 2, fox[1]);
   assert.equal(await draft(first).isChecked(), false);
@@ -290,6 +313,15 @@ async function largeExit(page) {
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   await press(page, 'close-modal');
   const exit = page.locator('[data-confirm="exit"]');
+  await assertExitInView(page);
+  await page.setViewportSize({ width: 568, height: 320 });
+  await page.waitForFunction(() => innerWidth === 568 && innerHeight === 320);
+  await page.keyboard.press('Tab');
+  assert.ok(await exit.evaluate(node => document.activeElement === node));
+  await assertExitInView(page);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.waitForFunction(() => innerWidth === 320 && innerHeight === 568);
+  await assertExitInView(page);
   await exit.scrollIntoViewIfNeeded();
   const rect = await exit.boundingBox();
   assert.ok(rect.y >= 0 && rect.y + rect.height <= page.viewportSize().height, 'Exit must be reachable at double text size');
@@ -323,8 +355,9 @@ console.log(JSON.stringify({ engine: engine.name(), version: browser.version(),
   digest: createHash('sha256').update(manifest).digest('hex') }));
 try {
   for (const scenario of ['save-again', 'idle-clear', 'idle-edit', 'intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
-    'revised-restart', 'revised-resume', 'cleared-resume', 'exit-continue', 'exit-confirm', 'exit-repeat', 'large-exit']) {
-    const viewport = scenario === 'large-exit' ? { width: 320, height: 568 } : { width: 375, height: 812 };
+    'revised-restart', 'revised-resume', 'cleared-resume', 'exit-continue', 'exit-confirm', 'exit-repeat', 'large-exit', 'exit-large']) {
+    const viewport = scenario === 'large-exit' ? { width: 320, height: 568 }
+      : scenario === 'exit-large' ? { width: 568, height: 320 } : { width: 375, height: 812 };
     const touch = scenario === 'large-exit' || scenario === 'exit-repeat';
     const context = await browser.newContext({ viewport, hasTouch: touch, isMobile: touch });
     context.setDefaultTimeout(4000);

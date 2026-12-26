@@ -1,0 +1,124 @@
+{
+  "scope": "Linux PowerShell 7.4.19、Node.js 22.24.0、npm 11.19.1。独立远端克隆，技术复建与本机环回读取。未代替浏览器交互、负责人签收、实体 Windows、托管 CI 或发行决定。",
+  "repository": "QingShanLianJiuYu/MindQuiz",
+  "head": "179dba232ab28bda72f3d06ec329593f5ac91762",
+  "main": "7e929d526633607d5d44b3e834f3cec807f18334",
+  "branch": "codex/mindquiz-development",
+  "initialClone": "git clone --single-branch --branch main --no-tags https://github.com/QingShanLianJiuYu/MindQuiz.git main",
+  "singleBranchMainInitially": true,
+  "shallow": false,
+  "initialMainMissing": [
+    "AGENTS.md",
+    "docs/HANDOFF.md"
+  ],
+  "bootstrap": [
+    "git fetch --no-tags origin refs/heads/codex/mindquiz-development",
+    "git rev-list --left-right --count HEAD...FETCH_HEAD",
+    "git branch --list codex/mindquiz-development",
+    "git worktree add --no-track -b codex/mindquiz-development ../mq-development FETCH_HEAD",
+    "cd ../mq-development"
+  ],
+  "divergenceMainVsDev": [
+    0,
+    323
+  ],
+  "readOnlyAlsoChecked": [
+    "git show FETCH_HEAD:AGENTS.md",
+    "git show FETCH_HEAD:docs/HANDOFF.md",
+    "git worktree add --detach ../mq-inspect FETCH_HEAD",
+    "cd ../mq-inspect"
+  ],
+  "guideCheck": {
+    "command": "node --test tests/ci/candidate-guide.test.mjs",
+    "passed": 2,
+    "failed": 0
+  },
+  "fixedBuild": [
+    "git worktree add --detach ../mq-verified e5d580d3c296a6d2968cac67678e548d2b79450e",
+    "cd ../mq-verified",
+    "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+    "node scripts/build-candidate.mjs ../mq-five",
+    "node scripts/serve-candidate-artifact.mjs ../mq-five"
+  ],
+  "returnedToDevelopmentWithBashCdMinus": true,
+  "cleanAtEnd": true,
+  "referenceChecks": "抽查 124 个文档本地链接及 6 个 GitHub 固定文件的对应 Git 对象，未发现路径缺失。",
+  "launches": [
+    {
+      "mode": "dev",
+      "entry": "/candidate/",
+      "page200": "1eaf49fa079cc38578298150821df8dcc24e522c5899ad94d78a0299b48db28f",
+      "viewHash": "1b2bf9365fc4b71b49c6f0c27b028a55174af74a719337a37efa3daa4e50e98e",
+      "matchesDev": true,
+      "exit": 0,
+      "closed": true
+    },
+    {
+      "mode": "fixed",
+      "entry": "/candidate/",
+      "page200": "916eaf1fd2f5344a43cbf2cea319b861984090523544bd11b1e615ea0ae1dc7b",
+      "manifest": "678b16a8c05f96d9f0ab2146e4115a8cf661d52c37a043d685e9da061f06d035",
+      "filesMatched200": 45,
+      "viewHash": "ffbe4574e0f00409830add1b971bf41346648aff90c2e91fb75da252cd4445e9",
+      "differsFromDev": true,
+      "exit": 0,
+      "closed": true
+    },
+    {
+      "mode": "current",
+      "guide": "3476b6dff7839e6bcff9c27d8c395bb07cdbe579",
+      "script": "6d94740494fab310017cc71cecf8665bae001116",
+      "sha256": "564598d504d59cb4c0da470c9bdcf3e9c04ecbe1c4a2b8bb66313fa24eec6ce0",
+      "product": "e5d580d3c296a6d2968cac67678e548d2b79450e",
+      "entry": "/candidate/",
+      "page200": "916eaf1fd2f5344a43cbf2cea319b861984090523544bd11b1e615ea0ae1dc7b",
+      "manifest": "678b16a8c05f96d9f0ab2146e4115a8cf661d52c37a043d685e9da061f06d035",
+      "filesMatched200": 45,
+      "viewHash": "ffbe4574e0f00409830add1b971bf41346648aff90c2e91fb75da252cd4445e9",
+      "differsFromDev": true,
+      "exit": 0,
+      "closed": true,
+      "tempExistsAfterStop": true
+    },
+    {
+      "mode": "workbench",
+      "guide": "3476b6dff7839e6bcff9c27d8c395bb07cdbe579",
+      "script": "6d94740494fab310017cc71cecf8665bae001116",
+      "sha256": "564598d504d59cb4c0da470c9bdcf3e9c04ecbe1c4a2b8bb66313fa24eec6ce0",
+      "product": "e5d580d3c296a6d2968cac67678e548d2b79450e",
+      "entry": "/content-inspector/",
+      "page200": "1323877d3cfab07a8a24598396cee151d2d80e97fdd0f05e9a3f3ed823671ff7",
+      "manifest": "f0c236230807bde9f4bfdc8c42c903707397596ab095e2898d2da159b91b8ce2",
+      "editor": {
+        "editor.js": "b8fd2697f88f38e61670febd286ed06a4e881c80a0c610d630d024e488036ce5",
+        "contract.js": "95f621380d27738aa174201420bad6d645048a3c980914c1cf6d947dc076d7e1"
+      },
+      "differsFromDev": true,
+      "exit": 0,
+      "closed": true,
+      "tempExistsAfterStop": true
+    },
+    {
+      "mode": "rollback",
+      "guide": "40452386c1798f8edc8f71b33bf3b0c8d6d816d3",
+      "script": "f4136a8212bf6b180aaaeb777b22f1453bb920cd",
+      "sha256": "6088f7cf8ad7a3a0024d016aecbee9e6943104c87b131c1e7a21cdc755b905f9",
+      "product": "20e116ef0ea8744bed799e6aacaf8d19943722a8",
+      "entry": "/candidate/",
+      "page200": "916eaf1fd2f5344a43cbf2cea319b861984090523544bd11b1e615ea0ae1dc7b",
+      "manifest": "254335d3fcc89ea0b8dd8d4fffb46644af33b6bc0398a75902047a8f13a76866",
+      "filesMatched200": 45,
+      "viewHash": "87003c6df7417c268a691a44ccd03ec94fd905811ec864bb2c9e0b60df12ea1c",
+      "differsFromDev": true,
+      "exit": 0,
+      "closed": true,
+      "tempExistsAfterStop": true
+    }
+  ],
+  "notes": [
+    "dev 是 179dba2 工作区。fixed 是独立 e5d580d 复建的 five。current 和 workbench 取 3476b6d 的 RC15 首段，workbench 只替换 $scope。rollback 取 4045238 的首段运行。",
+    "两次五项当前版的 45 个文件响应与同一清单一致，V4.8 对照同样逐项验证。仅对照 HTML 入口无法区分两个固定版本，须核对终端源码、脚本与清单。",
+    "179dba2 的 productView.js、editor.js 和 contract.js 与固定服务字节不同。未完成稿定位和后缀提示、答题中浏览器后退与主动保存告知均在固定交付之后。",
+    "五次均用直接伪终端启动，读取页面和选定资源，发送 Ctrl+C 后核对退出码与旧端口拒绝新连接。三次 PowerShell 运行均保留临时目录，关闭服务不会自动清理。"
+  ]
+}

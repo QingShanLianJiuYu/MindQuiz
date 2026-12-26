@@ -7039,12 +7039,15 @@
       ],
       "evidence": [
         "docs/evidence/v411/README.md",
-        "docs/evidence/v411/navigation/README.md"
+        "docs/evidence/v411/navigation/README.md",
+        "docs/evidence/v411/navigation/after/release.json",
+        "docs/evidence/v411/navigation/after/touch.jsonl",
+        "docs/evidence/v411/exit/README.md"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。179dba2 已重建 five、v32 和独立雨声，五项浏览器 32 条和双引擎导航各 5 条通过。核对跨页、拒写、触摸及托管。"
+      "next": "已实现待验证。179dba2 导航五条、浏览器 32 条及触控 28 条通过。独立大字复查发现退出和保存回执裁切，以及禁存入口提示不匹配。分项整改。"
     },
     {
       "id": "MQD-209",
@@ -7076,7 +7079,38 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。原版一次 Tab 进入新增选项。复验直接返回焦点、回车重复及真实下载。"
+      "next": "已实现待验证。a07a937 干净工作台双引擎下载、重复 Enter 和键盘、触控实屏复查，核对较长稿。"
+    },
+    {
+      "id": "MQD-210",
+      "stage": "V4.11",
+      "track": "A",
+      "priority": "P1",
+      "title": "横屏放大文字时在决定退出前看清丢失风险",
+      "user_value": "保存失败或另一页刚清空草稿时，退出前仍能读到警告全文。",
+      "depends_on": [
+        "MQD-200"
+      ],
+      "status": "RUNNING",
+      "started_from": "a07a9377005bd90ec994ebe416c4fc9bc66ec507",
+      "tested_code": null,
+      "acceptance": [
+        "568×320 与 320×568，根字号 200%，退出弹窗默认焦点和 Tab 切换后警告全文与两按钮同时可见",
+        "保留正文放大、按钮触控尺寸和键盘焦点，核对拒写、另一页清空、重新核实及旧稿字节",
+        "双引擎 five 和 v32，原同点重复点按及跨页保护继续通过"
+      ],
+      "files": [
+        "css/product-candidate.css",
+        "tests/ci/product-draft-conflicts-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v411/navigation/README.md",
+        "docs/evidence/v411/exit/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。未改时大字竖屏确认按钮有裁切，横屏风险提示仅露尾行。尺寸与二次确认需独立复核。"
     }
   ]
 }

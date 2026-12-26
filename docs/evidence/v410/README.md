@@ -56,3 +56,5 @@ done
 [离线实屏册核验](combined/gallery.json)包含 34 张本版实屏和两张标明历史版本的对照，双引擎断网检查 8 组，未发现外部请求。
 
 [托管回执](hosted.json)记录 [Linux 六组](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51896538546) 在产品 e5d580d 通过，Windows 一组在指南 3476b6d 通过。独立从仅 main 的克隆获取研发历史并检出，指南两项通过，按固定源重建的 five 清单摘要与上方一致。main 尚无本轮交接，开发恢复请读取研发分支。
+
+[从只有 main 的远端克隆恢复](remote-recovery.json)。独立复验本版 five 与 workbench，回退按 [4045238 的旧指南](https://github.com/QingShanLianJiuYu/MindQuiz/blob/4045238/docs/RC15.md)重新下载旧脚本和旧产品。本版与旧版的 five 各核对 45 个响应文件。停止后三个下载目录仍在，按对应指南确认再手动清理。

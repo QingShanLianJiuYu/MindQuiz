@@ -661,7 +661,19 @@ body.mq-product {
 .mq-product .mq-copy-field { display: grid; gap: 4px; margin-top: 12px; font-size: .85rem; }
 .mq-product .mq-copy-field input { width: 100%; min-height: 44px; padding: 8px 11px; border: 1px solid var(--mq-line); color: var(--mq-ink); background: var(--mq-surface); border-radius: var(--mq-radius); }
 
-.mq-product .confirm-dialog .confirm-box { border-radius: var(--mq-radius); border-top: 3px solid var(--mq-accent); }
+/* Give enlarged warnings the available width before the focused action scrolls them away. */
+.mq-product .confirm-dialog .confirm-box {
+  width: calc(100% - 24px);
+  max-width: max(360px, 18rem);
+  border-radius: var(--mq-radius);
+  border-top: 3px solid var(--mq-accent);
+}
+@media (max-height: 600px) {
+  .mq-product .confirm-dialog .confirm-box { padding: 12px; }
+  .mq-product .confirm-dialog .confirm-box :is(h3, p) { margin: 0 0 8px; line-height: 1.35; }
+  .mq-product .confirm-dialog .confirm-actions { gap: 10px; }
+  .mq-product .confirm-dialog .confirm-actions button { padding: 7px 12px; line-height: 1.35; }
+}
 .mq-product .confirm-dialog .confirm-box .btn-primary { background: var(--mq-accent); }
 .mq-product .confirm-dialog .confirm-box > div:first-child { display: none; }
 
