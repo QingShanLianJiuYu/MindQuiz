@@ -4,11 +4,11 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development 已推研发代码 e69ed02，本地干净复建两种制品，草稿 76 项通过。[证据与下一项](evidence/v49/README.md)记录 MQD-202 读历史失败时无法在报告里重试的复现，尚未纳入固定体验。下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。按下文检查实际差异、托管 51894587428 与任务队列后继续。Windows 入口固定产品 20e116e、脚本 f4136a8，下载、停止、托管与真实浏览器已核对。
+**当前断点**　codex/mindquiz-development 已推产品 e5d580d，启动脚本 6d94740。两项 7221 份答卷和 172 项测试已核对。51896538546、当前 Windows 作业及真实下载分别检查。下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。按下方恢复顺序检查实际未提交和未推送文件。历史回退版本为产品 20e116e、脚本 f4136a8。工作台迁移和交付记录见[本轮](evidence/v410/README.md)。
 
 ## 当前体验与研发恢复
 
-[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v48/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
+[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v410/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
 
 从仓库根目录开始，先读 [AGENTS](../AGENTS.md)。比对本地、远端及其他工作树，保护脏文件和未推送提交。研发使用 `codex/mindquiz-development`，目标仓库为 QingShanLianJiuYu/MindQuiz。
 
@@ -54,10 +54,10 @@ node scripts/serve-product-candidate.mjs
 
 **题库与独立内容**　按 [RC15](RC15.md) 选 `workbench`，从检查器进入「打开草稿工作台」。为来源测试取新 ID，选择「复制来源」或「空白新建」。编辑题目、权重与报告，校验存版、预览、分别导出所需 JSON。在空白页重新导入并「恢复为新版本」，再核对[答卷与计分](evidence/v45/production/README.md)。新稿需人工核对内容、版权、版本与准入登记。只体验既有 [D 单项](RC26-CANDIDATE-SCOPES.md)时单独选择 `rain-radio`、`night-shop` 或 `resume-task`。`v32` 打开十二项，`pair-turn` 为单独的同屏练习。
 
-开发者复建固定五项时，从上面的研发检出用干净目录，要求 Git 可访问固定提交、Node.js 22 与 npm。浅克隆缺提交时先按指定完整提交获取历史。最后一条启动后按 Ctrl+C。更多双引擎命令见 [QA](QA.md)。
+开发者复建固定五项时，从上面的研发检出用干净目录，要求 Git 可访问固定提交、Node.js 22 与 npm。浅克隆缺提交时先按指定完整提交获取历史。最后一条启动后按 Ctrl+C，再用 `cd -` 回到原研发检出。固定源码树只用于构建，其自带指南仍对应此前的体验版本。请在原研发检出查看现行 RC15、QA 和任务。更多双引擎命令见 [QA](QA.md)。
 
 ```sh
-git worktree add --detach ../mq-verified 20e116ef0ea8744bed799e6aacaf8d19943722a8
+git worktree add --detach ../mq-verified e5d580d3c296a6d2968cac67678e548d2b79450e
 cd ../mq-verified
 npm ci --prefix scripts/candidate-build --no-audit --no-fund
 node scripts/build-candidate.mjs ../mq-five

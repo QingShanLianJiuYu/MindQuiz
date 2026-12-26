@@ -2,7 +2,7 @@
 
 ## V4.9 · 断点和重试
 
-[实测和限制](evidence/v49/README.md)。按下文准备两套制品，OUT 为隔离目录，使用相应检出的脚本和静态资源。e69ed02 四次进程均返回 0。独立驱动 idle-draft 以 green 核对新版，旧版用 red 保存复现。读取历史失败的复现见同页 MQD-202。
+[实测和限制](evidence/v49/README.md)。按下文准备两套制品，OUT 为隔离目录，使用相应检出的脚本和静态资源。e69ed02 四次进程均返回 0。独立驱动 idle-draft 以 green 核对新版，旧版用 red 保存复现。85f155c 中没有该驱动，应先在研发检出记录当前脚本的绝对路径，再从旧版检出用该路径运行。读取历史失败的复现见同页 MQD-202。
 
 ```sh
 node --test tests/ci/candidate-build.test.mjs tests/ci/candidate-artifact-http.test.mjs

@@ -1,12 +1,16 @@
 # MindQuiz 持续研发状态
 
-## 继续开发 · V4.9
+## 当前交付复核 · V4.10
+
+[启动命令](RC15.md)固定产品 e5d580d、脚本 6d94740。[清单](evidence/v410/profiles.json)和[交付证据](evidence/v410/README.md)分开记录。已在本地复算 7221 份答卷，172 项单测通过。幸福来源解释 v3、团队解释 v2，原题面、权重、行动和免费免登录范围不变。桌面与平板仅在有对应记录或读异常时新增核对入口。外部验收独立挂起。
+
+## 研发回顾 · V4.9
 
 [工作台和并列历史](evidence/v49/README.md)源码 85f155c，和已固定的 V4.8 分开。e69ed02 修正多页续答和换题重新保存的回执，两套制品浏览器复核 76 项通过。下一项为历史读取失败后的原位恢复。
 
-## 研发与固定体验 · V4.8
+## 历史固定体验 · V4.8
 
-[当前指南](RC15.md) 产品 20e116e、脚本 f4136a8，[制品差异](evidence/v48/profiles.json)与[验证](evidence/v48/README.md)分开记录。焦点、历史、制作、真实下载和交付已实测，托管 Linux 和 Windows 均通过。签收条件未变。
+[当时的指南](https://github.com/QingShanLianJiuYu/MindQuiz/blob/40452386c1798f8edc8f71b33bf3b0c8d6d816d3/docs/RC15.md) 产品 20e116e、脚本 f4136a8，[制品差异](evidence/v48/profiles.json)与[验证](evidence/v48/README.md)分开记录。焦点、历史、制作、真实下载和交付已实测，托管 Linux 和 Windows 均通过。签收条件未变。
 
 ## 历史固定版 · V4.7
 
