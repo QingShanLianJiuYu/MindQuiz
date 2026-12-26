@@ -93,8 +93,8 @@ body { margin: 0; }
 #editor .row strong { margin-right: auto; }
 #editor .scores { gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr)); align-items: end; }
 #editor .scores label { font-size: .82rem; color: var(--muted); }
-#editor .progress-correction { align-self: start; }
-#editor #return-progress { margin-top: .5rem; max-width: 100%; padding-inline: .45rem; }
+#editor .scores:has(.progress-correction) { align-items: start; }
+#editor #return-progress { margin-top: .5rem; max-width: 100%; padding-inline: .45rem; text-wrap: balance; }
 #editor .scores input { background: #f5f8f3; }
 #editor #revisions { border-top: 1px solid var(--rule); padding-top: 1rem; gap: .6rem; }
 #editor #revisions h2 { font-size: 1.2rem; }
@@ -132,4 +132,7 @@ body { margin: 0; }
   #editor .shelf .row button { flex-basis: 6rem; }
   #editor .tools button { flex: 1 1 max(44%, 7rem); }
   #editor .scores { grid-template-columns: 1fr 1fr; }
+}
+@container (max-width: 19rem) {
+  #editor .scores { grid-template-columns: 1fr; }
 }

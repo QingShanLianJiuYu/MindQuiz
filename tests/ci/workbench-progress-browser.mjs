@@ -129,6 +129,13 @@ async function incompleteBank() {
   const returnButton = page.locator('#return-progress');
   assert.equal(await returnButton.count(), 0);
   async function returnToSave() {
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+    assert.ok(await returnButton.evaluate(node => {
+      const box = node.parentElement.getBoundingClientRect();
+      const field = node.parentElement.querySelector('input');
+      return document.activeElement === field && box.top >= 0 && box.bottom <= innerHeight &&
+        box.left >= 0 && box.right <= innerWidth && node.clientHeight <= 5 * parseFloat(getComputedStyle(node).fontSize);
+    }), 'Corrected field and return action must remain in view');
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'return-progress');
     assert.match(await returnButton.innerText(), /返回.*另存未完成稿/);
@@ -155,6 +162,9 @@ async function incompleteBank() {
   const links = feedback(page).locator('button');
   assert.equal(await links.count(), 2);
   assert.match(await links.first().innerText(), /第 2 题 · 选项 2/);
+  const initialViewport = page.viewportSize();
+  await page.setViewportSize({width: 320, height: 568});
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   await links.last().press('Enter');
   assert.ok(await field(page, bad + 'r2').evaluate(node => document.activeElement === node));
   await field(page, bad + 'r2').fill('');
@@ -169,6 +179,8 @@ async function incompleteBank() {
   await field(page, bad + 'r1').fill('');
   assert.equal(await page.locator('#fields [aria-invalid="true"]').count(), 0);
   await returnToSave();
+  await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+  await page.setViewportSize(initialViewport);
   page.off('download', unexpected);
   notes.progressErrors = { multiple: 2, remaining: 1, blankAllowed: true, located: true, returnWithoutSaving: true };
   await click(page, '#question-up');

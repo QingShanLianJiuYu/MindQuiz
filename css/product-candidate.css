@@ -401,7 +401,8 @@ body.mq-product {
   transform: none;
   animation: none;
 }
-.mq-product .mq-option:focus-visible { scroll-margin-block: 7px; }
+/* Reserve room for the outline even when the option is scrolled to before focus. */
+.mq-product .mq-option { scroll-margin-block: 7px; }
 .mq-product .mq-option:active { transform: none; }
 @media (hover: hover) and (pointer: fine) {
   .mq-product .mq-option:not(.selected):hover { background: #fbf7f0; border-color: var(--mq-line); box-shadow: none; transform: none; }

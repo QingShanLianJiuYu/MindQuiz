@@ -7047,7 +7047,7 @@
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。179dba2 导航五条、浏览器 32 条及触控 28 条通过。独立大字复查发现退出和保存回执裁切，以及禁存入口提示不匹配。分项整改。"
+      "next": "已实现待验证。179dba2 的 Linux 51898027244 短屏放大断言失败，进程退出 1，MQD-211 在相同产品复现并修复。外部设备仍单列。"
     },
     {
       "id": "MQD-209",
@@ -7076,10 +7076,10 @@
         "docs/evidence/v411/after/README.md",
         "docs/evidence/v411/paths/README.md"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。a07a937 干净工作台双引擎下载、重复 Enter 和键盘、触控实屏复查，核对较长稿。"
+      "next": "已实现待验证。a07a937 键盘返回后仅主动另存才下载。独立复查发现 WebKit 大字纠错时输入出屏和两列错位，须修正并重新验证。"
     },
     {
       "id": "MQD-210",
@@ -7111,6 +7111,35 @@
       "blocker": null,
       "unblock_when": null,
       "next": "已实现待验证。未改时大字竖屏确认按钮有裁切，横屏风险提示仅露尾行。尺寸与二次确认需独立复核。"
+    },
+    {
+      "id": "MQD-211",
+      "stage": "V4.11",
+      "track": "A",
+      "priority": "P1",
+      "title": "保留放大答题时滚到最后选项的可见余量",
+      "user_value": "用户放大字体后滚动到选项时，按钮边缘和焦点框仍完整可见。",
+      "depends_on": [
+        "MQD-188"
+      ],
+      "status": "RUNNING",
+      "started_from": "9adba734942df395c5a5f1466e255684d4ae63bc",
+      "tested_code": null,
+      "acceptance": [
+        "实测 375×667 及根字号 24、32px 的最后一个选项，位置完整可见，支持键盘与触摸，沿用原判据",
+        "复核 320、360、375、390 及横竖切换和独立测试，记录原失败和新托管结果"
+      ],
+      "files": [
+        "css/product-candidate.css",
+        "tests/ci/product-short-screen-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v411/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "原 179dba2 在 375×667 首题末项滚动后底边为 667.375px，退出 1。保留完整断言并核对滚动时机。"
     }
   ]
 }

@@ -415,11 +415,22 @@ function field(path, label, type = 'textarea', choices) {
   input.value = Number.isNaN(parent[key]) ? '' : parent[key] ?? '';
   input.dataset.path = path;
   input.oninput = () => {
+    const clearingErrors = $('feedback').classList.contains('error') && input === document.activeElement;
     if (type === 'number' && input.validity.badInput) parent[key] = NaN;
     else if (type === 'number' && !input.value && path !== 'duration') delete parent[key];
     else parent[key] = type === 'number' || path === 'nearScoreGap' ? Number(input.value) : input.value;
     setDirty();
     indicate();
+    // WebKit can scroll again for the caret after the input event.
+    // Only reveal the correction if the author is still editing here.
+    if (clearingErrors) requestAnimationFrame(() => {
+      if (input !== document.activeElement) return;
+      const target = input.closest('.progress-correction') ?? input;
+      const rect = target.getBoundingClientRect();
+      if (rect.top < 0 || rect.bottom > innerHeight) {
+        (rect.height <= innerHeight ? target : input).scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+    });
     if (path === 'theme' || path === 'results.' + result + '.asset') $('illustration').src = candidateTopic(input.value).cover;
     if (path === 'results.' + result + '.name') {
       $('fields').querySelector('[aria-pressed=true]').textContent = input.value || result;
