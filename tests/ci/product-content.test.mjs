@@ -315,3 +315,43 @@ for (const [testId, other, equivalent] of [
     assert.equal(buildCandidateReport(quiz, result, engine.answers), null);
   });
 }
+
+test('published answer positions explain every point, including single-choice near scores and exact ties', () => {
+  const cases = [
+    ['spirit-animal', '3421422313', 7, ['fox']],
+    ['spirit-animal', '1222223241', 8, ['wolf']],
+    ['spirit-animal', '1222223141', 10, ['owl']],
+    ['communication-style', '111112', 7, ['direct', 'expressive', 'amiable']],
+    ['communication-style', '214234', 10, ['analytical']],
+    ['happiness-source', '232323', 8, ['freedom']],
+    ['happiness-source', '214323', 7, ['relational', 'freedom']],
+    ['happiness-source', '212323', 7, ['freedom', 'serenity']],
+    ['meeting-role', '11111', 1, ['framing', 'alternatives', 'verification', 'coordination', 'handoff']],
+    ['meeting-role', '14253', 5, ['framing']],
+    ['ei-person', '1114331', 3, ['solo'], ['familiar', 'open']],
+    ['ei-person', '2143312', 7, ['familiar']],
+  ];
+  for (const [id, positions, total, keys, near = []] of cases) {
+    const quiz = getCandidateTest(id);
+    const engine = new TestEngine();
+    engine.startTest(quiz);
+    const chosen = Array.from(positions, (digit, i) => {
+      assert.ok(engine.selectAnswer(i, Number(digit) - 1));
+      return quiz.questions[i].options[Number(digit) - 1];
+    });
+    const result = engine.calculateResult();
+    const report = buildCandidateReport(quiz, result, engine.answers);
+    assert.equal(result.score, total, positions);
+    assert.deepEqual(report.winners.map(row => row.key), keys, positions);
+    assert.deepEqual((report.near ?? []).map(row => row.key), near);
+    for (const { key, basis } of [...report.winners, ...report.near ?? []]) {
+      assert.ok(basis, id + ' lacks the complete contribution list for ' + key);
+      const expected = chosen.flatMap((option, i) => option.scores[key] > 0
+        ? [[i + 1, option.id, option.scores[key]]] : []).sort((a, b) => b[2] - a[2]);
+      assert.deepEqual(basis.contributions.map(c => [c.questionNumber, c.optionId, c.weight]), expected);
+      assert.equal(basis.score, expected.reduce((sum, row) => sum + row[2], 0));
+      assert.equal(basis.score, near.includes(key) ? total - 1 : total);
+      if (quiz.nearScoreGap) assert.equal(basis.counted, true);
+    }
+  }
+});

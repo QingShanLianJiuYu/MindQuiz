@@ -429,7 +429,10 @@ export function buildCandidateReport(test, result, answers) {
   }
   const resultKeys = Object.keys(test.results);
   if (scoreByKey.size !== resultKeys.length) return null;
-  const numbered = (test.reportKind === 'character' && test.versions?.report === 'spirit-animal-p02-r02-report-v3') ||
+  // The two one-vote catalogs use a count, never primary/secondary weights.
+  const counted = (test.reportKind === 'team-contribution' && test.versions?.report === 'meeting-role-p03-r01-report-v1') ||
+    (test.reportKind === 'social-recovery' && test.versions?.report === 'ei-person-p03-r01-report-v1');
+  const numbered = counted || (test.reportKind === 'character' && test.versions?.report === 'spirit-animal-p02-r02-report-v3') ||
     (test.reportKind === 'communication' && test.versions?.report === 'communication-style-p02-r02-report-v3') ||
     (test.reportKind === 'reflection' && test.versions?.report === 'happiness-source-p02-r02-report-v2');
   const explainWeights = numbered || (test.reportKind === 'character' &&
@@ -467,6 +470,7 @@ export function buildCandidateReport(test, result, answers) {
         if (replacement) shown[1] = replacement;
       }
       winner.basis = {
+        ...(counted ? { counted: true } : {}),
         score: scoreByKey.get(key),
         primary: primary.size,
         contributions: evidence.map(row => ({

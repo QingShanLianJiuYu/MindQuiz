@@ -108,7 +108,7 @@ async function journey(browser, viewport) {
         const title = page.locator('.mq-report-heading .mq-result-headline');
         assert.equal(await title.innerText(), '先试另一条路');
         headline = await firstScreen(title);
-        assert.equal(await share.innerText(), '预览角色卡');
+        assert.equal(await share.innerText(), '预览邀请卡');
         button = await firstScreen(share);
         await press(share);
         const invite = await preview(false);

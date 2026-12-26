@@ -15,6 +15,36 @@ const executablePath = engine === webkit ? process.env.MQ_WEBKIT_EXECUTABLE : pr
 const root = resolve(artifact);
 const site = profile === 'five' ? await startCandidateArtifact({ root }) : await startInternalCandidate(root, { profile });
 let browser;
+async function numericShortcuts() {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const action = name => page.locator('#modal-content [data-action="' + name + '"]');
+  const picked = () => page.locator('[data-option-index][aria-pressed=true]').evaluateAll(
+    nodes => nodes.map(node => Number(node.dataset.optionIndex) + 1));
+  try {
+    for (const [id, count] of [['meeting-role', 5], ['spirit-animal', 4]]) {
+      await page.goto(site.origin + '/candidate/tests/' + id);
+      await action('start-test').press('Enter');
+      assert.equal(await action('select-option').count(), count);
+      await page.keyboard.press('4');
+      assert.deepEqual(await picked(), [4]);
+      await page.keyboard.press('5');
+      assert.deepEqual(await picked(), [count], 'digit 5 selects only a displayed fifth option');
+      await action('next-question').press('Enter');
+      await page.keyboard.press('5');
+      assert.deepEqual(await picked(), count === 5 ? [5] : []);
+      await page.keyboard.press('ArrowLeft');
+      assert.deepEqual(await picked(), [count]);
+      await action('close-modal').press('Enter');
+      await page.locator('[data-confirm="cancel"]').waitFor();
+      await page.keyboard.press('2');
+      await page.keyboard.press('Escape');
+      assert.deepEqual(await picked(), [count]);
+      await page.reload();
+    }
+    console.log(JSON.stringify({ profile, engine: engine.name(), numericShortcuts: [5, 4], result: 'pass' }));
+  } finally { await page.close(); }
+}
+
 async function repeatStart() {
   const viewport = { width: 375, height: 667 };
   const page = await browser.newPage({ viewport, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
@@ -197,6 +227,7 @@ async function repeatNext(width, height) {
 
 try {
   browser = await engine.launch({ executablePath });
+  await numericShortcuts();
   await repeatStart();
   await repeatResume();
   await repeatStaleStart();

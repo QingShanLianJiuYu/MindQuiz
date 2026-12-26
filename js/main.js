@@ -1329,8 +1329,7 @@ function initBackToTop() {
 
 // ===== 键盘快捷键 =====
 function initKeyboardShortcuts() {
-  const keys = ['1', '2', '3', '4'];
-  const researchKeys = [...keys, '5'];
+  const keys = ['1', '2', '3', '4', '5'];
   document.addEventListener('keydown', (event) => {
     if (testModal.classList.contains('hidden') || testModal.classList.contains('modal-leave')) return;
     const dialog = document.querySelector('.points-confirm-modal, .points-insufficient-modal, .paywall-modal, .confirm-dialog');
@@ -1360,9 +1359,7 @@ function initKeyboardShortcuts() {
     }
     const attempt = attemptLifecycle.current;
     if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
-    const optionKeys = isResearchTest(attempt.test)
-      ? researchKeys.slice(0, attempt.test.questions[engine.currentIndex].options.length)
-      : keys;
+    const optionKeys = keys.slice(0, product ? attempt.test.questions[engine.currentIndex].options.length : 4);
     if (event.repeat && (event.key === 'Enter' || event.key === ' ' || optionKeys.includes(event.key) ||
         event.key === 'Backspace' || event.key === 'ArrowLeft')) {
       event.preventDefault();

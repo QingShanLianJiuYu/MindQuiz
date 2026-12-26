@@ -140,11 +140,11 @@ export function projectCandidateEntry(js, parseModule) {
   ]) modalEvents = replace(modalEvents, pattern, replacement);
   generated.push(modalEvents);
   generated.push(transformed('initKeyboardShortcuts', [
-    ["  const researchKeys = [...keys, '5'];\n"],
     ['.points-confirm-modal, .points-insufficient-modal, .paywall-modal, .confirm-dialog', '.confirm-dialog'],
     ["event.key === 'Tab' && (!dialog || dialog.classList.contains('confirm-dialog'))", "event.key === 'Tab'"],
     ['[data-act="cancel"], [data-confirm="cancel"]', '[data-confirm="cancel"]'],
-    [/const optionKeys = isResearchTest[\s\S]*?\n      : keys;/, 'const optionKeys = keys;'],
+    ['product ? attempt.test.questions[engine.currentIndex].options.length : 4',
+      'attempt.test.questions[engine.currentIndex].options.length'],
   ]));
   generated.push(transformed('showMissingCandidateIntro'));
   generated.push(replace(replace(replace(onlyBranch('init'),

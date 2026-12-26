@@ -102,11 +102,11 @@ const fixtures = {
   },
 };
 const reportStructures = {
-  'spirit-animal': ['evidence', 'example', 'strength', 'limitation', 'action'],
-  'communication-style': ['action', 'evidence', 'example', 'strength', 'limitation'],
-  'happiness-source': ['example', 'evidence', 'action', 'strength', 'limitation'],
-  'ei-person': ['action', 'evidence', 'example', 'strength', 'limitation'],
-  'meeting-role': ['evidence', 'action', 'example', 'strength', 'limitation'],
+  'spirit-animal': ['evidence', 'example', 'action', 'strength', 'limitation'],
+  'communication-style': ['evidence', 'example', 'action', 'strength', 'limitation'],
+  'happiness-source': ['evidence', 'example', 'action', 'strength', 'limitation'],
+  'ei-person': ['evidence', 'example', 'action', 'strength', 'limitation'],
+  'meeting-role': ['evidence', 'example', 'action', 'strength', 'limitation'],
 };
 const reportLimits = {
   'spirit-animal': /没有概率、人格能力或排名含义/,
@@ -517,7 +517,8 @@ async function assertResult(page, site, id, expected, { assertArtwork = true } =
     assert.ok(evidence.every(piece => observed.selectedOptions.some(choice =>
       choice.text === piece.text && choice.question === piece.question && (!expected.scores || choice.scores[direction] > 0))),
     'evidence names the actual selected answer and question contributing to the displayed direction');
-    if (['spirit-animal', 'communication-style', 'happiness-source'].includes(id)) {
+    if (Object.hasOwn(reportStructures, id)) {
+      const counted = ['meeting-role', 'ei-person'].includes(id);
       const rationale = await entry.locator('.mq-result-rationale').innerText();
       for (const item of evidence) assert.ok(rationale.includes(item.text), 'the reason cites this answer sheet');
       const details = entry.locator('.mq-breakdown');
@@ -529,9 +530,16 @@ async function assertResult(page, site, id, expected, { assertArtwork = true } =
         text, number: index + 1, weight: scores[direction], top: Math.max(...Object.values(scores)),
       })).filter(item => item.weight > 0).sort((a, b) => b.weight - a.weight);
       assert.deepEqual(lines, expectedLines.map(item => [
-        `第 ${item.number} 题`, item.text, `${item.weight === item.top ? '主分' : '辅分'} +${item.weight}`,
+        `第 ${item.number} 题`, item.text, counted ? '+1 分' : `${item.weight === item.top ? '主分' : '辅分'} +${item.weight}`,
       ]));
-      assert.equal(expectedLines.reduce((sum, item) => sum + item.weight, 0), expected.topScore);
+      assert.equal(expectedLines.reduce((sum, item) => sum + item.weight, 0),
+        expected.topScore - (expected.nearKeys?.includes(direction) ? 1 : 0));
+      if (await entry.getAttribute('data-result-key')) {
+        assert.ok(await entry.evaluate(node => {
+          const order = [...node.querySelectorAll('[data-report-block], .mq-breakdown')];
+          return order.at(-1).matches('.mq-breakdown') && node.querySelector('.mq-action-note').getClientRects().length > 0;
+        }), 'the concrete action is visible before the optional, complete count');
+      }
     }
   }
   const report = await modal(page).innerText();

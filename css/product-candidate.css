@@ -433,6 +433,12 @@ body.mq-product {
 .mq-product .mq-report-heading .mq-button { margin-top: 16px; padding-inline: 12px; }
 .mq-product .mq-score-note { margin-top: 10px; color: var(--mq-ink); font-weight: 650; }
 .mq-product .mq-score-note span { display: inline-block; }
+.mq-product .mq-tie-score { margin-top: 8px; color: var(--mq-accent); font-weight: 660; }
+.mq-product .mq-context { clear: both; margin-top: 20px; padding-block: 2px; border-block: 1px solid var(--mq-line); }
+.mq-product .mq-context summary { padding-block: 11px; cursor: pointer; min-height: 44px; color: var(--mq-ink); font-weight: 620; }
+.mq-product .mq-context[open] { padding-bottom: 16px; }
+.mq-product .mq-context[open] .mq-report-block:first-of-type { margin-top: 0; }
+.mq-product .mq-result-entry summary:focus-visible, .mq-product .mq-near-results summary:focus-visible { outline: 2px solid var(--mq-accent); outline-offset: 3px; }
 .mq-product .mq-breakdown { color: var(--mq-muted); font-size: .9rem; border-bottom: 1px solid var(--mq-line); }
 .mq-product .mq-breakdown summary { padding-block: 11px; min-height: 44px; cursor: pointer; color: var(--mq-accent); font-weight: 660; }
 .mq-product .mq-breakdown summary:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -484,7 +490,10 @@ body.mq-product {
 .mq-product .mq-report-block { margin-top: 16px; }
 .mq-product .mq-report-block > p { margin-top: 4px; }
 .mq-product .mq-evidence-list { padding-left: 1.15em; margin-top: 6px; list-style: disc; }
-.mq-product .mq-evidence-list li + li { margin-top: 5px; }
+.mq-product .mq-evidence-list li + li { margin-top: 10px; }
+.mq-product .mq-evidence-list.mq-result-rationale { list-style: none; padding: 0; }
+.mq-product .mq-evidence-list.mq-result-rationale li { display: flex; flex-direction: column; }
+.mq-product .mq-evidence-list.mq-result-rationale .mq-weight { order: -1; }
 .mq-product .mq-evidence-list span { display: block; color: var(--mq-muted); font-size: .82rem; }
 .mq-product .mq-evidence-list .mq-weight { color: var(--mq-accent); font-weight: 660; }
 .mq-product .mq-action-note { border-left: 3px solid var(--mq-accent); padding: 10px 13px; background: var(--mq-wash); }
