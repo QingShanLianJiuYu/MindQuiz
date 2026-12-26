@@ -161,9 +161,10 @@ export function renderCandidateQuestion(test, index, selectedOption, container, 
 } = {}) {
   guardQuizAdvanceTap(container);
   const question = test.questions[index];
+  const task = test.responsePrompt ?? (index ? '' : '选一项后继续。');
   const hint = showDraftControl
-    ? (index ? '用「上一题」修改。浏览器后退会退出答题。' : '选一项后继续。浏览器后退会退出答题。')
-    : '选中一项后继续。你可以返回修改。';
+    ? task + (index ? '用「上一题」修改。' : '') + '浏览器后退会退出答题。'
+    : test.responsePrompt ?? '选中一项后继续。你可以返回修改。';
   const total = test.questions.length;
   const label = index + 1 === total ? '查看结果' : '下一题';
   const visual = question.visual && renderVisual ? renderVisual(question.visual) : '';
@@ -178,7 +179,7 @@ export function renderCandidateQuestion(test, index, selectedOption, container, 
     </aside>
     <div class="mq-question-body">
       <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${text(question.question)}</h2>
-      <p id="candidate-question-hint" class="mq-hint">${text(test.responsePrompt ?? hint)}</p>${visual ? `\n      ${visual}` : ''}
+      <p id="candidate-question-hint" class="mq-hint">${text(hint)}</p>${visual ? `\n      ${visual}` : ''}
       <div class="mq-options" role="group" aria-labelledby="test-modal-title" aria-describedby="candidate-question-hint">
         ${question.options.map((option, optionIndex) => {
           const choiceVisual = option.visual && renderVisual ? renderVisual(option.visual, { compact: true }) : '';

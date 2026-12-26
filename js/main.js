@@ -277,7 +277,10 @@ function forceCloseModal() {
 function draftExitNotice(attempt) {
   const changed = { changed: true, message: '无法确认本机进度与本页一致。本页未保存的选择会在退出后丢失。' };
   if (attempt?.draftInterrupted) return changed;
-  if (!attempt?.draftEnabled) return { message: '本次答题未保存的选择会在退出后丢失。如有已保存的进度，可在测试介绍页查看。' };
+  if (!attempt?.draftEnabled) {
+    const previous = attempt?.draftCursor?.raw ? '如有已保存的进度，可在测试介绍页查看。' : '';
+    return { message: '本次答题未保存的选择会在退出后丢失。' + previous };
+  }
   if (attempt.draftWrite) return { message: '正在保存本机进度。请稍后再退出。' };
   const { draft } = product.storage.readCandidateDraft(attempt.test);
   return draft && draft.raw === attempt.draftCursor.raw
@@ -740,19 +743,30 @@ function stopDraftSaving(attempt, message) {
   attempt.draftNotice = message;
   const control = modalContent.querySelector('[data-action="candidate-draft"]');
   if (control) control.checked = false;
-  showDraftNotice(attempt.draftNotice);
+  showDraftNotice(attempt.draftNotice, !attempt.draftInterrupted);
 }
 
-function showDraftNotice(message) {
+function showDraftNotice(message, reveal = true) {
+  const control = modalContent.querySelector('[data-action="candidate-draft"]');
+  if (!control) return;
+  const label = control.closest('label');
   let status = modalContent.querySelector('[data-candidate-draft-status]');
   if (!status) {
     status = document.createElement('p');
     status.dataset.candidateDraftStatus = '';
     status.className = 'mq-notice';
     status.setAttribute('role', 'status');
-    modalContent.querySelector('[data-action="candidate-draft"]')?.closest('label')?.after(status);
   }
+  // A notice carried over from the preceding question can be below the help text.
+  if (label.nextElementSibling !== status) label.after(status);
   status.textContent = message;
+  // A late receipt must not pull a reader back from the question or an exit decision.
+  if (!reveal || document.activeElement !== control) return;
+  const box = control.getBoundingClientRect();
+  const bottom = status.getBoundingClientRect().bottom;
+  if (box.top >= 0 && box.bottom <= innerHeight && bottom > innerHeight) {
+    modalContent.scrollTop += Math.max(0, Math.min(box.top - 7, bottom - innerHeight + 7));
+  }
 }
 
 async function setCandidateDraft(enabled) {

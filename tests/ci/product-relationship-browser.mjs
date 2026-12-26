@@ -93,6 +93,7 @@ async function run({ viewport, touch, name }) {
     };
     const answer = async (index, letter) => {
       await assertQuestion(index + 1);
+      if (index) assert.match(await page.locator('#candidate-question-hint').innerText(), /上一题.*浏览器后退/);
       const selected = option(index, letter);
       await activate(selected, 'Space');
       assert.equal(await selected.getAttribute('aria-pressed'), 'true');
@@ -140,6 +141,9 @@ async function run({ viewport, touch, name }) {
     const entering = option(0, 'A');
     assert.equal(await entering.getAttribute('aria-pressed'), 'true');
     await activate(action(page, 'close-modal'));
+    const warning = await page.locator('#quiz-exit-message').innerText();
+    assert.match(warning, /退出.*丢失/);
+    assert.doesNotMatch(warning, /已保存的进度|介绍页|续答/);
     await activate(page.getByRole('button', { name: '继续答题', exact: true }));
     assert.equal(await entering.getAttribute('aria-pressed'), 'true');
     await activate(action(page, 'close-modal'));

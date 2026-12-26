@@ -82,6 +82,7 @@ for (const touch of [false, true]) {
       const option = (index, letter) => page.locator(`[data-option-id="TS-0${index + 1}-${letter}"]`);
       const answer = async (index, letter) => {
         await page.locator(`[data-quiz-current]:text-is("${index + 1}")`).waitFor();
+        if (index) assert.match(await page.locator('#candidate-question-hint').innerText(), /上一题.*浏览器后退/);
         assert.equal(await action('candidate-draft').count(), 0);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         await act(option(index, letter), 'Space');
@@ -125,6 +126,9 @@ for (const touch of [false, true]) {
       await page.getByRole('alert').filter({ hasText: '请先选择' }).waitFor();
       await act(option(0, 'B'));
       await act(action('close-modal'));
+      const warning = await page.locator('#quiz-exit-message').innerText();
+      assert.match(warning, /退出.*丢失/);
+      assert.doesNotMatch(warning, /已保存的进度|介绍页|续答/);
       await act(page.getByRole('button', { name: '继续答题', exact: true }));
       assert.equal(await option(0, 'B').getAttribute('aria-pressed'), 'true');
       await act(action('close-modal'));

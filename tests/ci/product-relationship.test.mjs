@@ -71,7 +71,7 @@ test('relationship source preserves base catalog and legacy, with stable balance
   assert.equal(legacy.questions.length, 8);
   assert.deepEqual(legacy.questions[0].options[0].scores, { cat: 3, bear_love: 1 });
   assert.deepEqual(candidate.versions, {
-    content: 'relationship-plans-rc08-r02-content-v1',
+    content: 'relationship-plans-rc08-r02-content-v2',
     scoring: 'relationship-plans-rc08-r02-scoring-v1',
     report: 'relationship-plans-rc08-r02-report-v1',
   });

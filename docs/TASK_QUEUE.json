@@ -7047,7 +7047,7 @@
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。179dba2 的 Linux 51898027244 短屏放大断言失败，进程退出 1，MQD-211 在相同产品复现并修复。外部设备仍单列。"
+      "next": "已实现待验证。529c654 与修复前的同版回放脚本测得 660.375px，双引擎短屏通过。核查托管 51899258530。"
     },
     {
       "id": "MQD-209",
@@ -7079,7 +7079,7 @@
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。a07a937 键盘返回后仅主动另存才下载。独立复查发现 WebKit 大字纠错时输入出屏和两列错位，须修正并重新验证。"
+      "next": "已实现待验证。529c654 两引擎 12 组和 WebKit 延时复验通过，首次定位错误值时按钮底部仍在屏外。补查错误值、改正及完整返回。"
     },
     {
       "id": "MQD-210",
@@ -7091,9 +7091,9 @@
       "depends_on": [
         "MQD-200"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "a07a9377005bd90ec994ebe416c4fc9bc66ec507",
-      "tested_code": null,
+      "tested_code": "9adba734942df395c5a5f1466e255684d4ae63bc",
       "acceptance": [
         "568×320 与 320×568，根字号 200%，退出弹窗默认焦点和 Tab 切换后警告全文与两按钮同时可见",
         "保留正文放大、按钮触控尺寸和键盘焦点，核对拒写、另一页清空、重新核实及旧稿字节",
@@ -7105,12 +7105,17 @@
       ],
       "evidence": [
         "docs/evidence/v411/navigation/README.md",
-        "docs/evidence/v411/exit/README.md"
+        "docs/evidence/v411/exit/README.md",
+        "docs/evidence/v411/exit/after/README.md",
+        "docs/evidence/v411/exit/after/run-0-five.jsonl",
+        "docs/evidence/v411/exit/after/run-0-v32.jsonl",
+        "docs/evidence/v411/exit/after/run-1-five.jsonl",
+        "docs/evidence/v411/exit/after/run-1-v32.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。未改时大字竖屏确认按钮有裁切，横屏风险提示仅露尾行。尺寸与二次确认需独立复核。"
+      "next": "80 条交错与退出、18 处弹窗尺寸抽检通过。保留同点防护，答题页回执另查 MQD-212。"
     },
     {
       "id": "MQD-211",
@@ -7139,7 +7144,69 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "原 179dba2 在 375×667 首题末项滚动后底边为 667.375px，退出 1。保留完整断言并核对滚动时机。"
+      "next": "已实现待验证。529c654 与修复前的同版回放脚本测得 660.375px，双引擎短屏通过。核查托管 51899258530。"
+    },
+    {
+      "id": "MQD-212",
+      "stage": "V4.11",
+      "track": "A",
+      "priority": "P1",
+      "title": "保留框仍有焦点时看清实际保存或拒写结果",
+      "user_value": "使用大字键盘答题时能看清本机是否已经保存，保留当前输入焦点。",
+      "depends_on": [
+        "MQD-200"
+      ],
+      "status": "RUNNING",
+      "started_from": "529c6546013b24d2ef587a338dd329ba63ea8f58",
+      "tested_code": null,
+      "acceptance": [
+        "横屏根字号 200% 勾选、改选写入失败、主动清除。回执与保留框同屏，禁写时保留旧稿原文",
+        "焦点已回到选项或退出框时不抢焦点、不跳动，不改变原存储规则，覆盖真实后退续答和多页"
+      ],
+      "files": [
+        "js/main.js",
+        "tests/ci/product-draft-conflicts-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v411/exit/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。529c654 的 Chromium 保留框有焦点但回执底边在 386.84px，先查双引擎 200% 横屏再复验多页。"
+    },
+    {
+      "id": "MQD-213",
+      "stage": "V4.11",
+      "track": "C",
+      "priority": "P2",
+      "title": "消除不保留答卷的练习中查看存稿的暗示",
+      "user_value": "退出前清楚知道本次作答无法找回，知道答题内如何改选。",
+      "depends_on": [
+        "MQD-200"
+      ],
+      "status": "RUNNING",
+      "started_from": "529c6546013b24d2ef587a338dd329ba63ea8f58",
+      "tested_code": null,
+      "acceptance": [
+        "关系场景和车站故事不再提示查看进度，题目导航保留原本的作答依据并说明上一题",
+        "不改正式题面、计分或存储边界，复核两个引擎答题、退出、重入、分享与报告"
+      ],
+      "files": [
+        "js/main.js",
+        "js/productView.js",
+        "tests/ci/product-relationship-browser.mjs",
+        "tests/ci/product-twilight-story-browser.mjs",
+        "js/productRelationshipContent.js",
+        "tests/ci/product-relationship.test.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v411/exit/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。529c654 的两份独立练习错误提示查看已保存进度。内容提示单独升版，复查独立存储、答题与工作台。"
     }
   ]
 }

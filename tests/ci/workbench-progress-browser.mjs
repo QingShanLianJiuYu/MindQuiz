@@ -167,6 +167,10 @@ async function incompleteBank() {
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   await links.last().press('Enter');
   assert.ok(await field(page, bad + 'r2').evaluate(node => document.activeElement === node));
+  assert.ok(await returnButton.evaluate(node => {
+    const rect = node.parentElement.getBoundingClientRect();
+    return rect.top >= 0 && rect.bottom <= innerHeight;
+  }), 'Locate must show the error, weight and return action together when they fit');
   await field(page, bad + 'r2').fill('');
   assert.deepEqual(await page.locator('#fields [aria-invalid="true"]').evaluateAll(
     nodes => nodes.map(node => node.dataset.path)), [bad + 'r1']);

@@ -57,7 +57,7 @@ export function createRelationshipPlans(question) {
     summary: '在八个虚构的相处场景里，选出你想先确认的一件事，带走一项双方都能修改的小约定。',
     purpose: '看看下次安排共处时，想先确认答复时间、共处时间、各自时间，还是变更时的做法。报告会给一个试行办法，以及什么时候要调整。',
     audience: '适合想和伴侣或其他亲近的人一起安排时间的成年人。可按想象回答，也可以在没有伴侣时做。',
-    responsePrompt: '每个场景选出你想先确认的一件事。你可以返回修改。',
+    responsePrompt: '每个场景选出你想先确认的一件事。',
     duration: 3,
     category: 'love',
     method: '每题给选项对应的一个安排方向加 1 分。四个方向各为 0 到 8 分，合计 8 分。报告列出全部最高方向；只有一个最高方向时，也列出比它少 1 分的方向。',
@@ -67,7 +67,7 @@ export function createRelationshipPlans(question) {
     nearScoreGap: 1,
     questionCount: questions.length,
     versions: {
-      content: 'relationship-plans-rc08-r02-content-v1',
+      content: 'relationship-plans-rc08-r02-content-v2',
       scoring: 'relationship-plans-rc08-r02-scoring-v1',
       report: 'relationship-plans-rc08-r02-report-v1',
     },

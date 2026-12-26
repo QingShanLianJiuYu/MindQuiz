@@ -485,7 +485,9 @@ $('editor').addEventListener('keydown', event => {
 });
 function reveal(target) {
   target.focus({ preventScroll: true });
-  target.scrollIntoView({ block: 'center', inline: 'nearest' });
+  const group = target.closest('.progress-correction');
+  const area = group && group.offsetHeight <= innerHeight ? group : target;
+  area.scrollIntoView({ block: 'center', inline: 'nearest' });
 }
 function mutate(change, focus, move) {
   change();

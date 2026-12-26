@@ -223,6 +223,54 @@ async function revisedRestart(first, writer) {
   await checkProgress(first, 2, 2, 'A');
 }
 
+async function largeReceipt(page) {
+  await prepare(page, 2, false);
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  const control = draft(page);
+  const receipt = page.locator('[data-candidate-draft-status]');
+  async function check(text, checked) {
+    await receipt.filter({ hasText: text }).waitFor();
+    assert.equal(await control.isChecked(), checked);
+    const bounds = await control.evaluate(node => {
+      const box = node.getBoundingClientRect();
+      const reply = document.querySelector('[data-candidate-draft-status]').getBoundingClientRect();
+      return { focused: document.activeElement === node, top: box.top, bottom: reply.bottom, height: innerHeight };
+    });
+    assert.ok(bounds.focused && bounds.top >= 0 && bounds.bottom <= bounds.height, JSON.stringify(bounds));
+  }
+  await press(page, 'next-question');
+  await press(page, 'go-back');
+  // Arrive at the checkbox by Tab, without scrolling the receipt into view.
+  for (let i = 0; i < 10 && !await control.evaluate(node => document.activeElement === node); i++) {
+    await page.keyboard.press('Tab');
+  }
+  assert.ok(await control.evaluate(node => document.activeElement === node));
+  await page.keyboard.press('Space');
+  await check('本机已保存进度', true);
+  await page.keyboard.press('Space');
+  await check('已清除本机草稿', false);
+  assert.equal(await read(page), null);
+  await page.keyboard.press('Space');
+  await check('本机已保存进度', true);
+  const raw = await read(page);
+  assert.ok(raw);
+  await page.evaluate(key => {
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, value) {
+      if (k === key && this === localStorage) throw new DOMException('QA', 'QuotaExceededError');
+      return write.call(this, k, value);
+    };
+  }, 'mindquiz.p02-r01.draft.' + id);
+  await page.keyboard.press('1');
+  await check('不能保存', false);
+  await checkProgress(page, 2, 2, 'A');
+  assert.equal(await read(page), raw);
+  await page.keyboard.press('Escape');
+  await assertExitInView(page);
+  await page.keyboard.press('Escape');
+  assert.ok(await control.evaluate(node => document.activeElement === node));
+}
+
 async function assertExitInView(page) {
   const dialog = page.locator('.confirm-box');
   const measures = await dialog.evaluate(box => {
@@ -355,9 +403,9 @@ console.log(JSON.stringify({ engine: engine.name(), version: browser.version(),
   digest: createHash('sha256').update(manifest).digest('hex') }));
 try {
   for (const scenario of ['save-again', 'idle-clear', 'idle-edit', 'intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
-    'revised-restart', 'revised-resume', 'cleared-resume', 'exit-continue', 'exit-confirm', 'exit-repeat', 'large-exit', 'exit-large']) {
+    'revised-restart', 'revised-resume', 'cleared-resume', 'exit-continue', 'exit-confirm', 'exit-repeat', 'large-exit', 'exit-large', 'large-receipt']) {
     const viewport = scenario === 'large-exit' ? { width: 320, height: 568 }
-      : scenario === 'exit-large' ? { width: 568, height: 320 } : { width: 375, height: 812 };
+      : ['exit-large', 'large-receipt'].includes(scenario) ? { width: 568, height: 320 } : { width: 375, height: 812 };
     const touch = scenario === 'large-exit' || scenario === 'exit-repeat';
     const context = await browser.newContext({ viewport, hasTouch: touch, isMobile: touch });
     context.setDefaultTimeout(4000);
@@ -373,6 +421,7 @@ try {
       else if (scenario.endsWith('-resume')) await revisedResume(first, writer, scenario === 'cleared-resume');
       else if (scenario.startsWith('exit-')) await revisedExit(first, writer, scenario);
       else if (scenario === 'large-exit') await largeExit(first);
+      else if (scenario === 'large-receipt') await largeReceipt(first);
       else await staleAnswer(first, writer, scenario);
       console.log(JSON.stringify({ scenario, passed: true }));
     } catch (error) {
