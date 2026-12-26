@@ -187,6 +187,50 @@ async function check(browser, scenario) {
   }
 }
 
+// The same tie combines wishes with secondary recall on one side and
+// direct recall with secondary wishes on the other. Check each jump.
+async function reflectionJumps(browser) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
+  page.setDefaultTimeout(9000);
+  const modal = page.locator('#modal-content');
+  try {
+    await page.goto(catalog + 'tests/happiness-source');
+    await modal.locator('[data-action=start-test]').press('Enter');
+    for (const key of '344134') {
+      await page.keyboard.press(key);
+      await modal.locator('[data-action=next-question]').press('Enter');
+    }
+    await modal.locator('[data-winner-key=relational]').waitFor();
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await page.evaluate(() => document.fonts.ready);
+    for (const key of ['relational', 'serenity']) {
+      const card = modal.locator('[data-result-key="' + key + '"]');
+      await modal.locator('[data-winner-key="' + key + '"]').press('Enter');
+      await card.locator('[data-result-heading]:focus').waitFor();
+      const note = card.locator('.mq-preference-note');
+      const heading = await card.locator('[data-report-block=example] h4').innerText();
+      if (key === 'relational') {
+        assert.match(await note.innerText(), /主分来自.*回忆题.*辅分/);
+        assert.equal(heading, '想象一个你期待的片段');
+        const bounds = await card.evaluate(async element => {
+          await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+          return {
+            top: element.querySelector('[data-result-heading]').getBoundingClientRect().top,
+            bottom: element.querySelector('.mq-preference-note').getBoundingClientRect().bottom,
+            height: innerHeight,
+          };
+        });
+        assert.ok(bounds.top >= 0 && bounds.bottom <= bounds.height, JSON.stringify(bounds));
+        console.log(JSON.stringify({ scenario: 'secondary-recall-jump', ...bounds, passed: true }));
+      } else {
+        assert.equal(await note.count(), 0);
+        assert.equal(heading, '回看一个近期片段');
+      }
+      await card.locator('[data-action=candidate-report-top]').press('Enter');
+    }
+  } finally { await page.close(); }
+}
+
 async function reverseFromReport(browser) {
   const page = await browser.newPage({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
   page.setDefaultTimeout(9000);
@@ -228,6 +272,7 @@ try {
   browser = await engine.launch({ executablePath });
   console.log(JSON.stringify({ scope: internal ? 'C' : 'A', engine: engine.name(), version: browser.version(),
     digest: createHash('sha256').update(manifest).digest('hex') }));
+  await reflectionJumps(browser);
   await reverseFromReport(browser);
   for (const scenario of ['button', 'back', 'catalog', 'start', 'reload', 'short']) await check(browser, scenario);
 } finally {

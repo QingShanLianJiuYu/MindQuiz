@@ -343,7 +343,7 @@ function reportEntry(test, winner, format, tied) {
       ${(tied || winner.basis) && !numbered && winner.rationale ? `<p class="mq-result-rationale">${text(winner.rationale)}</p>` : ''}
       ${score ? `<p class="mq-score-note">${score.note}</p>` : ''}
       ${winner.preferenceOnly ? '<p class="mq-preference-note">这一项的分数都来自你想做的事或打动你的话。即使最近没有这样的经历，也可以从这个愿望出发。</p>' : ''}
-      ${winner.secondaryRecall ? '<p class="mq-preference-note">这一项的主分来自你想做的事或打动你的话。回忆题只按规则加了辅分，不能据此判断你最近有过这样的经历。</p>' : ''}
+      ${winner.secondaryRecall ? '<p class="mq-preference-note">主分来自愿望或打动你的话。回忆题只按规则加辅分。</p>' : ''}
     </div>
     ${tied && test.reportKind === 'character' ? reportArtwork(winner) : ''}
     ${sections.map(block).join('')}

@@ -7541,7 +7541,8 @@
         "js/productView.js",
         "scripts/content-workbench/editor.js",
         "tests/ci/product-content.test.mjs",
-        "tests/ci/workbench-source-browser.mjs"
+        "tests/ci/workbench-source-browser.mjs",
+        "tests/ci/product-report-return-browser.mjs"
       ],
       "evidence": [
         "docs/evidence/v414/README.md",
@@ -7550,12 +7551,16 @@
         "docs/evidence/v414/comparison.json",
         "docs/evidence/v414/migration/README.md",
         "docs/evidence/v414/transition/chromium-switch.log",
-        "docs/evidence/v414/transition/webkit-switch.log"
+        "docs/evidence/v414/transition/webkit-switch.log",
+        "docs/evidence/v414/initial/README.md",
+        "docs/evidence/v414/final/working.json",
+        "docs/evidence/v414/final/comparison.json",
+        "docs/evidence/v414/final/jump-checked.json"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。1c22032 后产品与工作台变更已实测 4096 份、两引擎同地址恢复、14 条迁移各两引擎。检查窄屏说明占高，继续独立复建与托管。"
+      "next": "已实现待验证。9feebf5 初稿大字说明下沿 718.84，压短并加双引擎跳转回归。以 320×568 样本复核，继续干净检出与托管。"
     }
   ]
 }
