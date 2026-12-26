@@ -30,3 +30,5 @@
 ## 制作复评 · MQD-196
 
 [两次实际导出](progress/before/chromium.jsonl)的同一 v2 进度内容不同、建议文件名却相同。[当前是乙稿](progress/before/chromium-latest.png)，选中较早的文件就[直接变为甲稿](progress/before/chromium-earlier.png)，无提示。[WebKit](progress/before/webkit.jsonl) 同样。两份都已核对，可用文件恢复。没有丢失未保存文字，未核对、脏稿、拒绝批量和保留首版都正常。优先解决实际制作中的混淆，范围仅编辑器和驱动，兼容既有文件。
+
+[实测复核](progress/after/README.md)及[窄屏](progress/after/chromium-320-checked.png)。改前新增断言在未完成稿 v2 文件名相同时失败。首版补丁误把没有校验值的空白新稿当作已导出的进度，打开新稿失败。仅在存在有效校验值时显示。20e116e 比较完整校验值，前十位供人核对。使用双引擎各跑 workbench-progress、workbench-editor 和 workbench-source 三条浏览器脚本，实测空白、原稿、恢复、取消和迁移，配合工作台单测 32/32。双引擎分别留存[主流程一](progress/after/workbench-progress-0.json)和[二](progress/after/workbench-progress-1.json)。窄屏次生问题[另行实测](../v49/README.md)。

@@ -6564,7 +6564,7 @@
       "depends_on": [
         "MQD-190"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "59d8a143f2db5f9483a32e0747165656b73b9f58",
       "acceptance": [
         "同 ID 同版次的不同进度有可辨别的下载名和标识，旧文件名继续可用，不改内容、计分、准入及协议",
@@ -6575,16 +6575,18 @@
         "scripts/content-workbench/editor.js",
         "tests/ci/workbench-progress-browser.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "20e116ef0ea8744bed799e6aacaf8d19943722a8",
       "evidence": [
         "docs/evidence/v48/README.md",
         "docs/evidence/v48/progress/before/chromium.jsonl",
-        "docs/evidence/v48/progress/before/webkit.jsonl"
+        "docs/evidence/v48/progress/before/webkit.jsonl",
+        "docs/evidence/v48/progress/after/README.md",
+        "docs/evidence/v48/progress/after/workbench-progress-1.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。20e116e 同版辨别与旧名导入双引擎通过，复核副本、独立制品、窄屏和迁移。"
+      "next": "双引擎同名及重命名复核通过，另跟进大字操作区。"
     },
     {
       "id": "MQD-197",
@@ -6619,6 +6621,36 @@
       "blocker": null,
       "unblock_when": null,
       "next": "运行指南断言，逐一验证 f4136a8 启动脚本实物，检查托管 Linux 51892781839 和 Windows。"
+    },
+    {
+      "id": "MQD-198",
+      "stage": "V4.9",
+      "title": "让大字工作台按钮横向可读，取消切换后给出当前状态",
+      "user_value": "放大后仍能辨认另存、校验和导出，取消后明白保留了哪一份。",
+      "track": "A",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-196"
+      ],
+      "status": "RUNNING",
+      "started_from": "20e116ef0ea8744bed799e6aacaf8d19943722a8",
+      "tested_code": null,
+      "acceptance": [
+        "320 双倍字号下五个编辑操作、新建与复制按钮不逐字竖排，无裁剪、横溢或字号缩小",
+        "保留桌面和普通窄屏，双引擎检查排序焦点、导入取消、确认与导出，取消后无上次操作的失效报错"
+      ],
+      "files": [
+        "scripts/content-workbench/editor.css",
+        "scripts/content-workbench/editor.js",
+        "tests/ci/workbench-editor-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v49/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "在 20e116e 记录按钮文字的真实行数和 320 实屏，加入断言。"
     }
   ]
 }
