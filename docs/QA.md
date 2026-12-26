@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.4 改前实跑
+
+9f20476，Node 22、Playwright 1.56.1，指南 2/2，工作区开发预览 Chromium 390×844。运行 `node docs/evidence/v44/compare.mjs "$url" "$output"`，url 是 `node scripts/serve-product-candidate.mjs` 输出的完整网址。实测[狐狸](evidence/v44/before/fox.png) → [默认邀请](evidence/v44/before/fox-share.png)、[五向并列](evidence/v44/before/team.png)与[幸福来源](evidence/v44/before/happy.png)，[量测](evidence/v44/before/screens.jsonl)。
+
 ## V4.2 收尾与 V4.3 · 2026-12-26
 
 [受测版本与入口](PROJECT_STATE.md) · [原图、计分核查和实跑回执](evidence/v43/README.md) · [工作流逐项结果](evidence/v43/hosted.json)

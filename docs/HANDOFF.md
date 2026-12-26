@@ -1,5 +1,11 @@
 # MindQuiz 研发恢复
 
+## 当前持续执行授权
+
+本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
+
+**当前断点**　MQD-183 运行中，现有指南 2/2，开发预览 200。先执行下方 Git 核对和 `node --test tests/ci/candidate-guide.test.mjs`，再 `node scripts/serve-product-candidate.mjs`。实测 3421422313 的「预览角色卡」进入默认邀请，团队 11111 无明细。见[改前记录](evidence/v44/before/screens.jsonl)。下一步补固定向量、修改报告和分享。工作台及内容审查独立并行，正式权重不变。
+
 ## 当前体验与研发恢复
 
 [有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v43/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
@@ -44,7 +50,7 @@ node --test tests/ci/candidate-guide.test.mjs
 node scripts/serve-product-candidate.mjs
 ```
 
-**优先 MQD-116**　在负责人 Windows 或 VS Code 终端按 [RC15 首段](RC15.md) 原样运行，先选 five。用虚构答卷，答两题保存，退出并从同一地址恢复。按 3421422313 看到狐狸，核对 5 笔分数、默认邀请与主动具名卡，保存摘要，在同一端口重开历史并停止服务。按 [RC10](RC10-EXTERNAL-ACCEPTANCE.md) 核对清单、设备、启动与停止、首个卡点。没有本人结果时保持 BLOCKED。禁止代签，外部 ZIP 接收单独记。已有结果先核版本与范围，若出现失败仅复现该步骤。
+**独立外部验收 MQD-116**　在负责人 Windows 或 VS Code 终端按 [RC15 首段](RC15.md) 原样运行，先选 five。用虚构答卷，答两题保存，退出并从同一地址恢复。按 3421422313 看到狐狸，核对 5 笔分数、默认邀请与主动具名卡，保存摘要，在同一端口重开历史并停止服务。按 [RC10](RC10-EXTERNAL-ACCEPTANCE.md) 核对清单、设备、启动与停止、首个卡点。没有本人结果时保持 BLOCKED。禁止代签，外部 ZIP 接收单独记。已有结果先核版本与范围，若出现失败仅复现该步骤。
 
 **题库与独立内容**　按 [RC15](RC15.md) 选 `workbench`，从检查器进入「打开草稿工作台」。为来源测试取新 ID，选择「复制来源」或「空白新建」。编辑题目、权重与报告，校验存版、预览、分别导出所需 JSON。在空白页重新导入并「恢复为新版本」，再核对[答卷与计分](evidence/v43/workbench.json)。新稿需人工核对内容、版权、版本与准入登记。只体验既有 [D 单项](RC26-CANDIDATE-SCOPES.md)时单独选择 `night-shop` 或 `resume-task`。`v32` 打开十二项，`pair-turn` 为单独的同屏练习。
 

@@ -6108,6 +6108,90 @@
       "blocker": null,
       "unblock_when": null,
       "next": "MQD-116 核实个人 Windows 设备与首个卡点。"
+    },
+    {
+      "id": "MQD-183",
+      "title": "解释五项实际选择，统一默认分享入口",
+      "user_value": "先看懂自己的结果和下一步，按需查全分，下载前知道是否带结果。",
+      "stage": "V4.4",
+      "track": "D",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-181"
+      ],
+      "status": "RUNNING",
+      "started_from": "9f204765419cae6db54c9502582f0901505c1e49",
+      "acceptance": [
+        "核准固定答卷、纯辅分、并列、接近、改题与历史兼容，五项可查完整加分",
+        "主动加入及撤回后实查下载图，保留邀请隐私及焦点",
+        "新源码实测桌面、小屏、双页、续答、历史与继续探索"
+      ],
+      "files": [
+        "js/productContent.js",
+        "js/productView.js",
+        "css/product-candidate.css"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/evidence/v44/before/screens.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已在 9f20476 复现分享歧义和团队缺少明细。先补断言，再按需展开计分。"
+    },
+    {
+      "id": "MQD-184",
+      "title": "核对五项逐题依据和敏感度",
+      "user_value": "区分实际计分错误和待作者复核的设计选择。",
+      "stage": "V4.5",
+      "track": "D",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-181"
+      ],
+      "status": "RUNNING",
+      "started_from": "9f204765419cae6db54c9502582f0901505c1e49",
+      "acceptance": [
+        "逐题核查五项，独立枚举可达、并列、反超和单题变化",
+        "隔离对比 H-02-A、A-06-B，保留生产权重"
+      ],
+      "files": [
+        "docs/evidence/v45/content"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "隔离检出 9f20476 复算既有答卷并核对各项题干。"
+    },
+    {
+      "id": "MQD-185",
+      "title": "用工作台完成原创采声测试和独立验证",
+      "user_value": "内容作者可把新稿从空白做成单独可玩的内部测试。",
+      "stage": "V4.5",
+      "track": "B",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-181"
+      ],
+      "status": "RUNNING",
+      "started_from": "9f204765419cae6db54c9502582f0901505c1e49",
+      "acceptance": [
+        "真实编辑、预览、导出、导入、恢复及独立构建",
+        "独立向量核对答题及报告，普通制品保持隔离"
+      ],
+      "files": [
+        "scripts/content-workbench",
+        "scripts/build-workbench-candidate.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "从隔离检出空白新建 rain-radio，保留导出原件和校验记录。"
     }
   ]
 }
