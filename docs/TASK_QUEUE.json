@@ -7601,6 +7601,40 @@
       "blocker": null,
       "unblock_when": null,
       "next": "已实现待验证。匹配到期原文并确认已清除，独立双引擎各 15 项通过。下一步从产品提交复建核对。"
+    },
+    {
+      "id": "MQD-223",
+      "stage": "V4.14",
+      "title": "固定区分回忆辅分和到期草稿主动续存的体验",
+      "track": "C",
+      "priority": "P1",
+      "user_value": "体验并列结果各自的来源说明，过期时按提示主动保留进度。",
+      "depends_on": [
+        "MQD-221",
+        "MQD-222"
+      ],
+      "status": "RUNNING",
+      "started_from": "012b97b07158eb99a56d45ab928537862ee97f46",
+      "tested_code": null,
+      "acceptance": [
+        "全新检出重建六套，核对工作台实际响应和清单、双引擎检查并列和过期进度",
+        "入口和受测版本一致，PowerShell 固定下载八种范围，复验实屏、下载、端口停止和恢复",
+        "分开记载 Windows 与 Linux 托管结论、个人验收及仍待的真实设备"
+      ],
+      "files": [
+        "docs/RC15.md",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml"
+      ],
+      "evidence": [
+        "docs/evidence/v414/profiles.json",
+        "docs/evidence/v414/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已按 012b97b 固定清单。需更新指南，重放真实下载、回滚和终止。"
     }
   ]
 }

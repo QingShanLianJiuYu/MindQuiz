@@ -24,18 +24,18 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # Pin both the source and the static bytes. Never follow a moving branch.
-$commit = '1b5d9dbea3aa0e647ae59b408c7429f134831fd4'
+$commit = '012b97b07158eb99a56d45ab928537862ee97f46'
 $pair = $Scope -ceq 'pair-turn'
 if ($pair) { $commit = 'be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b' }
 $repository = 'https://github.com/QingShanLianJiuYu/MindQuiz.git'
 $lock = '90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258'
 $expected = @{
-    five = @{ Count = 5;  Files = 46; Digest = 'a886afa258028e0e004d8f4977f2be8c149b75b8588cc7ac2c6108c367e607ff' }
-    six  = @{ Count = 6;  Files = 52; Digest = 'e34b342253a604906fc61e19ac1b21172eca92e5aae15e4c357c1c70cd2919b7' }
-    v32  = @{ Count = 12; Files = 92; Digest = 'c42d11bd46daea9c329173f193eab1cef0e5b23a0ca2b425ac99f834876f1397' }
-    'resume-task' = @{ Count = 1; Files = 20; Digest = 'bd2e115b0695aed455b64fc85b918d373a69aa91c72be01300ed2c1bf8f6c762' }
-    'night-shop' = @{ Count = 1; Files = 22; Digest = '2a85764f6b0e6f9d415c8680e87f459d458c22767e298df4a00f92afc8b33b72' }
-    'rain-radio' = @{ Count = 1; Files = 20; Digest = 'a0f2dd4260542283b40b2b568a31e3c9b0fd3751228fd949f4fd8811e96f6564' }
+    five = @{ Count = 5;  Files = 46; Digest = '466268f71a45b25ca821a0ddaaeeedf0577b189b8ebfa6fbecd59574eba4680e' }
+    six  = @{ Count = 6;  Files = 52; Digest = 'be9b2366710fd779e0a6de09f1668fe98c78a669dd4618320d0ff580dfd36ff4' }
+    v32  = @{ Count = 12; Files = 92; Digest = '6cba899f775dae90d56f9ff4129f5732178695e0aa80976eebca9a1dab4ba65b' }
+    'resume-task' = @{ Count = 1; Files = 20; Digest = 'a121f3cc0f441fe425e113470fa66c28a3ba2c9f15a5cb9edc4f31b703bee98c' }
+    'night-shop' = @{ Count = 1; Files = 22; Digest = '44eb47e7d4cd1a042093f36443f57db92cbff97cec353d64682c394e8857fd69' }
+    'rain-radio' = @{ Count = 1; Files = 20; Digest = '002221f2fd08f6101bf1a55802f68f08f852502e2a809475f1e073a3dc718c8c' }
 }
 
 function Resolve-MindQuizTool([string]$Name) {
@@ -152,9 +152,9 @@ try {
         if ($Scope -eq 'workbench') {
             # Editor assets are served separately from the v32 catalog.
             $editorAssets = @{
-                'index.html' = '6609d6a14126ee06fce2accd2536837d289a70ca83867d79df7501112a1971fc'
+                'index.html' = '01b0baf5009d228478c2c91bf10dec38baea4e40de569dd5c0c736b9aea7b964'
                 'editor.css' = 'b0e33013f51f04282190e4e2bc3c58bf837ecd24dd499a09945dcb993c4997b1'
-                'editor.js' = '9a80f6cc7483d68bab8ebfe427fc4c7ae3760a35da450e4f7a429f143fb84735'
+                'editor.js' = 'f1562833e7f14fb562c50722c6e60dbdf40a1b939273702d2a7652d7696a1d85'
                 'contract.js' = '10105d5bdf7e85debe8d324bead07e45dce20f1dca6e4db5be12acdd6c678068'
                 'runtime.js' = 'e8c4d4b24805d8c777a43de77497ef171c79d0d7ada36e7443ff1c69c70ca8dd'
                 'runtime.css' = '22f7f029ccb905213531fe905429b4f882661c1b9145d7f7039d3e5645e0f617'
