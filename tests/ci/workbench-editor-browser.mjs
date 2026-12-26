@@ -71,6 +71,13 @@ async function checkOrdering(browser, url, errors) {
   await enter('#revise');
   await page.locator('#questions').waitFor();
   await fits();
+  const lines = await page.locator('.tools button, .shelf .row button').evaluateAll(buttons =>
+    buttons.map(button => {
+      const range = document.createRange();
+      range.selectNodeContents(button);
+      return new Set(Array.from(range.getClientRects(), rect => Math.round(rect.top))).size;
+    }));
+  assert.deepEqual(lines, Array(7).fill(1), 'editing actions remain readable at 320px with double text');
   await page.setViewportSize({ width: 780, height: 840 });
   await fits();
   await page.setViewportSize({ width: 320, height: 568 });

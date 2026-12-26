@@ -284,7 +284,10 @@ async function importDrafts(files) {
     const replacement = different
       ? `两份未完成稿都是 v${item.revision}，内容不同。\n将用文件中的进度 ${progressLabel(item)} 替换本页进度 ${progressLabel(partial)}。`
       : '';
-    if (!canLeave(same, replacement)) return;
+    if (!canLeave(same, replacement)) {
+      feedback('已取消导入，保留本页内容。');
+      return;
+    }
     openDraft(item, true, same);
     feedback('已恢复未完成稿。补齐内容、校验并存版后可以预览。');
     return;

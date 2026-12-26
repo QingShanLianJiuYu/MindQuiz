@@ -126,6 +126,8 @@ body { margin: 0; }
   #editor .row strong { flex-basis: 100%; }
   #editor nav { gap: .55rem; margin-block: 1rem; }
   #editor nav button { font-size: .83rem; }
-  #editor .tools button { flex: 1 1 44%; }
+  /* Wrap the control, not each character, when text is enlarged. */
+  #editor .shelf .row button { flex-basis: 6rem; }
+  #editor .tools button { flex: 1 1 max(44%, 7rem); }
   #editor .scores { grid-template-columns: 1fr 1fr; }
 }

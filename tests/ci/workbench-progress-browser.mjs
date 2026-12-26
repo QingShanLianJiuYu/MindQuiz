@@ -211,7 +211,10 @@ async function incompleteCopy() {
   });
   await upload(page, changed);
   assert.deepEqual(prompts, []);
-  await upload(page, legacy);
+  const multiple = await upload(page, [legacy, changed], false);
+  assert.match(multiple, /请单独选择/);
+  const cancelled = await upload(page, legacy);
+  assert.match(cancelled, /已取消.*保留/);
   assert.equal(prompts.length, 1);
   assert.ok(prompts[0].includes(marker(changed)) && prompts[0].includes(marker(progress)));
   assert.equal(await field(page, 'summary').inputValue(), '改从西门出发。');
