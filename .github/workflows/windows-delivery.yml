@@ -11,7 +11,7 @@ on:
       - 'docs/RC15.md'
       - 'scripts/package-candidate.mjs'
       - 'scripts/candidate-delivery/**'
-      - 'docs/evidence/v43/profiles.json'
+      - 'docs/evidence/v46/profiles.json'
       - 'scripts/build-candidate.mjs'
       - 'scripts/build-internal-candidate.mjs'
       - 'scripts/internal-candidate/**'
@@ -65,6 +65,6 @@ jobs:
       - name: Verify pinned owner rebuilds and isolated catalog, story and authoring previews
         shell: pwsh
         run: |
-          foreach ($scope in 'five', 'six', 'v32', 'night-shop', 'resume-task', 'workbench', 'pair-turn') {
+          foreach ($scope in 'five', 'six', 'v32', 'night-shop', 'resume-task', 'rain-radio', 'workbench', 'pair-turn') {
             tests/ci/rebuild-candidate.ps1 -Scope $scope -OldNodeDirectory $env:MQ_WINDOWS_OLD_NODE_DIR
           }

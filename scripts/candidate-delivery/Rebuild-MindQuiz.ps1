@@ -15,7 +15,7 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('five', 'six', 'v32', 'night-shop', 'resume-task', 'workbench', 'pair-turn', IgnoreCase = $false)]
+    [ValidateSet('five', 'six', 'v32', 'night-shop', 'resume-task', 'rain-radio', 'workbench', 'pair-turn', IgnoreCase = $false)]
     [string]$Scope = 'five',
     [switch]$CheckOnly
 )
@@ -24,17 +24,18 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # Pin both the source and the static bytes. Never follow a moving branch.
-$commit = '6d64c55e611360688b80b658d88266db8e77cbfa'
+$commit = '1c2e569fddfe99105e684e51f797c965cda20880'
 $pair = $Scope -ceq 'pair-turn'
 if ($pair) { $commit = 'be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b' }
 $repository = 'https://github.com/QingShanLianJiuYu/MindQuiz.git'
 $lock = '90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258'
 $expected = @{
-    five = @{ Count = 5;  Files = 46; Digest = 'f4b3b1f8a8939ffc03aaca0a1ba47b882285f44aba85903cc73a3538260e1838' }
-    six  = @{ Count = 6;  Files = 52; Digest = '094be29a0c4477e6b9cb6486aefbeac1b81bf7556d3ccc0fcf35b3a5195a4e85' }
-    v32  = @{ Count = 12; Files = 92; Digest = '463f83734ff0f9a0b1ea65d196fe6c88f16de4129460cd707ed6303d699a1e0b' }
-    'resume-task' = @{ Count = 1; Files = 20; Digest = '0965686539c6b8dbc83ccd4e547dd56553be946540e541c528a2f1f6ec76441d' }
-    'night-shop' = @{ Count = 1; Files = 22; Digest = 'e84e07fad95e48f9604514dd8d7bfb802583ef6888b2a68f5e15487945751354' }
+    five = @{ Count = 5;  Files = 46; Digest = '5e2e2e7b43befe6af45d02daf99c9747dc00283dba9364d6655eb8416db49eb1' }
+    six  = @{ Count = 6;  Files = 52; Digest = 'bf41bbb22e32e83ba7a516b5d3ed6d5af5139686306b933fce8c2de9419a2c5e' }
+    v32  = @{ Count = 12; Files = 92; Digest = '4f6c03ce39774f8e5297dd7d09ff5fef0170fb36af5b1d5af5f184387b5423ac' }
+    'resume-task' = @{ Count = 1; Files = 20; Digest = '36ae507731e8c5dfca8f144c3c1444c8fded17bac0d6348518c422684247c506' }
+    'night-shop' = @{ Count = 1; Files = 22; Digest = '267bba94d2afa7ef743477d9964b09368d98a323ada7eb0681c51c6b4d694ac3' }
+    'rain-radio' = @{ Count = 1; Files = 20; Digest = 'd3a5eda5c151934e5de47248380c1807784b17c0c31ecb0d1a7abf59e36ac79f' }
 }
 
 function Resolve-MindQuizTool([string]$Name) {
@@ -147,11 +148,20 @@ try {
     }
     Write-Host 'Building and independently checking the static files...'
     # Authoring and standalone drafts never enter the packaged catalog.
-    if ($Scope -in 'workbench', 'night-shop', 'resume-task') {
+    if ($Scope -in 'workbench', 'night-shop', 'resume-task', 'rain-radio') {
         if ($Scope -eq 'workbench') {
             # Editor assets are served separately from the v32 catalog.
-            if ((Get-FileHash -LiteralPath 'scripts/content-workbench/editor.css' -Algorithm SHA256).Hash -ine '06e89d1fe6718b42c9c6898586ed6a9da7b08c274ffaf62867ca033140ea76d8') {
-                throw 'Unexpected workbench stylesheet.'
+            $editorAssets = @{
+                'editor.css' = '06e89d1fe6718b42c9c6898586ed6a9da7b08c274ffaf62867ca033140ea76d8'
+                'editor.js' = '65c2869d48bc447b9edaf3d808fac4ceff4fe65e4e2cd9ca2bb32e03d7353690'
+                'contract.js' = '95f621380d27738aa174201420bad6d645048a3c980914c1cf6d947dc076d7e1'
+                'runtime.js' = '18629edb4c30b3504a6d0bd36baacf3edbf91f6075e5d0411d6e1df7da6bc21a'
+                'runtime.css' = '22f7f029ccb905213531fe905429b4f882661c1b9145d7f7039d3e5645e0f617'
+            }
+            foreach ($asset in $editorAssets.Keys) {
+                if ((Get-FileHash -LiteralPath "scripts/content-workbench/$asset" -Algorithm SHA256).Hash -ine $editorAssets[$asset]) {
+                    throw "Unexpected workbench asset: $asset."
+                }
             }
             $target = $expected.v32
             $build = 'scripts/build-internal-candidate.mjs'

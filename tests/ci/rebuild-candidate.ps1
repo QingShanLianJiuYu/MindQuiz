@@ -1,7 +1,7 @@
 #Requires -Version 7.2
 [CmdletBinding()]
 param(
-    [ValidateSet('five', 'six', 'v32', 'night-shop', 'resume-task', 'workbench', 'pair-turn', IgnoreCase = $false)]
+    [ValidateSet('five', 'six', 'v32', 'night-shop', 'resume-task', 'rain-radio', 'workbench', 'pair-turn', IgnoreCase = $false)]
     [string]$Scope = 'five',
     [string]$OldNodeDirectory
 )
@@ -9,10 +9,10 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $entry = Join-Path $PSScriptRoot '../../scripts/candidate-delivery/Rebuild-MindQuiz.ps1'
-$source = '6d64c55e611360688b80b658d88266db8e77cbfa'
-$profiles = Get-Content (Join-Path $PSScriptRoot '../../docs/evidence/v43/profiles.json') -Raw | ConvertFrom-Json
+$source = '1c2e569fddfe99105e684e51f797c965cda20880'
+$profiles = Get-Content (Join-Path $PSScriptRoot '../../docs/evidence/v46/profiles.json') -Raw | ConvertFrom-Json
 $editing = $Scope -ceq 'workbench'
-$standalone = $Scope -cin 'night-shop', 'resume-task'
+$standalone = $Scope -cin 'night-shop', 'resume-task', 'rain-radio'
 $packaged = $Scope -cin 'five', 'six', 'v32'
 $sourceProfile = if ($editing) { 'v32' } else { $Scope }
 $route = if ($editing) { '/content-inspector/' } elseif ($standalone) { '/' } else { '/candidate/' }
@@ -124,7 +124,7 @@ try {
     if ($foreign.StatusCode -ne 403 -or $post.StatusCode -ne 405) { throw 'Loopback request guards failed.' }
     $blocked = @('receipt.json', 'start.mjs', 'scripts/candidate-delivery/Rebuild-MindQuiz.ps1',
         'internal-manifest.json', 'artifact-manifest.json', 'scripts/content-workbench/admissions.json')
-    foreach ($id in 'night-shop', 'resume-task') {
+    foreach ($id in 'night-shop', 'resume-task', 'rain-radio') {
         $blocked += @("scripts/content-workbench/examples/$id.json", "content-workbench/examples/$id.json", "candidate/tests/$id/")
     }
     if (-not $packaged) { $blocked += @('candidate/', 'candidate/index.html', 'js/candidate-boot.js') }
@@ -134,7 +134,7 @@ try {
     }
     if (-not $standalone) {
         $blocked += @('internal/start.js', 'internal/runtime.js')
-        if ($catalog.Content -cmatch 'id="snapshot"|night-shop|resume-task') { throw 'Unexpected standalone content.' }
+        if ($catalog.Content -cmatch 'id="snapshot"|night-shop|resume-task|rain-radio') { throw 'Unexpected standalone content.' }
     }
 
     $contentId = $null
@@ -158,18 +158,19 @@ try {
             throw 'Inspector has no editor link.'
         }
         $registry = Read-LocalFile "$origin/content-inspector/snapshot.js" 'text/javascript'
-        $style = Read-LocalFile "$origin/content-workbench/editor.css" 'text/css'
-        $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($style.RawContentStream.ToArray()))
-        if ($hash -ine $profiles.editor_css_sha256) { throw 'Unexpected served editor stylesheet.' }
+        foreach ($asset in $profiles.workbench_assets.PSObject.Properties) {
+            $mime = if ($asset.Name.EndsWith('.css')) { 'text/css' } else { 'text/javascript' }
+            $file = Read-LocalFile "$origin/content-workbench/$($asset.Name)" $mime
+            $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($file.RawContentStream.ToArray()))
+            if ($hash -ine $asset.Value) { throw "Unexpected served editor asset: $($asset.Name)." }
+        }
         $editor = Read-LocalFile "$origin/content-workbench/" 'text/html'
         if ($registry.Content -cnotmatch '"profile":"v32"' -or $registry.Content -cnotmatch $expected.manifest_sha256 -or
             $editor.Content -cnotmatch 'src="/content-workbench/editor.js"' -or
             $editor.Content -cnotmatch $expected.manifest_sha256 -or $editor.Content -cnotmatch 'id="import-file"') {
             throw 'Expected the verified twelve-item source and active editor controls.'
         }
-        foreach ($asset in 'content-inspector/inspector.js', 'content-workbench/editor.js', 'content-workbench/runtime.js') {
-            $null = Read-LocalFile "$origin/$asset" 'text/javascript'
-        }
+        $null = Read-LocalFile "$origin/content-inspector/inspector.js" 'text/javascript'
     } elseif ($standalone) {
         $data = [regex]::Matches($catalog.Content, '<div hidden id="snapshot">([^<]+)</div>')
         if ($data.Count -ne 1 -or $catalog.Content -cnotmatch 'src="/internal/start.js"') {
