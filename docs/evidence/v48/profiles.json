@@ -1,0 +1,103 @@
+{
+  "commit": "20e116ef0ea8744bed799e6aacaf8d19943722a8",
+  "compared_with": "54e70be3bcaf4eb59b549da9324c4b4e7891318d",
+  "profiles": [
+    {
+      "name": "five",
+      "manifest_sha256": "254335d3fcc89ea0b8dd8d4fffb46644af33b6bc0398a75902047a8f13a76866",
+      "file_count": 46,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role"
+      ],
+      "changed_from_54e70be": [
+        "js/candidate-entry.js",
+        "js/productHistory.js"
+      ]
+    },
+    {
+      "name": "six",
+      "manifest_sha256": "49724c6d89c1263b42c6b5cc4db162e19a4aaf00eae586386cabae3325be2d6a",
+      "file_count": 52,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "tide-letter-story"
+      ],
+      "changed_from_54e70be": [
+        "js/candidate-entry.js",
+        "js/productHistory.js"
+      ]
+    },
+    {
+      "name": "v32",
+      "manifest_sha256": "be855041e10f4d4fcf587644cdfd0c33d465002b6ecb1562ed509f2b0286db4b",
+      "file_count": 92,
+      "catalog": [
+        "spirit-animal",
+        "communication-style",
+        "happiness-source",
+        "ei-person",
+        "meeting-role",
+        "relationship-plans",
+        "twilight-station-story",
+        "logic-challenge",
+        "sequence-memory",
+        "study-recall-practice",
+        "observation-challenge",
+        "tide-letter-story"
+      ],
+      "changed_from_54e70be": [
+        "js/candidate-entry.js",
+        "js/productHistory.js"
+      ]
+    },
+    {
+      "name": "resume-task",
+      "manifest_sha256": "a4aa19fb7f5ced2a19e2bdc4816e697396c28753a8592fd8cdb049128a691901",
+      "file_count": 20,
+      "catalog": [
+        "resume-task"
+      ],
+      "changed_from_54e70be": [
+        "internal/start.js"
+      ]
+    },
+    {
+      "name": "night-shop",
+      "manifest_sha256": "6568458aa716d84a07a44080dfd4821ab76e1565f87223ed1b507e27109dd30e",
+      "file_count": 22,
+      "catalog": [
+        "night-shop"
+      ],
+      "changed_from_54e70be": [
+        "internal/start.js"
+      ]
+    },
+    {
+      "name": "rain-radio",
+      "manifest_sha256": "bd7016429834d467425c9cba1ec6691e42f15e36a422f4f016414aa6f505ee43",
+      "file_count": 20,
+      "catalog": [
+        "rain-radio"
+      ],
+      "changed_from_54e70be": [
+        "internal/start.js"
+      ]
+    }
+  ],
+  "workbench_assets": {
+    "editor.css": "ff43a93fda63b86bb6eb9ba598bd3ca81297e21dd36fad7f92097cfb84f8f009",
+    "editor.js": "69dff9f8ad69f4e9601a666899b20be59e486db7b21ebbcec0cf5e6a94f25a78",
+    "contract.js": "95f621380d27738aa174201420bad6d645048a3c980914c1cf6d947dc076d7e1",
+    "runtime.js": "4e2c246320a2d9397e5948a26d97ad0c2a4430f7caf5b5429db977deceaa5dd0",
+    "runtime.css": "22f7f029ccb905213531fe905429b4f882661c1b9145d7f7039d3e5645e0f617"
+  },
+  "editor_css_sha256": "ff43a93fda63b86bb6eb9ba598bd3ca81297e21dd36fad7f92097cfb84f8f009"
+}

@@ -24,18 +24,18 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # Pin both the source and the static bytes. Never follow a moving branch.
-$commit = '54e70be3bcaf4eb59b549da9324c4b4e7891318d'
+$commit = '20e116ef0ea8744bed799e6aacaf8d19943722a8'
 $pair = $Scope -ceq 'pair-turn'
 if ($pair) { $commit = 'be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b' }
 $repository = 'https://github.com/QingShanLianJiuYu/MindQuiz.git'
 $lock = '90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258'
 $expected = @{
-    five = @{ Count = 5;  Files = 46; Digest = 'f619ad5677621007f5365128d04069f22a47b6031098662d1fb7ce2cc0e7f7db' }
-    six  = @{ Count = 6;  Files = 52; Digest = 'bea85a36433ebd7898129647523a6d1196c260a8804894c6d462223cc4a8816d' }
-    v32  = @{ Count = 12; Files = 92; Digest = 'bcbff738c28f49bbcf7851cfb06562245c71215a2556ec06ba1440323459b721' }
-    'resume-task' = @{ Count = 1; Files = 20; Digest = '9be4e889dd41fc6a0d2508e9ac07680eef71605369bbb19bac3987dea55be06e' }
-    'night-shop' = @{ Count = 1; Files = 22; Digest = '7ef65b53664400ec69500fdb8a3eff25e8389957cae0aad519806e07d0bb9027' }
-    'rain-radio' = @{ Count = 1; Files = 20; Digest = 'f628a3f22c1618f70f20736ce35872a7e5e6eca5016ddc73480550d00fd0146f' }
+    five = @{ Count = 5;  Files = 46; Digest = '254335d3fcc89ea0b8dd8d4fffb46644af33b6bc0398a75902047a8f13a76866' }
+    six  = @{ Count = 6;  Files = 52; Digest = '49724c6d89c1263b42c6b5cc4db162e19a4aaf00eae586386cabae3325be2d6a' }
+    v32  = @{ Count = 12; Files = 92; Digest = 'be855041e10f4d4fcf587644cdfd0c33d465002b6ecb1562ed509f2b0286db4b' }
+    'resume-task' = @{ Count = 1; Files = 20; Digest = 'a4aa19fb7f5ced2a19e2bdc4816e697396c28753a8592fd8cdb049128a691901' }
+    'night-shop' = @{ Count = 1; Files = 22; Digest = '6568458aa716d84a07a44080dfd4821ab76e1565f87223ed1b507e27109dd30e' }
+    'rain-radio' = @{ Count = 1; Files = 20; Digest = 'bd7016429834d467425c9cba1ec6691e42f15e36a422f4f016414aa6f505ee43' }
 }
 
 function Resolve-MindQuizTool([string]$Name) {
@@ -153,7 +153,7 @@ try {
             # Editor assets are served separately from the v32 catalog.
             $editorAssets = @{
                 'editor.css' = 'ff43a93fda63b86bb6eb9ba598bd3ca81297e21dd36fad7f92097cfb84f8f009'
-                'editor.js' = '8f4f8bd3e7866a687ff6b05e52ea234e1bc8108c50fce8276ac6b15ded4d2a96'
+                'editor.js' = '69dff9f8ad69f4e9601a666899b20be59e486db7b21ebbcec0cf5e6a94f25a78'
                 'contract.js' = '95f621380d27738aa174201420bad6d645048a3c980914c1cf6d947dc076d7e1'
                 'runtime.js' = '4e2c246320a2d9397e5948a26d97ad0c2a4430f7caf5b5429db977deceaa5dd0'
                 'runtime.css' = '22f7f029ccb905213531fe905429b4f882661c1b9145d7f7039d3e5645e0f617'
