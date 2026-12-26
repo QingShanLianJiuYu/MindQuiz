@@ -171,7 +171,7 @@ async function checkExpiredReader(reader, replace) {
   await reader.close();
 }
 
-async function afterSave(tabs, replace) {
+async function afterSave(tabs, replace, denyRead = false) {
   const [first, second] = tabs;
   const saved = status(first).filter({ hasText: '已保存结果摘要' });
   const row = historyRow(first);
@@ -191,8 +191,36 @@ async function afterSave(tabs, replace) {
   await historyRow(reader).focus();
   await reader.keyboard.press('Enter');
   await reader.locator('.mq-history-reader h2').filter({ hasText: '海豚' }).waitFor();
+  if (denyRead) {
+    // Only the next history read fails. The second page really replaces the row.
+    await first.evaluate(key => {
+      const read = Storage.prototype.getItem;
+      Storage.prototype.getItem = function (name) {
+        if (this !== localStorage || name !== key) return read.call(this, name);
+        Storage.prototype.getItem = read;
+        throw new DOMException('One denied read', 'SecurityError');
+      };
+    }, historyKey);
+  }
   const latest = await changeFromOtherTab(second, replace);
   await first.bringToFront();
+  if (denyRead) {
+    await first.locator('#history-container [role=status]').filter({ hasText: '无法读取' }).waitFor({ state: 'attached' });
+    const receipt = await feedback(first);
+    log('unconfirmed', { receipt });
+    assert.ok(!receipt.success && receipt.enabled, 'An unreadable summary must not retain a saved receipt');
+    assert.match(receipt.message, /无法确认/);
+    assert.deepEqual(await readBoth(tabs), latest);
+    const pending = first.waitForEvent('dialog');
+    const retry = save(first).click();
+    const dialog = await pending;
+    assert.equal(dialog.message(), confirmText);
+    await dialog.dismiss();
+    await retry;
+    assert.deepEqual(await readBoth(tabs), latest, 'Cancelling must preserve the replacement bytes');
+    await checkExpiredReader(reader, true);
+    return;
+  }
   await status(first).filter({ hasText: '其他页面' }).waitFor();
   const expired = await feedback(first);
   assert.ok(expired.enabled && !expired.success);
@@ -300,14 +328,14 @@ async function heldLock(tabs) {
 
 log('start', { engine: engine.name(), version: browser.version(), digest: sha(manifest), origin: server.origin });
 try {
-  for (const scenario of heldOnly ? ['held-lock'] : ['clear', 'replace', 'first', 'held-lock', 'saved-clear', 'saved-replace']) {
+  for (const scenario of heldOnly ? ['held-lock'] : ['clear', 'replace', 'first', 'held-lock', 'saved-clear', 'saved-replace', 'saved-unreadable']) {
     const context = await browser.newContext({ viewport: { width: 375, height: 812 } });
     context.setDefaultTimeout(8000);
     try {
       const tabs = [await context.newPage(), await context.newPage()];
       if (scenario === 'first') await firstSaves(tabs);
       else if (scenario === 'held-lock') await heldLock(tabs);
-      else if (scenario.startsWith('saved-')) await afterSave(tabs, scenario === 'saved-replace');
+      else if (scenario.startsWith('saved-')) await afterSave(tabs, scenario !== 'saved-clear', scenario === 'saved-unreadable');
       else await duringConfirm(tabs, scenario === 'replace');
       log('pass', { scenario });
     } catch (error) {

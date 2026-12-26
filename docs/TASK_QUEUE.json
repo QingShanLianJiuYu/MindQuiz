@@ -6510,6 +6510,39 @@
       "blocker": null,
       "unblock_when": null,
       "next": "独立复核 D 入口的滚动恢复及刷新前后实际焦点。"
+    },
+    {
+      "id": "MQD-195",
+      "stage": "V4.8",
+      "title": "跨页更改后读取失败时撤回过期的保存提示",
+      "user_value": "清除或替换历史后，另一页不能在无法读取时继续声称摘要已保存。",
+      "track": "A",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-188",
+        "MQD-193"
+      ],
+      "status": "RUNNING",
+      "started_from": "053a0dab975763c668258668eccbff0ca52baa58",
+      "acceptance": [
+        "跨页清除或替换，模拟仅一次历史读取失败，反馈为无法核实，不能声称已保存或已删除",
+        "保留报告、展开和预览选择，禁止自动写回。恢复后用户可重试，替换仍需确认，取消保留原字节",
+        "检查普通跨页、拒绝、冲突、读者和锁，分别记录模拟及真实动作"
+      ],
+      "files": [
+        "js/productHistory.js",
+        "tests/ci/product-summary-conflicts-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/evidence/v48/README.md",
+        "docs/evidence/v48/receipt-before/chromium.jsonl",
+        "docs/evidence/v48/receipt-before/webkit.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "先加替换及取消断言，复现后修正刷新逻辑，回放两端真实清除。"
     }
   ]
 }

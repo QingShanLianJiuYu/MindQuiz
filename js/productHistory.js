@@ -7,7 +7,9 @@ import { renderCandidateHistory, renderRemovalPrompt } from './productView.js';
 function reconcileSavedReport(attempt, modalContent, history) {
   if (!attempt?.saved || hasCandidateSummary(attempt.report, history)) return;
   attempt.saved = false;
-  attempt.reportNotice = '其他页面已更新本机历史。这份结果可以重新保存。';
+  attempt.reportNotice = !history.readable || history.partial
+    ? '暂时无法确认这份摘要是否还在本机。请稍后核对历史或重试保存。'
+    : '其他页面已更新本机历史。这份结果可以重新保存。';
   if (attempt.screen !== 'report') return;
   const save = modalContent.querySelector('[data-action="candidate-save"]');
   if (save) {
@@ -76,7 +78,7 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     const history = readCandidateHistory({ forClear: true });
     const { records, readable, partial } = history;
     displayedHistory = history.raw ?? null;
-    if (readable) reconcileSavedReport(lifecycle.current, modalContent, history);
+    reconcileSavedReport(lifecycle.current, modalContent, history);
     reconcileReader(history);
     if (pending && !removing) notice = '本机历史已更新，已取消移除。请重新核对。';
     pending = null;
