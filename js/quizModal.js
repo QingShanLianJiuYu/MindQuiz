@@ -96,8 +96,8 @@ export function createQuizModal(panel, content) {
       heading.tabIndex = -1;
       panel.setAttribute('aria-labelledby', heading.id);
       heading.focus({ preventScroll: true });
-      // Keep as much progress context as possible on short, large-type screens.
-      if (heading.closest('.mq-question-body')) {
+      // Keep context above questions and long saved titles if it fits.
+      if (heading.closest('.mq-question-body, .mq-history-reader')) {
         const block = heading.offsetHeight > content.clientHeight ? 'start' : 'nearest';
         heading.scrollIntoView({ block, behavior: 'instant' });
       }

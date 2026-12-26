@@ -6651,6 +6651,35 @@
       "blocker": null,
       "unblock_when": null,
       "next": "在 20e116e 记录按钮文字的真实行数和 320 实屏，加入断言。"
+    },
+    {
+      "id": "MQD-199",
+      "stage": "V4.9",
+      "title": "大字回看本机摘要时展示完整的并列标题",
+      "user_value": "从历史打开五向并列时能看到最后一项，超高标题从开头可读。",
+      "track": "A",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-193"
+      ],
+      "status": "RUNNING",
+      "started_from": "20e116ef0ea8744bed799e6aacaf8d19943722a8",
+      "tested_code": null,
+      "acceptance": [
+        "正常打开能放下的标题时完整可见，超过屏幕则显示开头",
+        "真实答题、保存、回看和撤回，保留顺序、记录和按键焦点，核对旧记录及五项与内部目录双引擎"
+      ],
+      "files": [
+        "js/quizModal.js",
+        "tests/ci/product-history-practice-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v49/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "320 双倍字号下团队与社交标题部分离屏。补真实答题的历史标题焦点断言，再核对独立重放。"
     }
   ]
 }

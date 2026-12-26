@@ -125,11 +125,54 @@ async function check(browser, answers, winners) {
   }
 }
 
+async function checkLargeHistory(browser) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
+  const modal = page.locator('#modal-content');
+  const action = name => modal.locator('[data-action="' + name + '"]').first();
+  page.setDefaultTimeout(9000);
+  try {
+    await page.goto(catalog + 'tests/meeting-role');
+    await action('start-test').press('Enter');
+    for (let i = 0; i < 5; i++) {
+      await page.keyboard.press('1');
+      await action('next-question').press('Enter');
+    }
+    await action('candidate-save').press('Enter');
+    await modal.getByRole('button', { name: '已保存摘要' }).waitFor();
+    const raw = await read(page);
+    const names = JSON.parse(raw)[0].winners.map(w => w.name);
+    assert.equal(names.length, 5);
+    await page.goto(history);
+    await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+    const opener = page.locator('[data-action=candidate-history][data-record-id=meeting-role]');
+    for (const height of [568, 240]) {
+      await page.setViewportSize({ width: 320, height });
+      await opener.press('Enter');
+      const heading = modal.locator('.mq-history-reader h2:focus');
+      await heading.waitFor();
+      assert.equal(await heading.textContent(), names.join('、'));
+      const rect = await heading.evaluate(async node => {
+        await document.fonts.ready;
+        await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+        const { top, bottom, height } = node.getBoundingClientRect();
+        return { top, bottom, height };
+      });
+      console.log(JSON.stringify({ scenario: 'large-history-heading', height, rect }));
+      assert.ok(rect.top >= -1 && (rect.height > height ? rect.top <= 1 : rect.bottom <= height + 1),
+        'The focused history heading must fit or start at the top when taller than the screen');
+      await action('close-modal').press('Enter');
+      await page.locator('#test-modal').waitFor({ state: 'hidden' });
+      assert.equal(await read(page), raw);
+    }
+  } finally { await page.close(); }
+}
+
 let browser;
 try {
   browser = await engine.launch({ executablePath });
   console.log(JSON.stringify({ scope: internal ? 'C' : 'A', engine: engine.name(), version: browser.version(),
     digest: createHash('sha256').update(manifest).digest('hex') }));
+  await checkLargeHistory(browser);
   for (const [answers, winners] of cases) await check(browser, answers, winners);
 } finally {
   await browser?.close();
