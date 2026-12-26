@@ -148,9 +148,78 @@ async function journey(browser, viewport) {
   }
 }
 
+async function largeShare(browser) {
+  const page = await browser.newPage({ viewport: { width: 568, height: 320 }, hasTouch: true, reducedMotion: 'reduce' });
+  const action = name => page.locator('[data-action="' + name + '"]');
+  const download = action('candidate-download');
+  const toggle = action('candidate-share-toggle');
+  const key = stroke => page.keyboard.press(stroke);
+  try {
+    await page.goto(site.origin + '/candidate/tests/spirit-animal/');
+    await action('start-test').press('Enter');
+    for (const digit of '3443422143') {
+      await key(digit);
+      await action('next-question').press('Enter');
+    }
+    await action('candidate-share').waitFor();
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await action('candidate-report-actions').press('Enter');
+    await key('Enter');
+    await page.locator('canvas[data-card-variant="invite"]').waitFor();
+    await key('Tab');
+    // Tab can leave the checkbox just above the bottom edge. A repeated
+    // press must not land on a download button moved by the first tap.
+    const downloads = [];
+    page.on('download', item => downloads.push(item.suggestedFilename()));
+    for (const pointer of [page.mouse, page.touchscreen]) {
+      const { x, y, width, height } = await toggle.boundingBox();
+      const point = [Math.round(x + width / 2), Math.round(y + height / 2)];
+      const tap = () => pointer === page.mouse ? pointer.click(...point) : pointer.tap(...point);
+      await tap();
+      assert.ok(await toggle.isChecked());
+      assert.ok(await toggle.evaluate((node, [x, y]) => document.elementFromPoint(x, y) === node, point),
+        'The checkbox must stay at the original pointer position');
+      await tap();
+      assert.equal(await toggle.isChecked(), false);
+      await page.locator('canvas[data-card-variant="invite"]').waitFor();
+    }
+    assert.deepEqual(downloads, []);
+    await key('Space');
+    const scope = page.locator('#mq-share-scope');
+    await page.locator('canvas[data-card-variant="tie"]').waitFor();
+    assert.match(await scope.innerText(), /将加入全部 9 个并列角色/);
+    await firstScreen(page.locator('.mq-share-select'));
+    await firstScreen(scope);
+    await firstScreen(download);
+    await key('Tab');
+    await firstScreen(scope);
+    assert.ok(await download.evaluate(node => node === document.activeElement));
+    await key('Shift+Tab');
+    await key('Space');
+    assert.equal(await toggle.isChecked(), false);
+    assert.equal(await scope.count(), 0);
+    await firstScreen(download);
+    await key('Tab');
+    const canvas = page.locator('canvas[data-card-variant="invite"]');
+    await canvas.evaluate(node => {
+      node.toBlob = callback => { delete node.toBlob; requestAnimationFrame(() => callback(null)); };
+    });
+    await key('Enter');
+    const status = page.locator('[data-candidate-download-feedback] [role=status]');
+    await status.filter({ hasText: '重试' }).waitFor();
+    await firstScreen(download);
+    await firstScreen(status);
+    assert.ok(await download.evaluate(node => node === document.activeElement));
+    console.log(JSON.stringify({ scenario: 'large-share', roles: 9, withdrawn: true, failureInView: true }));
+  } finally {
+    await page.close();
+  }
+}
+
 let browser;
 try {
   browser = await engine.launch({ executablePath });
+  await largeShare(browser);
   await journey(browser, { width: 320, height: 568 });
   await journey(browser, { width: 1440, height: 900 });
 } finally {
