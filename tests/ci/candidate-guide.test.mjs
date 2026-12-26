@@ -38,9 +38,15 @@ test('default owner instructions match the checked-in launcher and candidate inv
   const rows = [...script.matchAll(/^ +['"]?([a-z0-9-]+)['"]? += @\{ Count = (\d+); +Files = (\d+); Digest = '([a-f0-9]+)'/gm)];
   const tuples = rows.map(([, name, count, files, digest]) => [name, Number(count), Number(files), digest]);
   assert.deepEqual(tuples, profiles.profiles.map(p => [p.name, p.catalog.length, p.file_count, p.manifest_sha256]));
-  assert.ok(script.includes(profiles.editor_css_sha256));
+  assert.equal(profiles.editor_css_sha256, profiles.workbench_assets['editor.css']);
+  for (const [file, digest] of Object.entries(profiles.workbench_assets)) {
+    assert.ok(script.includes("'" + file + "' = '" + digest + "'"));
+    if (git('rev-parse', '--is-shallow-repository').toString().trim() === 'false') {
+      assert.equal(sha(git('show', profiles.commit + ':scripts/content-workbench/' + file)), digest);
+    }
+  }
   assert.ok(guide.includes(profiles.profiles.find(p => p.name === 'five').manifest_sha256));
-  for (const name of ['five','v32','workbench']) assert.ok(guide.includes('`' + name + '`'));
+  for (const name of [...profiles.profiles.map(p => p.name), 'workbench', 'pair-turn']) assert.ok(guide.includes('`' + name + '`'));
 });
 
 test('owner acceptance task references the same rebuild and its verification record', () => {

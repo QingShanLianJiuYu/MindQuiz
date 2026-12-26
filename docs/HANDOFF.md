@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　MQD-183 运行中，现有指南 2/2，开发预览 200。先执行下方 Git 核对和 `node --test tests/ci/candidate-guide.test.mjs`，再 `node scripts/serve-product-candidate.mjs`。实测 3421422313 的「预览角色卡」进入默认邀请，团队 11111 无明细。见[改前记录](evidence/v44/before/screens.jsonl)。下一步补固定向量、修改报告和分享。工作台及内容审查独立并行，正式权重不变。
+**当前断点**　受测产品 1c2e569，固定脚本 c6aa97c。MQD-183 至 186 见[队列](TASK_QUEUE.json)。干净检出复建六套并核对文件，一次误拿更早键盘版本比对被拒，切换到同源清单后通过。下一条命令 `node --test tests/ci/candidate-guide.test.mjs`，随后从 [RC15](RC15.md) 首段验证下载、启动、实际浏览器及停止。待归档合并后实屏、托管结果和独立复核，未签实机。当前修改仅说明与测试。
 
 ## 当前体验与研发恢复
 
