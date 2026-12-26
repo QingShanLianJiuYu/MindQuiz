@@ -6363,9 +6363,9 @@
       "depends_on": [
         "MQD-185"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "5927266d40b2a00fcc79b2ba81b3cb1b39cf6ec5",
-      "tested_code": null,
+      "tested_code": "54e70be3bcaf4eb59b549da9324c4b4e7891318d",
       "acceptance": [
         "键盘上移、下移和边界操作后仍在对应题目或选项，校验实际导出",
         "双引擎窄屏和大字检查控件位置，保留正常工作台流程"
@@ -6375,12 +6375,14 @@
         "scripts/content-workbench/editor.css"
       ],
       "evidence": [
-        "docs/evidence/v47/README.md"
+        "docs/evidence/v47/README.md",
+        "docs/evidence/v47/editor/README.md",
+        "docs/evidence/v47/editor/ci-results.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。54e70be 干净检出双引擎重排已过，继续核对导出、重导与工作台回归。"
+      "next": "集成源码双引擎通过。固定下载与托管由 MQD-192 核对。"
     },
     {
       "id": "MQD-191",
@@ -6392,9 +6394,9 @@
       "depends_on": [
         "MQD-187"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "78d5748b2b20e8fe3b92c830f8e6b59af4850d68",
-      "tested_code": null,
+      "tested_code": "54e70be3bcaf4eb59b549da9324c4b4e7891318d",
       "acceptance": [
         "快速重复确认只能清除已阅进度一次，留在空白第一题",
         "区分其他页新写入的真实冲突，未改动的单击、跨页和刷新继续通过"
@@ -6405,12 +6407,16 @@
       ],
       "evidence": [
         "docs/evidence/v47/restart/before-0.jsonl",
-        "docs/evidence/v47/restart/before-1.jsonl"
+        "docs/evidence/v47/restart/before-1.jsonl",
+        "docs/evidence/v47/restart/after-0.jsonl",
+        "docs/evidence/v47/restart/after-1.jsonl",
+        "docs/evidence/v47/combined/drafts-0.jsonl",
+        "docs/evidence/v47/combined/drafts-1.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。54e70be 快速激活两引擎通过，待全套跨页冲突回归。"
+      "next": "集成源码双引擎通过。固定下载与托管由 MQD-192 核对。"
     },
     {
       "id": "MQD-192",
@@ -6438,12 +6444,72 @@
         "scripts/candidate-delivery/Rebuild-MindQuiz.ps1"
       ],
       "evidence": [
-        "docs/evidence/v47/profiles.json"
+        "docs/evidence/v47/profiles.json",
+        "docs/evidence/v47/README.md"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。Linux 51890670126 中 heldActivation 过早离页，退出 1。5082c49 等待已保存摘要且核实实际内容，产品未变。复查 51891089192 与 Windows 51890909416。"
+    },
+    {
+      "id": "MQD-193",
+      "stage": "V4.8",
+      "title": "并列标题和保存提示支持邻近的反向导航",
+      "user_value": "浏览长报告时按 Shift+Tab 能回到前一个可操作项。",
+      "track": "A",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-188"
+      ],
+      "status": "RUNNING",
+      "started_from": "54e70be3bcaf4eb59b549da9324c4b4e7891318d",
+      "acceptance": [
+        "双引擎从第一项标题与保存提示反向导航回到最近可见控件",
+        "保留前后边界循环、推荐返回与确认弹窗焦点"
+      ],
+      "files": [
+        "js/main.js",
+        "tests/ci/product-report-return-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/evidence/v48/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "先核对指南，再实测 664c37c 下载并核对各入口。Linux 工作流 51890670126 另验。"
+      "next": "在 54e70be 五项重现从标题跳至页末，补焦点断言。"
+    },
+    {
+      "id": "MQD-194",
+      "stage": "V4.8",
+      "title": "独立测试刷新后回到介绍页开头",
+      "user_value": "结束一次独立体验后，读者能从第一行了解下一次作答。",
+      "track": "A",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-185",
+        "MQD-189"
+      ],
+      "status": "RUNNING",
+      "started_from": "54e70be3bcaf4eb59b549da9324c4b4e7891318d",
+      "acceptance": [
+        "从报告下方刷新，标题同时聚焦和可见，答卷不残留",
+        "核对其余 D、五项和工作台的隔离，区分真实刷新和模拟回退"
+      ],
+      "files": [
+        "scripts/content-workbench",
+        "tests/ci/workbench-cases-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/evidence/v48/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "独立复核 D 入口的滚动恢复及刷新前后实际焦点。"
     }
   ]
 }

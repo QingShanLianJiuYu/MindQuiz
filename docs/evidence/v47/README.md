@@ -33,3 +33,10 @@
 ## 复评 · MQD-191
 
 [横屏与漏答焦点](question-focus/README.md)在 78d5748 通过。复查同一版本主动保留进度后快速重答，两个浏览器分别出现清除已完成、却回到介绍并提示进度变化。首次确认和第二次激活之间相隔不足 10 毫秒，在[Chromium](restart/before-0.jsonl)和[WebKit](restart/before-1.jsonl)分别用两个完整按下和松开周期重现。单击及普通双击对照通过。两次同步程序点击也能触发。这是极端输入时序，不能推算真实发生率。未越过删除授权，但会显示错误状态，应在更改任何存储语义前先消除重复请求。
+
+## MQD-190 至 192 · 集成后复核
+
+- [工作台编辑、排序与导出](editor/README.md)及[回归](editor/ci-results.json)。移动后所需的重新定位从 30 次 Tab 降为 0。320 宽双倍字号 Chromium 收起的原生菜单只能显示长标题开头，展开可看选项。
+- 54e70be 清除时暂时禁用本轮已核对的重答和继续按钮。针对同一题重复请求的测试在 78d5748 先失败。两引擎各[五种操作](restart/after-0.jsonl)和[对照](restart/after-1.jsonl)都进入空白第一题。包括模拟同步双激活以及驱动按两次 Enter。独立执行 product-draft-conflicts-browser，各 16 个场景通过，[Chromium](combined/drafts-0.jsonl)、[WebKit](combined/drafts-1.jsonl)。
+- [五项及存储拒绝](combined/five.json)与[横屏焦点](combined/focus-0.jsonl)、[WebKit 对照](combined/focus-1.jsonl)来自 54e70be 干净检出。已复核新增三份 D、编辑器、目录版本差异。
+- 托管 Linux [51890670126](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51890670126) 检出 54e70be。product-candidate-touch-browser 在单独制品的 heldActivation 读到空历史，退出 1。原脚本误把保存按钮禁用当成写入成功，因异步保存中也会禁用。5082c49 等待“已保存摘要”，再校验记录 ID 和数量，保留删除后字节断言。本机[两引擎](combined/keys-0.jsonl)[复测](combined/keys-1.jsonl)各七项通过。另发起 51891089192，检查源码与制品不混记。

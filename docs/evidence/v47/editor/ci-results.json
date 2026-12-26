@@ -1,0 +1,222 @@
+{
+  "source": "54e70be3bcaf4eb59b549da9324c4b4e7891318d",
+  "manifest": "bcbff738c28f49bbcf7851cfb06562245c71215a2556ec06ba1440323459b721",
+  "unit": {
+    "total": 32,
+    "passed": 32
+  },
+  "ci": {
+    "chromium": {
+      "workbench-editor-browser": {
+        "browser": "chromium",
+        "version": "141.0.7390.37",
+        "embeddedBytes": 69318,
+        "invalidFiles": 3,
+        "reorderFocus": true,
+        "heldEnter": "single move",
+        "largeTextFits": true,
+        "reorderedKeys": "same version",
+        "incompleteWeight": "blocked",
+        "weightFocus": "precise",
+        "narrowCheckJump": true,
+        "scoreKeys": [
+          "theme",
+          "asset",
+          "duration"
+        ],
+        "exportedRevision": 2,
+        "pageErrors": 0
+      },
+      "workbench-cases-boundaries": {
+        "engine": "chromium",
+        "version": "141.0.7390.37",
+        "invalidFiles": 10,
+        "recovered": {
+          "selected": [
+            2,
+            1
+          ],
+          "restored": [
+            3,
+            4
+          ],
+          "retained": [
+            "v1  你的沟通风格是什么？",
+            "v2  你的沟通风格是什么？",
+            "v3  你的沟通风格是什么？"
+          ],
+          "rejected": {
+            "damaged": "草稿不是有效的 JSON 文件。",
+            "mixed": "文件属于不同测试，请分开导入。",
+            "conflicting": "版本冲突，同一版本有不同内容，整批导入已取消。请回到来源另存新版本。",
+            "oversized": "一次最多导入 12 份草稿。请分批选择。"
+          },
+          "cancellationKeptChanges": true,
+          "acceptedFiles": 12
+        },
+        "conflictsRejected": true,
+        "modifiedDraftRetained": true,
+        "markupInert": true,
+        "orderPreservedIds": true,
+        "confirmAndCancel": [
+          "question",
+          "option",
+          "result"
+        ],
+        "invalidScoreBlocked": true,
+        "result": "pass"
+      },
+      "workbench-progress-browser": {
+        "browser": "chromium",
+        "version": "141.0.7390.37",
+        "blank": {
+          "file": "recovery-note-v1.progress.json",
+          "bytes": 1411,
+          "checksum": "ba97297f4601e69404fcf66094c7d05ad23ff145e4cd2f2c80f4c76399003434",
+          "retained": [
+            "q2",
+            "q1"
+          ],
+          "normalVersion": 1,
+          "tied": [
+            "r1",
+            "r2"
+          ]
+        },
+        "copy": {
+          "file": "recovery-dialogue-v2.progress.json",
+          "checksum": "aafc51b7472b902aab41d142850bf6054a55791781ea44d5f4a3410edd1ef5ea",
+          "normalVersion": 2,
+          "previousVersion": 1,
+          "tied": [
+            "direct",
+            "expressive",
+            "amiable"
+          ]
+        },
+        "isolation": {
+          "rejected": {
+            "mixed": "请单独选择一份未完成稿。",
+            "reverse": "请单独选择一份未完成稿。",
+            "renamed": "草稿：草稿的层级或字段数量超过限制。",
+            "disguised": "未完成草稿文件格式不受支持。",
+            "stale": "未完成草稿摘要不一致。",
+            "weight": "questions.0.options.0.scores：权重须为 1 至 9 的整数，无分请留空。",
+            "rights": "rights：不支持此格式、计分、素材来源、保存或发行策略。",
+            "release": "publication：不支持此格式、计分、素材来源、保存或发行策略。",
+            "art": "theme：请选择本地主题素材。"
+          },
+          "mixedPreservesChanges": true,
+          "deniedBuilds": 2
+        },
+        "result": "pass"
+      }
+    },
+    "webkit": {
+      "workbench-editor-browser": {
+        "browser": "webkit",
+        "version": "26.0",
+        "embeddedBytes": 69318,
+        "invalidFiles": 3,
+        "reorderFocus": true,
+        "heldEnter": "single move",
+        "largeTextFits": true,
+        "reorderedKeys": "same version",
+        "incompleteWeight": "blocked",
+        "weightFocus": "precise",
+        "narrowCheckJump": true,
+        "scoreKeys": [
+          "theme",
+          "asset",
+          "duration"
+        ],
+        "exportedRevision": 2,
+        "pageErrors": 0
+      },
+      "workbench-cases-boundaries": {
+        "engine": "webkit",
+        "version": "26.0",
+        "invalidFiles": 10,
+        "recovered": {
+          "selected": [
+            2,
+            1
+          ],
+          "restored": [
+            3,
+            4
+          ],
+          "retained": [
+            "v1  你的沟通风格是什么？",
+            "v2  你的沟通风格是什么？",
+            "v3  你的沟通风格是什么？"
+          ],
+          "rejected": {
+            "damaged": "草稿不是有效的 JSON 文件。",
+            "mixed": "文件属于不同测试，请分开导入。",
+            "conflicting": "版本冲突，同一版本有不同内容，整批导入已取消。请回到来源另存新版本。",
+            "oversized": "一次最多导入 12 份草稿。请分批选择。"
+          },
+          "cancellationKeptChanges": true,
+          "acceptedFiles": 12
+        },
+        "conflictsRejected": true,
+        "modifiedDraftRetained": true,
+        "markupInert": true,
+        "orderPreservedIds": true,
+        "confirmAndCancel": [
+          "question",
+          "option",
+          "result"
+        ],
+        "invalidScoreBlocked": true,
+        "result": "pass"
+      },
+      "workbench-progress-browser": {
+        "browser": "webkit",
+        "version": "26.0",
+        "blank": {
+          "file": "recovery-note-v1.progress.json",
+          "bytes": 1411,
+          "checksum": "ba97297f4601e69404fcf66094c7d05ad23ff145e4cd2f2c80f4c76399003434",
+          "retained": [
+            "q2",
+            "q1"
+          ],
+          "normalVersion": 1,
+          "tied": [
+            "r1",
+            "r2"
+          ]
+        },
+        "copy": {
+          "file": "recovery-dialogue-v2.progress.json",
+          "checksum": "aafc51b7472b902aab41d142850bf6054a55791781ea44d5f4a3410edd1ef5ea",
+          "normalVersion": 2,
+          "previousVersion": 1,
+          "tied": [
+            "direct",
+            "expressive",
+            "amiable"
+          ]
+        },
+        "isolation": {
+          "rejected": {
+            "mixed": "请单独选择一份未完成稿。",
+            "reverse": "请单独选择一份未完成稿。",
+            "renamed": "草稿：草稿的层级或字段数量超过限制。",
+            "disguised": "未完成草稿文件格式不受支持。",
+            "stale": "未完成草稿摘要不一致。",
+            "weight": "questions.0.options.0.scores：权重须为 1 至 9 的整数，无分请留空。",
+            "rights": "rights：不支持此格式、计分、素材来源、保存或发行策略。",
+            "release": "publication：不支持此格式、计分、素材来源、保存或发行策略。",
+            "art": "theme：请选择本地主题素材。"
+          },
+          "mixedPreservesChanges": true,
+          "deniedBuilds": 2
+        },
+        "result": "pass"
+      }
+    }
+  }
+}

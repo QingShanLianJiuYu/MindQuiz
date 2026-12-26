@@ -1,0 +1,27 @@
+{"engine":"chromium","version":"141.0.7390.37","phase":"before","rev":"5927266d40b2a00fcc79b2ba81b3cb1b39cf6ec5","manifest":"d54adac2b7d5f9c9dcf5f0ae1918fde4a4143db10c6fd100388d5ad6ddeb0db8","editor":["65c2869d48bc447b9edaf3d808fac4ceff4fe65e4e2cd9ca2bb32e03d7353690","06e89d1fe6718b42c9c6898586ed6a9da7b08c274ffaf62867ca033140ea76d8"]}
+{"stage":"welcome","focus":"MindQuiz\n心测\n","ok":true,"visible":false,"box":[0,0,320,3714],"width":320,"x":0}
+{"stage":"basics","focus":"title","ok":true,"visible":true,"box":[49,194,271,375],"width":320,"x":0}
+{"stage":"q7→6","focus":"1","ok":false,"visible":true,"box":[49,172,134,257],"width":320,"x":0,"active":"6"}
+{"stage":"o3→2","focus":"1","ok":false,"visible":true,"box":[49,84,134,169],"width":320,"x":0,"active":"6"}
+{"returnTabs":30}
+{"stage":"o2→1","focus":"1","ok":false,"visible":true,"box":[49,326,134,411],"width":320,"x":0,"active":"6"}
+{"stage":"o1→2","focus":"1","ok":false,"visible":true,"box":[49,0,134,85],"width":320,"x":0,"active":"6"}
+{"stage":"o2→3","focus":"1","ok":false,"visible":true,"box":[49,0,134,85],"width":320,"x":0,"active":"6"}
+{"stage":"o3→4","focus":"1","ok":false,"visible":true,"box":[49,0,134,85],"width":320,"x":0,"active":"6"}
+{"stage":"cancel","focus":"删除选项4","ok":true,"visible":true,"box":[49,242,154,326],"width":320,"x":0,"active":"6"}
+{"stage":"deleteLastOption","focus":"1","ok":false,"visible":true,"box":[49,241,134,326],"width":320,"x":0,"active":"6"}
+{"stage":"deleteFirstOption","focus":"1","ok":false,"visible":true,"box":[49,241,134,326],"width":320,"x":0,"active":"6"}
+{"stage":"addOption","focus":"questions.5.options.2.text","ok":true,"visible":true,"box":[49,241,271,401],"width":320,"x":0,"active":"6"}
+{"stage":"deleteMiddleQ","focus":"1","ok":false,"visible":true,"box":[49,0,134,85],"width":320,"x":0,"active":"6"}
+{"stage":"q2→1","focus":"1","ok":false,"visible":true,"box":[49,172,134,257],"width":320,"x":0,"active":"1"}
+{"stage":"q1→2","focus":"1","ok":false,"visible":true,"box":[49,70,134,155],"width":320,"x":0,"active":"2"}
+{"stage":"addQuestion","focus":"questions.9.question","ok":true,"visible":true,"box":[49,242,271,402],"width":320,"x":0,"active":"10"}
+{"stage":"deleteLastQ","focus":"1","ok":false,"visible":true,"box":[49,241,134,326],"width":320,"x":0,"active":"9"}
+{"stage":"deleteResult","focus":"狼","ok":false,"visible":true,"box":[49,242,134,327],"width":320,"x":0,"active":"狼"}
+{"stage":"addResult","focus":"results.r1.name","ok":true,"visible":true,"box":[49,429,271,514],"width":320,"x":0,"active":"r1"}
+{"stage":"deleteLastResult","focus":"狼","ok":false,"visible":true,"box":[49,242,134,327],"width":320,"x":0,"active":"狼"}
+{"stage":"invalid","focus":"feedback","ok":true,"visible":true,"box":[49,44,271,524],"width":320,"x":0,"active":"9"}
+{"stage":"weight","focus":"questions.8.options.0.scores.lion","ok":true,"visible":true,"box":[170,242,271,326],"width":320,"x":0,"active":"9"}
+{"weight":[99,99,"15.36px 23.04px","32px"]}
+{"widths":{"basics-390":0,"basics-568":0,"basics-780":172,"basics-1024":0,"basics-1280":0,"basics-320":0,"questions-390":0,"questions-568":0,"questions-780":0,"questions-1024":0,"questions-1280":0,"questions-320":0,"results-390":0,"results-568":0,"results-780":172,"results-1024":0,"results-1280":0,"results-320":0}}
+{"bad":["q7→6","o3→2","o2→1","o1→2","o2→3","o3→4","deleteLastOption","deleteFirstOption","deleteMiddleQ","q2→1","q1→2","deleteLastQ","deleteResult","deleteLastResult","basics-780","results-780"],"errors":[]}

@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import {resolve,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
+import {mkdirSync} from 'node:fs';
+const [dir,out,engine]=process.argv.slice(2);
+mkdirSync(out,{recursive:true});
+const {startContentInspector}=await import(pathToFileURL(resolve('scripts/serve-content-inspector.mjs')));
+const pw=createRequire(resolve(process.env.QA_BROWSER_DIR,'package.json'))('playwright');
+const site=await startContentInspector({profile:'v32',directory:resolve(dir)});
+let browser;
+try {
+  browser=await pw[engine].launch({executablePath:process.env['MQ_'+engine.toUpperCase()+'_EXECUTABLE']});
+  const page=await browser.newPage({viewport:{width:320,height:568},locale:'zh-CN',reducedMotion:'reduce'});
+  const errors=[];
+  page.setDefaultTimeout(15000);
+  page.on('pageerror',err=>errors.push(err.message));
+  await page.goto(site.origin+'/content-workbench/');
+  await page.locator('#revise').waitFor();
+  await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+  await page.locator('#source').selectOption('meeting-role');
+  await page.locator('#source').evaluate(el=>el.scrollIntoView({block:'center'}));
+  await page.screenshot({path:join(out,engine+'-source.png')});
+  const ok=selector=>page.locator(selector).evaluate(el=>document.activeElement===el);
+  const enter=async (selector,target)=>{
+    await page.locator(selector).press('Enter');
+    if(target)assert.ok(await ok(target),target);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  };
+  await page.locator('#new-id').fill('first-item');
+  await enter('#blank');
+  await enter('#questions');
+  const q='[data-path="questions.0.question"]';
+  await enter('#add-question',q);
+  await page.keyboard.type('A');
+  await page.keyboard.down('Enter');await page.keyboard.down('Enter');await page.keyboard.up('Enter');
+  await page.keyboard.type('B');
+  assert.equal(await page.locator(q).inputValue(),'A\n\nB');
+  await enter('#add-option','[data-path="questions.0.options.2.text"]');
+  await page.keyboard.type('X');
+  await enter('[data-option-up="2"]','[data-option-up="1"]');
+  await page.keyboard.down('Enter');await page.keyboard.down('Enter');await page.keyboard.up('Enter');
+  assert.equal(await page.locator('[data-path="questions.0.options.0.text"]').inputValue(),'X');
+  page.once('dialog',d=>d.accept());
+  await enter('#delete-question','#add-question');
+  assert.equal(await page.locator('[data-q]').count(),0);
+  await enter('#add-question',q);
+  assert.equal(await page.locator(q).inputValue(),'');
+  await enter('#results');
+  assert.ok(await page.locator('#delete-result').isDisabled());
+  await enter('#add-result','[data-path="results.r3.name"]');
+  page.once('dialog',d=>d.accept());
+  await enter('#delete-result','[data-r="r2"]');
+  assert.ok(await page.locator('#delete-result').isDisabled());
+  assert.deepEqual(errors,[]);
+  console.log(JSON.stringify({engine,version:browser.version(),blankToFirst:true,typedRepeatedNewlines:true,
+    firstOptionTextPreserved:true,deleteOnlyQuestion:true,adjacentResult:true,minResults:2,errors}));
+} finally {await browser?.close();await site.close()}
