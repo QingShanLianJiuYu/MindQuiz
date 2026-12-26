@@ -1062,6 +1062,25 @@ async function verifyCardLayouts(page, site) {
   }, { names: animalNames, scopedIds: testIds });
 }
 
+async function verifyGuardedExit(page, site) {
+  await openIntro(page, site, testIds[0]);
+  await action(page, 'start-test').press('Enter');
+  await action(page, 'select-option').first().press('Enter');
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await action(page, 'close-modal').press('Enter');
+  const exit = page.locator('[data-confirm="exit"]');
+  const { width, height } = page.viewportSize();
+  for (const button of [page.locator('[data-confirm="cancel"]'), exit]) {
+    await button.scrollIntoViewIfNeeded();
+    const rect = await button.boundingBox();
+    assert.ok(rect.x >= 0 && rect.x + rect.width <= width && rect.y >= 0 && rect.y + rect.height <= height,
+      'Both exit choices must be reachable at double text size');
+  }
+  await exit.tap();
+  await page.locator('#test-modal').waitFor({ state: 'hidden' });
+  return { viewport: [width, height], textScale: 2 };
+}
+
 async function verifyShortScreenBrand(page, site) {
   await page.goto(site.url);
   const chineseName = page.locator('nav .mq-brand-zh');
@@ -1413,6 +1432,8 @@ async function runGuardedCandidateJourneys() {
     record('candidate marker guard', queryGuard);
     record('short-screen brand and favicon', await observePage(browser, site, viewports.at(-1),
       page => verifyShortScreenBrand(page, site)));
+    record('guarded exit at double text size', await observePage(browser, site, { width: 320, height: 568, touch: true },
+      page => verifyGuardedExit(page, site)));
     record('direct mobile intro waits for layout CSS', await observePage(browser, site, viewports[1],
       page => verifyCandidateStylesBeforeIntro(page, site, testIds.includes('ei-person') ? 'ei-person' : testIds[0])));
     const invitationHashes = new Set();

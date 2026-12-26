@@ -79,6 +79,22 @@ try {
 
   const json = JSON.stringify(draft);
   await upload(json, true);
+  // The generic pale hover background must not hide white preview text.
+  const preview = page.locator('#preview');
+  await preview.hover();
+  const contrast = await preview.evaluate(button => {
+    const luminance = color => {
+      const [r, g, b] = color.match(/[\d.]+/gu).map(value => Number(value) / 255)
+        .map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const style = getComputedStyle(button);
+    const ink = luminance(style.color);
+    const paper = luminance(style.backgroundColor);
+    return (Math.max(ink, paper) + 0.05) / (Math.min(ink, paper) + 0.05);
+  });
+  assert.ok(contrast >= 4.5, 'Preview hover text contrast: ' + contrast.toFixed(2));
+
   // The content, scoring, and report digests agree. Merely reordering fields,
   // unlike changing the sequence of options or results, is not a conflict.
   const reordered = { name: draft.name, ...draft, source: { versions: draft.source.versions, id: draft.source.id } };

@@ -695,6 +695,24 @@ body {
   transition: all 0.3s;
 }
 
+/* 隔离预览使用旧页面样式，大字下仍需完整查看退出提示和两个选项。 */
+.mq-product .confirm-dialog .confirm-box {
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: min(1.5rem, 6vw, 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.mq-product .confirm-dialog .confirm-actions {
+  flex-wrap: wrap;
+}
+
+.mq-product .confirm-dialog .confirm-actions button {
+  min-height: 44px;
+  padding: .45rem .75rem;
+}
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }

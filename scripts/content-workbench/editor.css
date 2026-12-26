@@ -74,6 +74,7 @@ body { margin: 0; }
 #editor button.primary, #editor button#revise, #editor .picker button[aria-pressed=true] {
   background: var(--green); color: #fff; border-color: var(--green);
 }
+#editor button.primary:hover:enabled { background: var(--ink); }
 #editor :focus-visible, #pause-preview:focus-visible { outline: 3px solid #b05a32; outline-offset: 2px; }
 #editor .tools { justify-content: space-between; gap: 1rem; }
 #editor .tools p { margin-top: .3rem; }
