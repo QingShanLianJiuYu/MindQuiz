@@ -68,11 +68,14 @@ async function heldActivation() {
     const details = page.locator('[data-result-key=fox] .mq-breakdown');
     await details.locator('summary').press('Enter');
     await action('candidate-save').press('Enter');
-    await page.locator('[data-action=candidate-save]:disabled').waitFor();
+    // Saving also disables the button while the storage lock is pending.
+    await page.getByRole('button', { name: '已保存摘要', exact: true }).waitFor();
+    assert.ok(await action('candidate-save').isDisabled());
     assert.ok(await details.evaluate(node => node.open), 'saving a summary preserves the full scoring view');
     await page.goto(site.origin + '/candidate/#history-section');
     const initial = await raw();
     assert.ok(initial);
+    assert.deepEqual(JSON.parse(initial).map(entry => entry.testId), ['spirit-animal']);
     const confirm = action('candidate-remove-confirm');
     await repeatAfterTab(action('candidate-clear-history'), confirm);
     assert.equal(await raw(), initial);

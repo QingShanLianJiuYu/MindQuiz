@@ -14,7 +14,7 @@ assert.equal(sha(raw), receipt.manifestSha256);
 const manifest = JSON.parse(raw);
 const five = receipt.profile === 'five';
 assert.equal(receipt.source.checkoutDirty, false);
-const pinned = JSON.parse(await readFile(new URL('./profiles.json', import.meta.url)));
+const pinned = JSON.parse(await readFile(process.argv[6] || new URL('./profiles.json', import.meta.url)));
 assert.equal(receipt.source.commit, pinned.commit);
 assert.ok(['five','v32'].includes(receipt.profile));
 assert.equal(receipt.manifestSha256, pinned.profiles.find(p=>p.name===receipt.profile).manifest_sha256);

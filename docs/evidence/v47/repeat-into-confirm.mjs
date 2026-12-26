@@ -42,7 +42,7 @@ try {
   await btn('start-test').press('Enter');
   for (const key of '14253') {await p.keyboard.press(key);await btn('next-question').press('Enter');}
   await btn('candidate-save').press('Enter');
-  await p.locator('[data-action=candidate-save]:disabled').waitFor();
+  await p.getByRole('button',{name:'已保存摘要',exact:true}).waitFor();
   await p.goto(site.url+'#history-section');
   await btn('candidate-clear-history').waitFor();
   const key='mindquiz.p02-r01.history';
