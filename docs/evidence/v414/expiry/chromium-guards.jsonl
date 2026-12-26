@@ -1,0 +1,10 @@
+{"event":"metadata","manifest":"a886afa258028e0e004d8f4977f2be8c149b75b8588cc7ac2c6108c367e607ff","viewport":{"width":390,"height":844},"engine":"chromium","version":"141.0.7390.37","playwright":"1.56.1","clock":"fixedDate+nativeTimers","input":"touch"}
+{"event":"pass","mode":"discard","warning":"确定要退出吗？\n\n无法确认本机进度与本页一致。本页未保存的选择会在退出后丢失。\n\n继续答题\n放弃并退出","discarded":true,"noResume":true}
+{"event":"pass","mode":"other-delete","explicitRetryBlocked":true,"otherPageBytesPreserved":true,"message":"本机进度已在别处更改。本页已停止保存，仍可继续答题。"}
+{"event":"pass","mode":"other-expired","explicitRetryBlocked":true,"otherPageBytesPreserved":true,"message":"本机进度已在别处更改。本页已停止保存，仍可继续答题。"}
+{"event":"pass","mode":"other-edit","explicitRetryBlocked":true,"otherPageBytesPreserved":true,"message":"本机进度已在别处更改。本页已停止保存，仍可继续答题。"}
+{"event":"pass","mode":"new-writer","explicitRetryBlocked":true,"otherPageBytesPreserved":true,"message":"本机进度已在别处更改。本页已停止保存，仍可继续答题。"}
+{"event":"tap","mode":"edit-opt-in","warning":"确定要退出吗？\n\n无法确认本机进度与本页一致。本页未保存的选择会在退出后丢失。\n\n继续答题\n放弃并退出","automaticWrite":false,"message":"本机进度已在别处更改。本页已停止保存，仍可继续答题。","enabled":false,"stored":false}
+{"event":"fail","mode":"edit-opt-in","reason":"Explicit tap after own expiry must enable saving\n\nfalse !== true\n","errors":[]}
+{"event":"tap","mode":"prompt-expiry","warning":"确定要退出吗？\n\n无法确认本机进度与本页一致。本页未保存的选择会在退出后丢失。\n\n继续答题\n放弃并退出","automaticWrite":false,"message":"本机进度已在别处更改。本页已停止保存，仍可继续答题。","enabled":false,"stored":false}
+{"event":"fail","mode":"prompt-expiry","reason":"Explicit tap after own expiry must enable saving\n\nfalse !== true\n","errors":[]}

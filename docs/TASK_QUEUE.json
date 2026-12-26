@@ -7529,7 +7529,7 @@
       ],
       "status": "RUNNING",
       "started_from": "1c22032d56b2c2749513d3fea62ca0eee2cd155a",
-      "tested_code": null,
+      "tested_code": "9ec39e5d7851e2715e129dda73ad22ed06f5870e",
       "acceptance": [
         "用 332121 和只改第一题的 134121、334121、234121 对照，回忆只贡献辅分时说明主分来源，不能说全部来自意愿",
         "344134 并列各自判断。遍历 4096 份与原版比较，保留题库版本、正式评分、次序、明细、小行动与旧版报告",
@@ -7555,12 +7555,52 @@
         "docs/evidence/v414/initial/README.md",
         "docs/evidence/v414/final/working.json",
         "docs/evidence/v414/final/comparison.json",
-        "docs/evidence/v414/final/jump-checked.json"
+        "docs/evidence/v414/final/jump-checked.json",
+        "docs/evidence/v414/final/checked.json",
+        "docs/evidence/v414/final/chromium-switch.jsonl",
+        "docs/evidence/v414/final/webkit-switch.jsonl"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。9feebf5 初稿大字说明下沿 718.84，压短并加双引擎跳转回归。以 320×568 样本复核，继续干净检出与托管。"
+      "next": "已实现待验证。受测 9ec39e5 干净检出 229 项通过，两版目录一致。五项和十二项双引擎各 8 项，继续核对 51905913741 与 51905912352。"
+    },
+    {
+      "id": "MQD-222",
+      "stage": "V4.14",
+      "title": "本页清除到期进度后允许再次明确选择保留",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "保持标签页打开逾一天，退出前发现进度过期，仍能继续答题并主动保存，不必重做。",
+      "depends_on": [
+        "MQD-217"
+      ],
+      "status": "RUNNING",
+      "started_from": "9ec39e5d7851e2715e129dda73ad22ed06f5870e",
+      "tested_code": null,
+      "acceptance": [
+        "受控时钟前后核验 24 小时边界，退出时准确告知过期，继续答题保留选择但不自动写回",
+        "本页删除的同一份到期原文，重新明确勾选才创建新的 24 小时记录。恢复同一题及全部选择",
+        "退出确认期间跨过到期点需再次决定，其他页更改、清除、存取受阻不误删或覆盖。双引擎测试默认和内部目录"
+      ],
+      "files": [
+        "js/productStorage.js",
+        "js/main.js",
+        "tests/ci/product-storage.test.mjs",
+        "tests/ci/product-draft-conflicts-browser.mjs",
+        "scripts/internal-candidate/relationship-extension.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v414/expiry/README.md",
+        "docs/evidence/v414/expiry/RESULT.md",
+        "docs/evidence/v414/expiry/checks.json",
+        "docs/evidence/v414/expiry/comparison.json",
+        "docs/evidence/v414/expiry/checksums.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。匹配到期原文并确认已清除，独立双引擎各 15 项通过。下一步从产品提交复建核对。"
     }
   ]
 }

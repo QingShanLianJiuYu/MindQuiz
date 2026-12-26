@@ -28,3 +28,9 @@
 | WebKit | [实屏](initial/jump/v4-webkit-320-200.png) | [实屏](final/jump/v4-webkit-320-200.png) | 553 |
 
 [六个视图的测量](final/jump-checked.json)与原始 v3 对照，只有连接增加提示。可在 320 宽看到标题、主辅分和完整说明，继续向下仍需滚动查看依据、例子与行动。此处为模拟屏幕与根字号，系统字体需真机另验。
+
+9ec39e5 新检出完成 229 项自动检查，五项和十二项与受测目录逐字节相同。两引擎各跑 11 份实答并[复核 14 个结果](final/checked.json)，再做同地址的[升级](final/chromium-switch.jsonl)和[回退](final/webkit-switch.jsonl)，每个引擎均实际切换两个方向。新版标题、主辅分和说明在并列跳转时可见。报告返回检查在[五项 Chromium](final/report-five-0.jsonl)、[五项 WebKit](final/report-five-1.jsonl)、[内部 Chromium](final/report-v32-0.jsonl)、[内部 WebKit](final/report-v32-1.jsonl)各 8 项通过。
+
+## MQD-222 · 过期后保留本次选择
+
+[复现、实现与验证](expiry/README.md) · [时钟和双页独立验证](expiry/RESULT.md)。从退出弹窗返回，可以继续之前的选择。只有重新勾选且未出现另一页的更改时，才重新保留进度。

@@ -473,6 +473,48 @@ async function largeExit(page) {
   await page.locator('#test-modal').waitFor({ state: 'hidden' });
 }
 
+async function expiredExit(page, writer, scenario) {
+  const clock = page.context().clock;
+  await clock.setFixedTime(new Date('2026-01-01T00:00:00Z'));
+  const stored = JSON.parse(await prepare(page, 2));
+  const opened = scenario === 'expired-open';
+  if (opened) {
+    await clock.setFixedTime(new Date(stored.expiresAt - 1));
+    await page.keyboard.press('Escape');
+    assert.match(await page.locator('#quiz-exit-message').innerText(), /已保存/);
+  }
+  await clock.setFixedTime(new Date(stored.expiresAt));
+  if (opened) {
+    await page.locator('[data-confirm=exit]').press('Enter');
+    assert.ok(await page.locator('[data-confirm=cancel]:focus').count());
+  } else await page.keyboard.press('Escape');
+  assert.equal(await read(page), null);
+  assert.match(await page.locator('#quiz-exit-message').innerText(), /过期/);
+  await page.locator('[data-confirm=cancel]').press('Enter');
+  await checkProgress(page, 2, 2, fox[1]);
+  assert.equal(await draft(page).isChecked(), false);
+  assert.match(await page.locator('[data-candidate-draft-status]').innerText(), /过期/);
+  await press(page, 'next-question');
+  await select(page, fox[2]);
+  assert.equal(await read(page), null, 'No automatic renewal on the next answer');
+  if (scenario === 'expired-replaced') {
+    const fresh = await prepare(writer, 1);
+    await draft(page).press('Space');
+    await page.locator('.mq-draft:not([aria-busy="true"])').waitFor();
+    assert.equal(await draft(page).isChecked(), false);
+    assert.equal(await read(page), fresh, 'Do not overwrite a new draft after expiry');
+    return;
+  }
+  await draft(page).press('Space');
+  await saved(page);
+  const fresh = JSON.parse(await read(page));
+  assert.equal(fresh.expiresAt, stored.expiresAt + 86400000);
+  assert.equal(Object.keys(fresh.choices).length, 3);
+  await intro(page);
+  await press(page, 'resume-test');
+  await checkProgress(page, 3, 3, fox[2]);
+}
+
 async function restart(first, writer, repeated = false) {
   const other = 'communication-style';
   const keep = await prepare(writer, 1, true, other);
@@ -498,7 +540,7 @@ async function restart(first, writer, repeated = false) {
 console.log(JSON.stringify({ engine: engine.name(), version: browser.version(),
   digest: createHash('sha256').update(manifest).digest('hex') }));
 try {
-  for (const scenario of ['save-again', 'idle-clear', 'idle-edit', 'intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
+  for (const scenario of ['expired-local', 'expired-open', 'expired-replaced', 'save-again', 'idle-clear', 'idle-edit', 'intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
     'revised-restart', 'revised-resume', 'cleared-resume', 'exit-continue', 'exit-confirm', 'exit-repeat', 'large-exit', 'exit-large', 'large-receipt',
     'refused-clear', 'refused-replaced', 'refused-finish', 'late-removal']) {
     const viewport = scenario === 'large-exit' ? { width: 320, height: 568 }
@@ -509,7 +551,8 @@ try {
     try {
       const first = await context.newPage();
       const writer = await context.newPage();
-      if (scenario === 'save-again') await resumeSaving(first);
+      if (scenario.startsWith('expired-')) await expiredExit(first, writer, scenario);
+      else if (scenario === 'save-again') await resumeSaving(first);
       else if (scenario.startsWith('idle-')) await idleAfterSave(first, writer, scenario === 'idle-clear');
       else if (scenario === 'intro') await staleIntro(first, writer);
       else if (scenario === 'restart') await restart(first, writer);

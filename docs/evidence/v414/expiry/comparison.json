@@ -1,0 +1,90 @@
+{
+  "chromium": {
+    "before": {
+      "pass": 11,
+      "fail": 4,
+      "tests": {
+        "local-exit": "fail",
+        "sleep-exit": "fail",
+        "normal": "pass",
+        "reopen": "pass",
+        "old-intro": "pass",
+        "renewed": "pass",
+        "exit-open": "pass",
+        "edit": "pass",
+        "discard": "pass",
+        "other-delete": "pass",
+        "other-expired": "pass",
+        "other-edit": "pass",
+        "new-writer": "pass",
+        "edit-opt-in": "fail",
+        "prompt-expiry": "fail"
+      }
+    },
+    "after": {
+      "pass": 15,
+      "fail": 0,
+      "tests": {
+        "local-exit": "pass",
+        "sleep-exit": "pass",
+        "normal": "pass",
+        "reopen": "pass",
+        "old-intro": "pass",
+        "renewed": "pass",
+        "exit-open": "pass",
+        "edit": "pass",
+        "discard": "pass",
+        "other-delete": "pass",
+        "other-expired": "pass",
+        "other-edit": "pass",
+        "new-writer": "pass",
+        "edit-opt-in": "pass",
+        "prompt-expiry": "pass"
+      }
+    }
+  },
+  "webkit": {
+    "before": {
+      "pass": 11,
+      "fail": 4,
+      "tests": {
+        "local-exit": "fail",
+        "sleep-exit": "fail",
+        "normal": "pass",
+        "reopen": "pass",
+        "old-intro": "pass",
+        "renewed": "pass",
+        "exit-open": "pass",
+        "edit": "pass",
+        "discard": "pass",
+        "other-delete": "pass",
+        "other-expired": "pass",
+        "other-edit": "pass",
+        "new-writer": "pass",
+        "edit-opt-in": "fail",
+        "prompt-expiry": "fail"
+      }
+    },
+    "after": {
+      "pass": 15,
+      "fail": 0,
+      "tests": {
+        "local-exit": "pass",
+        "sleep-exit": "pass",
+        "normal": "pass",
+        "reopen": "pass",
+        "old-intro": "pass",
+        "renewed": "pass",
+        "exit-open": "pass",
+        "edit": "pass",
+        "discard": "pass",
+        "other-delete": "pass",
+        "other-expired": "pass",
+        "other-edit": "pass",
+        "new-writer": "pass",
+        "edit-opt-in": "pass",
+        "prompt-expiry": "pass"
+      }
+    }
+  }
+}

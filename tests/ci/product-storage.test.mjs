@@ -564,3 +564,19 @@ test('fast edits and opting out share one in-flight lock and never recreate a cl
   assert.equal(storage.removeItem.mock.callCount(), 1);
   assert.equal(readCandidateDraft(quiz).draft, null);
 });
+
+test('an exit only clears its own expired draft and distinguishes refusal from removal', context => {
+  const key = 'mindquiz.p02-r01.draft.' + quiz.id;
+  const expired = JSON.stringify({ contentVersion: quiz.versions.content, scoringVersion: quiz.versions.scoring,
+    questionId: quiz.questions[0].id, choices: {}, expiresAt: Date.now() - 10 });
+  const storage = useLocalStorage(context, { [key]: expired });
+  assert.equal(readCandidateDraft(quiz, 'different').expiredHere, undefined);
+  assert.equal(storage.removeItem.mock.callCount(), 0);
+  storage.removeItem.mock.mockImplementationOnce(() => { throw new Error('refused'); });
+  assert.equal(readCandidateDraft(quiz, expired).expiredHere, undefined);
+  assert.equal(storage.getItem(key), expired);
+  assert.equal(readCandidateDraft(quiz, expired).expiredHere, true);
+  assert.equal(storage.getItem(key), null);
+  assert.equal(readCandidateDraft(quiz, expired).expiredHere, undefined);
+  assert.equal(storage.setItem.mock.callCount(), 0);
+});

@@ -58,8 +58,8 @@ function adaptFiles(files) {
           \`<div><dt>\${text(item.name)}</dt><dd data-relationship-count="\${text(key)}">\${text(report.counts[key])} 次</dd></div>\`).join('')}</dl>\` : ''}<h3>使用范围</h3>`);
 
   // Guard APIs as well as the visible buttons, so stale or programmatic events cannot persist choices.
-  replace(files, storage, 'export function readCandidateDraft(test) {',
-    `export function readCandidateDraft(test) {\n  if (test?.id === '${id}') return { draft: null, notice: '' };`);
+  replace(files, storage, 'export function readCandidateDraft(test, expectedRaw) {',
+    `export function readCandidateDraft(test, expectedRaw) {\n  if (test?.id === '${id}') return { draft: null, notice: '' };`);
   replace(files, storage, 'export function writeCandidateDraft(test, engine, cursor) {',
     `export function writeCandidateDraft(test, engine, cursor) {\n  if (test?.id === '${id}') return false;`);
   replace(files, storage, 'export function clearCandidateDraft(test, cursor) {',

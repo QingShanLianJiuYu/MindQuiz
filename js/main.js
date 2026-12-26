@@ -288,7 +288,13 @@ function draftExitNotice(attempt) {
     return { message: '本次答题未保存的选择会在退出后丢失。' + previous };
   }
   if (attempt.draftWrite) return { message: '正在保存本机进度。请稍后再退出。' };
-  const { draft } = product.storage.readCandidateDraft(attempt.test);
+  const { draft, expiredHere } = product.storage.readCandidateDraft(attempt.test, attempt.draftCursor.raw);
+  if (expiredHere) {
+    // Only this page's confirmed cleanup lets a fresh opt-in save into an
+    // empty slot. Another page's deletion or replacement remains a conflict.
+    attempt.draftCursor.raw = null;
+    return { expired: true, message: '本机进度已过期。退出会丢失本次选择。可继续答题，再勾选保留进度。' };
+  }
   return draft && draft.raw === attempt.draftCursor.raw
     ? { resumable: true, message: '已保存的本机进度若未改变，可以在测试介绍页继续。退出前会再次核对。' }
     : changed;
@@ -321,7 +327,10 @@ function showConfirmDialog() {
   const exit = dialog.querySelector('[data-confirm="exit"]');
   function updateNotice() {
     dialog.querySelector('p').textContent = notice.message;
-    if (notice.changed) {
+    if (notice.expired) {
+      stopDraftSaving(attempt, '本机进度已过期。要保留当前选择，请重新勾选。');
+      exit.textContent = '放弃并退出';
+    } else if (notice.changed) {
       stopDraftSaving(attempt, '无法确认本机进度。本页已停止保存，仍可继续答题。');
       exit.textContent = '放弃并退出';
     }

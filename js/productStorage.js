@@ -9,11 +9,13 @@ function validVersion(version) {
   );
 }
 
-export function readCandidateDraft(test) {
+// Exit may only expire the exact record that this attempt last saved or
+// resumed. Opening the introduction still reviews the current record.
+export function readCandidateDraft(test, expectedRaw) {
   const key = draftPrefix + test.id;
   try {
     const raw = localStorage.getItem(key);
-    if (!raw) return { draft: null, notice: '' };
+    if (!raw || (expectedRaw !== undefined && raw !== expectedRaw)) return { draft: null, notice: '' };
     let record;
     try {
       record = JSON.parse(raw);
@@ -34,7 +36,13 @@ export function readCandidateDraft(test) {
         return { draft: { index, answers, raw }, notice: '' };
       }
     }
-    if (localStorage.getItem(key) === raw) localStorage.removeItem(key);
+    if (localStorage.getItem(key) === raw) {
+      localStorage.removeItem(key);
+      if (expectedRaw === raw && Number.isFinite(record?.expiresAt) &&
+          record.expiresAt <= Date.now() && localStorage.getItem(key) === null) {
+        return { draft: null, notice: '本机进度已过期。', expiredHere: true };
+      }
+    }
     return { draft: null, notice: '旧草稿已过期或与当前版本不符，请重新开始。' };
   } catch {
     return { draft: null, notice: '当前浏览器无法读取草稿，可以直接开始。' };

@@ -1,0 +1,44 @@
+{
+  "algorithm": "sha256",
+  "before": {
+    "head": "1b5d9dbea3aa0e647ae59b408c7429f134831fd4",
+    "uncommitted": [],
+    "source": {
+      "js/main.js": "dff4b1624b804d0ff8b79a5bfba3cef53c40c8b39496bea481ae99083b71287b",
+      "js/productStorage.js": "4427c69fbd19f12c363fbe0c82f4360d146dad4264bbd87b4f8eb7ffcdac873a"
+    },
+    "artifact": {
+      "artifact-manifest.json": "a886afa258028e0e004d8f4977f2be8c149b75b8588cc7ac2c6108c367e607ff",
+      "js/candidate-entry.js": "3a1edab33ad2c64eb2ceadaff0316fca6b0c0d2d78ab1f065260fd04bef8eb07",
+      "js/productStorage.js": "4427c69fbd19f12c363fbe0c82f4360d146dad4264bbd87b4f8eb7ffcdac873a"
+    },
+    "verifiedManifestEntries": 45,
+    "sortedPathAndHashList": "0ab946ba1038c2c7559f5b4b7d6920ea06988c700f57392dd502d0bb5653b786"
+  },
+  "after": {
+    "head": "9ec39e5d7851e2715e129dda73ad22ed06f5870e",
+    "uncommitted": [
+      "js/main.js",
+      "js/productStorage.js"
+    ],
+    "source": {
+      "js/main.js": "9332f4243c0ff2f0317cdcf4f8d0c7b5d6d03f8fcb467eb83b577e75a3c93030",
+      "js/productStorage.js": "3ce7a45bbd5535609a6a102a6f8b5e9181bb4de8c3cda7aec14cfed3d639b5e2"
+    },
+    "artifact": {
+      "artifact-manifest.json": "466268f71a45b25ca821a0ddaaeeedf0577b189b8ebfa6fbecd59574eba4680e",
+      "js/candidate-entry.js": "d92fa86b735889cb3d428424173cdecd8a53c2de2ffaf3401b6117fb1badae8e",
+      "js/productStorage.js": "3ce7a45bbd5535609a6a102a6f8b5e9181bb4de8c3cda7aec14cfed3d639b5e2"
+    },
+    "verifiedManifestEntries": 45,
+    "sortedPathAndHashList": "0d18aa17599c3a3ec88a50ec4ee88feee7c108cce73a70c1a89e2712b705853e"
+  },
+  "sameArtifactPaths": true,
+  "changed": [
+    "artifact-manifest.json",
+    "js/candidate-entry.js",
+    "js/productContent.js",
+    "js/productStorage.js",
+    "js/productView.js"
+  ]
+}

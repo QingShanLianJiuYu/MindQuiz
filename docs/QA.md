@@ -1,5 +1,19 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.14 · 过期边界和另页改答
+
+在下方同样准备的制品和测试环境运行。每份制品每个引擎有 28 个草稿场景。受控时间和键盘、触控另见[独立复验](evidence/v414/expiry/REPLAY.md)。
+
+```sh
+node --test tests/ci/product-storage.test.mjs tests/ci/internal-candidate.test.mjs tests/ci/candidate-guide.test.mjs
+for i in 0 1; do
+  for p in five v32; do
+    MQ_INTERNAL_WEBKIT=$i node tests/ci/product-draft-conflicts-browser.mjs "$OUT/$p"
+  done
+  MQ_INTERNAL_WEBKIT=$i node --test tests/ci/product-relationship-browser.mjs
+done
+```
+
 ## V4.14 · 解释与旧版切换
 
 [比较和实测](evidence/v414/README.md)。在 1b5d9db 和待测源码各按下文安装锁定依赖、分别构建 five，在新版另建 v32。OLD_SRC、OLD_FIVE 和 OUT 为对应检出和外部制品绝对路径。每次测试使用新目录。

@@ -1,0 +1,11 @@
+{"event":"metadata","manifest":"a886afa258028e0e004d8f4977f2be8c149b75b8588cc7ac2c6108c367e607ff","viewport":{"width":390,"height":844},"engine":"webkit","version":"26.0","playwright":"1.56.1"}
+{"event":"local-exit","clock":"fixedDate+nativeTimers","idleReceipt":"本机已保存进度。最后保存起 24 小时内可继续。","prompt":"确定要退出吗？\n\n无法确认本机进度与本页一致。本页未保存的选择会在退出后丢失。\n\n继续答题\n放弃并退出","stopped":"无法确认本机进度。本页已停止保存，仍可继续答题。","retry1":{"enabled":false,"message":"本机进度已在别处更改。本页已停止保存，仍可继续答题。","stored":false},"retry2":{"enabled":false,"message":"本机进度已在别处更改。本页已停止保存，仍可继续答题。","stored":false},"answersKept":true}
+{"event":"fail","mode":"local-exit","reason":"Rechecking local retention after this same page removed its own expired draft must work","errors":[]}
+{"event":"sleep-exit","clock":"running+fastForward","idleReceipt":"本机已保存进度。最后保存起 24 小时内可继续。","prompt":"确定要退出吗？\n\n无法确认本机进度与本页一致。本页未保存的选择会在退出后丢失。\n\n继续答题\n放弃并退出","stopped":"无法确认本机进度。本页已停止保存，仍可继续答题。","retry1":{"enabled":false,"message":"本机进度已在别处更改。本页已停止保存，仍可继续答题。","stored":false},"retry2":{"enabled":false,"message":"本机进度已在别处更改。本页已停止保存，仍可继续答题。","stored":false},"answersKept":true}
+{"event":"fail","mode":"sleep-exit","reason":"Rechecking local retention after this same page removed its own expired draft must work","errors":[]}
+{"event":"pass","mode":"normal","beforeExpiry":true,"cancelPreserved":true}
+{"event":"pass","mode":"reopen","resumeOneMillisecondBefore":true,"clearedAtExpiry":true,"notice":["旧草稿已过期或与当前版本不符，请重新开始。"]}
+{"event":"pass","mode":"old-intro","staleControlCleared":true,"notice":["旧草稿已过期或与当前版本不符，请重新开始。"],"stopped":"无法核对本机进度。本页已停止保存。","answersStillEditable":true,"automaticRewrite":false}
+{"event":"pass","mode":"renewed","staleControlRechecked":true,"renewedRecordPreserved":true}
+{"event":"pass","mode":"exit-open","blockedFirstConfirmation":true,"warning":"确定要退出吗？\n\n无法确认本机进度与本页一致。本页未保存的选择会在退出后丢失。\n\n继续答题\n放弃并退出","secondExitWorked":true}
+{"event":"pass","mode":"edit","newEditExtendedAfterIdle":true,"oldConsentStillActive":true,"ttlAfterChangeMs":86400000}
