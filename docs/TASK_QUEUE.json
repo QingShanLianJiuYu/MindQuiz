@@ -6880,6 +6880,46 @@
       "blocker": null,
       "unblock_when": null,
       "next": "已实现待验证。已保留 53bcfe4 的原件并补迁移路径。在集成后的 v32 实跑两引擎和独立准入拒绝。"
+    },
+    {
+      "id": "MQD-205",
+      "stage": "V4.10",
+      "title": "交付可核对旧结果、偏好解释及作者旧稿的新体验",
+      "track": "C",
+      "priority": "P1",
+      "user_value": "在自己的设备试到已经验证的更新，分清本机五项、工作台和独立原创。",
+      "depends_on": [
+        "MQD-198",
+        "MQD-199",
+        "MQD-200",
+        "MQD-201",
+        "MQD-202",
+        "MQD-203",
+        "MQD-204"
+      ],
+      "status": "RUNNING",
+      "started_from": "e5d580d3c296a6d2968cac67678e548d2b79450e",
+      "tested_code": null,
+      "acceptance": [
+        "干净构建并核对六套清单和工作台模板与动态返回，不混用指南与脚本",
+        "核对八种入口、真实请求图像与下载、重读回滚与停止，专门复核更新过的两项",
+        "分别记录托管和用户设备待办，验证新目录可恢复"
+      ],
+      "files": [
+        "docs/RC15.md",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        "tests/ci/candidate-guide.test.mjs",
+        ".github/workflows/windows-delivery.yml"
+      ],
+      "evidence": [
+        "docs/evidence/v410/profiles.json",
+        "docs/evidence/v410/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。已按 e5d580d 固定清单。待固定脚本提交，更新指南后重放下载和端口检查。"
     }
   ]
 }

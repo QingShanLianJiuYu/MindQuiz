@@ -9,8 +9,8 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $entry = Join-Path $PSScriptRoot '../../scripts/candidate-delivery/Rebuild-MindQuiz.ps1'
-$source = '20e116ef0ea8744bed799e6aacaf8d19943722a8'
-$profiles = Get-Content (Join-Path $PSScriptRoot '../../docs/evidence/v48/profiles.json') -Raw | ConvertFrom-Json
+$source = 'e5d580d3c296a6d2968cac67678e548d2b79450e'
+$profiles = Get-Content (Join-Path $PSScriptRoot '../../docs/evidence/v410/profiles.json') -Raw | ConvertFrom-Json
 $editing = $Scope -ceq 'workbench'
 $standalone = $Scope -cin 'night-shop', 'resume-task', 'rain-radio'
 $packaged = $Scope -cin 'five', 'six', 'v32'
@@ -165,6 +165,9 @@ try {
             if ($hash -ine $asset.Value) { throw "Unexpected served editor asset: $($asset.Name)." }
         }
         $editor = Read-LocalFile "$origin/content-workbench/" 'text/html'
+        # The served HTML includes the catalog and reserved IDs. It is not the source template.
+        $entryHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($editor.RawContentStream.ToArray()))
+        if ($entryHash -ine $profiles.workbench_entry_sha256) { throw 'Unexpected embedded workbench catalog.' }
         if ($registry.Content -cnotmatch '"profile":"v32"' -or $registry.Content -cnotmatch $expected.manifest_sha256 -or
             $editor.Content -cnotmatch 'src="/content-workbench/editor.js"' -or
             $editor.Content -cnotmatch $expected.manifest_sha256 -or $editor.Content -cnotmatch 'id="import-file"') {

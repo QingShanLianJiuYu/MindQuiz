@@ -39,6 +39,12 @@ test('default owner instructions match the checked-in launcher and candidate inv
   const tuples = rows.map(([, name, count, files, digest]) => [name, Number(count), Number(files), digest]);
   assert.deepEqual(tuples, profiles.profiles.map(p => [p.name, p.catalog.length, p.file_count, p.manifest_sha256]));
   assert.equal(profiles.editor_css_sha256, profiles.workbench_assets['editor.css']);
+  assert.match(profiles.workbench_entry_sha256, /^[0-9a-f]{64}$/);
+  assert.notEqual(profiles.workbench_entry_sha256, profiles.workbench_template_sha256);
+  assert.ok(script.includes("'index.html' = '" + profiles.workbench_template_sha256 + "'"));
+  if (git('rev-parse', '--is-shallow-repository').toString().trim() === 'false') {
+    assert.equal(sha(git('show', profiles.commit + ':scripts/content-workbench/index.html')), profiles.workbench_template_sha256);
+  }
   for (const [file, digest] of Object.entries(profiles.workbench_assets)) {
     assert.ok(script.includes("'" + file + "' = '" + digest + "'"));
     if (git('rev-parse', '--is-shallow-repository').toString().trim() === 'false') {
