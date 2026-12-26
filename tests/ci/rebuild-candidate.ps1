@@ -9,8 +9,8 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $entry = Join-Path $PSScriptRoot '../../scripts/candidate-delivery/Rebuild-MindQuiz.ps1'
-$source = '762de767cb6ca20f1a187c4a22e3b60f23f58ec1'
-$profiles = Get-Content (Join-Path $PSScriptRoot '../../docs/evidence/v42/profiles.json') -Raw | ConvertFrom-Json
+$source = '6d64c55e611360688b80b658d88266db8e77cbfa'
+$profiles = Get-Content (Join-Path $PSScriptRoot '../../docs/evidence/v43/profiles.json') -Raw | ConvertFrom-Json
 $editing = $Scope -ceq 'workbench'
 $standalone = $Scope -cin 'night-shop', 'resume-task'
 $packaged = $Scope -cin 'five', 'six', 'v32'
@@ -158,6 +158,9 @@ try {
             throw 'Inspector has no editor link.'
         }
         $registry = Read-LocalFile "$origin/content-inspector/snapshot.js" 'text/javascript'
+        $style = Read-LocalFile "$origin/content-workbench/editor.css" 'text/css'
+        $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($style.RawContentStream.ToArray()))
+        if ($hash -ine $profiles.editor_css_sha256) { throw 'Unexpected served editor stylesheet.' }
         $editor = Read-LocalFile "$origin/content-workbench/" 'text/html'
         if ($registry.Content -cnotmatch '"profile":"v32"' -or $registry.Content -cnotmatch $expected.manifest_sha256 -or
             $editor.Content -cnotmatch 'src="/content-workbench/editor.js"' -or

@@ -24,7 +24,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # Pin both the source and the static bytes. Never follow a moving branch.
-$commit = '762de767cb6ca20f1a187c4a22e3b60f23f58ec1'
+$commit = '6d64c55e611360688b80b658d88266db8e77cbfa'
 $pair = $Scope -ceq 'pair-turn'
 if ($pair) { $commit = 'be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b' }
 $repository = 'https://github.com/QingShanLianJiuYu/MindQuiz.git'
@@ -149,6 +149,10 @@ try {
     # Authoring and standalone drafts never enter the packaged catalog.
     if ($Scope -in 'workbench', 'night-shop', 'resume-task') {
         if ($Scope -eq 'workbench') {
+            # Editor assets are served separately from the v32 catalog.
+            if ((Get-FileHash -LiteralPath 'scripts/content-workbench/editor.css' -Algorithm SHA256).Hash -ine '06e89d1fe6718b42c9c6898586ed6a9da7b08c274ffaf62867ca033140ea76d8') {
+                throw 'Unexpected workbench stylesheet.'
+            }
             $target = $expected.v32
             $build = 'scripts/build-internal-candidate.mjs'
             $null = Invoke-MindQuizTool $node @($build, '--internal-v32', $unpacked)
