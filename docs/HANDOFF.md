@@ -4,11 +4,11 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　受测产品 1c2e569，固定脚本 c6aa97c。MQD-183 至 186 见[队列](TASK_QUEUE.json)。干净检出复建六套并核对文件，一次误拿更早键盘版本比对被拒，切换到同源清单后通过。下一条命令 `node --test tests/ci/candidate-guide.test.mjs`，随后从 [RC15](RC15.md) 首段验证下载、启动、实际浏览器及停止。待归档合并后实屏、托管结果和独立复核，未签实机。当前修改仅说明与测试。
+**当前断点**　研发分支见下方。固定体验源码 1c2e569，启动脚本 c6aa97c，指南及 Windows 托管检出 35a1175。[八入口实测](evidence/v46/README.md)已归档。尚待核对 Linux 51888559497。当前增量为 V4.4 至 V4.6 证据、复测脚本和队列。先做 MQD-187，随后 MQD-188。按下方命令重建 `../mq-five`，回研发检出执行 `node docs/evidence/v47/repeat-download.mjs ../mq-five`，旧版预期两次独立按键产生三份文件并失败。用新目录复建修复版本，双引擎回归，阶段后重新评审。
 
 ## 当前体验与研发恢复
 
-[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v43/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
+[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v46/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
 
 从仓库根目录开始，先读 [AGENTS](../AGENTS.md)。比对本地、远端及其他工作树，保护脏文件和未推送提交。研发使用 `codex/mindquiz-development`，目标仓库为 QingShanLianJiuYu/MindQuiz。
 
@@ -52,12 +52,12 @@ node scripts/serve-product-candidate.mjs
 
 **独立外部验收 MQD-116**　在负责人 Windows 或 VS Code 终端按 [RC15 首段](RC15.md) 原样运行，先选 five。用虚构答卷，答两题保存，退出并从同一地址恢复。按 3421422313 看到狐狸，核对 5 笔分数、默认邀请与主动具名卡，保存摘要，在同一端口重开历史并停止服务。按 [RC10](RC10-EXTERNAL-ACCEPTANCE.md) 核对清单、设备、启动与停止、首个卡点。没有本人结果时保持 BLOCKED。禁止代签，外部 ZIP 接收单独记。已有结果先核版本与范围，若出现失败仅复现该步骤。
 
-**题库与独立内容**　按 [RC15](RC15.md) 选 `workbench`，从检查器进入「打开草稿工作台」。为来源测试取新 ID，选择「复制来源」或「空白新建」。编辑题目、权重与报告，校验存版、预览、分别导出所需 JSON。在空白页重新导入并「恢复为新版本」，再核对[答卷与计分](evidence/v43/workbench.json)。新稿需人工核对内容、版权、版本与准入登记。只体验既有 [D 单项](RC26-CANDIDATE-SCOPES.md)时单独选择 `night-shop` 或 `resume-task`。`v32` 打开十二项，`pair-turn` 为单独的同屏练习。
+**题库与独立内容**　按 [RC15](RC15.md) 选 `workbench`，从检查器进入「打开草稿工作台」。为来源测试取新 ID，选择「复制来源」或「空白新建」。编辑题目、权重与报告，校验存版、预览、分别导出所需 JSON。在空白页重新导入并「恢复为新版本」，再核对[答卷与计分](evidence/v45/production/README.md)。新稿需人工核对内容、版权、版本与准入登记。只体验既有 [D 单项](RC26-CANDIDATE-SCOPES.md)时单独选择 `rain-radio`、`night-shop` 或 `resume-task`。`v32` 打开十二项，`pair-turn` 为单独的同屏练习。
 
 开发者复建固定五项时，从上面的研发检出用干净目录，要求 Git 可访问固定提交、Node.js 22 与 npm。浅克隆缺提交时先按指定完整提交获取历史。最后一条启动后按 Ctrl+C。更多双引擎命令见 [QA](QA.md)。
 
 ```sh
-git worktree add --detach ../mq-verified 6d64c55e611360688b80b658d88266db8e77cbfa
+git worktree add --detach ../mq-verified 1c2e569fddfe99105e684e51f797c965cda20880
 cd ../mq-verified
 npm ci --prefix scripts/candidate-build --no-audit --no-fund
 node scripts/build-candidate.mjs ../mq-five

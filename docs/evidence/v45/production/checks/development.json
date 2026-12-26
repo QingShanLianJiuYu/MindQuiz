@@ -1,0 +1,542 @@
+{
+  "branch": "codex/mindquiz-development",
+  "detachedBase": "9f204765419cae6db54c9502582f0901505c1e49",
+  "dirty": true,
+  "scope": "development-only",
+  "files": {
+    "scripts/content-workbench/contract.js": "95f621380d27738aa174201420bad6d645048a3c980914c1cf6d947dc076d7e1",
+    "scripts/content-workbench/editor.js": "65c2869d48bc447b9edaf3d808fac4ceff4fe65e4e2cd9ca2bb32e03d7353690",
+    "scripts/content-workbench/runtime.js": "18629edb4c30b3504a6d0bd36baacf3edbf91f6075e5d0411d6e1df7da6bc21a",
+    "scripts/content-workbench/admissions.json": "81543bb56147b331116c5bd5b3337599f2d2e20523d2ae4cbc3d308144ad2774",
+    "scripts/content-workbench/examples/rain-radio.json": "cc910b5db420d50df0b5927c73d5127026834dfc341413d510285abe7328f2a9",
+    "tests/ci/workbench-contract.test.mjs": "919970c0fc2c4397b2a2b0af762f6fe0ab29b655c5598692a76efa99feef4dba",
+    "tests/ci/workbench-editor-browser.mjs": "c37c5da9cbebc675ef88896879d624973ba8537fccfb4e1cb739c60ddd273072",
+    "tests/ci/workbench-rain-radio.test.mjs": "5b57e4de71777c63c1246efaaec6a6920e19398855ddd1f4465d287ecffaed71",
+    "tests/ci/workbench-cases-browser.mjs": "adaac299f125c33d5115b914a23ef8f059d40c161e43165e32f39dbd83d0fbce",
+    "tests/ci/workbench-isolation.test.mjs": "eb0706b4ba839cdc4323864a7af2602cb9403fdac449887c764aac1a87ef095b"
+  },
+  "before": {
+    "weight": {
+      "phase": "before",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "viewport": {
+        "width": 1120,
+        "height": 800
+      },
+      "invalid": "questions.0.options.0.scores.amiable",
+      "focus": "questions.0.options.0.scores.direct",
+      "flags": [
+        "questions.0.options.0.scores.direct",
+        "questions.0.options.0.scores.analytical",
+        "questions.0.options.0.scores.expressive",
+        "questions.0.options.0.scores.amiable"
+      ],
+      "message": "questions.0.options.0.scores · 至少给一个结果加分，权重须为 1 至 9 的整数，无分请移除该方向。"
+    },
+    "classLabel": {
+      "manifest": "b42a78d35a84de2eb8b524cd35b8eed3f4600609e8eca2d659aea79b4ef543a3",
+      "intro": "社交恢复",
+      "report": "社交恢复结果",
+      "screens": [
+        "before-intro.png",
+        "before-report.png"
+      ]
+    },
+    "unload": {
+      "manifest": "924a8965bd1f3fded0a69b4a16c29f88a1da6f141a0c0ae60928c83cdedeaba0",
+      "urlPath": "/assets/p03-r01/social-recovery.webp",
+      "during": "reload",
+      "chromium": "csp",
+      "webkit": "Blocked by Content Security Policy."
+    },
+    "screens": {
+      "screens/before-intro.png": "ef62d126ebb6f3bb13db4fb9587ed4f688271eede9938c150abc162d53422abe",
+      "screens/before-report.png": "65fc6d487b549c8ad80c409c3f84ae7296b2b723f5d22cf5d9c3b94ddf8c0137",
+      "screens/before-weight.png": "8bea5d52737ba99c5d1e35bd3322fb39b8da7966eee2f13f34b4e83ad1eb0552"
+    }
+  },
+  "failedAsExpected": [
+    {
+      "scope": "before weight focus fix",
+      "test": "workbench-contract.test.mjs",
+      "failed": "weight errors retain the option path and identify only malformed cells",
+      "exit": 1
+    },
+    {
+      "scope": "before weight focus fix",
+      "test": "workbench-editor-browser.mjs",
+      "engines": [
+        "chromium",
+        "webkit"
+      ],
+      "actual": "questions.0.options.0.scores.expressive",
+      "expected": "questions.0.options.0.scores.duration",
+      "exit": 1
+    },
+    {
+      "scope": "before admission",
+      "test": "workbench-rain-radio.test.mjs",
+      "failed": "找不到对应原始文件摘要的独立准入记录。",
+      "exit": 1
+    },
+    {
+      "scope": "before neutral labels",
+      "test": "workbench-cases-browser.mjs --candidate",
+      "actual": "社交恢复",
+      "expected": "本次测试",
+      "exit": 1
+    },
+    {
+      "scope": "before pagehide fix",
+      "test": "workbench-cases-browser.mjs --candidate",
+      "failed": "/assets/p03-r01/social-recovery.webp",
+      "exit": 1
+    },
+    {
+      "scope": "after admission of revision 1",
+      "test": "build-workbench-candidate.mjs",
+      "revisions": [
+        2,
+        3
+      ],
+      "failed": "找不到对应原始文件摘要的独立准入记录。",
+      "directoryCreated": false,
+      "exit": [
+        1,
+        1
+      ]
+    }
+  ],
+  "after": {
+    "unit": {
+      "totals": {
+        "tests": 32,
+        "pass": 32,
+        "fail": 0,
+        "skipped": 0
+      },
+      "details": [
+        {
+          "profile": "five",
+          "count": 5,
+          "files": 45,
+          "manifestSha256": "f4b3b1f8a8939ffc03aaca0a1ba47b882285f44aba85903cc73a3538260e1838"
+        },
+        {
+          "profile": "six",
+          "count": 6,
+          "files": 51,
+          "manifestSha256": "094be29a0c4477e6b9cb6486aefbeac1b81bf7556d3ccc0fcf35b3a5195a4e85"
+        },
+        {
+          "profile": "v32",
+          "count": 12,
+          "files": 91,
+          "manifestSha256": "463f83734ff0f9a0b1ea65d196fe6c88f16de4129460cd707ed6303d699a1e0b"
+        },
+        {
+          "id": "rain-radio",
+          "combinations": 729,
+          "sole": [
+            193,
+            193,
+            193
+          ],
+          "double": 60,
+          "triple": 90,
+          "near": 360
+        },
+        {
+          "id": "rain-radio",
+          "files": 20,
+          "manifestSha256": "1d4899b0d1aeb878b7d8195694bfca87c5b68ed8e176e521b5b8ad1d54a4881b"
+        }
+      ]
+    },
+    "v32": "463f83734ff0f9a0b1ea65d196fe6c88f16de4129460cd707ed6303d699a1e0b",
+    "manifest": "1d4899b0d1aeb878b7d8195694bfca87c5b68ed8e176e521b5b8ad1d54a4881b",
+    "draft": "cc910b5db420d50df0b5927c73d5127026834dfc341413d510285abe7328f2a9",
+    "verifiedIdentical": true,
+    "cases": {
+      "original": [
+        {
+          "engine": "chromium",
+          "downloaded": [
+            "cc910b5db420d50df0b5927c73d5127026834dfc341413d510285abe7328f2a9",
+            "4cae56e8fb94bed6358fe3cf282c9fa31e00cd565eee4475f46797af5d43101e",
+            "cae181aff444876fc1b508edb04789c8af02869ac872869421a844ea406fea90"
+          ],
+          "result": "pass",
+          "requests": "local GET only",
+          "storage": 0,
+          "errors": []
+        },
+        {
+          "engine": "webkit",
+          "downloaded": [
+            "cc910b5db420d50df0b5927c73d5127026834dfc341413d510285abe7328f2a9",
+            "4cae56e8fb94bed6358fe3cf282c9fa31e00cd565eee4475f46797af5d43101e",
+            "cae181aff444876fc1b508edb04789c8af02869ac872869421a844ea406fea90"
+          ],
+          "result": "pass",
+          "requests": "local GET only",
+          "storage": 0,
+          "errors": []
+        }
+      ],
+      "runs": [
+        {
+          "reports": 10,
+          "reset": {
+            "browser": "chromium",
+            "step": "reset",
+            "id": "rain-radio",
+            "reload": "intro",
+            "simulatedRestore": "empty answer sheet",
+            "failed": []
+          },
+          "browser": "chromium",
+          "step": "candidate",
+          "version": "141.0.7390.37",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "requests": 48,
+          "storage": 0,
+          "result": "pass"
+        },
+        {
+          "reports": 10,
+          "reset": {
+            "browser": "webkit",
+            "step": "reset",
+            "id": "rain-radio",
+            "reload": "intro",
+            "simulatedRestore": "empty answer sheet",
+            "failed": []
+          },
+          "browser": "webkit",
+          "step": "candidate",
+          "version": "26.0",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "requests": 36,
+          "storage": 0,
+          "result": "pass"
+        }
+      ],
+      "broadcast": [
+        {
+          "engine": "chromium",
+          "served": 18,
+          "requests": 36,
+          "result": "pass"
+        },
+        {
+          "engine": "webkit",
+          "served": 18,
+          "requests": 34,
+          "result": "pass"
+        }
+      ],
+      "runtime": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "touch": false,
+          "winners": [
+            "framing"
+          ],
+          "near": [
+            "alternatives",
+            "verification",
+            "coordination"
+          ],
+          "tied": [
+            "framing",
+            "alternatives",
+            "verification",
+            "coordination",
+            "handoff"
+          ],
+          "missingAndInvalidBlocked": true,
+          "isolatedSnapshot": true,
+          "exitAndRemount": true,
+          "storageWrites": 0,
+          "result": "pass"
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "viewport": {
+            "width": 320,
+            "height": 600
+          },
+          "touch": true,
+          "winners": [
+            "framing"
+          ],
+          "near": [
+            "alternatives",
+            "verification",
+            "coordination"
+          ],
+          "tied": [
+            "framing",
+            "alternatives",
+            "verification",
+            "coordination",
+            "handoff"
+          ],
+          "missingAndInvalidBlocked": true,
+          "isolatedSnapshot": true,
+          "exitAndRemount": true,
+          "storageWrites": 0,
+          "result": "pass"
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "touch": false,
+          "winners": [
+            "framing"
+          ],
+          "near": [
+            "alternatives",
+            "verification",
+            "coordination"
+          ],
+          "tied": [
+            "framing",
+            "alternatives",
+            "verification",
+            "coordination",
+            "handoff"
+          ],
+          "missingAndInvalidBlocked": true,
+          "isolatedSnapshot": true,
+          "exitAndRemount": true,
+          "storageWrites": 0,
+          "result": "pass"
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "viewport": {
+            "width": 320,
+            "height": 600
+          },
+          "touch": true,
+          "winners": [
+            "framing"
+          ],
+          "near": [
+            "alternatives",
+            "verification",
+            "coordination"
+          ],
+          "tied": [
+            "framing",
+            "alternatives",
+            "verification",
+            "coordination",
+            "handoff"
+          ],
+          "missingAndInvalidBlocked": true,
+          "isolatedSnapshot": true,
+          "exitAndRemount": true,
+          "storageWrites": 0,
+          "result": "pass"
+        }
+      ],
+      "prev-resume-task": [
+        {
+          "reports": 6,
+          "reset": {
+            "browser": "chromium",
+            "step": "reset",
+            "id": "resume-task",
+            "reload": "intro",
+            "simulatedRestore": "empty answer sheet",
+            "failed": []
+          },
+          "browser": "chromium",
+          "step": "candidate",
+          "version": "141.0.7390.37",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "requests": 41,
+          "storage": 0,
+          "result": "pass"
+        },
+        {
+          "reports": 6,
+          "reset": {
+            "browser": "webkit",
+            "step": "reset",
+            "id": "resume-task",
+            "reload": "intro",
+            "simulatedRestore": "empty answer sheet",
+            "failed": []
+          },
+          "browser": "webkit",
+          "step": "candidate",
+          "version": "26.0",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "requests": 34,
+          "storage": 0,
+          "result": "pass"
+        }
+      ],
+      "prev-night-shop": [
+        {
+          "reports": 7,
+          "reset": {
+            "browser": "chromium",
+            "step": "reset",
+            "id": "night-shop",
+            "reload": "intro",
+            "simulatedRestore": "empty answer sheet",
+            "failed": []
+          },
+          "browser": "chromium",
+          "step": "candidate",
+          "version": "141.0.7390.37",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "requests": 43,
+          "storage": 0,
+          "result": "pass"
+        },
+        {
+          "reports": 7,
+          "reset": {
+            "browser": "webkit",
+            "step": "reset",
+            "id": "night-shop",
+            "reload": "intro",
+            "simulatedRestore": "empty answer sheet",
+            "failed": []
+          },
+          "browser": "webkit",
+          "step": "candidate",
+          "version": "26.0",
+          "viewport": {
+            "width": 320,
+            "height": 640
+          },
+          "requests": 36,
+          "storage": 0,
+          "result": "pass"
+        }
+      ]
+    }
+  },
+  "beforeRuntimeChange": {
+    "editor": [
+      {
+        "browser": "chromium",
+        "version": "141.0.7390.37",
+        "embeddedBytes": 69318,
+        "invalidFiles": 3,
+        "reorderedKeys": "same version",
+        "incompleteWeight": "blocked",
+        "weightFocus": "precise",
+        "narrowCheckJump": true,
+        "scoreKeys": [
+          "theme",
+          "asset",
+          "duration"
+        ],
+        "exportedRevision": 2,
+        "pageErrors": 0
+      },
+      {
+        "browser": "webkit",
+        "version": "26.0",
+        "embeddedBytes": 69318,
+        "invalidFiles": 3,
+        "reorderedKeys": "same version",
+        "incompleteWeight": "blocked",
+        "weightFocus": "precise",
+        "narrowCheckJump": true,
+        "scoreKeys": [
+          "theme",
+          "asset",
+          "duration"
+        ],
+        "exportedRevision": 2,
+        "pageErrors": 0
+      }
+    ],
+    "cases": [
+      {
+        "browser": "chromium",
+        "step": "revise",
+        "version": "141.0.7390.37",
+        "viewport": {
+          "width": 1280,
+          "height": 880
+        },
+        "requests": 57,
+        "storage": 0,
+        "result": "pass"
+      },
+      {
+        "browser": "chromium",
+        "step": "create",
+        "version": "141.0.7390.37",
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "requests": 43,
+        "storage": 0,
+        "result": "pass"
+      },
+      {
+        "browser": "webkit",
+        "step": "revise",
+        "version": "26.0",
+        "viewport": {
+          "width": 1280,
+          "height": 880
+        },
+        "requests": 43,
+        "storage": 0,
+        "result": "pass"
+      },
+      {
+        "browser": "webkit",
+        "step": "create",
+        "version": "26.0",
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "requests": 26,
+        "storage": 0,
+        "result": "pass"
+      }
+    ]
+  }
+}

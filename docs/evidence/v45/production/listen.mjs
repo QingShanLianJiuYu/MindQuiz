@@ -25,7 +25,9 @@ assert.equal(sha(raw), registration.source.draftSha256);
 const draft = JSON.parse(raw);
 const log = row => console.log(JSON.stringify(row));
 await mkdir(out);
-const site = await startWorkbenchCandidate(directory);
+const remote = process.argv[4];
+if (remote) assert.match(remote, /^http:\/\/127\.0\.0\.1:\d+\/$/);
+const site = remote ? { url:remote, origin:new URL(remote).origin, close(){} } : await startWorkbenchCandidate(directory);
 let browser;
 try {
   browser = await engine.launch({executablePath});

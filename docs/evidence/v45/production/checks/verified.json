@@ -1,0 +1,185 @@
+{
+  "profileId": "mindquiz-local-weighted-v1",
+  "manifestSha256": "d3a5eda5c151934e5de47248380c1807784b17c0c31ecb0d1a7abf59e36ac79f",
+  "verification": "artifact-integrity-verified",
+  "testIds": [
+    "rain-radio"
+  ],
+  "versions": {
+    "content": "rain-radio-workbench-content-5d64f3d091a1cfcae8984908feb796244c17ad338aab4198d11ceede7714ce44",
+    "scoring": "rain-radio-workbench-scoring-8ddf45b0b88754f22caae8f78ded68fedcabf75df70319dc65bfbbfa15d24870",
+    "report": "rain-radio-workbench-report-f8efa84bdc2d2ed3bfd9512216b78e5315be4f3a822b5688842ccf75e49aea4f"
+  },
+  "items": {
+    "unit": "questions",
+    "count": 6,
+    "ids": [
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "q5",
+      "q6"
+    ]
+  },
+  "readiness": {
+    "implementation": {
+      "status": "implemented",
+      "files": [
+        {
+          "path": "index.html",
+          "bytes": 6703,
+          "sha256": "7bb0b018b934f448df1eb29bac8c3c00d1e0bb7f5b889d8f5afca0f96b702c01"
+        },
+        {
+          "path": "js/tests.js",
+          "bytes": 18689,
+          "sha256": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b"
+        },
+        {
+          "path": "js/quizAttemptLifecycle.js",
+          "bytes": 1065,
+          "sha256": "1234c6092d4d1a49d4aed14d30859da2038ca2d93d3547bfbb62c833e2abaafe"
+        },
+        {
+          "path": "js/quizModal.js",
+          "bytes": 6438,
+          "sha256": "3ce0a9ce05ac9935281a746982ef1c33a22005ae2c564c7ee4ee0da934a38788"
+        },
+        {
+          "path": "js/productView.js",
+          "bytes": 16737,
+          "sha256": "a276d7807ffcb5487042cc5e728afef531b8108d7b115846ff913e57876c396f"
+        },
+        {
+          "path": "js/productArt.js",
+          "bytes": 2200,
+          "sha256": "8626fcc16613e799c4cec41baa2ca2b9fbc4dddd3e26976dd4aa56afd7b4302c"
+        },
+        {
+          "path": "js/productBrand.js",
+          "bytes": 1531,
+          "sha256": "2c4c8c18f1d8e3f7db6c474d456a012cfea4871119a3b3a84af22e5c4d0edda2"
+        },
+        {
+          "path": "js/productContent.js",
+          "bytes": 4353,
+          "sha256": "0b6066f7a8c3af80e22e7db1afd48a39e24e0af7409d0ba07e51447510795af8"
+        },
+        {
+          "path": "js/productReportPresentation.js",
+          "bytes": 1652,
+          "sha256": "7e4bec256d46798b7e5f7bfc64b6263d027f0f157d94bde8ead9a268e009253f"
+        },
+        {
+          "path": "internal/contract.js",
+          "bytes": 18928,
+          "sha256": "95f621380d27738aa174201420bad6d645048a3c980914c1cf6d947dc076d7e1"
+        },
+        {
+          "path": "internal/runtime.js",
+          "bytes": 7050,
+          "sha256": "18629edb4c30b3504a6d0bd36baacf3edbf91f6075e5d0411d6e1df7da6bc21a"
+        },
+        {
+          "path": "internal/start.js",
+          "bytes": 465,
+          "sha256": "9ed954f04934505d3416b534dcbf996fdbc68edc9b9cea6fbe10f0b6e14cd42b"
+        }
+      ]
+    },
+    "engineering": {
+      "status": "artifact-integrity-verified",
+      "scope": "emitted-files-only",
+      "evidence": []
+    },
+    "experience": {
+      "status": "no-exact-flow-receipt",
+      "evidence": []
+    },
+    "source": {
+      "status": "recorded",
+      "scope": "internal-candidate-only",
+      "draftSha256": "cc910b5db420d50df0b5927c73d5127026834dfc341413d510285abe7328f2a9",
+      "review": {
+        "path": "docs/evidence/v45/production/internal-review.md",
+        "bytes": 2798,
+        "sha256": "700d98f98ad20614fab25b687fb0dbdbf95ae2579ec049bdcaa166bd73a8d8e3"
+      },
+      "emittedAssets": [
+        {
+          "path": "assets/p03-r01/social-recovery.webp",
+          "bytes": 75322,
+          "sha256": "101fbba261a52c28a67eee642b809543438cc4ce3738282720236c4e4cd701da"
+        },
+        {
+          "path": "assets/p02-r02/conversation.webp",
+          "bytes": 73808,
+          "sha256": "153ec6eb51ebea34a5f2905a26697dcf6164b4d63fc7330484c8a0a6a6c08070"
+        },
+        {
+          "path": "assets/p02-r02/everyday.webp",
+          "bytes": 76508,
+          "sha256": "488bc7322943466da1c3efa6c8ae49921a1c165f03714b2ca74635bcee426c68"
+        }
+      ]
+    },
+    "rights": {
+      "status": "pending"
+    },
+    "professional": {
+      "status": "pending",
+      "scope": "entertainment-or-situational-reflection"
+    },
+    "privacy": {
+      "status": "pending",
+      "storage": "session-only",
+      "behavior": "no-exact-storage-receipt"
+    },
+    "release": {
+      "status": "pending"
+    }
+  },
+  "engineering": {
+    "fixedVectors": 10,
+    "outcomes": {
+      "r1": {
+        "status": "reachable",
+        "sole": true,
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      "r2": {
+        "status": "reachable",
+        "sole": true,
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "r3": {
+        "status": "reachable",
+        "sole": true,
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "admission": "internal-only"
+}

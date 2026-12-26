@@ -2,7 +2,7 @@
 
 ## 本次范围和差异
 
-[本次清单及逐文件差异](evidence/v43/profiles.json)与 [V4.2](evidence/v42/profiles.json) 比较。A 五项、B 六项、C 十二项和两个 D 单项的静态文件均一致。开发预览使用独立样式，工作台按 workbench 单独选择并验编辑器响应。保留同屏练习 be2e3ad 的 15 个响应，未纳入 A、B、C 或 D。D 单项为 `night-shop` 与 `resume-task`。新稿须先完成授权、审读、版本登记与隔离复建。正式准入未变。
+[V4.6 清单及逐文件变化](evidence/v46/profiles.json)按 [V4.3](evidence/v43/profiles.json) 复核。A 五项、B 六项、C 十二项目录 ID 不变。报告与按键改变了三套静态文件。D 的 resume-task 和 night-shop 同步更新展示、校验和退出处理。新增[雨停之前](evidence/v45/production/README.md) 仅独立准入 v1。平行修订仍需重新核对，不进入 A。工作台另验编辑器和预览文件。同屏练习保持 be2e3ad。
 
 ## 历史范围及回归依据
 

@@ -1,0 +1,21 @@
+{"engine":"chromium","version":"141.0.7390.37","manifest":"57fe46a370f5b1ea040ada85e8d19243535b555283fe47e85b17ae3f7b62c0ad"}
+{"label":"Control+2","method":"browser","event":{"key":"2","code":50,"composing":false,"trusted":true,"prevented":true},"actual":{"question":2,"pick":2,"dialog":false},"ok":false}
+{"label":"Alt+3","method":"browser","event":{"key":"3","code":51,"composing":false,"trusted":true,"prevented":true},"actual":{"question":2,"pick":3,"dialog":false},"ok":false}
+{"label":"Meta+4","method":"browser","event":{"key":"4","code":52,"composing":false,"trusted":true,"prevented":true},"actual":{"question":2,"pick":4,"dialog":false},"ok":false}
+{"label":"Control+5","method":"browser","event":{"key":"5","code":53,"composing":false,"trusted":true,"prevented":true},"actual":{"question":2,"pick":5,"dialog":false},"ok":false}
+{"label":"Control+ArrowLeft","method":"browser","event":{"key":"ArrowLeft","code":37,"composing":false,"trusted":true,"prevented":true},"actual":{"question":1,"pick":5,"dialog":false},"ok":false}
+{"label":"Control+Backspace","method":"browser","event":{"key":"Backspace","code":8,"composing":false,"trusted":true,"prevented":true},"actual":{"question":1,"pick":5,"dialog":false},"ok":false}
+{"label":"input 3","method":"temporary-field","event":{"key":"3","code":51,"composing":false,"trusted":true,"prevented":true},"actual":{"question":2,"pick":3,"dialog":false},"ok":false}
+{"label":"textarea Backspace","method":"temporary-field","event":{"key":"Backspace","code":8,"composing":false,"trusted":true,"prevented":true},"actual":{"question":1,"pick":5,"dialog":false},"ok":false}
+{"label":"div 4","method":"temporary-field","event":{"key":"4","code":52,"composing":false,"trusted":true,"prevented":true},"actual":{"question":2,"pick":4,"dialog":false},"ok":false}
+{"label":"select ArrowLeft","method":"temporary-field","event":{"key":"ArrowLeft","code":37,"composing":false,"trusted":true,"prevented":true},"actual":{"question":1,"pick":5,"dialog":false},"ok":false}
+{"label":"IME number","method":"synthetic","event":{"key":"4","code":0,"composing":true,"trusted":false,"prevented":true},"actual":{"question":2,"pick":4,"dialog":false},"ok":false}
+{"label":"IME backward","method":"synthetic","event":{"key":"Backspace","code":0,"composing":true,"trusted":false,"prevented":true},"actual":{"question":1,"pick":5,"dialog":false},"ok":false}
+{"label":"IME legacy","method":"synthetic","event":{"key":"3","code":229,"composing":false,"trusted":false,"prevented":true},"actual":{"question":2,"pick":3,"dialog":false},"ok":false}
+{"label":"IME Escape","method":"synthetic","event":{"key":"Escape","code":0,"composing":true,"trusted":false,"prevented":true},"actual":{"question":2,"pick":1,"dialog":true},"ok":false}
+{"label":"IME dialog Escape","method":"synthetic","event":{"key":"Escape","code":0,"composing":true,"trusted":false,"prevented":false},"actual":{"question":2,"pick":1,"dialog":false},"ok":false}
+{"label":"consumed number","method":"synthetic","event":{"key":"5","code":0,"composing":false,"trusted":false,"prevented":true},"actual":{"question":2,"pick":5,"dialog":false},"ok":false}
+{"label":"consumed backward","method":"synthetic","event":{"key":"ArrowLeft","code":0,"composing":false,"trusted":false,"prevented":true},"actual":{"question":1,"pick":5,"dialog":false},"ok":false}
+{"label":"consumed Escape","method":"synthetic","event":{"key":"Escape","code":0,"composing":false,"trusted":false,"prevented":true},"actual":{"question":2,"pick":1,"dialog":true},"ok":false}
+{"label":"tab switch","method":"synthetic","event":{"key":"Tab","code":0,"composing":false,"trusted":false,"prevented":true},"actual":{"question":2,"pick":1,"dialog":false},"ok":false}
+{"unmodifiedControls":"pass","issues":["Control+2","Alt+3","Meta+4","Control+5","Control+ArrowLeft","Control+Backspace","input 3","textarea Backspace","div 4","select ArrowLeft","IME number","IME backward","IME legacy","IME Escape","IME dialog Escape","consumed number","consumed backward","consumed Escape","tab switch"]}

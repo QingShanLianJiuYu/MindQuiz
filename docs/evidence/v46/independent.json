@@ -1,0 +1,96 @@
+{
+  "source": "1c2e569fddfe99105e684e51f797c965cda20880",
+  "manifest": "5e2e2e7b43befe6af45d02daf99c9747dc00283dba9364d6655eb8416db49eb1",
+  "scripts": {
+    "combo-draft.mjs": "54ac164e042d3622dc7af6e1de68efc0bb9d1b5f418899d56a619b0f74384a02",
+    "shortcut-boundaries.mjs": "63cc672988b6695173cd4c9eebab7da6ab7e66964cc6bdecafdab5a83b678f0a",
+    "product-share-revocation-browser.mjs": "e7b3051b04143be1fc58cae904e9335f43c3e8dc6b9f3d5f84ec742aa0c5b005",
+    "report-focus.mjs": "97df4c76317c0522dce1970b59be84688f0f4fa2c89690177a332445d15e2c46"
+  },
+  "before": "clean",
+  "after": "clean",
+  "runs": [
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "crossPage": {
+        "observed": [
+          {
+            "key": "5",
+            "ctrl": true,
+            "trusted": true,
+            "prevented": false
+          }
+        ],
+        "visible": [
+          1
+        ],
+        "draftChanged": false,
+        "secondPage": {
+          "retained": true,
+          "conflict": false
+        },
+        "resumed": [
+          2
+        ],
+        "issues": []
+      },
+      "shortcuts": {
+        "browser": 6,
+        "temporary-field": 4,
+        "synthetic": 9
+      },
+      "sharing": {
+        "cases": 8,
+        "png": 20,
+        "revokedPending": 4
+      },
+      "reports": {
+        "cases": 10,
+        "signals": 51,
+        "complete": 80
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "crossPage": {
+        "observed": [
+          {
+            "key": "5",
+            "ctrl": true,
+            "trusted": true,
+            "prevented": false
+          }
+        ],
+        "visible": [
+          1
+        ],
+        "draftChanged": false,
+        "secondPage": {
+          "retained": true,
+          "conflict": false
+        },
+        "resumed": [
+          2
+        ],
+        "issues": []
+      },
+      "shortcuts": {
+        "browser": 6,
+        "temporary-field": 4,
+        "synthetic": 9
+      },
+      "sharing": {
+        "cases": 8,
+        "png": 20,
+        "revokedPending": 4
+      },
+      "reports": {
+        "cases": 10,
+        "signals": 51,
+        "complete": 80
+      }
+    }
+  ]
+}

@@ -6120,7 +6120,7 @@
       "depends_on": [
         "MQD-181"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "9f204765419cae6db54c9502582f0901505c1e49",
       "acceptance": [
         "核准固定答卷、纯辅分、并列、接近、改题与历史兼容，五项可查完整加分",
@@ -6132,17 +6132,21 @@
         "js/productView.js",
         "css/product-candidate.css"
       ],
-      "tested_code": null,
+      "tested_code": "1c2e569fddfe99105e684e51f797c965cda20880",
       "evidence": [
         "docs/evidence/v44/before/screens.jsonl",
         "docs/evidence/v44/after/chromium.jsonl",
         "docs/evidence/v44/sharing/share-review.md",
-        "docs/evidence/v44/keys/before-0.jsonl"
+        "docs/evidence/v44/keys/before-0.jsonl",
+        "docs/evidence/v44/README.md",
+        "docs/evidence/v46/independent.json",
+        "docs/evidence/v46/reports-chromium.jsonl",
+        "docs/evidence/v46/reports-webkit.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。413871c 和 104c1df 分别核过分享和窄屏，复现 Ctrl+数字改写保留的答卷。合并后复测双页冲突、主流程与历史。"
+      "next": "复核范围内完成。长按和报告展开状态另跟 MQD-187、188。"
     },
     {
       "id": "MQD-184",
@@ -6184,7 +6188,7 @@
       "depends_on": [
         "MQD-181"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "9f204765419cae6db54c9502582f0901505c1e49",
       "acceptance": [
         "真实编辑、预览、导出、导入、恢复及独立构建",
@@ -6194,14 +6198,17 @@
         "scripts/content-workbench",
         "scripts/build-workbench-candidate.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "1c2e569fddfe99105e684e51f797c965cda20880",
       "evidence": [
-        "docs/evidence/v45/production/internal-review.md"
+        "docs/evidence/v45/production/internal-review.md",
+        "docs/evidence/v45/production/README.md",
+        "docs/evidence/v45/production/checks/integrated.json",
+        "docs/evidence/v46/listen-chromium.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。用合并后 v32 从空白重放制作，再核对单项独立报告和刷新。"
+      "next": "仅 v1 供内部 D 单项复建，权利和发行另验。"
     },
     {
       "id": "MQD-186",
@@ -6215,7 +6222,7 @@
         "MQD-184",
         "MQD-185"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "104c1dfef411d817e71c279d82655bd1222ba460",
       "acceptance": [
         "从干净检出重建并逐份核对清单与真实资源",
@@ -6227,14 +6234,80 @@
         "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
         "tests/ci/rebuild-candidate.ps1"
       ],
-      "tested_code": null,
+      "tested_code": "1c2e569fddfe99105e684e51f797c965cda20880",
       "evidence": [
-        "docs/evidence/v46/profiles.json"
+        "docs/evidence/v46/profiles.json",
+        "docs/evidence/v46/README.md",
+        "docs/evidence/v46/owner-guide.json",
+        "docs/evidence/v46/recovery.json",
+        "docs/evidence/v46/gates/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。受测 1c2e569，固定脚本 c6aa97c。待从远端下载实际脚本验证各入口、浏览器和停止，并核对托管结果。"
+      "next": "固定入口本机与 Windows 托管复核完成。继续核对 Linux 完整质量门。负责人实机按 MQD-116，产品后续按 MQD-187、188。"
+    },
+    {
+      "id": "MQD-187",
+      "title": "避免持续按键意外确认或重复下载",
+      "stage": "V4.7",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "一次按键不应多保存一份个人图，也不应在切换焦点后自动批准退出或清除。",
+      "status": "RUNNING",
+      "depends_on": [
+        "MQD-186"
+      ],
+      "started_from": "1c2e569fddfe99105e684e51f797c965cda20880",
+      "tested_code": null,
+      "acceptance": [
+        "双引擎长按下载只产生一次文件，松手再按仍有效，文件与勾选的预览一致",
+        "确认关闭和历史删除时，Tab 移动后的 repeat 不能执行，单独确认仍有效",
+        "保留键盘选择、焦点循环及原有跨页冲突保护"
+      ],
+      "files": [
+        "js/main.js",
+        "js/productHistory.js",
+        "tests/ci/product-candidate-touch-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v47/download-before-0.jsonl",
+        "docs/evidence/v47/confirm-before-0.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已从集成制品复现，先在触控与键盘测试中加重复触发的失败断言。"
+    },
+    {
+      "id": "MQD-188",
+      "title": "返回报告时保留主动展开的明细",
+      "stage": "V4.7",
+      "track": "D",
+      "priority": "P2",
+      "user_value": "看分享、浏览下一项介绍和保存摘要后还能接着核对并列和接近项。",
+      "status": "READY",
+      "depends_on": [
+        "MQD-186"
+      ],
+      "started_from": "1c2e569fddfe99105e684e51f797c965cda20880",
+      "tested_code": null,
+      "acceptance": [
+        "三条路径保留指定展开项和折叠项，焦点正确",
+        "重答、离开、刷新后不恢复，不记入存储、网址或授权状态"
+      ],
+      "files": [
+        "js/productReportPresentation.js",
+        "tests/ci/product-report-return-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v47/sections-before-0.jsonl",
+        "docs/evidence/v47/sections-before-1.jsonl"
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "运行 node docs/evidence/v47/sections.mjs \"$FIVE\" 对照团队并列和社交接近。"
     }
   ]
 }

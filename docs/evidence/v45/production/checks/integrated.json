@@ -1,0 +1,86 @@
+{
+  "source": "1c2e569fddfe99105e684e51f797c965cda20880",
+  "branch": "codex/mindquiz-development",
+  "dirtyBefore": false,
+  "dirtyAfter": false,
+  "platform": "Linux",
+  "node": "v22.24.0",
+  "playwright": "1.56.1",
+  "manifestSha256": {
+    "v32": "4f6c03ce39774f8e5297dd7d09ff5fef0170fb36af5b1d5af5f184387b5423ac",
+    "rain-radio": "d3a5eda5c151934e5de47248380c1807784b17c0c31ecb0d1a7abf59e36ac79f"
+  },
+  "draftSha256": "cc910b5db420d50df0b5927c73d5127026834dfc341413d510285abe7328f2a9",
+  "unit": {
+    "totals": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0
+    },
+    "details": [
+      {
+        "id": "rain-radio",
+        "combinations": 729,
+        "sole": [
+          193,
+          193,
+          193
+        ],
+        "double": 60,
+        "triple": 90,
+        "near": 360
+      },
+      {
+        "id": "rain-radio",
+        "files": 20,
+        "manifestSha256": "d3a5eda5c151934e5de47248380c1807784b17c0c31ecb0d1a7abf59e36ac79f"
+      }
+    ]
+  },
+  "focus": {
+    "phase": "after",
+    "engine": "chromium",
+    "version": "141.0.7390.37",
+    "viewport": {
+      "width": 1120,
+      "height": 800
+    },
+    "invalid": "questions.0.options.0.scores.amiable",
+    "focus": "questions.0.options.0.scores.amiable",
+    "flags": [
+      "questions.0.options.0.scores.amiable"
+    ],
+    "message": "第 1 题 · 选项 1 · 先听清彼此需求 · 权重须为 1 至 9 的整数，无分请留空。"
+  },
+  "exit": {
+    "verify": 0,
+    "rainRadioUnit": 0,
+    "focus": 0,
+    "author-chromium": 0,
+    "listen-chromium": 0,
+    "cases-chromium": 0,
+    "author-webkit": 0,
+    "listen-webkit": 0,
+    "cases-webkit": 0
+  },
+  "receipts": {
+    "screens/after-report.png": "029e4a8b47e51cdb184a7122817d9ac2e5d406290baec1c46161437918c2cd47",
+    "screens/after-weight.png": "38024bcf49e4ab9c1a77cd14ce926f92d460e260b6c7eef589df311b9a0acbd6",
+    "screens/intro.png": "aba7a24da360ffce1acce3555c3089e9f40c4f73677978d0a5edb186f1958d09",
+    "screens/mobile-checks.png": "372e4f3289ec76109afc3fcd3ac0bdde724e1e1460ec7d72241e85ab18edab06",
+    "screens/near.png": "fb21915ed9551f5df986ca86c274b9521fc24cd1c1b76b360572accc685bae0d",
+    "screens/sixth-question.png": "9c78e368a835e2c3f14cab37b1e573efd9f8068902b2d255dadd282d3377f05d",
+    "screens/third.png": "be28a3b475126342457d9025c8b30f9bc59cdbd8227695894e68936056f5364e",
+    "screens/tied.png": "aa8c64fedd447c9a377c9a66f2f378e524f7797247ce499d36c70cc6a2db2a46",
+    "checks/author-chromium.jsonl": "768b9aef08c19e035d72adff59a5f5281a970021fb961ade1dc72aea483d72a8",
+    "checks/author-webkit.jsonl": "9a414d3ec9fd1dc8a5622c37fcdb88db0bdf0a41e3a1c8d8bba49bc079bf2ad9",
+    "checks/cases-chromium.jsonl": "894e2933d85feb68e82a285c3deef15f892fa4d8f1cc02fce0e9c6d8dcd436a7",
+    "checks/cases-webkit.jsonl": "99a2f39bfec39da30d94e6b4193a7dac8de15ba54117841b4f9550e32b76e22f",
+    "checks/listen-chromium.jsonl": "716732c1000f7390276245d438b24be4f382780e71fa3c9d87524486059fa365",
+    "checks/listen-webkit.jsonl": "d4224c8a6b6eb021f1dd6686a44dcc172abeaccf1486b5e6d11f8abd0d0994ed",
+    "checks/verified.json": "9a845936c7fe755edb525fe5bf96ade2163c24ef4376abfb1ba8baad4bba6af5",
+    "revisions/rain-radio-v2.json": "4cae56e8fb94bed6358fe3cf282c9fa31e00cd565eee4475f46797af5d43101e",
+    "revisions/rain-radio-v3.json": "cae181aff444876fc1b508edb04789c8af02869ac872869421a844ea406fea90"
+  }
+}

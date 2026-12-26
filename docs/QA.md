@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.4 至 V4.6 · 2026-12-26
+
+[报告、分享与快捷键](evidence/v44/README.md) · [逐题复算](evidence/v45/content/README.md) · [工作台重放](evidence/v45/production/README.md) · [固定交付、停止和回滚](evidence/v46/README.md)。全文区分早期失败、受测源码、集成复验与外部验收。工作区不能覆盖历史制品的验证结论。
+
 ## V4.4 改前实跑
 
 9f20476，Node 22、Playwright 1.56.1，指南 2/2，工作区开发预览 Chromium 390×844。运行 `node docs/evidence/v44/compare.mjs "$url" "$output"`，url 是 `node scripts/serve-product-candidate.mjs` 输出的完整网址。实测[狐狸](evidence/v44/before/fox.png) → [默认邀请](evidence/v44/before/fox-share.png)、[五向并列](evidence/v44/before/team.png)与[幸福来源](evidence/v44/before/happy.png)，[量测](evidence/v44/before/screens.jsonl)。
