@@ -1,0 +1,76 @@
+{
+  "product": "20e116ef0ea8744bed799e6aacaf8d19943722a8",
+  "file": "MindQuiz-V4.8.html",
+  "bytes": 15163703,
+  "sha256": "b3ebce1eae1ba1ba0febd41ca262dfe8491f111de00eb4adfdb4b73cc7ff3842",
+  "previousUnchanged": "179cee64bbed894a416eaa3791cc6aef02308e7bbadb62c4bbe1fe42e52213d8",
+  "byOrigin": {
+    "固定入口": 24,
+    "历史采集": 11,
+    "独立采集": 13
+  },
+  "byRevision": {
+    "20e116e": 37,
+    "54e70be": 3,
+    "59d8a14": 1,
+    "5927266": 3,
+    "9f20476": 4
+  },
+  "offline": {
+    "chromium": {
+      "version": "141.0.7390.37",
+      "viewportsAndFontScale": [
+        [
+          1366,
+          768,
+          1
+        ],
+        [
+          320,
+          568,
+          1
+        ],
+        [
+          390,
+          844,
+          1
+        ],
+        [
+          768,
+          1024,
+          1
+        ],
+        [
+          568,
+          320,
+          1
+        ],
+        [
+          320,
+          568,
+          2
+        ]
+      ],
+      "networkRequests": 0,
+      "consoleErrors": 0
+    },
+    "webkit": {
+      "version": "26.0",
+      "viewportsAndFontScale": [
+        [
+          390,
+          844,
+          1
+        ],
+        [
+          1366,
+          768,
+          1
+        ]
+      ],
+      "networkRequests": 0,
+      "consoleErrors": 0
+    }
+  },
+  "proof": "All 48 embedded images compared with original PNG bytes and SHA-256 in both engines. Chromium 320x568 normal font also opened and closed every image, checking scroll restoration. Both engines checked the 8 new comparison images at 390x844."
+}

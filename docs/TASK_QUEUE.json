@@ -6448,10 +6448,10 @@
         "docs/evidence/v47/profiles.json",
         "docs/evidence/v47/README.md"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。八次下载启动与 Ctrl+C、回滚和 Windows 51890909416 通过。复查 5082c49 的 51891089192，和后续版本分开留证。"
+      "next": "已实现待验证。51891089192 首次独立制品作业在安装浏览器阶段超时，重跑该单项 160440046809，已越过安装。"
     },
     {
       "id": "MQD-193",
@@ -6620,7 +6620,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "运行指南断言，逐一验证 f4136a8 启动脚本实物，检查托管 Linux 51892781839 和 Windows。"
+      "next": "已实现待验证。八个真实下载、读回、实际停止、托管 Windows 51892997733 和恢复演练已通过。复核 51892781839。"
     },
     {
       "id": "MQD-198",
@@ -6632,9 +6632,9 @@
       "depends_on": [
         "MQD-196"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "20e116ef0ea8744bed799e6aacaf8d19943722a8",
-      "tested_code": null,
+      "tested_code": "b557ea3a473f401aec2d73ccf44c54d69c54770d",
       "acceptance": [
         "320 双倍字号下五个编辑操作、新建与复制按钮不逐字竖排，无裁剪、横溢或字号缩小",
         "保留桌面和普通窄屏，双引擎检查排序焦点、导入取消、确认与导出，取消后无上次操作的失效报错"
@@ -6645,12 +6645,14 @@
         "tests/ci/workbench-editor-browser.mjs"
       ],
       "evidence": [
-        "docs/evidence/v49/README.md"
+        "docs/evidence/v49/README.md",
+        "docs/evidence/v49/editor/chromium.jsonl",
+        "docs/evidence/v49/editor/webkit.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "在 20e116e 记录按钮文字的真实行数和 320 实屏，加入断言。"
+      "next": "大字按钮和取消切换已核对，后续回归分别记录。"
     },
     {
       "id": "MQD-199",
@@ -6671,7 +6673,8 @@
       ],
       "files": [
         "js/quizModal.js",
-        "tests/ci/product-history-practice-browser.mjs"
+        "tests/ci/product-history-practice-browser.mjs",
+        "css/product-candidate.css"
       ],
       "evidence": [
         "docs/evidence/v49/README.md"
@@ -6679,7 +6682,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "320 双倍字号下团队与社交标题部分离屏。补真实答题的历史标题焦点断言，再核对独立重放。"
+      "next": "已实现待验证。85f155c 双引擎定向走查通过，复核两套制品的历史小行动与版本焦点。"
     }
   ]
 }

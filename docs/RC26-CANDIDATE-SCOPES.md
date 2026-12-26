@@ -1,8 +1,12 @@
 # 首发范围评审
 
-## 固定体验与差异
+## 当前本机体验
 
-[V4.7 清单](evidence/v47/profiles.json)与 V4.6 逐文件比对。三套目录 ID 和三个独立原件保持不变。阅读、按键、草稿和编辑器按[实测](evidence/v47/README.md)区分。开发中的[下一版](evidence/v48/README.md)另核对。
+[V4.8 清单](evidence/v48/profiles.json)对照 54e70be。A、B、C 分别改变 candidate-entry.js、productHistory.js，目录相同。三个 D 只改 internal/start.js。工作台单独复核 editor.js 和其余四份资源。同屏入口沿用 be2e3ad。
+
+## V4.7 与上一版
+
+[V4.7 清单](evidence/v47/profiles.json)与 V4.6 逐文件比对。三套目录 ID 和三个独立原件保持不变。阅读、按键、草稿和编辑器按[实测](evidence/v47/README.md)区分。[下一版](evidence/v48/README.md)另核对。
 
 ## V4.6 范围和差异
 

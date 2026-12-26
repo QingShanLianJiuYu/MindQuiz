@@ -5,3 +5,13 @@
 ## 五项复核 · MQD-199
 
 Chromium 320×568、根字号 200%，团队协作 11111 通过按键保存后回看。获焦标题高度 444，位置却在 236 到 680，最后一项在屏外。WebKit 同样，社交恢复也有截断。该问题直接影响结果阅读，当前优先于继续调整制作工具。保持排序、真实内容和字号。
+
+## MQD-198 · 编辑操作
+
+[原图](before.png)、[Chromium](before-chromium.jsonl)、[WebKit](before-webkit.jsonl)。320 双倍字号“另存未完成稿”独占六行，“校验并存版”五行。多选进度文件报错后，改为单份、取消切换仍显示上次错误。对应两条新增断言在原先样式和逻辑下失败。840fd12 只改变两个操作区的换行和取消提示，保留原字号，重新渲染的编辑字段未变。使用 workbench-editor-browser 和 workbench-progress-browser 双引擎分别复测[操作](editor/editor-0.json)、[进度](editor/progress-0.json)和 [WebKit 操作](editor/editor-1.json)、[进度](editor/progress-1.json)。
+
+在 b557ea3 干净复建的 v32 运行 [buttons.mjs](buttons.mjs)，参数为制品目录、外部图片目录、chromium 或 webkit、after。320 和 390 双倍及 320、780、1366 普通字号，七个按钮均为单行，无横溢和裁剪。[Chromium 实屏](editor/chromium-320-2.png)及[回执](editor/chromium.jsonl)、[WebKit 实屏](editor/webkit-320-2.png)及[回执](editor/webkit.jsonl)。
+
+## MQD-199 · 交叉复核
+
+[20e116e 实测](history/before/README.md)在五项中找到两例。原始记录的末项露出顶部，未完整可读。新断言首先退出 1。[b557ea3 的第一轮修正](history/intermediate/README.md)让焦点进入视口，原有字号不变。实屏另见“明确议题”等四字词在窄屏中被拆行，标题贴近下沿。85f155c 仅将 350 像素及以下的摘要卡片左右内距从 16 改为 10 像素，并给末行少量滚动留白。同一份驱动实际输入 11111 和 1111111，保存后回历史，按键打开记录。320 双倍字号的五项标题在 Chromium 高度从 444 变为 317，保留完整的五个名称和原顺序。568 横屏双倍与 1366 桌面常规、双倍也通过。[团队](history/after/chromium-meeting-role-320-200-open.png)及[社交](history/after/chromium-ei-person-320-200-open.png) · [Chromium](history/after/chromium.jsonl) · [WebKit](history/after/webkit.jsonl)。使用 history/before/tie-reader.mjs 传 five、外部输出目录、引擎和 green，原版取 red。

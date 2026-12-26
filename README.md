@@ -2,11 +2,11 @@
 
 森林快入夜了，来时的路已经看不清。你会先找地标，还是挑个方向走一段？从一个选择开始，看看自己更像哪个故事角色。也可以把屏幕交给朋友，让对方先猜。
 
-**[在 Windows 上开始](docs/RC15.md)**　[两个人先玩一道](#两个人先玩一道)　[试着改一题](#用工作台改一题)　[当前验收](docs/evidence/v47/README.md)　[研发恢复](docs/HANDOFF.md)
+**[在 Windows 上开始](docs/RC15.md)**　[两个人先玩一道](#两个人先玩一道)　[试着改一题](#用工作台改一题)　[当前验收](docs/evidence/v48/README.md)　[研发恢复](docs/HANDOFF.md)
 
-<img src="docs/evidence/v47/screenshots/five-catalog-1366.png" width="920" alt="心测五项候选首页及目录">
+<img src="docs/evidence/v48/screenshots/five-catalog-1366.png" width="920" alt="心测五项候选首页及目录">
 
-[查看本次完整报告、两种分享图、跨页保护、十二项目录和工作台](docs/evidence/v47/README.md)。下文穿插的旧版插图只作操作示意。
+[查看本次完整报告、两种分享图、跨页保护、十二项目录和工作台](docs/evidence/v48/README.md)。下文穿插的旧版插图只作操作示意。
 
 ## 第一次玩
 
