@@ -7,6 +7,8 @@ on:
       - '.github/workflows/windows-delivery.yml'
       - 'tests/ci/candidate-delivery-windows.ps1'
       - 'tests/ci/rebuild-candidate.ps1'
+      - 'tests/ci/candidate-guide.test.mjs'
+      - 'docs/RC15.md'
       - 'scripts/package-candidate.mjs'
       - 'scripts/candidate-delivery/**'
       - 'docs/evidence/v43/profiles.json'
@@ -47,6 +49,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check the owner guide against the launcher and profile inventory
+        run: node --test tests/ci/candidate-guide.test.mjs
       - name: Install locked candidate build dependencies
         shell: pwsh
         run: npm ci --prefix scripts/candidate-build --no-audit --no-fund
