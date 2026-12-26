@@ -1,0 +1,85 @@
+{
+  "commit": "e49c9ff6cd392f608345354d53cecbe3d1413767",
+  "manifest": "a886afa258028e0e004d8f4977f2be8c149b75b8588cc7ac2c6108c367e607ff",
+  "node": "v22.24.0",
+  "tests": {
+    "spirit-animal": {
+      "versions": {
+        "content": "spirit-animal-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "spirit-animal-p02-r02-report-v3"
+      },
+      "answers": 1048576,
+      "sole": 822819,
+      "tied": 225757,
+      "highestEntries": 1337172,
+      "nearEntries": 0,
+      "primary": 3059573,
+      "secondary": 3168154,
+      "onlySecondary": 23534,
+      "smallestPrimary": 0,
+      "joint": {
+        "A10PrimaryEntries": 552656,
+        "A10OnlyPrimaryEntries": 25372,
+        "samePrimaryMultipleWinners": 46815,
+        "samePrimaryOnlyMultipleWinners": 186,
+        "samples": [
+          {
+            "screen": "1143134442",
+            "letters": "AADCACDDDB",
+            "scores": {
+              "wolf": 6,
+              "eagle": 5,
+              "bear": 4,
+              "fox": 2,
+              "owl": 6,
+              "dolphin": 6,
+              "deer": 6,
+              "leopard": 5,
+              "butterfly": 6,
+              "turtle": 4,
+              "lion": 6,
+              "snake": 6
+            },
+            "highest": [
+              "wolf",
+              "owl",
+              "dolphin",
+              "deer",
+              "butterfly",
+              "lion",
+              "snake"
+            ]
+          },
+          {
+            "screen": "1213143324",
+            "letters": "ABACADCCBD",
+            "scores": {
+              "wolf": 4,
+              "eagle": 4,
+              "bear": 6,
+              "fox": 6,
+              "owl": 6,
+              "dolphin": 6,
+              "deer": 6,
+              "leopard": 6,
+              "butterfly": 4,
+              "turtle": 5,
+              "lion": 6,
+              "snake": 3
+            },
+            "highest": [
+              "bear",
+              "fox",
+              "owl",
+              "dolphin",
+              "deer",
+              "leopard",
+              "lion"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

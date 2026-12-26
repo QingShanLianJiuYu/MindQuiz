@@ -1,0 +1,514 @@
+{
+  "commit": "e49c9ff6cd392f608345354d53cecbe3d1413767",
+  "manifest": "a886afa258028e0e004d8f4977f2be8c149b75b8588cc7ac2c6108c367e607ff",
+  "items": [
+    {
+      "no": 1,
+      "id": "H-01",
+      "source": "recollection",
+      "title": "回想近两周一个让你觉得满足的时刻。它最接近下面哪一种？",
+      "letterOrder": "CADB"
+    },
+    {
+      "no": 2,
+      "id": "H-02",
+      "source": "preference",
+      "title": "理想的周末，你最想怎么度过？",
+      "letterOrder": "DBAC"
+    },
+    {
+      "no": 3,
+      "id": "H-03",
+      "source": "preference",
+      "title": "过去两周，你最想给哪种体验多留一点时间？",
+      "letterOrder": "BDCA"
+    },
+    {
+      "no": 4,
+      "id": "H-04",
+      "source": "preference",
+      "title": "听到下面哪句话最能打动你？",
+      "letterOrder": "ACBD"
+    },
+    {
+      "no": 5,
+      "id": "H-05",
+      "source": "recollection",
+      "title": "最近一次完成任务或日常安排，哪一部分最让你满足？",
+      "letterOrder": "DCBA"
+    },
+    {
+      "no": 6,
+      "id": "H-06",
+      "source": "recollection",
+      "title": "回想过去两周，如果只留一个片段提醒自己，这个片段更可能是？",
+      "letterOrder": "BACD"
+    }
+  ],
+  "matrix": {
+    "relational": {
+      "primary/primary": 1027,
+      "primary/none": 26,
+      "primary/secondary": 145,
+      "none/primary": 19,
+      "secondary/primary": 127
+    },
+    "achievement": {
+      "primary/primary": 1036,
+      "secondary/primary": 139,
+      "primary/secondary": 127,
+      "none/primary": 26,
+      "primary/none": 26
+    },
+    "freedom": {
+      "primary/primary": 1072,
+      "primary/secondary": 158,
+      "secondary/primary": 145,
+      "none/primary": 26,
+      "primary/none": 13
+    },
+    "serenity": {
+      "primary/primary": 955,
+      "primary/secondary": 86,
+      "primary/none": 30,
+      "secondary/primary": 133,
+      "none/primary": 20
+    }
+  },
+  "counts": {
+    "all": {
+      "sheets": 4096,
+      "sole": 2856,
+      "tied": 1240,
+      "leaders": 5336,
+      "marginOne": 370
+    },
+    "preferencesOnlySecondary": {
+      "sheets": 516,
+      "sole": 123,
+      "tied": 393,
+      "leaders": 516,
+      "marginOne": 48
+    },
+    "eitherOnlySecondary": {
+      "sheets": 889,
+      "sole": 262,
+      "tied": 627,
+      "leaders": 1060,
+      "marginOne": 112
+    },
+    "recollectionsOnlySecondary": {
+      "sheets": 544,
+      "sole": 139,
+      "tied": 405,
+      "leaders": 544,
+      "marginOne": 64
+    },
+    "recallPointsOnly": {
+      "sheets": 95,
+      "sole": 28,
+      "tied": 67,
+      "leaders": 95,
+      "marginOne": 3
+    },
+    "preferencePointsOnly": {
+      "sheets": 91,
+      "sole": 24,
+      "tied": 67,
+      "leaders": 91,
+      "marginOne": 3
+    },
+    "H01D": {
+      "sheets": 274,
+      "sole": 150,
+      "tied": 124,
+      "leaders": 274,
+      "marginOne": 54
+    },
+    "H01DNoPrimaryRecall": {
+      "sheets": 57,
+      "sole": 33,
+      "tied": 24,
+      "leaders": 57,
+      "marginOne": 25
+    },
+    "H01DSoleRecall": {
+      "sheets": 28,
+      "sole": 12,
+      "tied": 16,
+      "leaders": 28,
+      "marginOne": 8
+    }
+  },
+  "overlap": {
+    "all": 1240,
+    "eitherOnlySecondary": 171,
+    "bothKinds": 171
+  },
+  "cases": [
+    {
+      "screen": "234121",
+      "letters": "AAAACB",
+      "total": {
+        "relational": 12,
+        "achievement": 4,
+        "freedom": 5,
+        "serenity": 3
+      },
+      "gap": 7,
+      "matrix": {
+        "relational": {
+          "state": "primary/primary",
+          "recall": [
+            "H-01-A +3"
+          ],
+          "intent": [
+            "H-02-A +3",
+            "H-03-A +3",
+            "H-04-A +3"
+          ]
+        }
+      }
+    },
+    {
+      "screen": "233211",
+      "letters": "AACCDB",
+      "total": {
+        "relational": 7,
+        "achievement": 5,
+        "freedom": 8,
+        "serenity": 4
+      },
+      "gap": 1,
+      "matrix": {
+        "freedom": {
+          "state": "secondary/primary",
+          "recall": [
+            "H-06-B +1"
+          ],
+          "intent": [
+            "H-02-A +1",
+            "H-03-C +3",
+            "H-04-C +3"
+          ]
+        }
+      }
+    },
+    {
+      "screen": "211242",
+      "letters": "ADBCAA",
+      "total": {
+        "relational": 10,
+        "achievement": 4,
+        "freedom": 4,
+        "serenity": 6
+      },
+      "gap": 4,
+      "matrix": {
+        "relational": {
+          "state": "primary/secondary",
+          "recall": [
+            "H-01-A +3",
+            "H-05-A +3",
+            "H-06-A +3"
+          ],
+          "intent": [
+            "H-02-D +1"
+          ]
+        }
+      }
+    },
+    {
+      "screen": "134121",
+      "letters": "CAAACB",
+      "total": {
+        "relational": 9,
+        "achievement": 5,
+        "freedom": 8,
+        "serenity": 2
+      },
+      "gap": 1,
+      "matrix": {
+        "relational": {
+          "state": "none/primary",
+          "recall": [],
+          "intent": [
+            "H-02-A +3",
+            "H-03-A +3",
+            "H-04-A +3"
+          ]
+        }
+      }
+    },
+    {
+      "screen": "121312",
+      "letters": "CBBBDA",
+      "total": {
+        "relational": 4,
+        "achievement": 10,
+        "freedom": 6,
+        "serenity": 4
+      },
+      "gap": 4,
+      "matrix": {
+        "achievement": {
+          "state": "secondary/primary",
+          "recall": [
+            "H-01-C +1"
+          ],
+          "intent": [
+            "H-02-B +3",
+            "H-03-B +3",
+            "H-04-B +3"
+          ]
+        }
+      }
+    },
+    {
+      "screen": "111123",
+      "letters": "CDBACC",
+      "total": {
+        "relational": 4,
+        "achievement": 6,
+        "freedom": 10,
+        "serenity": 4
+      },
+      "gap": 4,
+      "matrix": {
+        "freedom": {
+          "state": "primary/secondary",
+          "recall": [
+            "H-01-C +3",
+            "H-05-C +3",
+            "H-06-C +3"
+          ],
+          "intent": [
+            "H-03-B +1"
+          ]
+        }
+      }
+    },
+    {
+      "screen": "112422",
+      "letters": "CDDDCA",
+      "total": {
+        "relational": 6,
+        "achievement": 2,
+        "freedom": 6,
+        "serenity": 10
+      },
+      "gap": 4,
+      "matrix": {
+        "serenity": {
+          "state": "secondary/primary",
+          "recall": [
+            "H-06-A +1"
+          ],
+          "intent": [
+            "H-02-D +3",
+            "H-03-D +3",
+            "H-04-D +3"
+          ]
+        }
+      }
+    },
+    {
+      "screen": "334121",
+      "letters": "DAAACB",
+      "total": {
+        "relational": 10,
+        "achievement": 4,
+        "freedom": 5,
+        "serenity": 5
+      },
+      "gap": 5,
+      "matrix": {
+        "relational": {
+          "state": "secondary/primary",
+          "recall": [
+            "H-01-D +1"
+          ],
+          "intent": [
+            "H-02-A +3",
+            "H-03-A +3",
+            "H-04-A +3"
+          ]
+        }
+      }
+    },
+    {
+      "screen": "332121",
+      "letters": "DADACB",
+      "total": {
+        "relational": 8,
+        "achievement": 4,
+        "freedom": 5,
+        "serenity": 7
+      },
+      "gap": 1,
+      "matrix": {
+        "relational": {
+          "state": "secondary/primary",
+          "recall": [
+            "H-01-D +1"
+          ],
+          "intent": [
+            "H-02-A +3",
+            "H-03-D +1",
+            "H-04-A +3"
+          ]
+        }
+      }
+    },
+    {
+      "screen": "332231",
+      "letters": "DADCBB",
+      "total": {
+        "relational": 5,
+        "achievement": 7,
+        "freedom": 6,
+        "serenity": 6
+      },
+      "gap": 1,
+      "matrix": {
+        "achievement": {
+          "state": "primary/secondary",
+          "recall": [
+            "H-05-B +3",
+            "H-06-B +3"
+          ],
+          "intent": [
+            "H-04-C +1"
+          ]
+        }
+      }
+    },
+    {
+      "screen": "324123",
+      "letters": "DBAACC",
+      "total": {
+        "relational": 7,
+        "achievement": 5,
+        "freedom": 7,
+        "serenity": 5
+      },
+      "gap": 0,
+      "matrix": {
+        "relational": {
+          "state": "secondary/primary",
+          "recall": [
+            "H-01-D +1"
+          ],
+          "intent": [
+            "H-03-A +3",
+            "H-04-A +3"
+          ]
+        },
+        "freedom": {
+          "state": "primary/secondary",
+          "recall": [
+            "H-05-C +3",
+            "H-06-C +3"
+          ],
+          "intent": [
+            "H-02-B +1"
+          ]
+        }
+      }
+    },
+    {
+      "screen": "321114",
+      "letters": "DBBADD",
+      "total": {
+        "relational": 6,
+        "achievement": 6,
+        "freedom": 2,
+        "serenity": 10
+      },
+      "gap": 4,
+      "matrix": {
+        "serenity": {
+          "state": "primary/secondary",
+          "recall": [
+            "H-01-D +3",
+            "H-05-D +3",
+            "H-06-D +3"
+          ],
+          "intent": [
+            "H-04-A +1"
+          ]
+        }
+      }
+    },
+    {
+      "screen": "344134",
+      "letters": "DCAABD",
+      "total": {
+        "relational": 8,
+        "achievement": 4,
+        "freedom": 4,
+        "serenity": 8
+      },
+      "gap": 0,
+      "matrix": {
+        "relational": {
+          "state": "secondary/primary",
+          "recall": [
+            "H-01-D +1",
+            "H-06-D +1"
+          ],
+          "intent": [
+            "H-03-A +3",
+            "H-04-A +3"
+          ]
+        },
+        "serenity": {
+          "state": "primary/secondary",
+          "recall": [
+            "H-01-D +3",
+            "H-06-D +3"
+          ],
+          "intent": [
+            "H-03-A +1",
+            "H-04-A +1"
+          ]
+        }
+      }
+    },
+    {
+      "screen": "314121",
+      "letters": "DDAACB",
+      "total": {
+        "relational": 8,
+        "achievement": 4,
+        "freedom": 4,
+        "serenity": 8
+      },
+      "gap": 0,
+      "matrix": {
+        "relational": {
+          "state": "secondary/primary",
+          "recall": [
+            "H-01-D +1"
+          ],
+          "intent": [
+            "H-02-D +1",
+            "H-03-A +3",
+            "H-04-A +3"
+          ]
+        },
+        "serenity": {
+          "state": "primary/primary",
+          "recall": [
+            "H-01-D +3"
+          ],
+          "intent": [
+            "H-02-D +3",
+            "H-03-A +1",
+            "H-04-A +1"
+          ]
+        }
+      }
+    }
+  ]
+}

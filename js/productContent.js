@@ -389,7 +389,7 @@ const happinessSource = defineCandidate({
     limitation: '很难留出整段安静时，可以只空两分钟。休息的长短不代表生活过得好坏。',
     action: '如果今天有余力，可以留十分钟慢慢喝杯水或听一首歌。也可以先不安排。',
   },
-}, { reportRevision: 3 });
+}, { reportRevision: 4 });
 
 const candidateTests = {
   'spirit-animal': spiritAnimal,
@@ -437,7 +437,7 @@ export function buildCandidateReport(test, result, answers) {
   const numbered = counted || (test.reportKind === 'character' && test.versions?.report === 'spirit-animal-p02-r02-report-v3') ||
     (test.reportKind === 'communication' && test.versions?.report === 'communication-style-p02-r02-report-v3') ||
     (test.reportKind === 'reflection' && [
-      'happiness-source-p02-r02-report-v2', 'happiness-source-p02-r02-report-v3',
+      'happiness-source-p02-r02-report-v2', 'happiness-source-p02-r02-report-v3', 'happiness-source-p02-r02-report-v4',
     ].includes(test.versions?.report));
   const explainWeights = numbered || (test.reportKind === 'character' &&
     test.versions?.report === 'spirit-animal-p02-r02-report-v2');
@@ -466,10 +466,17 @@ export function buildCandidateReport(test, result, answers) {
     evidence.sort((a, b) => b.weight - a.weight);
     const shown = evidence.slice(0, 2);
     const winner = { key, ...test.results[key], evidence: shown };
-    // Check every scoring option, including secondaries outside the two visible examples.
-    if (test.reportKind === 'reflection' && test.versions?.report === 'happiness-source-p02-r02-report-v3' &&
-        evidence.length && evidence.every(row => ['H-02', 'H-03', 'H-04'].includes(row.questionId))) {
-      winner.preferenceOnly = true;
+    // Secondary recall can sit outside the two visible examples. Inspect
+    // each winner separately, without interpreting a scoring link as an event.
+    if (test.reportKind === 'reflection' && evidence.length && [
+      'happiness-source-p02-r02-report-v3', 'happiness-source-p02-r02-report-v4',
+    ].includes(test.versions?.report)) {
+      const recall = evidence.filter(row => ['H-01', 'H-05', 'H-06'].includes(row.questionId));
+      if (!recall.length) winner.preferenceOnly = true;
+      else if (test.versions.report === 'happiness-source-p02-r02-report-v4' &&
+          primary.size && recall.every(row => !primary.has(row.questionId))) {
+        winner.secondaryRecall = true;
+      }
     }
     if (explainWeights) {
       // Keep the first example. Break a tie for second place in favor of

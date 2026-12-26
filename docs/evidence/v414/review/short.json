@@ -1,0 +1,2157 @@
+{
+  "commit": "e49c9ff6cd392f608345354d53cecbe3d1413767",
+  "manifest": "a886afa258028e0e004d8f4977f2be8c149b75b8588cc7ac2c6108c367e607ff",
+  "node": "v22.24.0",
+  "tests": {
+    "happiness-source": {
+      "versions": {
+        "content": "happiness-source-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "happiness-source-p02-r02-report-v3"
+      },
+      "answers": 4096,
+      "sole": 2856,
+      "tied": 1240,
+      "highestEntries": 5336,
+      "nearEntries": 0,
+      "primary": 14124,
+      "secondary": 6514,
+      "onlySecondary": 0,
+      "smallestPrimary": 2,
+      "patterns": {
+        "relational": {
+          "all": {
+            "sole": 764,
+            "tie": 580,
+            "aheadByOne": 160,
+            "examples": {
+              "tie": {
+                "screen": "111112",
+                "letters": "CDBADA",
+                "scores": {
+                  "relational": 8,
+                  "achievement": 4,
+                  "freedom": 4,
+                  "serenity": 8
+                },
+                "key": "relational"
+              },
+              "sole": {
+                "screen": "111142",
+                "letters": "CDBAAA",
+                "scores": {
+                  "relational": 10,
+                  "achievement": 4,
+                  "freedom": 4,
+                  "serenity": 6
+                },
+                "key": "relational"
+              },
+              "aheadByOne": {
+                "screen": "131114",
+                "letters": "CABADD",
+                "scores": {
+                  "relational": 8,
+                  "achievement": 4,
+                  "freedom": 5,
+                  "serenity": 7
+                },
+                "key": "relational"
+              }
+            }
+          },
+          "onlyPreferences": {
+            "sole": 6,
+            "tie": 13,
+            "aheadByOne": 3,
+            "examples": {
+              "tie": {
+                "screen": "114121",
+                "letters": "CDAACB",
+                "scores": {
+                  "relational": 7,
+                  "achievement": 5,
+                  "freedom": 7,
+                  "serenity": 5
+                },
+                "key": "relational"
+              },
+              "sole": {
+                "screen": "134121",
+                "letters": "CAAACB",
+                "scores": {
+                  "relational": 9,
+                  "achievement": 5,
+                  "freedom": 8,
+                  "serenity": 2
+                },
+                "key": "relational"
+              },
+              "aheadByOne": {
+                "screen": "134121",
+                "letters": "CAAACB",
+                "scores": {
+                  "relational": 9,
+                  "achievement": 5,
+                  "freedom": 8,
+                  "serenity": 2
+                },
+                "key": "relational"
+              }
+            }
+          },
+          "onlyRecollections": {
+            "sole": 6,
+            "tie": 20,
+            "aheadByOne": 0,
+            "examples": {
+              "tie": {
+                "screen": "221212",
+                "letters": "ABBCDA",
+                "scores": {
+                  "relational": 7,
+                  "achievement": 7,
+                  "freedom": 5,
+                  "serenity": 5
+                },
+                "key": "relational"
+              },
+              "sole": {
+                "screen": "221242",
+                "letters": "ABBCAA",
+                "scores": {
+                  "relational": 9,
+                  "achievement": 7,
+                  "freedom": 5,
+                  "serenity": 3
+                },
+                "key": "relational"
+              }
+            }
+          },
+          "recollectionsOnlySecondary": {
+            "sole": 67,
+            "tie": 60,
+            "aheadByOne": 49,
+            "examples": {
+              "tie": {
+                "screen": "114111",
+                "letters": "CDAADB",
+                "scores": {
+                  "relational": 8,
+                  "achievement": 4,
+                  "freedom": 4,
+                  "serenity": 8
+                },
+                "key": "relational"
+              },
+              "sole": {
+                "screen": "131114",
+                "letters": "CABADD",
+                "scores": {
+                  "relational": 8,
+                  "achievement": 4,
+                  "freedom": 5,
+                  "serenity": 7
+                },
+                "key": "relational"
+              },
+              "aheadByOne": {
+                "screen": "131114",
+                "letters": "CABADD",
+                "scores": {
+                  "relational": 8,
+                  "achievement": 4,
+                  "freedom": 5,
+                  "serenity": 7
+                },
+                "key": "relational"
+              }
+            }
+          },
+          "preferencesOnlySecondary": {
+            "sole": 18,
+            "tie": 127,
+            "aheadByOne": 0,
+            "examples": {
+              "tie": {
+                "screen": "111242",
+                "letters": "CDBCAA",
+                "scores": {
+                  "relational": 7,
+                  "achievement": 5,
+                  "freedom": 7,
+                  "serenity": 5
+                },
+                "key": "relational"
+              },
+              "sole": {
+                "screen": "211242",
+                "letters": "ADBCAA",
+                "scores": {
+                  "relational": 10,
+                  "achievement": 4,
+                  "freedom": 4,
+                  "serenity": 6
+                },
+                "key": "relational"
+              }
+            }
+          },
+          "onlySecondaryPreferencesNoRecall": {
+            "sole": 0,
+            "tie": 0,
+            "aheadByOne": 0,
+            "examples": {}
+          },
+          "onlySecondaryRecollectionsNoPreference": {
+            "sole": 0,
+            "tie": 0,
+            "aheadByOne": 0,
+            "examples": {}
+          },
+          "H01D": {
+            "sole": 150,
+            "tie": 124,
+            "aheadByOne": 54,
+            "examples": {
+              "tie": {
+                "screen": "311122",
+                "letters": "DDBACA",
+                "scores": {
+                  "relational": 8,
+                  "achievement": 4,
+                  "freedom": 4,
+                  "serenity": 8
+                },
+                "key": "relational"
+              },
+              "sole": {
+                "screen": "311142",
+                "letters": "DDBAAA",
+                "scores": {
+                  "relational": 11,
+                  "achievement": 3,
+                  "freedom": 1,
+                  "serenity": 9
+                },
+                "key": "relational"
+              },
+              "aheadByOne": {
+                "screen": "331111",
+                "letters": "DABADB",
+                "scores": {
+                  "relational": 8,
+                  "achievement": 6,
+                  "freedom": 3,
+                  "serenity": 7
+                },
+                "key": "relational"
+              }
+            }
+          },
+          "H01DSoleRecall": {
+            "sole": 12,
+            "tie": 16,
+            "aheadByOne": 8,
+            "examples": {
+              "tie": {
+                "screen": "314121",
+                "letters": "DDAACB",
+                "scores": {
+                  "relational": 8,
+                  "achievement": 4,
+                  "freedom": 4,
+                  "serenity": 8
+                },
+                "key": "relational"
+              },
+              "sole": {
+                "screen": "332121",
+                "letters": "DADACB",
+                "scores": {
+                  "relational": 8,
+                  "achievement": 4,
+                  "freedom": 5,
+                  "serenity": 7
+                },
+                "key": "relational"
+              },
+              "aheadByOne": {
+                "screen": "332121",
+                "letters": "DADACB",
+                "scores": {
+                  "relational": 8,
+                  "achievement": 4,
+                  "freedom": 5,
+                  "serenity": 7
+                },
+                "key": "relational"
+              }
+            }
+          }
+        },
+        "achievement": {
+          "all": {
+            "sole": 664,
+            "tie": 690,
+            "aheadByOne": 40,
+            "examples": {
+              "tie": {
+                "screen": "111111",
+                "letters": "CDBADB",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 7,
+                  "freedom": 5,
+                  "serenity": 7
+                },
+                "key": "achievement"
+              },
+              "sole": {
+                "screen": "111131",
+                "letters": "CDBABB",
+                "scores": {
+                  "relational": 4,
+                  "achievement": 10,
+                  "freedom": 6,
+                  "serenity": 4
+                },
+                "key": "achievement"
+              },
+              "aheadByOne": {
+                "screen": "131231",
+                "letters": "CABCBB",
+                "scores": {
+                  "relational": 3,
+                  "achievement": 11,
+                  "freedom": 10,
+                  "serenity": 0
+                },
+                "key": "achievement"
+              }
+            }
+          },
+          "onlyPreferences": {
+            "sole": 6,
+            "tie": 20,
+            "aheadByOne": 0,
+            "examples": {
+              "tie": {
+                "screen": "221212",
+                "letters": "ABBCDA",
+                "scores": {
+                  "relational": 7,
+                  "achievement": 7,
+                  "freedom": 5,
+                  "serenity": 5
+                },
+                "key": "achievement"
+              },
+              "sole": {
+                "screen": "221312",
+                "letters": "ABBBDA",
+                "scores": {
+                  "relational": 7,
+                  "achievement": 9,
+                  "freedom": 3,
+                  "serenity": 5
+                },
+                "key": "achievement"
+              }
+            }
+          },
+          "onlyRecollections": {
+            "sole": 9,
+            "tie": 17,
+            "aheadByOne": 3,
+            "examples": {
+              "tie": {
+                "screen": "112131",
+                "letters": "CDDABB",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 7,
+                  "freedom": 5,
+                  "serenity": 7
+                },
+                "key": "achievement"
+              },
+              "sole": {
+                "screen": "132431",
+                "letters": "CADDBB",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 7,
+                  "freedom": 6,
+                  "serenity": 6
+                },
+                "key": "achievement"
+              },
+              "aheadByOne": {
+                "screen": "132431",
+                "letters": "CADDBB",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 7,
+                  "freedom": 6,
+                  "serenity": 6
+                },
+                "key": "achievement"
+              }
+            }
+          },
+          "recollectionsOnlySecondary": {
+            "sole": 21,
+            "tie": 118,
+            "aheadByOne": 3,
+            "examples": {
+              "tie": {
+                "screen": "111312",
+                "letters": "CDBBDA",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 7,
+                  "freedom": 5,
+                  "serenity": 7
+                },
+                "key": "achievement"
+              },
+              "sole": {
+                "screen": "121312",
+                "letters": "CBBBDA",
+                "scores": {
+                  "relational": 4,
+                  "achievement": 10,
+                  "freedom": 6,
+                  "serenity": 4
+                },
+                "key": "achievement"
+              },
+              "aheadByOne": {
+                "screen": "131314",
+                "letters": "CABBDD",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 7,
+                  "freedom": 6,
+                  "serenity": 6
+                },
+                "key": "achievement"
+              }
+            }
+          },
+          "preferencesOnlySecondary": {
+            "sole": 24,
+            "tie": 103,
+            "aheadByOne": 7,
+            "examples": {
+              "tie": {
+                "screen": "112231",
+                "letters": "CDDCBB",
+                "scores": {
+                  "relational": 2,
+                  "achievement": 8,
+                  "freedom": 8,
+                  "serenity": 6
+                },
+                "key": "achievement"
+              },
+              "sole": {
+                "screen": "332231",
+                "letters": "DADCBB",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 7,
+                  "freedom": 6,
+                  "serenity": 6
+                },
+                "key": "achievement"
+              },
+              "aheadByOne": {
+                "screen": "332231",
+                "letters": "DADCBB",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 7,
+                  "freedom": 6,
+                  "serenity": 6
+                },
+                "key": "achievement"
+              }
+            }
+          },
+          "onlySecondaryPreferencesNoRecall": {
+            "sole": 0,
+            "tie": 0,
+            "aheadByOne": 0,
+            "examples": {}
+          },
+          "onlySecondaryRecollectionsNoPreference": {
+            "sole": 0,
+            "tie": 0,
+            "aheadByOne": 0,
+            "examples": {}
+          },
+          "H01D": {
+            "sole": 0,
+            "tie": 0,
+            "aheadByOne": 0,
+            "examples": {}
+          },
+          "H01DSoleRecall": {
+            "sole": 0,
+            "tie": 0,
+            "aheadByOne": 0,
+            "examples": {}
+          }
+        },
+        "freedom": {
+          "all": {
+            "sole": 794,
+            "tie": 620,
+            "aheadByOne": 130,
+            "examples": {
+              "tie": {
+                "screen": "111113",
+                "letters": "CDBADC",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 5,
+                  "freedom": 7,
+                  "serenity": 7
+                },
+                "key": "freedom"
+              },
+              "sole": {
+                "screen": "111123",
+                "letters": "CDBACC",
+                "scores": {
+                  "relational": 4,
+                  "achievement": 6,
+                  "freedom": 10,
+                  "serenity": 4
+                },
+                "key": "freedom"
+              },
+              "aheadByOne": {
+                "screen": "131113",
+                "letters": "CABADC",
+                "scores": {
+                  "relational": 7,
+                  "achievement": 5,
+                  "freedom": 8,
+                  "serenity": 4
+                },
+                "key": "freedom"
+              }
+            }
+          },
+          "onlyPreferences": {
+            "sole": 6,
+            "tie": 20,
+            "aheadByOne": 0,
+            "examples": {
+              "tie": {
+                "screen": "223212",
+                "letters": "ABCCDA",
+                "scores": {
+                  "relational": 7,
+                  "achievement": 5,
+                  "freedom": 7,
+                  "serenity": 5
+                },
+                "key": "freedom"
+              },
+              "sole": {
+                "screen": "243212",
+                "letters": "ACCCDA",
+                "scores": {
+                  "relational": 7,
+                  "achievement": 3,
+                  "freedom": 9,
+                  "serenity": 5
+                },
+                "key": "freedom"
+              }
+            }
+          },
+          "onlyRecollections": {
+            "sole": 3,
+            "tie": 10,
+            "aheadByOne": 0,
+            "examples": {
+              "tie": {
+                "screen": "112121",
+                "letters": "CDDACB",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 5,
+                  "freedom": 7,
+                  "serenity": 7
+                },
+                "key": "freedom"
+              },
+              "sole": {
+                "screen": "112123",
+                "letters": "CDDACC",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 3,
+                  "freedom": 9,
+                  "serenity": 7
+                },
+                "key": "freedom"
+              }
+            }
+          },
+          "recollectionsOnlySecondary": {
+            "sole": 33,
+            "tie": 112,
+            "aheadByOne": 12,
+            "examples": {
+              "tie": {
+                "screen": "213211",
+                "letters": "ADCCDB",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 5,
+                  "freedom": 7,
+                  "serenity": 7
+                },
+                "key": "freedom"
+              },
+              "sole": {
+                "screen": "233211",
+                "letters": "AACCDB",
+                "scores": {
+                  "relational": 7,
+                  "achievement": 5,
+                  "freedom": 8,
+                  "serenity": 4
+                },
+                "key": "freedom"
+              },
+              "aheadByOne": {
+                "screen": "233211",
+                "letters": "AACCDB",
+                "scores": {
+                  "relational": 7,
+                  "achievement": 5,
+                  "freedom": 8,
+                  "serenity": 4
+                },
+                "key": "freedom"
+              }
+            }
+          },
+          "preferencesOnlySecondary": {
+            "sole": 67,
+            "tie": 91,
+            "aheadByOne": 37,
+            "examples": {
+              "tie": {
+                "screen": "111113",
+                "letters": "CDBADC",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 5,
+                  "freedom": 7,
+                  "serenity": 7
+                },
+                "key": "freedom"
+              },
+              "sole": {
+                "screen": "111123",
+                "letters": "CDBACC",
+                "scores": {
+                  "relational": 4,
+                  "achievement": 6,
+                  "freedom": 10,
+                  "serenity": 4
+                },
+                "key": "freedom"
+              },
+              "aheadByOne": {
+                "screen": "131113",
+                "letters": "CABADC",
+                "scores": {
+                  "relational": 7,
+                  "achievement": 5,
+                  "freedom": 8,
+                  "serenity": 4
+                },
+                "key": "freedom"
+              }
+            }
+          },
+          "onlySecondaryPreferencesNoRecall": {
+            "sole": 0,
+            "tie": 0,
+            "aheadByOne": 0,
+            "examples": {}
+          },
+          "onlySecondaryRecollectionsNoPreference": {
+            "sole": 0,
+            "tie": 0,
+            "aheadByOne": 0,
+            "examples": {}
+          },
+          "H01D": {
+            "sole": 0,
+            "tie": 0,
+            "aheadByOne": 0,
+            "examples": {}
+          },
+          "H01DSoleRecall": {
+            "sole": 0,
+            "tie": 0,
+            "aheadByOne": 0,
+            "examples": {}
+          }
+        },
+        "serenity": {
+          "all": {
+            "sole": 634,
+            "tie": 590,
+            "aheadByOne": 40,
+            "examples": {
+              "tie": {
+                "screen": "111111",
+                "letters": "CDBADB",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 7,
+                  "freedom": 5,
+                  "serenity": 7
+                },
+                "key": "serenity"
+              },
+              "sole": {
+                "screen": "111114",
+                "letters": "CDBADD",
+                "scores": {
+                  "relational": 6,
+                  "achievement": 4,
+                  "freedom": 4,
+                  "serenity": 10
+                },
+                "key": "serenity"
+              },
+              "aheadByOne": {
+                "screen": "132114",
+                "letters": "CADADD",
+                "scores": {
+                  "relational": 9,
+                  "achievement": 1,
+                  "freedom": 4,
+                  "serenity": 10
+                },
+                "key": "serenity"
+              }
+            }
+          },
+          "onlyPreferences": {
+            "sole": 6,
+            "tie": 14,
+            "aheadByOne": 0,
+            "examples": {
+              "tie": {
+                "screen": "112121",
+                "letters": "CDDACB",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 5,
+                  "freedom": 7,
+                  "serenity": 7
+                },
+                "key": "serenity"
+              },
+              "sole": {
+                "screen": "112421",
+                "letters": "CDDDCB",
+                "scores": {
+                  "relational": 3,
+                  "achievement": 5,
+                  "freedom": 7,
+                  "serenity": 9
+                },
+                "key": "serenity"
+              }
+            }
+          },
+          "onlyRecollections": {
+            "sole": 10,
+            "tie": 20,
+            "aheadByOne": 0,
+            "examples": {
+              "tie": {
+                "screen": "221214",
+                "letters": "ABBCDD",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 7,
+                  "freedom": 5,
+                  "serenity": 7
+                },
+                "key": "serenity"
+              },
+              "sole": {
+                "screen": "321214",
+                "letters": "DBBCDD",
+                "scores": {
+                  "relational": 3,
+                  "achievement": 7,
+                  "freedom": 5,
+                  "serenity": 9
+                },
+                "key": "serenity"
+              }
+            }
+          },
+          "recollectionsOnlySecondary": {
+            "sole": 18,
+            "tie": 115,
+            "aheadByOne": 0,
+            "examples": {
+              "tie": {
+                "screen": "111422",
+                "letters": "CDBDCA",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 5,
+                  "freedom": 7,
+                  "serenity": 7
+                },
+                "key": "serenity"
+              },
+              "sole": {
+                "screen": "112422",
+                "letters": "CDDDCA",
+                "scores": {
+                  "relational": 6,
+                  "achievement": 2,
+                  "freedom": 6,
+                  "serenity": 10
+                },
+                "key": "serenity"
+              }
+            }
+          },
+          "preferencesOnlySecondary": {
+            "sole": 14,
+            "tie": 72,
+            "aheadByOne": 4,
+            "examples": {
+              "tie": {
+                "screen": "121114",
+                "letters": "CBBADD",
+                "scores": {
+                  "relational": 5,
+                  "achievement": 7,
+                  "freedom": 5,
+                  "serenity": 7
+                },
+                "key": "serenity"
+              },
+              "sole": {
+                "screen": "321114",
+                "letters": "DBBADD",
+                "scores": {
+                  "relational": 6,
+                  "achievement": 6,
+                  "freedom": 2,
+                  "serenity": 10
+                },
+                "key": "serenity"
+              },
+              "aheadByOne": {
+                "screen": "331114",
+                "letters": "DABADD",
+                "scores": {
+                  "relational": 9,
+                  "achievement": 3,
+                  "freedom": 2,
+                  "serenity": 10
+                },
+                "key": "serenity"
+              }
+            }
+          },
+          "onlySecondaryPreferencesNoRecall": {
+            "sole": 0,
+            "tie": 0,
+            "aheadByOne": 0,
+            "examples": {}
+          },
+          "onlySecondaryRecollectionsNoPreference": {
+            "sole": 0,
+            "tie": 0,
+            "aheadByOne": 0,
+            "examples": {}
+          },
+          "H01D": {
+            "sole": 0,
+            "tie": 0,
+            "aheadByOne": 0,
+            "examples": {}
+          },
+          "H01DSoleRecall": {
+            "sole": 0,
+            "tie": 0,
+            "aheadByOne": 0,
+            "examples": {}
+          }
+        }
+      },
+      "recalledBySecondary": {
+        "H-01-C -> achievement": {
+          "sole": 9,
+          "tie": 50,
+          "aheadByOne": 1,
+          "examples": {
+            "tie": {
+              "screen": "111312",
+              "letters": "CDBBDA",
+              "scores": {
+                "relational": 5,
+                "achievement": 7,
+                "freedom": 5,
+                "serenity": 7
+              },
+              "key": "achievement"
+            },
+            "sole": {
+              "screen": "121312",
+              "letters": "CBBBDA",
+              "scores": {
+                "relational": 4,
+                "achievement": 10,
+                "freedom": 6,
+                "serenity": 4
+              },
+              "key": "achievement"
+            },
+            "aheadByOne": {
+              "screen": "131314",
+              "letters": "CABBDD",
+              "scores": {
+                "relational": 5,
+                "achievement": 7,
+                "freedom": 6,
+                "serenity": 6
+              },
+              "key": "achievement"
+            }
+          }
+        },
+        "H-06-C -> achievement": {
+          "sole": 9,
+          "tie": 50,
+          "aheadByOne": 1,
+          "examples": {
+            "tie": {
+              "screen": "111313",
+              "letters": "CDBBDC",
+              "scores": {
+                "relational": 2,
+                "achievement": 8,
+                "freedom": 8,
+                "serenity": 6
+              },
+              "key": "achievement"
+            },
+            "sole": {
+              "screen": "121313",
+              "letters": "CBBBDC",
+              "scores": {
+                "relational": 1,
+                "achievement": 11,
+                "freedom": 9,
+                "serenity": 3
+              },
+              "key": "achievement"
+            },
+            "aheadByOne": {
+              "screen": "331313",
+              "letters": "DABBDC",
+              "scores": {
+                "relational": 5,
+                "achievement": 7,
+                "freedom": 6,
+                "serenity": 6
+              },
+              "key": "achievement"
+            }
+          }
+        },
+        "H-05-C -> achievement": {
+          "sole": 9,
+          "tie": 50,
+          "aheadByOne": 1,
+          "examples": {
+            "tie": {
+              "screen": "111322",
+              "letters": "CDBBCA",
+              "scores": {
+                "relational": 4,
+                "achievement": 8,
+                "freedom": 8,
+                "serenity": 4
+              },
+              "key": "achievement"
+            },
+            "sole": {
+              "screen": "121322",
+              "letters": "CBBBCA",
+              "scores": {
+                "relational": 3,
+                "achievement": 11,
+                "freedom": 9,
+                "serenity": 1
+              },
+              "key": "achievement"
+            },
+            "aheadByOne": {
+              "screen": "331324",
+              "letters": "DABBCD",
+              "scores": {
+                "relational": 5,
+                "achievement": 7,
+                "freedom": 6,
+                "serenity": 6
+              },
+              "key": "achievement"
+            }
+          }
+        },
+        "H-06-A -> serenity": {
+          "sole": 8,
+          "tie": 51,
+          "aheadByOne": 0,
+          "examples": {
+            "tie": {
+              "screen": "111422",
+              "letters": "CDBDCA",
+              "scores": {
+                "relational": 5,
+                "achievement": 5,
+                "freedom": 7,
+                "serenity": 7
+              },
+              "key": "serenity"
+            },
+            "sole": {
+              "screen": "112422",
+              "letters": "CDDDCA",
+              "scores": {
+                "relational": 6,
+                "achievement": 2,
+                "freedom": 6,
+                "serenity": 10
+              },
+              "key": "serenity"
+            }
+          }
+        },
+        "H-05-A -> serenity": {
+          "sole": 8,
+          "tie": 51,
+          "aheadByOne": 0,
+          "examples": {
+            "tie": {
+              "screen": "111441",
+              "letters": "CDBDAB",
+              "scores": {
+                "relational": 5,
+                "achievement": 7,
+                "freedom": 5,
+                "serenity": 7
+              },
+              "key": "serenity"
+            },
+            "sole": {
+              "screen": "112441",
+              "letters": "CDDDAB",
+              "scores": {
+                "relational": 6,
+                "achievement": 4,
+                "freedom": 4,
+                "serenity": 10
+              },
+              "key": "serenity"
+            }
+          }
+        },
+        "H-05-D -> relational": {
+          "sole": 33,
+          "tie": 24,
+          "aheadByOne": 25,
+          "examples": {
+            "tie": {
+              "screen": "114111",
+              "letters": "CDAADB",
+              "scores": {
+                "relational": 8,
+                "achievement": 4,
+                "freedom": 4,
+                "serenity": 8
+              },
+              "key": "relational"
+            },
+            "sole": {
+              "screen": "131114",
+              "letters": "CABADD",
+              "scores": {
+                "relational": 8,
+                "achievement": 4,
+                "freedom": 5,
+                "serenity": 7
+              },
+              "key": "relational"
+            },
+            "aheadByOne": {
+              "screen": "131114",
+              "letters": "CABADD",
+              "scores": {
+                "relational": 8,
+                "achievement": 4,
+                "freedom": 5,
+                "serenity": 7
+              },
+              "key": "relational"
+            }
+          }
+        },
+        "H-06-D -> relational": {
+          "sole": 33,
+          "tie": 24,
+          "aheadByOne": 25,
+          "examples": {
+            "tie": {
+              "screen": "114124",
+              "letters": "CDAACD",
+              "scores": {
+                "relational": 8,
+                "achievement": 2,
+                "freedom": 6,
+                "serenity": 8
+              },
+              "key": "relational"
+            },
+            "sole": {
+              "screen": "131114",
+              "letters": "CABADD",
+              "scores": {
+                "relational": 8,
+                "achievement": 4,
+                "freedom": 5,
+                "serenity": 7
+              },
+              "key": "relational"
+            },
+            "aheadByOne": {
+              "screen": "131114",
+              "letters": "CABADD",
+              "scores": {
+                "relational": 8,
+                "achievement": 4,
+                "freedom": 5,
+                "serenity": 7
+              },
+              "key": "relational"
+            }
+          }
+        },
+        "H-01-A -> serenity": {
+          "sole": 8,
+          "tie": 51,
+          "aheadByOne": 0,
+          "examples": {
+            "tie": {
+              "screen": "211421",
+              "letters": "ADBDCB",
+              "scores": {
+                "relational": 5,
+                "achievement": 7,
+                "freedom": 5,
+                "serenity": 7
+              },
+              "key": "serenity"
+            },
+            "sole": {
+              "screen": "212421",
+              "letters": "ADDDCB",
+              "scores": {
+                "relational": 6,
+                "achievement": 4,
+                "freedom": 4,
+                "serenity": 10
+              },
+              "key": "serenity"
+            }
+          }
+        },
+        "H-06-B -> freedom": {
+          "sole": 15,
+          "tie": 48,
+          "aheadByOne": 6,
+          "examples": {
+            "tie": {
+              "screen": "213211",
+              "letters": "ADCCDB",
+              "scores": {
+                "relational": 5,
+                "achievement": 5,
+                "freedom": 7,
+                "serenity": 7
+              },
+              "key": "freedom"
+            },
+            "sole": {
+              "screen": "233211",
+              "letters": "AACCDB",
+              "scores": {
+                "relational": 7,
+                "achievement": 5,
+                "freedom": 8,
+                "serenity": 4
+              },
+              "key": "freedom"
+            },
+            "aheadByOne": {
+              "screen": "233211",
+              "letters": "AACCDB",
+              "scores": {
+                "relational": 7,
+                "achievement": 5,
+                "freedom": 8,
+                "serenity": 4
+              },
+              "key": "freedom"
+            }
+          }
+        },
+        "H-05-B -> freedom": {
+          "sole": 15,
+          "tie": 48,
+          "aheadByOne": 6,
+          "examples": {
+            "tie": {
+              "screen": "213231",
+              "letters": "ADCCBB",
+              "scores": {
+                "relational": 4,
+                "achievement": 8,
+                "freedom": 8,
+                "serenity": 4
+              },
+              "key": "freedom"
+            },
+            "sole": {
+              "screen": "233231",
+              "letters": "AACCBB",
+              "scores": {
+                "relational": 6,
+                "achievement": 8,
+                "freedom": 9,
+                "serenity": 1
+              },
+              "key": "freedom"
+            },
+            "aheadByOne": {
+              "screen": "233231",
+              "letters": "AACCBB",
+              "scores": {
+                "relational": 6,
+                "achievement": 8,
+                "freedom": 9,
+                "serenity": 1
+              },
+              "key": "freedom"
+            }
+          }
+        },
+        "H-01-D -> relational": {
+          "sole": 33,
+          "tie": 24,
+          "aheadByOne": 25,
+          "examples": {
+            "tie": {
+              "screen": "314121",
+              "letters": "DDAACB",
+              "scores": {
+                "relational": 8,
+                "achievement": 4,
+                "freedom": 4,
+                "serenity": 8
+              },
+              "key": "relational"
+            },
+            "sole": {
+              "screen": "331111",
+              "letters": "DABADB",
+              "scores": {
+                "relational": 8,
+                "achievement": 6,
+                "freedom": 3,
+                "serenity": 7
+              },
+              "key": "relational"
+            },
+            "aheadByOne": {
+              "screen": "331111",
+              "letters": "DABADB",
+              "scores": {
+                "relational": 8,
+                "achievement": 6,
+                "freedom": 3,
+                "serenity": 7
+              },
+              "key": "relational"
+            }
+          }
+        },
+        "H-01-B -> freedom": {
+          "sole": 15,
+          "tie": 48,
+          "aheadByOne": 6,
+          "examples": {
+            "tie": {
+              "screen": "413211",
+              "letters": "BDCCDB",
+              "scores": {
+                "relational": 2,
+                "achievement": 8,
+                "freedom": 8,
+                "serenity": 6
+              },
+              "key": "freedom"
+            },
+            "sole": {
+              "screen": "433211",
+              "letters": "BACCDB",
+              "scores": {
+                "relational": 4,
+                "achievement": 8,
+                "freedom": 9,
+                "serenity": 3
+              },
+              "key": "freedom"
+            },
+            "aheadByOne": {
+              "screen": "433211",
+              "letters": "BACCDB",
+              "scores": {
+                "relational": 4,
+                "achievement": 8,
+                "freedom": 9,
+                "serenity": 3
+              },
+              "key": "freedom"
+            }
+          }
+        }
+      },
+      "preferencesBySecondary": {
+        "H-03-B -> freedom": {
+          "sole": 29,
+          "tie": 34,
+          "aheadByOne": 18,
+          "examples": {
+            "tie": {
+              "screen": "111113",
+              "letters": "CDBADC",
+              "scores": {
+                "relational": 5,
+                "achievement": 5,
+                "freedom": 7,
+                "serenity": 7
+              },
+              "key": "freedom"
+            },
+            "sole": {
+              "screen": "111123",
+              "letters": "CDBACC",
+              "scores": {
+                "relational": 4,
+                "achievement": 6,
+                "freedom": 10,
+                "serenity": 4
+              },
+              "key": "freedom"
+            },
+            "aheadByOne": {
+              "screen": "131113",
+              "letters": "CABADC",
+              "scores": {
+                "relational": 7,
+                "achievement": 5,
+                "freedom": 8,
+                "serenity": 4
+              },
+              "key": "freedom"
+            }
+          }
+        },
+        "H-02-D -> relational": {
+          "sole": 8,
+          "tie": 55,
+          "aheadByOne": 0,
+          "examples": {
+            "tie": {
+              "screen": "111242",
+              "letters": "CDBCAA",
+              "scores": {
+                "relational": 7,
+                "achievement": 5,
+                "freedom": 7,
+                "serenity": 5
+              },
+              "key": "relational"
+            },
+            "sole": {
+              "screen": "211242",
+              "letters": "ADBCAA",
+              "scores": {
+                "relational": 10,
+                "achievement": 4,
+                "freedom": 4,
+                "serenity": 6
+              },
+              "key": "relational"
+            }
+          }
+        },
+        "H-04-B -> freedom": {
+          "sole": 29,
+          "tie": 34,
+          "aheadByOne": 18,
+          "examples": {
+            "tie": {
+              "screen": "111313",
+              "letters": "CDBBDC",
+              "scores": {
+                "relational": 2,
+                "achievement": 8,
+                "freedom": 8,
+                "serenity": 6
+              },
+              "key": "freedom"
+            },
+            "sole": {
+              "screen": "111323",
+              "letters": "CDBBCC",
+              "scores": {
+                "relational": 1,
+                "achievement": 9,
+                "freedom": 11,
+                "serenity": 3
+              },
+              "key": "freedom"
+            },
+            "aheadByOne": {
+              "screen": "131313",
+              "letters": "CABBDC",
+              "scores": {
+                "relational": 4,
+                "achievement": 8,
+                "freedom": 9,
+                "serenity": 3
+              },
+              "key": "freedom"
+            }
+          }
+        },
+        "H-04-D -> relational": {
+          "sole": 8,
+          "tie": 55,
+          "aheadByOne": 0,
+          "examples": {
+            "tie": {
+              "screen": "111442",
+              "letters": "CDBDAA",
+              "scores": {
+                "relational": 8,
+                "achievement": 4,
+                "freedom": 4,
+                "serenity": 8
+              },
+              "key": "relational"
+            },
+            "sole": {
+              "screen": "211442",
+              "letters": "ADBDAA",
+              "scores": {
+                "relational": 11,
+                "achievement": 3,
+                "freedom": 1,
+                "serenity": 9
+              },
+              "key": "relational"
+            }
+          }
+        },
+        "H-04-C -> achievement": {
+          "sole": 11,
+          "tie": 40,
+          "aheadByOne": 4,
+          "examples": {
+            "tie": {
+              "screen": "112231",
+              "letters": "CDDCBB",
+              "scores": {
+                "relational": 2,
+                "achievement": 8,
+                "freedom": 8,
+                "serenity": 6
+              },
+              "key": "achievement"
+            },
+            "sole": {
+              "screen": "332231",
+              "letters": "DADCBB",
+              "scores": {
+                "relational": 5,
+                "achievement": 7,
+                "freedom": 6,
+                "serenity": 6
+              },
+              "key": "achievement"
+            },
+            "aheadByOne": {
+              "screen": "332231",
+              "letters": "DADCBB",
+              "scores": {
+                "relational": 5,
+                "achievement": 7,
+                "freedom": 6,
+                "serenity": 6
+              },
+              "key": "achievement"
+            }
+          }
+        },
+        "H-03-D -> relational": {
+          "sole": 8,
+          "tie": 55,
+          "aheadByOne": 0,
+          "examples": {
+            "tie": {
+              "screen": "112242",
+              "letters": "CDDCAA",
+              "scores": {
+                "relational": 8,
+                "achievement": 2,
+                "freedom": 6,
+                "serenity": 8
+              },
+              "key": "relational"
+            },
+            "sole": {
+              "screen": "212242",
+              "letters": "ADDCAA",
+              "scores": {
+                "relational": 11,
+                "achievement": 1,
+                "freedom": 3,
+                "serenity": 9
+              },
+              "key": "relational"
+            }
+          }
+        },
+        "H-03-C -> achievement": {
+          "sole": 11,
+          "tie": 40,
+          "aheadByOne": 4,
+          "examples": {
+            "tie": {
+              "screen": "113131",
+              "letters": "CDCABB",
+              "scores": {
+                "relational": 4,
+                "achievement": 8,
+                "freedom": 8,
+                "serenity": 4
+              },
+              "key": "achievement"
+            },
+            "sole": {
+              "screen": "333431",
+              "letters": "DACDBB",
+              "scores": {
+                "relational": 5,
+                "achievement": 7,
+                "freedom": 6,
+                "serenity": 6
+              },
+              "key": "achievement"
+            },
+            "aheadByOne": {
+              "screen": "333431",
+              "letters": "DACDBB",
+              "scores": {
+                "relational": 5,
+                "achievement": 7,
+                "freedom": 6,
+                "serenity": 6
+              },
+              "key": "achievement"
+            }
+          }
+        },
+        "H-02-B -> freedom": {
+          "sole": 8,
+          "tie": 55,
+          "aheadByOne": 0,
+          "examples": {
+            "tie": {
+              "screen": "121113",
+              "letters": "CBBADC",
+              "scores": {
+                "relational": 4,
+                "achievement": 8,
+                "freedom": 8,
+                "serenity": 4
+              },
+              "key": "freedom"
+            },
+            "sole": {
+              "screen": "121123",
+              "letters": "CBBACC",
+              "scores": {
+                "relational": 3,
+                "achievement": 9,
+                "freedom": 11,
+                "serenity": 1
+              },
+              "key": "freedom"
+            }
+          }
+        },
+        "H-04-A -> serenity": {
+          "sole": 8,
+          "tie": 42,
+          "aheadByOne": 2,
+          "examples": {
+            "tie": {
+              "screen": "121114",
+              "letters": "CBBADD",
+              "scores": {
+                "relational": 5,
+                "achievement": 7,
+                "freedom": 5,
+                "serenity": 7
+              },
+              "key": "serenity"
+            },
+            "sole": {
+              "screen": "321114",
+              "letters": "DBBADD",
+              "scores": {
+                "relational": 6,
+                "achievement": 6,
+                "freedom": 2,
+                "serenity": 10
+              },
+              "key": "serenity"
+            },
+            "aheadByOne": {
+              "screen": "331114",
+              "letters": "DABADD",
+              "scores": {
+                "relational": 9,
+                "achievement": 3,
+                "freedom": 2,
+                "serenity": 10
+              },
+              "key": "serenity"
+            }
+          }
+        },
+        "H-03-A -> serenity": {
+          "sole": 8,
+          "tie": 42,
+          "aheadByOne": 2,
+          "examples": {
+            "tie": {
+              "screen": "124114",
+              "letters": "CBAADD",
+              "scores": {
+                "relational": 8,
+                "achievement": 4,
+                "freedom": 4,
+                "serenity": 8
+              },
+              "key": "serenity"
+            },
+            "sole": {
+              "screen": "324114",
+              "letters": "DBAADD",
+              "scores": {
+                "relational": 9,
+                "achievement": 3,
+                "freedom": 1,
+                "serenity": 11
+              },
+              "key": "serenity"
+            },
+            "aheadByOne": {
+              "screen": "334214",
+              "letters": "DAACDD",
+              "scores": {
+                "relational": 9,
+                "achievement": 1,
+                "freedom": 4,
+                "serenity": 10
+              },
+              "key": "serenity"
+            }
+          }
+        },
+        "H-02-A -> freedom": {
+          "sole": 54,
+          "tie": 0,
+          "aheadByOne": 37,
+          "examples": {
+            "sole": {
+              "screen": "131113",
+              "letters": "CABADC",
+              "scores": {
+                "relational": 7,
+                "achievement": 5,
+                "freedom": 8,
+                "serenity": 4
+              },
+              "key": "freedom"
+            },
+            "aheadByOne": {
+              "screen": "131113",
+              "letters": "CABADC",
+              "scores": {
+                "relational": 7,
+                "achievement": 5,
+                "freedom": 8,
+                "serenity": 4
+              },
+              "key": "freedom"
+            }
+          }
+        },
+        "H-02-C -> achievement": {
+          "sole": 8,
+          "tie": 55,
+          "aheadByOne": 0,
+          "examples": {
+            "tie": {
+              "screen": "142131",
+              "letters": "CCDABB",
+              "scores": {
+                "relational": 4,
+                "achievement": 8,
+                "freedom": 8,
+                "serenity": 4
+              },
+              "key": "achievement"
+            },
+            "sole": {
+              "screen": "442131",
+              "letters": "BCDABB",
+              "scores": {
+                "relational": 4,
+                "achievement": 10,
+                "freedom": 6,
+                "serenity": 4
+              },
+              "key": "achievement"
+            }
+          }
+        }
+      },
+      "byCombination": {
+        "achievement": {
+          "primary/primary": 1036,
+          "secondary/primary": 139,
+          "primary/none": 26,
+          "primary/secondary": 127,
+          "none/primary": 26
+        },
+        "serenity": {
+          "primary/primary": 955,
+          "secondary/primary": 133,
+          "none/primary": 20,
+          "primary/secondary": 86,
+          "primary/none": 30
+        },
+        "relational": {
+          "primary/primary": 1027,
+          "primary/secondary": 145,
+          "secondary/primary": 127,
+          "none/primary": 19,
+          "primary/none": 26
+        },
+        "freedom": {
+          "primary/secondary": 158,
+          "primary/primary": 1072,
+          "primary/none": 13,
+          "secondary/primary": 145,
+          "none/primary": 26
+        }
+      },
+      "special": {
+        "134121": [
+          {
+            "screen": "134121",
+            "letters": "CAAACB",
+            "scores": {
+              "relational": 9,
+              "achievement": 5,
+              "freedom": 8,
+              "serenity": 2
+            },
+            "key": "relational",
+            "optionIds": [
+              "H-01-C",
+              "H-02-A",
+              "H-03-A",
+              "H-04-A",
+              "H-05-C",
+              "H-06-B"
+            ],
+            "rows": [
+              {
+                "id": "H-02-A",
+                "text": "约熟悉的人聊一会儿",
+                "n": 2,
+                "w": 3,
+                "main": true
+              },
+              {
+                "id": "H-03-A",
+                "text": "和喜欢的人聊聊彼此近况",
+                "n": 3,
+                "w": 3,
+                "main": true
+              },
+              {
+                "id": "H-04-A",
+                "text": "\"有你真好，我们彼此陪伴\"",
+                "n": 4,
+                "w": 3,
+                "main": true
+              }
+            ],
+            "preferenceOnly": true
+          }
+        ],
+        "232121": [
+          {
+            "screen": "232121",
+            "letters": "AADACB",
+            "scores": {
+              "relational": 10,
+              "achievement": 4,
+              "freedom": 5,
+              "serenity": 5
+            },
+            "key": "relational",
+            "optionIds": [
+              "H-01-A",
+              "H-02-A",
+              "H-03-D",
+              "H-04-A",
+              "H-05-C",
+              "H-06-B"
+            ],
+            "rows": [
+              {
+                "id": "H-01-A",
+                "text": "和重要的人共度的温暖时光",
+                "n": 1,
+                "w": 3,
+                "main": true
+              },
+              {
+                "id": "H-02-A",
+                "text": "约熟悉的人聊一会儿",
+                "n": 2,
+                "w": 3,
+                "main": true
+              },
+              {
+                "id": "H-04-A",
+                "text": "\"有你真好，我们彼此陪伴\"",
+                "n": 4,
+                "w": 3,
+                "main": true
+              },
+              {
+                "id": "H-03-D",
+                "text": "放慢节奏，空出一点休息时间",
+                "n": 3,
+                "w": 1,
+                "main": false
+              }
+            ],
+            "preferenceOnly": false
+          }
+        ],
+        "314121": [
+          {
+            "screen": "314121",
+            "letters": "DDAACB",
+            "scores": {
+              "relational": 8,
+              "achievement": 4,
+              "freedom": 4,
+              "serenity": 8
+            },
+            "key": "relational",
+            "optionIds": [
+              "H-01-D",
+              "H-02-D",
+              "H-03-A",
+              "H-04-A",
+              "H-05-C",
+              "H-06-B"
+            ],
+            "rows": [
+              {
+                "id": "H-03-A",
+                "text": "和喜欢的人聊聊彼此近况",
+                "n": 3,
+                "w": 3,
+                "main": true
+              },
+              {
+                "id": "H-04-A",
+                "text": "\"有你真好，我们彼此陪伴\"",
+                "n": 4,
+                "w": 3,
+                "main": true
+              },
+              {
+                "id": "H-01-D",
+                "text": "安静独处时内心的平和",
+                "n": 1,
+                "w": 1,
+                "main": false
+              },
+              {
+                "id": "H-02-D",
+                "text": "给自己空出一段安静时间",
+                "n": 2,
+                "w": 1,
+                "main": false
+              }
+            ],
+            "preferenceOnly": false
+          },
+          {
+            "screen": "314121",
+            "letters": "DDAACB",
+            "scores": {
+              "relational": 8,
+              "achievement": 4,
+              "freedom": 4,
+              "serenity": 8
+            },
+            "key": "serenity",
+            "optionIds": [
+              "H-01-D",
+              "H-02-D",
+              "H-03-A",
+              "H-04-A",
+              "H-05-C",
+              "H-06-B"
+            ],
+            "rows": [
+              {
+                "id": "H-01-D",
+                "text": "安静独处时内心的平和",
+                "n": 1,
+                "w": 3,
+                "main": true
+              },
+              {
+                "id": "H-02-D",
+                "text": "给自己空出一段安静时间",
+                "n": 2,
+                "w": 3,
+                "main": true
+              },
+              {
+                "id": "H-03-A",
+                "text": "和喜欢的人聊聊彼此近况",
+                "n": 3,
+                "w": 1,
+                "main": false
+              },
+              {
+                "id": "H-04-A",
+                "text": "\"有你真好，我们彼此陪伴\"",
+                "n": 4,
+                "w": 1,
+                "main": false
+              }
+            ],
+            "preferenceOnly": false
+          }
+        ],
+        "332121": [
+          {
+            "screen": "332121",
+            "letters": "DADACB",
+            "scores": {
+              "relational": 8,
+              "achievement": 4,
+              "freedom": 5,
+              "serenity": 7
+            },
+            "key": "relational",
+            "optionIds": [
+              "H-01-D",
+              "H-02-A",
+              "H-03-D",
+              "H-04-A",
+              "H-05-C",
+              "H-06-B"
+            ],
+            "rows": [
+              {
+                "id": "H-02-A",
+                "text": "约熟悉的人聊一会儿",
+                "n": 2,
+                "w": 3,
+                "main": true
+              },
+              {
+                "id": "H-04-A",
+                "text": "\"有你真好，我们彼此陪伴\"",
+                "n": 4,
+                "w": 3,
+                "main": true
+              },
+              {
+                "id": "H-01-D",
+                "text": "安静独处时内心的平和",
+                "n": 1,
+                "w": 1,
+                "main": false
+              },
+              {
+                "id": "H-03-D",
+                "text": "放慢节奏，空出一点休息时间",
+                "n": 3,
+                "w": 1,
+                "main": false
+              }
+            ],
+            "preferenceOnly": false
+          }
+        ],
+        "334421": [
+          {
+            "screen": "334421",
+            "letters": "DAADCB",
+            "scores": {
+              "relational": 8,
+              "achievement": 4,
+              "freedom": 5,
+              "serenity": 7
+            },
+            "key": "relational",
+            "optionIds": [
+              "H-01-D",
+              "H-02-A",
+              "H-03-A",
+              "H-04-D",
+              "H-05-C",
+              "H-06-B"
+            ],
+            "rows": [
+              {
+                "id": "H-02-A",
+                "text": "约熟悉的人聊一会儿",
+                "n": 2,
+                "w": 3,
+                "main": true
+              },
+              {
+                "id": "H-03-A",
+                "text": "和喜欢的人聊聊彼此近况",
+                "n": 3,
+                "w": 3,
+                "main": true
+              },
+              {
+                "id": "H-01-D",
+                "text": "安静独处时内心的平和",
+                "n": 1,
+                "w": 1,
+                "main": false
+              },
+              {
+                "id": "H-04-D",
+                "text": "\"慢慢来，一切都会好的\"",
+                "n": 4,
+                "w": 1,
+                "main": false
+              }
+            ],
+            "preferenceOnly": false
+          }
+        ]
+      }
+    },
+    "communication-style": {
+      "versions": {
+        "content": "communication-style-p02-r01-content-v1",
+        "scoring": "p02-r01-weighted-highest-ties-v1",
+        "report": "communication-style-p02-r02-report-v3"
+      },
+      "answers": 4096,
+      "sole": 3100,
+      "tied": 996,
+      "highestEntries": 5104,
+      "nearEntries": 0,
+      "primary": 13636,
+      "secondary": 6368,
+      "onlySecondary": 0,
+      "smallestPrimary": 1
+    },
+    "meeting-role": {
+      "versions": {
+        "content": "meeting-role-p03-r01-content-v1",
+        "scoring": "meeting-role-p03-r01-scoring-v1",
+        "report": "meeting-role-p03-r01-report-v2"
+      },
+      "answers": 3125,
+      "sole": 2105,
+      "tied": 1020,
+      "highestEntries": 4505,
+      "nearEntries": 3800,
+      "primary": 9425,
+      "secondary": 0,
+      "onlySecondary": 0,
+      "smallestPrimary": 1
+    },
+    "ei-person": {
+      "versions": {
+        "content": "ei-person-p03-r01-content-v1",
+        "scoring": "ei-person-p03-r01-scoring-v1",
+        "report": "ei-person-p03-r01-report-v1"
+      },
+      "answers": 16384,
+      "sole": 12184,
+      "tied": 4200,
+      "highestEntries": 23104,
+      "nearEntries": 10500,
+      "primary": 67312,
+      "secondary": 0,
+      "onlySecondary": 0,
+      "smallestPrimary": 2
+    }
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "scope": "独立新克隆，按交接指引恢复 V4.13 固定五项并与同次交付的开发预览分别启动。仅测 Linux 本机环回与 Chromium 虚构答卷。",
+  "recordedUtc": "2026-12-26T05:48:38.644Z",
+  "environment": {
+    "node": "v22.24.0",
+    "git": "git version 2.56.1",
+    "npm": "11.19.1"
+  },
+  "repository": "QingShanLianJiuYu/MindQuiz",
+  "branch": "codex/mindquiz-development",
+  "shas": {
+    "main": "7e929d526633607d5d44b3e834f3cec807f18334",
+    "development": "1c22032d56b2c2749513d3fea62ca0eee2cd155a",
+    "source": "1b5d9dbea3aa0e647ae59b408c7429f134831fd4",
+    "launcher": "d1b2892d3649591ff0deede23c99838d54ba24e2",
+    "guide": "1c22032d56b2c2749513d3fea62ca0eee2cd155a"
+  },
+  "bootstrap": {
+    "initialBranches": [
+      "main",
+      "origin/main"
+    ],
+    "initialWorktrees": 1,
+    "shallow": false,
+    "mainInitiallyLacks": [
+      "AGENTS.md",
+      "docs/HANDOFF.md"
+    ],
+    "commands": [
+      "git clone --single-branch --no-tags --branch main https://github.com/QingShanLianJiuYu/MindQuiz.git main",
+      "cd main",
+      "git status --short --branch",
+      "git rev-parse HEAD",
+      "git worktree list",
+      "git ls-remote origin refs/heads/codex/mindquiz-development refs/heads/main",
+      "git fetch --no-tags origin refs/heads/codex/mindquiz-development",
+      "git show FETCH_HEAD:AGENTS.md",
+      "git show FETCH_HEAD:docs/HANDOFF.md",
+      "git rev-list --left-right --count HEAD...FETCH_HEAD",
+      "git branch --list codex/mindquiz-development",
+      "git worktree add --detach ../mq-inspect FETCH_HEAD",
+      "cd ../mq-inspect"
+    ],
+    "mainVsFetched": [
+      0,
+      339
+    ],
+    "matchesRemoteAtStart": true,
+    "mainUnchanged": true,
+    "bothWorktreesDetached": true,
+    "cleanAtStartAndEnd": true
+  },
+  "guide": {
+    "command": "node --test tests/ci/candidate-guide.test.mjs",
+    "exit": 0,
+    "passed": 2,
+    "failed": 0,
+    "guideSha256": "8d41878a8c144a16314eae6c9c49fa61a6d6819beeff5351c6d2c8c39b42aa32",
+    "launcherSha256": "5d33467ddb62278a11a1852ff03317688916c49270899b2ea51eb3effd343d17",
+    "checkoutGuideMatchesPinnedBlob": true,
+    "launcherMatchesPinnedBlob": true,
+    "scope": "five",
+    "links": {
+      "relativePaths": 124,
+      "pinnedGitFiles": 9
+    }
+  },
+  "build": {
+    "commands": [
+      "git worktree add --detach ../mq-verified 1b5d9dbea3aa0e647ae59b408c7429f134831fd4",
+      "cd ../mq-verified",
+      "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "node scripts/build-candidate.mjs ../mq-five"
+    ],
+    "installExit": 0,
+    "buildExit": 0,
+    "manifestMatchesProfile": true,
+    "returnedToDevelopmentWithBashCdMinus": true
+  },
+  "preview": {
+    "revision": "1c22032d56b2c2749513d3fea62ca0eee2cd155a",
+    "command": "node scripts/serve-product-candidate.mjs",
+    "entry": {
+      "path": "/candidate/",
+      "status": 200,
+      "bytes": 13955,
+      "sha256": "1eaf49fa079cc38578298150821df8dcc24e522c5899ad94d78a0299b48db28f"
+    },
+    "sampleResources": [
+      {
+        "path": "js/productView.js",
+        "status": 200,
+        "bytes": 36068,
+        "sha256": "c7871f11b709bbe3ca82114c6d695d134fe0c64ae25bee7340ba00869c98ac7d"
+      },
+      {
+        "path": "js/productHistory.js",
+        "status": 200,
+        "bytes": 11547,
+        "sha256": "a242858331be7bfbe60748449682de458f5815fa6803c909282dc15f4e0e9026"
+      },
+      {
+        "path": "js/productContent.js",
+        "status": 200,
+        "bytes": 31675,
+        "sha256": "e137ae9ed4858973f9fbfc2b76c121a0618f1a432874970943a9881b2de607de"
+      },
+      {
+        "path": "css/product-candidate.css",
+        "status": 200,
+        "bytes": 36523,
+        "sha256": "c9525a426dc15dfd764d138471db6f9680fffd5459da3bfc4804c77be0d0ac9d"
+      }
+    ],
+    "browser": {
+      "engine": "Chromium",
+      "version": "141.0.7390.37",
+      "playwright": "1.56.1",
+      "viewport": [
+        1280,
+        800
+      ],
+      "fixture": "synthetic",
+      "tested": [
+        {
+          "id": "spirit-animal",
+          "vector": "1111111132",
+          "savedAndResumedBoth": true,
+          "keptBytesWhenRefused": true,
+          "retry": {
+            "attempts": 2,
+            "writes": 0
+          },
+          "secondSpaceLeftStorageOff": true,
+          "clearPersistedThroughSubmit": true,
+          "shareRevocation": {
+            "listed": "将加入全部 3 个并列角色\n猫头鹰、海豚、狮子",
+            "withdrawn": true,
+            "downloadAfterWithdrawal": "心测-邀请卡-灵魂动物.png",
+            "matchesCanvas": true,
+            "sha256": "cabf86cd0ff817164d7ac8134dfaffbcafbaa18dcb15617c20d9b3d395614391"
+          }
+        },
+        {
+          "id": "communication-style",
+          "vector": "111112",
+          "savedAndResumedBoth": true,
+          "keptBytesWhenRefused": true,
+          "retry": {
+            "attempts": 2,
+            "writes": 0
+          },
+          "secondSpaceLeftStorageOff": true,
+          "clearPersistedThroughSubmit": true
+        },
+        {
+          "id": "happiness-source",
+          "vector": "243212",
+          "savedAndResumedBoth": true,
+          "keptBytesWhenRefused": true,
+          "retry": {
+            "attempts": 2,
+            "writes": 0
+          },
+          "secondSpaceLeftStorageOff": true,
+          "clearPersistedThroughSubmit": true
+        },
+        {
+          "id": "ei-person",
+          "vector": "1111111",
+          "savedAndResumedBoth": true,
+          "keptBytesWhenRefused": true,
+          "retry": {
+            "attempts": 2,
+            "writes": 0
+          },
+          "secondSpaceLeftStorageOff": true,
+          "clearPersistedThroughSubmit": true
+        },
+        {
+          "id": "meeting-role",
+          "vector": "11111",
+          "savedAndResumedBoth": true,
+          "keptBytesWhenRefused": true,
+          "retry": {
+            "attempts": 2,
+            "writes": 0
+          },
+          "secondSpaceLeftStorageOff": true,
+          "tabOrderAfterDigit": [
+            "select-option",
+            "select-option",
+            "select-option",
+            "select-option",
+            "select-option",
+            "go-back",
+            "next-question"
+          ],
+          "clearPersistedThroughSubmit": true,
+          "reverseTabLandsOnLastTie": true
+        }
+      ],
+      "fiveListed": true,
+      "summaryCounts": {
+        "before": 5,
+        "afterEscape": 5,
+        "afterConfirmAndReload": 4,
+        "afterClearAllAndReload": 0
+      },
+      "errors": 0
+    },
+    "stop": {
+      "method": "foreground PTY Ctrl+C",
+      "exit": 0,
+      "reconnect": "ECONNREFUSED"
+    },
+    "cleanAfter": true
+  },
+  "fixed": {
+    "revision": "1b5d9dbea3aa0e647ae59b408c7429f134831fd4",
+    "command": "node scripts/serve-candidate-artifact.mjs ../mq-five",
+    "entry": {
+      "path": "/candidate/",
+      "status": 200,
+      "bytes": 2057,
+      "sha256": "916eaf1fd2f5344a43cbf2cea319b861984090523544bd11b1e615ea0ae1dc7b"
+    },
+    "manifestSha256": "a886afa258028e0e004d8f4977f2be8c149b75b8588cc7ac2c6108c367e607ff",
+    "testIds": [
+      "spirit-animal",
+      "communication-style",
+      "happiness-source",
+      "ei-person",
+      "meeting-role"
+    ],
+    "totalIncludingManifest": 46,
+    "verifiedHttp200Files": 45,
+    "sampleResources": [
+      {
+        "path": "js/productView.js",
+        "status": 200,
+        "bytes": 36068,
+        "sha256": "c7871f11b709bbe3ca82114c6d695d134fe0c64ae25bee7340ba00869c98ac7d"
+      },
+      {
+        "path": "js/productHistory.js",
+        "status": 200,
+        "bytes": 11547,
+        "sha256": "a242858331be7bfbe60748449682de458f5815fa6803c909282dc15f4e0e9026"
+      },
+      {
+        "path": "js/productContent.js",
+        "status": 200,
+        "bytes": 31675,
+        "sha256": "e137ae9ed4858973f9fbfc2b76c121a0618f1a432874970943a9881b2de607de"
+      },
+      {
+        "path": "css/product-candidate.css",
+        "status": 200,
+        "bytes": 36523,
+        "sha256": "c9525a426dc15dfd764d138471db6f9680fffd5459da3bfc4804c77be0d0ac9d"
+      }
+    ],
+    "browser": {
+      "engine": "Chromium",
+      "version": "141.0.7390.37",
+      "playwright": "1.56.1",
+      "viewport": [
+        1280,
+        800
+      ],
+      "fixture": "synthetic",
+      "tested": [
+        {
+          "id": "spirit-animal",
+          "vector": "1111111132",
+          "savedAndResumedBoth": true,
+          "keptBytesWhenRefused": true,
+          "retry": {
+            "attempts": 2,
+            "writes": 0
+          },
+          "secondSpaceLeftStorageOff": true,
+          "clearPersistedThroughSubmit": true,
+          "shareRevocation": {
+            "listed": "将加入全部 3 个并列角色\n猫头鹰、海豚、狮子",
+            "withdrawn": true,
+            "downloadAfterWithdrawal": "心测-邀请卡-灵魂动物.png",
+            "matchesCanvas": true,
+            "sha256": "cabf86cd0ff817164d7ac8134dfaffbcafbaa18dcb15617c20d9b3d395614391"
+          }
+        },
+        {
+          "id": "communication-style",
+          "vector": "111112",
+          "savedAndResumedBoth": true,
+          "keptBytesWhenRefused": true,
+          "retry": {
+            "attempts": 2,
+            "writes": 0
+          },
+          "secondSpaceLeftStorageOff": true,
+          "clearPersistedThroughSubmit": true
+        },
+        {
+          "id": "happiness-source",
+          "vector": "243212",
+          "savedAndResumedBoth": true,
+          "keptBytesWhenRefused": true,
+          "retry": {
+            "attempts": 2,
+            "writes": 0
+          },
+          "secondSpaceLeftStorageOff": true,
+          "clearPersistedThroughSubmit": true
+        },
+        {
+          "id": "ei-person",
+          "vector": "1111111",
+          "savedAndResumedBoth": true,
+          "keptBytesWhenRefused": true,
+          "retry": {
+            "attempts": 2,
+            "writes": 0
+          },
+          "secondSpaceLeftStorageOff": true,
+          "clearPersistedThroughSubmit": true
+        },
+        {
+          "id": "meeting-role",
+          "vector": "11111",
+          "savedAndResumedBoth": true,
+          "keptBytesWhenRefused": true,
+          "retry": {
+            "attempts": 2,
+            "writes": 0
+          },
+          "secondSpaceLeftStorageOff": true,
+          "tabOrderAfterDigit": [
+            "select-option",
+            "select-option",
+            "select-option",
+            "select-option",
+            "select-option",
+            "go-back",
+            "next-question"
+          ],
+          "clearPersistedThroughSubmit": true,
+          "reverseTabLandsOnLastTie": true
+        }
+      ],
+      "fiveListed": true,
+      "summaryCounts": {
+        "before": 5,
+        "afterEscape": 5,
+        "afterConfirmAndReload": 4,
+        "afterClearAllAndReload": 0
+      },
+      "errors": 0
+    },
+    "stop": {
+      "method": "foreground PTY Ctrl+C",
+      "exit": 0,
+      "reconnect": "ECONNREFUSED"
+    },
+    "cleanAfter": true
+  },
+  "reportVersions": {
+    "spirit-animal": "spirit-animal-p02-r02-report-v3",
+    "communication-style": "communication-style-p02-r02-report-v3",
+    "happiness-source": "happiness-source-p02-r02-report-v3",
+    "ei-person": "ei-person-p03-r01-report-v1",
+    "meeting-role": "meeting-role-p03-r01-report-v2"
+  },
+  "procedure": [
+    "每项均以虚构选项答两题，主动启用本机保留，核对保存提示和两项选择。退出并从同一地址重新进入，核对上一题与当前题。",
+    "在隔离浏览器中只对当前测试键模拟一次拒绝移除。取消保留时核对未成功提示及字节不变，再答一题仍未改写存档。用 Tab 从复选框到重试，空格执行后焦点落到回执，再按空格。每项在这段撤回流程中仅两次移除调用，首次被拒，第二次成功，没有新增写入。交卷后旧进度仍为空。",
+    "角色并列时先加入三个名字，再用空格撤回，核对角色范围消失、邀请卡文件名及真实 PNG 与当前预览逐字节一致。团队报告采用数字键、正向 Tab 和 Shift+Tab。",
+    "每项主动保存摘要。按 Esc 取消删除后留五条，确认删除一条后刷新留四条，清除全部再刷新为零。两个入口独立使用新上下文。"
+  ],
+  "initialProbe": {
+    "first": [
+      {
+        "revision": "1c22032d56b2c2749513d3fea62ca0eee2cd155a",
+        "browserExit": 1,
+        "stop": {
+          "method": "foreground PTY Ctrl+C",
+          "exit": 0,
+          "reconnect": "ECONNREFUSED"
+        }
+      },
+      {
+        "revision": "1b5d9dbea3aa0e647ae59b408c7429f134831fd4",
+        "browserExit": 1,
+        "stop": {
+          "method": "foreground PTY Ctrl+C",
+          "exit": 0,
+          "reconnect": "ECONNREFUSED"
+        }
+      }
+    ],
+    "reason": "首轮独立浏览器驱动在续答并切回第二题时重复等待「本机已保存进度」超时。js/main.js 的 persistCandidateDraft 在主动开启或已有提示时才显示该回执。",
+    "correction": "保留首次保存提示的断言。续答时等待写入结束，改核对已勾选、两题选择和存储字节，再重跑两个入口。未修改产品或仓库测试。"
+  },
+  "queue": {
+    "count": 220,
+    "statuses": {
+      "VERIFIED": 207,
+      "NEEDS_APPROVAL": 5,
+      "BLOCKED": 4,
+      "DEFERRED": 1,
+      "RUNNING": 3
+    },
+    "unfinished": [
+      {
+        "id": "MQD-012",
+        "status": "NEEDS_APPROVAL",
+        "title": "发布安全和历史资产签收"
+      },
+      {
+        "id": "MQD-013",
+        "status": "NEEDS_APPROVAL",
+        "title": "正式候选工程放行"
+      },
+      {
+        "id": "MQD-014",
+        "status": "NEEDS_APPROVAL",
+        "title": "内容可信度及发行权签收"
+      },
+      {
+        "id": "MQD-015",
+        "status": "NEEDS_APPROVAL",
+        "title": "收费及既有权益正式决定"
+      },
+      {
+        "id": "MQD-016",
+        "status": "NEEDS_APPROVAL",
+        "title": "隐私保留政策及新版数据处理"
+      },
+      {
+        "id": "MQD-017",
+        "status": "BLOCKED",
+        "title": "WebKit、设备和完整读屏验证"
+      },
+      {
+        "id": "MQD-018",
+        "status": "DEFERRED",
+        "title": "目录发现条件观察"
+      },
+      {
+        "id": "MQD-019",
+        "status": "BLOCKED",
+        "title": "MindQuiz 评审控制台映射"
+      },
+      {
+        "id": "MQD-116",
+        "status": "BLOCKED",
+        "title": "私有交付与 Windows 实际验证"
+      },
+      {
+        "id": "MQD-119",
+        "status": "BLOCKED",
+        "title": "连续历史导航的第二次回退恢复原卡焦点"
+      },
+      {
+        "id": "MQD-217",
+        "status": "RUNNING",
+        "title": "移除草稿失败时可直接重试，交卷后仍告知未清除"
+      },
+      {
+        "id": "MQD-219",
+        "status": "RUNNING",
+        "title": "按住 Enter 暂回编辑或退出预览时不自动重入"
+      },
+      {
+        "id": "MQD-220",
+        "status": "RUNNING",
+        "title": "固定可实测的撤回、清除重试与工作台预览入口"
+      }
+    ],
+    "referencedEvidencePathsFound": 40,
+    "ownerAcceptance": {
+      "id": "MQD-116",
+      "status": "BLOCKED",
+      "script": "d1b2892d3649591ff0deede23c99838d54ba24e2",
+      "source": "1b5d9dbea3aa0e647ae59b408c7429f134831fd4",
+      "checks": "docs/evidence/v413/owner-guide.json",
+      "owner_received": false,
+      "remaining": "需负责人本人的 Windows 设备试用与停止反馈。外部 ZIP 接收单列。"
+    }
+  },
+  "handoffAtInspectedRevision": [
+    "仅有 main 的初始检出可显式获取研发分支并读取两份说明。固定代码工作树自带旧版指南，构建后用 cd - 回到原研发目录。",
+    "检查时 MQD-217、219、220 为 RUNNING。owner-guide.json 的 checks 为空，代表该检查点尚在补录交付证据。两项指南自检仅证明版本绑定与清单一致。",
+    "README 当前验收仍指 V4.11，RC26 当前体验仍指 V4.8。RC21 第 8 行仍写幸福来源 v2。实测 V4.13 固定产品为幸福来源 v3、团队协作 v2。",
+    "RC15 的团队键盘步骤未写明所需 Tab 次数。实测第 4 题按数字 1 后需连续 Tab 经过五个选项与上一题，才到下一题。未见操作阻断。"
+  ],
+  "exclusions": [
+    "未在本轮重跑 Windows、PowerShell 下载或托管 CI。",
+    "不代替外部设备、负责人签收、ZIP 交付或正式发行批准。",
+    "未修改原研发工作树、主分支或远端。"
+  ]
+}

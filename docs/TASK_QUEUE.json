@@ -7369,9 +7369,9 @@
       "depends_on": [
         "MQD-212"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "2b7d26b509d56e7e1fc014e84a5db9d22f96a706",
-      "tested_code": null,
+      "tested_code": "b9fb90891156a3ffc63c2596e87648ca9784b0e2",
       "acceptance": [
         "五项实测只拒绝一次移除。原稿字节不变，取消勾选后无新保存，直接重试只移除原来核对的草稿",
         "未重试时交卷或保存摘要仍能看见清除失败与核对路径。另一页替换后不得删除新值",
@@ -7399,7 +7399,7 @@
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。b9fb908 完整 WebKit 五项与十二项各 25 条通过，核对托管 51902542192。"
+      "next": "完整 WebKit 五项和十二项各 25 条，连按独立实测及 Linux 51902542192 六组通过。"
     },
     {
       "id": "MQD-218",
@@ -7448,9 +7448,9 @@
       "depends_on": [
         "MQD-185"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "e49c9ff6cd392f608345354d53cecbe3d1413767",
-      "tested_code": null,
+      "tested_code": "1b5d9dbea3aa0e647ae59b408c7429f134831fd4",
       "acceptance": [
         "两个引擎从鼠标开始预览，暂回编辑和退出后按住 Enter 均应停在原目标，松开再按才重新打开",
         "恢复后旧答卷和当前未导出稿仍正确，编辑框连续换行及普通按钮防连按不受影响",
@@ -7463,12 +7463,16 @@
       "evidence": [
         "docs/evidence/v413/README.md",
         "docs/evidence/v413/repeat/before/chromium-repeat.jsonl",
-        "docs/evidence/v413/repeat/before/webkit-repeat.jsonl"
+        "docs/evidence/v413/repeat/before/webkit-repeat.jsonl",
+        "docs/evidence/v413/repeat/after/chromium-repeat.jsonl",
+        "docs/evidence/v413/repeat/after/webkit-repeat.jsonl",
+        "docs/evidence/v413/repeat/cases-0.jsonl",
+        "docs/evidence/v413/repeat/cases-1.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。工作台和工作台浏览器用例已改，核对双引擎连按、重新开启、实际导出和干净重建。"
+      "next": "双引擎修后四次留在编辑器，恢复、重导、连续换行与隔离通过。"
     },
     {
       "id": "MQD-220",
@@ -7484,9 +7488,9 @@
         "MQD-218",
         "MQD-219"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "1b5d9dbea3aa0e647ae59b408c7429f134831fd4",
-      "tested_code": null,
+      "tested_code": "1b5d9dbea3aa0e647ae59b408c7429f134831fd4",
       "acceptance": [
         "全新检出重建六套，核对工作台实际响应和清单、双引擎检查分享、进度回执与预览退出",
         "入口和受测版本一致，PowerShell 固定下载八种范围，复验实屏、下载、端口停止和恢复",
@@ -7500,12 +7504,58 @@
       ],
       "evidence": [
         "docs/evidence/v413/profiles.json",
-        "docs/evidence/v413/README.md"
+        "docs/evidence/v413/README.md",
+        "docs/evidence/v413/owner-guide.json",
+        "docs/evidence/v413/combined/gates.json",
+        "docs/evidence/v413/combined/recovery.json",
+        "docs/evidence/v413/screenshots/index.json",
+        "docs/evidence/v413/combined/restore.json",
+        "docs/evidence/v413/hosted.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。指南切到脚本 d1b2892 与产品 1b5d9db，实际下载、回滚及托管记录单列。"
+      "next": "八范围真实下载与停止、全新克隆恢复、Windows 51904031465、Linux 51903792792 通过。MQD-116 仍待本人设备。"
+    },
+    {
+      "id": "MQD-221",
+      "stage": "V4.14",
+      "title": "幸福来源逐个区分愿望主分和回忆辅分",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "读到并列或领先一分时，知道哪部分是愿望，哪部分是经历，哪些分数只是规则关联。",
+      "depends_on": [
+        "MQD-203"
+      ],
+      "status": "RUNNING",
+      "started_from": "1c22032d56b2c2749513d3fea62ca0eee2cd155a",
+      "tested_code": null,
+      "acceptance": [
+        "用 332121 和只改第一题的 134121、334121、234121 对照，回忆只贡献辅分时说明主分来源，不能说全部来自意愿",
+        "344134 并列各自判断。遍历 4096 份与原版比较，保留题库版本、正式评分、次序、明细、小行动与旧版报告",
+        "双引擎实答并复核大字和历史摘要，验证旧草稿、未完成稿迁移，保留原始版本和新导出"
+      ],
+      "files": [
+        "js/productContent.js",
+        "js/productStorage.js",
+        "js/productView.js",
+        "scripts/content-workbench/editor.js",
+        "tests/ci/product-content.test.mjs",
+        "tests/ci/workbench-source-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v414/README.md",
+        "docs/evidence/v414/review/README.md",
+        "docs/evidence/v414/review/matrix.json",
+        "docs/evidence/v414/comparison.json",
+        "docs/evidence/v414/migration/README.md",
+        "docs/evidence/v414/transition/chromium-switch.log",
+        "docs/evidence/v414/transition/webkit-switch.log"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。1c22032 后产品与工作台变更已实测 4096 份、两引擎同地址恢复、14 条迁移各两引擎。检查窄屏说明占高，继续独立复建与托管。"
     }
   ]
 }

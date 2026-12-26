@@ -198,7 +198,7 @@ test('new advice has its own report version and preserves completed-record names
     assert.deepEqual(quiz.versions, {
       content: `${quiz.id}-p02-r01-content-v1`,
       scoring: 'p02-r01-weighted-highest-ties-v1',
-      report: `${quiz.id}-p02-r02-report-v3`,
+      report: `${quiz.id}-p02-r02-report-v${id === 'happiness-source' ? 4 : 3}`,
     });
 
     const results = Object.values(quiz.results);
@@ -392,5 +392,27 @@ test('all four preference-only prompts offer a next occasion as well as optional
     assert.equal(entry.key, key);
     assert.ok(entry.preferenceOnly);
     assert.match(entry.example, /下次|下一次|想象/);
+  }
+});
+
+test('reflection distinguishes secondary recall from both direct recall and wishes alone, even in a tie', () => {
+  // CAAA / DAAA / AAAA differ only at H-01. Check all scoring rows,
+  // including the one-point choice outside the two visible examples.
+  for (const [letters, only, secondary] of [
+    ['CAAACB', true, false], ['DAAACB', false, true], ['AAAACB', false, false],
+    ['DADACB', false, true], ['DCAABD', false, true],
+  ]) {
+    const { quiz, engine, result } = complete({ testId: 'happiness-source', letters });
+    const report = buildCandidateReport(quiz, result, engine.answers);
+    const connection = report.winners.find(winner => winner.key === 'relational');
+    assert.equal(Boolean(connection.preferenceOnly), only, letters);
+    assert.equal(Boolean(connection.secondaryRecall), secondary, letters);
+    const v3 = { ...quiz, versions: { ...quiz.versions, report: 'happiness-source-p02-r02-report-v3' } };
+    const old = buildCandidateReport(v3, result, engine.answers);
+    assert.deepEqual(report.winners.map(({ secondaryRecall, ...entry }) => entry), old.winners);
+    if (letters === 'DCAABD') {
+      assert.deepEqual(report.winners.map(w => [w.key, w.basis.score, Boolean(w.secondaryRecall)]),
+        [['relational', 8, true], ['serenity', 8, false]]);
+    }
   }
 });

@@ -1,0 +1,537 @@
+{
+  "product": "e49c9ff6cd392f608345354d53cecbe3d1413767",
+  "manifests": {
+    "five": "a886afa258028e0e004d8f4977f2be8c149b75b8588cc7ac2c6108c367e607ff",
+    "rain-radio": "a0f2dd4260542283b40b2b568a31e3c9b0fd3751228fd949f4fd8811e96f6564",
+    "night-shop": "2a85764f6b0e6f9d415c8680e87f459d458c22767e298df4a00f92afc8b33b72",
+    "resume-task": "bd2e115b0695aed455b64fc85b918d373a69aa91c72be01300ed2c1bf8f6c762"
+  },
+  "file": "MindQuiz-V4.13.html",
+  "bytes": 8514785,
+  "sha256": "b2e00cad35cbabef63a74bb6c897cac7d676aa4c81849c45741165c8536a212d",
+  "previousUnchanged": "5a05adfa2e82f40a25b30b7dcbab87c0efc82a184cb63b8e47cb4e78d9d0c703",
+  "images": 31,
+  "byRole": {
+    "实屏": 28,
+    "下载图": 3
+  },
+  "byOrigin": {
+    "本地复建": 31
+  },
+  "byRevision": {
+    "e49c9ff": 31
+  },
+  "byCaptureEngine": {
+    "Chromium": 25,
+    "WebKit": 6
+  },
+  "journeys": {
+    "tour": {
+      "engine": "Chromium",
+      "vector": "3421422313",
+      "result": "狐狸",
+      "edited": true,
+      "recovered": 2,
+      "summary": true,
+      "previewAndDownloadMatched": [
+        "invite",
+        "role",
+        "revoke"
+      ],
+      "defaultAndRevokedBytesIdentical": true,
+      "inviteSha256": "cabf86cd0ff817164d7ac8134dfaffbcafbaa18dcb15617c20d9b3d395614391"
+    },
+    "clear": {
+      "engine": "Chromium",
+      "viewport": [
+        568,
+        320
+      ],
+      "rootFontPercent": 200,
+      "denialsPerRun": 1,
+      "simulated": true,
+      "retryWithDoubleSpace": "receipt focused, no draft",
+      "explicitSave": "3 answers restored",
+      "doubleTouch": "no draft"
+    },
+    "share": {
+      "engines": [
+        "Chromium",
+        "WebKit"
+      ],
+      "viewport": [
+        568,
+        320
+      ],
+      "rootFontPercent": 200,
+      "foxVector": "3421422313",
+      "tieVector": "3443422143",
+      "tieWinners": 9,
+      "simulatedEncodingFailures": 8,
+      "previewMatchedDownloads": 8,
+      "revokedInviteSameAcrossOutcomesPerBrowser": true
+    },
+    "independent": {
+      "engines": [
+        "Chromium",
+        "WebKit"
+      ],
+      "profiles": [
+        "rain-radio",
+        "night-shop",
+        "resume-task"
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "previousQuestionRetainedAndChanged": true,
+      "backAndForwardToIntro": true,
+      "startedEmpty": true,
+      "localAndSessionStorage": [
+        0,
+        0
+      ]
+    }
+  },
+  "limitations": "Simulated viewports and input. No hardware, screen reader, public deployment or live user data. Local builds only.",
+  "byScope": {
+    "five": 23,
+    "rain-radio": 6,
+    "night-shop": 1,
+    "resume-task": 1
+  },
+  "imageIndex": [
+    {
+      "index": 1,
+      "title": "桌面目录",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 1366,
+      "height": 1504,
+      "sha256": "52ea15eb43603077edafae9a9fcb5995c0e0b01d291f36ab84971bfcc6ce23bc"
+    },
+    {
+      "index": 2,
+      "title": "平板宽度",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 768,
+      "height": 1328,
+      "sha256": "bc65b0bf2f42348a56425986bd962769013d210368ca2dd66ddac9813c30b2b7"
+    },
+    {
+      "index": 3,
+      "title": "手机目录",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 390,
+      "height": 1598,
+      "sha256": "726765f33769cc1aba241e53c7dcd86c8eadc8a9c33c67c1e68d203449b2489c"
+    },
+    {
+      "index": 4,
+      "title": "测试介绍",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 390,
+      "height": 844,
+      "sha256": "123bbf107568437d901a41173c30b7a8dde64563eff77c7ed00a5507c05f8f0e"
+    },
+    {
+      "index": 5,
+      "title": "第 2 题",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 390,
+      "height": 844,
+      "sha256": "490f5217683d081581f4cfc54f504b11153efdd6f75359565cbe9326fd5ad4e0"
+    },
+    {
+      "index": 6,
+      "title": "刷新后续答",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 390,
+      "height": 844,
+      "sha256": "219634ee9fd8e565ba3c60f6a2827de3282c5ff61a44bc7f64ab469108143207"
+    },
+    {
+      "index": 7,
+      "title": "本机结果摘要",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 390,
+      "height": 844,
+      "sha256": "657445dcad1490b594647804edc6f838c1901110464d372f8f7b8863273729da"
+    },
+    {
+      "index": 8,
+      "title": "展开计分明细",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 1366,
+      "height": 2320,
+      "sha256": "9700fefecf719d844ce82a76e3e1c7935aad13aac2d9e688eac01bd945daf0ae"
+    },
+    {
+      "index": 9,
+      "title": "手机上看结果",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 390,
+      "height": 844,
+      "sha256": "f106a229c4a0d86a3d22f3a849ae05004d37f9cede84d1d900a161dfdec93727"
+    },
+    {
+      "index": 10,
+      "title": "首次清除失败",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 568,
+      "height": 320,
+      "sha256": "3ef52aa3b22728e725fb19c06b50ce8b82158358a9dc17d2ad42b0bcb0d38462"
+    },
+    {
+      "index": 11,
+      "title": "第 3 题仍可重试",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 568,
+      "height": 320,
+      "sha256": "42635a5042b7e2eaf72de38d0d9e66330644752a54456a4c1e22dac0125fc32e"
+    },
+    {
+      "index": 12,
+      "title": "在重试按钮连按两次空格",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 568,
+      "height": 320,
+      "sha256": "cc99ca07d2d63cd9711bdd042afe8f0f3e0ce6739e0f464f7dedd93e400b3637"
+    },
+    {
+      "index": 13,
+      "title": "另一次测试，主动重新保存",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 568,
+      "height": 320,
+      "sha256": "1356dc91592134b4ad72624977205c4a56ca71b9860668ccc11a09fec22b8bf4"
+    },
+    {
+      "index": 14,
+      "title": "默认预览",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 390,
+      "height": 844,
+      "sha256": "4fba7a877762502a90372e4c3ec3e67401629f362c5014375f9676f09896edc4"
+    },
+    {
+      "index": 15,
+      "title": "勾选加入角色",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 390,
+      "height": 844,
+      "sha256": "8871f238e7e073b1a21b236494a0c39bd3b92908d58b6cde03c5ae2dabf80924"
+    },
+    {
+      "index": 16,
+      "title": "下载的狐狸角色卡",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "下载图",
+      "origin": "本地复建",
+      "width": 960,
+      "height": 1039,
+      "sha256": "e960ac1fc0c4b6d407af9dfc2dda16072102fa4117eb85519f30f4e044c2b6ff"
+    },
+    {
+      "index": 17,
+      "title": "撤回后恢复默认邀请卡",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "下载图",
+      "origin": "本地复建",
+      "width": 960,
+      "height": 904,
+      "sha256": "cabf86cd0ff817164d7ac8134dfaffbcafbaa18dcb15617c20d9b3d395614391"
+    },
+    {
+      "index": 18,
+      "title": "九个并列角色全部入卡",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "下载图",
+      "origin": "本地复建",
+      "width": 960,
+      "height": 1102,
+      "sha256": "90d00aa0a913f6aa9de6e2bff63ed974450d063c667bf567cd578a7818ea870b"
+    },
+    {
+      "index": 19,
+      "title": "九个方向各得 6 分",
+      "scope": "five",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 390,
+      "height": 844,
+      "sha256": "018f5635eb64f7f7562ab795099c44c1962e99fbfaf6136d4ee24b4bdab48ed9"
+    },
+    {
+      "index": 20,
+      "title": "勾选后先确认范围",
+      "scope": "five",
+      "engine": "WebKit",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 568,
+      "height": 320,
+      "sha256": "49a6573790635bef8a7007ce5b1b202abcfce19f960e058535f68916d49360dd"
+    },
+    {
+      "index": 21,
+      "title": "撤回后回到邀请卡",
+      "scope": "five",
+      "engine": "WebKit",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 568,
+      "height": 320,
+      "sha256": "4ac655a1db5a3cb134eeb35388c1d1c25a587498e5849995efaf77f3939eb721"
+    },
+    {
+      "index": 22,
+      "title": "模拟生成失败",
+      "scope": "five",
+      "engine": "WebKit",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 568,
+      "height": 320,
+      "sha256": "76e5290b81b4bb38c91303fb6970399a76be3caf410c8a91b9397688014eb0c6"
+    },
+    {
+      "index": 23,
+      "title": "重试成功",
+      "scope": "five",
+      "engine": "WebKit",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 568,
+      "height": 320,
+      "sha256": "7e77da916dff2ece89f604061e12c1273bd843e690a1e15f6c929cd781b33db3"
+    },
+    {
+      "index": 24,
+      "title": "第 1 题选第二项",
+      "scope": "rain-radio",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 320,
+      "height": 568,
+      "sha256": "439a776b19633125ed38f39625583ec6ea66223eec23de7147dfe881cf967cc8"
+    },
+    {
+      "index": 25,
+      "title": "进入第 2 题",
+      "scope": "rain-radio",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 320,
+      "height": 568,
+      "sha256": "f7317773b700d0a63f864f3b4b0f24b8d81e9ab5eadea0591ffeb2f8b9740fbc"
+    },
+    {
+      "index": 26,
+      "title": "点上一题",
+      "scope": "rain-radio",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 320,
+      "height": 568,
+      "sha256": "824e2dafe0f428c14959981c8a67eea2a9a0fb1d45623051c56c0d95575c939e"
+    },
+    {
+      "index": 27,
+      "title": "改选第一项",
+      "scope": "rain-radio",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 320,
+      "height": 568,
+      "sha256": "7c11ed94a2f411eb06f8deb0afeea23bebc3975cac52f136a87c5241e9b13502"
+    },
+    {
+      "index": 28,
+      "title": "回到介绍",
+      "scope": "rain-radio",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 320,
+      "height": 568,
+      "sha256": "af44d6e788b1a2edaaa31ffe780a4cfc3929fed01eada3505d285186f0fb68ea"
+    },
+    {
+      "index": 29,
+      "title": "重新开始",
+      "scope": "rain-radio",
+      "engine": "Chromium",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 320,
+      "height": 568,
+      "sha256": "34462ad84831796d795e1161a43a56e47398dbc4e1530e11a24ea28e798e15bf"
+    },
+    {
+      "index": 30,
+      "title": "打烊前的小店",
+      "scope": "night-shop",
+      "engine": "WebKit",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 320,
+      "height": 568,
+      "sha256": "00533044b3163da8468bc2e20d932437a20d8ad61e2ca0f571514cac117bdec2"
+    },
+    {
+      "index": 31,
+      "title": "打断后接手任务",
+      "scope": "resume-task",
+      "engine": "WebKit",
+      "role": "实屏",
+      "origin": "本地复建",
+      "width": 320,
+      "height": 568,
+      "sha256": "3043d403b39ec37ea6cd5e43c70840f99c1b03036186c5855ab24cf9d01a6942"
+    }
+  ],
+  "offline": {
+    "chromium": {
+      "version": "141.0.7390.37",
+      "viewportsAndFontScale": [
+        [
+          1366,
+          768,
+          1
+        ],
+        [
+          320,
+          568,
+          1
+        ],
+        [
+          390,
+          844,
+          1
+        ],
+        [
+          768,
+          1024,
+          1
+        ],
+        [
+          568,
+          320,
+          1
+        ],
+        [
+          320,
+          568,
+          2
+        ]
+      ],
+      "networkRequests": 0,
+      "consoleErrors": 0,
+      "method": "offline context and HTTP(S) request blocking"
+    },
+    "webkit": {
+      "version": "26.0",
+      "viewportsAndFontScale": [
+        [
+          390,
+          844,
+          1
+        ],
+        [
+          1366,
+          768,
+          1
+        ]
+      ],
+      "networkRequests": 0,
+      "consoleErrors": 0,
+      "method": "local file and HTTP(S) request blocking"
+    }
+  },
+  "extraLayoutChecks": {
+    "browser": "Chromium 141.0.7390.37",
+    "widths": [
+      320,
+      360,
+      375,
+      390,
+      412,
+      480,
+      512,
+      568,
+      600,
+      640,
+      720,
+      768,
+      800,
+      960,
+      1024,
+      1280,
+      1366,
+      1440
+    ],
+    "rootFontScales": [
+      1,
+      1.25,
+      1.5,
+      2
+    ],
+    "testedCombinations": 72,
+    "overflowIssues": 0
+  },
+  "proof": "All 31 embedded PNGs matched original bytes, SHA-256 and pixel dimensions. Both engines checked zoom, cyclic navigation, Escape, keyboard focus, browser back, deep links, the source index and all 22 retry, sharing, tie and independent images at 390x844. Chromium 320x568 at normal font size opened and closed each of the 31 images by touch and checked scroll restoration. Simulated viewports only."
+}

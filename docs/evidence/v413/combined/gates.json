@@ -1,0 +1,156 @@
+{
+  "node": "v22.24.0",
+  "playwright": "1.56.1",
+  "chromium": "141.0.7390.37",
+  "manifest": "a886afa258028e0e004d8f4977f2be8c149b75b8588cc7ac2c6108c367e607ff",
+  "main": "dff4b1624b804d0ff8b79a5bfba3cef53c40c8b39496bea481ae99083b71287b",
+  "files": 45,
+  "rejected": [
+    "/internal/",
+    "/workbench/",
+    "/scripts/content-workbench/",
+    "/admin/",
+    "/api/auth/me",
+    "/api/orders",
+    "/recharge.html",
+    "/internal-manifest.json",
+    "/artifact-manifest.json",
+    "/candidate/tests/night-shop/",
+    "/candidate/tests/resume-task/",
+    "/candidate/tests/rain-radio/",
+    "/candidate/tests/relationship-plans/",
+    "/candidate/tests/twilight-station-story/",
+    "/candidate/tests/logic-challenge/",
+    "/candidate/tests/sequence-memory/",
+    "/candidate/tests/study-recall-practice/",
+    "/candidate/tests/observation-challenge/",
+    "/candidate/tests/tide-letter-story/",
+    "/candidate/tests/daily-reset-reflection/"
+  ],
+  "reports": [
+    [
+      "spirit-animal",
+      "3421422313",
+      7,
+      [
+        "fox"
+      ]
+    ],
+    [
+      "communication-style",
+      "111112",
+      7,
+      [
+        "direct",
+        "expressive",
+        "amiable"
+      ]
+    ],
+    [
+      "happiness-source",
+      "214323",
+      7,
+      [
+        "relational",
+        "freedom"
+      ]
+    ],
+    [
+      "ei-person",
+      "1114331",
+      3,
+      [
+        "solo"
+      ]
+    ],
+    [
+      "meeting-role",
+      "11111",
+      1,
+      [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ]
+    ]
+  ],
+  "versions": {
+    "spirit-animal": [
+      "spirit-animal-p02-r01-content-v1",
+      "p02-r01-weighted-highest-ties-v1",
+      "spirit-animal-p02-r02-report-v3"
+    ],
+    "communication-style": [
+      "communication-style-p02-r01-content-v1",
+      "p02-r01-weighted-highest-ties-v1",
+      "communication-style-p02-r02-report-v3"
+    ],
+    "happiness-source": [
+      "happiness-source-p02-r01-content-v1",
+      "p02-r01-weighted-highest-ties-v1",
+      "happiness-source-p02-r02-report-v3"
+    ],
+    "ei-person": [
+      "ei-person-p03-r01-content-v1",
+      "ei-person-p03-r01-scoring-v1",
+      "ei-person-p03-r01-report-v1"
+    ],
+    "meeting-role": [
+      "meeting-role-p03-r01-content-v1",
+      "meeting-role-p03-r01-scoring-v1",
+      "meeting-role-p03-r01-report-v2"
+    ]
+  },
+  "checks": [
+    {
+      "storage": "default",
+      "naturalResponses": 217,
+      "naturalUnique": 33,
+      "extraImages": [
+        "assets/p02-r02/lion.webp",
+        "assets/p02-r02/owl.webp",
+        "assets/p02-r03/bear.webp",
+        "assets/p02-r03/brand-favicon.svg",
+        "assets/p02-r03/butterfly.webp",
+        "assets/p02-r03/deer.webp",
+        "assets/p02-r03/dolphin.webp",
+        "assets/p02-r03/eagle.webp",
+        "assets/p02-r03/leopard.webp",
+        "assets/p02-r03/snake.webp",
+        "assets/p02-r03/turtle.webp",
+        "assets/p02-r03/wolf.webp"
+      ],
+      "verified": 45,
+      "unexpected": 0,
+      "storageWrites": 0,
+      "cookies": 0,
+      "indexedDB": 0
+    },
+    {
+      "storage": "SecurityError",
+      "naturalResponses": 217,
+      "naturalUnique": 33,
+      "extraImages": [
+        "assets/p02-r02/lion.webp",
+        "assets/p02-r02/owl.webp",
+        "assets/p02-r03/bear.webp",
+        "assets/p02-r03/brand-favicon.svg",
+        "assets/p02-r03/butterfly.webp",
+        "assets/p02-r03/deer.webp",
+        "assets/p02-r03/dolphin.webp",
+        "assets/p02-r03/eagle.webp",
+        "assets/p02-r03/leopard.webp",
+        "assets/p02-r03/snake.webp",
+        "assets/p02-r03/turtle.webp",
+        "assets/p02-r03/wolf.webp"
+      ],
+      "verified": 45,
+      "unexpected": 0,
+      "storageWrites": 0,
+      "cookies": 0,
+      "indexedDB": 0
+    }
+  ]
+}

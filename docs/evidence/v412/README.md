@@ -43,3 +43,5 @@ b4f36c0 的 five 用两页虚构团队答卷重现。在第一页保存 11111，
 - [干净恢复记录](../v411/combined/restore.json)从仅 main 的独立克隆恢复 1601f9b 及当时固定体验。开发预览和 b4f36c0 固定版分别运行狐狸答卷、续答、两种图片与历史。复核指出交接页断点和任务状态落后，QA 漏了小店构建，已补齐。
 
 b9fb908 的 WebKit 完整回归在原等待上限内通过，含上次超时的 exit-confirm。[默认五项](clear/final/full-five.jsonl)和[内部十二项](clear/final/full-v32.jsonl)各 25 条，首行另记版本和摘要。实屏复核可见连按后的焦点在「已清除本机草稿」，框为空。上一个提交 1601f9b 的 [Linux 托管](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51902090073) 六组通过，覆盖范围早于连按修正。
+
+[b9fb908 Linux 托管](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51902542192)六组通过。V4.13 固定体验已包含清除重试和连按保护，见[固定版复核](../v413/README.md)。

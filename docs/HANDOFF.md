@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development 受测产品 1b5d9db，固定脚本 d1b2892。[V4.13 证据](evidence/v413/README.md)记录独立作答和返回编辑，进度清除与分享见 [V4.12](evidence/v412/README.md)。已重建六套和工作台响应。检查未提交与未推送差异后，下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。继续 MQD-220 实际下载、停止及回滚。Linux 51903792792 和新指南的 Windows 作业分别核实。
+**当前断点**　codex/mindquiz-development 以 1c22032 为起点检查 [MQD-221](evidence/v414/README.md)。幸福来源报告 v4 先在研发源码实跑，含同地址切换与旧稿迁移。检查本地与远端差异后，下一条命令 `node --test tests/ci/product-content.test.mjs tests/ci/product-storage.test.mjs tests/ci/candidate-guide.test.mjs`。继续核对窄屏说明和干净制品。固定体验为产品 1b5d9db、脚本 d1b2892、指南 1c22032。[逆向恢复、八入口和托管](evidence/v413/README.md)均已复核。
 
 **上次固定体验**　[V4.11](evidence/v411/README.md) 产品 b4f36c0、脚本 345b80a、指南 622ad94。托管 Linux 51899704814 六组及 Windows 51900237846 通过。MQD-116、真机和正式批准仍独立。仅有 main 的检出可先查[研发分支交接](https://github.com/QingShanLianJiuYu/MindQuiz/blob/codex/mindquiz-development/docs/HANDOFF.md)。
 

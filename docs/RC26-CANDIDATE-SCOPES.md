@@ -2,6 +2,10 @@
 
 ## 当前本机体验
 
+[固定脚本 d1b2892](RC15.md)使用产品 1b5d9db。[六套制品与工作台](evidence/v413/profiles.json)逐文件对比 b4f36c0。默认 A 五项免费免登录且展示完整报告，B 六项、C 十二项以及独立 D 接续任务、小店、雨声均由单独命令启动。工作台另核对控制文件、五份静态资源和实际响应。同屏入口固定 be2e3ad。受测范围、浏览器和限制见 [V4.13 证据](evidence/v413/README.md)。
+
+## V4.8 与上一版
+
 [V4.8 清单](evidence/v48/profiles.json)对照 54e70be。A、B、C 分别改变 candidate-entry.js、productHistory.js，目录相同。三个 D 只改 internal/start.js。工作台单独复核 editor.js 和其余四份资源。同屏入口沿用 be2e3ad。
 
 ## V4.7 与上一版

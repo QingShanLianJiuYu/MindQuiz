@@ -1,0 +1,14 @@
+{
+  "source": "e49c9ff6cd392f608345354d53cecbe3d1413767",
+  "profile": "v32",
+  "command": "node tests/ci/product-draft-conflicts-browser.mjs \"$OUT/v32\"",
+  "exit": 1,
+  "passed": 23,
+  "timeoutsMs": 4000,
+  "failed": [
+    "finish",
+    "next-question"
+  ],
+  "rerun": "serial-v32.jsonl",
+  "rerunExit": 0
+}

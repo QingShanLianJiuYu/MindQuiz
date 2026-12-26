@@ -1,0 +1,31 @@
+{
+  "base": "1c22032d56b2c2749513d3fea62ca0eee2cd155a",
+  "changes": "local before commit",
+  "runs": [
+    {
+      "command": "node --test tests/ci/product-{content,storage}.test.mjs",
+      "exit": 1,
+      "passed": 57,
+      "failed": [
+        "14 - new advice has its own report version and preserves completed-record names",
+        "25 - reflection distinguishes secondary recall from both direct recall and wishes alone, even in a tie",
+        "36 - happiness-source v1 reads every previous action independently of the current report without modifying history",
+        "38 - happiness-source v2 reads every previous action independently of the current report without modifying history",
+        "40 - happiness-source v3 reads every previous action independently of the current report without modifying history",
+        "41 - happiness-source v3 rejects lookalike editions and a partially matching historical tie"
+      ]
+    },
+    {
+      "command": "node --test tests/ci/product-{content,storage}.test.mjs",
+      "exit": 0,
+      "passed": 63,
+      "failed": []
+    },
+    {
+      "command": "node --test tests/ci/product-*.test.mjs",
+      "exit": 0,
+      "passed": 195,
+      "failed": []
+    }
+  ]
+}

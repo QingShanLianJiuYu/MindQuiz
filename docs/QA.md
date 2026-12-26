@@ -1,5 +1,20 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.14 · 解释与旧版切换
+
+[比较和实测](evidence/v414/README.md)。在 1b5d9db 和待测源码各按下文安装锁定依赖、分别构建 five，在新版另建 v32。OLD_SRC、OLD_FIVE 和 OUT 为对应检出和外部制品绝对路径。每次测试使用新目录。
+
+```sh
+node --test tests/ci/product-*.test.mjs tests/ci/workbench-*.test.mjs tests/ci/candidate-guide.test.mjs
+node docs/evidence/v414/compare.mjs "$OLD_FIVE" "$OUT/five"
+for engine in chromium webkit; do
+  node docs/evidence/v414/transition.mjs "$OLD_SRC" "$OLD_FIVE" "$PWD" "$OUT/five" "$OUT/switch" "$engine"
+done
+for i in 0 1; do
+  MQ_INTERNAL_WEBKIT=$i node tests/ci/workbench-source-browser.mjs "$OUT/v32"
+done
+```
+
 ## V4.13 · 独立作答与工作台
 
 [独立检查](evidence/v413/README.md)。先按下文准备 Playwright、构建依赖和 five、v32 制品。使用独立空目录，以下命令在对应受测源码根目录执行。e49c9ff 的首次核验不含后来增加的长按用例。
