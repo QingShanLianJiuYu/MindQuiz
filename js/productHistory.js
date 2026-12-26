@@ -117,6 +117,10 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
   }
 
   container.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && event.repeat && event.target.closest('button')) {
+      event.preventDefault();
+      return;
+    }
     if (!pending || removing || event.key !== 'Escape') return;
     event.preventDefault();
     cancelRemoval(true);

@@ -1335,6 +1335,13 @@ function initKeyboardShortcuts() {
     if (event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
         event.ctrlKey || event.altKey || event.metaKey) return;
     if (testModal.classList.contains('hidden') || testModal.classList.contains('modal-leave')) return;
+    // A held Enter may auto-activate a newly focused confirmation or a
+    // download button that was re-enabled while the key was still down.
+    if (event.repeat && event.key === 'Enter' &&
+        event.target?.closest?.('.confirm-dialog button, button[data-action], details > summary')) {
+      event.preventDefault();
+      return;
+    }
     const dialog = document.querySelector('.points-confirm-modal, .points-insufficient-modal, .paywall-modal, .confirm-dialog');
     if (event.key === 'Tab' && (!dialog || dialog.classList.contains('confirm-dialog'))) {
       const scope = dialog ?? modalContent;

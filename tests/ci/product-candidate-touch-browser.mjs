@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { startCandidateArtifact } from '../../scripts/serve-candidate-artifact.mjs';
@@ -15,6 +16,70 @@ const executablePath = engine === webkit ? process.env.MQ_WEBKIT_EXECUTABLE : pr
 const root = resolve(artifact);
 const site = profile === 'five' ? await startCandidateArtifact({ root }) : await startInternalCandidate(root, { profile });
 let browser;
+async function heldActivation() {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const action = name => page.locator('[data-action="' + name + '"]');
+  const key = 'mindquiz.p02-r01.history';
+  const raw = () => page.evaluate(k => navigator.locks.request(k, () => localStorage.getItem(k)), key);
+  async function repeatAfterTab(trigger, confirm) {
+    await trigger.focus();
+    await page.keyboard.down('Enter');
+    await page.keyboard.press('Tab');
+    assert.ok(await confirm.evaluate(node => document.activeElement === node));
+    await page.keyboard.down('Enter');
+    await page.keyboard.up('Enter');
+    assert.ok(await confirm.isVisible(), 'auto-repeat after a focus move must leave the decision pending');
+    assert.ok(await confirm.evaluate(node => document.activeElement === node));
+  }
+  try {
+    await page.goto(site.origin + '/candidate/tests/spirit-animal');
+    await action('start-test').press('Enter');
+    await page.keyboard.press('3');
+    const leave = page.locator('[data-confirm=exit]');
+    await repeatAfterTab(action('close-modal'), leave);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('[aria-pressed=true][data-option-index]').getAttribute('data-option-index'), '2');
+    for (const digit of '3421422313') {
+      await page.keyboard.press(digit);
+      await action('next-question').press('Enter');
+    }
+    await action('candidate-share').press('Enter');
+    await action('candidate-share-toggle').press('Space');
+    const canvas = page.locator('canvas[data-card-variant=role]');
+    const png = await canvas.evaluate(node => node.toDataURL().split(',')[1]);
+    const downloads = [];
+    page.on('download', file => downloads.push(file));
+    const download = action('candidate-download');
+    const ready = () => page.locator('[data-action=candidate-download]:enabled:focus').waitFor();
+    await download.focus();
+    await Promise.all([page.waitForEvent('download'), page.keyboard.down('Enter')]);
+    await ready();
+    await page.keyboard.down('Enter');
+    await ready();
+    await page.keyboard.up('Enter');
+    await Promise.all([page.waitForEvent('download'), download.press('Enter')]);
+    await ready();
+    assert.equal(downloads.length, 2, 'only independent key presses may download the selected card');
+    for (const item of downloads) {
+      assert.equal(item.suggestedFilename(), '心测-角色卡-灵魂动物.png');
+      assert.equal((await readFile(await item.path())).toString('base64'), png);
+    }
+    await action('candidate-share-back').press('Enter');
+    await action('candidate-save').press('Enter');
+    await page.locator('[data-action=candidate-save]:disabled').waitFor();
+    await page.goto(site.origin + '/candidate/#history-section');
+    const initial = await raw();
+    assert.ok(initial);
+    const confirm = action('candidate-remove-confirm');
+    await repeatAfterTab(action('candidate-clear-history'), confirm);
+    assert.equal(await raw(), initial);
+    await confirm.press('Enter');
+    await confirm.waitFor({ state: 'detached' });
+    assert.equal(await raw(), null);
+    console.log(JSON.stringify({ profile, engine: engine.name(), heldActivation: true, result: 'pass' }));
+  } finally { await page.close(); }
+}
+
 async function numericShortcuts() {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   const action = name => page.locator('#modal-content [data-action="' + name + '"]');
@@ -244,6 +309,7 @@ async function repeatNext(width, height) {
 
 try {
   browser = await engine.launch({ executablePath });
+  await heldActivation();
   await numericShortcuts();
   await repeatStart();
   await repeatResume();
