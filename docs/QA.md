@@ -1,4 +1,80 @@
-# P00-R02/R03 自动化测试说明与回归证据
+# MindQuiz 自动化测试与回归证据
+
+## V4.2 收尾与 V4.3 · 2026-12-26
+
+[受测版本与入口](PROJECT_STATE.md) · [原图、计分核查和实跑回执](evidence/v43/README.md) · [工作流逐项结果](evidence/v43/hosted.json)
+
+本轮在 Linux 用 Node.js 22.24.0、npm 11.19.1、PowerShell 7.4.19、Playwright 1.56.1（Chromium 141.0.7390.37、WebKit 26.0）。QA_BROWSER_DIR 指向独立安装了该版 Playwright 的目录，浏览器路径与系统库另备。下列为使用统一相对目录的复现命令。构建输出用全新目录，避免旧服务与旧缓存。未访问生产、个人电脑或真实答卷。
+
+### 已核实的托管覆盖
+
+| 运行 | 工作流检出 | 验证范围与限制 |
+| --- | --- | --- |
+| 49023612161 | 762de76 | Linux 六项通过。五项双引擎触控，五项及十二项双引擎草稿冲突，工作台、部署演练及其他回归。六项与十二项触控另在本地补足 |
+| 49023615819 | 762de76 | Windows 十二项打包检查使用工作流提交，但该提交的负责人脚本仍锁定 7f4de09 |
+| 49023660627 | 931f8e4 | Windows 七入口复建切到 762de76，同屏练习独立 |
+| 51882073492、51882198816 | f76fffe | Windows 打包与七入口通过，固定主产品 6d64c55。手动触发 Linux 六项全过，含独立制品、开发预览、工作台及回滚。f76fffe 与功能源差异仅交付脚本、清单和交付断言 |
+| 51882712279 | da76c3d | Windows 新增指南校验、打包和七入口通过。托管机脚本测试使用检出文件，真实 raw 下载另在本地执行 |
+
+### V4.2 既有修复
+
+读 `js/main.js`、`js/quizModal.js`、`scripts/candidate-build/project-entry.mjs`、`scripts/candidate-build/shell.css` 和对应断言。既有实现会复查另一页存储和连点位置。未重复开发。按 [V4.2 记录](evidence/v42/results.json) 在 762de76 跑触控 30/30（五、六、十二项各 2 引擎 × 5），冲突 60/60（五、十二项各 2 × 15）。覆盖正常单点、同位连点、换位、键盘、主动重答、保存、重开两题、冲突后继续或明确放弃。锁外降级比较最新记录，不能保证同时写入的顺序。
+
+下面从研发检出保存证据目录路径，切到相应受测源码的干净工作树。按 [HANDOFF](HANDOFF.md) 安装锁定依赖、构建五项，其他范围按需构建。V4.2 使用 762de767cb6ca20f1a187c4a22e3b60f23f58ec1。V4.3 使用 6d64c55e611360688b80b658d88266db8e77cbfa，两个检出需各用独立父目录。
+
+```sh
+# 从最新研发检出记录绝对路径，再切换到相应源码根目录
+evidence="$PWD/docs/evidence"
+# 在已准备好 ../mq-five 的受测根目录执行
+node scripts/build-internal-candidate.mjs --internal-six ../mq-six
+node scripts/build-internal-candidate.mjs --internal-v32 ../mq-v32
+for wk in 0 1
+do
+  for scope in five six v32
+  do
+    MQ_INTERNAL_WEBKIT=$wk node tests/ci/product-candidate-touch-browser.mjs "../mq-$scope" "$scope"
+  done
+  for scope in five v32
+  do
+    MQ_INTERNAL_WEBKIT=$wk node tests/ci/product-draft-conflicts-browser.mjs "../mq-$scope"
+  done
+done
+```
+
+### V4.3 最终验证
+
+6d64c55 单独验证开发预览与工作台，并重建各范围对比文件。五项补跑双页修改、清除及无锁旧介绍双击。答题与工作台使用虚构样本，见[完整结果](evidence/v43/README.md)。产品内容及扩展测试 53 项在 762de76 通过。最终五项对比原文件并重算，32 条发行浏览器记录含 5 项 × 1440×900 和 390×844 全流程。工作台单元 28 项。复现时保持上方 evidence 指向研发检出，在干净受测根目录执行。
+
+```sh
+node --experimental-default-type=module --test --test-reporter=spec tests/ci/product-content.test.mjs tests/ci/product-expansion.test.mjs
+node --test tests/ci/workbench-*.test.mjs
+node tests/ci/product-release-browser.mjs ../mq-five
+node tests/ci/candidate-deployment-rehearsal.mjs
+node "$evidence/v43/five-report.mjs" ../mq-five
+for engine in chromium webkit
+do
+  wk=0
+  if [ "$engine" = webkit ]; then wk=1; fi
+  node "$evidence/v42/supplement.mjs" . ../mq-five five "$engine" "../mq-check-$engine"
+  node "$evidence/v42/guarded.mjs" . "$engine" "../mq-check-$engine/preview.png"
+  MQ_INTERNAL_WEBKIT=$wk node tests/ci/workbench-editor-browser.mjs ../mq-v32
+  MQ_INTERNAL_WEBKIT=$wk node "$evidence/v43/workbench.mjs" ../mq-v32 ../mq-five "../mq-editor-$engine"
+done
+```
+
+H-02-A 复用 `node "$evidence/v39/content/enumerate.mjs" "$cross"`，cross 下 source、a 分别指向干净源码和五项制品。复算与 [h02](evidence/v43/h02.json) 一致。工作台可通过 MQ_FIVE_URL 与 MQ_EDITOR_URL 指定同机实际启动地址，未传则用相同制品开独立服务。WebKit 原始测试脚本 workbench-final.mjs 的断言保留在 workbench.mjs，仅新增这两个可选入口。
+
+### 按使用说明验收及异常
+
+- 在当前研发树执行 `node --test tests/ci/candidate-guide.test.mjs`。先发现旧说明的脚本摘要仍以 3338c67 开头，更新 RC15 后通过。交接核对又发现 MQD-116.current_rebuild 指向 5cf612f。补充断言复现失败，更新后两项通过。正常克隆另核对 URL 所指 Git 文件，浅检出只核本地版本与登记。固定下载在 Linux PowerShell 实测。
+- 逐个使用 [RC15 首段](RC15.md) 的 raw 下载、SHA-256 校验和参数。先用 pwsh 子进程启动五项、十二项和工作台，核对仓库、依赖、目录、清单、下载及哈希。用 `node "$evidence/v43/tour.mjs" "$url" "$preview" "$out" chromium` 核实际新服务，五项另用 webkit。url 是当前输出完整地址，preview 是该次临时目录下含 receipt.json 的 preview，out 是新截图目录。核对两份分享图的文件名、内容和尺寸。工作台检查了 editor.js、editor.css、runtime.js 实际响应。为避免嵌套终端接收中断，最终用同进程调用，另在伪终端从指南提取代码块，逐个实跑三入口，均 HTTP 200，Ctrl+C 退出码 0，原端口关闭。[回执](evidence/v43/owner-guide.json)区分两次运行。
+- 早期管道运行时中断外层后子进程曾继续监听。仅清理本次已核身份的服务。请前台直接运行，避免套管道。脚本不自动删除个人临时目录。Windows 本人终端的启动、停止和接收仍待 MQD-116。
+- WebKit 首次缺库，补齐后运行。五项冲突有一次介绍页按键超时（14/15，退出 1），同版原断言重跑 15/15。开发预览较宽的重复回归中途停止，未算通过，托管同范围另通过。开发预览大字和工作台悬停均先复现再修复。见[早期异常](evidence/v42/results.json)。
+- 截图程序初版只统计按钮，且未滚到的封面尚未加载。调整为核对 12 个 ID 和 5 条独立路由，逐张滚入视口等待解码后重拍。核对实际图片与滚动范围。仅保留本次选取的 16 张原图。托管 Windows、模拟触控、Linux WebKit 不能替代本人、真机 Safari 和完整读屏。MQD-119 两种连续刷新组合仍待单独复验。
+
+---
+
+**以下是历史 QA**。按受测提交查阅，当前启动以 [RC15](RC15.md) 首段为准。
 
 ## V4.1 · 开始、续答和重测
 

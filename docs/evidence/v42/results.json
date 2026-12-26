@@ -1,0 +1,347 @@
+{
+  "source": "762de767cb6ca20f1a187c4a22e3b60f23f58ec1",
+  "additionalSource": "6d64c55e611360688b80b658d88266db8e77cbfa",
+  "runtime": {
+    "node": "22.24.0",
+    "playwright": "1.56.1",
+    "host": "Linux",
+    "chromium": "141.0.7390.37",
+    "webkit": "26.0"
+  },
+  "artifacts": {
+    "five": {
+      "fileCountIncludingManifest": 46,
+      "manifest": "f4b3b1f8a8939ffc03aaca0a1ba47b882285f44aba85903cc73a3538260e1838",
+      "byteIdentical": true
+    },
+    "six": {
+      "fileCountIncludingManifest": 52,
+      "manifest": "094be29a0c4477e6b9cb6486aefbeac1b81bf7556d3ccc0fcf35b3a5195a4e85",
+      "byteIdentical": true
+    },
+    "v32": {
+      "fileCountIncludingManifest": 92,
+      "manifest": "463f83734ff0f9a0b1ea65d196fe6c88f16de4129460cd707ed6303d699a1e0b",
+      "byteIdentical": true
+    }
+  },
+  "scripts": {
+    "tests/ci/product-candidate-touch-browser.mjs": "9a7a9df928e33dbe99f085b5dc2523f858b3b95702fc277164723668b3a0a9f0",
+    "tests/ci/product-draft-conflicts-browser.mjs": "2d98172779623d1bd847a4f9981b980dae6b45b856196c31c9dd85359c97518c"
+  },
+  "runs": [
+    {
+      "engine": "chromium",
+      "profile": "five",
+      "suite": "candidate-touch",
+      "exit": 0,
+      "passed": 5,
+      "overlapTarget": "restart-test",
+      "gapMs": 81.9,
+      "draftPreserved": true
+    },
+    {
+      "engine": "chromium",
+      "profile": "five",
+      "suite": "draft-conflicts",
+      "exit": 0,
+      "passed": 15
+    },
+    {
+      "engine": "webkit",
+      "profile": "five",
+      "suite": "candidate-touch",
+      "exit": 0,
+      "passed": 5,
+      "overlapTarget": "restart-test",
+      "gapMs": 178,
+      "draftPreserved": true
+    },
+    {
+      "engine": "webkit",
+      "profile": "five",
+      "suite": "draft-conflicts",
+      "exit": 0,
+      "passed": 15
+    },
+    {
+      "engine": "chromium",
+      "profile": "six",
+      "suite": "candidate-touch",
+      "exit": 0,
+      "passed": 5,
+      "overlapTarget": "restart-test",
+      "gapMs": 313.6,
+      "draftPreserved": true
+    },
+    {
+      "engine": "webkit",
+      "profile": "six",
+      "suite": "candidate-touch",
+      "exit": 0,
+      "passed": 5,
+      "overlapTarget": "restart-test",
+      "gapMs": 100.0,
+      "draftPreserved": true
+    },
+    {
+      "engine": "chromium",
+      "profile": "v32",
+      "suite": "candidate-touch",
+      "exit": 0,
+      "passed": 5,
+      "overlapTarget": "restart-test",
+      "gapMs": 119.9,
+      "draftPreserved": true
+    },
+    {
+      "engine": "chromium",
+      "profile": "v32",
+      "suite": "draft-conflicts",
+      "exit": 0,
+      "passed": 15
+    },
+    {
+      "engine": "webkit",
+      "profile": "v32",
+      "suite": "candidate-touch",
+      "exit": 0,
+      "passed": 5,
+      "overlapTarget": "restart-test",
+      "gapMs": 104,
+      "draftPreserved": true
+    },
+    {
+      "engine": "webkit",
+      "profile": "v32",
+      "suite": "draft-conflicts",
+      "exit": 0,
+      "passed": 15
+    }
+  ],
+  "supplement": [
+    {
+      "source": "762de767cb6ca20f1a187c4a22e3b60f23f58ec1",
+      "profile": "five",
+      "engine": "chromium",
+      "cases": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scale": 1,
+          "locks": true,
+          "mode": "change",
+          "stoppedSaving": true,
+          "reloadMatchesWriter": true,
+          "passed": true
+        },
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "scale": 2,
+          "locks": false,
+          "mode": "remove",
+          "stoppedSaving": true,
+          "reloadMatchesWriter": true,
+          "passed": true
+        },
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "scale": 2,
+          "locks": false,
+          "mode": "stale",
+          "gap": 160.1,
+          "reloadedBoth": true,
+          "delayedRestart": true,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "source": "6d64c55e611360688b80b658d88266db8e77cbfa",
+      "profile": "five",
+      "engine": "chromium",
+      "cases": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scale": 1,
+          "locks": true,
+          "mode": "change",
+          "stoppedSaving": true,
+          "reloadMatchesWriter": true,
+          "passed": true
+        },
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "scale": 2,
+          "locks": false,
+          "mode": "remove",
+          "stoppedSaving": true,
+          "reloadMatchesWriter": true,
+          "passed": true
+        },
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "scale": 2,
+          "locks": false,
+          "mode": "stale",
+          "gap": 89.1,
+          "reloadedBoth": true,
+          "delayedRestart": true,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "source": "6d64c55e611360688b80b658d88266db8e77cbfa",
+      "profile": "five",
+      "engine": "webkit",
+      "cases": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scale": 1,
+          "locks": true,
+          "mode": "change",
+          "stoppedSaving": true,
+          "reloadMatchesWriter": true,
+          "passed": true
+        },
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "scale": 2,
+          "locks": false,
+          "mode": "remove",
+          "stoppedSaving": true,
+          "reloadMatchesWriter": true,
+          "passed": true
+        },
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "scale": 2,
+          "locks": false,
+          "mode": "stale",
+          "gap": 70.0,
+          "reloadedBoth": true,
+          "delayedRestart": true,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "guardedPreview": [
+    {
+      "engine": "chromium",
+      "viewport": [
+        320,
+        568
+      ],
+      "scale": 2,
+      "before": {
+        "x": 16,
+        "y": -132.938,
+        "width": 288,
+        "height": 833.875
+      },
+      "after": {
+        "x": 16,
+        "y": 28.891,
+        "width": 288,
+        "height": 510.219
+      },
+      "exitTap": true
+    },
+    {
+      "engine": "webkit",
+      "viewport": [
+        320,
+        568
+      ],
+      "scale": 2,
+      "before": {
+        "x": 16,
+        "y": -130.688,
+        "width": 288,
+        "height": 829.375
+      },
+      "after": {
+        "x": 16,
+        "y": 30.031,
+        "width": 288,
+        "height": 507.938
+      },
+      "exitTap": true
+    }
+  ],
+  "limitations": [
+    "Linux browser engines with emulated touch. No owner, mobile hardware, macOS Safari or screen-reader signoff.",
+    "Without navigator.locks the only safeguard is a current-value comparison. Tests cover ordered interleaving, not atomic simultaneous writes.",
+    "The first WebKit setup attempt lacked runtime libraries. Browser tests were rerun with the bundled engine and local dependencies.",
+    "The isolated preview test uses a separate development server and legacy CSS. Its result is independent of the standalone artifact tests."
+  ],
+  "draftScenarios": [
+    "intro",
+    "finish",
+    "finish-saved",
+    "edit",
+    "go-back",
+    "next-question",
+    "disable",
+    "restart",
+    "revised-restart",
+    "revised-resume",
+    "cleared-resume",
+    "exit-continue",
+    "exit-confirm",
+    "exit-repeat",
+    "large-exit"
+  ],
+  "earlierAttempts": [
+    {
+      "phase": "guarded preview reproduction",
+      "result": "system Chromium reproduction, first bundled Chromium attempt timed out, repeated with 20s setup budget, original layout failed in both engines and final layout passed"
+    },
+    {
+      "phase": "guarded compatibility",
+      "result": "the new case passed, then the broader duplicate development run was intentionally interrupted to free CPU; no full-pass inference"
+    },
+    {
+      "phase": "secondary checkout build",
+      "result": "V32 initially needed documentation and content evidence not copied to the temporary test source; restored these inputs from the pinned source and rechecked every file"
+    },
+    {
+      "phase": "webkit-live-five-draft-conflicts",
+      "errors": [
+        "intro locator.press: Timeout 4000ms exceeded."
+      ],
+      "exit": 1,
+      "passed": 14
+    }
+  ],
+  "supplementDigest": "2fef5c787a754bcfb6f330223d9cefb9ce750591fc19e2c31f1dda4981023b9c",
+  "guardedScriptDigest": "6d67d388c8163c25487d81a50826142ae82510c817149080a1337aea53f4250d"
+}

@@ -2,13 +2,15 @@
 
 森林快入夜了，来时的路已经看不清。你会先找地标，还是挑个方向走一段？从一个选择开始，看看自己更像哪个故事角色。也可以把屏幕交给朋友，让对方先猜。
 
-**[在 Windows 上开始](docs/RC15.md)**　[两个人先玩一道](#两个人先玩一道)　[试着改一题](#用工作台改一题)　[当前验收](docs/evidence/v41/README.md)　[研发恢复](docs/HANDOFF.md)
+**[在 Windows 上开始](docs/RC15.md)**　[两个人先玩一道](#两个人先玩一道)　[试着改一题](#用工作台改一题)　[当前验收](docs/evidence/v43/README.md)　[研发恢复](docs/HANDOFF.md)
 
-<img src="docs/evidence/v34/notice/tour/home.png" width="214" alt="首发五项的入口"> <img src="docs/evidence/v34/notice/tour/choice.png" width="214" alt="小店故事的第七题"> <img src="docs/evidence/v34/notice/tour/umbrella.png" width="214" alt="补星修伞铺结局"> <img src="docs/evidence/v34/notice/screens/chromium-role.png" width="214" alt="主动勾选后生成的狐狸角色卡">
+<img src="docs/evidence/v43/screenshots/five-catalog-1366.png" width="920" alt="心测五项候选首页及目录">
+
+[查看本次完整报告、两种分享图、跨页保护、十二项目录和工作台](docs/evidence/v43/README.md)。下文穿插的旧版插图只作操作示意。
 
 ## 第一次玩
 
-在[本机复建说明](docs/RC15.md)里选一个入口。脚本只在这台电脑上启动。以下都是研发分支上的内部体验。目前请只开一个标签页，使用虚构答卷。另一个页面存取进度时，旧介绍和退出提示可能失效。
+在[本机复建说明](docs/RC15.md)里选一个入口。脚本只在这台电脑上启动。以下都是研发分支上的内部体验。用虚构答卷，建议一次在一页作答。另一页改变进度时，请按提示重新核对。浏览器缺少锁支持时，同时写入仍有风险。
 
 | 想玩什么 | 脚本选项 | 试一试 |
 | --- | --- | --- |

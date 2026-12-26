@@ -1,0 +1,145 @@
+{
+  "source": "6d64c55e611360688b80b658d88266db8e77cbfa",
+  "date": "2026-12-26",
+  "node": "v22.24.0",
+  "playwright": "1.56.1",
+  "platform": "Linux",
+  "five_manifest": "f4b3b1f8a8939ffc03aaca0a1ba47b882285f44aba85903cc73a3538260e1838",
+  "v32_manifest": "463f83734ff0f9a0b1ea65d196fe6c88f16de4129460cd707ed6303d699a1e0b",
+  "resources": {
+    "editor.js": "bedb699aff32316a704c464592fd876fafa873b22d1199e83a463021011ee4ff",
+    "editor.css": "06e89d1fe6718b42c9c6898586ed6a9da7b08c274ffaf62867ca033140ea76d8",
+    "runtime.js": "61b8622c2966422163aa256bea7a3c011e658b6e34aecb71867ce6d9c345b586"
+  },
+  "commands": [
+    "node --test tests/ci/workbench-*.test.mjs",
+    "node tests/ci/workbench-editor-browser.mjs <v32>",
+    "node workbench-final.mjs <v32> <five> <new-directory>"
+  ],
+  "dual_engine": "MQ_INTERNAL_WEBKIT=0 or 1 for both browser scripts",
+  "workbench_tests": 28,
+  "hover": {
+    "beforeSource": "762de767cb6ca20f1a187c4a22e3b60f23f58ec1",
+    "beforeContrast": 1.2,
+    "afterContrast": 12.58,
+    "requiredContrast": 4.5,
+    "css": "06e89d1fe6718b42c9c6898586ed6a9da7b08c274ffaf62867ca033140ea76d8"
+  },
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "editor": "pass",
+      "journey": "pass"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "editor": "pass",
+      "journey": "pass"
+    }
+  ],
+  "fixture": {
+    "source": "communication-style",
+    "copy": "studio-check",
+    "choices": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    "keys": [
+      "direct",
+      "analytical",
+      "expressive",
+      "amiable"
+    ],
+    "edits": "仅副本修改第 1 题、首项文字、该项 amiable 辅分 1 改 2 及其行动建议。先填 10 确认拦截。关闭页面，在新上下文逆序导入 v2、v1，恢复 v1 为 v3。",
+    "assertions": "逐项独立加总与 TestEngine 四个分数一致，浏览器核对实际赢家、题目、选项、行动和版本。v1 与 v3 除修订号完全相同。",
+    "stages": [
+      {
+        "stage": "five",
+        "totals": [
+          7,
+          3,
+          7,
+          7
+        ],
+        "winners": [
+          "direct",
+          "expressive",
+          "amiable"
+        ]
+      },
+      {
+        "stage": "copy",
+        "totals": [
+          7,
+          3,
+          7,
+          7
+        ],
+        "winners": [
+          "direct",
+          "expressive",
+          "amiable"
+        ]
+      },
+      {
+        "stage": "edit",
+        "totals": [
+          7,
+          3,
+          7,
+          8
+        ],
+        "winners": [
+          "amiable"
+        ]
+      },
+      {
+        "stage": "import",
+        "totals": [
+          7,
+          3,
+          7,
+          8
+        ],
+        "winners": [
+          "amiable"
+        ]
+      },
+      {
+        "stage": "restore",
+        "totals": [
+          7,
+          3,
+          7,
+          7
+        ],
+        "winners": [
+          "direct",
+          "expressive",
+          "amiable"
+        ]
+      }
+    ],
+    "downloads": [
+      {
+        "name": "studio-check-v1.json",
+        "sha256": "2257765b8fb7bb4acf15e0eccb8e93cef87d8355374193cecf711485c185b6a3"
+      },
+      {
+        "name": "studio-check-v2.json",
+        "sha256": "4a1b126af55f0f8ce8097dacd6b7eacb68943c4777a3c76f4c5d8d8a4f523600"
+      },
+      {
+        "name": "studio-check-v3.json",
+        "sha256": "3a32f92cd7b9c4a2a58cba2a7f831eed8524395a9724926f4c65bcc5694c9b34"
+      }
+    ]
+  },
+  "admission": "v2 未登记，尝试构建独立候选按预期退出 1，未生成输出目录。未发布。"
+}

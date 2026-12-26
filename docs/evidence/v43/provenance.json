@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "source": {
+    "commit": "6d64c55e611360688b80b658d88266db8e77cbfa",
+    "tree": "fa34921a8712e80348352867ea121122793605a1",
+    "checkoutDirty": false
+  },
+  "build": {
+    "node": "v22.24.0",
+    "npm": "11.19.1",
+    "publicOrigin": null,
+    "lockPath": "scripts/candidate-build/package-lock.json",
+    "lockSha256": "90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258",
+    "packages": [
+      {
+        "path": "node_modules/acorn",
+        "version": "8.15.0",
+        "integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg=="
+      }
+    ]
+  },
+  "artifact": {
+    "comparedFiles": 46,
+    "manifestSha256": "f4b3b1f8a8939ffc03aaca0a1ba47b882285f44aba85903cc73a3538260e1838"
+  }
+}

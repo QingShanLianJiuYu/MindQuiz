@@ -2,38 +2,50 @@
 
 ## 当前体验与研发恢复
 
-[看实屏](../README.md) · [Windows 使用步骤](RC15.md) · [最新证据](evidence/v41/README.md) · [任务](TASK_QUEUE.json)
+[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v43/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
 
-- 先比对 `git status -sb`、`git rev-parse HEAD` 和 `git ls-remote origin refs/heads/codex/mindquiz-development refs/heads/main`。研发沿用远端统一分支，保留本地未提交工作。下列 SHA 用于独立复建和对照。
-- 产品与工作台 `7f4de093f84b969c1d3ff0341b31466f6b470125`，命令见下文 V3.4 与 V3.3 节。独立练习 `be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b` 使用 `node scripts/serve-content-practice.mjs pair-turn`。Windows 固定脚本 `055c9d06afc60148fc306198a1e011bd4f676fdf` 另行校验。
-- 当前 MQD-179 和 MQD-180。在 7f4de09 同源开两页用虚构答卷，先复现大字连点误删、确认退出依赖失效提示和放大时按钮不可达。真实观察先确认 [RC10](RC10-EXTERNAL-ACCEPTANCE.md) 的设备、负责人试跑及同意条件。取得授权后按当前清单核对外部环境，有问题保留具体失败动作和对应版本。在同一时刻只用一个候选版本写同源记录。出现历史页、隐私或分享回归先回到 [MQD-162](evidence/v34/notice/README.md) 的模拟用例复现。
-
-**当前路径**　按 [RC15](RC15.md) 选择 `five`。狐狸报告的「继续探索」先进入介绍。返回应回到同一张情境卡，开始或续答下一项后不再保留上一份完整报告。此前 `23aa99d` 在这一步只回到介绍。
-
-从报告手动保存一次，关闭标签页。保留服务并在同一地址重开，从「本机历史」打开狐狸，展开建议。并列时检查一次只打开一条，跨页清除后检查旧内容消失。[异常行、错位和锁竞争复验](evidence/v37/README.md)。
-
-**复现修正**　在 `7f4de09` 的干净检出中使用 Node.js 22，准备带 Chromium 和 WebKit 的 Playwright 1.56.1，将 QA_BROWSER_DIR 指向其安装目录。选择不存在的输出目录。
+从仓库根目录开始，先读 [AGENTS](../AGENTS.md)。比对本地、远端及其他工作树，保护脏文件和未推送提交。研发使用 `codex/mindquiz-development`，目标仓库为 QingShanLianJiuYu/MindQuiz。
 
 ```sh
-npm ci --prefix scripts/candidate-build --no-audit --no-fund
-node scripts/build-candidate.mjs ../mq-five
-node scripts/build-internal-candidate.mjs --internal-v32 ../mq-twelve
-for dir in ../mq-five ../mq-twelve
-do
-  node tests/ci/product-history-remove-browser.mjs "$dir"
-  MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-remove-browser.mjs "$dir"
-  node tests/ci/product-history-practice-browser.mjs "$dir"
-  MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-practice-browser.mjs "$dir"
-  node tests/ci/product-report-return-browser.mjs "$dir"
-  MQ_INTERNAL_WEBKIT=1 node tests/ci/product-report-return-browser.mjs "$dir"
-done
+git status --short --branch
+git rev-parse HEAD
+git worktree list
+git ls-remote origin refs/heads/codex/mindquiz-development refs/heads/main
 ```
 
-[报告版独立穷举及跨版复现](evidence/v39/README.md)需另取旧版 A，在同一端口顺序启动服务。旧稿迁移不会改写来源文件。
+如果初始检出只含 main 或 work，确认 origin 身份后，用未占用的新目录取研发分支只读副本，不覆盖原目录。先比较分叉，有并行工作时仅隔离核对。开始开发前回到已确认的研发分支工作树。
 
-运行 [V3.8 移动预览、两份不同答卷和实际下载](evidence/v38/README.md) 时不要跳过退潮邮亭的可访问名称校验。
+```sh
+git fetch --no-tags origin refs/heads/codex/mindquiz-development
+git rev-list --left-right --count HEAD...FETCH_HEAD
+git worktree add --detach ../mq-inspect FETCH_HEAD
+cd ../mq-inspect
+```
 
-以下各节是早期独立检查点，保留用于复核。
+**下一个动作**　在已确认的研发检出使用 Node.js 22，运行下列命令。第一条核对当前指南、固定脚本、默认范围与清单。第二条输出工作区预览地址，使用该行完整的环回网址，按 Ctrl+C 停止。它读取本地源码和开发样式，不能用于候选签收。无需根目录 npm 安装。
+
+```sh
+node --test tests/ci/candidate-guide.test.mjs
+node scripts/serve-product-candidate.mjs
+```
+
+**优先 MQD-116**　在负责人 Windows 或 VS Code 终端按 [RC15 首段](RC15.md) 原样运行，先选 five。用虚构答卷，答两题保存，退出并从同一地址恢复。按 3421422313 看到狐狸，核对 5 笔分数、默认邀请与主动具名卡，保存摘要，在同一端口重开历史并停止服务。按 [RC10](RC10-EXTERNAL-ACCEPTANCE.md) 核对清单、设备、启动与停止、首个卡点。没有本人结果时保持 BLOCKED。禁止代签，外部 ZIP 接收单独记。已有结果先核版本与范围，若出现失败仅复现该步骤。
+
+开发者复建固定五项时，从上面的研发检出用干净目录，要求 Git 可访问固定提交、Node.js 22 与 npm。浅克隆缺提交时先按指定完整提交获取历史。最后一条启动后按 Ctrl+C。更多双引擎命令见 [QA](QA.md)。
+
+```sh
+git worktree add --detach ../mq-verified 6d64c55e611360688b80b658d88266db8e77cbfa
+cd ../mq-verified
+npm ci --prefix scripts/candidate-build --no-audit --no-fund
+node scripts/build-candidate.mjs ../mq-five
+node scripts/serve-candidate-artifact.mjs ../mq-five
+```
+
+MQD-179、180 已有跨页回归，保留无 Web Locks 的限制。后续按 [发行条件](RC21-RELEASE-DECISIONS.md) 独立核实真机、内容及授权。未授权合并 main、强推、部署、外传制品、真实数据采集、支付或权益变更。不得清除其他工作或大规模重写。本轮以交接复验为止。
+
+---
+
+**以下为历史交接**。仅用于追溯旧命令与资产，启动和继续工作请从上方开始。
 
 ## 早期体验 · fa321db
 

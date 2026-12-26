@@ -2,7 +2,7 @@
 
 ## 本次范围和差异
 
-[清单及逐文件差异](evidence/v41/profiles.json)对应 7f4de09。相比[前版](evidence/v40/profiles.json)，A、B、C 和两个 D 分别只改变 js/productView.js 与 js/quizModal.js，涉及入口触控。A 仍为五项，B 六项，C 十二项。两个 D 单项分别独立运行。预览不开放推荐区。A/B/C 的报告可回看本页上一份结果，目录、存储格式及计分版本均保留。检查工作台需明确选择 workbench。[同屏练习](evidence/v34/pair/README.md)只取 be2e3ad 的 15 个响应，不进入 A、B、C 或两个 D 单项。没有变更正式准入。
+[本次清单及逐文件差异](evidence/v43/profiles.json)与 [V4.2](evidence/v42/profiles.json) 比较。A 五项、B 六项、C 十二项和两个 D 单项的静态文件均一致。开发预览使用独立样式，工作台按 workbench 单独选择并验编辑器响应。保留同屏练习 be2e3ad 的 15 个响应，未纳入 A、B、C 或 D。正式准入未变。
 
 [更早的各范围清单和增量](evidence/v34/final/profiles.json)对应产品 `fa321db`。A、B、C 的目录和两个 D 的单项身份没有改变。保留各自旧清单用于回归比对。
 

@@ -42,3 +42,15 @@ test('default owner instructions match the checked-in launcher and candidate inv
   assert.ok(guide.includes(profiles.profiles.find(p => p.name === 'five').manifest_sha256));
   for (const name of ['five','v32','workbench']) assert.ok(guide.includes('`' + name + '`'));
 });
+
+test('owner acceptance task references the same rebuild and its verification record', () => {
+  const queue = JSON.parse(read('docs/TASK_QUEUE.json'));
+  const current = queue.tasks.find(task => task.id === 'MQD-116').current_rebuild;
+  assert.equal(current.script, new URL(field(command, 'url')).pathname.split('/')[3]);
+  assert.equal(current.source, field(script, 'commit'));
+  assert.match(current.checks, /^docs\/evidence\/v[0-9]+\/owner-guide\.json$/);
+  const record = JSON.parse(read(current.checks));
+  assert.equal(record.script, current.script);
+  assert.equal(record.source, current.source);
+  assert.equal(record.sha256, field(command, 'expected'));
+});

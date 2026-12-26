@@ -1,0 +1,58 @@
+{
+  "guide": "da76c3dfa4710a1bba943d834371d1b3941a27f0",
+  "script": "f76fffed8bf4750aded856510d3b308d66bb3a8f",
+  "sha256": "bce5173f3ab5c8057a052d5385aaadd29544002f7b88561fb74a5f1a8119b83f",
+  "source": "6d64c55e611360688b80b658d88266db8e77cbfa",
+  "os": "Linux",
+  "pwsh": "7.4.19",
+  "node": "22.24.0",
+  "guideReplays": [
+    {
+      "scope": "five",
+      "manifest": "f4b3b1f8a8939ffc03aaca0a1ba47b882285f44aba85903cc73a3538260e1838",
+      "response": 200,
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    },
+    {
+      "scope": "v32",
+      "manifest": "463f83734ff0f9a0b1ea65d196fe6c88f16de4129460cd707ed6303d699a1e0b",
+      "response": 200,
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    },
+    {
+      "scope": "workbench",
+      "manifest": "463f83734ff0f9a0b1ea65d196fe6c88f16de4129460cd707ed6303d699a1e0b",
+      "response": 200,
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    }
+  ],
+  "browserRuns": [
+    {
+      "scope": "five",
+      "manifest": "f4b3b1f8a8939ffc03aaca0a1ba47b882285f44aba85903cc73a3538260e1838",
+      "perRunZipSha256": "7f3c735980b3301f707f65787d6e3492e4f1287b956d3c881e8a6425399dfcd9",
+      "route": "/candidate/"
+    },
+    {
+      "scope": "v32",
+      "manifest": "463f83734ff0f9a0b1ea65d196fe6c88f16de4129460cd707ed6303d699a1e0b",
+      "perRunZipSha256": "0be2b01cee3ada96acb03e8e1e2ad2aa2d1e29e3aea5f96106ec2aeb99a0a10b",
+      "route": "/candidate/"
+    },
+    {
+      "scope": "workbench",
+      "manifest": "463f83734ff0f9a0b1ea65d196fe6c88f16de4129460cd707ed6303d699a1e0b",
+      "perRunZipSha256": null,
+      "route": "/content-inspector/"
+    }
+  ]
+}

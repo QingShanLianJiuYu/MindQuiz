@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-13",
+  "updated_on": "2026-12-26",
   "timezone": "Asia/Shanghai",
   "branch": "codex/mindquiz-development",
   "status_values": [
@@ -3670,7 +3670,7 @@
         "tests/ci/candidate-delivery-windows.ps1",
         "docs/RC15.md"
       ],
-      "tested_code": "c43418cad4ea7b05b8f0207129012478ddbf9097",
+      "tested_code": "6d64c55e611360688b80b658d88266db8e77cbfa",
       "evidence": [
         "docs/evidence/v32/final/delivery.json",
         "docs/evidence/v32/final/private-delivery-status.json",
@@ -3678,16 +3678,18 @@
         "docs/evidence/v32/final/v32-browser-download.jsonl",
         "docs/evidence/v33/delivery/README.md",
         "docs/evidence/v34/notice/owner-guide.json",
-        "docs/evidence/v34/notice/windows.json"
+        "docs/evidence/v34/notice/windows.json",
+        "docs/evidence/v43/owner-guide.json",
+        "docs/evidence/v43/hosted.json"
       ],
       "attempts": 4,
-      "blocker": "云环境可本机浏览器下载，Google Drive 外传被自动审批拒绝，负责人电脑直收尚无可验证渠道。",
+      "blocker": "尚无负责人在本人 Windows 设备复建、启动与停止的实测记录。未授权向外传送 ZIP。",
       "unblock_when": "本人在获准设备按固定脚本复建，核对清单并反馈启动与停止，或明确指定内部制品、收件人和私有目的地后执行交付、核对摘要与接收。两条路径分别记录。",
-      "next": "核对负责人设备上的真实复建与停止记录。仅收到操作反馈时，外部 ZIP 仍标未交付。",
+      "next": "按 docs/RC15.md 首段运行 five 并依 RC10 核对本人反馈。运行反馈与外部 ZIP 接收分别记录。",
       "current_rebuild": {
-        "script": "5cf612f7fff04dd7445cfdb91f09675ca68506ae",
-        "source": "23aa99dcb348e64523440fabc9286c30109ad2bc",
-        "checks": "docs/evidence/v34/notice/windows.json",
+        "script": "f76fffed8bf4750aded856510d3b308d66bb3a8f",
+        "source": "6d64c55e611360688b80b658d88266db8e77cbfa",
+        "checks": "docs/evidence/v43/owner-guide.json",
         "owner_received": false
       }
     },
@@ -5974,7 +5976,7 @@
       "depends_on": [
         "MQD-162"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "055c9d06afc60148fc306198a1e011bd4f676fdf",
       "acceptance": [
         "大字、窄屏两页，确认原位置由开始变为清除进度并重答，连续真实触屏不会清空两项选择",
@@ -5984,12 +5986,16 @@
         "js/quizModal.js",
         "tests/ci/product-candidate-touch-browser.mjs"
       ],
-      "tested_code": null,
-      "evidence": [],
+      "tested_code": "762de767cb6ca20f1a187c4a22e3b60f23f58ec1",
+      "evidence": [
+        "docs/evidence/v42/results.json",
+        "docs/evidence/v43/README.md",
+        "docs/evidence/v43/hosted.json"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "用 7f4de09 的实际双页操作复现，复查新候选及 CI。"
+      "next": "双引擎模拟通过。实机见 MQD-017，负责人签收见 MQD-116。"
     },
     {
       "id": "MQD-180",
@@ -6001,7 +6007,7 @@
       "depends_on": [
         "MQD-162"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "055c9d06afc60148fc306198a1e011bd4f676fdf",
       "acceptance": [
         "同源另一页在退出框打开后清除或更改，首次退出需拦下并说明原因，安全操作得到焦点",
@@ -6011,14 +6017,96 @@
       "files": [
         "js/main.js",
         "scripts/candidate-build/project-entry.mjs",
-        "tests/ci/product-draft-conflicts-browser.mjs"
+        "tests/ci/product-draft-conflicts-browser.mjs",
+        "scripts/candidate-build/shell.css"
       ],
-      "tested_code": null,
-      "evidence": [],
+      "tested_code": "762de767cb6ca20f1a187c4a22e3b60f23f58ec1",
+      "evidence": [
+        "docs/evidence/v42/results.json",
+        "docs/evidence/v43/README.md",
+        "docs/evidence/v43/hosted.json",
+        "docs/evidence/v43/guarded-chromium.jsonl",
+        "docs/evidence/v43/guarded-webkit.jsonl"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "用 7f4de09 的实际双页操作复现，复查新候选及 CI。"
+      "next": "独立开发预览的大字按钮修复见 MQD-181。真机与读屏另验。"
+    },
+    {
+      "id": "MQD-181",
+      "title": "实跑五项、目录和工作台，修复预览大字退出与悬停对比度",
+      "user_value": "答题人能核对退出提示，编辑者能看清主操作并恢复版本。",
+      "stage": "V4.3",
+      "track": "D",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-179",
+        "MQD-180"
+      ],
+      "status": "VERIFIED",
+      "started_from": "bf5cedbb6fba9f5bb2e6073db10dd9cbd713eb48",
+      "acceptance": [
+        "双引擎复验小屏退出与工作台悬停",
+        "五项实答与独立评分核对，狐狸报告、分享、历史、十二项目录和工作台副本恢复均有证据"
+      ],
+      "files": [
+        "css/style.css",
+        "scripts/content-workbench/editor.css",
+        "tests/ci/product-browser.mjs",
+        "tests/ci/workbench-editor-browser.mjs"
+      ],
+      "tested_code": "6d64c55e611360688b80b658d88266db8e77cbfa",
+      "evidence": [
+        "docs/evidence/v43/README.md",
+        "docs/evidence/v43/five-report.json",
+        "docs/evidence/v43/release.json",
+        "docs/evidence/v43/workbench.json",
+        "docs/evidence/v43/v32-complete.jsonl",
+        "docs/evidence/v43/chromium.jsonl",
+        "docs/evidence/v43/webkit.jsonl"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "估时和报告理解待本人观察，H-02-A 依据交 MQD-014。"
+    },
+    {
+      "id": "MQD-182",
+      "title": "绑定候选、复建脚本与默认说明",
+      "user_value": "按现行说明打开受测版本并能核实来源。",
+      "stage": "V4.3",
+      "track": "C",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-181"
+      ],
+      "status": "VERIFIED",
+      "started_from": "6d64c55e611360688b80b658d88266db8e77cbfa",
+      "acceptance": [
+        "三个主入口从固定脚本校验复建，核对实际响应及停止",
+        "Windows 托管复建及指南测试通过，历史对照明确分开"
+      ],
+      "files": [
+        "docs/RC15.md",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/candidate-guide.test.mjs",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml"
+      ],
+      "tested_code": "da76c3dfa4710a1bba943d834371d1b3941a27f0",
+      "evidence": [
+        "docs/evidence/v43/owner-guide.json",
+        "docs/evidence/v43/profiles.json",
+        "docs/evidence/v43/hosted.json",
+        "docs/evidence/v43/five-complete.jsonl",
+        "docs/evidence/v43/v32-complete.jsonl",
+        "docs/evidence/v43/editor.jsonl"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "MQD-116 核实个人 Windows 设备与首个卡点。"
     }
   ]
 }

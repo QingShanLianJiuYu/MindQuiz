@@ -1,5 +1,26 @@
 # MindQuiz 持续研发状态
 
+## V4.3 · 五项本机体验，等待负责人实机验收
+
+心测面向长期运营的心理探索、趣味测试与原创互动内容。当前只交付内部候选。首发建议为灵魂动物、沟通风格、幸福来源、社交恢复、团队协作，免费、免登录、完整报告。六项、十二项、独立内容、练习和工作台继续隔离。尚未授权正式发行。
+
+[Windows 启动](RC15.md) · [实际页面与报告](evidence/v43/README.md) · [测试与限制](QA.md) · [下一步](HANDOFF.md) · [发行五项决定](RC21-RELEASE-DECISIONS.md)
+
+| 位置 | 有效来源 | 用途 |
+| --- | --- | --- |
+| 研发分支 | `codex/mindquiz-development`，最新记录用 `git rev-parse HEAD` 对照远端 | 预览读取工作区，包括未提交内容。main 和仅跟踪 main 的初始检出不代表研发进度 |
+| 最新产品功能与受测源码 | `6d64c55e611360688b80b658d88266db8e77cbfa` | 本轮产品修改均已纳入。修正开发预览对话框与工作台悬停。五、六、十二项和两个单项与 762de76 静态字节一致，[编辑器另验](evidence/v43/workbench.json) |
+| 交付与验收 | [固定脚本](https://github.com/QingShanLianJiuYu/MindQuiz/blob/f76fffed8bf4750aded856510d3b308d66bb3a8f/scripts/candidate-delivery/Rebuild-MindQuiz.ps1) `f76fffe` → 上述源码，[说明与自动核对](evidence/v43/owner-guide.json) `da76c3d` | 默认 five。v32 是范围名。workbench 基于 v32，仅开检查器。同屏练习仍独立固定 be2e3ad。清单见 [profiles](evidence/v43/profiles.json) |
+| 回归对照 | [V4.2](evidence/v42/profiles.json) 产品 762de76，脚本 931f8e4。更早版本见 RC15 历史节 | 仅用于隔离对照。V4.1 有跨页缺陷，不能作为默认入口 |
+
+MQD-179、180 已用旧提交和最终候选复核。MQD-181、182 已完成体验评审、必要修复与入口校正。没有剩余待验证的本轮产品改动。已实现功能在个人设备上的表现仍待签收，托管覆盖范围见 [QA](QA.md)。
+
+**第一项外部验收为 MQD-116**。负责人按 RC15 实机复建、体验及停止，按 [RC10](RC10-EXTERNAL-ACCEPTANCE.md) 留最少反馈。另需 MQD-017 真机和读屏，MQD-119 连续导航刷新兼容，MQD-019 评审控制台接入条件，MQD-018 待同意的目录观察。MQD-012 至 016 对应五项发行审批，含 H-02-A 依据、版权、历史权益及隐私。以[结构化任务](TASK_QUEUE.json)的具体解除条件为准。未获取负责人原电脑的未提交进度。
+
+---
+
+**历史记录**　下列版本按当时的状态归档。当前入口与待办以[项目状态](PROJECT_STATE.md)和[任务队列](TASK_QUEUE.json)为准。
+
 ## V4.1 · 让第一道选择留给答题人
 
 [体验](RC15.md) · [证据](evidence/v41/README.md) · [队列](TASK_QUEUE.json) · [恢复](HANDOFF.md)

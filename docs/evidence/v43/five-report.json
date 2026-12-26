@@ -1,0 +1,171 @@
+{
+  "node": "v22.24.0",
+  "manifest": "f4b3b1f8a8939ffc03aaca0a1ba47b882285f44aba85903cc73a3538260e1838",
+  "distinctActions": 29,
+  "rows": [
+    {
+      "id": "spirit-animal",
+      "questions": 10,
+      "minutes": 3,
+      "characters": 847,
+      "sheets": 1048576,
+      "ties": 225757,
+      "wins": {
+        "wolf": 128889,
+        "eagle": 45184,
+        "bear": 46747,
+        "fox": 38774,
+        "owl": 97382,
+        "dolphin": 131934,
+        "deer": 72600,
+        "leopard": 41654,
+        "butterfly": 54372,
+        "turtle": 44431,
+        "lion": 78984,
+        "snake": 41868
+      },
+      "checks": [
+        {
+          "positions": "3421422313",
+          "winners": [
+            "狐狸"
+          ],
+          "points": 7
+        },
+        {
+          "positions": "1222223241",
+          "winners": [
+            "狼"
+          ],
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "communication-style",
+      "questions": 6,
+      "minutes": 2,
+      "characters": 549,
+      "sheets": 4096,
+      "ties": 996,
+      "wins": {
+        "direct": 848,
+        "analytical": 626,
+        "expressive": 694,
+        "amiable": 932
+      },
+      "checks": [
+        {
+          "positions": "214234",
+          "winners": [
+            "先核对信息"
+          ],
+          "points": 10
+        },
+        {
+          "positions": "123414",
+          "winners": [
+            "先讲重点"
+          ],
+          "points": 18
+        }
+      ]
+    },
+    {
+      "id": "happiness-source",
+      "questions": 6,
+      "minutes": 2,
+      "characters": 390,
+      "sheets": 4096,
+      "ties": 1240,
+      "wins": {
+        "relational": 764,
+        "achievement": 664,
+        "freedom": 794,
+        "serenity": 634
+      },
+      "checks": [
+        {
+          "positions": "232323",
+          "winners": [
+            "探索与选择"
+          ],
+          "points": 8
+        },
+        {
+          "positions": "214323",
+          "winners": [
+            "连接与陪伴",
+            "探索与选择"
+          ],
+          "points": 7
+        }
+      ]
+    },
+    {
+      "id": "ei-person",
+      "questions": 7,
+      "minutes": 3,
+      "characters": 788,
+      "sheets": 16384,
+      "ties": 4200,
+      "wins": {
+        "solo": 3046,
+        "familiar": 3046,
+        "open": 3046,
+        "mixed": 3046
+      },
+      "checks": [
+        {
+          "positions": "2143312",
+          "winners": [
+            "和熟悉的人待一会儿"
+          ],
+          "points": 7
+        },
+        {
+          "positions": "1114331",
+          "winners": [
+            "先留一点自己的时间"
+          ],
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "meeting-role",
+      "questions": 5,
+      "minutes": 2,
+      "characters": 684,
+      "sheets": 3125,
+      "ties": 1020,
+      "wins": {
+        "framing": 421,
+        "alternatives": 421,
+        "verification": 421,
+        "coordination": 421,
+        "handoff": 421
+      },
+      "checks": [
+        {
+          "positions": "11111",
+          "winners": [
+            "明确议题",
+            "提出备选",
+            "核实信息",
+            "协调需求",
+            "落实交接"
+          ],
+          "points": 1
+        },
+        {
+          "positions": "14253",
+          "winners": [
+            "明确议题"
+          ],
+          "points": 5
+        }
+      ]
+    }
+  ]
+}
