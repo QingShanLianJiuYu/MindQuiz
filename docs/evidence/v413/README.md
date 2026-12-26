@@ -1,6 +1,6 @@
 # V4.13 · 预览和独立作答
 
-[上次研发验证](../v412/README.md) · [固定体验](../v411/README.md)
+[上次研发验证](../v412/README.md) · [上次固定体验](../v411/README.md)
 
 ## MQD-218
 
@@ -21,3 +21,7 @@ b9fb908 的 [Chromium](chromium-old.jsonl) 与 [WebKit](webkit-old.jsonl) 共六
 独立复核雨声的未导出 v2，按住 Enter 暂回编辑后，同一按键又唤起旧预览。退出介绍时同样重开。[Chromium](repeat/before/chromium-repeat.jsonl) 和 [WebKit](repeat/before/webkit-repeat.jsonl) 记录焦点与答卷。没有发现误答或稿件丢失。此项直接影响预览工作，复现稳定，只需改工作台的按键范围，故在更新固定入口前优先处理。
 
 第一次把用例放到既有修订流程中没有触发缺陷。那条路径曾在编辑区按 Enter，遗留了按钮状态。改用独立页面，先输入两行换行，再用鼠标打开预览。运行 workbench-cases-browser 在 Chromium 确认旧版断言失败，退出 1，held Enter reopened the preview。工作台的编辑区与预览区是并列节点，原来只在编辑区记首次按键，修订后在同一文档内识别按钮起始按键。文本框的连续换行仍可用。
+
+## MQD-220 · 本机体验
+
+[Windows 命令](../../RC15.md) · [各范围清单](profiles.json) · [下载记录](owner-guide.json)。固定产品 1b5d9db，脚本 d1b2892。先从干净目录生成、校验六套制品，文件和清单与 e49c9ff 各范围一致。预览编辑器由检查器另行提供。本次核对模板、五个静态资源和填入目录后的入口响应。只更换启动脚本时，旧指南的两项断言均按预期失败。已增加本次临时脚本位置，便于核对后手动清理。仅用虚构答卷，设备与负责人签收仍待外部验证。
