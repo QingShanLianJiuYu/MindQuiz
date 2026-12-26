@@ -65,8 +65,11 @@ async function heldActivation() {
       assert.equal((await readFile(await item.path())).toString('base64'), png);
     }
     await action('candidate-share-back').press('Enter');
+    const details = page.locator('[data-result-key=fox] .mq-breakdown');
+    await details.locator('summary').press('Enter');
     await action('candidate-save').press('Enter');
     await page.locator('[data-action=candidate-save]:disabled').waitFor();
+    assert.ok(await details.evaluate(node => node.open), 'saving a summary preserves the full scoring view');
     await page.goto(site.origin + '/candidate/#history-section');
     const initial = await raw();
     assert.ok(initial);

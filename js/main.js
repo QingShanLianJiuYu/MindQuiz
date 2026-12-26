@@ -849,6 +849,7 @@ async function handleCandidateCompleteAction(action, target) {
       }
       break;
     default:
+      if (action === 'candidate-share') product.reportPresentation.remember(attempt);
       return product.handleShareAction(action, target, attempt);
   }
 }
@@ -1119,6 +1120,7 @@ if (modalContent) {
       case 'open-recommend': {
         const testId = target.dataset.testId;
         if (testId) {
+          product?.reportPresentation.remember(attemptLifecycle.current);
           product?.routes.previewIntro(attemptLifecycle.current, testId);
           openTestIntro(testId);
         }

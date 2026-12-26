@@ -2,7 +2,25 @@ import { listCandidateTests } from './productContent.js';
 import { renderCandidateResult } from './productView.js';
 
 export function createCandidateReportPresentation(modalContent, focusHeading) {
+  // Recommendation previews reuse the same report object. Keep only section
+  // names for its lifetime, separate from summaries, answers and card consent.
+  const reading = new WeakMap();
+
+  function sectionKey(section) {
+    const entry = section.closest('[data-result-key], [data-near-key]');
+    const direction = entry?.dataset.resultKey ?? entry?.dataset.nearKey ?? '';
+    return direction + ':' + section.className;
+  }
+
+  function remember(attempt) {
+    if (attempt?.screen !== 'report' || !attempt.report) return;
+    const expanded = [...modalContent.querySelectorAll('details[open]')].map(sectionKey);
+    if (expanded.length) reading.set(attempt.report, new Set(expanded));
+    else reading.delete(attempt.report);
+  }
+
   function show(attempt, focusSelector = '') {
+    remember(attempt);
     attempt.screen = 'report';
     attempt.includeResult = false;
     const relatedTests = listCandidateTests().filter(test => test.id !== attempt.test.id);
@@ -11,6 +29,12 @@ export function createCandidateReportPresentation(modalContent, focusHeading) {
       notice: attempt.reportNotice,
       relatedTests,
     });
+    const expanded = reading.get(attempt.report);
+    if (expanded) {
+      for (const section of modalContent.querySelectorAll('details')) {
+        if (expanded.has(sectionKey(section))) section.open = true;
+      }
+    }
     const target = focusSelector && modalContent.querySelector(focusSelector);
     if (target) target.focus();
     else focusHeading();
@@ -40,5 +64,5 @@ export function createCandidateReportPresentation(modalContent, focusHeading) {
     action?.scrollIntoView({ block: 'center', behavior: 'instant' });
   }
 
-  return { show, jumpToWinner, goToTop, goToActions };
+  return { show, remember, jumpToWinner, goToTop, goToActions };
 }

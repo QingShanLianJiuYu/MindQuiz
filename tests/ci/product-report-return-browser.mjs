@@ -106,6 +106,25 @@ async function check(browser, scenario) {
       console.log(JSON.stringify({ scenario, passed: true }));
       return;
     }
+    const expanded = () => modal.locator('details').evaluateAll(rows =>
+      rows.map(row => [row.className, row.open]));
+    let reading;
+    if (scenario === 'button' || scenario === 'back') {
+      await report.locator('.mq-breakdown summary').press('Enter');
+      await modal.locator('.mq-versions summary').press('Enter');
+      reading = await expanded();
+      assert.deepEqual(reading.filter(([, open]) => open).map(([name]) => name), ['mq-breakdown', 'mq-versions']);
+      await action('candidate-share').press('Enter');
+      await action('candidate-share-toggle').press('Space');
+      await action('candidate-share-back').press('Enter');
+      assert.deepEqual(await expanded(), reading, 'preserve only open sections after share');
+      await action('candidate-share').press('Enter');
+      assert.equal(await action('candidate-share-toggle').isChecked(), false);
+      await action('candidate-share-back').press('Enter');
+      await report.locator('.mq-breakdown summary').press('Enter');
+      reading = await expanded();
+      assert.deepEqual(reading.filter(([, open]) => open).map(([name]) => name), ['mq-versions']);
+    }
     const card = await cardDetails(sourceLink);
     await sourceLink.press('Enter');
     await action('start-test').waitFor();
@@ -124,6 +143,7 @@ async function check(browser, scenario) {
       else await page.goBack();
       await report.waitFor();
       await checkRoute(page, original);
+      assert.deepEqual(await expanded(), reading, 'remember intentional collapse after a recommendation');
       assert.ok((await report.textContent()) === body, 'Report body changed');
       assert.deepEqual(await cardDetails(sourceLink), card);
       assert.equal(await back.count(), 0);
