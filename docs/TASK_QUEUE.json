@@ -6664,9 +6664,9 @@
       "depends_on": [
         "MQD-193"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "20e116ef0ea8744bed799e6aacaf8d19943722a8",
-      "tested_code": null,
+      "tested_code": "85f155c44477ee16c65b451892257482d4f3f93e",
       "acceptance": [
         "正常打开能放下的标题时完整可见，超过屏幕则显示开头",
         "真实答题、保存、回看和撤回，保留顺序、记录和按键焦点，核对旧记录及五项与内部目录双引擎"
@@ -6677,12 +6677,53 @@
         "css/product-candidate.css"
       ],
       "evidence": [
-        "docs/evidence/v49/README.md"
+        "docs/evidence/v49/README.md",
+        "docs/evidence/v49/history/after/chromium.jsonl",
+        "docs/evidence/v49/history/after/webkit.jsonl",
+        "docs/evidence/v49/history/after/five-0.jsonl",
+        "docs/evidence/v49/history/after/five-1.jsonl",
+        "docs/evidence/v49/history/after/v32-0.jsonl",
+        "docs/evidence/v49/history/after/v32-1.jsonl",
+        "docs/evidence/v49/history/after/version.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。85f155c 双引擎定向走查通过，复核两套制品的历史小行动与版本焦点。"
+      "next": "历史焦点与回看在两套制品通过，继续核对跨页续答。"
+    },
+    {
+      "id": "MQD-200",
+      "stage": "V4.9",
+      "title": "在答题页及时撤回过期的本机进度提示",
+      "user_value": "另一个页面修改或清除时，当前页能及时知道本页选择不再自动保存。",
+      "track": "A",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-191",
+        "MQD-195"
+      ],
+      "status": "RUNNING",
+      "started_from": "85f155c44477ee16c65b451892257482d4f3f93e",
+      "tested_code": null,
+      "acceptance": [
+        "同源两页真实清除与改答，静止页面收到变化通知即撤回旧回执，原作答、焦点、滚动和另页字节不变",
+        "不影响不同测试或当前写入，未获同意不恢复保存，不削弱退出二次确认和跨页冲突保护",
+        "两引擎复验旧介绍、撤回、刷新重开、重答、完成、退出与再次按键"
+      ],
+      "files": [
+        "js/main.js",
+        "js/productStorage.js",
+        "tests/ci/product-draft-conflicts-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v49/README.md",
+        "docs/evidence/v49/drafts/before/chromium.jsonl",
+        "docs/evidence/v49/drafts/before/webkit.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "增加收到原生存储通知后仍停留原题的断言，再复核旧提示撤回和退出路径。"
     }
   ]
 }

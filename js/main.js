@@ -275,12 +275,14 @@ function forceCloseModal() {
 }
 
 function draftExitNotice(attempt) {
+  const changed = { changed: true, message: '无法确认本机进度与本页一致。退出会丢失本页未保存的选择。' };
+  if (attempt?.draftInterrupted) return changed;
   if (!attempt?.draftEnabled) return { message: '本次答题未保存的选择会在退出后丢失。已有进度可在测试介绍页查看。' };
   if (attempt.draftWrite) return { message: '正在保存本机进度。请稍后再退出。' };
   const { draft } = product.storage.readCandidateDraft(attempt.test);
   return draft && draft.raw === attempt.draftCursor.raw
     ? { resumable: true, message: '已保存的本机进度若未改变，可以在测试介绍页继续。退出前会再次核对。' }
-    : { changed: true, message: '无法确认本机进度与本页一致。退出会丢失本页未保存的选择。' };
+    : changed;
 }
 
 function showConfirmDialog() {
@@ -756,6 +758,7 @@ function showDraftNotice(message) {
 async function setCandidateDraft(enabled) {
   const attempt = attemptLifecycle.current;
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering' || isResearchTest(attempt.test)) return;
+  attempt.draftInterrupted = false;
   attempt.draftEnabled = enabled;
   if (enabled) {
     attempt.draftNotice = '';
@@ -1406,6 +1409,17 @@ function init() {
     product.view.activateCandidateView();
     refreshCards();
     if (!researchPath) refreshHistory();
+    window.addEventListener('storage', event => {
+      const attempt = attemptLifecycle.current;
+      if (!attempt?.draftEnabled || attempt.phase !== 'answering' || attempt.draftWrite ||
+          !isCurrentAttempt(attempt) || !product.storage.candidateDraftChanged(event, attempt.test, attempt.draftCursor)) return;
+      attempt.draftInterrupted = true;
+      stopDraftSaving(attempt, '无法核对本机进度。本页已停止保存。');
+      // Keep the open prompt's second-decision guard. Its first Exit still
+      // rechecks the draft and returns focus to Continue before any discard.
+      const message = document.getElementById('quiz-exit-message');
+      if (message) message.textContent = draftExitNotice(attempt).message;
+    });
     initKeyboardShortcuts();
     const research = product.research;
     product.routes.mount({

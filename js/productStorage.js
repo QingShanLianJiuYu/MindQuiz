@@ -41,6 +41,18 @@ export function readCandidateDraft(test) {
   }
 }
 
+// A delayed event may describe an older change. Check the current bytes
+// without parsing, expiring or otherwise writing the other page's draft.
+export function candidateDraftChanged(event, test, cursor) {
+  const key = draftPrefix + test.id;
+  if (event.key !== null && event.key !== key) return false;
+  try {
+    return event.storageArea === localStorage && localStorage.getItem(key) !== cursor.raw;
+  } catch {
+    return true; // A failed read cannot substantiate the existing receipt.
+  }
+}
+
 // Only the browser storage record is persistent. An attempt keeps the exact
 // value it last saw, including expiry, and can only replace that version.
 function updateDraft(test, cursor, next) {

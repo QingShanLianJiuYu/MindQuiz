@@ -15,3 +15,9 @@ Chromium 320×568、根字号 200%，团队协作 11111 通过按键保存后回
 ## MQD-199 · 交叉复核
 
 [20e116e 实测](history/before/README.md)在五项中找到两例。原始记录的末项露出顶部，未完整可读。新断言首先退出 1。[b557ea3 的第一轮修正](history/intermediate/README.md)让焦点进入视口，原有字号不变。实屏另见“明确议题”等四字词在窄屏中被拆行，标题贴近下沿。85f155c 仅将 350 像素及以下的摘要卡片左右内距从 16 改为 10 像素，并给末行少量滚动留白。同一份驱动实际输入 11111 和 1111111，保存后回历史，按键打开记录。320 双倍字号的五项标题在 Chromium 高度从 444 变为 317，保留完整的五个名称和原顺序。568 横屏双倍与 1366 桌面常规、双倍也通过。[团队](history/after/chromium-meeting-role-320-200-open.png)及[社交](history/after/chromium-ei-person-320-200-open.png) · [Chromium](history/after/chromium.jsonl) · [WebKit](history/after/webkit.jsonl)。使用 history/before/tie-reader.mjs 传 five、外部输出目录、引擎和 green，原版取 red。
+
+85f155c 的 [五项](history/after/five-0.jsonl)、[WebKit](history/after/five-1.jsonl)、[十二项](history/after/v32-0.jsonl)、[WebKit](history/after/v32-1.jsonl) 均通过 product-history-practice-browser。240 高且标题超过屏幕时从开头读，568 高能读完整。返回、版本和[首尾循环](history/after/version.jsonl)也通过。
+
+## MQD-200 · 同源两页的保存回执
+
+优先处理已经证实的错误状态。85f155c 团队第一题选择 1、主动保存，另一页从介绍继续再关闭保存或改选 2。原页在收到浏览器原生 storage 通知后仍然声称本机已保存进度。静置 2500 毫秒并来回切换按钮焦点仍如此。退出确认才发现更改。没有覆盖另页内容。见 [Chromium](drafts/before/chromium.jsonl)、[WebKit](drafts/before/webkit.jsonl)、[清除后原页](drafts/before/chromium-clear-idle.png)。保护本页正在阅读及填写的选择，沿用已有写入和退出前检查，不扩大自动保存范围。

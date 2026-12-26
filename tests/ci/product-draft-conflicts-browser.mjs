@@ -82,6 +82,47 @@ async function staleIntro(first, writer) {
   }
 }
 
+async function idleAfterSave(first, writer, clear) {
+  const previous = await prepare(first, 2);
+  await draft(first).focus();
+  const before = await first.locator('#modal-content').evaluate(node => node.scrollTop);
+  await prepare(writer, 1, true, 'communication-style');
+  assert.ok(await draft(first).isChecked(), 'A different quiz must not revoke the current receipt');
+  await intro(writer);
+  await press(writer, 'resume-test');
+  await first.evaluate(key => {
+    window.draftChanged = new Promise(done => {
+      function receive(event) {
+        if (event.isTrusted && event.key === key && event.storageArea === localStorage) {
+          window.removeEventListener('storage', receive);
+          done(true);
+        }
+      }
+      window.addEventListener('storage', receive);
+    });
+  }, 'mindquiz.p02-r01.draft.' + id);
+  if (clear) await draft(writer).uncheck();
+  else await select(writer, 'B');
+  await first.waitForFunction(() => window.draftChanged);
+  const latest = await read(writer);
+  assert.notEqual(latest, previous);
+  assert.equal(Boolean(latest), !clear);
+  assert.equal(await draft(first).isChecked(), false, 'An idle page must retire its obsolete saved receipt');
+  const receipt = await first.locator('[data-candidate-draft-status]').innerText();
+  assert.match(receipt, /停止保存/);
+  assert.doesNotMatch(receipt, /本机已保存进度/);
+  assert.ok(await draft(first).evaluate(el => document.activeElement === el));
+  assert.equal(await first.locator('#modal-content').evaluate(node => node.scrollTop), before);
+  await checkProgress(first, 2, 2, fox[1]);
+  await first.keyboard.press('Escape');
+  await first.locator('.confirm-dialog [data-confirm=cancel]').press('Enter');
+  await checkProgress(first, 2, 2, fox[1]);
+  await press(first, 'next-question');
+  await checkProgress(first, 3, 2);
+  assert.equal(await read(first), latest);
+  assert.equal(await read(writer), latest);
+}
+
 async function staleAnswer(first, writer, action) {
   const finish = action === 'finish' || action === 'finish-saved';
   const previous = await prepare(first, finish ? 10 : 2, action !== 'finish');
@@ -267,7 +308,7 @@ async function restart(first, writer, repeated = false) {
 console.log(JSON.stringify({ engine: engine.name(), version: browser.version(),
   digest: createHash('sha256').update(manifest).digest('hex') }));
 try {
-  for (const scenario of ['intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
+  for (const scenario of ['idle-clear', 'idle-edit', 'intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
     'revised-restart', 'revised-resume', 'cleared-resume', 'exit-continue', 'exit-confirm', 'exit-repeat', 'large-exit']) {
     const viewport = scenario === 'large-exit' ? { width: 320, height: 568 } : { width: 375, height: 812 };
     const touch = scenario === 'large-exit' || scenario === 'exit-repeat';
@@ -276,7 +317,8 @@ try {
     try {
       const first = await context.newPage();
       const writer = await context.newPage();
-      if (scenario === 'intro') await staleIntro(first, writer);
+      if (scenario.startsWith('idle-')) await idleAfterSave(first, writer, scenario === 'idle-clear');
+      else if (scenario === 'intro') await staleIntro(first, writer);
       else if (scenario === 'restart') await restart(first, writer);
       else if (scenario === 'repeat-restart') await restart(first, writer, true);
       else if (scenario === 'revised-restart') await revisedRestart(first, writer);

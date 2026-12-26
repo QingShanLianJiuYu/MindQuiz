@@ -6,7 +6,7 @@ import { buildCandidateReport, getCandidateTest } from '../../js/productContent.
 import { bigFiveTest } from '../../js/productBigFive.js';
 import { scoreScale } from '../../js/productScale.js';
 import {
-  clearCandidateDraft, readCandidateDraft, writeCandidateDraft,
+  candidateDraftChanged, clearCandidateDraft, readCandidateDraft, writeCandidateDraft,
   ambiguousSummary, candidateHistoryPractices, hasCandidateSummary,
   candidateSummarySnapshot, readCandidateHistory, removeCandidateSummaries, saveCandidateReport, saveCandidateSummary,
 } from '../../js/productStorage.js';
@@ -43,6 +43,24 @@ function useLocalStorage(context, existing = {}) {
   });
   return storage;
 }
+
+test('draft notifications compare current bytes without cleaning up, writing or trusting a delayed value', context => {
+  const key = 'mindquiz.p02-r01.draft.' + quiz.id;
+  const cursor = { raw: 'current' };
+  const storage = useLocalStorage(context, { [key]: cursor.raw });
+  const event = { storageArea: storage, key, newValue: 'stale' };
+  assert.equal(candidateDraftChanged(event, quiz, cursor), false);
+  assert.equal(candidateDraftChanged({ ...event, key: null }, quiz, cursor), false);
+  storage.getItem = () => null;
+  assert.equal(candidateDraftChanged({ ...event, storageArea: {} }, quiz, cursor), false);
+  assert.equal(candidateDraftChanged({ ...event, key: null }, quiz, cursor), true);
+  storage.getItem = () => { throw new Error('read denied'); };
+  assert.equal(candidateDraftChanged({ ...event, key: historyKey }, quiz, cursor), false);
+  assert.equal(candidateDraftChanged(event, quiz, cursor), true);
+  assert.equal(storage.setItem.mock.callCount(), 0);
+  assert.equal(storage.removeItem.mock.callCount(), 0);
+  assert.deepEqual(cursor, { raw: 'current' });
+});
 
 function useLocks(context, request) {
   const original = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
