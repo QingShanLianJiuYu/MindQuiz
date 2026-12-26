@@ -7248,6 +7248,38 @@
       "blocker": null,
       "unblock_when": null,
       "next": "已实现待验证。指南切到脚本 345b80a 与产品 b4f36c0，实际下载、回滚及托管记录单列。"
+    },
+    {
+      "id": "MQD-215",
+      "stage": "V4.12",
+      "title": "本机历史在另一页变化时让键盘留在摘要弹窗内",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "已打开的小行动失效后，仍能看清焦点并直接返回历史，不会误触背景入口。",
+      "depends_on": [
+        "MQD-193",
+        "MQD-195"
+      ],
+      "status": "RUNNING",
+      "started_from": "b4f36c0b89af037f01c6befa3170f1f97fb0f3d3",
+      "tested_code": null,
+      "acceptance": [
+        "先复现五向并列小行动在另一页撤回时正向 Tab 进入遮罩后的链接。检查删除、替换和读异常",
+        "键盘正反向聚焦弹窗内的可见返回，Enter 回到更新后的历史，不能展开已失效的摘要或改写记录",
+        "双引擎核对五项及内部目录，保护正常摘要、报告中的相邻控件、确认弹窗和键盘导航"
+      ],
+      "files": [
+        "js/main.js",
+        "tests/ci/product-history-practice-browser.mjs",
+        "tests/ci/product-summary-conflicts-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v412/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "实际按键在两个引擎进入背景。先在原摘要和并发测试中写回归断言，保留旧制品的失败证据。"
     }
   ]
 }

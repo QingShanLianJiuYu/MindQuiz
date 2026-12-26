@@ -161,7 +161,14 @@ async function checkExpiredReader(reader, replace) {
   assert.equal(await heading.innerText(), message);
   assert.doesNotMatch(await modal.innerText(), /海豚|记录版本|查看测试介绍/);
   assert.equal(await modal.locator('button:visible, a:visible, summary:visible').count(), 1);
-  await modal.getByRole('button', { name: '返回本机历史', exact: true }).click();
+  assert.ok(await heading.evaluate(node => node === document.activeElement));
+  const back = modal.getByRole('button', { name: '返回本机历史', exact: true });
+  for (const key of ['Tab', 'Shift+Tab', 'Tab']) {
+    await reader.keyboard.press(key);
+    assert.ok(await back.evaluate(node => node === document.activeElement),
+      key + ' must not activate background navigation when the summary changes');
+  }
+  await reader.keyboard.press('Enter');
   await reader.locator('#test-modal').waitFor({ state: 'hidden' });
   const target = replace ? historyRow(reader) : reader.locator('#history-container h2');
   assert.ok(await target.evaluate(node => node === document.activeElement), 'Focus must return to the updated history');

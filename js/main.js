@@ -1372,11 +1372,13 @@ function initKeyboardShortcuts() {
       const first = focusable[0];
       const last = focusable.at(-1);
       const active = document.activeElement;
-      // A heading or status with tabindex=-1 is still inside the dialog.
-      // Let the browser move to the previous control unless none precedes it.
-      const canReverse = first && scope.contains(active) &&
-        (first.compareDocumentPosition(active) & Node.DOCUMENT_POSITION_FOLLOWING);
-      if (first && (event.shiftKey ? !canReverse : active === last)) {
+      // Revoking a history entry can leave focus on a status heading
+      // after the only control. Wrap at either edge, even from tabindex=-1.
+      const boundary = event.shiftKey ? first : last;
+      const direction = event.shiftKey ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING;
+      const hasNext = boundary && scope.contains(active) &&
+        (active.compareDocumentPosition(boundary) & direction);
+      if (boundary && !hasNext) {
         event.preventDefault();
         (event.shiftKey ? last : first).focus();
       }

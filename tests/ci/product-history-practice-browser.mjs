@@ -97,6 +97,13 @@ async function check(browser, answers, winners) {
     await reader.getByText('这条摘要已在其他页面清除', { exact: true }).waitFor();
     assert.equal(await reader.locator('button, summary').count(), 0);
     assert.equal(await reader.locator(':scope > :not(h2)').count(), 0);
+    assert.ok(await reader.locator('h2').evaluate(node => document.activeElement === node));
+    const back = modal.getByRole('button', { name: '返回本机历史', exact: true });
+    for (const key of ['Tab', 'Tab', 'Shift+Tab']) {
+      await page.keyboard.press(key);
+      assert.ok(await back.evaluate(node => node === document.activeElement),
+        key + ' must stay in the history dialog after a practice is revoked');
+    }
     assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
     if (winners.length === 1) {
       // A damaged import can have two different results for the same test.
