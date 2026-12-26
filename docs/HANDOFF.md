@@ -4,13 +4,13 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　研发 179dba2 已推送，含 9ff8351 的未完成稿恢复和五项返回提示，尚未进入固定体验。[V4.11 证据](evidence/v411/README.md)记录双引擎、工作台 32 个测试及浏览器结果。下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。先按下方顺序查本地差异与远端，按队列 RUNNING 恢复。179dba2 的 Linux 51898027244、Windows 51898027302 需单独核对。
+**当前断点**　codex/mindquiz-development 受测产品 b4f36c0，固定脚本 345b80a。[V4.11 证据](evidence/v411/README.md)分开记录各次受测版本。已重建六套和工作台响应。检查未提交与未推送差异后，下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。继续 MQD-214 实际下载、停止及回滚。Linux 51899258530 和 51899704814 与新脚本的 Windows 作业分别核实。
 
-**固定体验**　[V4.10](evidence/v410/README.md) 产品 e5d580d、脚本 6d94740、指南 3476b6d。托管 Linux 51896538546 六组及 Windows 51896770642 通过。历史对照产品 20e116e、脚本 f4136a8。MQD-116、真机和正式批准仍独立。仅有 main 的检出可先查[研发分支交接](https://github.com/QingShanLianJiuYu/MindQuiz/blob/codex/mindquiz-development/docs/HANDOFF.md)。
+**上次固定体验**　[V4.10](evidence/v410/README.md) 产品 e5d580d、脚本 6d94740、指南 3476b6d。托管 Linux 51896538546 六组及 Windows 51896770642 通过。历史对照产品 20e116e、脚本 f4136a8。MQD-116、真机和正式批准仍独立。仅有 main 的检出可先查[研发分支交接](https://github.com/QingShanLianJiuYu/MindQuiz/blob/codex/mindquiz-development/docs/HANDOFF.md)。
 
 ## 当前体验与研发恢复
 
-[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v410/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
+[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v411/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
 
 从仓库根目录开始，先读 [AGENTS](../AGENTS.md)。比对本地、远端及其他工作树，保护脏文件和未推送提交。研发使用 `codex/mindquiz-development`，目标仓库为 QingShanLianJiuYu/MindQuiz。
 
@@ -61,7 +61,7 @@ node scripts/serve-product-candidate.mjs
 开发者复建固定五项时，从上面的研发检出用干净目录，要求 Git 可访问固定提交、Node.js 22 与 npm。浅克隆缺提交时先按指定完整提交获取历史。最后一条启动后按 Ctrl+C，再用 `cd -` 回到原研发检出。固定源码树只用于构建，其自带指南仍对应此前的体验版本。请在原研发检出查看现行 RC15、QA 和任务。更多双引擎命令见 [QA](QA.md)。
 
 ```sh
-git worktree add --detach ../mq-verified e5d580d3c296a6d2968cac67678e548d2b79450e
+git worktree add --detach ../mq-verified b4f36c0b89af037f01c6befa3170f1f97fb0f3d3
 cd ../mq-verified
 npm ci --prefix scripts/candidate-build --no-audit --no-fund
 node scripts/build-candidate.mjs ../mq-five
