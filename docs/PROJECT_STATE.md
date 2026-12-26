@@ -2,9 +2,9 @@
 
 ## 持续研发 · V4.7
 
-固定体验和待验增量分列。V4.6 Linux 六项及指南 Windows 全过，[按提交核对](evidence/v46/hosted.json)。当前研发提交 5927266、b7e8686 另修重复确认与报告阅读状态。继续横屏答题和工作台排序。见[复评](evidence/v47/README.md)。
+[当前 Windows 入口](RC15.md)固定产品 54e70be、脚本 664c37c。[清单](evidence/v47/profiles.json)对照上一体验。重复按键、报告返回、横屏、重答和编辑焦点改动合并。复建、下载、托管和实屏按[验证记录](evidence/v47/README.md)分别核对。负责人签收继续独立挂起。
 
-## V4.6 · 固定入口
+## V4.6 · 历史固定入口
 
 [固定入口](RC15.md) · [复建清单](evidence/v46/profiles.json) · [五项内容复核](evidence/v45/content/README.md) · [交接](HANDOFF.md) · [队列](TASK_QUEUE.json)
 

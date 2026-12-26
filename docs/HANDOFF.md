@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　固定产品 1c2e569、脚本 c6aa97c、指南 35a1175，[八入口](evidence/v46/README.md)和[Linux 六项、Windows 打包及复建](evidence/v46/hosted.json)通过。后续 5927266 及 b7e8686 另验重复确认及展开状态，尚未切换固定入口。恢复后核对研发树和分离树，MQD-189 横屏与 MQD-190 工作台排序尚未集成。下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。按下文命令另从 HEAD 复建五项，再用 `node docs/evidence/v47/sections.mjs ../mq-five` 核对六条返回路径。集成横屏与编辑器后从新源码复验。
+**当前断点**　当前产品 54e70be、脚本 664c37c。上一固定体验 1c2e569 的[交付](evidence/v46/README.md)单列。MQD-190 至 192 已实现待验，复核重导、并发、Windows 和 Linux 51890670126，新指南实测仍待归档。下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。按下文命令复建五项，再运行 `node docs/evidence/v47/restart/restart.mjs ../mq-five` 和 `node docs/evidence/v47/sections.mjs ../mq-five`，之后重新评审产品。
 
 ## 当前体验与研发恢复
 
@@ -57,7 +57,7 @@ node scripts/serve-product-candidate.mjs
 开发者复建固定五项时，从上面的研发检出用干净目录，要求 Git 可访问固定提交、Node.js 22 与 npm。浅克隆缺提交时先按指定完整提交获取历史。最后一条启动后按 Ctrl+C。更多双引擎命令见 [QA](QA.md)。
 
 ```sh
-git worktree add --detach ../mq-verified 1c2e569fddfe99105e684e51f797c965cda20880
+git worktree add --detach ../mq-verified 54e70be3bcaf4eb59b549da9324c4b4e7891318d
 cd ../mq-verified
 npm ci --prefix scripts/candidate-build --no-audit --no-fund
 node scripts/build-candidate.mjs ../mq-five
