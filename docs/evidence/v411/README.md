@@ -23,3 +23,22 @@ e5d580d 的[真实工作台](before/README.md)有两个明确恢复障碍。先�
 ## MQD-214 · 更新内部体验
 
 [Windows 命令](../../RC15.md) · [各范围清单](profiles.json) · [实际下载记录](owner-guide.json)。从空制品目录创建六套，内容与独立构建再次校验，五项为 46 个文件。第一次准备路径时缺少父目录，构建在写入前停止。创建空父目录后重跑通过。核对工作台的模板、五个静态资源和填入目录后的实际响应。产品 b4f36c0，脚本 345b80a，更新指南前两项断言按预期失败。只使用虚构答卷。设备与负责人签收仍待外部验证。
+
+## MQD-208、209、211 至 213 · 分项复验
+
+- [529c654 的复核](returns/after/README.md)对照 12 组键盘和触控路径与 WebKit 延迟采样。修正后一次 Tab 可返回，按住 Enter 不会误下载。首次跳到错误值时返回按钮仍被遮挡，随后在 [b4f36c0 双倍字号](returns/final/README.md) 将按钮底边从 593、596px 移到 486、488px。两个引擎的[恢复](returns/final/progress-0.jsonl)与[重导](returns/final/progress-1.jsonl)均保留权重、原题序和离开保护。
+- 529c654 的[同版测量](short/after.jsonl)显示最后选项在根字号 24px 下从 667.375 移到 660.375px。[24px](short/visible-24.png)和[32px](short/visible-32.png)已查看。原短屏套件 [Chromium](short/full-0.jsonl) 和 [WebKit](short/full-1.jsonl) 各 8 组，独立小店在 b4f36c0 [另跑](short/night-0.jsonl)[两组](short/night-1.jsonl)各 8 条。未调低边缘和中心命中要求。
+- 529c654 横屏 568×320 下保留框顶部在 235.375px，回执底部在 386.844px。b4f36c0 [独立核验](receipt/README.md)的 20 个位置同时看到复选框和回执，切题后才失败的写入没有夺取焦点。新增长回执用例后，多页、退出和回执对 [five](receipt/0-five.jsonl) 及 [v32](receipt/0-v32.jsonl) 再用 [WebKit five](receipt/1-five.jsonl)、[WebKit v32](receipt/1-v32.jsonl) 复核，4 组各 21 条。并发执行其他浏览器任务时 v32 WebKit 首次有两条定位「继续答题」超出 4 秒，见[初次记录](receipt/timeouts.json)。减少并发后在同一检出和制品重跑全组，保持超时与断言，未证明超时的根因。
+- 两个禁存练习的改前失败只摘录浏览器事件与原出错文案，[关系场景](receipt/practices/private-before.jsonl)、[车站](receipt/practices/twilight-before.jsonl)。[改后关系场景](receipt/practices/webkit-v32-private-q2.png)明确上一题。[退出车站](receipt/practices/chromium-v32-twilight-exit.png)不再暗示可以找回进度。关系场景只提高提示内容版本，计分和报告无变更。两项独立入口及工作台[测试项](receipt/tests.json)另列。v32 实跑 [Chromium](receipt/practices/chromium-v32.jsonl) 和 [WebKit](receipt/practices/webkit-v32.jsonl) 各检查 5 条路径，也包含保留、清除与拒写。
+- 在 b4f36c0 检出执行 [QA](../../QA.md) 的回归命令。独立的[练习复核](receipt/practices/recheck.mjs)可用 `node "$E/receipt/practices/recheck.mjs" "$PWD" "$OUT/v32" "$SHOTS" webkit`，E 指向含驱动的本页目录，SHOTS 使用新的输出路径。核对[工作台实际返回](combined/served.json)时用 `node "$E/../v410/combined/served.mjs" "$OUT/v32"`。
+
+### 固定入口与实屏
+
+产品 `b4f36c0b89af037f01c6befa3170f1f97fb0f3d3`，脚本 `345b80addbc3d4942396079f77c47cd47924e6d5`，指南 `622ad94af0a6566ce4830ef28017ffcc7e2409b0`。仅同屏练习沿用独立来源。按 [RC15](../../RC15.md) 的命令操作，核对初始范围 five、完整提交和清单，用完按 Ctrl+C。
+
+- [目录](screenshots/five-catalog-1366.png) · [介绍](screenshots/five-intro-390.png) · [答题](screenshots/five-answer-390.png) · [续答](screenshots/five-resume-390.png) · [狐狸](screenshots/five-report-390.png) · [展开报告](screenshots/five-report-expanded-1366.png) · [历史](screenshots/five-history-390.png) · [下载邀请](screenshots/心测-邀请卡-灵魂动物.png) · [主动加入角色](screenshots/心测-角色卡-灵魂动物.png) · [十二项](screenshots/v32-catalog-1366.png) · [工作台](screenshots/workbench-1366.png) · [雨天并列](screenshots/tied.png) · [摘要清单](screenshots/index.json)
+- [八个入口](owner-guide.json)均从 GitHub 实际下载固定脚本，在 Linux PowerShell 7.4.19 和含中文、空格的独立路径启动。核对入口 HTTP 200、摘要、Ctrl+C 退出和端口关闭。scratchRemoved 由验证程序清理隔离目录产生。用户须自行清理本次临时目录。工作台另校验填入目录的响应。
+- [Chromium](combined/tour-chromium.jsonl)、[WebKit](combined/tour-webkit.jsonl) 核对实际页面、返回与请求内容。[各 12 份](combined/reports-chromium.jsonl)[固定答卷](combined/reports-webkit.jsonl)通过。另跑[工作台](combined/workbench-chromium.jsonl)、[内部目录](combined/v32-tour-chromium.jsonl)和[独立原创](combined/rain-radio-listen-chromium.jsonl)。
+- 在受测源码执行 `node docs/evidence/v46/gates/check.mjs "$OUT/five"` 和 `node tests/ci/candidate-deployment-rehearsal.mjs "$OUT"`。[资源检查](combined/gates.json)在允许或拒绝存储时各验 45 个文件，20 个排除路径拒绝。[恢复演练](combined/recovery.json)六项通过，覆盖缺件、入口、同源重启与图标对照切换回滚。仅在隔离目录进行。
+- 用 `node docs/evidence/v44/sharing/product-share-revocation-browser.mjs "$OUT/five" "$OUT/share"`，再令 MQ_INTERNAL_WEBKIT=1 复验。[每个引擎](combined/revoke-0.jsonl)[各 20 张 PNG](combined/revoke-1.jsonl)匹配实际预览，各有四次及时撤回拦截。独立[离线图册验收](combined/offline.json)对应工作区文件，未打入默认体验。
+- [托管回执](hosted.json)分别对应 [529c654](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51899258530)、[b4f36c0](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51899704814) 两个 Linux 六组和 [622ad94](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51900237846) 的 Windows 检查，均通过。未签收 MQD-116、真实设备、读屏或发行。

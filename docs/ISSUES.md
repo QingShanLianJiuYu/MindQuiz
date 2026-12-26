@@ -1,5 +1,9 @@
 # MindQuiz 统一问题台账
 
+## V4.12 · 历史弹窗的键盘焦点
+
+[跨页更新](evidence/v412/README.md)会撤下已打开的小行动。2b7d26b 处理撤下后仅剩返回按钮的情形。清除与替换、暂时拒读和正常阅读分开验证。此前横屏操作与纠错首屏的复核见 [V4.11](evidence/v411/README.md)。
+
 ## V4.11 · 未完成稿与退出
 
 [定位和改名](evidence/v411/after/README.md)在 9ff8351 复验。作者修正后[回到另存](evidence/v411/paths/README.md)仍需经过 14 至 31 个 Tab 停靠点。179dba2 [区分上一题和浏览器后退](evidence/v411/navigation/README.md)。大字横屏焦点落在按钮时警告部分被裁切，须独立检验拒写、外页清空、再次确认。

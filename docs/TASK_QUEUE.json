@@ -3786,12 +3786,13 @@
       "evidence": [
         "docs/evidence/v32/layout/rapid-native-focus/",
         "docs/evidence/v32/layout/mqd119/README.md",
-        "docs/evidence/v33/navigation/README.md"
+        "docs/evidence/v33/navigation/README.md",
+        "docs/evidence/v412/webkit-control.json"
       ],
       "attempts": 3,
       "blocker": "Linux WebKit 26 在两种连续刷新组合中崩溃，冻结版和独立 HTML 均复现。真实 Safari 待验。",
       "unblock_when": "锁定浏览器环境修正或确认支持版本后重验两个刷新组合及三组夹具。设备单列 MQD-017。",
-      "next": "保留十二项焦点修复。27.2 独立对照已通过，不能据此关闭整项。",
+      "next": "2b7d26b 的独立 HTML 在锁定引擎仍报 page.reload: Page crashed。保留既有回归、两项刷新组合和设备条件。",
       "resumed_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
       "track": "A"
     },
@@ -7023,9 +7024,9 @@
         "MQD-200",
         "MQD-201"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "9ff835177ef57f99558bbe3e866240539b10ba35",
-      "tested_code": null,
+      "tested_code": "b4f36c0b89af037f01c6befa3170f1f97fb0f3d3",
       "acceptance": [
         "五项用键盘完成到离开前，介绍提示浏览器后退和刷新会丢失未保存的选择，选项组能读到上一题入口和后退后果",
         "未勾选时不承诺可恢复；明示成功后续答条件、取消会清除，空记录退出无已保存暗示",
@@ -7043,12 +7044,14 @@
         "docs/evidence/v411/navigation/README.md",
         "docs/evidence/v411/navigation/after/release.json",
         "docs/evidence/v411/navigation/after/touch.jsonl",
-        "docs/evidence/v411/exit/README.md"
+        "docs/evidence/v411/exit/README.md",
+        "docs/evidence/v411/receipt/README.md",
+        "docs/evidence/v411/receipt/practices/webkit-v32.jsonl"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。529c654 与修复前的同版回放脚本测得 660.375px，双引擎短屏通过。核查托管 51899258530。"
+      "next": "179dba2 的五项路径、触屏和正常退出已通过，b4f36c0 重验拒写、退出与重入。仅限曾成功保留的进度可续答。"
     },
     {
       "id": "MQD-209",
@@ -7060,9 +7063,9 @@
       "depends_on": [
         "MQD-206"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "179dba232ab28bda72f3d06ec329593f5ac91762",
-      "tested_code": null,
+      "tested_code": "b4f36c0b89af037f01c6befa3170f1f97fb0f3d3",
       "acceptance": [
         "复验真实键盘和触摸返回成本，修正后一次 Tab 可到返回操作，激活后聚焦另存并滚动至视口",
         "仅从未完成稿出错入口出现，普通填写和校验不增加停靠点，长按回车不能触发意外保存或确认",
@@ -7075,12 +7078,16 @@
       ],
       "evidence": [
         "docs/evidence/v411/after/README.md",
-        "docs/evidence/v411/paths/README.md"
+        "docs/evidence/v411/paths/README.md",
+        "docs/evidence/v411/returns/after/README.md",
+        "docs/evidence/v411/returns/final/README.md",
+        "docs/evidence/v411/returns/final/progress-0.jsonl",
+        "docs/evidence/v411/returns/final/progress-1.jsonl"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。529c654 两引擎 12 组和 WebKit 延时复验通过，首次定位错误值时按钮底部仍在屏外。补查错误值、改正及完整返回。"
+      "next": "两引擎复验首次定位、修正、Tab 返回和实际重导，独立确认后才解除离开提示。"
     },
     {
       "id": "MQD-210",
@@ -7128,9 +7135,9 @@
       "depends_on": [
         "MQD-188"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "9adba734942df395c5a5f1466e255684d4ae63bc",
-      "tested_code": null,
+      "tested_code": "529c6546013b24d2ef587a338dd329ba63ea8f58",
       "acceptance": [
         "实测 375×667 及根字号 24、32px 的最后一个选项，位置完整可见，支持键盘与触摸，沿用原判据",
         "复核 320、360、375、390 及横竖切换和独立测试，记录原失败和新托管结果"
@@ -7140,12 +7147,19 @@
         "tests/ci/product-short-screen-browser.mjs"
       ],
       "evidence": [
-        "docs/evidence/v411/README.md"
+        "docs/evidence/v411/README.md",
+        "docs/evidence/v411/short/before.jsonl",
+        "docs/evidence/v411/short/after.jsonl",
+        "docs/evidence/v411/short/full-0.jsonl",
+        "docs/evidence/v411/short/full-1.jsonl",
+        "docs/evidence/v411/short/night-0.jsonl",
+        "docs/evidence/v411/short/night-1.jsonl",
+        "docs/evidence/v411/hosted.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。529c654 与修复前的同版回放脚本测得 660.375px，双引擎短屏通过。核查托管 51899258530。"
+      "next": "原版裁切已修正，原判据与独立小店均通过。Linux 51899258530 和 51899704814 对应各自源码。"
     },
     {
       "id": "MQD-212",
@@ -7157,9 +7171,9 @@
       "depends_on": [
         "MQD-200"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "529c6546013b24d2ef587a338dd329ba63ea8f58",
-      "tested_code": null,
+      "tested_code": "b4f36c0b89af037f01c6befa3170f1f97fb0f3d3",
       "acceptance": [
         "横屏根字号 200% 勾选、改选写入失败、主动清除。回执与保留框同屏，禁写时保留旧稿原文",
         "焦点已回到选项或退出框时不抢焦点、不跳动，不改变原存储规则，覆盖真实后退续答和多页"
@@ -7169,12 +7183,19 @@
         "tests/ci/product-draft-conflicts-browser.mjs"
       ],
       "evidence": [
-        "docs/evidence/v411/exit/README.md"
+        "docs/evidence/v411/exit/README.md",
+        "docs/evidence/v411/receipt/README.md",
+        "docs/evidence/v411/receipt/proof/chromium-five.jsonl",
+        "docs/evidence/v411/receipt/proof/webkit-v32.jsonl",
+        "docs/evidence/v411/receipt/0-five.jsonl",
+        "docs/evidence/v411/receipt/0-v32.jsonl",
+        "docs/evidence/v411/receipt/1-five.jsonl",
+        "docs/evidence/v411/receipt/1-v32.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。529c654 的 Chromium 保留框有焦点但回执底边在 386.84px，先查双引擎 200% 横屏再复验多页。"
+      "next": "84 条多页与退出路径、20 个回执位置以及延迟写入通过。焦点移开后不强制滚动。"
     },
     {
       "id": "MQD-213",
@@ -7186,9 +7207,9 @@
       "depends_on": [
         "MQD-200"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "529c6546013b24d2ef587a338dd329ba63ea8f58",
-      "tested_code": null,
+      "tested_code": "b4f36c0b89af037f01c6befa3170f1f97fb0f3d3",
       "acceptance": [
         "关系场景和车站故事不再提示查看进度，题目导航保留原本的作答依据并说明上一题",
         "不改正式题面、计分或存储边界，复核两个引擎答题、退出、重入、分享与报告"
@@ -7202,12 +7223,17 @@
         "tests/ci/product-relationship.test.mjs"
       ],
       "evidence": [
-        "docs/evidence/v411/exit/README.md"
+        "docs/evidence/v411/exit/README.md",
+        "docs/evidence/v411/receipt/tests.json",
+        "docs/evidence/v411/receipt/practices/private-before.jsonl",
+        "docs/evidence/v411/receipt/practices/twilight-before.jsonl",
+        "docs/evidence/v411/receipt/practices/chromium-v32.jsonl",
+        "docs/evidence/v411/receipt/practices/webkit-v32.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。529c654 的两份独立练习错误提示查看已保存进度。内容提示单独升版，复查独立存储、答题与工作台。"
+      "next": "v32 退出及两项各自独立浏览器测试通过。关系场景提示单独升内容版本，默认五项未加入这两项。"
     },
     {
       "id": "MQD-214",
@@ -7226,9 +7252,9 @@
         "MQD-212",
         "MQD-213"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "b4f36c0b89af037f01c6befa3170f1f97fb0f3d3",
-      "tested_code": null,
+      "tested_code": "b4f36c0b89af037f01c6befa3170f1f97fb0f3d3",
       "acceptance": [
         "全新检出重建六套，核对工作台实际响应和清单、双引擎检查横屏回执与未完成稿",
         "入口和受测版本一致，PowerShell 固定下载八种范围，复验实屏、下载、端口停止和恢复",
@@ -7242,12 +7268,18 @@
       ],
       "evidence": [
         "docs/evidence/v411/profiles.json",
-        "docs/evidence/v411/README.md"
+        "docs/evidence/v411/README.md",
+        "docs/evidence/v411/owner-guide.json",
+        "docs/evidence/v411/hosted.json",
+        "docs/evidence/v411/combined/gates.json",
+        "docs/evidence/v411/combined/recovery.json",
+        "docs/evidence/v411/combined/offline.json",
+        "docs/evidence/v411/screenshots/index.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。指南切到脚本 345b80a 与产品 b4f36c0，实际下载、回滚及托管记录单列。"
+      "next": "固定脚本 345b80a、指南 622ad94、八种复建与停止、双引擎和托管已通过。负责人实际签收继续由 MQD-116 记录。"
     },
     {
       "id": "MQD-215",
@@ -7274,12 +7306,78 @@
         "tests/ci/product-summary-conflicts-browser.mjs"
       ],
       "evidence": [
+        "docs/evidence/v412/README.md",
+        "docs/evidence/v412/after/README.md",
+        "docs/evidence/v412/denied/chromium-denied.jsonl",
+        "docs/evidence/v412/denied/webkit-denied.jsonl",
+        "docs/evidence/v412/removal/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。旧版键盘误开介绍，受测 2b7d26b。核验两引擎、读异常、报告跳转与托管 51900596240。"
+    },
+    {
+      "id": "MQD-216",
+      "stage": "V4.12",
+      "title": "大字预览同时看清角色范围与实际下载反馈",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "勾选和撤回角色时先核对本次会分享什么，下载失败能看到重试说明。",
+      "depends_on": [
+        "MQD-183",
+        "MQD-187"
+      ],
+      "status": "RUNNING",
+      "started_from": "2b7d26b509d56e7e1fc014e84a5db9d22f96a706",
+      "tested_code": null,
+      "acceptance": [
+        "320×568、568×320 根字号 200% 下用键盘操作狐狸与九角色并列。可容纳时选择框、角色范围和下载按钮同屏",
+        "撤回后名单消失，下载成功和模拟失败时按钮与状态同屏。在别处操作时不得触发迟到的滚动",
+        "双引擎比较预览和真实 PNG，保留默认邀请、文件名、下载撤销、普通字号和触屏路径"
+      ],
+      "files": [
+        "js/productShareActions.js",
+        "tests/ci/product-role-journey-browser.mjs"
+      ],
+      "evidence": [
         "docs/evidence/v412/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "实际按键在两个引擎进入背景。先在原摘要和并发测试中写回归断言，保留旧制品的失败证据。"
+      "next": "已实现待验证。原版 568×320 勾选后范围可见 0px，先以独立横竖屏驱动检查，再跑实际下载及同点触控。"
+    },
+    {
+      "id": "MQD-217",
+      "stage": "V4.12",
+      "title": "移除草稿失败时可直接重试，交卷后仍告知未清除",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "撤回保留意愿后不必再写一次答卷就能重试，避免把摘要保存成功误解为旧进度已移除。",
+      "depends_on": [
+        "MQD-212"
+      ],
+      "status": "RUNNING",
+      "started_from": "2b7d26b509d56e7e1fc014e84a5db9d22f96a706",
+      "tested_code": null,
+      "acceptance": [
+        "五项实测只拒绝一次移除。原稿字节不变，取消勾选后无新保存，直接重试只移除原来核对的草稿",
+        "未重试时交卷或保存摘要仍能看见清除失败与核对路径。另一页替换后不得删除新值",
+        "双引擎复查换题、清除与重试、迟到响应和下一次阅读，勾选框仍默认关闭及既有禁存范围"
+      ],
+      "files": [
+        "js/main.js",
+        "js/productReportPresentation.js",
+        "tests/ci/product-draft-conflicts-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v412/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "在 2b7d26b 已确认移除被拒后交卷会丢失警告，介绍仍能续答第 2 题。补回归断言并实现仅重试清除。"
     }
   ]
 }

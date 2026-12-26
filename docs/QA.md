@@ -5,11 +5,16 @@
 按下文 V4.7 的准备步骤安装依赖，使用相应受测提交和新目录重建。工作台最初复验在 9ff8351，五项与十二项在 179dba2，命令均从对应根目录运行。[详细回执与独立复查](evidence/v411/README.md)。
 
 ```sh
-node --test tests/ci/workbench-*.test.mjs
+node --test tests/ci/workbench-*.test.mjs tests/ci/product-relationship.test.mjs tests/ci/product-twilight-story.test.mjs tests/ci/candidate-guide.test.mjs
 node tests/ci/product-release-browser.mjs "$OUT/five"
 for w in 0 1; do
+  MQ_INTERNAL_WEBKIT=$w node tests/ci/product-relationship-browser.mjs
+  MQ_INTERNAL_WEBKIT=$w node tests/ci/product-twilight-story-browser.mjs
+  MQ_INTERNAL_WEBKIT=$w node tests/ci/product-short-screen-browser.mjs "$OUT/five"
+  MQ_INTERNAL_WEBKIT=$w node tests/ci/product-short-screen-browser.mjs --candidate "$OUT/night-shop"
   MQ_INTERNAL_WEBKIT=$w node tests/ci/workbench-progress-browser.mjs "$OUT/v32"
   for p in five v32; do
+    MQ_INTERNAL_WEBKIT=$w node tests/ci/product-draft-conflicts-browser.mjs "$OUT/$p"
     MQ_INTERNAL_WEBKIT=$w node tests/ci/product-candidate-touch-browser.mjs "$OUT/$p" "$p"
   done
 done

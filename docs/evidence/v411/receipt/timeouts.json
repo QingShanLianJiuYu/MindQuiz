@@ -1,0 +1,47 @@
+{
+  "source": "b4f36c0b89af037f01c6befa3170f1f97fb0f3d3",
+  "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-draft-conflicts-browser.mjs \"$OUT/v32\"",
+  "exit": 1,
+  "engine": {
+    "engine": "webkit",
+    "version": "26.0",
+    "digest": "571f5926ee0bf7f3a6b0edc744ce2760518a94fc189c17f69db08504f25f8483"
+  },
+  "passed": [
+    "save-again",
+    "idle-clear",
+    "idle-edit",
+    "intro",
+    "finish",
+    "finish-saved",
+    "edit",
+    "go-back",
+    "next-question",
+    "disable",
+    "restart",
+    "repeat-restart",
+    "revised-restart",
+    "revised-resume",
+    "cleared-resume",
+    "exit-repeat",
+    "large-exit",
+    "exit-large",
+    "large-receipt"
+  ],
+  "timeouts": [
+    {
+      "scenario": "exit-continue",
+      "limitMs": 4000,
+      "location": "revisedExit line 307",
+      "action": "resume-test",
+      "key": "Enter"
+    },
+    {
+      "scenario": "exit-confirm",
+      "limitMs": 4000,
+      "location": "revisedExit line 307",
+      "action": "resume-test",
+      "key": "Enter"
+    }
+  ]
+}
