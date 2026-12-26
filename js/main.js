@@ -776,6 +776,12 @@ async function setCandidateDraft(enabled) {
 
 async function restartCandidate(target) {
   if (reviewedDrafts.has(target)) {
+    // The reviewed draft can only be resumed or cleared once. Success and
+    // conflict both replace this introduction with fresh controls.
+    if (target.disabled) return;
+    target.disabled = true;
+    const resume = modalContent.querySelector('[data-action="resume-test"]');
+    if (resume) resume.disabled = true;
     const cursor = { raw: reviewedDrafts.get(target) };
     const cleared = await product.storage.clearCandidateDraft(currentTestData, cursor);
     if (!modalContent.contains(target)) return;

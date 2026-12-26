@@ -242,14 +242,22 @@ async function largeExit(page) {
   await page.locator('#test-modal').waitFor({ state: 'hidden' });
 }
 
-async function restart(first, writer) {
+async function restart(first, writer, repeated = false) {
   const other = 'communication-style';
   const keep = await prepare(writer, 1, true, other);
   const current = await prepare(writer, 2);
   await intro(first);
   await control(first, 'restart-test').waitFor();
   assert.ok(await read(first) === current);
-  await control(first, 'restart-test').click();
+  const clear = control(first, 'restart-test');
+  if (repeated) {
+    // Deliver two activations in one task, before either lock can resolve.
+    await clear.evaluate(button => { button.click(); button.click(); });
+    await first.locator('[data-action=start-test],[data-quiz-current]').first().waitFor();
+    assert.equal(await control(first, 'start-test').count(), 0, 'a second activation must not create a false conflict');
+  } else {
+    await clear.click();
+  }
   await checkProgress(first, 1, 0);
   assert.equal(await draft(first).isChecked(), false);
   assert.ok(await read(writer) === null, 'One explicit restart must discard the reviewed draft');
@@ -259,7 +267,7 @@ async function restart(first, writer) {
 console.log(JSON.stringify({ engine: engine.name(), version: browser.version(),
   digest: createHash('sha256').update(manifest).digest('hex') }));
 try {
-  for (const scenario of ['intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart',
+  for (const scenario of ['intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
     'revised-restart', 'revised-resume', 'cleared-resume', 'exit-continue', 'exit-confirm', 'exit-repeat', 'large-exit']) {
     const viewport = scenario === 'large-exit' ? { width: 320, height: 568 } : { width: 375, height: 812 };
     const touch = scenario === 'large-exit' || scenario === 'exit-repeat';
@@ -270,6 +278,7 @@ try {
       const writer = await context.newPage();
       if (scenario === 'intro') await staleIntro(first, writer);
       else if (scenario === 'restart') await restart(first, writer);
+      else if (scenario === 'repeat-restart') await restart(first, writer, true);
       else if (scenario === 'revised-restart') await revisedRestart(first, writer);
       else if (scenario.endsWith('-resume')) await revisedResume(first, writer, scenario === 'cleared-resume');
       else if (scenario.startsWith('exit-')) await revisedExit(first, writer, scenario);
