@@ -39,3 +39,11 @@ done
 ```
 
 [复跑脚本](route.mjs) · [Chromium 日志](before/chromium.jsonl) · [WebKit 日志](before/webkit.jsonl)
+
+## 复验 179dba232ab28bda72f3d06ec329593f5ac91762
+
+旧版用 after 断言时，介绍只说本机主动保存，未提后退与刷新，退出 1。4da6ff3 通过默认构建，v32 生成器仍匹配旧介绍，构建退出 1。修正匹配文字，保留关系练习的独立说明、禁写策略和唯一匹配检查。five、v32、雨声单项重新构建通过。默认清单摘要为 `88a11697a3aab30b6769e995bb3d9e685ab588cb44fc400c5213b8f6475787e5`。
+
+复跑上方相同命令，末尾参数换成 after。两引擎五条路径均保留选择、丢失选择或恢复原文，结果与上表逐一相同。[Chromium](after/chromium.jsonl) · [WebKit](after/webkit.jsonl)。[介绍](after/webkit-intro.png)明确未保存风险，[第二题](after/chromium-q2-hint.png)区分两种返回，[保存提示](after/webkit-saved-before.png)注明成功后才可恢复，[本页退出](after/chromium-app-prompt.png)改为条件说明。首题不指向不存在的上一题。
+
+[正式制品浏览器检查](after/release.json)列出 32 条通过的检查名，已省略临时服务地址等运行细节。[两引擎与两套制品的触摸验证](after/touch.jsonl)共 28 条。均使用本地虚构数据，未做设备签收。横屏大字下的确认提示另作风险复核。

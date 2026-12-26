@@ -346,6 +346,7 @@ $('confirm-download').onclick = () => confirmDownload(partial ?? last(), $(parti
 confirmSnapshot.onclick = () => confirmDownload(selected(), exportSnapshot);
 
 async function saveProgress() {
+  $('return-progress')?.remove();
   inspectSource(draft);
   const item = structuredClone(draft);
   item.revision = nextRevision();
@@ -463,10 +464,10 @@ function selection(entries, active, data, choose) {
   }
   return list;
 }
-// Redrawing can put another move button or an editable field under a held Enter.
+// A redraw or jump can put an editable field or a download under a held Enter.
 // Leave Enter (including repeat) alone when the press began in a text field.
 let buttonEnter = false;
-$('fields').addEventListener('keydown', event => {
+$('editor').addEventListener('keydown', event => {
   if (event.key !== 'Enter' || event.isComposing) return;
   if (!event.repeat) buttonEnter = event.target.matches('button');
   else if (buttonEnter) event.preventDefault();
@@ -589,7 +590,7 @@ function draw() {
 }
 for (const key of Object.keys(panels)) $(key).onclick = () => { tab = key; draw(); };
 
-function locate(path) {
+function locate(path, progress) {
   const [group, id] = path.split('.');
   tab = group === 'questions' || group === 'results' ? group : 'basics';
   if (tab === 'questions' && draft.questions[id]) qi = Number(id);
@@ -597,6 +598,17 @@ function locate(path) {
   draw();
   const field = Array.from($('fields').querySelectorAll('[data-path]')).find(node =>
     node.dataset.path === path || node.dataset.path.startsWith(path + '.'));
+  if (progress && field) {
+    // Keep the return action in this grid cell, outside the input's label.
+    const label = field.closest('label');
+    const group = text('div', '', 'progress-correction');
+    const back = button('返回「另存未完成稿」', () => {
+      back.remove();
+      reveal($('save-progress'));
+    }, 'return-progress');
+    label.replaceWith(group);
+    group.append(label, back);
+  }
   reveal(field ?? $('fields').querySelector('button') ?? $(tab));
 }
 function showChecks({ risks, warnings }, progress = false) {
@@ -607,7 +619,7 @@ function showChecks({ risks, warnings }, progress = false) {
       ? '有 ' + errors.length + ' 处填写错误，未能另存进度。点下方问题去修改，空白项可以稍后再填。'
       : '还有 ' + errors.length + ' 处结构错误。选择下方问题定位字段。', true);
     for (const { path, label, message } of errors) {
-      $('feedback').append(button((label || path || '草稿') + ' · ' + message, () => locate(path)));
+      $('feedback').append(button((label || path || '草稿') + ' · ' + message, () => locate(path, progress)));
     }
     indicate();
     return;
@@ -639,6 +651,7 @@ function showSession(visible) {
 $('pause-preview').onclick = () => showSession(false);
 $('resume-preview').onclick = () => showSession(true);
 async function check(kind) {
+  $('return-progress')?.remove();
   validateFields = validateDraft;
   const report = validateFields(draft);
   errors = fieldErrors(report);

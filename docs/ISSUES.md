@@ -1,5 +1,9 @@
 # MindQuiz 统一问题台账
 
+## V4.11 · 未完成稿与退出
+
+[定位和改名](evidence/v411/after/README.md)在 9ff8351 复验。作者修正后[回到另存](evidence/v411/paths/README.md)仍需经过 14 至 31 个 Tab 停靠点。179dba2 [区分上一题和浏览器后退](evidence/v411/navigation/README.md)。大字横屏焦点落在按钮时警告部分被裁切，须独立检验拒写、外页清空、再次确认。
+
 ## V4.10 · 原位重试与解释
 
 [MQD-202](evidence/v49/README.md) 拒读后可原位核对，旧提示撤回。平板多出一次 Tab 已在 e5d580d 修正。[MQD-203、204](evidence/v410/README.md) 对两份解释单独升版，保留旧历史与作者手稿。理论答卷不支持人群推断，H-02-A、A-06-B 仍待内容确认。

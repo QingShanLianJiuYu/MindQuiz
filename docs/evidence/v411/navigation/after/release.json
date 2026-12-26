@@ -1,0 +1,130 @@
+[
+  {
+    "check": "standalone static HTTP bounds",
+    "result": "pass"
+  },
+  {
+    "check": "standalone narrow critical CSS delay",
+    "result": "pass"
+  },
+  {
+    "check": "standalone module failure and native touch recovery",
+    "result": "pass"
+  },
+  {
+    "check": "standalone critical CSS failure and keyboard recovery",
+    "result": "pass"
+  },
+  {
+    "check": "standalone native navigation and strict missing route",
+    "result": "pass"
+  },
+  {
+    "check": "standalone initial links reach rendered sections",
+    "result": "pass"
+  },
+  {
+    "check": "standalone Back preserves the existing draft choice",
+    "result": "pass"
+  },
+  {
+    "check": "standalone native Back dismisses an abandoned answer exit prompt",
+    "result": "pass"
+  },
+  {
+    "check": "standalone explicit return preserves browser history",
+    "result": "pass"
+  },
+  {
+    "check": "standalone malformed and obsolete drafts",
+    "result": "pass"
+  },
+  {
+    "check": "standalone desktop/mobile full path",
+    "result": "pass"
+  },
+  {
+    "check": "standalone desktop/mobile full path",
+    "result": "pass"
+  },
+  {
+    "check": "standalone desktop/mobile full path",
+    "result": "pass"
+  },
+  {
+    "check": "standalone desktop/mobile full path",
+    "result": "pass"
+  },
+  {
+    "check": "standalone desktop/mobile full path",
+    "result": "pass"
+  },
+  {
+    "check": "standalone desktop/mobile full path",
+    "result": "pass"
+  },
+  {
+    "check": "standalone desktop/mobile full path",
+    "result": "pass"
+  },
+  {
+    "check": "standalone desktop/mobile full path",
+    "result": "pass"
+  },
+  {
+    "check": "standalone desktop/mobile full path",
+    "result": "pass"
+  },
+  {
+    "check": "standalone desktop/mobile full path",
+    "result": "pass"
+  },
+  {
+    "check": "standalone invitation privacy",
+    "result": "pass"
+  },
+  {
+    "check": "standalone close scores keep distinct result evidence",
+    "result": "pass"
+  },
+  {
+    "check": "standalone close scores keep distinct result evidence",
+    "result": "pass"
+  },
+  {
+    "check": "standalone draft, expiry and loaded offline flow",
+    "result": "pass"
+  },
+  {
+    "check": "standalone storage refusal",
+    "result": "pass"
+  },
+  {
+    "check": "standalone cover resource failure",
+    "result": "pass"
+  },
+  {
+    "check": "standalone share reentry and actual device-local PNG",
+    "result": "pass"
+  },
+  {
+    "check": "HTTPS alone does not enable copy for an unconfigured standalone artifact",
+    "result": "pass"
+  },
+  {
+    "check": "configured standalone sharing requires the exact origin",
+    "result": "pass"
+  },
+  {
+    "check": "configured standalone sharing requires the exact origin",
+    "result": "pass"
+  },
+  {
+    "check": "configured standalone canonical clipboard, fresh recipient and asynchronous re-entry",
+    "result": "pass"
+  },
+  {
+    "check": "configured standalone browser clipboard denial, named manual link and explicit tied PNG",
+    "result": "pass"
+  }
+]

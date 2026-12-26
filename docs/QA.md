@@ -1,5 +1,20 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.11 · 中断与返回
+
+按下文 V4.7 的准备步骤安装依赖，使用相应受测提交和新目录重建。工作台最初复验在 9ff8351，五项与十二项在 179dba2，命令均从对应根目录运行。[详细回执与独立复查](evidence/v411/README.md)。
+
+```sh
+node --test tests/ci/workbench-*.test.mjs
+node tests/ci/product-release-browser.mjs "$OUT/five"
+for w in 0 1; do
+  MQ_INTERNAL_WEBKIT=$w node tests/ci/workbench-progress-browser.mjs "$OUT/v32"
+  for p in five v32; do
+    MQ_INTERNAL_WEBKIT=$w node tests/ci/product-candidate-touch-browser.mjs "$OUT/$p" "$p"
+  done
+done
+```
+
 ## V4.10 · 解释和同源核对
 
 [题库、工作台和复验命令](evidence/v410/README.md) · [历史面板与原位核对](evidence/v49/README.md)。以 e5d580d 根目录作为受测源码，在 Bash 下设置 OUT、QA_BROWSER_DIR，先按下文安装构建依赖并生成五项与十二项。用 `node docs/evidence/v49/history/retry-history-complete.mjs "$PWD" "$OUT/five" chromium "$OUT/history"` 重放，再将 chromium 换成 webkit。用指南检出检查固定下载。

@@ -126,6 +126,25 @@ async function incompleteBank() {
   // Progress accepts blanks, not invalid supplied values. Do not make an
   // author locate two weights in the full list of unfinished questions.
   const bad = 'questions.1.options.1.scores.';
+  const returnButton = page.locator('#return-progress');
+  assert.equal(await returnButton.count(), 0);
+  async function returnToSave() {
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'return-progress');
+    assert.match(await returnButton.innerText(), /返回.*另存未完成稿/);
+    await page.keyboard.down('Enter');
+    await page.keyboard.down('Enter');
+    await page.keyboard.up('Enter');
+    await idle(page);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'save-progress');
+    assert.equal(await returnButton.count(), 0);
+    assert.ok(await page.locator('#save-progress').evaluate(node => {
+      const {top, bottom} = node.getBoundingClientRect();
+      return top >= 0 && bottom <= innerHeight;
+    }));
+    assert.match(await page.locator('#status').innerText(), /有未保存修改/);
+    assert.equal(await page.locator('#confirm-download').isVisible(), false);
+  }
   const unexpected = () => errors.push('Invalid progress produced a download');
   page.on('download', unexpected);
   await edit(page, bad + 'r1', 10);
@@ -141,15 +160,17 @@ async function incompleteBank() {
   await field(page, bad + 'r2').fill('');
   assert.deepEqual(await page.locator('#fields [aria-invalid="true"]').evaluateAll(
     nodes => nodes.map(node => node.dataset.path)), [bad + 'r1']);
-  await click(page, '#save-progress');
+  await returnToSave();
+  await page.keyboard.press('Enter');
   await idle(page);
   assert.equal(await links.count(), 1);
   await links.first().press('Enter');
   assert.ok(await field(page, bad + 'r1').evaluate(node => document.activeElement === node));
   await field(page, bad + 'r1').fill('');
   assert.equal(await page.locator('#fields [aria-invalid="true"]').count(), 0);
+  await returnToSave();
   page.off('download', unexpected);
-  notes.progressErrors = { multiple: 2, remaining: 1, blankAllowed: true, located: true };
+  notes.progressErrors = { multiple: 2, remaining: 1, blankAllowed: true, located: true, returnWithoutSaving: true };
   await click(page, '#question-up');
   assert.deepEqual(await history(page), []);
   const progress = await download(page, true);

@@ -6910,9 +6910,9 @@
         "MQD-203",
         "MQD-204"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "e5d580d3c296a6d2968cac67678e548d2b79450e",
-      "tested_code": null,
+      "tested_code": "e5d580d3c296a6d2968cac67678e548d2b79450e",
       "acceptance": [
         "干净构建并核对六套清单和工作台模板与动态返回，不混用指南与脚本",
         "核对八种入口、真实请求图像与下载、重读回滚与停止，专门复核更新过的两项",
@@ -6927,12 +6927,18 @@
       ],
       "evidence": [
         "docs/evidence/v410/profiles.json",
-        "docs/evidence/v410/README.md"
+        "docs/evidence/v410/README.md",
+        "docs/evidence/v410/owner-guide.json",
+        "docs/evidence/v410/hosted.json",
+        "docs/evidence/v410/combined/recovery.json",
+        "docs/evidence/v410/combined/tour-chromium.jsonl",
+        "docs/evidence/v410/combined/keyboard-five.jsonl",
+        "docs/evidence/v410/combined/gallery.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。八次真实启动及停止、六项恢复与回滚、托管 Windows 51896770642 已通过。另查 Linux 51896538546。"
+      "next": "指南 3476b6d、脚本 6d94740。托管 Linux 51896538546 六组及 Windows 51896770642 通过。MQD-116 和正式批准独立保留。"
     },
     {
       "id": "MQD-206",
@@ -6945,9 +6951,9 @@
         "MQD-196",
         "MQD-204"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "3476b6dff7839e6bcff9c27d8c395bb07cdbe579",
-      "tested_code": null,
+      "tested_code": "9ff835177ef57f99558bbe3e866240539b10ba35",
       "acceptance": [
         "模拟跨页签填写超限权重，单项和多项都是可点的方向名，焦点回到错误输入，纠正不引入未填写项",
         "出错时保留原文、草稿版次和下载保护，不下载；修正后实际下载、原始摘要和重导不变",
@@ -6960,12 +6966,15 @@
       ],
       "evidence": [
         "docs/evidence/v411/README.md",
-        "docs/evidence/v411/before/README.md"
+        "docs/evidence/v411/before/README.md",
+        "docs/evidence/v411/after/README.md",
+        "docs/evidence/v411/after/progress-0.jsonl",
+        "docs/evidence/v411/after/progress-1.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。旧进度校验应列两处权重实际 0 个定位按钮。干净检出实测双引擎定位、改名、恢复和独立构建边界。"
+      "next": "四种实际操作均通过。纠正权重后返回另存的键盘距离另查 MQD-209。"
     },
     {
       "id": "MQD-207",
@@ -6978,9 +6987,9 @@
         "MQD-196",
         "MQD-204"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "3476b6dff7839e6bcff9c27d8c395bb07cdbe579",
-      "tested_code": null,
+      "tested_code": "9ff835177ef57f99558bbe3e866240539b10ba35",
       "acceptance": [
         "模拟序号和普通改名，只拒绝误用并说清正确后缀；不依文件名自动信任内容",
         "改回原名重导原字节，继续拒绝混合导入、无效校验和、版本冲突及准入绕过"
@@ -6992,12 +7001,15 @@
       ],
       "evidence": [
         "docs/evidence/v411/README.md",
-        "docs/evidence/v411/before/README.md"
+        "docs/evidence/v411/before/README.md",
+        "docs/evidence/v411/after/README.md",
+        "docs/evidence/v411/after/progress-0.jsonl",
+        "docs/evidence/v411/after/progress-1.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。旧进度校验应列两处权重实际 0 个定位按钮。干净检出实测双引擎定位、改名、恢复和独立构建边界。"
+      "next": "四种实际操作均通过。纠正权重后返回另存的键盘距离另查 MQD-209。"
     },
     {
       "id": "MQD-208",
@@ -7032,7 +7044,39 @@
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。4da6ff3 默认构建通过，v32 生成时旧介绍文案定位失败，退出 1。同步关系练习生成检查的源文字后重建，保留独立练习禁写规则和匹配次数。"
+      "next": "已实现待验证。179dba2 已重建 five、v32 和独立雨声，五项浏览器 32 条和双引擎导航各 5 条通过。核对跨页、拒写、触摸及托管。"
+    },
+    {
+      "id": "MQD-209",
+      "stage": "V4.11",
+      "track": "D",
+      "priority": "P2",
+      "title": "从未完成稿错误字段直接回到另存按钮",
+      "user_value": "修正后不必倒着穿过 20 个控件，也不因跳转自动触发下载。",
+      "depends_on": [
+        "MQD-206"
+      ],
+      "status": "RUNNING",
+      "started_from": "179dba232ab28bda72f3d06ec329593f5ac91762",
+      "tested_code": null,
+      "acceptance": [
+        "复验真实键盘和触摸返回成本，修正后一次 Tab 可到返回操作，激活后聚焦另存并滚动至视口",
+        "仅从未完成稿出错入口出现，普通填写和校验不增加停靠点，长按回车不能触发意外保存或确认",
+        "双引擎核对多错、改正、重新下载和重导，文件数据与离开保护不变"
+      ],
+      "files": [
+        "scripts/content-workbench/editor.js",
+        "tests/ci/workbench-progress-browser.mjs",
+        "scripts/content-workbench/editor.css"
+      ],
+      "evidence": [
+        "docs/evidence/v411/after/README.md",
+        "docs/evidence/v411/paths/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。原版一次 Tab 进入新增选项。复验直接返回焦点、回车重复及真实下载。"
     }
   ]
 }

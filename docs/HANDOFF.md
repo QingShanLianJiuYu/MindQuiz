@@ -4,7 +4,9 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development 已推产品 e5d580d，启动脚本 6d94740。两项 7221 份答卷和 172 项测试已核对。已核对 Windows 51896770642 与八个启动入口。Linux 51896538546 另查。开发中的[未完成稿恢复](evidence/v411/README.md)仍须实跑，未并入固定版。下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。按下方恢复顺序检查实际未提交和未推送文件。历史回退版本为产品 20e116e、脚本 f4136a8。工作台迁移和交付记录见[本轮](evidence/v410/README.md)。
+**当前断点**　研发 179dba2 已推送，含 9ff8351 的未完成稿恢复和五项返回提示，尚未进入固定体验。[V4.11 证据](evidence/v411/README.md)记录双引擎、工作台 32 个测试及浏览器结果。下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。先按下方顺序查本地差异与远端，按队列 RUNNING 恢复。179dba2 的 Linux 51898027244、Windows 51898027302 需单独核对。
+
+**固定体验**　[V4.10](evidence/v410/README.md) 产品 e5d580d、脚本 6d94740、指南 3476b6d。托管 Linux 51896538546 六组及 Windows 51896770642 通过。历史对照产品 20e116e、脚本 f4136a8。MQD-116、真机和正式批准仍独立。仅有 main 的检出可先查[研发分支交接](https://github.com/QingShanLianJiuYu/MindQuiz/blob/codex/mindquiz-development/docs/HANDOFF.md)。
 
 ## 当前体验与研发恢复
 
@@ -23,6 +25,8 @@ git ls-remote origin refs/heads/codex/mindquiz-development refs/heads/main
 
 ```sh
 git fetch --no-tags origin refs/heads/codex/mindquiz-development
+git show FETCH_HEAD:AGENTS.md
+git show FETCH_HEAD:docs/HANDOFF.md
 git rev-list --left-right --count HEAD...FETCH_HEAD
 git branch --list codex/mindquiz-development
 ```

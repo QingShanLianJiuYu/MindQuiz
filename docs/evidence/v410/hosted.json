@@ -1,0 +1,61 @@
+[
+  {
+    "run": 51896538546,
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "headBranch": "codex/mindquiz-development",
+    "headSha": "e5d580d3c296a6d2968cac67678e548d2b79450e",
+    "jobs": [
+      {
+        "name": "Quiz data and scoring",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51896538546/job/160449910662"
+      },
+      {
+        "name": "Legacy staged desktop and mobile browser",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51896538546/job/160449910987"
+      },
+      {
+        "name": "Isolated SQLite API smoke",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51896538546/job/160449910994"
+      },
+      {
+        "name": "Opted-in research browser",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51896538546/job/160449911012"
+      },
+      {
+        "name": "Standalone candidate build and browser",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51896538546/job/160449911156"
+      },
+      {
+        "name": "Guarded candidate and isolated accounts browser",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51896538546/job/160449911202"
+      }
+    ],
+    "name": "MindQuiz regression checks",
+    "status": "completed",
+    "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51896538546"
+  },
+  {
+    "run": 51896770642,
+    "conclusion": "success",
+    "event": "push",
+    "headBranch": "codex/mindquiz-development",
+    "headSha": "3476b6dff7839e6bcff9c27d8c395bb07cdbe579",
+    "jobs": [
+      {
+        "name": "Windows loopback package and launcher",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51896770642/job/160450660743"
+      }
+    ],
+    "name": "MindQuiz Windows local delivery",
+    "status": "completed",
+    "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51896770642"
+  }
+]
