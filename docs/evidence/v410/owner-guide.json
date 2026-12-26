@@ -2,6 +2,94 @@
   "source": "e5d580d3c296a6d2968cac67678e548d2b79450e",
   "script": "6d94740494fab310017cc71cecf8665bae001116",
   "sha256": "564598d504d59cb4c0da470c9bdcf3e9c04ecbe1c4a2b8bb66313fa24eec6ce0",
-  "checks": [],
-  "owner_received": false
+  "checks": [
+    {
+      "scope": "five",
+      "manifest": "678b16a8c05f96d9f0ab2146e4115a8cf661d52c37a043d685e9da061f06d035",
+      "response": 200,
+      "script_sha256": "564598d504d59cb4c0da470c9bdcf3e9c04ecbe1c4a2b8bb66313fa24eec6ce0",
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    },
+    {
+      "scope": "six",
+      "manifest": "3028314caf9080d6ed80c6cad8043656342042ef174a92e581a19763f510915d",
+      "response": 200,
+      "script_sha256": "564598d504d59cb4c0da470c9bdcf3e9c04ecbe1c4a2b8bb66313fa24eec6ce0",
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    },
+    {
+      "scope": "v32",
+      "manifest": "f0c236230807bde9f4bfdc8c42c903707397596ab095e2898d2da159b91b8ce2",
+      "response": 200,
+      "script_sha256": "564598d504d59cb4c0da470c9bdcf3e9c04ecbe1c4a2b8bb66313fa24eec6ce0",
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    },
+    {
+      "scope": "workbench",
+      "manifest": "f0c236230807bde9f4bfdc8c42c903707397596ab095e2898d2da159b91b8ce2",
+      "response": 200,
+      "script_sha256": "564598d504d59cb4c0da470c9bdcf3e9c04ecbe1c4a2b8bb66313fa24eec6ce0",
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    },
+    {
+      "scope": "resume-task",
+      "manifest": "b989fc7d6606a973cfa01cc9347125f4d44486d6f435520919f7e7b92b000b79",
+      "response": 200,
+      "script_sha256": "564598d504d59cb4c0da470c9bdcf3e9c04ecbe1c4a2b8bb66313fa24eec6ce0",
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    },
+    {
+      "scope": "night-shop",
+      "manifest": "907a2ba8c5eaf6be30a1a0ecebf039cc262a65af2ccabe6d69856fe5313e414a",
+      "response": 200,
+      "script_sha256": "564598d504d59cb4c0da470c9bdcf3e9c04ecbe1c4a2b8bb66313fa24eec6ce0",
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    },
+    {
+      "scope": "rain-radio",
+      "manifest": "4a662c19759b55764ff858d19357b2cd5081acf120483ca3c2e9afe296c46c6b",
+      "response": 200,
+      "script_sha256": "564598d504d59cb4c0da470c9bdcf3e9c04ecbe1c4a2b8bb66313fa24eec6ce0",
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    },
+    {
+      "scope": "pair-turn",
+      "manifest": "0ed2d1ae4bb94f9a8f2371b26e25d2b70ccaee77368d768a55efaa1673453d5d",
+      "response": 200,
+      "script_sha256": "564598d504d59cb4c0da470c9bdcf3e9c04ecbe1c4a2b8bb66313fa24eec6ce0",
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    }
+  ],
+  "owner_received": false,
+  "environment": "Linux, PowerShell 7.4.19, Node.js 22.24.0, npm 11.19.1",
+  "windows": {
+    "run": 51896770642,
+    "checkout": "3476b6dff7839e6bcff9c27d8c395bb07cdbe579",
+    "conclusion": "success",
+    "scope": "hosted windows-2022, local copy of pinned launcher"
+  }
 }

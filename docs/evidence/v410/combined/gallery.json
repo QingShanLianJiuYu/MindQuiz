@@ -1,0 +1,87 @@
+{
+  "product": "e5d580d3c296a6d2968cac67678e548d2b79450e",
+  "script": "6d94740494fab310017cc71cecf8665bae001116",
+  "guide": "3476b6dff7839e6bcff9c27d8c395bb07cdbe579",
+  "file": "MindQuiz-V4.10.html",
+  "bytes": 11984066,
+  "sha256": "36261d417792d15310aabd3ccebe2c738d6ae42e9ab23a81e08a8f9eeca0b391",
+  "previousUnchanged": "b3ebce1eae1ba1ba0febd41ca262dfe8491f111de00eb4adfdb4b73cc7ff3842",
+  "images": 36,
+  "byRole": {
+    "实屏": 34,
+    "下载图": 2
+  },
+  "byOrigin": {
+    "固定入口": 16,
+    "历史对照": 2,
+    "独立采集": 18
+  },
+  "byRevision": {
+    "e5d580d": 34,
+    "88f2ebd": 1,
+    "e69ed02": 1
+  },
+  "byCaptureEngine": {
+    "Chromium": 23,
+    "WebKit": 13
+  },
+  "offline": {
+    "chromium": {
+      "version": "141.0.7390.37",
+      "viewportsAndFontScale": [
+        [
+          1366,
+          768,
+          1
+        ],
+        [
+          320,
+          568,
+          1
+        ],
+        [
+          390,
+          844,
+          1
+        ],
+        [
+          768,
+          1024,
+          1
+        ],
+        [
+          568,
+          320,
+          1
+        ],
+        [
+          320,
+          568,
+          2
+        ]
+      ],
+      "networkRequests": 0,
+      "consoleErrors": 0,
+      "method": "offline context and HTTP(S) request blocking"
+    },
+    "webkit": {
+      "version": "26.0",
+      "viewportsAndFontScale": [
+        [
+          390,
+          844,
+          1
+        ],
+        [
+          1366,
+          768,
+          1
+        ]
+      ],
+      "networkRequests": 0,
+      "consoleErrors": 0,
+      "method": "local file and HTTP(S) request blocking"
+    }
+  },
+  "proof": "All 36 embedded PNGs matched original bytes, SHA-256 and pixel dimensions. Both engines checked zoom, cyclic navigation, Escape, keyboard focus, browser back, deep links, the source index and all 20 comparison and report images at 390x844. Chromium 320x568 at normal font size opened and closed each of the 36 images by touch and checked scroll restoration. Simulated viewports only."
+}

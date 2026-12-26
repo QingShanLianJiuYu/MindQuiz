@@ -37,3 +37,11 @@ e69ed02 干净复建。默认五项和内部十二项各 19 场景 × 两引擎�
 e69ed02 虚构答卷，A 完成狐狸还未保存，B 保存狼。仅在 A 的 storage 通知上模拟一次拒读。此后直接读能拿到狼，但用户取消替换后仍无法在原页核对。返回目录丢失狐狸完整报告，目录仍提示读失败，没有重试。另测首次载入失败一次。[两个引擎](history/before.json)均在重试入口断言退出 1，刷新后狼仍在，未观察到真实数据丢失。[复现驱动](history/retry-history.mjs) · [历史面板](history/before/chromium-panel.png)
 
 这会让用户在覆盖之前无法核对旧值，且切换页面要放弃当前报告。风险高于不影响行动执行的用语差异。优先以只读方式解决，沿用保存前的独立检查。随后复核 243212 探索与选择的行动和 31425 核实信息的标签。需要设备、作者或审批的事项仍独立挂起。
+
+### 从失败中恢复
+
+按版本区分结果，均用虚构答卷。53bcfe4 在默认 five 通过两引擎只读核对。加测曾显示「已保存」的报告，重读成功后仍出现「暂时无法确认」。88f2ebd 清除这条旧提示，保存记录独立判断。两种制品 × 两款引擎 × 7 组摘要冲突均通过。此检出的[独立交接复核](handoff.json)从当时指南恢复了 20e116e，指出源码检出与指南检出不同，后续已补充回到研发树的说明。
+
+88f2ebd 的 51895657498 和 43b9b48 的 51896199043 在平板 Tab 第 16 次落于保存按钮，原本此时应到版本摘要。两款制品的入口共用了一个空历史也可见的核对按钮。在 43b9b48 另加空历史断言，复现退出 1。e5d580d 不再为无记录的正常读者显示此入口。重读只使用刚读取的同一测试结果，不新增历史写入或默认分享。其他页面有改动会撤回旧值，已出现的按钮留在原位，避免挪走焦点。原 Tab 上限不变。
+
+[默认制品键盘](../v410/combined/keyboard-five.jsonl)和[受保护入口](../v410/combined/keyboard-guarded.jsonl)均在 1440、768、320 通过。用[独立故障驱动](history/retry-history-complete.mjs)在 e5d580d 实测 [Chromium](history/retry/chromium.jsonl)、[WebKit](history/retry/webkit.jsonl)。[两次拒读](history/retry/chromium-panel-denied.png)、[恢复](history/retry/chromium-panel-recovered.png)、[原报告核对](history/retry/chromium-report-open.png)、[更新后撤回](history/retry/webkit-report-retracted.png)、[并列](history/retry/webkit-report-tie.png)。取消替换、分享勾选、刷新、清除及保留展开项通过。部分损坏时不把残缺列表当成可覆盖的历史。

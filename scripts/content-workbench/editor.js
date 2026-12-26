@@ -1,5 +1,5 @@
 import { blankDraft, fromTest, LIMITS, MAX_BYTES, parseDraft, parseProgress, serializeProgress, reachability, validateDraft,
-  validateSource, verifyVersions, versionDraft } from './contract.js';
+  validateProgressDraft, validateSource, verifyVersions, versionDraft } from './contract.js';
 import { mountPreview } from './runtime.js';
 import { candidateTopic } from '../../js/productArt.js';
 
@@ -37,6 +37,7 @@ $('source').onchange = () => {
 $('source').onchange();
 
 let draft, initial, dirty = false, frozen, tab, qi, result, errors = [];
+let validateFields = validateDraft;
 let snapshots = [];
 let partial = null;
 let ids = new Set();
@@ -99,7 +100,7 @@ function status() {
 }
 function setDirty() {
   dirty = !equal(draft, partial ?? last());
-  errors = errors.length ? fieldErrors(validateDraft(draft)) : [];
+  errors = errors.length ? fieldErrors(validateFields(draft)) : [];
   $('checks').replaceChildren();
   feedback('');
   status();
@@ -139,6 +140,7 @@ function openDraft(item, fromFile, resumeHistory = false) {
   if (fromFile) fileState.set(item, 'checked');
   dirty = false;
   errors = [];
+  validateFields = validateDraft;
   qi = 0;
   result = keys()[0];
   tab = 'basics';
@@ -347,6 +349,13 @@ async function saveProgress() {
   inspectSource(draft);
   const item = structuredClone(draft);
   item.revision = nextRevision();
+  // Keep this check scoped to the supplied values, including while fixing them.
+  // Serialization still validates the entire progress envelope independently.
+  validateFields = validateProgressDraft;
+  const report = validateFields(item);
+  errors = fieldErrors(report);
+  if (errors.length) return showChecks(report, true);
+  indicate();
   const json = await serializeProgress(item);
   progressChecksums.set(item, JSON.parse(json).sha256);
   partial = item;
@@ -590,11 +599,13 @@ function locate(path) {
     node.dataset.path === path || node.dataset.path.startsWith(path + '.'));
   reveal(field ?? $('fields').querySelector('button') ?? $(tab));
 }
-function showChecks({ risks, warnings }) {
+function showChecks({ risks, warnings }, progress = false) {
   const area = $('checks');
   area.replaceChildren();
   if (errors.length) {
-    feedback('还有 ' + errors.length + ' 处结构错误。选择下方问题定位字段。', true);
+    feedback(progress
+      ? '有 ' + errors.length + ' 处填写错误，未能另存进度。点下方问题去修改，空白项可以稍后再填。'
+      : '还有 ' + errors.length + ' 处结构错误。选择下方问题定位字段。', true);
     for (const { path, label, message } of errors) {
       $('feedback').append(button((label || path || '草稿') + ' · ' + message, () => locate(path)));
     }
@@ -628,7 +639,8 @@ function showSession(visible) {
 $('pause-preview').onclick = () => showSession(false);
 $('resume-preview').onclick = () => showSession(true);
 async function check(kind) {
-  const report = validateDraft(draft);
+  validateFields = validateDraft;
+  const report = validateFields(draft);
   errors = fieldErrors(report);
   showChecks(report);
   if (errors.length) return;

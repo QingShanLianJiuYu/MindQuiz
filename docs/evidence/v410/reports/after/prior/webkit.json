@@ -1,0 +1,139 @@
+{
+  "commit": "88f2ebdb5b4df289e2b5b309d0e9fd17fc76ea18",
+  "manifest": "2436c8545bf09ad598d8e59b201dce7631e620b89cd83d81dd848dc47dabf8e5",
+  "engine": "webkit",
+  "version": "26.0",
+  "edition": "happiness-source-p02-r02-report-v2",
+  "counts": {
+    "single": 2856,
+    "tie": 1240,
+    "singlePreference": 24,
+    "tiePreference": 67,
+    "hiddenRecollection": 1378
+  },
+  "checks": [
+    {
+      "vector": "243212",
+      "width": 1366,
+      "height": 768,
+      "scale": 1,
+      "peak": 9,
+      "details": [
+        {
+          "key": "freedom",
+          "choices": [
+            {
+              "n": 2,
+              "p": 3
+            },
+            {
+              "n": 3,
+              "p": 3
+            },
+            {
+              "n": 4,
+              "p": 3
+            }
+          ],
+          "marked": false,
+          "title": "回看一个近期片段",
+          "example": "愿意的话，想一想过去两周有哪一小段时间是你自己安排的。让你满意的是新体验，还是能自己作主？",
+          "overflow": 0,
+          "images": [
+            "webkit-243212-freedom-reason.png",
+            "webkit-243212-freedom-example.png"
+          ]
+        }
+      ]
+    },
+    {
+      "vector": "223212",
+      "width": 320,
+      "height": 568,
+      "scale": 1,
+      "peak": 7,
+      "details": [
+        {
+          "key": "relational",
+          "choices": [
+            {
+              "n": 1,
+              "p": 3
+            },
+            {
+              "n": 6,
+              "p": 3
+            },
+            {
+              "n": 5,
+              "p": 1
+            }
+          ],
+          "marked": false,
+          "title": "回看一个近期片段",
+          "example": "愿意的话，在心里挑过去两周的一次相处。是谁在场？哪一处细节让你想留下？",
+          "overflow": 0,
+          "images": []
+        },
+        {
+          "key": "freedom",
+          "choices": [
+            {
+              "n": 3,
+              "p": 3
+            },
+            {
+              "n": 4,
+              "p": 3
+            },
+            {
+              "n": 2,
+              "p": 1
+            }
+          ],
+          "marked": false,
+          "title": "回看一个近期片段",
+          "example": "愿意的话，想一想过去两周有哪一小段时间是你自己安排的。让你满意的是新体验，还是能自己作主？",
+          "overflow": 0,
+          "images": [
+            "webkit-223212-freedom-reason.png"
+          ]
+        }
+      ]
+    },
+    {
+      "vector": "221312",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "peak": 9,
+      "details": [
+        {
+          "key": "achievement",
+          "choices": [
+            {
+              "n": 2,
+              "p": 3
+            },
+            {
+              "n": 3,
+              "p": 3
+            },
+            {
+              "n": 4,
+              "p": 3
+            }
+          ],
+          "marked": false,
+          "title": "回看一个近期片段",
+          "example": "可以想想过去两周有没有一件事往前走了一点。哪个动作让事情有了变化？",
+          "overflow": 0,
+          "images": [
+            "webkit-221312-achievement-reason.png",
+            "webkit-221312-achievement-example.png"
+          ]
+        }
+      ]
+    }
+  ]
+}

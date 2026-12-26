@@ -99,12 +99,19 @@ function readJson(json) {
 
 export function parseDraft(json) {
   const value = readJson(json);
+  if (plain(value) && value.progress === 1 && Object.hasOwn(value, 'draft') && Object.hasOwn(value, 'sha256')) {
+    throw new Error('这是未完成稿。请将文件名末尾改回 .progress.json，再单独导入。');
+  }
   requireValid(value);
   return value;
 }
 
 export function validateDraft(draft) {
   return inspectDraft(draft, false);
+}
+
+export function validateProgressDraft(draft) {
+  return inspectDraft(draft, true);
 }
 
 // Progress files can omit work still to be authored, never a required key,

@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.10 · 解释和同源核对
+
+[题库、工作台和复验命令](evidence/v410/README.md) · [历史面板与原位核对](evidence/v49/README.md)。以 e5d580d 根目录作为受测源码，在 Bash 下设置 OUT、QA_BROWSER_DIR，先按下文安装构建依赖并生成五项与十二项。用 `node docs/evidence/v49/history/retry-history-complete.mjs "$PWD" "$OUT/five" chromium "$OUT/history"` 重放，再将 chromium 换成 webkit。用指南检出检查固定下载。
+
 ## V4.9 · 断点和重试
 
 [实测和限制](evidence/v49/README.md)。按下文准备两套制品，OUT 为隔离目录，使用相应检出的脚本和静态资源。e69ed02 四次进程均返回 0。独立驱动 idle-draft 以 green 核对新版，旧版用 red 保存复现。85f155c 中没有该驱动，应先在研发检出记录当前脚本的绝对路径，再从旧版检出用该路径运行。读取历史失败的复现见同页 MQD-202。

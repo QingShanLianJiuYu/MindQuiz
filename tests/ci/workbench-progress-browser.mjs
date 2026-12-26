@@ -123,6 +123,33 @@ async function incompleteBank() {
   await edit(page, 'questions.1.question', '书架整理了一半，怎样留记号？');
   await edit(page, 'questions.1.options.0.text', '在刚摆完的格子上贴一张便签');
   await edit(page, 'questions.1.options.0.scores.r1', 2);
+  // Progress accepts blanks, not invalid supplied values. Do not make an
+  // author locate two weights in the full list of unfinished questions.
+  const bad = 'questions.1.options.1.scores.';
+  const unexpected = () => errors.push('Invalid progress produced a download');
+  page.on('download', unexpected);
+  await edit(page, bad + 'r1', 10);
+  await edit(page, bad + 'r2', -1);
+  await click(page, '#basics');
+  await click(page, '#save-progress');
+  await idle(page);
+  const links = feedback(page).locator('button');
+  assert.equal(await links.count(), 2);
+  assert.match(await links.first().innerText(), /第 2 题 · 选项 2/);
+  await links.last().press('Enter');
+  assert.ok(await field(page, bad + 'r2').evaluate(node => document.activeElement === node));
+  await field(page, bad + 'r2').fill('');
+  assert.deepEqual(await page.locator('#fields [aria-invalid="true"]').evaluateAll(
+    nodes => nodes.map(node => node.dataset.path)), [bad + 'r1']);
+  await click(page, '#save-progress');
+  await idle(page);
+  assert.equal(await links.count(), 1);
+  await links.first().press('Enter');
+  assert.ok(await field(page, bad + 'r1').evaluate(node => document.activeElement === node));
+  await field(page, bad + 'r1').fill('');
+  assert.equal(await page.locator('#fields [aria-invalid="true"]').count(), 0);
+  page.off('download', unexpected);
+  notes.progressErrors = { multiple: 2, remaining: 1, blankAllowed: true, located: true };
   await click(page, '#question-up');
   assert.deepEqual(await history(page), []);
   const progress = await download(page, true);
@@ -264,6 +291,7 @@ async function isolation(blank, { first, progress }) {
     mixed: [first, progress],
     reverse: [progress, first],
     renamed: { ...progress, name: 'other.json' },
+    numbered: { ...progress, name: 'other.progress (1).json' },
     disguised: { ...first, name: 'other.progress.json' },
     stale: altered(item => item.revision++, false),
     weight: altered(item => { item.questions[0].options[0].scores.r1 = -1; }),
@@ -273,6 +301,10 @@ async function isolation(blank, { first, progress }) {
   };
   for (const [name, incoming] of Object.entries(attempts)) {
     rejection[name] = await upload(page, incoming, false);
+    if (name === 'numbered' || name === 'renamed') {
+      assert.match(rejection[name], /\.progress\.json.*单独导入/);
+      assert.doesNotMatch(rejection[name], /超过限制/);
+    }
     assert.equal(await page.locator('#draft').isVisible(), false);
     assert.deepEqual(await history(page), []);
   }

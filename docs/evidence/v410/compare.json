@@ -1,0 +1,45 @@
+{
+  "before": "2436c8545bf09ad598d8e59b201dce7631e620b89cd83d81dd848dc47dabf8e5",
+  "after": "678b16a8c05f96d9f0ab2146e4115a8cf661d52c37a043d685e9da061f06d035",
+  "tests": [
+    {
+      "id": "happiness-source",
+      "from": "happiness-source-p02-r02-report-v2",
+      "to": "happiness-source-p02-r02-report-v3",
+      "edits": [
+        "relational.example",
+        "achievement.example",
+        "freedom.example",
+        "serenity.example",
+        "freedom.strength"
+      ],
+      "total": 4096,
+      "ties": 1240,
+      "preferenceOnly": 24,
+      "preferenceOnlyTies": 67,
+      "examples": {
+        "serenity": "112121",
+        "relational": "114121",
+        "achievement": "221212",
+        "freedom": "223212"
+      },
+      "mixedExamples": 1378,
+      "historyChecked": 4096
+    },
+    {
+      "id": "meeting-role",
+      "from": "meeting-role-p03-r01-report-v1",
+      "to": "meeting-role-p03-r01-report-v2",
+      "edits": [
+        "verification.limitation"
+      ],
+      "total": 3125,
+      "ties": 1020,
+      "preferenceOnly": 0,
+      "preferenceOnlyTies": 0,
+      "examples": {},
+      "mixedExamples": 0,
+      "historyChecked": 3125
+    }
+  ]
+}

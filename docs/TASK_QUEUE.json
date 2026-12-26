@@ -6786,9 +6786,9 @@
       "depends_on": [
         "MQD-195"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "e69ed029027afae4a80ce89dec2ea1fba42925a6",
-      "tested_code": null,
+      "tested_code": "e5d580d3c296a6d2968cac67678e548d2b79450e",
       "acceptance": [
         "初始和更新时拒读可在原位重读，失败不冒充空历史，不写入、不清除",
         "主动核对才显示本项结果，原选择、报告展开、分享同意和焦点独立，撤回或另页变更不保留旧值",
@@ -6806,12 +6806,16 @@
       ],
       "evidence": [
         "docs/evidence/v49/README.md",
-        "docs/evidence/v49/history/before.json"
+        "docs/evidence/v49/history/before.json",
+        "docs/evidence/v49/history/retry/chromium.jsonl",
+        "docs/evidence/v49/history/retry/webkit.jsonl",
+        "docs/evidence/v410/combined/keyboard-five.jsonl",
+        "docs/evidence/v410/combined/keyboard-guarded.jsonl"
       ],
       "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。88f2ebd 已通过独立读回测试，51895657498 平板键盘回归失败，43b9b48 实机脚本退出 1。仅对本项有摘要或历史读异常时提供核对，复验原断言。"
+      "next": "保留对应版本实测，交付和托管复核见 MQD-205。"
     },
     {
       "id": "MQD-203",
@@ -6824,9 +6828,9 @@
         "MQD-184",
         "MQD-185"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "88f2ebdb5b4df289e2b5b309d0e9fd17fc76ea18",
-      "tested_code": null,
+      "tested_code": "e5d580d3c296a6d2968cac67678e548d2b79450e",
       "acceptance": [
         "复核 243212、232323、31425 和 11111 及所有并列和单项，原问题、权重、得分、行动不变",
         "幸福 v3 和团队 v2 解释单独核对，保存旧版历史仍能查看旧行动，不误认新版本",
@@ -6844,12 +6848,16 @@
       ],
       "evidence": [
         "docs/evidence/v410/README.md",
-        "docs/evidence/v410/before/README.md"
+        "docs/evidence/v410/before/README.md",
+        "docs/evidence/v410/compare.json",
+        "docs/evidence/v410/reports/after/README.md",
+        "docs/evidence/v410/reports/after/final/meaning-chromium.json",
+        "docs/evidence/v410/reports/after/final/meaning-webkit.json"
       ],
       "attempts": 3,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。43b9b48 两项共 7221 份新旧向量通过。推进与安静两个方向的下文仍只回看过去，修正后重新核对旧版。"
+      "next": "保留对应版本实测，交付和托管复核见 MQD-205。"
     },
     {
       "id": "MQD-204",
@@ -6861,9 +6869,9 @@
       "depends_on": [
         "MQD-196"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "88f2ebdb5b4df289e2b5b309d0e9fd17fc76ea18",
-      "tested_code": null,
+      "tested_code": "e5d580d3c296a6d2968cac67678e548d2b79450e",
       "acceptance": [
         "幸福 v1、v2 和团队 v1 来源均须匹配原题面计分，普通导入和候选准入仍严格",
         "完整和未完成稿、取消、改造来源及错误路径可复验，新版本不替换原件，重新导出并核对"
@@ -6875,12 +6883,16 @@
       ],
       "evidence": [
         "docs/evidence/v410/README.md",
-        "docs/evidence/v410/before/README.md"
+        "docs/evidence/v410/before/README.md",
+        "docs/evidence/v410/migration/old-ui.jsonl",
+        "docs/evidence/v410/migration/upgrade-0.json",
+        "docs/evidence/v410/migration/upgrade-1.json",
+        "docs/evidence/v410/migration/admission.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。已保留 53bcfe4 的原件并补迁移路径。在集成后的 v32 实跑两引擎和独立准入拒绝。"
+      "next": "保留对应版本实测，交付和托管复核见 MQD-205。"
     },
     {
       "id": "MQD-205",
@@ -6920,7 +6932,72 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。指南切到脚本 6d94740 与产品 e5d580d，实际下载、回滚及托管记录单列。"
+      "next": "已实现待验证。八次真实启动及停止、六项恢复与回滚、托管 Windows 51896770642 已通过。另查 Linux 51896538546。"
+    },
+    {
+      "id": "MQD-206",
+      "stage": "V4.11",
+      "track": "D",
+      "priority": "P2",
+      "title": "只列出妨碍另存未完成稿的输入，定位到对应字段",
+      "user_value": "创作中断时能先保存已有内容，不必为未完成的题目逐项排错。",
+      "depends_on": [
+        "MQD-196",
+        "MQD-204"
+      ],
+      "status": "RUNNING",
+      "started_from": "3476b6dff7839e6bcff9c27d8c395bb07cdbe579",
+      "tested_code": null,
+      "acceptance": [
+        "模拟跨页签填写超限权重，单项和多项都是可点的方向名，焦点回到错误输入，纠正不引入未填写项",
+        "出错时保留原文、草稿版次和下载保护，不下载；修正后实际下载、原始摘要和重导不变",
+        "普通完整校验和独立准入仍严格，双引擎窄屏键盘实测"
+      ],
+      "files": [
+        "scripts/content-workbench/contract.js",
+        "scripts/content-workbench/editor.js",
+        "tests/ci/workbench-progress-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v411/README.md",
+        "docs/evidence/v411/before/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。旧进度校验应列两处权重实际 0 个定位按钮。干净检出实测双引擎定位、改名、恢复和独立构建边界。"
+    },
+    {
+      "id": "MQD-207",
+      "stage": "V4.11",
+      "track": "D",
+      "priority": "P2",
+      "title": "未完成稿副本改名后提示正确的恢复后缀",
+      "user_value": "同一份进度被浏览器改名后，作者仍能判断如何找回原稿。",
+      "depends_on": [
+        "MQD-196",
+        "MQD-204"
+      ],
+      "status": "RUNNING",
+      "started_from": "3476b6dff7839e6bcff9c27d8c395bb07cdbe579",
+      "tested_code": null,
+      "acceptance": [
+        "模拟序号和普通改名，只拒绝误用并说清正确后缀；不依文件名自动信任内容",
+        "改回原名重导原字节，继续拒绝混合导入、无效校验和、版本冲突及准入绕过"
+      ],
+      "files": [
+        "scripts/content-workbench/contract.js",
+        "scripts/content-workbench/editor.js",
+        "tests/ci/workbench-progress-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v411/README.md",
+        "docs/evidence/v411/before/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。旧进度校验应列两处权重实际 0 个定位按钮。干净检出实测双引擎定位、改名、恢复和独立构建边界。"
     }
   ]
 }

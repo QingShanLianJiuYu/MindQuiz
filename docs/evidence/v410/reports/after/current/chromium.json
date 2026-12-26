@@ -1,0 +1,317 @@
+{
+  "commit": "43b9b48f560a748f48fb45dbf488c635ea816116",
+  "manifest": "9e6f9ffca804c2c110fc5ec54aa0c136eaaa462c4dbaa7ad4422626f6e189c9c",
+  "engine": "chromium",
+  "version": "141.0.7390.37",
+  "edition": "happiness-source-p02-r02-report-v3",
+  "counts": {
+    "single": 2856,
+    "tie": 1240,
+    "singlePreference": 24,
+    "tiePreference": 67,
+    "hiddenRecollection": 1378
+  },
+  "checks": [
+    {
+      "vector": "243212",
+      "width": 1366,
+      "height": 768,
+      "scale": 1,
+      "peak": 9,
+      "details": [
+        {
+          "key": "freedom",
+          "choices": [
+            {
+              "n": 2,
+              "p": 3
+            },
+            {
+              "n": 3,
+              "p": 3
+            },
+            {
+              "n": 4,
+              "p": 3
+            }
+          ],
+          "marked": true,
+          "title": "想象一个你期待的片段",
+          "example": "可以回想过去两周自己安排的一段时间，或想象下次散步。吸引你的是试点新鲜事，还是能按自己的节奏来？",
+          "overflow": 0,
+          "images": [
+            "chromium-243212-freedom-reason.png",
+            "chromium-243212-freedom-example.png"
+          ]
+        }
+      ]
+    },
+    {
+      "vector": "223212",
+      "width": 320,
+      "height": 568,
+      "scale": 1,
+      "peak": 7,
+      "details": [
+        {
+          "key": "relational",
+          "choices": [
+            {
+              "n": 1,
+              "p": 3
+            },
+            {
+              "n": 6,
+              "p": 3
+            },
+            {
+              "n": 5,
+              "p": 1
+            }
+          ],
+          "marked": false,
+          "title": "回看一个近期片段",
+          "example": "可以回想过去两周和在意的人相处的片刻，或想象下次见面。你最想记住哪个细节？",
+          "overflow": 0,
+          "images": []
+        },
+        {
+          "key": "freedom",
+          "choices": [
+            {
+              "n": 3,
+              "p": 3
+            },
+            {
+              "n": 4,
+              "p": 3
+            },
+            {
+              "n": 2,
+              "p": 1
+            }
+          ],
+          "marked": true,
+          "title": "想象一个你期待的片段",
+          "example": "可以回想过去两周自己安排的一段时间，或想象下次散步。吸引你的是试点新鲜事，还是能按自己的节奏来？",
+          "overflow": 0,
+          "images": [
+            "chromium-223212-freedom-reason.png"
+          ]
+        }
+      ]
+    },
+    {
+      "vector": "213211",
+      "width": 320,
+      "height": 568,
+      "scale": 2,
+      "peak": 7,
+      "details": [
+        {
+          "key": "freedom",
+          "choices": [
+            {
+              "n": 3,
+              "p": 3
+            },
+            {
+              "n": 4,
+              "p": 3
+            },
+            {
+              "n": 6,
+              "p": 1
+            }
+          ],
+          "marked": false,
+          "title": "回看一个近期片段",
+          "example": "可以回想过去两周自己安排的一段时间，或想象下次散步。吸引你的是试点新鲜事，还是能按自己的节奏来？",
+          "overflow": 0,
+          "images": [
+            "chromium-213211-freedom-reason.png",
+            "chromium-213211-freedom-secondary.png"
+          ]
+        },
+        {
+          "key": "serenity",
+          "choices": [
+            {
+              "n": 2,
+              "p": 3
+            },
+            {
+              "n": 5,
+              "p": 3
+            },
+            {
+              "n": 1,
+              "p": 1
+            }
+          ],
+          "marked": false,
+          "title": "回看一个近期片段",
+          "example": "可以回想过去两周有无一段不用赶着回应的时间。那时你在做什么？想不起也可以跳过。",
+          "overflow": 0,
+          "images": []
+        }
+      ]
+    },
+    {
+      "vector": "221312",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "peak": 9,
+      "details": [
+        {
+          "key": "achievement",
+          "choices": [
+            {
+              "n": 2,
+              "p": 3
+            },
+            {
+              "n": 3,
+              "p": 3
+            },
+            {
+              "n": 4,
+              "p": 3
+            }
+          ],
+          "marked": true,
+          "title": "想象一个你期待的片段",
+          "example": "可以想想过去两周有没有一件事往前走了一点。哪个动作让事情有了变化？",
+          "overflow": 0,
+          "images": [
+            "chromium-221312-achievement-reason.png",
+            "chromium-221312-achievement-example.png"
+          ]
+        }
+      ]
+    },
+    {
+      "vector": "112421",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "peak": 9,
+      "details": [
+        {
+          "key": "serenity",
+          "choices": [
+            {
+              "n": 2,
+              "p": 3
+            },
+            {
+              "n": 3,
+              "p": 3
+            },
+            {
+              "n": 4,
+              "p": 3
+            }
+          ],
+          "marked": true,
+          "title": "想象一个你期待的片段",
+          "example": "可以回想过去两周有无一段不用赶着回应的时间。那时你在做什么？想不起也可以跳过。",
+          "overflow": 0,
+          "images": [
+            "chromium-112421-serenity-reason.png",
+            "chromium-112421-serenity-example.png"
+          ]
+        }
+      ]
+    },
+    {
+      "vector": "134121",
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "peak": 9,
+      "details": [
+        {
+          "key": "relational",
+          "choices": [
+            {
+              "n": 2,
+              "p": 3
+            },
+            {
+              "n": 3,
+              "p": 3
+            },
+            {
+              "n": 4,
+              "p": 3
+            }
+          ],
+          "marked": true,
+          "title": "想象一个你期待的片段",
+          "example": "可以回想过去两周和在意的人相处的片刻，或想象下次见面。你最想记住哪个细节？",
+          "overflow": 0,
+          "images": [
+            "chromium-134121-relational-reason.png"
+          ]
+        }
+      ]
+    },
+    {
+      "vector": "114121",
+      "width": 320,
+      "height": 568,
+      "scale": 2,
+      "peak": 7,
+      "details": [
+        {
+          "key": "relational",
+          "choices": [
+            {
+              "n": 3,
+              "p": 3
+            },
+            {
+              "n": 4,
+              "p": 3
+            },
+            {
+              "n": 2,
+              "p": 1
+            }
+          ],
+          "marked": true,
+          "title": "想象一个你期待的片段",
+          "example": "可以回想过去两周和在意的人相处的片刻，或想象下次见面。你最想记住哪个细节？",
+          "overflow": 0,
+          "images": [
+            "chromium-114121-relational-reason.png"
+          ]
+        },
+        {
+          "key": "freedom",
+          "choices": [
+            {
+              "n": 1,
+              "p": 3
+            },
+            {
+              "n": 5,
+              "p": 3
+            },
+            {
+              "n": 6,
+              "p": 1
+            }
+          ],
+          "marked": false,
+          "title": "回看一个近期片段",
+          "example": "可以回想过去两周自己安排的一段时间，或想象下次散步。吸引你的是试点新鲜事，还是能按自己的节奏来？",
+          "overflow": 0,
+          "images": []
+        }
+      ]
+    }
+  ]
+}

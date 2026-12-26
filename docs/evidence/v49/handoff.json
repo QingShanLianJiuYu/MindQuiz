@@ -1,0 +1,202 @@
+{
+  "scope": "Linux 本地独立检出。仅核对指南、队列、开发预览与固定候选复建、环回 HTTP 和服务停止。未作浏览器交互、CI、负责人设备试跑、发布或外传。",
+  "observedAtUtc": "2026-12-26T04:19:57.147Z",
+  "node": "v22.24.0",
+  "npm": "11.19.1",
+  "repository": "QingShanLianJiuYu/MindQuiz",
+  "branch": "codex/mindquiz-development",
+  "detached": true,
+  "shallow": false,
+  "head": "88f2ebdb5b4df289e2b5b309d0e9fd17fc76ea18",
+  "originAtStart": {
+    "development": "88f2ebdb5b4df289e2b5b309d0e9fd17fc76ea18",
+    "main": "7e929d526633607d5d44b3e834f3cec807f18334"
+  },
+  "cleanAfterBuild": true,
+  "queue": {
+    "count": 202,
+    "statuses": {
+      "VERIFIED": 191,
+      "NEEDS_APPROVAL": 5,
+      "BLOCKED": 4,
+      "DEFERRED": 1,
+      "RUNNING": 1
+    },
+    "openTasks": [
+      [
+        "MQD-012",
+        "NEEDS_APPROVAL"
+      ],
+      [
+        "MQD-013",
+        "NEEDS_APPROVAL"
+      ],
+      [
+        "MQD-014",
+        "NEEDS_APPROVAL"
+      ],
+      [
+        "MQD-015",
+        "NEEDS_APPROVAL"
+      ],
+      [
+        "MQD-016",
+        "NEEDS_APPROVAL"
+      ],
+      [
+        "MQD-017",
+        "BLOCKED"
+      ],
+      [
+        "MQD-018",
+        "DEFERRED"
+      ],
+      [
+        "MQD-019",
+        "BLOCKED"
+      ],
+      [
+        "MQD-116",
+        "BLOCKED"
+      ],
+      [
+        "MQD-119",
+        "BLOCKED"
+      ],
+      [
+        "MQD-202",
+        "RUNNING"
+      ]
+    ]
+  },
+  "guide": {
+    "command": "node --test tests/ci/candidate-guide.test.mjs",
+    "passed": 2,
+    "failed": 0,
+    "exit": 0,
+    "launcher": "f4136a8212bf6b180aaaeb777b22f1453bb920cd"
+  },
+  "preview": {
+    "command": "node scripts/serve-product-candidate.mjs",
+    "revision": "88f2ebdb5b4df289e2b5b309d0e9fd17fc76ea18",
+    "checked": [
+      {
+        "path": "/candidate/",
+        "status": 200,
+        "sha256": "1eaf49fa079cc38578298150821df8dcc24e522c5899ad94d78a0299b48db28f",
+        "bytes": 13955
+      },
+      {
+        "path": "/js/productHistory.js",
+        "status": 200,
+        "sha256": "fb7e2e2ee9062dd676c571f1571cd9b09bc90c6a19ed9a99a3a5f4307316eaf1",
+        "bytes": 10946
+      },
+      {
+        "path": "/js/productView.js",
+        "status": 200,
+        "sha256": "f84d259cf1b04534ca1ba4560f5b7919737cec2c232f439440ed45d560d03e79",
+        "bytes": 35423
+      },
+      {
+        "path": "/css/product-candidate.css",
+        "status": 200,
+        "sha256": "22ccf1140488b4d2d860ea782a227304b7673dc662c9640a418e96655ceeab14",
+        "bytes": 35918
+      }
+    ],
+    "stopCheck": {
+      "method": "direct foreground PTY Ctrl+C",
+      "reopenedHttpStatus": 200,
+      "sameResponseDigest": true,
+      "exit": 0,
+      "newConnection": "ECONNREFUSED"
+    }
+  },
+  "fixed": {
+    "revision": "20e116ef0ea8744bed799e6aacaf8d19943722a8",
+    "commands": [
+      "git worktree add --detach ../mq-verified 20e116ef0ea8744bed799e6aacaf8d19943722a8",
+      "cd ../mq-verified",
+      "npm ci --prefix scripts/candidate-build --no-audit --no-fund",
+      "node scripts/build-candidate.mjs ../mq-five",
+      "node scripts/serve-candidate-artifact.mjs ../mq-five"
+    ],
+    "installExit": 0,
+    "buildExit": 0,
+    "catalog": [
+      "spirit-animal",
+      "communication-style",
+      "happiness-source",
+      "ei-person",
+      "meeting-role"
+    ],
+    "manifestSha256": "254335d3fcc89ea0b8dd8d4fffb46644af33b6bc0398a75902047a8f13a76866",
+    "manifestMatchesProfile": true,
+    "totalFilesIncludingManifest": 46,
+    "checked200AndMatchedFileHashes": 45,
+    "examples": [
+      {
+        "path": "/candidate/",
+        "status": 200,
+        "sha256": "916eaf1fd2f5344a43cbf2cea319b861984090523544bd11b1e615ea0ae1dc7b",
+        "bytes": 2057
+      },
+      {
+        "path": "/js/productHistory.js",
+        "status": 200,
+        "sha256": "62be2b0c2ccb79d8263a1bc8a92cc1aa1a7787aab6a120e8553e50ae10949c99",
+        "bytes": 8943
+      }
+    ],
+    "stopCheck": {
+      "method": "direct foreground PTY Ctrl+C",
+      "reopenedHttpStatus": 200,
+      "sameResponseDigest": true,
+      "exit": 0,
+      "newConnection": "ECONNREFUSED"
+    }
+  },
+  "recheckNotes": [
+    "首次外层终端执行器收到 Ctrl+C 后退出 1，两个 Node 子服务仍可连接。分别核对本次进程，直接发送 SIGINT，两个端口均关闭。重新使用独立前台伪终端运行相同的两条 Node 命令并写入 Ctrl+C，均退出 0，重连均被拒绝。",
+    "首轮清单比对误把 46 当成 HTTP 文件数。按 scripts/package-candidate.mjs 的文件计数重核，实际 45 个文件加一份清单，共 46。文件列表、清单摘要和所有静态响应逐项吻合。"
+  ],
+  "position": "心理探索、趣味测试与原创互动内容。建议首发五项，免费、免登录、完整报告。V4.9 在研发中，固定 Windows 入口仍为 V4.8。",
+  "permissions": "持续研发依当期授权。保留并行工作与原历史。未授权合并主线、强推、部署、外传、真实数据采集、真实支付或权益变更、删除他人工作和架构重写。负责人签收与五项发行批准单列。",
+  "recovery": {
+    "initialCommands": [
+      "git status --short --branch",
+      "git rev-parse HEAD",
+      "git worktree list",
+      "git ls-remote origin refs/heads/codex/mindquiz-development refs/heads/main"
+    ],
+    "firstDeveloperCheck": "node --test tests/ci/candidate-guide.test.mjs",
+    "activeTask": "MQD-202",
+    "history": "24521a9 保存 e69ed02 的阶段记录。53bcfe4 实现原位只读核对，88f2ebd 进一步修正旧警告与焦点。检出当时仍待双引擎验证，未纳入固定体验。",
+    "next": "在对应版本的干净检出复建五项及十二项。按验收条件复验初次拒读、重试、已保存后拒读、跨页变化、拒绝写入、焦点和存储字节。",
+    "external": "MQD-116 需要本人按研发检出的 RC15 用虚构答卷进行 Windows 复建、启动、试用和停止，按 RC10 反馈。外部 ZIP 接收另记。"
+  },
+  "docFindings": [
+    {
+      "where": "docs/HANDOFF.md:7, docs/PROJECT_STATE.md:5, docs/TASK_QUEUE.json:6810",
+      "finding": "交接与状态记录 24521a9 当时的 e69ed02。队列已标待验证并写入 53bcfe4 的问题，后续复验应定位到 88f2ebd 或更新的明确功能提交。"
+    },
+    {
+      "where": "docs/HANDOFF.md:57–65",
+      "finding": "进入 20e116e 后需回原研发检出查阅 RC15 和做现行指南自检。在 20e116e 另跑相同自检 2/2，但它校验的是当时的 V4.7 脚本，产品固定为 54e70be。该历史源码仅供复建。"
+    },
+    {
+      "where": "docs/QA.md:5–15",
+      "finding": "旧版 85f155c 不含 docs/evidence/v49/drafts/idle-draft.mjs。从研发检出先保存证据目录的绝对路径，切到旧版源码根目录后使用该外部脚本与旧版制品运行 red。"
+    },
+    {
+      "where": "docs/QA.md:5–15",
+      "finding": "新历史核对脚本可按 node docs/evidence/v49/history/retry-history-complete.mjs . \"$OUT/five\" chromium \"$OUT/check-five-chromium\" 运行。十二项与 webkit 换用各自的制品目录与输出目录。此处仅静态核对参数。"
+    }
+  ],
+  "referenceCheck": {
+    "count": 187,
+    "missing": 0,
+    "scope": "抽查 AGENTS、README、当前状态、交接、QA、风险、RC15 以及 V4.8、V4.9 证据索引的本地相对文件链接。未测外部链接及页内锚点。"
+  }
+}

@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development 已推产品 e5d580d，启动脚本 6d94740。两项 7221 份答卷和 172 项测试已核对。51896538546、当前 Windows 作业及真实下载分别检查。下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。按下方恢复顺序检查实际未提交和未推送文件。历史回退版本为产品 20e116e、脚本 f4136a8。工作台迁移和交付记录见[本轮](evidence/v410/README.md)。
+**当前断点**　codex/mindquiz-development 已推产品 e5d580d，启动脚本 6d94740。两项 7221 份答卷和 172 项测试已核对。已核对 Windows 51896770642 与八个启动入口。Linux 51896538546 另查。开发中的[未完成稿恢复](evidence/v411/README.md)仍须实跑，未并入固定版。下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。按下方恢复顺序检查实际未提交和未推送文件。历史回退版本为产品 20e116e、脚本 f4136a8。工作台迁移和交付记录见[本轮](evidence/v410/README.md)。
 
 ## 当前体验与研发恢复
 
