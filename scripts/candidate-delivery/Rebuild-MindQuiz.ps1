@@ -24,18 +24,18 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # Pin both the source and the static bytes. Never follow a moving branch.
-$commit = 'b4f36c0b89af037f01c6befa3170f1f97fb0f3d3'
+$commit = '1b5d9dbea3aa0e647ae59b408c7429f134831fd4'
 $pair = $Scope -ceq 'pair-turn'
 if ($pair) { $commit = 'be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b' }
 $repository = 'https://github.com/QingShanLianJiuYu/MindQuiz.git'
 $lock = '90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258'
 $expected = @{
-    five = @{ Count = 5;  Files = 46; Digest = '609f289c3904f501d57b607123ea3effe64ca38bd65e0d1a22be987f3107e2a1' }
-    six  = @{ Count = 6;  Files = 52; Digest = 'f6b896bc99b8f7056e99db6140f5ccfde1b9f363df5db179b45e43f6cde395b2' }
-    v32  = @{ Count = 12; Files = 92; Digest = '571f5926ee0bf7f3a6b0edc744ce2760518a94fc189c17f69db08504f25f8483' }
-    'resume-task' = @{ Count = 1; Files = 20; Digest = 'a703e8315be43dbf9a1bd90eaf766ce7a548a68db8bb32908d8ef2fb440f22ce' }
-    'night-shop' = @{ Count = 1; Files = 22; Digest = '08d29d7cbc3666241228aa0d644882c84781fb093c8f3e7a6296393bdb4cda2b' }
-    'rain-radio' = @{ Count = 1; Files = 20; Digest = '3076d3fa350a183bb8d6f320a2215c945b7531422e21f13faa9773d591a64b5f' }
+    five = @{ Count = 5;  Files = 46; Digest = 'a886afa258028e0e004d8f4977f2be8c149b75b8588cc7ac2c6108c367e607ff' }
+    six  = @{ Count = 6;  Files = 52; Digest = 'e34b342253a604906fc61e19ac1b21172eca92e5aae15e4c357c1c70cd2919b7' }
+    v32  = @{ Count = 12; Files = 92; Digest = 'c42d11bd46daea9c329173f193eab1cef0e5b23a0ca2b425ac99f834876f1397' }
+    'resume-task' = @{ Count = 1; Files = 20; Digest = 'bd2e115b0695aed455b64fc85b918d373a69aa91c72be01300ed2c1bf8f6c762' }
+    'night-shop' = @{ Count = 1; Files = 22; Digest = '2a85764f6b0e6f9d415c8680e87f459d458c22767e298df4a00f92afc8b33b72' }
+    'rain-radio' = @{ Count = 1; Files = 20; Digest = 'a0f2dd4260542283b40b2b568a31e3c9b0fd3751228fd949f4fd8811e96f6564' }
 }
 
 function Resolve-MindQuizTool([string]$Name) {
@@ -154,9 +154,9 @@ try {
             $editorAssets = @{
                 'index.html' = '6609d6a14126ee06fce2accd2536837d289a70ca83867d79df7501112a1971fc'
                 'editor.css' = 'b0e33013f51f04282190e4e2bc3c58bf837ecd24dd499a09945dcb993c4997b1'
-                'editor.js' = 'ec89095d8ee476d83094eeab5c64262a193df505641f8f6c0ebeca4f01ce9e9c'
+                'editor.js' = '9a80f6cc7483d68bab8ebfe427fc4c7ae3760a35da450e4f7a429f143fb84735'
                 'contract.js' = '10105d5bdf7e85debe8d324bead07e45dce20f1dca6e4db5be12acdd6c678068'
-                'runtime.js' = '4e2c246320a2d9397e5948a26d97ad0c2a4430f7caf5b5429db977deceaa5dd0'
+                'runtime.js' = 'e8c4d4b24805d8c777a43de77497ef171c79d0d7ada36e7443ff1c69c70ca8dd'
                 'runtime.css' = '22f7f029ccb905213531fe905429b4f882661c1b9145d7f7039d3e5645e0f617'
             }
             foreach ($asset in $editorAssets.Keys) {

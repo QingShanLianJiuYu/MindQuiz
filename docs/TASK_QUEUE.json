@@ -7468,6 +7468,43 @@
       "blocker": null,
       "unblock_when": null,
       "next": "已实现待验证。工作台和工作台浏览器用例已改，核对双引擎连按、重新开启、实际导出和干净重建。"
+    },
+    {
+      "id": "MQD-220",
+      "stage": "V4.13",
+      "title": "固定可实测的撤回、清除重试与工作台预览入口",
+      "track": "C",
+      "priority": "P1",
+      "user_value": "用固定脚本在本机验证分享和预览按键，确认保留状态，识别本次临时文件。",
+      "depends_on": [
+        "MQD-215",
+        "MQD-216",
+        "MQD-217",
+        "MQD-218",
+        "MQD-219"
+      ],
+      "status": "RUNNING",
+      "started_from": "1b5d9dbea3aa0e647ae59b408c7429f134831fd4",
+      "tested_code": null,
+      "acceptance": [
+        "全新检出重建六套，核对工作台实际响应和清单、双引擎检查分享、进度回执与预览退出",
+        "入口和受测版本一致，PowerShell 固定下载八种范围，复验实屏、下载、端口停止和恢复",
+        "分开记载 Windows 与 Linux 托管结论、个人验收及仍待的真实设备"
+      ],
+      "files": [
+        "docs/RC15.md",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml"
+      ],
+      "evidence": [
+        "docs/evidence/v413/profiles.json",
+        "docs/evidence/v413/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已按 1b5d9db 固定清单。需更新指南，重放真实下载、回滚和终止。"
     }
   ]
 }
