@@ -475,10 +475,11 @@ function selection(entries, active, data, choose) {
   }
   return list;
 }
-// A redraw or jump can put an editable field or a download under a held Enter.
+// Redraws and leaving the preview can move focus under a held Enter.
+// The preview and editor are siblings. Track the initial button in either.
 // Leave Enter (including repeat) alone when the press began in a text field.
 let buttonEnter = false;
-$('editor').addEventListener('keydown', event => {
+document.addEventListener('keydown', event => {
   if (event.key !== 'Enter' || event.isComposing) return;
   if (!event.repeat) buttonEnter = event.target.matches('button');
   else if (buttonEnter) event.preventDefault();

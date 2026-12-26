@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
 import { startContentInspector } from '../../scripts/serve-content-inspector.mjs';
 
@@ -161,6 +162,43 @@ async function validate(page) {
 
 async function checkFit(page) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow');
+}
+
+// Start in the player, outside #editor. Holding Enter across the focus
+// transfer must not immediately reopen a suspended or closed preview.
+async function leavePreview(page, control, destination) {
+  await control.focus();
+  await page.keyboard.down('Enter');
+  try {
+    await page.locator('#editor').waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement.id), destination);
+    await page.keyboard.down('Enter');
+  } finally {
+    await page.keyboard.up('Enter');
+  }
+  assert.ok(await page.locator('#editor').isVisible(), 'held Enter reopened the preview');
+  assert.equal(await page.evaluate(() => document.activeElement.id), destination);
+}
+
+async function heldPreview(page) {
+  await page.locator('#import-file').setInputFiles(fileURLToPath(example));
+  const summary = field(page, 'summary');
+  await summary.fill('未导出的简介');
+  await summary.press('End');
+  await page.keyboard.down('Enter');
+  await page.keyboard.down('Enter');
+  await page.keyboard.up('Enter');
+  assert.equal(await summary.inputValue(), '未导出的简介\n\n');
+
+  await page.locator('#preview').click();
+  await leavePreview(page, page.locator('[data-action=close-modal]').first(), 'preview');
+  await page.keyboard.press('Enter');
+  await page.locator('[data-action=start-test]').click();
+  await page.keyboard.press('2');
+  await leavePreview(page, page.locator('#pause-preview'), 'resume-preview');
+  assert.equal(await summary.inputValue(), '未导出的简介\n\n');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('[data-option-index="1"]').getAttribute('aria-pressed'), 'true');
 }
 
 async function revise(page) {
@@ -415,6 +453,7 @@ try {
   browser = await engine.launch({ executablePath });
   if (standalone) await journey(browser, site, candidate, true);
   else {
+    await journey(browser, site, heldPreview, false);
     await journey(browser, site, revise, false);
     await journey(browser, site, create, true);
   }

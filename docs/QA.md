@@ -1,5 +1,27 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.13 · 独立作答与工作台
+
+[独立检查](evidence/v413/README.md)。先按下文准备 Playwright、构建依赖和 five、v32 制品。使用独立空目录，以下命令在对应受测源码根目录执行。e49c9ff 的首次核验不含后来增加的长按用例。
+
+```sh
+for id in rain-radio resume-task night-shop; do
+  node scripts/build-workbench-candidate.mjs "scripts/content-workbench/examples/$id.json" "$OUT/$id"
+  node scripts/build-workbench-candidate.mjs --verify "$OUT/$id"
+done
+mkdir -p "$OUT/after"
+for engine in chromium webkit; do
+  node docs/evidence/v413/navigation.mjs "$OUT" "$OUT/after" "$engine" after
+  node docs/evidence/v413/repeat/repeat.mjs "$OUT/v32" "$OUT/after" "$engine"
+done
+for i in 0 1; do
+  MQ_INTERNAL_WEBKIT=$i node tests/ci/workbench-cases-browser.mjs "$OUT/v32"
+  MQ_INTERNAL_WEBKIT=$i node tests/ci/workbench-editor-browser.mjs "$OUT/v32"
+  MQ_INTERNAL_WEBKIT=$i node tests/ci/workbench-runtime-browser.mjs "$OUT/v32"
+  MQ_INTERNAL_WEBKIT=$i node tests/ci/product-short-screen-browser.mjs --candidate "$OUT/night-shop"
+done
+```
+
 ## V4.12 · 焦点、分享和清除
 
 按下文准备 Playwright 和构建目录。受测版本与实际结果见 [V4.12](evidence/v412/README.md)。2b7d26b 的历史，259b0fe 的分享与 1601f9b 的草稿均须使用对应提交重建。每次运行使用空的输出目录。

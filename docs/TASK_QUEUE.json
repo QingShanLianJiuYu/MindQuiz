@@ -7391,12 +7391,14 @@
         "docs/evidence/v412/clear/paired/README.md",
         "docs/evidence/v412/clear/first/release.json",
         "docs/evidence/v412/clear/first/five-webkit.json",
-        "docs/evidence/v412/clear/first/repeat-failure.json"
+        "docs/evidence/v412/clear/first/repeat-failure.json",
+        "docs/evidence/v412/clear/final/full-five.jsonl",
+        "docs/evidence/v412/clear/final/full-v32.jsonl"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。1601f9b 重试后焦点落在保留框，连按空格会写回新一题。b9fb908 改为聚焦清除回执。双引擎重放及 51902542192 托管分别核对。"
+      "next": "已实现待验证。b9fb908 完整 WebKit 五项与十二项各 25 条通过，核对托管 51902542192。"
     },
     {
       "id": "MQD-218",
@@ -7409,9 +7411,9 @@
         "MQD-185",
         "MQD-208"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "b9fb90891156a3ffc63c2596e87648ca9784b0e2",
-      "tested_code": null,
+      "tested_code": "e49c9ff6cd392f608345354d53cecbe3d1413767",
       "acceptance": [
         "实测原创新题第 2 题提示、真实上一题和浏览器后退再前进，区分退出预览与返回介绍，不劫持浏览器导航",
         "核对工作台和独立构建的数字、上一题、已消费按键、输入法模拟事件，普通答案或报告不变",
@@ -7422,12 +7424,50 @@
         "tests/ci/workbench-runtime-browser.mjs"
       ],
       "evidence": [
-        "docs/evidence/v413/README.md"
+        "docs/evidence/v413/README.md",
+        "docs/evidence/v413/chromium-new.jsonl",
+        "docs/evidence/v413/webkit-new.jsonl",
+        "docs/evidence/v413/clean-0.jsonl",
+        "docs/evidence/v413/clean-1.jsonl",
+        "docs/evidence/v413/night-0.jsonl",
+        "docs/evidence/v413/night-1.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。工作台运行程序和回归脚本已调整，核验独立三项、五项与内部十二项的制品差异。"
+      "next": "独立三项、两种工作台尺寸、两个引擎已实测。系统输入法和真实设备另验。"
+    },
+    {
+      "id": "MQD-219",
+      "stage": "V4.13",
+      "title": "按住 Enter 暂回编辑或退出预览时不自动重入",
+      "track": "D",
+      "priority": "P2",
+      "user_value": "用键盘检查未导出稿，返回编辑后能继续编辑或自己选择恢复时机。",
+      "depends_on": [
+        "MQD-185"
+      ],
+      "status": "RUNNING",
+      "started_from": "e49c9ff6cd392f608345354d53cecbe3d1413767",
+      "tested_code": null,
+      "acceptance": [
+        "两个引擎从鼠标开始预览，暂回编辑和退出后按住 Enter 均应停在原目标，松开再按才重新打开",
+        "恢复后旧答卷和当前未导出稿仍正确，编辑框连续换行及普通按钮防连按不受影响",
+        "核对工作台导出、重导、版本恢复与独立制品隔离"
+      ],
+      "files": [
+        "scripts/content-workbench/editor.js",
+        "tests/ci/workbench-cases-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v413/README.md",
+        "docs/evidence/v413/repeat/before/chromium-repeat.jsonl",
+        "docs/evidence/v413/repeat/before/webkit-repeat.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。工作台和工作台浏览器用例已改，核对双引擎连按、重新开启、实际导出和干净重建。"
     }
   ]
 }
