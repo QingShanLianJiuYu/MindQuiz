@@ -16,3 +16,13 @@
 ## 新发现 · MQD-195
 
 两页真实清除、一次模拟历史读取被拒。54e70be 的团队 14253 在两页都已读回空历史，原页仍显示“已保存摘要”，按钮禁用，分享返回仍然如此。[Chromium](receipt-before/chromium.jsonl)与[WebKit](receipt-before/webkit.jsonl)都有成功读取的对照。未观察到数据被写回。该问题误导保存状态，优先于其他体验优化。可用本机独立复验，不需改存储格式或授权。选择先撤销无法核实的回执，保留明确操作和已有替换确认。
+
+### 59d8a14 · 核验结果
+
+用 [clear-receipt.mjs](clear-receipt.mjs) 传入五项制品目录、外部输出目录、chromium 或 webkit、red 或 green。改前 54e70be 的[错误回执](receipt-before/chromium-post-clear.png)在 59d8a14 [显示暂时无法确认](receipt-after/chromium-post-clear.png)。真实清除后两页为空，分享返回仍然为空，主动重新保存才写入。见[一](receipt-after/chromium.jsonl)、[二](receipt-after/webkit.jsonl)。
+
+另用海豚和狼先在 053a0da 替换复现，同一单次拒读使旧回执继续显示成功，断言失败。变更仅在更新历史时核对状态，不改存储协议。使用 product-summary-conflicts-browser 覆盖清除、替换、并发首次保存、持锁重试、确认后清除和替换、拒读后取消替换。各 7 组全部通过，取消后字节不变。[五项 Chromium](receipt-after/summary-five-0.jsonl) · [五项 WebKit](receipt-after/summary-five-1.jsonl) · [十二项 Chromium](receipt-after/summary-v32-0.jsonl) · [十二项 WebKit](receipt-after/summary-v32-1.jsonl)。[独立核对分享中清除及残缺记录](active-share/README.md)，四次真实下载匹配预览，残缺列表拒绝重写，原字节保留。
+
+## 制作复评 · MQD-196
+
+[两次实际导出](progress/before/chromium.jsonl)的同一 v2 进度内容不同、建议文件名却相同。[当前是乙稿](progress/before/chromium-latest.png)，选中较早的文件就[直接变为甲稿](progress/before/chromium-earlier.png)，无提示。[WebKit](progress/before/webkit.jsonl) 同样。两份都已核对，可用文件恢复。没有丢失未保存文字，未核对、脏稿、拒绝批量和保留首版都正常。优先解决实际制作中的混淆，范围仅编辑器和驱动，兼容既有文件。

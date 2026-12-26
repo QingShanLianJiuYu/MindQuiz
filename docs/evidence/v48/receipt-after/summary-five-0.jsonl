@@ -1,0 +1,25 @@
+{"event":"start","engine":"chromium","version":"141.0.7390.37","digest":"254335d3fcc89ea0b8dd8d4fffb46644af33b6bc0398a75902047a8f13a76866"}
+{"event":"while-dialog-open","replace":false,"prompt":"本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？","old":{"key":"dolphin","hash":"0fc5dc930f352c1f4d008f63faa101454bc289d30c643ac3a2eaf1acb93c17ef"},"beforeAccept":null}
+{"event":"readback","title":null,"stored":null}
+{"event":"after-confirm","replace":false,"stored":null,"feedbackA":{"message":"本机摘要已有变化，本次没有保存。请核对后再保存。","enabled":true,"success":false}}
+{"event":"pass","scenario":"clear"}
+{"event":"while-dialog-open","replace":true,"prompt":"本机只保留这项测试最近一次保存的摘要。用本次结果替换上次摘要吗？","old":{"key":"dolphin","hash":"ac448a8d19b7e73c741c532e779817a99cfdadc469a722652f72e621a755aadc"},"beforeAccept":{"key":"wolf","hash":"c6998a102df9716885c1acecd4d10cc0d856b81f93e56e822072aa8cc154572d"}}
+{"event":"readback","title":"狼","stored":{"key":"wolf","hash":"c6998a102df9716885c1acecd4d10cc0d856b81f93e56e822072aa8cc154572d"}}
+{"event":"after-confirm","replace":true,"stored":{"key":"wolf","hash":"c6998a102df9716885c1acecd4d10cc0d856b81f93e56e822072aa8cc154572d"},"feedbackA":{"message":"本机摘要已有变化，本次没有保存。请核对后再保存。","enabled":true,"success":false}}
+{"event":"pass","scenario":"replace"}
+{"event":"readback","title":"海豚","stored":{"key":"dolphin","hash":"5c8907584990f549cb389c96961e5fbc5056676f07bf22e63b4cd423d32a198d"}}
+{"event":"first-saves","roles":["dolphin","fox"],"prompts":[[],[]],"notices":[{"message":"已保存结果摘要到本机历史。同一版本下，点开摘要还能看小行动。","enabled":false,"success":true},{"message":"其他页面正在更新摘要，请稍后再保存。","enabled":true,"success":false}],"stored":{"key":"dolphin","hash":"5c8907584990f549cb389c96961e5fbc5056676f07bf22e63b4cd423d32a198d"}}
+{"event":"pass","scenario":"first"}
+{"event":"held-lock","notice":{"message":"其他页面正在更新摘要，请稍后再保存。","enabled":true,"success":false},"stored":null}
+{"event":"readback","title":"狐狸","stored":{"key":"fox","hash":"64bef11e0b17bc5b5de8ea8147abb386d4c1237bad41c8f849994f8463b50fbb"}}
+{"event":"after-release-retry","notice":{"message":"已保存结果摘要到本机历史。同一版本下，点开摘要还能看小行动。","enabled":false,"success":true},"stored":{"key":"fox","hash":"64bef11e0b17bc5b5de8ea8147abb386d4c1237bad41c8f849994f8463b50fbb"}}
+{"event":"pass","scenario":"held-lock"}
+{"event":"expired-reader","replace":false,"message":"这条摘要已在其他页面清除","returnedTo":"本机历史"}
+{"event":"after-save","replace":false,"expired":{"message":"其他页面已更新本机历史。这份结果可以重新保存。","enabled":true,"success":false},"label":"你的灵魂动物是什么？ · 海豚","title":"海豚"}
+{"event":"pass","scenario":"saved-clear"}
+{"event":"expired-reader","replace":true,"message":"这条摘要已在其他页面更新","returnedTo":"你的灵魂动物是什么？ · 狼"}
+{"event":"after-save","replace":true,"expired":{"message":"其他页面已更新本机历史。这份结果可以重新保存。","enabled":true,"success":false},"label":"你的灵魂动物是什么？ · 狼","title":"狼"}
+{"event":"pass","scenario":"saved-replace"}
+{"event":"unconfirmed","receipt":{"message":"暂时无法确认这份摘要是否还在本机。请稍后核对历史或重试保存。","enabled":true,"success":false}}
+{"event":"expired-reader","replace":true,"message":"这条摘要已在其他页面更新","returnedTo":"你的灵魂动物是什么？ · 狼"}
+{"event":"pass","scenario":"saved-unreadable"}

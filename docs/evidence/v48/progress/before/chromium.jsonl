@@ -1,0 +1,13 @@
+{"source":"59d8a143f2db5f9483a32e0747165656b73b9f58","dirty":false,"engine":"chromium","version":"141.0.7390.37","v32":"be855041e10f4d4fcf587644cdfd0c33d465002b6ecb1562ed509f2b0286db4b","editor":"8f4f8bd3e7866a687ff6b05e52ea234e1bc8108c50fce8276ac6b15ded4d2a96"}
+{"label":"complete","name":"lantern-route-v1.json","bytes":7301,"sha256":"5b21e2d7462385072e847365ec05487c91a0358dae7b044680d221445dbc113b","revision":1,"summary":"从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。","checked":true}
+{"label":"earlier","name":"lantern-route-v2.progress.json","bytes":7323,"sha256":"e2eaff738a09634d429eb01df0925f862df13ca1f6e1db17062dba17e91a62ec","revision":2,"summary":"甲稿 · 先从东门出发。","checked":true}
+{"label":"later","name":"lantern-route-v2.progress.json","bytes":7323,"sha256":"5dd7b16e8741b05ffe2ecc7eaf700a014f4c1d954361b4d57af77c01536a4551","revision":2,"summary":"乙稿 · 改从西门出发。","checked":false}
+{"stage":"unverified-later-decline-earlier","summary":"乙稿 · 改从西门出发。","status":"lantern-route / 未完成稿 v2 · 已请求导出，请检查下载","notice":"请核对下载的 .progress.json 文件。它只保存编辑进度，不能用于候选生成。","error":0,"confirm":["切换草稿会丢弃本页尚未保存或核对的内容。\n仍要继续吗？"],"snapshots":["v1  你的沟通风格是什么？"]}
+{"stage":"two-progress-files","summary":"丙稿 · 尚未保存的讨论结论。","status":"lantern-route / 未完成稿 v2 · 有未保存修改","notice":"请单独选择一份未完成稿。","error":1,"confirm":[],"snapshots":["v1  你的沟通风格是什么？"]}
+{"stage":"unsaved-edit-decline-earlier","summary":"丙稿 · 尚未保存的讨论结论。","status":"lantern-route / 未完成稿 v2 · 有未保存修改","notice":"请单独选择一份未完成稿。","error":1,"confirm":["切换草稿会丢弃本页尚未保存或核对的内容。\n仍要继续吗？"],"snapshots":["v1  你的沟通风格是什么？"]}
+{"stage":"same-verified-file","summary":"乙稿 · 改从西门出发。","status":"lantern-route / 未完成稿 v2 · 文件已核对","notice":"已恢复未完成稿。补齐内容、校验并存版后可以预览。","error":0,"confirm":[],"snapshots":["v1  你的沟通风格是什么？"]}
+{"stage":"different-earlier-file-same-id-and-revision","summary":"甲稿 · 先从东门出发。","status":"lantern-route / 未完成稿 v2 · 文件已核对","notice":"已恢复未完成稿。补齐内容、校验并存版后可以预览。","error":0,"confirm":[],"snapshots":["v1  你的沟通风格是什么？"]}
+{"stage":"explicit-recovery-from-later-file","summary":"乙稿 · 改从西门出发。","status":"lantern-route / 未完成稿 v2 · 文件已核对","notice":"已恢复未完成稿。补齐内容、校验并存版后可以预览。","error":0,"confirm":[],"snapshots":["v1  你的沟通风格是什么？"]}
+{"label":"export-current-progress","name":"lantern-route-v2.progress.json","bytes":7323,"sha256":"5dd7b16e8741b05ffe2ecc7eaf700a014f4c1d954361b4d57af77c01536a4551","revision":2,"summary":"乙稿 · 改从西门出发。","checked":true}
+{"stage":"reject-saved-v1-while-v2-active","summary":"乙稿 · 改从西门出发。","status":"lantern-route / 未完成稿 v2 · 文件已核对","notice":"当前有尚未完成的同版或更新进度。请在独立标签页打开完整文件。","error":1,"confirm":[],"snapshots":["v1  你的沟通风格是什么？"]}
+{"errors":[],"unsavedKept":true,"completeSnapshotKept":true,"laterFileRecoverable":true,"finalBytesEqual":true}

@@ -6527,7 +6527,7 @@
         "MQD-188",
         "MQD-193"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "053a0dab975763c668258668eccbff0ca52baa58",
       "acceptance": [
         "跨页清除或替换，模拟仅一次历史读取失败，反馈为无法核实，不能声称已保存或已删除",
@@ -6538,18 +6538,52 @@
         "js/productHistory.js",
         "tests/ci/product-summary-conflicts-browser.mjs"
       ],
-      "tested_code": null,
+      "tested_code": "59d8a143f2db5f9483a32e0747165656b73b9f58",
       "evidence": [
         "docs/evidence/v48/README.md",
         "docs/evidence/v48/receipt-before/chromium.jsonl",
         "docs/evidence/v48/receipt-before/webkit.jsonl",
         "docs/evidence/v48/receipt-after/chromium.jsonl",
-        "docs/evidence/v48/receipt-after/webkit.jsonl"
+        "docs/evidence/v48/receipt-after/webkit.jsonl",
+        "docs/evidence/v48/active-share/README.md",
+        "docs/evidence/v48/receipt-after/summary-five-0.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。59d8a14 两引擎在清除、单次拒读及分享返回后保留重试，检查部分损坏、替换、授权与托管。"
+      "next": "已通过四组各七项冲突回归和独立授权复验。固定交付与托管状态另记。"
+    },
+    {
+      "id": "MQD-196",
+      "stage": "V4.8",
+      "title": "区分同一版次的不同未完成稿，替换前核对",
+      "user_value": "两次导出仍可辨认，误选同版旧进度时可以取消并保留当前内容。",
+      "track": "A",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-190"
+      ],
+      "status": "RUNNING",
+      "started_from": "59d8a143f2db5f9483a32e0747165656b73b9f58",
+      "acceptance": [
+        "同 ID 同版次的不同进度有可辨别的下载名和标识，旧文件名继续可用，不改内容、计分、准入及协议",
+        "已核对的进度被另一份同版内容替换前只询问一次。取消保持数据和版本记录，接受恢复所选稿；相同内容不新增提醒",
+        "核对未保存、未核验、混合导入、导出重导、补全和双引擎"
+      ],
+      "files": [
+        "scripts/content-workbench/editor.js",
+        "tests/ci/workbench-progress-browser.mjs"
+      ],
+      "tested_code": null,
+      "evidence": [
+        "docs/evidence/v48/README.md",
+        "docs/evidence/v48/progress/before/chromium.jsonl",
+        "docs/evidence/v48/progress/before/webkit.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "补同版不同进度的真实下载和切换断言，保留原有未保存提醒，复核导入与完成版。"
     }
   ]
 }

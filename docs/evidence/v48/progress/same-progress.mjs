@@ -1,0 +1,122 @@
+import assert from 'node:assert/strict';
+import {readFileSync,mkdirSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+const [dir,out,mode='red',engine='chromium']=process.argv.slice(2);
+mkdirSync(out,{recursive:true});
+const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+const sha=data=>createHash('sha256').update(data).digest('hex');
+const log=row=>console.log(JSON.stringify(row));
+const load=file=>import(pathToFileURL(resolve(file)));
+const {startContentInspector}=await load('scripts/serve-content-inspector.mjs');
+const {parseProgress,verifyVersions}=await load('scripts/content-workbench/contract.js');
+const pw=createRequire(resolve(process.env.QA_BROWSER_DIR,'package.json'))('playwright');
+const site=await startContentInspector({profile:'v32',directory:resolve(dir)});
+let browser;
+try {
+  browser=await pw[engine].launch({executablePath:process.env['MQ_'+engine.toUpperCase()+'_EXECUTABLE']});
+  log({source:git('rev-parse','HEAD'),dirty:!!git('status','--porcelain'),engine,version:browser.version(),
+    v32:sha(readFileSync(join(dir,'internal-manifest.json'))),editor:sha(readFileSync('scripts/content-workbench/editor.js'))});
+  const context=await browser.newContext({viewport:{width:1180,height:820},locale:'zh-CN',reducedMotion:'reduce',acceptDownloads:true});
+  const notices=[],errors=[];
+  await context.route('**/*',route=>new URL(route.request().url()).origin===site.origin?route.continue():route.abort());
+  const page=await context.newPage();
+  page.setDefaultTimeout(18000);
+  page.on('dialog',d=>{notices.push(d.message());return d.dismiss()});
+  page.on('pageerror',e=>errors.push(e.message));
+  const control=id=>page.locator('#'+id);
+  const field=name=>page.locator('[data-path="'+name+'"]');
+  const act=id=>control(id).press('Enter');
+  const idle=()=>page.waitForFunction(()=>!document.getElementById('editor').inert);
+  const summary=()=>field('summary').inputValue();
+  const history=()=>page.locator('#history option').allInnerTexts();
+  const save=async (label,progress,confirm=true)=>{
+    const [file]=await Promise.all([page.waitForEvent('download'),act(progress?'save-progress':'export')]);
+    const name=file.suggestedFilename();
+    const buffer=readFileSync(await file.path());
+    const body=progress?await parseProgress(buffer.toString()):JSON.parse(buffer);
+    if(!progress)assert.equal(await verifyVersions(body),true);
+    await idle();
+    if(confirm)await act('confirm-download');
+    await idle();
+    log({label,name,bytes:buffer.length,sha256:sha(buffer),revision:body.revision,summary:body.summary,checked:confirm});
+    return {name,mimeType:'application/json',buffer};
+  };
+  const upload=async (stage,files)=>{
+    notices.length=0;
+    await control('import-file').setInputFiles(files);
+    await idle();
+    const result={stage,summary:await summary(),status:await control('status').innerText(),
+      notice:await control('feedback').innerText(),error:await page.locator('#feedback.error').count(),
+      confirm:[...notices],snapshots:await history()};
+    log(result);
+    return result;
+  };
+  const capture=async name=>{
+    await field('summary').evaluate(node=>node.scrollIntoView({block:'center'}));
+    await page.screenshot({path:join(out,engine+'-'+name+'.png'),animations:'disabled'});
+  };
+  await page.goto(site.origin+'/content-workbench/');
+  await control('source').selectOption('communication-style');
+  await control('new-id').fill('lantern-route');
+  await act('copy');
+  await field('name').waitFor();
+  const first=await save('complete',false);
+  const snapshotList=await history();
+  assert.equal(snapshotList.length,1);
+  await field('name').fill('');
+  const old='甲稿 · 先从东门出发。', latest='乙稿 · 改从西门出发。', dirty='丙稿 · 尚未保存的讨论结论。';
+  await field('summary').fill(old);
+  const a=await save('earlier',true);
+  await field('summary').fill(latest);
+  const b=await save('later',true,false);
+  assert.equal(a.name,b.name);
+  assert.notDeepEqual(a.buffer,b.buffer);
+  const earlier=JSON.parse(a.buffer).draft,later=JSON.parse(b.buffer).draft;
+  assert.deepEqual({...earlier,summary:latest},later);
+  assert.equal(later.revision,2);
+  const unverified=await upload('unverified-later-decline-earlier',a);
+  assert.equal(unverified.summary,latest);
+  assert.ok(unverified.confirm.length||unverified.error);
+  await act('confirm-download');
+  await field('summary').fill(dirty);
+  const batch=await upload('two-progress-files',[a,b]);
+  assert.equal(batch.summary,dirty);
+  assert.equal(batch.error,1);
+  const pending=await upload('unsaved-edit-decline-earlier',a);
+  assert.equal(pending.summary,dirty);
+  assert.ok(pending.confirm.length||pending.error);
+  page.removeAllListeners('dialog');
+  page.once('dialog',d=>d.accept());
+  await act('discard');await idle();
+  page.on('dialog',d=>{notices.push(d.message());return d.dismiss()});
+  assert.equal(await summary(),latest);
+  const same=await upload('same-verified-file',b);
+  assert.equal(same.summary,latest);
+  assert.deepEqual(same.snapshots,snapshotList);
+  await capture('latest');
+  const candidate=await upload('different-earlier-file-same-id-and-revision',a);
+  await capture('earlier');
+  assert.deepEqual(candidate.snapshots,snapshotList);
+  if(mode==='red'){
+    assert.equal(candidate.summary,old);
+    assert.deepEqual(candidate.confirm,[]);
+    assert.equal(candidate.error,0);
+    const restored=await upload('explicit-recovery-from-later-file',b);
+    assert.equal(restored.summary,latest);
+  } else {
+    assert.equal(candidate.summary,latest);
+    assert.ok(candidate.confirm.length||candidate.error);
+  }
+  const recopy=await save('export-current-progress',true);
+  assert.deepEqual(recopy.buffer,b.buffer);
+  const restored=await upload('reject-saved-v1-while-v2-active',first);
+  assert.equal(restored.summary,latest);
+  assert.equal(restored.error,1);
+  assert.deepEqual(await history(),snapshotList);
+  assert.deepEqual(errors,[]);
+  log({errors,unsavedKept:true,completeSnapshotKept:true,laterFileRecoverable:true,finalBytesEqual:true});
+} finally {await browser?.close();await site.close()}
