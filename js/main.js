@@ -778,7 +778,11 @@ function showDraftNotice(message, reveal = true, retryClear = false) {
     status.after(retry);
   }
   // A late receipt must not pull a reader back from the question or an exit decision.
-  if (!reveal || document.activeElement !== control) return;
+  if (!reveal || (document.activeElement !== control && document.activeElement !== status)) return;
+  if (document.activeElement === status) {
+    status.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    return;
+  }
   const box = control.getBoundingClientRect();
   const bottom = (retry ?? status).getBoundingClientRect().bottom;
   if (box.top >= 0 && box.bottom <= innerHeight && bottom > innerHeight) {
@@ -1085,7 +1089,13 @@ if (modalContent) {
 
       case 'retry-draft-clear': {
         if (target === document.activeElement) {
-          modalContent.querySelector('[data-action="candidate-draft"]')?.focus({ preventScroll: true });
+          // The retry disappears. Keep a second activation away from the
+          // opt-in checkbox, including when the user presses Space twice.
+          const receipt = modalContent.querySelector('[data-candidate-draft-status]');
+          if (receipt) {
+            receipt.tabIndex = -1;
+            receipt.focus({ preventScroll: true });
+          }
         }
         setCandidateDraft(false, true);
         break;

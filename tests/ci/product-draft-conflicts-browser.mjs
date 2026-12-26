@@ -136,10 +136,14 @@ async function refusedClear(first, writer, scenario) {
     await draft(first).focus();
     await first.keyboard.press('Tab');
     assert.ok(await retry.evaluate(node => node === document.activeElement));
-    await first.keyboard.press('Enter');
+    await first.keyboard.press('Space');
     await receipt.filter({ hasText: '已清除' }).waitFor();
+    // Two distinct key presses are not a held-key repeat. Never put an
+    // opt-in checkbox under the next activation after a successful retry.
+    await first.keyboard.press('Space');
+    assert.equal(await draft(first).isChecked(), false, 'A second Space must not save the new answer');
     assert.equal(await read(first), null);
-    assert.ok(await draft(first).evaluate(node => node === document.activeElement));
+    assert.ok(await receipt.evaluate(node => node === document.activeElement));
     await press(first, 'go-back');
     await checkProgress(first, 2, 3, fox[1]);
     assert.equal(await read(first), null);

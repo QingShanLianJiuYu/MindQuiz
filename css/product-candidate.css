@@ -65,7 +65,7 @@ body.mq-product {
 .mq-product button:disabled { cursor: default; }
 .mq-product a { color: inherit; }
 .mq-product [data-quiz-heading]:focus { outline: none; }
-.mq-product :is(a, button, input, summary):focus-visible {
+.mq-product :is(a, button, input, summary, [data-candidate-draft-status]):focus-visible {
   outline: 3px solid #164564;
   outline-offset: 3px;
 }
