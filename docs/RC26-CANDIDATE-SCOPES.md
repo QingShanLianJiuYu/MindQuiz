@@ -2,7 +2,9 @@
 
 ## 本次范围和差异
 
-[本次清单及逐文件差异](evidence/v43/profiles.json)与 [V4.2](evidence/v42/profiles.json) 比较。A 五项、B 六项、C 十二项和两个 D 单项的静态文件均一致。开发预览使用独立样式，工作台按 workbench 单独选择并验编辑器响应。保留同屏练习 be2e3ad 的 15 个响应，未纳入 A、B、C 或 D。正式准入未变。
+[本次清单及逐文件差异](evidence/v43/profiles.json)与 [V4.2](evidence/v42/profiles.json) 比较。A 五项、B 六项、C 十二项和两个 D 单项的静态文件均一致。开发预览使用独立样式，工作台按 workbench 单独选择并验编辑器响应。保留同屏练习 be2e3ad 的 15 个响应，未纳入 A、B、C 或 D。D 单项为 `night-shop` 与 `resume-task`。新稿须先完成授权、审读、版本登记与隔离复建。正式准入未变。
+
+## 历史范围及回归依据
 
 [更早的各范围清单和增量](evidence/v34/final/profiles.json)对应产品 `fa321db`。A、B、C 的目录和两个 D 的单项身份没有改变。保留各自旧清单用于回归比对。
 

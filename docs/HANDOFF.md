@@ -13,13 +13,28 @@ git worktree list
 git ls-remote origin refs/heads/codex/mindquiz-development refs/heads/main
 ```
 
-如果初始检出只含 main 或 work，确认 origin 身份后，用未占用的新目录取研发分支只读副本，不覆盖原目录。先比较分叉，有并行工作时仅隔离核对。开始开发前回到已确认的研发分支工作树。
+如果 `git worktree list` 已列出研发分支，进入其目录重新检查，不另建同名分支。若初始检出只含 main 或 work，确认 origin 指向上述仓库后，先在原目录显式取得研发历史并比较差异。每个新目录均须未占用。
 
 ```sh
 git fetch --no-tags origin refs/heads/codex/mindquiz-development
 git rev-list --left-right --count HEAD...FETCH_HEAD
+git branch --list codex/mindquiz-development
+```
+
+下列两种情况选其一。执行前确认 FETCH_HEAD 仍与刚查到的研发远端一致。若本地已有研发分支，先与远端比较，不强制切换、覆盖或重置。
+
+**只读核对**　有并行或分叉时保留原进度，隔离检查。
+
+```sh
 git worktree add --detach ../mq-inspect FETCH_HEAD
 cd ../mq-inspect
+```
+
+**新建研发工作树**　仅在本地没有该分支、基线无分叉且已确认需要开发时，从上述原目录执行。单分支克隆以后仍要显式 fetch 研发分支。
+
+```sh
+git worktree add --no-track -b codex/mindquiz-development ../mq-development FETCH_HEAD
+cd ../mq-development
 ```
 
 **下一个动作**　在已确认的研发检出使用 Node.js 22，运行下列命令。第一条核对当前指南、固定脚本、默认范围与清单。第二条输出工作区预览地址，使用该行完整的环回网址，按 Ctrl+C 停止。它读取本地源码和开发样式，不能用于候选签收。无需根目录 npm 安装。
@@ -30,6 +45,8 @@ node scripts/serve-product-candidate.mjs
 ```
 
 **优先 MQD-116**　在负责人 Windows 或 VS Code 终端按 [RC15 首段](RC15.md) 原样运行，先选 five。用虚构答卷，答两题保存，退出并从同一地址恢复。按 3421422313 看到狐狸，核对 5 笔分数、默认邀请与主动具名卡，保存摘要，在同一端口重开历史并停止服务。按 [RC10](RC10-EXTERNAL-ACCEPTANCE.md) 核对清单、设备、启动与停止、首个卡点。没有本人结果时保持 BLOCKED。禁止代签，外部 ZIP 接收单独记。已有结果先核版本与范围，若出现失败仅复现该步骤。
+
+**题库与独立内容**　按 [RC15](RC15.md) 选 `workbench`，从检查器进入「打开草稿工作台」。为来源测试取新 ID，选择「复制来源」或「空白新建」。编辑题目、权重与报告，校验存版、预览、分别导出所需 JSON。在空白页重新导入并「恢复为新版本」，再核对[答卷与计分](evidence/v43/workbench.json)。新稿需人工核对内容、版权、版本与准入登记。只体验既有 [D 单项](RC26-CANDIDATE-SCOPES.md)时单独选择 `night-shop` 或 `resume-task`。`v32` 打开十二项，`pair-turn` 为单独的同屏练习。
 
 开发者复建固定五项时，从上面的研发检出用干净目录，要求 Git 可访问固定提交、Node.js 22 与 npm。浅克隆缺提交时先按指定完整提交获取历史。最后一条启动后按 Ctrl+C。更多双引擎命令见 [QA](QA.md)。
 

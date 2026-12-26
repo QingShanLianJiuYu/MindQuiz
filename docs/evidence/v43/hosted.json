@@ -150,5 +150,22 @@
     "name": "MindQuiz Windows local delivery",
     "status": "completed",
     "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51882712279"
+  },
+  {
+    "run": 51883840686,
+    "conclusion": "success",
+    "event": "push",
+    "headBranch": "codex/mindquiz-development",
+    "headSha": "70b23914e9a9e948d4227c9a57366e0e06b04d33",
+    "jobs": [
+      {
+        "name": "Windows loopback package and launcher",
+        "conclusion": "success",
+        "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51883840686/job/160409280187"
+      }
+    ],
+    "name": "MindQuiz Windows local delivery",
+    "status": "completed",
+    "url": "https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51883840686"
   }
 ]

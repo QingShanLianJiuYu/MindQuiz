@@ -6092,9 +6092,10 @@
         "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
         "tests/ci/candidate-guide.test.mjs",
         "tests/ci/rebuild-candidate.ps1",
-        ".github/workflows/windows-delivery.yml"
+        ".github/workflows/windows-delivery.yml",
+        "docs/TASK_QUEUE.json"
       ],
-      "tested_code": "da76c3dfa4710a1bba943d834371d1b3941a27f0",
+      "tested_code": "70b23914e9a9e948d4227c9a57366e0e06b04d33",
       "evidence": [
         "docs/evidence/v43/owner-guide.json",
         "docs/evidence/v43/profiles.json",
