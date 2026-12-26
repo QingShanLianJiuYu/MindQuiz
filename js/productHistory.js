@@ -2,13 +2,15 @@ import { candidateHistoryPractices, hasCandidateSummary, observeCandidateHistory
 import { getCandidateTest } from './productContent.js';
 import { localSummaryText, renderCandidateHistory, renderRemovalPrompt } from './productView.js';
 
+const unverifiedSummary = '暂时无法确认这份摘要是否还在本机。请稍后核对历史或重试保存。';
+
 // Update just the save receipt. A background tab must not reset scroll, keyboard
 // focus, an open explanation or the user's choice on the share screen.
 function reconcileSavedReport(attempt, modalContent, history) {
   if (!attempt?.saved || hasCandidateSummary(attempt.report, history)) return;
   attempt.saved = false;
   attempt.reportNotice = !history.readable || history.partial
-    ? '暂时无法确认这份摘要是否还在本机。请稍后核对历史或重试保存。'
+    ? unverifiedSummary
     : '其他页面已更新本机历史。这份结果可以重新保存。';
   if (attempt.screen !== 'report') return;
   const save = modalContent.querySelector('[data-action="candidate-save"]');
@@ -203,6 +205,10 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
       } else {
         // Read once for both surfaces. Never reuse this as consent to replace.
         const history = refresh();
+        if (attempt.reportNotice === unverifiedSummary && history.readable && !history.partial) {
+          attempt.reportNotice = '已重新读取本机历史。本次核对没有保存或替换摘要。';
+          modalContent.querySelector('.mq-report-tools [role="status"]').textContent = attempt.reportNotice;
+        }
         showLookup(lookup, localSummaryText(history, attempt.test.id), history.readable && !history.partial);
       }
       lookup.focus({ preventScroll: true });

@@ -218,6 +218,7 @@ async function afterSave(tabs, replace, denyRead = false) {
     const initial = await history(first);
     await lookup.press('Enter');
     assert.match(await tools.innerText(), /狼/);
+    assert.doesNotMatch(await tools.innerText(), /无法确认/, 'Successful retry must retire the failed read notice');
     assert.equal(await first.locator('[data-result-key="dolphin"]').count(), 1);
     await tools.getByRole('button', { name: '收起本机摘要' }).press('Enter');
     assert.doesNotMatch(await tools.innerText(), /狼/);

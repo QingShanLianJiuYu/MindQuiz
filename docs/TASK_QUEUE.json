@@ -6797,16 +6797,17 @@
         "js/productHistory.js",
         "js/productReportPresentation.js",
         "js/productView.js",
-        "tests/ci/product-summary-conflicts-browser.mjs"
+        "tests/ci/product-summary-conflicts-browser.mjs",
+        "css/product-candidate.css"
       ],
       "evidence": [
         "docs/evidence/v49/README.md",
         "docs/evidence/v49/history/before.json"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。原版在 saved-unreadable 新断言得到 0 个核对按钮。干净复建后重放完整驱动、键盘和并发。"
+      "next": "已实现待验证。53bcfe4 的只读核对通过两引擎独立检查，但曾保存后单次拒读的恢复仍显示旧警告。新断言已在该版复现，重建后复核全部路径。"
     }
   ]
 }
