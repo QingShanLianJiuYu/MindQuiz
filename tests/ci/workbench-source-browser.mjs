@@ -92,6 +92,14 @@ async function previous(id, copy, version, digest) {
   return old;
 }
 
+// Original downloads from 53bcfe4. Migrating a source must not substitute
+// today's report text for the author's copy, even when the input ID matches.
+async function archivedDraft(filename, digest) {
+  const bytes = await readFile(new URL('./fixtures/workbench-53bcfe4/' + filename, import.meta.url));
+  assert.equal(sha(bytes), digest);
+  return JSON.parse(bytes);
+}
+
 function progress(draft) {
   const ordered = (_, value) => !value || typeof value !== 'object' || Array.isArray(value) ? value
     : Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]]));
@@ -104,7 +112,12 @@ async function migrations(browser) {
   page.setDefaultTimeout(7000);
   const prompts = [], errors = [], results = [];
   page.on('pageerror', error => errors.push(error.message));
-  page.on('dialog', async dialog => { prompts.push(dialog.message()); await dialog.accept(); });
+  let approve = false;
+  page.on('dialog', async dialog => {
+    prompts.push(dialog.message());
+    if (approve) await dialog.accept();
+    else await dialog.dismiss();
+  });
   await page.goto(site.origin + '/content-workbench/');
   const partial = { ...original, name: '' };
   const badHash = JSON.parse(progress(partial).buffer);
@@ -123,23 +136,55 @@ async function migrations(browser) {
   }
   const communication = await previous('communication-style', 'previous-conversation', 2,
     '50cf3c497f68ae463368d5c1bc317e2ecd71440882cd9cdd4fddb2c562dc01bb');
-  const happiness = await previous('happiness-source', 'happiness-source', 1,
-    '8f63b8fd2720b3b69e0dab21b16b423568212ea61f68e4f64afbd1a4bdd622c1');
+  const happinessV2 = await archivedDraft('happiness-source-v1.json',
+    'b891c1fffeb4f6031742a5933b254657474b16d53c10d4fc4c02e29fd6d7edbf');
+  const happiness = structuredClone(happinessV2);
+  happiness.source.versions.report = 'happiness-source-p02-r02-report-v1';
+  happiness.versions.content = 'happiness-source-workbench-content-f628d58506d6ec7e5c1f8a5a5bad3eef069c63721052c4c4d187f4fc10ad1739';
+  assert.equal(sha(JSON.stringify(happiness)), '8f63b8fd2720b3b69e0dab21b16b423568212ea61f68e4f64afbd1a4bdd622c1');
+  const team = await archivedDraft('previous-team-v1.json',
+    '0aa75701b308e2e33d393055fcc26eec16159138d558c3363024465b38618399');
+  // The team source has its own p03 content and scoring. Changing either
+  // axis or borrowing another report must fail even with valid file digests.
+  for (const versions of [
+    { content: 'meeting-role-p02-r01-content-v1' },
+    { scoring: 'p02-r01-weighted-highest-ties-v1' },
+    { report: 'happiness-source-p02-r02-report-v2' },
+  ]) {
+    const invalid = structuredClone(team);
+    Object.assign(invalid.source.versions, versions);
+    for (const input of [json(await versionDraft(invalid)), progress({ ...invalid, name: '' })]) {
+      await choose(page, '#upgrade-file', input);
+      assert.match(await feedback(page), /仅支持/);
+      assert.ok(await page.locator('#welcome').isVisible());
+      assert.deepEqual(prompts, []);
+    }
+  }
+  const happyContent = 'happiness-source-workbench-content-f9c718085bef70e779e8fe49659eb27672f6b31cfc3036e090ab8b6663311a85';
   for (const [old, version, content] of [
     [original, 3, expected.versions.content], [archivedV2, 3, expected.versions.content],
     [communication, 3, 'previous-conversation-workbench-content-2a10e69e8d9ac913cdfc201d9f01e7bc5a1c8df6823c291a7a5eeff22f62c466'],
-    [happiness, 2, 'happiness-source-workbench-content-93e96ac0040e4525d316cfca7484b3e9357c16b37ed9a1761e7e4d0d55d3908f'],
+    [happiness, 3, happyContent], [happinessV2, 3, happyContent],
+    [team, 2, 'previous-team-workbench-content-ba2aeb980394786c09c0ad5d2acb4baf38484da50b81e824bfc0d1b767e22b1e'],
   ]) {
     const next = structuredClone(old);
     next.revision++;
-    next.source.versions.report = old.source.id + '-p02-r02-report-v' + version;
+    next.source.versions.report = old.source.versions.report.replace(/v\d+$/u, 'v' + version);
     next.versions.content = content;
     const unfinished = { ...old, name: '', revision: old.revision + 1 };
     for (const input of [json(old), progress(unfinished)]) {
       await choose(page, '#import-file', input);
       assert.match(await feedback(page), /来源/);
+      approve = false;
+      await choose(page, '#upgrade-file', input);
+      assert.equal(prompts.length, 1, old.source.versions.report);
+      const declined = prompts.pop();
+      assert.ok(await page.locator('#welcome').isVisible());
+      assert.deepEqual(await history(page), []);
+      approve = true;
       await choose(page, '#upgrade-file', input);
       assert.equal(prompts.length, 1);
+      assert.equal(prompts[0], declined);
       assert.ok(prompts.pop().includes('报告从 ' + old.source.versions.report.split('-').at(-1) + ' 更新到 v' + version));
       assert.ok(await guardsClose(page));
       if (input.name.endsWith('.progress.json')) {
@@ -161,6 +206,10 @@ async function migrations(browser) {
       const full = await download(page);
       assert.deepEqual(JSON.parse(full.buffer), next);
       results.push({ from: old.source.versions.report, input: input.name, sha256: sha(full.buffer) });
+      await page.reload();
+      await choose(page, '#import-file', full);
+      assert.match(await status(page), /草稿.*文件已核对/);
+      assert.deepEqual((await download(page)).buffer, full.buffer);
       await page.reload();
     }
   }

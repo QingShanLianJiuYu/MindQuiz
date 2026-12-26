@@ -789,10 +789,12 @@ async function verifyHistory(page, site, filename, id, expected) {
   assert.deepEqual(Object.keys(summary.version).sort(), ['content', 'report', 'scoring']);
   assert.ok(summary.winners.every(winner => Object.keys(winner).sort().join(',') === 'key,name'));
   if (id === 'communication-style') assert.equal(summary.version.report, 'communication-style-p02-r02-report-v3');
+  if (id === 'happiness-source') assert.equal(summary.version.report, 'happiness-source-p02-r02-report-v3');
   assert.deepEqual(summary.winners.map(winner => winner.key).sort(), expected.keys, 'only the exact winner summaries are saved');
   if (id === 'ei-person' || id === 'meeting-role') {
     for (const version of ['content', 'scoring', 'report']) {
-      assert.equal(summary.version[version], `${id}-p03-r01-${version}-v1`);
+      const revision = id === 'meeting-role' && version === 'report' ? 2 : 1;
+      assert.equal(summary.version[version], `${id}-p03-r01-${version}-v${revision}`);
     }
   }
   await page.goto(site.url + '#history-section');

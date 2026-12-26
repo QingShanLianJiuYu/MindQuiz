@@ -151,27 +151,33 @@ test('history practices require a complete, unambiguous match with the bundled e
 });
 
 // SHA-256 of JSON [key, name, action] rows sorted by key, extracted from
-// a9c5c2b before the report revisions. No current action is the source of an old one.
+// a9c5c2b and 88f2ebd. No current action is the source of an old one.
 for (const [id, revision, digest] of [
   ['spirit-animal', 2, '34a33daf48604bda74a088f767776cb3742967d4b55e1783fb639e5b77b5021a'],
   ['communication-style', 2, '5afb6cb7c7e3819ec8706dbd5e94deb5c959c740432454dbf1e4489362cf3203'],
   ['happiness-source', 1, '5a9da1c60b559b3768c7c00e56a9a903b0918af002a1e0cbf1f24d931f4747b1'],
+  ['happiness-source', 2, '5a9da1c60b559b3768c7c00e56a9a903b0918af002a1e0cbf1f24d931f4747b1'],
+  ['meeting-role', 1, '04a8a67bc1154d513f42dee66bdb6ba955dbc4bee26912d656e537ddd0590e5a'],
 ]) {
   const current = getCandidateTest(id);
+  const team = id === 'meeting-role';
+  const series = team ? 'p03-r01' : 'p02-r02';
+  const currentRevision = team ? 2 : 3;
+  const firstRevision = team || id === 'happiness-source' ? 1 : 2;
   const version = {
-    content: `${id}-p02-r01-content-v1`,
-    scoring: 'p02-r01-weighted-highest-ties-v1',
-    report: `${id}-p02-r02-report-v${revision}`,
+    content: `${id}-${team ? 'p03' : 'p02'}-r01-content-v1`,
+    scoring: team ? 'meeting-role-p03-r01-scoring-v1' : 'p02-r01-weighted-highest-ties-v1',
+    report: `${id}-${series}-report-v${revision}`,
   };
   const winners = Object.keys(current.results).sort().map(key => ({ key, name: current.results[key].name }));
   const row = { testId: id, testName: current.name, version, winners, completedAt: '2026-12-01T00:00:00.000Z' };
 
-  test(`${id} reads every previous action independently of the current report without modifying history`, context => {
+  test(`${id} v${revision} reads every previous action independently of the current report without modifying history`, context => {
     const bytes = JSON.stringify([row]);
     const storage = useLocalStorage(context, { [historyKey]: bytes });
     const { records: [stored] } = readCandidateHistory();
     assert.deepEqual(stored, row);
-    assert.deepEqual(current.versions, { ...version, report: `${id}-p02-r02-report-v${revision + 1}` });
+    assert.deepEqual(current.versions, { ...version, report: `${id}-${series}-report-v${currentRevision}` });
     const archived = candidateHistoryPractices(stored, {
       ...current, get results() { assert.fail('Archived actions must come from their original edition'); },
     });
@@ -192,11 +198,11 @@ for (const [id, revision, digest] of [
     assert.equal(storage.getItem(historyKey), bytes);
   });
 
-  test(`${id} rejects lookalike editions and a partially matching historical tie`, () => {
+  test(`${id} v${revision} rejects lookalike editions and a partially matching historical tie`, () => {
     const lookup = changes => candidateHistoryPractices({ ...row, ...changes }, current);
     for (const change of [
-      { report: `${id}-p02-r02-report-v${revision - 1}` },
-      { report: `${id}-p02-r02-report-v${revision + 2}` },
+      { report: `${id}-${series}-report-v${firstRevision - 1}` },
+      { report: `${id}-${series}-report-v${currentRevision + 1}` },
       { report: version.report + ' ' }, { content: version.content + '-copy' },
       { scoring: version.scoring + '-copy' }, { extra: 'unknown' },
     ]) assert.deepEqual(lookup({ version: { ...version, ...change } }), []);

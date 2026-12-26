@@ -6808,6 +6808,75 @@
       "blocker": null,
       "unblock_when": null,
       "next": "已实现待验证。53bcfe4 的只读核对通过两引擎独立检查，但曾保存后单次拒读的恢复仍显示旧警告。新断言已在该版复现，重建后复核全部路径。"
+    },
+    {
+      "id": "MQD-203",
+      "stage": "V4.10",
+      "title": "让报告解释和使用建议相符，区分意愿与回忆",
+      "user_value": "当分数全来自偏好时不预设经历，小行动能按照同一套说法执行。",
+      "track": "A",
+      "priority": "P2",
+      "depends_on": [
+        "MQD-184",
+        "MQD-185"
+      ],
+      "status": "RUNNING",
+      "started_from": "88f2ebdb5b4df289e2b5b309d0e9fd17fc76ea18",
+      "tested_code": null,
+      "acceptance": [
+        "复核 243212、232323、31425 和 11111 及所有并列和单项，原问题、权重、得分、行动不变",
+        "幸福 v3 和团队 v2 解释单独核对，保存旧版历史仍能查看旧行动，不误认新版本",
+        "复算 4096 和 3125 种组合，区分全由意愿题贡献和混合证据，两引擎实读并核对旧版"
+      ],
+      "files": [
+        "js/productContent.js",
+        "js/productTeamContent.js",
+        "js/productStorage.js",
+        "js/productView.js",
+        "tests/ci/product-content.test.mjs",
+        "tests/ci/product-expansion.test.mjs",
+        "tests/ci/product-storage.test.mjs",
+        "tests/ci/product-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v410/README.md",
+        "docs/evidence/v410/before/README.md"
+      ],
+      "attempts": 2,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。9 项新断言在旧版失败，首版提示丢失可选回忆边界，修改后 151 项通过。复算 7221 份并复核含偏好提示的实际报告。"
+    },
+    {
+      "id": "MQD-204",
+      "stage": "V4.10",
+      "title": "旧版幸福和团队工作台文件经明确同意后迁移",
+      "user_value": "作者仍可恢复原有工作，避免版本变化时覆盖稿件或混用旧报告。",
+      "track": "D",
+      "priority": "P1",
+      "depends_on": [
+        "MQD-196"
+      ],
+      "status": "RUNNING",
+      "started_from": "88f2ebdb5b4df289e2b5b309d0e9fd17fc76ea18",
+      "tested_code": null,
+      "acceptance": [
+        "幸福 v1、v2 和团队 v1 来源均须匹配原题面计分，普通导入和候选准入仍严格",
+        "完整和未完成稿、取消、改造来源及错误路径可复验，新版本不替换原件，重新导出并核对"
+      ],
+      "files": [
+        "scripts/content-workbench/editor.js",
+        "scripts/content-workbench/index.html",
+        "tests/ci/workbench-source-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v410/README.md",
+        "docs/evidence/v410/before/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。已保留 53bcfe4 的原件并补迁移路径。在集成后的 v32 实跑两引擎和独立准入拒绝。"
     }
   ]
 }

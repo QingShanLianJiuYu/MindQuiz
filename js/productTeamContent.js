@@ -56,7 +56,7 @@ export function createTeamContribution(question) {
     versions: {
       content: 'meeting-role-p03-r01-content-v1',
       scoring: 'meeting-role-p03-r01-scoring-v1',
-      report: 'meeting-role-p03-r01-report-v1',
+      report: 'meeting-role-p03-r01-report-v2',
     },
     questions,
     results: {
@@ -84,7 +84,7 @@ export function createTeamContribution(question) {
         rationale: '回看原始通知、核对工具数量和查看原书，都属于这次的核实信息方向。',
         example: '公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。',
         strength: '某个细节会改变小组安排时，查到出处能给后续决定提供一个共同的起点。',
-        limitation: '暂时查不到可靠来源时，把状态写成「待确认」，再约一个复查点。',
+        limitation: '暂时查不到可靠来源时，先标为「待核对」，等查到原件再更新。',
         action: '挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。',
       },
       coordination: {

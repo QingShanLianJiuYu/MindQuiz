@@ -234,7 +234,9 @@ const reportUpgrades = new Map([
   ['spirit-animal-p02-r02-report-v1', 'spirit-animal-p02-r02-report-v3'],
   ['spirit-animal-p02-r02-report-v2', 'spirit-animal-p02-r02-report-v3'],
   ['communication-style-p02-r02-report-v2', 'communication-style-p02-r02-report-v3'],
-  ['happiness-source-p02-r02-report-v1', 'happiness-source-p02-r02-report-v2'],
+  ['happiness-source-p02-r02-report-v1', 'happiness-source-p02-r02-report-v3'],
+  ['happiness-source-p02-r02-report-v2', 'happiness-source-p02-r02-report-v3'],
+  ['meeting-role-p03-r01-report-v1', 'meeting-role-p03-r01-report-v2'],
 ]);
 async function upgradeReport(file) {
   const json = await readJson(file);
@@ -243,10 +245,11 @@ async function upgradeReport(file) {
   if (!progress && !await verifyVersions(old)) throw new Error('内容与版本摘要不一致，请检查旧文件。');
   const current = tests.find(test => test.id === old.source?.id);
   const previous = old.source?.versions;
-  if (!current || previous.content !== current.id + '-p02-r01-content-v1' ||
-      previous.scoring !== 'p02-r01-weighted-highest-ties-v1' ||
+  const team = current?.id === 'meeting-role';
+  if (!current || previous.content !== (team ? 'meeting-role-p03-r01-content-v1' : current.id + '-p02-r01-content-v1') ||
+      previous.scoring !== (team ? 'meeting-role-p03-r01-scoring-v1' : 'p02-r01-weighted-highest-ties-v1') ||
       reportUpgrades.get(previous.report) !== current.versions.report) {
-    throw new Error('仅支持灵魂动物报告 v1、v2，沟通风格报告 v2 和幸福来源报告 v1。当前版本请使用普通导入。');
+    throw new Error('仅支持灵魂动物和幸福来源报告 v1、v2，沟通风格报告 v2，团队协作报告 v1。当前版本请使用普通导入。');
   }
   if (old.id === draft?.id) throw new Error('这项测试已在编辑，请在独立标签页迁移。');
   const candidate = structuredClone(old);

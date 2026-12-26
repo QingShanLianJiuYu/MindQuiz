@@ -324,6 +324,7 @@ function reportEntry(test, winner, format, tied) {
   const caption = numbered && tied ? winner.headline : (tied || !winner.basis) && roleCaption;
   function block([key, heading]) {
     if (key === 'evidence' && !winner.evidence.length) return '';
+    if (key === 'example' && winner.preferenceOnly) heading = '想象一个你期待的片段';
     const content = key === 'evidence' ? reportEvidence(test, winner.evidence, winner.basis) : `<p>${text(winner[key])}</p>`;
     return `<section class="mq-report-block${key === 'action' ? ' mq-action-note' : ''}" data-report-block="${key}">
         <h4>${heading}</h4>${content}
@@ -337,6 +338,7 @@ function reportEntry(test, winner, format, tied) {
       ${caption ? `<p class="mq-result-headline">${text(caption)}</p>` : ''}
       ${(tied || winner.basis) && !numbered && winner.rationale ? `<p class="mq-result-rationale">${text(winner.rationale)}</p>` : ''}
       ${score ? `<p class="mq-score-note">${score.note}</p>` : ''}
+      ${winner.preferenceOnly ? '<p class="mq-preference-note">这一项的分数都来自你想做的事或打动你的话。即使最近没有这样的经历，也可以从这个愿望出发。</p>' : ''}
     </div>
     ${tied && test.reportKind === 'character' ? reportArtwork(winner) : ''}
     ${sections.map(block).join('')}

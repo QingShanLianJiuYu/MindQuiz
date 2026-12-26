@@ -357,7 +357,7 @@ const happinessSource = defineCandidate({
     name: '连接与陪伴',
     headline: '留一点时间给想见的人',
     rationale: '选择相处、聊天或彼此陪伴，会给这个主题加分。',
-    example: '愿意的话，在心里挑过去两周的一次相处。是谁在场？哪一处细节让你想留下？',
+    example: '可以回想过去两周和在意的人相处的片刻，或想象下次见面。你最想记住哪个细节？',
     strength: '做完可以留意，让你舒服的是有人在场、被听见，还是一起做了什么。',
     limitation: '能相约的时间会变。如果这周想独处，也可以只把那个片段留在心里。',
     action: '如果想再试一次，这周问候一个你想联系的人，发一句无需及时回复的话。',
@@ -375,8 +375,8 @@ const happinessSource = defineCandidate({
     name: '探索与选择',
     headline: '有一小段时间自己决定',
     rationale: '选择尝试新事、自由安排时间或按自己的方式行动，会给这个主题加分。',
-    example: '愿意的话，想一想过去两周有哪一小段时间是你自己安排的。让你满意的是新体验，还是能自己作主？',
-    strength: '做完可以比较，改变路线与自行决定时间，哪一项本身更让你舒服。',
+    example: '可以回想过去两周自己安排的一段时间，或想象下次散步。吸引你的是试点新鲜事，还是能按自己的节奏来？',
+    strength: '做完想一想，刚才自己选的那一项，有没有让这段时间过得更自在？',
     limitation: '试新事也需要精力。安排已经很多时，可以只调整一个小决定。',
     action: '愿意的话，为一次散步或休息自己挑时间、地点或路线。只改一项就行。',
   },
@@ -389,7 +389,7 @@ const happinessSource = defineCandidate({
     limitation: '很难留出整段安静时，可以只空两分钟。休息的长短不代表生活过得好坏。',
     action: '如果今天有余力，可以留十分钟慢慢喝杯水或听一首歌。也可以先不安排。',
   },
-}, { reportRevision: 2 });
+}, { reportRevision: 3 });
 
 const candidateTests = {
   'spirit-animal': spiritAnimal,
@@ -430,11 +430,15 @@ export function buildCandidateReport(test, result, answers) {
   const resultKeys = Object.keys(test.results);
   if (scoreByKey.size !== resultKeys.length) return null;
   // The two one-vote catalogs use a count, never primary/secondary weights.
-  const counted = (test.reportKind === 'team-contribution' && test.versions?.report === 'meeting-role-p03-r01-report-v1') ||
+  const counted = (test.reportKind === 'team-contribution' && [
+    'meeting-role-p03-r01-report-v1', 'meeting-role-p03-r01-report-v2',
+  ].includes(test.versions?.report)) ||
     (test.reportKind === 'social-recovery' && test.versions?.report === 'ei-person-p03-r01-report-v1');
   const numbered = counted || (test.reportKind === 'character' && test.versions?.report === 'spirit-animal-p02-r02-report-v3') ||
     (test.reportKind === 'communication' && test.versions?.report === 'communication-style-p02-r02-report-v3') ||
-    (test.reportKind === 'reflection' && test.versions?.report === 'happiness-source-p02-r02-report-v2');
+    (test.reportKind === 'reflection' && [
+      'happiness-source-p02-r02-report-v2', 'happiness-source-p02-r02-report-v3',
+    ].includes(test.versions?.report));
   const explainWeights = numbered || (test.reportKind === 'character' &&
     test.versions?.report === 'spirit-animal-p02-r02-report-v2');
   const questionNumbers = numbered ? new Map(test.questions.map((row, index) => [row.id, index + 1])) : null;
@@ -462,6 +466,11 @@ export function buildCandidateReport(test, result, answers) {
     evidence.sort((a, b) => b.weight - a.weight);
     const shown = evidence.slice(0, 2);
     const winner = { key, ...test.results[key], evidence: shown };
+    // Check every scoring option, including secondaries outside the two visible examples.
+    if (test.reportKind === 'reflection' && test.versions?.report === 'happiness-source-p02-r02-report-v3' &&
+        evidence.length && evidence.every(row => ['H-02', 'H-03', 'H-04'].includes(row.questionId))) {
+      winner.preferenceOnly = true;
+    }
     if (explainWeights) {
       // Keep the first example. Break a tie for second place in favor of
       // a primary contribution if neither example would otherwise show one.

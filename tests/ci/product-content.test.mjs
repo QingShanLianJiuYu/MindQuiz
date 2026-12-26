@@ -198,7 +198,7 @@ test('new advice has its own report version and preserves completed-record names
     assert.deepEqual(quiz.versions, {
       content: `${quiz.id}-p02-r01-content-v1`,
       scoring: 'p02-r01-weighted-highest-ties-v1',
-      report: `${quiz.id}-p02-r02-report-v${id === 'happiness-source' ? 2 : 3}`,
+      report: `${quiz.id}-p02-r02-report-v3`,
     });
 
     const results = Object.values(quiz.results);
@@ -323,6 +323,8 @@ test('published answer positions explain every point, including single-choice ne
     ['spirit-animal', '1222223141', 10, ['owl']],
     ['communication-style', '111112', 7, ['direct', 'expressive', 'amiable']],
     ['communication-style', '214234', 10, ['analytical']],
+    ['happiness-source', '243212', 9, ['freedom']],
+    ['meeting-role', '31425', 5, ['verification']],
     ['happiness-source', '232323', 8, ['freedom']],
     ['happiness-source', '214323', 7, ['relational', 'freedom']],
     ['happiness-source', '212323', 7, ['freedom', 'serenity']],
@@ -354,4 +356,31 @@ test('published answer positions explain every point, including single-choice ne
       if (quiz.nearScoreGap) assert.equal(basis.counted, true);
     }
   }
+});
+
+test('reflection distinguishes preference-only contributions and the action works with a single change', () => {
+  for (const [letters, onlyPreferences] of [['ACCCDA', true], ['AADBCC', false]]) {
+    const { quiz, engine, result } = complete({ testId: 'happiness-source', letters });
+    const [current] = buildCandidateReport(quiz, result, engine.answers).winners;
+    assert.equal(current.key, 'freedom');
+    assert.equal(Boolean(current.preferenceOnly), onlyPreferences);
+    assert.match(current.action, /只改一项/);
+    assert.match(current.strength, /自己选的那一项/);
+    const previous = { ...quiz, versions: { ...quiz.versions, report: 'happiness-source-p02-r02-report-v2' } };
+    const [old] = buildCandidateReport(previous, result, engine.answers).winners;
+    assert.deepEqual(old.basis, current.basis);
+    assert.equal(old.preferenceOnly, undefined);
+  }
+});
+
+test('verification uses the same pending label in the action and limit while coordination keeps its own', () => {
+  const { quiz, engine, result } = complete({ testId: 'meeting-role', letters: 'CCCCC' });
+  const [current] = buildCandidateReport(quiz, result, engine.answers).winners;
+  assert.equal(current.key, 'verification');
+  assert.match(current.action, /「待核对」/);
+  assert.match(current.limitation, /「待核对」/);
+  assert.match(quiz.results.coordination.limitation, /「待确认」/);
+  const previous = { ...quiz, versions: { ...quiz.versions, report: 'meeting-role-p03-r01-report-v1' } };
+  const [old] = buildCandidateReport(previous, result, engine.answers).winners;
+  assert.deepEqual(old.basis, current.basis);
 });

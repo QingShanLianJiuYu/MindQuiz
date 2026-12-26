@@ -193,7 +193,7 @@ for (const contract of contracts) {
     assert.deepEqual(quiz.versions, {
       content: `${contract.id}-p03-r01-content-v1`,
       scoring: `${contract.id}-p03-r01-scoring-v1`,
-      report: `${contract.id}-p03-r01-report-v1`,
+      report: `${contract.id}-p03-r01-report-v${contract.id === 'meeting-role' ? 2 : 1}`,
     });
     quiz.questions.forEach((question, index) => {
       assert.equal(question.id, questionId(contract, index));

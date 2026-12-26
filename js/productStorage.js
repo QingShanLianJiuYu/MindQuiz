@@ -162,15 +162,22 @@ export function readCandidateHistory({ forClear = false } = {}) {
   }
 }
 
-// Exact public actions from a9c5c2b. These editions are only for reading
+// Exact public actions from a9c5c2b and 88f2ebd. These editions are only for reading
 // summaries, never for reconstructing answers or authorizing a new save.
-function freezePracticeEdition(name, versions, results) {
+function freezePracticeEdition(id, name, versions, results) {
   for (const result of Object.values(results)) Object.freeze(result);
-  return Object.freeze({ name, versions: Object.freeze(versions), results: Object.freeze(results) });
+  return Object.freeze({ id, name, versions: Object.freeze(versions), results: Object.freeze(results) });
 }
 
-const previousPracticeEditions = Object.freeze({
-  'spirit-animal': freezePracticeEdition('你的灵魂动物是什么？', {
+const happinessPractices = Object.freeze({
+  relational: { name: '连接与陪伴', action: '如果想再试一次，这周问候一个你想联系的人，发一句无需及时回复的话。' },
+  achievement: { name: '推进与完成', action: '愿意的话，挑一件十五分钟内能做到的小事，结束后想一想自己想保留哪一步。' },
+  freedom: { name: '探索与选择', action: '愿意的话，为一次散步或休息自己挑时间、地点或路线。只改一项就行。' },
+  serenity: { name: '安静与舒缓', action: '如果今天有余力，可以留十分钟慢慢喝杯水或听一首歌。也可以先不安排。' },
+});
+
+const previousPracticeEditions = Object.freeze([
+  freezePracticeEdition('spirit-animal', '你的灵魂动物是什么？', {
     content: 'spirit-animal-p02-r01-content-v1',
     scoring: 'p02-r01-weighted-highest-ties-v1',
     report: 'spirit-animal-p02-r02-report-v2',
@@ -188,7 +195,7 @@ const previousPracticeEditions = Object.freeze({
     lion: { name: '狮子', action: '小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」' },
     snake: { name: '蛇', action: '信息不足又有人催回复时，试说「我还要核对一件事，今晚给你回复」。' },
   }),
-  'communication-style': freezePracticeEdition('你的沟通风格是什么？', {
+  freezePracticeEdition('communication-style', '你的沟通风格是什么？', {
     content: 'communication-style-p02-r01-content-v1',
     scoring: 'p02-r01-weighted-highest-ties-v1',
     report: 'communication-style-p02-r02-report-v2',
@@ -198,26 +205,31 @@ const previousPracticeEditions = Object.freeze({
     expressive: { name: '先说感受与意图', action: '可以说「我有点担心时间太紧，因为人数还没确认。我们先确认谁能来吗？」' },
     amiable: { name: '先听清彼此需求', action: '可以问「现在你想我先听一会儿，还是一起想一个下一步？」' },
   }),
-  'happiness-source': freezePracticeEdition('你的幸福感来源于什么？', {
+  ...[1, 2].map(revision => freezePracticeEdition('happiness-source', '你的幸福感来源于什么？', {
     content: 'happiness-source-p02-r01-content-v1',
     scoring: 'p02-r01-weighted-highest-ties-v1',
-    report: 'happiness-source-p02-r02-report-v1',
+    report: `happiness-source-p02-r02-report-v${revision}`,
+  }, happinessPractices)),
+  freezePracticeEdition('meeting-role', '团队协作时，你愿意先做什么？', {
+    content: 'meeting-role-p03-r01-content-v1',
+    scoring: 'meeting-role-p03-r01-scoring-v1',
+    report: 'meeting-role-p03-r01-report-v1',
   }, {
-    relational: { name: '连接与陪伴', action: '如果想再试一次，这周问候一个你想联系的人，发一句无需及时回复的话。' },
-    achievement: { name: '推进与完成', action: '愿意的话，挑一件十五分钟内能做到的小事，结束后想一想自己想保留哪一步。' },
-    freedom: { name: '探索与选择', action: '愿意的话，为一次散步或休息自己挑时间、地点或路线。只改一项就行。' },
-    serenity: { name: '安静与舒缓', action: '如果今天有余力，可以留十分钟慢慢喝杯水或听一首歌。也可以先不安排。' },
+    framing: { name: '明确议题', action: '下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。' },
+    alternatives: { name: '提出备选', action: '写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。' },
+    verification: { name: '核实信息', action: '挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。' },
+    coordination: { name: '协调需求', action: '问一位受影响的成员「现在还等谁确认哪件事？」记下需求、对接人和当前状态。' },
+    handoff: { name: '落实交接', action: '把一项已经同意的事项记成「交付内容｜谁接收｜何时确认收到」，请接收方看一眼。' },
   }),
-});
+]);
 
 // A tie gets all of its actions from a single matching edition or none at all.
 const practiceTests = new Set(['spirit-animal', 'communication-style', 'happiness-source', 'ei-person', 'meeting-role']);
 export function candidateHistoryPractices(record, test) {
   if (!practiceTests.has(test?.id) || record?.testId !== test.id || record.testName !== test.name ||
       !validVersion(record.version) || !Array.isArray(record.winners) || !record.winners.length) return [];
-  const previous = Object.hasOwn(previousPracticeEditions, test.id) ? previousPracticeEditions[test.id] : null;
-  const edition = previous?.versions.report === record.version.report ? previous : test;
-  if (record.testName !== edition.name || Object.keys(record.version).length !== versionKeys.length ||
+  const edition = previousPracticeEditions.find(item => item.versions.report === record.version.report) ?? test;
+  if (edition.id !== test.id || record.testName !== edition.name || Object.keys(record.version).length !== versionKeys.length ||
       !versionKeys.every(key => Object.hasOwn(record.version, key) && record.version[key] === edition.versions[key])) return [];
   const practices = [];
   const seen = new Set();
