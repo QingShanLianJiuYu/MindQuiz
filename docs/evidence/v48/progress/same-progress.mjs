@@ -73,7 +73,8 @@ try {
   const a=await save('earlier',true);
   await field('summary').fill(latest);
   const b=await save('later',true,false);
-  assert.equal(a.name,b.name);
+  if (mode==='red') assert.equal(a.name,b.name);
+  else assert.notEqual(a.name,b.name);
   assert.notDeepEqual(a.buffer,b.buffer);
   const earlier=JSON.parse(a.buffer).draft,later=JSON.parse(b.buffer).draft;
   assert.deepEqual({...earlier,summary:latest},later);
@@ -96,6 +97,7 @@ try {
   assert.equal(await summary(),latest);
   const same=await upload('same-verified-file',b);
   assert.equal(same.summary,latest);
+  assert.deepEqual(same.confirm,[]);
   assert.deepEqual(same.snapshots,snapshotList);
   await capture('latest');
   const candidate=await upload('different-earlier-file-same-id-and-revision',a);

@@ -43,6 +43,10 @@ let ids = new Set();
 // A progress file and its completed draft can share a revision. Track the
 // immutable object that was actually imported or downloaded, never its number.
 const fileState = new WeakMap();
+// Only remember checksums from validated imports or freshly serialized progress.
+// Compare the full value. The short prefix is for matching files on screen.
+const progressChecksums = new WeakMap();
+const progressLabel = item => progressChecksums.get(item).slice(0, 10);
 const unchecked = item => fileState.get(item) !== 'checked';
 const selected = () => snapshots[Number($('history').value)];
 const exportSnapshot = button('', null, 'export-snapshot');
@@ -84,6 +88,7 @@ function status() {
   $('title').textContent = draft.name || '未命名测试';
   $('status').textContent = draft.id + (partial ? '  /  未完成稿 v' : '  /  草稿 v') + (dirty ? nextRevision() : draft.revision) +
     (dirty ? ' · 有未保存修改' : state === 'requested' ? ' · 已请求导出，请检查下载' : state === 'checked' ? ' · 文件已核对' : ' · 仅在本页，尚未导出') +
+    (partial && !dirty && progressChecksums.has(partial) ? ' · 进度标识 ' + progressLabel(partial) : '') +
     (pending ? ' · 待导出核对的快照 ' + pending : '');
   $('discard').disabled = !dirty;
   $('confirm-download').hidden = dirty || state !== 'requested';
@@ -102,11 +107,16 @@ function setDirty() {
 function wouldLoseWork(keepSnapshots = false) {
   return dirty || (partial && unchecked(partial)) || (!keepSnapshots && snapshots.some(unchecked));
 }
-function canLeave(keepSnapshots = false) {
-  if (!wouldLoseWork(keepSnapshots)) return true;
+function canLeave(keepSnapshots = false, replacement = '') {
+  const atRisk = wouldLoseWork(keepSnapshots);
+  if (!atRisk && !replacement) return true;
   const pending = !keepSnapshots && pendingVersions();
-  return confirm('切换草稿会丢弃本页尚未保存或核对的内容。' +
-    (pending ? '\n请先在版本记录中导出并核对快照 ' + pending + '。' : '') + '\n仍要继续吗？');
+  return confirm([
+    replacement,
+    atRisk && '切换草稿会丢弃本页尚未保存或核对的内容。',
+    pending && '请先在版本记录中导出并核对快照 ' + pending + '。',
+    '仍要继续吗？',
+  ].filter(Boolean).join('\n'));
 }
 window.addEventListener('beforeunload', event => {
   if (!wouldLoseWork()) return;
@@ -212,6 +222,7 @@ async function readJson(file) {
 async function readDraft(file, progress = false) {
   const json = await readJson(file);
   const item = progress ? await parseProgress(json) : parseDraft(json);
+  if (progress) progressChecksums.set(item, JSON.parse(json).sha256);
   inspectSource(item);
   if (!progress && !await verifyVersions(item)) throw new Error('内容与版本摘要不一致。请从原工作台重新导出。');
   return item;
@@ -243,7 +254,7 @@ async function upgradeReport(file) {
   candidate.source.versions.report = current.versions.report;
   inspectSource(candidate);
   // Check the new envelope and size without minting executable versions.
-  if (progress) await serializeProgress(candidate);
+  if (progress) progressChecksums.set(candidate, JSON.parse(await serializeProgress(candidate)).sha256);
   const next = progress ? candidate : await versionDraft(candidate);
   if (next.versions.report !== old.versions.report || next.versions.scoring !== old.versions.scoring) {
     throw new Error('迁移会改变草稿的报告或计分，已取消。');
@@ -268,7 +279,12 @@ async function importDrafts(files) {
         (partial && item.revision < partial.revision))) {
       throw new Error('此进度与当前版本或来源冲突，请在独立标签页恢复。');
     }
-    if (!canLeave(same)) return;
+    const different = same && partial?.revision === item.revision && progressChecksums.has(partial) &&
+      progressChecksums.get(partial) !== progressChecksums.get(item);
+    const replacement = different
+      ? `两份未完成稿都是 v${item.revision}，内容不同。\n将用文件中的进度 ${progressLabel(item)} 替换本页进度 ${progressLabel(partial)}。`
+      : '';
+    if (!canLeave(same, replacement)) return;
     openDraft(item, true, same);
     feedback('已恢复未完成稿。补齐内容、校验并存版后可以预览。');
     return;
@@ -326,6 +342,7 @@ async function saveProgress() {
   const item = structuredClone(draft);
   item.revision = nextRevision();
   const json = await serializeProgress(item);
+  progressChecksums.set(item, JSON.parse(json).sha256);
   partial = item;
   draft.revision = item.revision;
   dirty = false;
@@ -337,7 +354,7 @@ function download(item, progressJson) {
   const blob = new Blob([progressJson ?? JSON.stringify(item)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = item.id + '-v' + item.revision + (progressJson ? '.progress.json' : '.json');
+  a.download = item.id + '-v' + item.revision + (progressJson ? '-' + progressLabel(item) + '.progress.json' : '.json');
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
   fileState.set(item, 'requested');

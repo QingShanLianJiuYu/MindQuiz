@@ -195,6 +195,35 @@ async function incompleteCopy() {
   assert.equal(json(progress).draft.name, '');
   assert.equal((await history(page)).length, 1);
   await blocked(page);
+  const before = await history(page);
+  await edit(page, 'summary', '改从西门出发。');
+  const changed = await download(page, true);
+  const marker = file => json(file).sha256.slice(0, 10);
+  assert.notEqual(changed.name, progress.name, 'Different progress at v2 needs distinguishable filenames');
+  assert.ok(changed.name.includes(marker(changed)) && progress.name.includes(marker(progress)));
+  const legacy = { ...progress, name: 'recovery-dialogue-v2.progress.json' };
+  const prompts = [];
+  let accept = false;
+  page.on('dialog', async dialog => {
+    prompts.push(dialog.message());
+    if (accept) await dialog.accept();
+    else await dialog.dismiss();
+  });
+  await upload(page, changed);
+  assert.deepEqual(prompts, []);
+  await upload(page, legacy);
+  assert.equal(prompts.length, 1);
+  assert.ok(prompts[0].includes(marker(changed)) && prompts[0].includes(marker(progress)));
+  assert.equal(await field(page, 'summary').inputValue(), '改从西门出发。');
+  assert.deepEqual(await history(page), before);
+  assert.deepEqual((await download(page, true)).buffer, changed.buffer);
+  accept = true;
+  await upload(page, legacy);
+  assert.equal(prompts.length, 2);
+  assert.equal(await field(page, 'summary').inputValue(), json(progress).draft.summary);
+  assert.deepEqual((await download(page, true)).buffer, progress.buffer);
+  assert.deepEqual(await history(page), before);
+  notes.sameRevision = { files: [progress.name, changed.name], cancel: true, replace: true, legacy: true };
   await page.close();
 
   const next = await open();
