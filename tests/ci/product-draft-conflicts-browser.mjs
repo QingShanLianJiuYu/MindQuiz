@@ -56,6 +56,98 @@ async function prepare(page, count, retain = true, test = id) {
   return raw;
 }
 
+async function lateRemoval(page) {
+  const old = await prepare(page, fox.length);
+  await page.evaluate(key => {
+    const locks = navigator.locks;
+    const request = locks.request.bind(locks);
+    locks.request = (name, ...args) => {
+      if (name !== key) return request(name, ...args);
+      delete locks.request;
+      return new Promise((resolve, reject) => {
+        window.denyRemoval = () => reject(new DOMException('Removal denied', 'SecurityError'));
+      });
+    };
+  }, 'mindquiz.p02-r01.draft.' + id);
+  await draft(page).press('Space');
+  await page.waitForFunction(() => typeof window.denyRemoval === 'function');
+  await press(page, 'next-question');
+  assert.equal(await control(page, 'candidate-save').count(), 0);
+  await page.evaluate(() => window.denyRemoval());
+  await page.locator('[data-draft-clear-warning]').waitFor();
+  assert.equal(await read(page), old);
+  await control(page, 'open-recommend').first().press('Enter');
+  await page.getByRole('button', { name: '返回上一份报告' }).press('Enter');
+  await page.locator('[data-draft-clear-warning]').waitFor();
+  assert.equal(await read(page), old);
+}
+
+async function refusedClear(first, writer, scenario) {
+  const previous = await prepare(first, 2);
+  await first.evaluate(key => {
+    const remove = Storage.prototype.removeItem;
+    Storage.prototype.removeItem = function (name) {
+      if (this !== localStorage || name !== key) return remove.call(this, name);
+      Storage.prototype.removeItem = remove;
+      throw new DOMException('One refused removal', 'SecurityError');
+    };
+  }, 'mindquiz.p02-r01.draft.' + id);
+  await draft(first).press('Space');
+  const receipt = first.locator('[data-candidate-draft-status]');
+  await receipt.filter({ hasText: /未允许清除|未能清除/ }).waitFor();
+  assert.equal(await draft(first).isChecked(), false);
+  assert.equal(await read(first), previous);
+  await press(first, 'next-question');
+  await select(first, fox[2]);
+  assert.equal(await read(first), previous, 'Declining storage stops automatic writes');
+  const retry = control(first, 'retry-draft-clear');
+  if (scenario === 'refused-finish') {
+    for (let index = 3; index < fox.length; index++) {
+      await press(first, 'next-question');
+      await select(first, fox[index]);
+    }
+    await press(first, 'next-question');
+    const warning = first.locator('[data-draft-clear-warning]');
+    await control(first, 'candidate-save').waitFor();
+    assert.equal(await warning.count(), 1, 'Finishing must not conceal a failed clear');
+    await press(first, 'candidate-save');
+    await first.getByText(/已保存结果摘要到本机历史/).waitFor();
+    assert.match(await warning.innerText(), /介绍页/);
+    await press(first, 'candidate-share');
+    await press(first, 'candidate-share-back');
+    assert.equal(await warning.count(), 1);
+    assert.equal(await read(first), previous);
+    return;
+  }
+  assert.equal(await retry.count(), 1, 'Offer a retry without enabling draft writes');
+  if (scenario === 'refused-replaced') {
+    await intro(writer);
+    await press(writer, 'resume-test');
+    await select(writer, 'A');
+    await writer.waitForFunction(key => JSON.parse(localStorage.getItem(key)).choices['A-02'] === 'A-02-A',
+      'mindquiz.p02-r01.draft.' + id);
+    const replacement = await read(writer);
+    assert.notEqual(replacement, previous);
+    await first.bringToFront();
+    await retry.press('Enter');
+    await receipt.filter({ hasText: /其他页面/ }).waitFor();
+    assert.equal(await read(first), replacement);
+  } else {
+    await draft(first).focus();
+    await first.keyboard.press('Tab');
+    assert.ok(await retry.evaluate(node => node === document.activeElement));
+    await first.keyboard.press('Enter');
+    await receipt.filter({ hasText: '已清除' }).waitFor();
+    assert.equal(await read(first), null);
+    assert.ok(await draft(first).evaluate(node => node === document.activeElement));
+    await press(first, 'go-back');
+    await checkProgress(first, 2, 3, fox[1]);
+    assert.equal(await read(first), null);
+  }
+  assert.equal(await retry.count(), 0);
+  assert.equal(await draft(first).isChecked(), false);
+}
+
 async function staleIntro(first, writer) {
   await intro(first);
   await control(first, 'start-test').waitFor();
@@ -403,7 +495,8 @@ console.log(JSON.stringify({ engine: engine.name(), version: browser.version(),
   digest: createHash('sha256').update(manifest).digest('hex') }));
 try {
   for (const scenario of ['save-again', 'idle-clear', 'idle-edit', 'intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
-    'revised-restart', 'revised-resume', 'cleared-resume', 'exit-continue', 'exit-confirm', 'exit-repeat', 'large-exit', 'exit-large', 'large-receipt']) {
+    'revised-restart', 'revised-resume', 'cleared-resume', 'exit-continue', 'exit-confirm', 'exit-repeat', 'large-exit', 'exit-large', 'large-receipt',
+    'refused-clear', 'refused-replaced', 'refused-finish', 'late-removal']) {
     const viewport = scenario === 'large-exit' ? { width: 320, height: 568 }
       : ['exit-large', 'large-receipt'].includes(scenario) ? { width: 568, height: 320 } : { width: 375, height: 812 };
     const touch = scenario === 'large-exit' || scenario === 'exit-repeat';
@@ -422,6 +515,8 @@ try {
       else if (scenario.startsWith('exit-')) await revisedExit(first, writer, scenario);
       else if (scenario === 'large-exit') await largeExit(first);
       else if (scenario === 'large-receipt') await largeReceipt(first);
+      else if (scenario === 'late-removal') await lateRemoval(first);
+      else if (scenario.startsWith('refused-')) await refusedClear(first, writer, scenario);
       else await staleAnswer(first, writer, scenario);
       console.log(JSON.stringify({ scenario, passed: true }));
     } catch (error) {

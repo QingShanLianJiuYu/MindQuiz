@@ -5,6 +5,9 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
   // Recommendation previews reuse the same report object. Keep only section
   // names for its lifetime, separate from summaries, answers and card consent.
   const reading = new WeakMap();
+  // The warning belongs to this report, independent of summary receipts.
+  // Keep no draft bytes when the user previews a recommended test.
+  const clearWarnings = new WeakMap();
 
   function sectionKey(section) {
     const entry = section.closest('[data-result-key], [data-near-key]');
@@ -29,6 +32,16 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
       notice: attempt.reportNotice,
       relatedTests,
     });
+    if (attempt.draftClearWarning) clearWarnings.set(attempt.report, attempt.draftClearWarning);
+    const warning = clearWarnings.get(attempt.report);
+    if (warning) {
+      const note = document.createElement('p');
+      note.className = 'mq-notice';
+      note.dataset.draftClearWarning = '';
+      note.setAttribute('role', 'status');
+      note.textContent = warning;
+      modalContent.querySelector('.mq-report-heading').after(note);
+    }
     revealLookup();
     const expanded = reading.get(attempt.report);
     if (expanded) {

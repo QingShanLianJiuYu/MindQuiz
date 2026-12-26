@@ -122,7 +122,7 @@ export function projectCandidateEntry(js, parseModule) {
   const modalHandler = modalEvent.consequent.body[0].expression.arguments[1].body;
   const modalSwitch = take(modalHandler.body, node => node.type === 'SwitchStatement', 'modal action switch');
   const allowedActions = ['close-modal', 'start-test', 'select-option', 'go-back', 'next-question',
-    'candidate-draft', 'resume-test', 'restart-test', 'retry-test', 'go-home', 'open-recommend'];
+    'candidate-draft', 'retry-draft-clear', 'resume-test', 'restart-test', 'retry-test', 'go-home', 'open-recommend'];
   const actionCases = allowedActions.map(action => take(modalSwitch.cases, item => item.test?.value === action, action));
   assert.ok(actionCases.every(item => item.consequent.at(-1)?.type === 'BreakStatement' ||
     item.consequent.length === 1 && item.consequent[0].type === 'BlockStatement' &&

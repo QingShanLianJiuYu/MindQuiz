@@ -277,6 +277,12 @@ function forceCloseModal() {
 function draftExitNotice(attempt) {
   const changed = { changed: true, message: '无法确认本机进度与本页一致。本页未保存的选择会在退出后丢失。' };
   if (attempt?.draftInterrupted) return changed;
+  if (attempt?.draftWrite && !attempt.draftEnabled) {
+    return { message: '正在清除本机进度。请稍后再退出。' };
+  }
+  if (attempt?.draftClearFailed) {
+    return { message: '未能清除旧进度。可继续答题并重试清除。未保存的选择会在退出后丢失。' };
+  }
   if (!attempt?.draftEnabled) {
     const previous = attempt?.draftCursor?.raw ? '如有已保存的进度，可在测试介绍页查看。' : '';
     return { message: '本次答题未保存的选择会在退出后丢失。' + previous };
@@ -465,6 +471,7 @@ function showCurrentQuestion(message = '') {
       renderVisual: research?.renderVisual,
     });
     if (attempt.draftWrite) modalContent.querySelector('.mq-draft')?.setAttribute('aria-busy', 'true');
+    if (attempt.draftClearFailed) showDraftNotice(attempt.draftNotice, false, true);
   } else {
     renderQuestion(currentTestData, engine.currentIndex, selected, modalContent);
   }
@@ -746,7 +753,7 @@ function stopDraftSaving(attempt, message) {
   showDraftNotice(attempt.draftNotice, !attempt.draftInterrupted);
 }
 
-function showDraftNotice(message, reveal = true) {
+function showDraftNotice(message, reveal = true, retryClear = false) {
   const control = modalContent.querySelector('[data-action="candidate-draft"]');
   if (!control) return;
   const label = control.closest('label');
@@ -760,34 +767,54 @@ function showDraftNotice(message, reveal = true) {
   // A notice carried over from the preceding question can be below the help text.
   if (label.nextElementSibling !== status) label.after(status);
   status.textContent = message;
+  label.parentElement.querySelector('[data-action="retry-draft-clear"]')?.remove();
+  let retry;
+  if (retryClear) {
+    retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'mq-button';
+    retry.dataset.action = 'retry-draft-clear';
+    retry.textContent = '重试清除进度';
+    status.after(retry);
+  }
   // A late receipt must not pull a reader back from the question or an exit decision.
   if (!reveal || document.activeElement !== control) return;
   const box = control.getBoundingClientRect();
-  const bottom = status.getBoundingClientRect().bottom;
+  const bottom = (retry ?? status).getBoundingClientRect().bottom;
   if (box.top >= 0 && box.bottom <= innerHeight && bottom > innerHeight) {
     modalContent.scrollTop += Math.max(0, Math.min(box.top - 7, bottom - innerHeight + 7));
   }
 }
 
-async function setCandidateDraft(enabled) {
+async function setCandidateDraft(enabled, retry = false) {
   const attempt = attemptLifecycle.current;
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering' || isResearchTest(attempt.test)) return;
+  if (retry && (!attempt.draftClearFailed || attempt.draftEnabled)) return;
   attempt.draftInterrupted = false;
+  attempt.draftClearFailed = false;
   attempt.draftEnabled = enabled;
   if (enabled) {
     attempt.draftNotice = '';
     showDraftNotice('正在保存本机进度…');
     await persistCandidateDraft(attempt, true);
   } else {
+    // Retry the same reviewed bytes. Do not re-enable saving or read a
+    // newer draft into this page's cursor just to retry its removal.
+    attempt.draftNotice = '正在清除本机草稿…';
+    showDraftNotice(attempt.draftNotice);
+    const removal = product.storage.clearCandidateDraft(attempt.test, attempt.draftCursor);
+    attempt.draftWrite = removal;
+    modalContent.querySelector('.mq-draft')?.setAttribute('aria-busy', 'true');
+    const cleared = await removal;
+    if (!isCurrentAttempt(attempt) || attempt.draftWrite !== removal || attempt.draftEnabled) return;
     attempt.draftWrite = null;
-    modalContent.querySelector('.mq-draft')?.removeAttribute('aria-busy');
-    showDraftNotice('正在清除本机草稿…');
-    const cleared = await product.storage.clearCandidateDraft(attempt.test, attempt.draftCursor);
-    if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering' || attempt.draftEnabled) return;
+    attempt.draftClearFailed = cleared === false;
     attempt.draftNotice = cleared === true ? '已清除本机草稿。'
       : cleared === 'changed' ? '本页已停止保存。其他页面更改的进度未被清除。'
-        : '浏览器未允许清除本机草稿，可稍后重试。';
-    showDraftNotice(attempt.draftNotice);
+        : '旧进度未能清除。本页已停止保存。';
+    if (attempt.phase !== 'answering') return;
+    modalContent.querySelector('.mq-draft')?.removeAttribute('aria-busy');
+    showDraftNotice(attempt.draftNotice, true, attempt.draftClearFailed);
   }
 }
 
@@ -818,14 +845,18 @@ async function publishCandidateReport(attempt, result) {
     showCurrentQuestion('这次结果无法生成，可以返回核对选择或重新开始。');
     return;
   }
-  const cleared = attempt.draftEnabled
-    ? await product.storage.clearCandidateDraft(attempt.test, attempt.draftCursor) : true;
+  // A user may finish before the last removal has settled. Wait for
+  // that decision without issuing another write or retrying implicitly.
+  let cleared = !attempt.draftClearFailed;
+  if (attempt.draftEnabled) cleared = await product.storage.clearCandidateDraft(attempt.test, attempt.draftCursor);
+  else if (attempt.draftWrite) cleared = await attempt.draftWrite;
   if (!isCurrentAttempt(attempt)) return;
   attempt.phase = 'complete';
   attempt.report = report;
-  attempt.reportNotice = cleared === true ? ''
-    : cleared === 'changed' ? '已保留其他页面更改的进度。'
-      : '浏览器未允许移除本机草稿。可在重开时再次清除。';
+  attempt.reportNotice = cleared === 'changed' ? '已保留其他页面更改的进度。' : '';
+  if (cleared === false) {
+    attempt.draftClearWarning = '未能清除本机进度。请回到这项测试的介绍页核对，仍有进度时可选「清除进度并重答」。';
+  }
   product.reportPresentation.show(attempt);
 }
 
@@ -1051,6 +1082,14 @@ if (modalContent) {
       case 'candidate-draft':
         if (product) setCandidateDraft(target.checked);
         break;
+
+      case 'retry-draft-clear': {
+        if (target === document.activeElement) {
+          modalContent.querySelector('[data-action="candidate-draft"]')?.focus({ preventScroll: true });
+        }
+        setCandidateDraft(false, true);
+        break;
+      }
 
       case 'resume-test': {
         if (!product || !currentTestData || isResearchTest(currentTestData)) break;
