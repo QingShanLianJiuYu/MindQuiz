@@ -7914,7 +7914,7 @@
       "priority": "P1",
       "user_value": "同为先讲重点 8 分，婉拒礼物和讨论分工需要不同的第一句。读者可以从自己的主分选项换一个场合试说。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "8a2cad5689c2f5808a902b6376192c42a611cbf3",
       "tested_code": "dab4d2a6720e1fb3463c4cd9485636cd0c28943b",
       "acceptance": [
@@ -7942,12 +7942,13 @@
         "docs/evidence/v419/check/after.json",
         "docs/evidence/v419/size-ch.jsonl",
         "docs/evidence/v419/size-wk.jsonl",
-        "docs/evidence/v419/migration-compare.jsonl"
+        "docs/evidence/v419/migration-compare.jsonl",
+        "docs/evidence/v421/views.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。五项 4cef9194、十二项 e4719d00。独立 20 条迁移和 4096 份复核通过，核对 dab4d2a 的 Linux 52280751845 及真实制品。"
+      "next": "独立题位和 20 份迁移通过。原托管一组取消，969d6a4 六组通过，含四组沟通浏览器与两内核迁移。"
     },
     {
       "id": "MQD-232",
@@ -7960,9 +7961,9 @@
         "MQD-231",
         "MQD-233"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "dab4d2a6720e1fb3463c4cd9485636cd0c28943b",
-      "tested_code": null,
+      "tested_code": "c898c36ef9230367ee1cefc0523dcfdb1e9a2895",
       "acceptance": [
         "干净检出重建六套，核对每套范围、脚本固定提交及摘要、实际清单和工作台入口，保留同屏练习独立版本",
         "从固定命令下载并实际作答，验证换场景、复制、分享隔离、旧摘要与工作台，停止后核对端口",
@@ -7979,12 +7980,18 @@
         "docs/evidence/v420/README.md",
         "docs/evidence/v420/profiles.json",
         "docs/evidence/v420/owner-guide.json",
-        "docs/evidence/v420/rollback/README.md"
+        "docs/evidence/v420/rollback/README.md",
+        "docs/evidence/v420/windows.json",
+        "docs/evidence/v420/launch/five-chromium.jsonl",
+        "docs/evidence/v420/launch/five-webkit.jsonl",
+        "docs/evidence/v420/launch/workbench.jsonl",
+        "docs/evidence/v420/launch/v32-chromium.jsonl",
+        "docs/evidence/v421/hosted.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。c898c36 托管 Windows 八入口、同源回退和十二项原命令已过。five 创建第二页脚本失败已修，继续核对独立重跑、工作台与产品回归。"
+      "next": "87d6267 产品及 a935c98 脚本已核对。原命令三次启停、Windows 八入口、同源回退通过，后继集成通过。"
     },
     {
       "id": "MQD-233",
@@ -7994,9 +8001,9 @@
       "priority": "P1",
       "user_value": "刚刚修改的答案在锁释放后仍无法保存，完成报告时也看不出旧选择可能留在本机。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "dab4d2a6720e1fb3463c4cd9485636cd0c28943b",
-      "tested_code": null,
+      "tested_code": "87d62677b95e475bc6fb04e737142ce6224d5ca0",
       "acceptance": [
         "双页持锁不改动时，写入和清除均不触碰存储，释放后仅由用户主动重试，刷新能恢复正确选择或确认已清除",
         "若真实字节改变或被清除，重试不可覆盖或复活，保留禁存、到期、无锁与读写失败防护",
@@ -8018,12 +8025,13 @@
         "docs/evidence/v420/removed-after.jsonl",
         "docs/evidence/v420/local-v32.json",
         "docs/evidence/v420/replacement/README.md",
-        "docs/evidence/v420/replacement/recheck.jsonl"
+        "docs/evidence/v420/replacement/recheck.jsonl",
+        "docs/evidence/v421/hosted.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。87d6267 托管十二项 Chromium 的 refused-replaced 等待超时。等新值与写入结束后，refused-replaced 和 busy-newer 均过，查后续托管四组 39 条。"
+      "next": "保留原运行等待失败。969d6a4 补等写完的条件后五项、十二项两内核各 39 条通过。"
     },
     {
       "id": "MQD-234",
@@ -8033,9 +8041,9 @@
       "priority": "P1",
       "user_value": "键盘用户从未保存的报告查看邀请图或下一项介绍，关闭预览后还能读完整依据、继续练习刚选的场景。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "c898c36ef9230367ee1cefc0523dcfdb1e9a2895",
-      "tested_code": null,
+      "tested_code": "969d6a4546333b36c8ff0418ddbc333de73d0b7c",
       "acceptance": [
         "两种预览首次 Escape 与各自的返回按钮效果一致，保留报告、主动展开和收起、练习选择及可见焦点，复开分享默认仍为邀请",
         "长按不连续退出，松开后再按可离开普通报告。退出确认和原生前进后退、刷新不改，不新增存储记录",
@@ -8051,12 +8059,14 @@
         "docs/evidence/v421/after.jsonl",
         "docs/evidence/v421/after-wk.jsonl",
         "docs/evidence/v421/fox-chromium.jsonl",
-        "docs/evidence/v421/fox-webkit.jsonl"
+        "docs/evidence/v421/fox-webkit.jsonl",
+        "docs/evidence/v421/navigation.json",
+        "docs/evidence/v421/views.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。沟通双内核、狐狸五项 Chromium 和十二项 WebKit 的预览返回已过，继续核对完整导航、退出确认和分享回归。"
+      "next": "同场景返回对照及托管六组通过。四组各九条，覆盖两种预览、焦点、分享选择和退出。"
     },
     {
       "id": "MQD-235",
@@ -8068,7 +8078,7 @@
       "depends_on": [],
       "status": "RUNNING",
       "started_from": "969d6a4546333b36c8ff0418ddbc333de73d0b7c",
-      "tested_code": null,
+      "tested_code": "94beb912e93019ef1240dc2133ab684ceb45d01c",
       "acceptance": [
         "逐项独立核对 16384 份理论答卷，计分、近分和并列不变。每一条可试安排都有真实的加分选项，单项和两段按题意，最后一题不预设先后",
         "实答 2324314 对 1123132、4141123 对 2114243 和改一题的 4141143，后面题目也可选，切换后复制、预览、返回、重开与存储范围正确",
@@ -8096,23 +8106,26 @@
         "docs/evidence/v422/audit.json",
         "docs/evidence/v422/workbench.jsonl",
         "docs/evidence/v422/five-chromium.jsonl",
-        "docs/evidence/v422/v32-webkit.jsonl"
+        "docs/evidence/v422/v32-webkit.jsonl",
+        "docs/evidence/v422/rollback/README.md",
+        "docs/evidence/v423/audit.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。131 项通过，16384 份理论答卷独立核对，五项 d764db7a 六份和十二项 d61dcde7 两份实答，320 双倍字号与复制复测。核查完整托管与同源回退。"
+      "next": "已实现待验证。94beb91 同源换版通过，托管两组要求旧报告版本而失败。核对 V4.23 严格要求新版的历史与工作台回归。"
     },
     {
       "id": "MQD-236",
-      "stage": "V4.22",
-      "title": "把预览返回和社交恢复新版交给内部体验",
+      "stage": "V4.23",
+      "title": "固定预览返回、社交恢复和取消保存回执，验证内部体验",
       "track": "A",
       "priority": "P1",
       "user_value": "使用固定命令体验最新报告、切换和草稿保护，保留 V4.20 及更早版本的重建依据。",
       "depends_on": [
         "MQD-234",
-        "MQD-235"
+        "MQD-235",
+        "MQD-237"
       ],
       "status": "RUNNING",
       "started_from": "fd8bae75efe075b3906013b09dcdfd728466b861",
@@ -8130,12 +8143,46 @@
       ],
       "evidence": [
         "docs/evidence/v421/README.md",
-        "docs/evidence/v422/README.md"
+        "docs/evidence/v422/README.md",
+        "docs/evidence/v423/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "提交受测源码后干净复建六套，五项、十二项与最终浏览器受测目录逐文件核对。"
+      "next": "从清除回执修复后的干净提交复建六套，逐文件核对受测五项和十二项。固定前保留 V4.20。"
+    },
+    {
+      "id": "MQD-237",
+      "stage": "V4.23",
+      "title": "改答案后立即取消保存，按真实清除结果更新回执",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "不让刚取消保存的人困在等待中。即使上一笔写入仍未完成，也能知道本机是否还留有选择并可主动重试。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "94beb912e93019ef1240dc2133ab684ceb45d01c",
+      "tested_code": null,
+      "acceptance": [
+        "先保存再改选，上一写入未结束时取消，成功后显示已清除，失败或占用时提示并可重试，不残留忙状态",
+        "两页核对字节、确认弹窗和刷新续答，确保其他页的新进度不被删除，保留只按最新意愿操作",
+        "五项模拟与两内核实测，覆盖已结束对照、锁内及等待中、清除被拒和交卷。保持原锁与清除比较"
+      ],
+      "files": [
+        "js/main.js",
+        "tests/ci/product-draft-conflicts-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v423/README.md",
+        "docs/evidence/v423/after-ch.jsonl",
+        "docs/evidence/v423/after-wk.jsonl",
+        "docs/evidence/v423/after-node.jsonl",
+        "docs/evidence/v423/v32-ch.jsonl",
+        "docs/evidence/v423/five-wk.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。五项 8c283438 双内核各三条及 35 条模拟通过。核查托管四组各 44 条、历史与实际交付。"
     }
   ]
 }

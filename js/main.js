@@ -794,9 +794,11 @@ async function persistCandidateDraft(attempt, announce = false) {
   attempt.draftWrite = write;
   modalContent.querySelector('.mq-draft')?.setAttribute('aria-busy', 'true');
   const saved = await write;
-  if (write !== attempt.draftWrite) return;
+  // Changing an answer and opting out can share one lock and one promise.
+  // Once saving is off, leave that promise for the removal's receipt.
+  if (write !== attempt.draftWrite || !attempt.draftEnabled) return;
   attempt.draftWrite = null;
-  if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering' || !attempt.draftEnabled) return;
+  if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return;
   modalContent.querySelector('.mq-draft')?.removeAttribute('aria-busy');
   if (saved === true) {
     if (announce || modalContent.querySelector('[data-candidate-draft-status]')) {

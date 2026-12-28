@@ -31,3 +31,9 @@ node tests/ci/workbench-source-browser.mjs "$V32"
 ```
 
 [最终五项 Chromium](five-chromium.jsonl)与[十二项 WebKit](v32-webkit.jsonl)只抽取 product-action-copy-browser.mjs 的两个新增 socialBreak 场景，加截图而不改断言。4141143、1111331 在 320 × 568、200% 字号检查[选择器](after/picker.png)自然宽度、切换后的[旁听与独处](after/copied.png)、Tab 到复制、模拟剪贴板、分享与 Escape、历史只见通用建议。三向并列另两条不变。完整套件另计。
+
+## 历史版本
+
+[独立换版](rollback/README.md)在一个 Chromium 会话依次切换 87d6267、94beb91、87d6267、94beb91。保存摘要与未完成进度分开核对。旧版能读新版摘要，略去不认识的报告建议。再次升级后可读通用建议。换版未重写记录或延长有效期。
+
+[94beb91 托管](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52287653303)的两组浏览器验证在 verifyHistory 失败。实际保存了社交报告 v2，测试仍要求 v1。后续 [V4.23](../v423/README.md) 对当前社交与团队都严格要求报告 v2、题版和计分 v1，保留旧摘要用例。本目录 audit.mjs 断言 94beb91 时的完整引文，包括原来的双句号。

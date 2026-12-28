@@ -772,11 +772,100 @@ async function removedAtFinish(first, writer) {
   assert.match(message, /进度.*不一致/);
 }
 
+// Delay the next request before it reaches the native lock. A save and
+// a change of consent now share a pending batch, across separate input events.
+const overlap = ['pending-off', 'pending-exit', 'pending-resave', 'pending-newer', 'pending-finish'];
+async function changeConsent(page, writer, scenario) {
+  const finish = scenario === 'pending-finish';
+  const old = await prepare(page, finish ? fox.length : 1);
+  const key = 'mindquiz.p02-r01.draft.' + id;
+  await page.evaluate(({ key, refuse }) => {
+    const request = navigator.locks.request.bind(navigator.locks);
+    navigator.locks.request = (name, options, fn) => {
+      if (name !== key) return request(name, options, fn);
+      delete navigator.locks.request;
+      return new Promise(resolve => {
+        window.allowWrite = () => resolve(request(name, options, fn));
+      });
+    };
+    if (refuse) {
+      const remove = Storage.prototype.removeItem;
+      Storage.prototype.removeItem = function (name) {
+        if (name !== key) return remove.call(this, name);
+        Storage.prototype.removeItem = remove;
+        throw new DOMException('Refuse once', 'SecurityError');
+      };
+    }
+  }, { key, refuse: finish || scenario === 'pending-exit' });
+  const receipt = page.locator('[data-candidate-draft-status]');
+  const retry = control(page, 'retry-draft-clear');
+  await select(page, 'B');
+  await page.waitForFunction(() => typeof window.allowWrite === 'function');
+  await draft(page).press('Space');
+  assert.equal(await draft(page).isChecked(), false);
+  assert.match(await receipt.innerText(), /正在清除/);
+  assert.equal(await read(page), old);
+  let replacement;
+  if (scenario === 'pending-resave') await draft(page).press('Space');
+  if (scenario === 'pending-exit') {
+    await page.keyboard.press('Escape');
+    await page.locator('.confirm-dialog').waitFor();
+    assert.ok(await page.locator('[data-confirm=exit]').isDisabled());
+  }
+  if (scenario === 'pending-newer') {
+    await intro(writer);
+    await press(writer, 'resume-test');
+    await select(writer, 'A');
+    await writer.locator('.mq-draft:not([aria-busy=true])').waitFor();
+    replacement = await read(writer);
+    assert.equal(JSON.parse(replacement).choices['A-01'], 'A-01-A');
+    await page.bringToFront();
+  }
+  if (finish) {
+    await press(page, 'next-question');
+    assert.equal(await control(page, 'candidate-save').count(), 0);
+  }
+  await page.evaluate(() => window.allowWrite());
+  if (finish) {
+    await control(page, 'candidate-save').waitFor();
+    assert.match(await page.locator('[data-draft-clear-warning]').innerText(), /未能清除/);
+    assert.equal(await read(page), old);
+    return;
+  }
+  await page.locator('.mq-draft:not([aria-busy=true])').waitFor();
+  if (scenario === 'pending-exit') {
+    const dialog = page.locator('.confirm-dialog');
+    await dialog.filter({ hasText: '未能清除旧进度' }).waitFor();
+    assert.ok(await dialog.locator('[data-confirm=exit]').isEnabled());
+    await dialog.locator('[data-confirm=cancel]').press('Enter');
+    assert.equal(await read(page), old);
+    assert.match(await receipt.innerText(), /未能清除/);
+    await retry.press('Enter');
+    await receipt.filter({ hasText: /已清除/ }).waitFor();
+  }
+  assert.equal(await retry.count(), 0);
+  assert.equal(await draft(page).isChecked(), scenario === 'pending-resave');
+  if (scenario === 'pending-resave') {
+    assert.match(await receipt.innerText(), /本机已保存进度/);
+    assert.equal(JSON.parse(await read(page)).choices['A-01'], 'A-01-B');
+    await page.reload();
+    await press(page, 'resume-test');
+    await checkProgress(page, 1, 1, 'B');
+  } else if (scenario === 'pending-newer') {
+    assert.match(await receipt.innerText(), /其他页面/);
+    assert.equal(await read(page), replacement);
+    assert.equal(await read(writer), replacement);
+  } else {
+    assert.match(await receipt.innerText(), /已清除本机草稿/);
+    assert.equal(await read(page), null);
+  }
+}
+
 const interruptions = ['busy-save', 'busy-clear', 'busy-newer', 'busy-removed', 'busy-complete', 'update-denied'];
 console.log(JSON.stringify({ engine: engine.name(), version: browser.version(),
   digest: createHash('sha256').update(manifest).digest('hex') }));
 try {
-  for (const scenario of [...interruptions, 'removed-at-finish', 'expired-stale-start', 'expired-refused', 'busy-intro', 'busy-confirm', 'expired-local', 'expired-open', 'expired-replaced', 'save-again', 'idle-clear', 'idle-edit', 'intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
+  for (const scenario of [...interruptions, ...overlap, 'removed-at-finish', 'expired-stale-start', 'expired-refused', 'busy-intro', 'busy-confirm', 'expired-local', 'expired-open', 'expired-replaced', 'save-again', 'idle-clear', 'idle-edit', 'intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
     'revised-restart', 'revised-resume', 'cleared-resume', 'exit-continue', 'exit-confirm', 'exit-repeat', 'large-exit', 'exit-large', 'large-receipt',
     'refused-clear', 'refused-replaced', 'refused-finish', 'late-removal']) {
     const viewport = scenario === 'large-exit' ? { width: 320, height: 568 }
@@ -788,6 +877,7 @@ try {
       const first = await context.newPage();
       const writer = await context.newPage();
       if (interruptions.includes(scenario)) await interrupted(first, writer, scenario);
+      else if (overlap.includes(scenario)) await changeConsent(first, writer, scenario);
       else if (scenario === 'removed-at-finish') await removedAtFinish(first, writer);
       else if (scenario === 'expired-stale-start') await staleEmptyIntro(first, writer);
       else if (scenario === 'expired-refused') await refusedExpiry(first);

@@ -1,0 +1,77 @@
+{
+  "source": "969d6a4546333b36c8ff0418ddbc333de73d0b7c",
+  "job": 161696498197,
+  "groups": [
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "digest": "5925acdc9ac73c4c29db744730cb37e50363e51e57344147bacc1f67d8c7e5ff",
+      "verified": 39
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "digest": "5925acdc9ac73c4c29db744730cb37e50363e51e57344147bacc1f67d8c7e5ff",
+      "verified": 39
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "digest": "be5a9ee4457b8c3cf96697e359f5ebf59a1b77cd66512921c4594b3730014181",
+      "verified": 39
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "digest": "be5a9ee4457b8c3cf96697e359f5ebf59a1b77cd66512921c4594b3730014181",
+      "verified": 39
+    }
+  ],
+  "scenarios": [
+    "busy-save",
+    "busy-clear",
+    "busy-newer",
+    "busy-removed",
+    "busy-complete",
+    "update-denied",
+    "removed-at-finish",
+    "expired-stale-start",
+    "expired-refused",
+    "busy-intro",
+    "busy-confirm",
+    "expired-local",
+    "expired-open",
+    "expired-replaced",
+    "save-again",
+    "idle-clear",
+    "idle-edit",
+    "intro",
+    "finish",
+    "finish-saved",
+    "edit",
+    "go-back",
+    "next-question",
+    "disable",
+    "restart",
+    "repeat-restart",
+    "revised-restart",
+    "revised-resume",
+    "cleared-resume",
+    "exit-continue",
+    "exit-confirm",
+    "exit-repeat",
+    "large-exit",
+    "exit-large",
+    "large-receipt",
+    "refused-clear",
+    "refused-replaced",
+    "refused-finish",
+    "late-removal"
+  ],
+  "relationship": [
+    "ok 1 - chromium relationship preview actual keyboard, privacy and identical invite at desktop",
+    "ok 2 - chromium relationship preview actual touch, short viewport, privacy and different outcome",
+    "ok 1 - webkit relationship preview actual keyboard, privacy and identical invite at desktop",
+    "ok 2 - webkit relationship preview actual touch, short viewport, privacy and different outcome"
+  ]
+}

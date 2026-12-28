@@ -14,3 +14,7 @@ node docs/evidence/v421/escape.mjs "$FIVE" "$OUT" chromium
 
 - [Chromium](after.jsonl) 和 [WebKit](after-wk.jsonl) 的五项 5925acdc… 均恢复第六题开场、展开计分及原焦点，按住 Escape 只返回一次，松开再按可以退出。两种存储均为零条。实屏分别见[探索卡](after/explore-escaped.png)、[分享按钮](after/share-escaped.png)和 [WebKit](after/webkit-share.png)。
 - 新增的狐狸键盘用例在改前五项等待分享触发按钮 6 秒后超时。只选取该场景，改后[五项 Chromium](fox-chromium.jsonl)、[十二项 WebKit](fox-webkit.jsonl)通过，展开和主动收起、先允许再关闭分享、重新打开默认未勾选、返回后的 Tab 与最终回到目录均核对。完整套件在托管环境另记。
+
+## 托管复核
+
+[969d6a4 的六组检查](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52285681268)全部通过。五项 5925acdc、十二项 be5a9ee4 在 Chromium 和 WebKit 各过 [9 条报告返回](navigation.json)和 [39 条草稿检查](hosted.json)。[交互记录](views.json)另含六组键盘焦点、场景切换和两内核各 20 个工作台升级。此处覆盖了沟通和暂忙回执的后续集成。保留 [dab4d2a 取消](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52280751845)和 [87d6267 等待失败](../v420/README.md)的独立记录。

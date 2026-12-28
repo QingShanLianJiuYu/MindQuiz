@@ -446,7 +446,7 @@ async function socialBreak(browser, digits) {
     const selected = tie ? 'SR-06-C' : 'SR-06-D';
     await picker.selectOption(selected);
     assert.equal(await cue.isVisible(), !tie);
-    if (!tie) assert.match(await cue.innerText(), /第 6 题.*旁听/);
+    if (!tie) assert.equal(await cue.innerText(), '第 6 题你选了「先去旁听一小段感兴趣的交流，退出后安静待几分钟」。');
     const text = await action.innerText();
     assert.match(text, tie ? /静音/ : /先.*旁听.*再.*安静/);
     assert.deepEqual(await others.allTextContents(), untouched);

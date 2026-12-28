@@ -23,7 +23,7 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
       const shown = winner.evidence.some(item => item.optionId === line.optionId);
       const choice = winner.basis.contributions.find(row => row.optionId === line.optionId);
       cue.hidden = shown;
-      cue.textContent = shown ? '' : `第 ${line.questionNumber} 题你选了「${choice.text}」。`;
+      cue.textContent = shown ? '' : `第 ${line.questionNumber} 题你选了「${choice.text.replace(/。$/, '')}」。`;
       for (const field of ['example', 'action', 'strength', 'limitation']) {
         if (Object.hasOwn(line, field)) entry.querySelector(`[data-report-block="${field}"] p`).textContent = line[field];
       }

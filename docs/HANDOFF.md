@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。先核对工作树、未提交与远端差异，执行 `node --test tests/ci/product-expansion.test.mjs tests/ci/product-storage.test.mjs tests/ci/candidate-guide.test.mjs`。研发已实现[返回预览](evidence/v421/README.md)和[社交恢复](evidence/v422/README.md)。查 [969d6a4 回归](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52285681268)与 MQD-235 最新托管步骤，MQD-236 从固化产品复建开始，避免重复登记。
+**当前断点**　codex/mindquiz-development。先核对工作树与远端。执行 `node docs/evidence/v423/batch.mjs .`，预期 35 条通过。查 [V4.23](evidence/v423/README.md) 四组各 44 条、社交报告 v2 历史与 22 个工作台升级。MQD-236 统一固定 [预览返回](evidence/v421/README.md)、[社交恢复](evidence/v422/README.md)与清除回执。此前 94beb91 两组历史检查预期旧版而失败。
 
 **V4.20 对照**　[RC15](RC15.md) 固定产品 87d6267，脚本 a935c98，指南 c898c36。查看[三次启动记录、托管八入口和回退](evidence/v420/README.md)。87d6267 的 Linux 十二项改写检查超时，按释放时机分开处理，查看后续实跑。
 
