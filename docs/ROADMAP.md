@@ -1,5 +1,9 @@
 # MindQuiz 候选版本路线图
 
+## 同一份进度的保存回执
+
+固定 [V4.27](evidence/v427/README.md) 后分开核对两处变化。先核对[分享预览和下载](evidence/v428/README.md)，再以[刷新后的实际选择](evidence/v429/README.md)复核等待中和另一页抢先改写的情况。
+
 ## 先防止误清摘要，再固定体验
 
 [沟通开头](evidence/v426/README.md)的独立复核已过。移除摘要时在确认面板上[复现第二击](evidence/v427/README.md)。MQD-242 保留原起点，一并交付后续修复。

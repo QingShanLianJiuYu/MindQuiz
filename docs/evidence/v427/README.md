@@ -62,3 +62,11 @@ node --test --test-concurrency=1 tests/ci/{quiz-attempt-lifecycle,product-storag
 ## 托管复验
 
 [52302289886](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52302289886) 对应 0fcd48d，六组通过。五项和十二项各跑 Chromium、WebKit，[每组 44 种草稿操作](hosted.json)。连续两次操作命中确认时仍可取消，双页更改被截住。[查找](lookup.json)首次进入不读进度，主动查询五项，无写入。四组清单与[报告、复制和工作台](views.json)一致，两个内核各核对 26 份迁移。此处未覆盖后来发现的保存回执和生成中下载。
+
+## 固定体验的来源
+
+从干净的 [0fcd48d](https://github.com/QingShanLianJiuYu/MindQuiz/commit/0fcd48d78d82debf7073eaaa824b8e966c83016c) 独立构建并校验[六套制品](profiles.json)。五项和十二项与受测目录逐个文件相同。工作台页面从十二项对应的编辑器和模板生成，独立同屏练习仍用 be2e3ad。对比 6bdeba8 的清单时，首次检查没有预期到 imports 变化。核对历史模块确实引入了 quizModal 的两项确认保护后，三套目录均只准这一个新增依赖，其余依赖不变。复验团队 3125 种组合、沟通 4096 种组合、旧稿迁移与拒绝样本。组合计数不代表使用人数。
+
+[脚本 cee9cf2](https://github.com/QingShanLianJiuYu/MindQuiz/commit/cee9cf22516bc58d85d6d86998378f510c4693bc) SHA-256 为 `0fc8987c373af4a7be5e63f0a7e05ce9162bb5174ca030f2b6bdf9ad58c787cf`。[说明](../../RC15.md)和[体验验证记录](owner-guide.json)另记原命令、Windows 和停止。MQD-116 保持外部待验。
+
+该体验不含后续[分享修复](../v428/README.md)和[保存回执改动](../v429/README.md)。请等预览加载完成后再下载，改选后通过站内退出核对进度，避免在两页同时编辑同一题。

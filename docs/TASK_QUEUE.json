@@ -3670,7 +3670,7 @@
         "tests/ci/candidate-delivery-windows.ps1",
         "docs/RC15.md"
       ],
-      "tested_code": "6bdeba853ee191466446bebefb50a1ee7cf387ff",
+      "tested_code": "0fcd48d78d82debf7073eaaa824b8e966c83016c",
       "evidence": [
         "docs/evidence/v32/final/delivery.json",
         "docs/evidence/v32/final/private-delivery-status.json",
@@ -3692,16 +3692,17 @@
         "docs/evidence/v416/owner-guide.json",
         "docs/evidence/v418/owner-guide.json",
         "docs/evidence/v420/owner-guide.json",
-        "docs/evidence/v423/owner-guide.json"
+        "docs/evidence/v423/owner-guide.json",
+        "docs/evidence/v427/owner-guide.json"
       ],
       "attempts": 4,
       "blocker": "尚无负责人在本人 Windows 设备复建、启动与停止的实测记录。未授权向外传送 ZIP。",
       "unblock_when": "本人在获准设备按固定脚本复建，核对清单并反馈启动与停止，或明确指定内部制品、收件人和私有目的地后执行交付、核对摘要与接收。两条路径分别记录。",
       "next": "按 docs/RC15.md 首段运行 five 并依 RC10 核对本人反馈。运行反馈与外部 ZIP 接收分别记录。",
       "current_rebuild": {
-        "script": "151a670310ba1a91b77a1e37796e480e2d7390a8",
-        "source": "6bdeba853ee191466446bebefb50a1ee7cf387ff",
-        "checks": "docs/evidence/v423/owner-guide.json",
+        "script": "cee9cf22516bc58d85d6d86998378f510c4693bc",
+        "source": "0fcd48d78d82debf7073eaaa824b8e966c83016c",
+        "checks": "docs/evidence/v427/owner-guide.json",
         "owner_received": false
       }
     },
@@ -8398,12 +8399,13 @@
         "docs/evidence/v425/rollback/README.md",
         "docs/evidence/v427/rollback/README.md",
         "docs/evidence/v427/README.md",
-        "docs/evidence/v427/profiles.json"
+        "docs/evidence/v427/profiles.json",
+        "docs/evidence/v427/owner-guide.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。已核对 V4.27 产品 0fcd48d 的六套制品、工作台入口和两份浏览器受测制品。下一步单独提交固定脚本，再用其提交和 SHA-256 更新 RC15，复验真实启停、主动查找进度、目录、进度列表和摘要删除确认的连点保护、清除与冲突、沟通 v5 的作答依据、团队协作的 25 条记录、复制、旧摘要及工作台迁移。"
+      "next": "已实现待验证。脚本 cee9cf2 固定产品 0fcd48d，指南已更新。继续核对八入口、进度主动查找与清理、目录、查找列表及单条或全部删除的连点保护、沟通 v5 的同分不同解释、团队 v3 的记录与复制、旧摘要和工作台迁移、同源回退、停止与托管回执。"
     },
     {
       "id": "MQD-243",

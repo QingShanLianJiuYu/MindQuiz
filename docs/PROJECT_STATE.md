@@ -1,5 +1,9 @@
 # MindQuiz 持续研发状态
 
+## 固定体验与研发版
+
+[V4.27 指南](RC15.md)固定 0fcd48d，脚本 cee9cf2。产品质量六组、六套干净制品与同址回退通过，[实启与托管 Windows](evidence/v427/README.md)单独核验。开发版 d2dd111 另修预览，尚在查改选提示。本人、真机、Safari、读屏和发行批准独立。
+
 ## 研发 · V4.28
 
 0fcd48d 已含[连续误清修复](evidence/v427/README.md)和沟通 v5。[分享预览](evidence/v428/README.md)改为复用同一画布，两内核实下载已验。0fcd48d 体验时请等预览完成再下载。
