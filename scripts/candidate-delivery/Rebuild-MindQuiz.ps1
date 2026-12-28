@@ -24,15 +24,15 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # Pin both the source and the static bytes. Never follow a moving branch.
-$commit = '0fcd48d78d82debf7073eaaa824b8e966c83016c'
+$commit = '7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a'
 $pair = $Scope -ceq 'pair-turn'
 if ($pair) { $commit = 'be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b' }
 $repository = 'https://github.com/QingShanLianJiuYu/MindQuiz.git'
 $lock = '90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258'
 $expected = @{
-    five = @{ Count = 5;  Files = 46; Digest = 'cff588e6dd2d006c458ad4e779eab8da5724ed9148eaa9bddb6056b369238ea7' }
-    six  = @{ Count = 6;  Files = 52; Digest = '5763b4a316d3f24e75381357efdd1369a77b36e75bf58dab1d0c0caee1f9bd5b' }
-    v32  = @{ Count = 12; Files = 92; Digest = '13ed27af37f07f6c071bbebcdf737d2532b0f251da1d421a231eb167e0cd6e99' }
+    five = @{ Count = 5;  Files = 46; Digest = '8bd6e330b8b6270d5c83ff71d4f68402f6140bc965ada79308ac9d6da9253e8b' }
+    six  = @{ Count = 6;  Files = 52; Digest = '58c2420897be456e91c3f17d033970d28ab03ccbc0946c33b510ad129427a04f' }
+    v32  = @{ Count = 12; Files = 92; Digest = 'c03e877a639e8154bca64a83a014ca6916565026a582203acf0ee3c9477415a1' }
     'resume-task' = @{ Count = 1; Files = 20; Digest = '9a3ef5a24fa58f1f44f6c57a9bd69b4c2fa81ea7ab866f6d1327cd3dec4dc865' }
     'night-shop' = @{ Count = 1; Files = 22; Digest = 'ca73b93d618000d7f7c63c1855893d2709161f3be75a910ff3cdff24871c365e' }
     'rain-radio' = @{ Count = 1; Files = 20; Digest = 'c0c1d6d805a478f8a546c9f3c5f9b00d8eb8b3258f9717e1a7f701074f0fe306' }
@@ -172,7 +172,7 @@ try {
             $editorAssets = @{
                 'index.html' = '8c226aca3255991c55e0c7bbdd2352367d0882c7cd1a261e03c9409444621d6a'
                 'editor.css' = 'b0e33013f51f04282190e4e2bc3c58bf837ecd24dd499a09945dcb993c4997b1'
-                'editor.js' = '7ded4e4a56fe55ce4b11d0d760fd547307f3d1a9004a056d11a82d2039c6588c'
+                'editor.js' = '947047a9173a04b1d1fe4ac3c6a319e7a845ac710588fe3b8e6105dd99d4da40'
                 'contract.js' = '10105d5bdf7e85debe8d324bead07e45dce20f1dca6e4db5be12acdd6c678068'
                 'runtime.js' = 'e8c4d4b24805d8c777a43de77497ef171c79d0d7ada36e7443ff1c69c70ca8dd'
                 'runtime.css' = '22f7f029ccb905213531fe905429b4f882661c1b9145d7f7039d3e5645e0f617'

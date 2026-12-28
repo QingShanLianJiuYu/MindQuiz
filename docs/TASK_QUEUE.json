@@ -8664,7 +8664,7 @@
       ],
       "status": "RUNNING",
       "started_from": "79ff2b11a16a5fe55a767e3e9bbbb50fb433fefb",
-      "tested_code": null,
+      "tested_code": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
       "acceptance": [
         "先核 52b3aaa 六套与 79ff2b1 静态资源一致、工作台只改编辑器。再独立复建含 MQD-250 的版本，三套目录只额外改变输入处理，三份独立内容保持原样。保留 V4.27 同址回退比较。",
         "固定产品、脚本提交和 SHA-256，再独立提交指南和来源说明。八入口的托管源、清单、路由均可追溯，同屏练习独立。",
@@ -8681,12 +8681,13 @@
         "docs/evidence/v429/rollback/README.md",
         "docs/evidence/v430/README.md",
         "docs/evidence/v430/compare.json",
-        "docs/evidence/v431/compare.json"
+        "docs/evidence/v431/compare.json",
+        "docs/evidence/v431/profiles.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "7f9d26f 六套复建和差异通过，Windows 脚本与清单已在隔离副本核对，待托管与固定。"
+      "next": "已实现待验证。7f9d26f 固定脚本摘要 17c80fd6b93ca2bfef83d1254f251a904c3914a53446b53ff96d03d44ba70931。下次提交再写入脚本固定链接及指南，复核托管运行和三次独立启动。"
     },
     {
       "id": "MQD-250",
