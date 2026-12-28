@@ -8145,12 +8145,13 @@
       "evidence": [
         "docs/evidence/v421/README.md",
         "docs/evidence/v422/README.md",
-        "docs/evidence/v423/README.md"
+        "docs/evidence/v423/README.md",
+        "docs/evidence/v423/profiles.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "从清除回执修复后的干净提交复建六套，逐文件核对受测五项和十二项。固定前保留 V4.20。"
+      "next": "已实现待验证。已核对 V4.23 产品 6bdeba8 的六套制品、工作台入口和两份浏览器受测制品。下一步单独提交固定脚本，再用其提交和 SHA-256 更新 RC15，复验真实启停、改选后立即取消保存的回执、单次拒绝后的明确操作、两处预览按 Esc 返回、社交恢复的休息顺序、复制、历史与迁移。"
     },
     {
       "id": "MQD-237",
