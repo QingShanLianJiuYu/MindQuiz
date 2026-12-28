@@ -4,7 +4,9 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。先核对工作树、未提交与远端差异，执行 `node --test tests/ci/product-storage.test.mjs tests/ci/candidate-guide.test.mjs`。固定 [V4.18](evidence/v418/README.md) 产品 c4137a1、脚本 62154d5、指南 8a2cad5。[V4.19](evidence/v419/README.md) dab4d2a 复建六套后发现[进度重试问题](evidence/v420/README.md)，固定入口等 MQD-233 受测后一起核对。先查 MQD-231 至 233 的实际 CI 步骤及十二项超时，不重复提交。
+**当前断点**　codex/mindquiz-development。先核对工作树、未提交与远端差异，执行 `node --test tests/ci/product-storage.test.mjs tests/ci/candidate-guide.test.mjs`。固定 [V4.20](RC15.md) 产品 87d6267，脚本 a935c98。核对 [Linux](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52282715320)、本次指南的 Windows 日志与[体验记录](evidence/v420/owner-guide.json)。继续验证实际下载、停止及旧版回退，留意 WebKit 本地超时。分享和探索两处预览按 Escape 意外回到目录，未保存报告丢失，下一步保留回归并修复。
+
+**V4.18 对照**　产品 c4137a1、脚本 62154d5、指南 8a2cad5。[验证记录](evidence/v418/README.md)。
 
 **V4.16 对照**　产品 40796d0，脚本 09050c5，指南 7c0f694。[验证记录](evidence/v416/README.md)包括工作台首次下载要求用户名和关闭交互后的复测。
 

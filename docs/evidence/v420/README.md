@@ -23,3 +23,7 @@ node docs/evidence/v420/check/edges.mjs "$FIVE" > "$OUT/edges.json"
 node docs/evidence/v420/check/compare.mjs docs/evidence/v420/check/first.json "$OUT/edges.json"
 node tests/ci/product-draft-conflicts-browser.mjs "$FIVE"
 ```
+
+## MQD-232 · 内部体验
+
+从 87d6267 干净复建[六套制品](profiles.json)。五项和十二项与以上最终实测目录逐文件相同。启动脚本 a935c98 固定六套摘要，工作台单独核验入口字节，同屏练习沿用 be2e3ad。[指南](../../RC15.md)与[脚本摘要](owner-guide.json)两项一致性测试通过。[产品回归](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52282715320)、Windows 托管与本机启动分开检查。负责人尚未签收。
