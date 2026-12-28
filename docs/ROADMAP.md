@@ -1,5 +1,9 @@
 # MindQuiz 候选版本路线图
 
+## 把跨页隐私修复带入下一次固定体验
+
+先核对[收起动作](evidence/v434/README.md)，再按[混合答卷](evidence/v435/README.md)补齐读完报告后的建议定位。合并验证后对照 V4.31 重新固定脚本与清单，复测同址进退。
+
 ## 同一份进度的保存回执
 
 固定 [V4.27](evidence/v427/README.md) 后分开核对两处变化。先核对[分享预览和下载](evidence/v428/README.md)，再以[刷新后的实际选择](evidence/v429/README.md)复核等待中和另一页抢先改写的情况。

@@ -253,9 +253,16 @@ async function checkLookup(browser) {
     assert.ok(await button.evaluate(node => node === document.activeElement));
 
     await button.press('Space');
+    const reads = () => page.evaluate(() => window.probes.length);
+    const beforeRelease = await reads();
+    await page.keyboard.down('Space');
     await writer.evaluate(([key, raw]) => localStorage.setItem(key, raw), [keys[0], replacement]);
     stored[keys[0]] = replacement;
     await collapsed();
+    await page.keyboard.press('Shift');
+    await page.keyboard.up('Space');
+    await collapsed();
+    assert.equal(await reads(), beforeRelease, 'Releasing Close must not read new drafts');
     assert.match(await note.innerText(), /重新查找/);
     await button.press('Enter');
     // Same document, no storage event. An old row cannot activate a replacement.
@@ -271,11 +278,36 @@ async function checkLookup(browser) {
     await unchanged();
 
     await button.press('Enter');
+    const beforeMouse = await reads();
+    const box = await button.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
     await writer.evaluate(key => localStorage.removeItem(key), keys[1]);
     delete stored[keys[1]];
     await collapsed();
+    await page.mouse.up();
+    await collapsed();
+    assert.equal(await reads(), beforeMouse, 'Pointer release must not reopen the draft list');
     assert.match(await note.innerText(), /重新查找/);
     await button.press('Enter');
+    assert.deepEqual(await items.allTextContents(), [fox.testName]);
+
+    // A separate summary edit replaces the focused draft toggle. A native
+    // repeat now targets its replacement, still part of the same close press.
+    const beforeRebuild = await reads();
+    const original = await button.elementHandle();
+    await page.keyboard.down('Space');
+    stored[historyKey] = JSON.stringify([fox]);
+    await writer.evaluate(([key, raw]) => localStorage.setItem(key, raw), [historyKey, stored[historyKey]]);
+    await original.waitForElementState('hidden');
+    assert.ok(await original.evaluate(node => !node.isConnected));
+    assert.ok(await button.evaluate(node => node === document.activeElement));
+    await page.keyboard.down('Space');
+    await page.keyboard.up('Space');
+    assert.equal(await reads(), beforeRebuild, 'A repeated Space must not expose drafts on a new button');
+    await collapsed();
+    await unchanged();
+    await button.press('Space');
     assert.deepEqual(await items.allTextContents(), [fox.testName]);
     await page.reload();
     await collapsed();
@@ -298,6 +330,7 @@ async function checkLookup(browser) {
     assert.match(await note.innerText(), /无法读取.*未列出/);
     await unchanged();
     assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ draftRelease: ['space-shift', 'mouse', 'space-rebuild-repeat'], additionalReads: 0 }));
     console.log(JSON.stringify({ draftLookup: true, initialReads: 0, queried: keys.length, resumable: 2,
       partial: true, invalidated: ['update', 'same-page', 'remove', 'reload', 'expiry'], resumed: 2, writes: 0 }));
   } finally {

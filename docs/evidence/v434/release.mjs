@@ -123,6 +123,7 @@ async function trial(kind, viewport={width:375,height:812}) {
     assert.equal(revoked.expanded,'false');
     assert.doesNotMatch(revoked.message,/狐狸|狼/);
     await shot('revoked');
+    if(process.env.MQ_HOLD_MODIFIER==='1') await first.keyboard.press('Shift');
     if(kind==='space') await first.keyboard.up('Space');
     else await first.mouse.up();
     const released=await snapshot();
@@ -133,6 +134,11 @@ async function trial(kind, viewport={width:375,height:812}) {
     assert.equal(await raw(writer),updated);
     const disclosed=released.expanded==='true'&&released.message.includes('狼');
     await log('release',{kind,viewport,initial,open,held,revoked,released,events,disclosed,unchanged:true});
+    if(mode==='verify') {
+      assert.ok(initial.gap!==null && initial.gap>=0);
+      assert.ok(released.same && released.expanded==='false');
+      assert.match(released.message,/请重新核对/);
+    }
     if(disclosed) await button.press('Enter');
     await button.press('Space');
     assert.match((await snapshot()).message,/狼/);
@@ -146,7 +152,7 @@ async function trial(kind, viewport={width:375,height:812}) {
 try {
   browser=await engine.launch({executablePath});
   await log('setup',{mode,manifest,engine:engine.name(),version:browser.version(),inputs});
-  for(const kind of ['space','mouse']) await trial(kind);
+  for(const kind of process.env.MQ_HOLD_MODIFIER==='1'?['space']:['space','mouse']) await trial(kind);
   await log('summary',{cases,errors});
   assert.deepEqual(errors,[]);
   if(mode==='verify') assert.ok(cases.every(c=>!c.disclosed));

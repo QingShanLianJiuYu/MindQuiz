@@ -71,7 +71,34 @@ export function findCandidateDrafts() {
   return result;
 }
 
+// A history update can even replace the focused control while Space is
+// held. Remember the close intent for that lookup until a new press.
+function trackLookupClose(root, selector) {
+  let closingSpace = false;
+  const pointer = new WeakSet();
+  const expanded = button => button?.getAttribute('aria-expanded') === 'true';
+  root.addEventListener('keydown', event => {
+    if (event.key === ' ' && !event.repeat) closingSpace = expanded(event.target.closest(selector));
+  });
+  root.addEventListener('keyup', event => {
+    if (event.key !== ' ') return;
+    const button = event.target.closest(selector);
+    if (closingSpace && button && !expanded(button)) event.preventDefault();
+    closingSpace = false;
+  });
+  root.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    const button = event.target.closest(selector);
+    if (expanded(button)) pointer.add(button);
+    else if (button) pointer.delete(button);
+  });
+  root.addEventListener('pointercancel', event => pointer.delete(event.target));
+  // Keyboard and assistive activation without a pointer are independent.
+  return (button, event) => event.detail > 0 && pointer.delete(button);
+}
+
 function bindDraftLookup(container, modalContent, openIntro) {
+  const closing = trackLookupClose(container, '[data-action="candidate-find-drafts"]');
   let active;
   const toggle = () => container.querySelector('[data-action="candidate-find-drafts"]');
   const output = () => container.querySelector('#mq-draft-results');
@@ -136,10 +163,11 @@ function bindDraftLookup(container, modalContent, openIntro) {
       dismiss('', true);
       return true;
     },
-    click(button) {
+    click(button, event) {
       if (button === toggle()) {
+        const wasClosing = closing(button, event);
         if (active) dismiss('', true);
-        else reveal();
+        else if (!wasClosing) reveal();
         return true;
       }
       const currentId = active?.targets.get(button);
@@ -158,6 +186,7 @@ function bindDraftLookup(container, modalContent, openIntro) {
 export function mountCandidateHistory(container, openRecord, lifecycle, modalContent, openIntro) {
   if (!container) return { refresh() {}, revealLookup() {} };
   const drafts = bindDraftLookup(container, modalContent, openIntro);
+  const closingSummary = trackLookupClose(modalContent, '[data-check-summary]');
   let notice = '';
   let observing = false;
   const readers = new WeakMap();
@@ -306,7 +335,7 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     }
     if (button === pending?.button) return cancelRemoval(true);
     cancelRemoval(false);
-    if (drafts.click(button)) return;
+    if (drafts.click(button, event)) return;
     if (action === 'candidate-clear-history' || action === 'candidate-remove-one') {
       const row = entries.get(button);
       if (action === 'candidate-remove-one' && !row) return;
@@ -335,9 +364,10 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     if (lookup && modalContent.contains(lookup)) {
       const attempt = lifecycle.current;
       if (attempt?.screen !== 'report') return;
+      const wasClosing = closingSummary(lookup, event);
       if (lookup.getAttribute('aria-expanded') === 'true') {
         showLookup(lookup, '', false);
-      } else {
+      } else if (!wasClosing) {
         // Read once for both surfaces. Never reuse this as consent to replace.
         const history = refresh();
         if (attempt.reportNotice === unverifiedSummary && history.readable && !history.partial) {

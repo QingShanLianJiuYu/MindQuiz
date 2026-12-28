@@ -8797,7 +8797,7 @@
       "depends_on": [],
       "status": "RUNNING",
       "started_from": "e418e06acc184ad7d77c2bc3d17b352612bdd229",
-      "tested_code": null,
+      "tested_code": "2efd8c2f13065f6b2a4f35809df1afc5921c7e17",
       "acceptance": [
         "在五项、十二项的独立浏览器环境实测直达时的 WebP 请求与响应体。以灵魂动物和团队协作为例，区分目录、介绍和重新返回。按实测确认范围，不推断耗时根因。",
         "直达仅请求当前介绍所需图。按键和按钮返回、刷新后返回、快速重开、介绍进入答题和报告不丢图。核对窄屏、桌面、键盘焦点及失败占位。",
@@ -8825,7 +8825,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "两内核八组直达、两次503、Node 61 与两份 reload 路径通过。待核托管全套。"
+      "next": "已实现待验证。2efd8c2 直达实测已通过。Linux 首次 5/6，WebKit 进入 held-lock 之前等待开始按钮 8000 ms 超时，单项重试 161829307865。Windows 重建仍为 7f9d26f。"
     },
     {
       "id": "MQD-253",
@@ -8843,17 +8843,60 @@
       "acceptance": [
         "两页虚构答卷，分别按住空格、鼠标准备收起，另一页真实替换。记录存储事件、焦点、按钮状态、释放后文本和历史原文。",
         "若复现，首次操作保持撤回，另一次主动核对仍能打开。核对正常开关、按键重复、更新与取消。",
-        "复查焦点轮廓对提示行的影响。保留原有保存、清除、分享与评分语义。"
+        "复查焦点轮廓对提示行的影响。保留原有保存、清除、分享与评分语义。",
+        "进度查找不因跨页撤回和焦点转移而额外读取，覆盖触摸取消及按钮重建。"
       ],
-      "files": [],
+      "files": [
+        "js/productHistory.js",
+        "css/product-candidate.css",
+        "tests/ci/product-history-remove-browser.mjs",
+        "tests/ci/product-summary-conflicts-browser.mjs"
+      ],
       "evidence": [
         "docs/evidence/v434/README.md",
-        "docs/evidence/v434/before/record.jsonl"
+        "docs/evidence/v434/before/record.jsonl",
+        "docs/evidence/v434/draft-before/record.jsonl",
+        "docs/evidence/v434/after/record.jsonl",
+        "docs/evidence/v434/draft-after/record.jsonl",
+        "docs/evidence/v434/local/five-history.jsonl",
+        "docs/evidence/v434/local/v32-history.jsonl",
+        "docs/evidence/v434/local/rebuilt.jsonl",
+        "docs/evidence/v434/local/touch.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "固定体验复现两个受信任的松开点击重新展开狼。隔离初稿两次保持收起。继续检查修饰键、进度查找和主动开关。"
+      "next": "已实现待验证。2efd8c2 上四文件改动，两内核历史大字与 Chromium 跨页实答通过。继续五项 WebKit 分项实答和托管检查。"
+    },
+    {
+      "id": "MQD-254",
+      "stage": "V4.35",
+      "title": "从并列或接近分报告末尾找到可以复制的那一条建议",
+      "track": "A",
+      "priority": "P2",
+      "user_value": "读完安静或接近分的行动后能判断哪条有复制按钮，直接回到那条正文，阅读时不会自动复制。",
+      "depends_on": [
+        "MQD-251"
+      ],
+      "status": "RUNNING",
+      "started_from": "2efd8c2f13065f6b2a4f35809df1afc5921c7e17",
+      "tested_code": null,
+      "acceptance": [
+        "用独立计分和报告按钮核对同分不同建议的幸福来源 111122、114121、111112、114111 及 112213。核查社交恢复 1111112、团队协作 11112 的接近分。",
+        "仅部分有按钮时按实际方向点名并可定位原文。无按钮不提示，全有按钮保持原样。主动复制仍只给当前建议，不把建议或选择写入历史或分享。",
+        "键盘、窄屏、大字、桌面、两内核和独立测试隔离。复核原有可复制范围、分享、保存及历史版本。"
+      ],
+      "files": [],
+      "evidence": [
+        "docs/evidence/v435/before/pairs.jsonl",
+        "docs/evidence/v435/before/matrix.json",
+        "docs/evidence/v435/README.md",
+        "docs/evidence/v435/before/record.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已核对 28228 份理论答卷并在 2b5a4694 实答 6 份 × 3 种布局。隔离初稿可按方向跳转。查连续点按是否误触复制，确认后再接入。"
     }
   ]
 }

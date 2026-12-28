@@ -482,6 +482,7 @@ body.mq-product {
 .mq-product .mq-result-return { margin-top: 12px; }
 .mq-product .mq-report-tools { padding-top: 16px; margin-top: 24px; border-top: 1px solid var(--mq-line); }
 .mq-product .mq-summary-check { scroll-margin-block: 8px; }
+.mq-product .mq-report-tools > .mq-hint + .mq-summary-check { margin-top: 8px; }
 .mq-product .mq-summary-check .mq-hint:not(:empty) { margin-top: 9px; overflow-wrap: anywhere; }
 .mq-product .mq-report-tools .mq-button:focus-visible { scroll-margin-block: 7px; }
 .mq-product .mq-draft[aria-busy="true"] input { cursor: progress; }

@@ -54,3 +54,9 @@ node --test --test-concurrency=1 tests/ci/{candidate-build,internal-candidate,wo
 node tests/ci/product-report-return-browser.mjs "$FIVE" .
 MQ_INTERNAL_WEBKIT=1 node tests/ci/product-report-return-browser.mjs "$V32" .
 ```
+
+## 托管复核
+
+[2efd8c2 的 Windows 任务](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52323291784)八入口通过。[实际记录](windows.json)中默认五项仍固定为 7f9d26f，不能证明新版封面行为。
+
+[Linux 首次](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52323305787/job/161823281013)另五项通过。五项 WebKit 的 held-lock 在等待开始按钮时超过 8000 ms，调用日志只记录等待定位器，尚未申请写锁。该内核同轮其他六组通过。保留原期限，单独重启[失败作业](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52323305787/job/161829307865)。

@@ -219,6 +219,11 @@ async function afterSave(tabs, replace, denyRead = false) {
     await toggle.focus();
     await first.keyboard.down('Enter');
     assert.match(await comparison.innerText(), /海豚/);
+  } else if (!replace) {
+    await first.bringToFront();
+    await toggle.press('Enter');
+    assert.match(await comparison.innerText(), /海豚/);
+    await first.keyboard.down('Space');
   }
   const latest = await changeFromOtherTab(second, replace);
   await first.bringToFront();
@@ -235,6 +240,15 @@ async function afterSave(tabs, replace, denyRead = false) {
     await first.keyboard.press('Enter');
     assert.deepEqual(await readBoth(tabs), latest);
     log('held-lookup', { retracted: true, explicit: latest.key });
+  } else if (!replace) {
+    await comparison.filter({ hasText: '请重新核对' }).waitFor();
+    await first.keyboard.press('Shift');
+    await first.keyboard.up('Space');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    assert.match(await comparison.innerText(), /请重新核对/);
+    assert.ok(await toggle.evaluate(button => button === document.activeElement));
+    assert.deepEqual(await readBoth(tabs), latest);
+    log('close-release', { method: 'space-shift', retracted: true });
   }
   if (denyRead) {
     await first.locator('#history-container [role=status]').filter({ hasText: '无法读取' }).waitFor({ state: 'attached' });
