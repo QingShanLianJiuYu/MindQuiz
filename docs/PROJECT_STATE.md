@@ -1,5 +1,9 @@
 # MindQuiz 持续研发状态
 
+## 研发 · V4.28
+
+0fcd48d 已含[连续误清修复](evidence/v427/README.md)和沟通 v5。[分享预览](evidence/v428/README.md)另行修复。体验时请等预览完成再下载。
+
 ## 研发 · V4.27
 
 6aff0ba 已含[沟通 v5](evidence/v426/README.md)。检查[历史误清](evidence/v427/README.md)，更新固定体验前仅使用虚构记录。RC15 仍指向 6bdeba8，打开介绍和删除确认时避免重复点按。

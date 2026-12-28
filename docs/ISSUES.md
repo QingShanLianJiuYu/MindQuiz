@@ -1,5 +1,9 @@
 # MindQuiz 统一问题台账
 
+## 分享预览与下载
+
+P2 [MQD-245](evidence/v428/README.md) 生成中下载的 PNG 与最后预览可能不同。已在 0fcd48d 实测。P1 [MQD-244](evidence/v427/README.md) 已改，含三连触，本地通过，完整检查在途。
+
 ## V4.27 · 历史确认
 
 P1 [MQD-244](evidence/v427/README.md) 两处删除操作在底部会滚到原点，已实测误删。P1 MQD-241 与 P2 MQD-240 在 5ac6102 的[集成通过](evidence/v425/README.md)，范围为答题进度。P2 [MQD-243](evidence/v426/README.md) 修复同分时开头误述实际选择，集成待核。

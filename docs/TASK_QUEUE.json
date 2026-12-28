@@ -8449,7 +8449,7 @@
       "depends_on": [],
       "status": "RUNNING",
       "started_from": "6aff0ba8b1738bc0ff7945dda67d9bee96fdfb80",
-      "tested_code": null,
+      "tested_code": "0fcd48d78d82debf7073eaaa824b8e966c83016c",
       "acceptance": [
         "重放 375 × 812 的真实鼠标与触屏输入，覆盖默认字号清空和双倍字号单条。确认第二击确实打到确认控件，摘要字节和进度都不变",
         "被拦后 Enter 安全，取消、显式键盘与另行点击确认仍能操作。跨页更新不能删除替换的记录",
@@ -8475,7 +8475,37 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。五项 cff588e6 与十二项 13ed27af，184 项、八组双击和双触、四组三触及双页回归通过。全量质量检查和干净检出待验，另核对分享预览在途下载。"
+      "next": "已实现待验证。五项 cff588e6 与十二项 13ed27af，184 项、八组双击和双触、四组三触及双页回归通过。全量质量检查和干净检出待验，另核对分享预览在途下载。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52302289886"
+    },
+    {
+      "id": "MQD-245",
+      "stage": "V4.28",
+      "title": "下载时等待本次预览，不另画一张不同的角色卡",
+      "track": "A",
+      "priority": "P2",
+      "user_value": "即使图片加载慢或回落到图符，实际保存的图片仍和预览一致。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "0fcd48d78d82debf7073eaaa824b8e966c83016c",
+      "tested_code": null,
+      "acceptance": [
+        "狐狸首个插画解码结果延迟并失败时，点击下载不提前导出。生成后只用一次解码，实际 PNG 与预览字节及角色卡文件名相符",
+        "验证并列、默认邀请、撤回与关窗、返回重开。旧下载不生效，邀请卡无结果。整张预览失败后能重新生成一致的预览和文件",
+        "五项及内部目录、两内核，历史和草稿不变，独立制品与其他分享路径保留"
+      ],
+      "files": [
+        "js/productView.js",
+        "js/productShareActions.js",
+        "tests/ci/product-role-journey-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v428/README.md",
+        "docs/evidence/v428/before/events.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "0fcd48d 实测下载为插画，预览为图符。独立目录先增加实际下载比对，再让同一视图挂起的请求复用画布。"
     }
   ]
 }
