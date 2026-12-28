@@ -61,3 +61,7 @@ node --test --test-concurrency=1 tests/ci/{quiz-attempt-lifecycle,product-storag
 十个 Node 测试文件 178 项通过。[五项 Chromium](final-five-chromium.jsonl)两页通过。十二项 WebKit 首次在 product-history-remove-browser.mjs 第 75 行等旧版狐狸摘要可见时，6 秒超时，退出 1。未执行到新增查找。保留制品和超时门限，在其他两组检查退出后单独重跑。调试记录里原等待用时 1.8 秒，未证明第一次超时的具体原因。
 
 [十二项 WebKit 单独重跑](final-v32-webkit.jsonl)通过。两组都通过撤销、移除和移除时列表变动，并验证按需读取、过期、刷新、改写和只读查找。完整集成另核。
+
+## 交付复核
+
+从 [5ac6102](https://github.com/QingShanLianJiuYu/MindQuiz/commit/5ac61022a22fe007146bbb35eb44dcc68894c257) 独立检出，离线安装锁定构建依赖，六份制品均构建并验证，五项和十二项逐文件与实测目录一致。[同址回退](rollback/README.md)检查四次启动的 36 个资源。三次恢复到第 3 题。回退到 6bdeba8 可打开 v3 摘要，显示名称和版本，旧版不提供新版小行动。回到 5ac6102 又可展开同版通用建议。没有跨地址搬运记录。[产品回归](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52297174719)与启动脚本、Windows 和本人验收分开核对。
