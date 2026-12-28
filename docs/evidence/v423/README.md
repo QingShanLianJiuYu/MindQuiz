@@ -38,3 +38,11 @@ node tests/ci/product-draft-conflicts-browser.mjs "$FIVE" .
 [6bdeba8](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52290303807) 六组通过，包括 94beb91 失败的两个历史步骤。按日志中的实际清单，五项 b5d68898、十二项 44a47b5e 在 Chromium 和 WebKit 各通过 [44 个进度场景](hosted.json)。[报告及工作台](views.json)的四组清单逐一匹配，每种引擎各校验 22 份迁移。此前失败没有改判。
 
 [1a08dd8 的 Windows 托管验证](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52290867378/job/161713833779)八入口均通过。逐项核对回环、首页 200、异主机头 403、POST 405、实际产品提交、文件数和清单。另在[干净指南检出](rollback/README.md)核对两套各 46 个文件、四次同源启动共 28 项真实响应。复用已有本地 Git 对象和实测制品。Windows 本人验收、真机、Safari、读屏和 MQ-001 至 005 仍待独立确认。
+
+### 固定命令实启
+
+[托管 Windows 八份记录](windows.json)与[三次实际启动和停止](owner-guide.json)分开核对。Linux pwsh 7.4.19 按 1a08dd8 指南原命令，切换五项、十二项和工作台，使用中文临时路径。每次实际拉取并校验 151a670 脚本，响应 200，Ctrl+C 后进程正常退出、监听关闭、本次临时目录移除。
+
+[五项 Chromium](launch/five-chromium.jsonl)、[五项 WebKit](launch/five-webkit.jsonl)、[十二项 Chromium](launch/v32-chromium.jsonl)三组各核对七份响应字节、保存两题再继续。狐狸 7 分均来自辅分。核对[默认邀请](launch/心测-邀请卡-灵魂动物.png)与[主动加入](launch/心测-角色卡-灵魂动物.png)实际下载名称及文件摘要。
+
+[社交五项](launch/five-social.jsonl)、[社交十二项](launch/v32-social.jsonl)及[沟通十二项](launch/v32-communication.jsonl)另核对 7、7、6 份响应。含[取消保存回执](launch/cleared.png)、[切换情境](launch/social.png)、只显示邀请、摘要与模拟复制。五项沟通实跑的日志被随后同名脚本覆盖，仅留[实屏](launch/opener.png)。十二项已拆分日志。[工作台](launch/workbench.jsonl)实际导出三次并核对文件，编辑及重导后 7、3、7、8，恢复后 7、3、7、7。未修改正式计分。

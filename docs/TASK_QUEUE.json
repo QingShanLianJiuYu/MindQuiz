@@ -8131,9 +8131,9 @@
         "MQD-237",
         "MQD-238"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "fd8bae75efe075b3906013b09dcdfd728466b861",
-      "tested_code": null,
+      "tested_code": "1a08dd843961d9b082639ab31372c4ac59e36b74",
       "acceptance": [
         "干净检出固定产品，六份制品范围、字节、脚本及指南摘要一致，工作台与同屏练习隔离",
         "按实际指南启动五项、十二项与工作台，实答切换、关闭预览、摘要及进度，核对实际资源及停止",
@@ -8152,12 +8152,17 @@
         "docs/evidence/v423/profiles.json",
         "docs/evidence/v423/owner-guide.json",
         "docs/evidence/v423/hosted.json",
-        "docs/evidence/v423/rollback/README.md"
+        "docs/evidence/v423/rollback/README.md",
+        "docs/evidence/v423/windows.json",
+        "docs/evidence/v423/launch/five-chromium.jsonl",
+        "docs/evidence/v423/launch/five-webkit.jsonl",
+        "docs/evidence/v423/launch/v32-chromium.jsonl",
+        "docs/evidence/v423/launch/workbench.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。1a08dd8 Windows 八入口通过，指南干净检出同源回退通过。五项实际原命令通过，继续核对十二项和工作台。"
+      "next": "产品 6bdeba8 六组通过，脚本 151a670，指南 1a08dd8 的 Windows 八入口和 Linux pwsh 三次启动、实答及停止均通过。本人验收与正式批准独立保留。"
     },
     {
       "id": "MQD-237",
