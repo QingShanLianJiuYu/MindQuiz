@@ -7701,7 +7701,71 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已在五项 466268f7 观察到新端口列表为空，清空新地址后旧记录均能恢复。下一步调整范围说明，复验清除和拒绝存储。"
+      "next": "已实现待验证。c0a22d7 上完成保存提示、历史空态和删除范围，继续双地址复测及大字键盘检查。"
+    },
+    {
+      "id": "MQD-226",
+      "stage": "V4.15",
+      "title": "固定同题进度保护与本机保存范围提示",
+      "track": "C",
+      "priority": "P1",
+      "user_value": "用固定入口体验同题双页互斥和换端口后的记录说明。",
+      "depends_on": [
+        "MQD-224",
+        "MQD-225"
+      ],
+      "status": "RUNNING",
+      "started_from": "c0a22d75f6a6a91d9d861d9c751b4f4fc89f019a",
+      "tested_code": null,
+      "acceptance": [
+        "干净检出重建六套并与受测文件核对，保留历史入口",
+        "核验固定提交、产品版本、指南、脚本摘要与实际加载的资源，区分 Windows 托管与实机",
+        "检查受影响入口的下载启动和停止，进度保存与清除、隔离和恢复"
+      ],
+      "files": [
+        "docs/RC15.md",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml"
+      ],
+      "evidence": [
+        "docs/evidence/v415/README.md",
+        "docs/evidence/v415/profiles.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。按 c0a22d7 固定六套清单及工作台响应。单独提交脚本后，用该提交和摘要更新 RC15，核对实际下载、浏览器、停止与托管记录。"
+    },
+    {
+      "id": "MQD-227",
+      "stage": "V4.16",
+      "title": "让动物故事中的尝试能回到这一次加分的选择",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "同一角色同分，选择依据不同时，能读懂这次可以从哪里试起。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "c0a22d75f6a6a91d9d861d9c751b4f4fc89f019a",
+      "tested_code": null,
+      "acceptance": [
+        "复看五项、工作台与原创，按场景对照狼、狐狸、熊同分和只改一题，幸福并列与团队五向保持正确",
+        "不改变评分和题目，不靠答卷特判，不把辅分写成性格定论，并列分别解释",
+        "新版与旧摘要、续答和工作台旧稿兼容，个人选择不写入摘要或图片，改前改后双引擎实测"
+      ],
+      "files": [
+        "js/productContent.js",
+        "js/productView.js",
+        "js/productStorage.js",
+        "scripts/content-workbench/editor.js"
+      ],
+      "evidence": [
+        "docs/evidence/v416/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "在 c0a22d7 对比两份狼 8 的加分、情境和建议，核对另外两对角色及前后实屏。"
     }
   ]
 }

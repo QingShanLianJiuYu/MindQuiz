@@ -24,18 +24,18 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # Pin both the source and the static bytes. Never follow a moving branch.
-$commit = '012b97b07158eb99a56d45ab928537862ee97f46'
+$commit = 'c0a22d75f6a6a91d9d861d9c751b4f4fc89f019a'
 $pair = $Scope -ceq 'pair-turn'
 if ($pair) { $commit = 'be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b' }
 $repository = 'https://github.com/QingShanLianJiuYu/MindQuiz.git'
 $lock = '90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258'
 $expected = @{
-    five = @{ Count = 5;  Files = 46; Digest = '466268f71a45b25ca821a0ddaaeeedf0577b189b8ebfa6fbecd59574eba4680e' }
-    six  = @{ Count = 6;  Files = 52; Digest = 'be9b2366710fd779e0a6de09f1668fe98c78a669dd4618320d0ff580dfd36ff4' }
-    v32  = @{ Count = 12; Files = 92; Digest = '6cba899f775dae90d56f9ff4129f5732178695e0aa80976eebca9a1dab4ba65b' }
-    'resume-task' = @{ Count = 1; Files = 20; Digest = 'a121f3cc0f441fe425e113470fa66c28a3ba2c9f15a5cb9edc4f31b703bee98c' }
-    'night-shop' = @{ Count = 1; Files = 22; Digest = '44eb47e7d4cd1a042093f36443f57db92cbff97cec353d64682c394e8857fd69' }
-    'rain-radio' = @{ Count = 1; Files = 20; Digest = '002221f2fd08f6101bf1a55802f68f08f852502e2a809475f1e073a3dc718c8c' }
+    five = @{ Count = 5;  Files = 46; Digest = '9c393d414e8860c8af76cc0a3f863a3c59c0976b10cd34aafc090c74ddb1317f' }
+    six  = @{ Count = 6;  Files = 52; Digest = 'c526125bcd02a3683c1a1895bfe4a3afc9dc754656e3d5d962e76a51d3423a95' }
+    v32  = @{ Count = 12; Files = 92; Digest = 'a4a5c96ea98e1fd3ae79a7037f0e08f632f6edb82ff674119463f6cc66fa408e' }
+    'resume-task' = @{ Count = 1; Files = 20; Digest = '9384bece8e4261fd47eda84109a20a7ab27797667b41fcd31753cd13d8ab3e07' }
+    'night-shop' = @{ Count = 1; Files = 22; Digest = 'e7fc78873ad21d9c77aba2252c6bc6a6b41632f48274a579336b06b9aee51702' }
+    'rain-radio' = @{ Count = 1; Files = 20; Digest = '66cd7915ab96a66780c6aa23f3c50163b81bc8edbf046151d698934ebcb644f2' }
 }
 
 function Resolve-MindQuizTool([string]$Name) {
