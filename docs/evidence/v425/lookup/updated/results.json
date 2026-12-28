@@ -1,0 +1,1465 @@
+{
+  "manifest": "fe8d8a96eef5570b745db65ba198aac7b8a82d9b85a920bfa2bf4fdff0c695fa",
+  "viewport": [
+    390,
+    844
+  ],
+  "scope": "Chromium, one empty context, one page, fictional answers, one local origin, no storage injection or clock changes",
+  "observations": {
+    "empty": {
+      "initialFocus": {
+        "tag": "BODY",
+        "id": "",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": ""
+      },
+      "bodyText": "跳到测试\nMindQuiz\n心测\n探索测试\n本机历史\n方法与隐私\n慢一点，认识自己。\n\n用几分钟探索故事里的自己，或想一想日常里的沟通、休息和选择。做完就能看到依据和一个小建议。\n\n选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n森林里天色渐暗，来时的路已经看不清。你会怎么走？\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→\n生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。\n6 题 · 约 2 分钟\n→\n社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。\n7 题 · 约 3 分钟\n→\n团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。\n5 题 · 约 2 分钟\n→\n本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。\n\n方法与隐私\n\n测试按这次的选择生成报告。开始前可以查看方法与适用范围。\n\n进度和摘要只在保存时的浏览器和地址可见。重启后端口可能会变，清除当前地址的记录不会清除其他地址的记录。\n\n开启本机续答后，最后一次保存起 24 小时内可恢复。草稿包含题号和选项。下次打开这项测试时会尝试清除过期草稿。\n\n结果摘要需主动保存，包含测试和结果名称、标识、保存时间与版本。在「本机历史」中移除摘要，不会删除续答进度。遇到无法识别的记录时，暂停改写和清除，避免误删。",
+      "cards": [
+        {
+          "id": "spirit-animal",
+          "text": "趣味故事 你的灵魂动物是什么？ 森林里天色渐暗，来时的路已经看不清。你会怎么走？ 10 题 · 约 3 分钟 →",
+          "ariaLabel": null
+        },
+        {
+          "id": "communication-style",
+          "text": "沟通反思 你的沟通风格是什么？ 从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。 6 题 · 约 2 分钟 →",
+          "ariaLabel": null
+        },
+        {
+          "id": "happiness-source",
+          "text": "生活反思 你的幸福感来源于什么？ 回顾过去两周让你觉得满足的片段，从中挑一个小行动。 6 题 · 约 2 分钟 →",
+          "ariaLabel": null
+        },
+        {
+          "id": "ei-person",
+          "text": "社交恢复反思 什么样的社交方式让你恢复精力？ 想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。 7 题 · 约 3 分钟 →",
+          "ariaLabel": null
+        },
+        {
+          "id": "meeting-role",
+          "text": "团队协作 团队协作时，你愿意先做什么？ 在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。 5 题 · 约 2 分钟 →",
+          "ariaLabel": null
+        }
+      ],
+      "historyText": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "controls": [
+        {
+          "tag": "A",
+          "name": "跳到测试",
+          "action": null,
+          "target": "#tests-section"
+        },
+        {
+          "tag": "A",
+          "name": "MindQuiz 心测首页",
+          "action": null,
+          "target": "#candidate-home"
+        },
+        {
+          "tag": "A",
+          "name": "探索测试",
+          "action": null,
+          "target": "#tests-section"
+        },
+        {
+          "tag": "A",
+          "name": "本机历史",
+          "action": null,
+          "target": "#history-section"
+        },
+        {
+          "tag": "A",
+          "name": "方法与隐私",
+          "action": null,
+          "target": "#candidate-privacy"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "趣味故事 你的灵魂动物是什么？ 森林里天色渐暗，来时的路已经看不清。你会怎么走？ 10 题 · 约 3 分钟 →",
+          "action": "open-intro",
+          "target": "spirit-animal"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "沟通反思 你的沟通风格是什么？ 从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。 6 题 · 约 2 分钟 →",
+          "action": "open-intro",
+          "target": "communication-style"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "生活反思 你的幸福感来源于什么？ 回顾过去两周让你觉得满足的片段，从中挑一个小行动。 6 题 · 约 2 分钟 →",
+          "action": "open-intro",
+          "target": "happiness-source"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "社交恢复反思 什么样的社交方式让你恢复精力？ 想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。 7 题 · 约 3 分钟 →",
+          "action": "open-intro",
+          "target": "ei-person"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "团队协作 团队协作时，你愿意先做什么？ 在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。 5 题 · 约 2 分钟 →",
+          "action": "open-intro",
+          "target": "meeting-role"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "查找本机进度",
+          "action": "candidate-find-drafts",
+          "target": null
+        }
+      ],
+      "introVisible": false,
+      "resumeVisible": false,
+      "tabs": [
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#tests-section",
+          "label": "跳到测试"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#candidate-home",
+          "label": "MindQuiz 心测首页"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#tests-section",
+          "label": "探索测试"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#history-section",
+          "label": "本机历史"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#candidate-privacy",
+          "label": "方法与隐私"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "spirit-animal",
+          "href": null,
+          "label": "趣味故事\n你的灵魂动物是什么？\n森林里天色渐暗，来时的路已经看不清。你会怎么走？\n1"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "communication-style",
+          "href": null,
+          "label": "沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "happiness-source",
+          "href": null,
+          "label": "生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "ei-person",
+          "href": null,
+          "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "meeting-role",
+          "href": null,
+          "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "mq-find-drafts",
+          "action": "candidate-find-drafts",
+          "test": null,
+          "href": null,
+          "label": "查找本机进度"
+        }
+      ],
+      "historyFocus": {
+        "tag": "BODY",
+        "id": "",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": ""
+      },
+      "historyAfterNavigation": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。"
+    },
+    "two": {
+      "initialFocus": {
+        "tag": "BODY",
+        "id": "",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": ""
+      },
+      "bodyText": "跳到测试\nMindQuiz\n心测\n探索测试\n本机历史\n方法与隐私\n慢一点，认识自己。\n\n用几分钟探索故事里的自己，或想一想日常里的沟通、休息和选择。做完就能看到依据和一个小建议。\n\n选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n森林里天色渐暗，来时的路已经看不清。你会怎么走？\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→\n生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。\n6 题 · 约 2 分钟\n→\n社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。\n7 题 · 约 3 分钟\n→\n团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。\n5 题 · 约 2 分钟\n→\n本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。\n\n方法与隐私\n\n测试按这次的选择生成报告。开始前可以查看方法与适用范围。\n\n进度和摘要只在保存时的浏览器和地址可见。重启后端口可能会变，清除当前地址的记录不会清除其他地址的记录。\n\n开启本机续答后，最后一次保存起 24 小时内可恢复。草稿包含题号和选项。下次打开这项测试时会尝试清除过期草稿。\n\n结果摘要需主动保存，包含测试和结果名称、标识、保存时间与版本。在「本机历史」中移除摘要，不会删除续答进度。遇到无法识别的记录时，暂停改写和清除，避免误删。",
+      "cards": [
+        {
+          "id": "spirit-animal",
+          "text": "趣味故事 你的灵魂动物是什么？ 森林里天色渐暗，来时的路已经看不清。你会怎么走？ 10 题 · 约 3 分钟 →",
+          "ariaLabel": null
+        },
+        {
+          "id": "communication-style",
+          "text": "沟通反思 你的沟通风格是什么？ 从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。 6 题 · 约 2 分钟 →",
+          "ariaLabel": null
+        },
+        {
+          "id": "happiness-source",
+          "text": "生活反思 你的幸福感来源于什么？ 回顾过去两周让你觉得满足的片段，从中挑一个小行动。 6 题 · 约 2 分钟 →",
+          "ariaLabel": null
+        },
+        {
+          "id": "ei-person",
+          "text": "社交恢复反思 什么样的社交方式让你恢复精力？ 想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。 7 题 · 约 3 分钟 →",
+          "ariaLabel": null
+        },
+        {
+          "id": "meeting-role",
+          "text": "团队协作 团队协作时，你愿意先做什么？ 在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。 5 题 · 约 2 分钟 →",
+          "ariaLabel": null
+        }
+      ],
+      "historyText": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "controls": [
+        {
+          "tag": "A",
+          "name": "跳到测试",
+          "action": null,
+          "target": "#tests-section"
+        },
+        {
+          "tag": "A",
+          "name": "MindQuiz 心测首页",
+          "action": null,
+          "target": "#candidate-home"
+        },
+        {
+          "tag": "A",
+          "name": "探索测试",
+          "action": null,
+          "target": "#tests-section"
+        },
+        {
+          "tag": "A",
+          "name": "本机历史",
+          "action": null,
+          "target": "#history-section"
+        },
+        {
+          "tag": "A",
+          "name": "方法与隐私",
+          "action": null,
+          "target": "#candidate-privacy"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "趣味故事 你的灵魂动物是什么？ 森林里天色渐暗，来时的路已经看不清。你会怎么走？ 10 题 · 约 3 分钟 →",
+          "action": "open-intro",
+          "target": "spirit-animal"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "沟通反思 你的沟通风格是什么？ 从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。 6 题 · 约 2 分钟 →",
+          "action": "open-intro",
+          "target": "communication-style"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "生活反思 你的幸福感来源于什么？ 回顾过去两周让你觉得满足的片段，从中挑一个小行动。 6 题 · 约 2 分钟 →",
+          "action": "open-intro",
+          "target": "happiness-source"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "社交恢复反思 什么样的社交方式让你恢复精力？ 想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。 7 题 · 约 3 分钟 →",
+          "action": "open-intro",
+          "target": "ei-person"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "团队协作 团队协作时，你愿意先做什么？ 在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。 5 题 · 约 2 分钟 →",
+          "action": "open-intro",
+          "target": "meeting-role"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "查找本机进度",
+          "action": "candidate-find-drafts",
+          "target": null
+        }
+      ],
+      "introVisible": false,
+      "resumeVisible": false,
+      "tabs": [
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#tests-section",
+          "label": "跳到测试"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#candidate-home",
+          "label": "MindQuiz 心测首页"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#tests-section",
+          "label": "探索测试"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#history-section",
+          "label": "本机历史"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#candidate-privacy",
+          "label": "方法与隐私"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "spirit-animal",
+          "href": null,
+          "label": "趣味故事\n你的灵魂动物是什么？\n森林里天色渐暗，来时的路已经看不清。你会怎么走？\n1"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "communication-style",
+          "href": null,
+          "label": "沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "happiness-source",
+          "href": null,
+          "label": "生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "ei-person",
+          "href": null,
+          "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "meeting-role",
+          "href": null,
+          "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "mq-find-drafts",
+          "action": "candidate-find-drafts",
+          "test": null,
+          "href": null,
+          "label": "查找本机进度"
+        }
+      ],
+      "historyFocus": {
+        "tag": "BODY",
+        "id": "",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": ""
+      },
+      "historyAfterNavigation": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。"
+    }
+  },
+  "screens": {
+    "empty-home": {
+      "width": 390,
+      "height": 1802,
+      "sha256": "f2e87d1d48b2fe1dedce4f0051ef2c5f905bff74da2e663f6377ee760d070fec"
+    },
+    "empty-history": {
+      "width": 390,
+      "height": 844,
+      "sha256": "609270e526a0a5fd37a68f77017e0eb0061e014a8d01d85a56c89753e29eb492"
+    },
+    "empty-open": {
+      "width": 390,
+      "height": 844,
+      "sha256": "dd4c916212d48a4caba49ee1cb99118fcc6954513bfd6bbf45afdeb65743512d"
+    },
+    "two-home": {
+      "width": 390,
+      "height": 1802,
+      "sha256": "f2e87d1d48b2fe1dedce4f0051ef2c5f905bff74da2e663f6377ee760d070fec"
+    },
+    "two-history": {
+      "width": 390,
+      "height": 844,
+      "sha256": "609270e526a0a5fd37a68f77017e0eb0061e014a8d01d85a56c89753e29eb492"
+    },
+    "two-open": {
+      "width": 390,
+      "height": 844,
+      "sha256": "025f2b796d2f3ee4e85c95fc634da670c922765f4d68c6f15bfd3ce008a752f0"
+    },
+    "two-escape": {
+      "width": 390,
+      "height": 844,
+      "sha256": "5ed9ba050e1f6c92cc966cd18faff40ccee4bf16bf3dd374d23094420c172486"
+    },
+    "intro-ei-person": {
+      "width": 390,
+      "height": 844,
+      "sha256": "0f8c85c2253be1184f4344de37bf14f24dac09739adc8af1cf4ce534676d6d45"
+    },
+    "intro-meeting-role": {
+      "width": 390,
+      "height": 844,
+      "sha256": "53c449a8bc2a932c30cac2af58575f503e823bf071cbec3d2a93a77c39442f7e"
+    },
+    "narrow-before": {
+      "width": 320,
+      "height": 568,
+      "sha256": "1765247000499151f67bc1a547f4c745fa934662a230b723101046df646b5d25"
+    },
+    "narrow-disclosure": {
+      "width": 320,
+      "height": 568,
+      "sha256": "5b7f3f1660e2c58999716842a153142de68a4bc8c7104f7a873bba89de034ece"
+    },
+    "narrow-item-0": {
+      "width": 320,
+      "height": 568,
+      "sha256": "c59857a8463083ed328659dfbcdd9a22e27240fc277a00278cd2aed024546356"
+    },
+    "narrow-item-1": {
+      "width": 320,
+      "height": 568,
+      "sha256": "5e37f384baeb8e65cbb6106d981ea941103108e4a43bb82aad8f7ae54e32e5bf"
+    },
+    "narrow-hidden": {
+      "width": 320,
+      "height": 568,
+      "sha256": "00d86ac9c4542cc92c113db8b0914a12752995aa7194b1d6e5f9768839c24858"
+    }
+  },
+  "errors": [],
+  "engine": "141.0.7390.37",
+  "transitions": [
+    {
+      "stage": "empty-closed",
+      "expanded": false,
+      "focus": {
+        "tag": "BODY",
+        "id": "",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": ""
+      },
+      "history": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "visibleRows": 0,
+      "retainedNodes": 0
+    },
+    {
+      "stage": "empty-history-closed",
+      "expanded": false,
+      "focus": {
+        "tag": "BODY",
+        "id": "",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": ""
+      },
+      "history": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "visibleRows": 0,
+      "retainedNodes": 0
+    },
+    {
+      "stage": "empty-open",
+      "expanded": true,
+      "method": "click",
+      "focus": {
+        "tag": "BUTTON",
+        "id": "mq-find-drafts",
+        "action": "candidate-find-drafts",
+        "test": null,
+        "href": null,
+        "label": "收起进度列表"
+      },
+      "titles": [],
+      "notice": "当前地址没有可续答的进度。换过端口时，请在原地址查找。",
+      "text": ""
+    },
+    {
+      "stage": "empty-closed-again",
+      "expanded": false,
+      "focus": {
+        "tag": "BUTTON",
+        "id": "mq-find-drafts",
+        "action": "candidate-find-drafts",
+        "test": null,
+        "href": null,
+        "label": "查找本机进度"
+      },
+      "history": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "visibleRows": 0,
+      "retainedNodes": 0
+    },
+    {
+      "stage": "saved-ei-person-closed",
+      "expanded": false,
+      "focus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "open-intro",
+        "test": "ei-person",
+        "href": null,
+        "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑"
+      },
+      "history": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "visibleRows": 0,
+      "retainedNodes": 0
+    },
+    {
+      "stage": "saved-meeting-role-closed",
+      "expanded": false,
+      "focus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "open-intro",
+        "test": "meeting-role",
+        "href": null,
+        "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下"
+      },
+      "history": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "visibleRows": 0,
+      "retainedNodes": 0
+    },
+    {
+      "stage": "two-closed",
+      "expanded": false,
+      "focus": {
+        "tag": "BODY",
+        "id": "",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": ""
+      },
+      "history": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "visibleRows": 0,
+      "retainedNodes": 0
+    },
+    {
+      "stage": "two-history-closed",
+      "expanded": false,
+      "focus": {
+        "tag": "BODY",
+        "id": "",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": ""
+      },
+      "history": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "visibleRows": 0,
+      "retainedNodes": 0
+    },
+    {
+      "stage": "two-open",
+      "expanded": true,
+      "method": "click",
+      "focus": {
+        "tag": "BUTTON",
+        "id": "mq-find-drafts",
+        "action": "candidate-find-drafts",
+        "test": null,
+        "href": null,
+        "label": "收起进度列表"
+      },
+      "titles": [
+        "什么样的社交方式让你恢复精力？",
+        "团队协作时，你愿意先做什么？"
+      ],
+      "notice": "选一项，先看介绍。",
+      "text": "什么样的社交方式让你恢复精力？\n团队协作时，你愿意先做什么？"
+    },
+    {
+      "stage": "two-escape",
+      "expanded": false,
+      "focus": {
+        "tag": "BUTTON",
+        "id": "mq-find-drafts",
+        "action": "candidate-find-drafts",
+        "test": null,
+        "href": null,
+        "label": "查找本机进度"
+      },
+      "history": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "visibleRows": 0,
+      "retainedNodes": 0
+    },
+    {
+      "stage": "find-ei-person-Enter",
+      "expanded": true,
+      "method": "Enter",
+      "focus": {
+        "tag": "BUTTON",
+        "id": "mq-find-drafts",
+        "action": "candidate-find-drafts",
+        "test": null,
+        "href": null,
+        "label": "收起进度列表"
+      },
+      "titles": [
+        "什么样的社交方式让你恢复精力？",
+        "团队协作时，你愿意先做什么？"
+      ],
+      "notice": "选一项，先看介绍。",
+      "text": "什么样的社交方式让你恢复精力？\n团队协作时，你愿意先做什么？"
+    },
+    {
+      "stage": "after-intro-escape",
+      "expanded": false,
+      "focus": {
+        "tag": "BUTTON",
+        "id": "mq-find-drafts",
+        "action": "candidate-find-drafts",
+        "test": null,
+        "href": null,
+        "label": "查找本机进度"
+      },
+      "history": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "visibleRows": 0,
+      "retainedNodes": 0
+    },
+    {
+      "stage": "find-ei-person-Space",
+      "expanded": true,
+      "method": "Space",
+      "focus": {
+        "tag": "BUTTON",
+        "id": "mq-find-drafts",
+        "action": "candidate-find-drafts",
+        "test": null,
+        "href": null,
+        "label": "收起进度列表"
+      },
+      "titles": [
+        "什么样的社交方式让你恢复精力？",
+        "团队协作时，你愿意先做什么？"
+      ],
+      "notice": "选一项，先看介绍。",
+      "text": "什么样的社交方式让你恢复精力？\n团队协作时，你愿意先做什么？"
+    },
+    {
+      "stage": "after-exit-ei-person",
+      "expanded": false,
+      "focus": {
+        "tag": "BUTTON",
+        "id": "mq-find-drafts",
+        "action": "candidate-find-drafts",
+        "test": null,
+        "href": null,
+        "label": "查找本机进度"
+      },
+      "history": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "visibleRows": 0,
+      "retainedNodes": 0
+    },
+    {
+      "stage": "find-meeting-role-Enter",
+      "expanded": true,
+      "method": "Enter",
+      "focus": {
+        "tag": "BUTTON",
+        "id": "mq-find-drafts",
+        "action": "candidate-find-drafts",
+        "test": null,
+        "href": null,
+        "label": "收起进度列表"
+      },
+      "titles": [
+        "什么样的社交方式让你恢复精力？",
+        "团队协作时，你愿意先做什么？"
+      ],
+      "notice": "选一项，先看介绍。",
+      "text": "什么样的社交方式让你恢复精力？\n团队协作时，你愿意先做什么？"
+    },
+    {
+      "stage": "after-exit-meeting-role",
+      "expanded": false,
+      "focus": {
+        "tag": "BUTTON",
+        "id": "mq-find-drafts",
+        "action": "candidate-find-drafts",
+        "test": null,
+        "href": null,
+        "label": "查找本机进度"
+      },
+      "history": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "visibleRows": 0,
+      "retainedNodes": 0
+    },
+    {
+      "stage": "narrow-closed",
+      "expanded": false,
+      "focus": {
+        "tag": "BUTTON",
+        "id": "mq-find-drafts",
+        "action": "candidate-find-drafts",
+        "test": null,
+        "href": null,
+        "label": "查找本机进度"
+      },
+      "history": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "visibleRows": 0,
+      "retainedNodes": 0
+    },
+    {
+      "stage": "narrow-open",
+      "expanded": true,
+      "method": "Enter",
+      "focus": {
+        "tag": "BUTTON",
+        "id": "mq-find-drafts",
+        "action": "candidate-find-drafts",
+        "test": null,
+        "href": null,
+        "label": "收起进度列表"
+      },
+      "titles": [
+        "什么样的社交方式让你恢复精力？",
+        "团队协作时，你愿意先做什么？"
+      ],
+      "notice": "选一项，先看介绍。",
+      "text": "什么样的社交方式让你恢复精力？\n团队协作时，你愿意先做什么？"
+    },
+    {
+      "stage": "narrow-escape",
+      "expanded": false,
+      "focus": {
+        "tag": "BUTTON",
+        "id": "mq-find-drafts",
+        "action": "candidate-find-drafts",
+        "test": null,
+        "href": null,
+        "label": "查找本机进度"
+      },
+      "history": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n查找本机进度\n\n续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "visibleRows": 0,
+      "retainedNodes": 0
+    }
+  ],
+  "layouts": {
+    "standard-open": {
+      "width": 390,
+      "height": 844,
+      "rootFont": "16px",
+      "scrollWidth": 390,
+      "fields": [
+        {
+          "text": "收起进度列表",
+          "focus": false,
+          "box": [
+            20,
+            137,
+            146,
+            181
+          ],
+          "fontSize": "14.88px",
+          "height": 44,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "选一项，先看介绍。",
+          "focus": false,
+          "box": [
+            20,
+            193,
+            371,
+            219
+          ],
+          "fontSize": "16px",
+          "height": 26,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "什么样的社交方式让你恢复精力？",
+          "focus": true,
+          "box": [
+            20,
+            223,
+            230,
+            267
+          ],
+          "fontSize": "14.4px",
+          "height": 44,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "团队协作时，你愿意先做什么？",
+          "focus": false,
+          "box": [
+            20,
+            267,
+            216,
+            311
+          ],
+          "fontSize": "14.4px",
+          "height": 44,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+          "focus": false,
+          "box": [
+            20,
+            319,
+            371,
+            389
+          ],
+          "fontSize": "14.08px",
+          "height": 70,
+          "fullyInView": true,
+          "overflow": false
+        }
+      ]
+    },
+    "narrow-before": {
+      "width": 320,
+      "height": 568,
+      "rootFont": "32px",
+      "scrollWidth": 320,
+      "fields": [
+        {
+          "text": "查找本机进度",
+          "focus": true,
+          "box": [
+            18,
+            254,
+            234,
+            315
+          ],
+          "fontSize": "29.76px",
+          "height": 60,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+          "focus": false,
+          "box": [
+            18,
+            323,
+            302,
+            601
+          ],
+          "fontSize": "28.16px",
+          "height": 279,
+          "fullyInView": false,
+          "overflow": false
+        }
+      ]
+    },
+    "narrow-disclosure": {
+      "width": 320,
+      "height": 568,
+      "rootFont": "32px",
+      "scrollWidth": 320,
+      "fields": [
+        {
+          "text": "收起进度列表",
+          "focus": true,
+          "box": [
+            18,
+            17,
+            234,
+            78
+          ],
+          "fontSize": "29.76px",
+          "height": 60,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "选一项，先看介绍。",
+          "focus": false,
+          "box": [
+            18,
+            90,
+            302,
+            195
+          ],
+          "fontSize": "32px",
+          "height": 106,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "什么样的社交方式让你恢复精力？",
+          "focus": false,
+          "box": [
+            18,
+            199,
+            302,
+            310
+          ],
+          "fontSize": "28.8px",
+          "height": 111,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "团队协作时，你愿意先做什么？",
+          "focus": false,
+          "box": [
+            18,
+            310,
+            302,
+            421
+          ],
+          "fontSize": "28.8px",
+          "height": 111,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+          "focus": false,
+          "box": [
+            18,
+            429,
+            302,
+            708
+          ],
+          "fontSize": "28.16px",
+          "height": 279,
+          "fullyInView": false,
+          "overflow": false
+        }
+      ]
+    },
+    "narrow-item-0": {
+      "width": 320,
+      "height": 568,
+      "rootFont": "32px",
+      "scrollWidth": 320,
+      "fields": [
+        {
+          "text": "收起进度列表",
+          "focus": false,
+          "box": [
+            18,
+            17,
+            234,
+            78
+          ],
+          "fontSize": "29.76px",
+          "height": 60,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "选一项，先看介绍。",
+          "focus": false,
+          "box": [
+            18,
+            90,
+            302,
+            195
+          ],
+          "fontSize": "32px",
+          "height": 106,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "什么样的社交方式让你恢复精力？",
+          "focus": true,
+          "box": [
+            18,
+            199,
+            302,
+            310
+          ],
+          "fontSize": "28.8px",
+          "height": 111,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "团队协作时，你愿意先做什么？",
+          "focus": false,
+          "box": [
+            18,
+            310,
+            302,
+            421
+          ],
+          "fontSize": "28.8px",
+          "height": 111,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+          "focus": false,
+          "box": [
+            18,
+            429,
+            302,
+            708
+          ],
+          "fontSize": "28.16px",
+          "height": 279,
+          "fullyInView": false,
+          "overflow": false
+        }
+      ]
+    },
+    "narrow-item-1": {
+      "width": 320,
+      "height": 568,
+      "rootFont": "32px",
+      "scrollWidth": 320,
+      "fields": [
+        {
+          "text": "收起进度列表",
+          "focus": false,
+          "box": [
+            18,
+            17,
+            234,
+            78
+          ],
+          "fontSize": "29.76px",
+          "height": 60,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "选一项，先看介绍。",
+          "focus": false,
+          "box": [
+            18,
+            90,
+            302,
+            195
+          ],
+          "fontSize": "32px",
+          "height": 106,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "什么样的社交方式让你恢复精力？",
+          "focus": false,
+          "box": [
+            18,
+            199,
+            302,
+            310
+          ],
+          "fontSize": "28.8px",
+          "height": 111,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "团队协作时，你愿意先做什么？",
+          "focus": true,
+          "box": [
+            18,
+            310,
+            302,
+            421
+          ],
+          "fontSize": "28.8px",
+          "height": 111,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+          "focus": false,
+          "box": [
+            18,
+            429,
+            302,
+            708
+          ],
+          "fontSize": "28.16px",
+          "height": 279,
+          "fullyInView": false,
+          "overflow": false
+        }
+      ]
+    },
+    "narrow-hidden": {
+      "width": 320,
+      "height": 568,
+      "rootFont": "32px",
+      "scrollWidth": 320,
+      "fields": [
+        {
+          "text": "查找本机进度",
+          "focus": true,
+          "box": [
+            18,
+            17,
+            234,
+            78
+          ],
+          "fontSize": "29.76px",
+          "height": 60,
+          "fullyInView": true,
+          "overflow": false
+        },
+        {
+          "text": "续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+          "focus": false,
+          "box": [
+            18,
+            86,
+            302,
+            364
+          ],
+          "fontSize": "28.16px",
+          "height": 279,
+          "fullyInView": true,
+          "overflow": false
+        }
+      ]
+    }
+  },
+  "emptyStorage": {},
+  "saved": [
+    {
+      "id": "ei-person",
+      "receipt": "本机已保存进度。同一地址可续答 24 小时。",
+      "help": "保存成功后，用同一浏览器和地址从介绍页继续。取消勾选可清除进度。",
+      "exit": "已保存的本机进度若未改变，可以在测试介绍页继续。退出前会再次核对。",
+      "afterExitFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "open-intro",
+        "test": "ei-person",
+        "href": null,
+        "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑"
+      },
+      "storage": {
+        "ei-person": {
+          "answered": 1,
+          "returnTo": 2,
+          "remainingSeconds": 86399,
+          "unexpired": true,
+          "contentAndScoringMatch": true,
+          "answersMatch": true,
+          "rawSha256": "e60f454bcd1954089cd6480216274eddaebf39f76503f54d59f2aee75473bc04"
+        }
+      }
+    },
+    {
+      "id": "meeting-role",
+      "receipt": "本机已保存进度。同一地址可续答 24 小时。",
+      "help": "保存成功后，用同一浏览器和地址从介绍页继续。取消勾选可清除进度。",
+      "exit": "已保存的本机进度若未改变，可以在测试介绍页继续。退出前会再次核对。",
+      "afterExitFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "open-intro",
+        "test": "meeting-role",
+        "href": null,
+        "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下"
+      },
+      "storage": {
+        "ei-person": {
+          "answered": 1,
+          "returnTo": 2,
+          "remainingSeconds": 86396,
+          "unexpired": true,
+          "contentAndScoringMatch": true,
+          "answersMatch": true,
+          "rawSha256": "e60f454bcd1954089cd6480216274eddaebf39f76503f54d59f2aee75473bc04"
+        },
+        "meeting-role": {
+          "answered": 2,
+          "returnTo": 3,
+          "remainingSeconds": 86399,
+          "unexpired": true,
+          "contentAndScoringMatch": true,
+          "answersMatch": true,
+          "rawSha256": "87e207bd5d1b07bf3e1cfd4b8becb94e71b50f33a7333fa809a3d2e158a30433"
+        }
+      }
+    }
+  ],
+  "afterReloadStorage": {
+    "ei-person": {
+      "answered": 1,
+      "returnTo": 2,
+      "remainingSeconds": 86392,
+      "unexpired": true,
+      "contentAndScoringMatch": true,
+      "answersMatch": true,
+      "rawSha256": "e60f454bcd1954089cd6480216274eddaebf39f76503f54d59f2aee75473bc04"
+    },
+    "meeting-role": {
+      "answered": 2,
+      "returnTo": 3,
+      "remainingSeconds": 86395,
+      "unexpired": true,
+      "contentAndScoringMatch": true,
+      "answersMatch": true,
+      "rawSha256": "87e207bd5d1b07bf3e1cfd4b8becb94e71b50f33a7333fa809a3d2e158a30433"
+    }
+  },
+  "equal": {
+    "initialFocus": true,
+    "bodyText": true,
+    "cards": true,
+    "historyText": true,
+    "controls": true,
+    "introVisible": true,
+    "resumeVisible": true,
+    "tabs": true,
+    "historyFocus": true,
+    "historyAfterNavigation": true,
+    "homeImage": true,
+    "historyImage": true
+  },
+  "unchangedThroughHistory": true,
+  "keyboard": {
+    "tabPath": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "candidate-draft-intro",
+        "test": null,
+        "href": null,
+        "label": "什么样的社交方式让你恢复精力？"
+      }
+    ],
+    "focusedItem": {
+      "tag": "BUTTON",
+      "id": "",
+      "action": "candidate-draft-intro",
+      "test": null,
+      "href": null,
+      "label": "什么样的社交方式让你恢复精力？"
+    }
+  },
+  "cancelIntro": {
+    "id": "ei-person",
+    "entry": "Enter",
+    "item": "Enter",
+    "order": [
+      "什么样的社交方式让你恢复精力？",
+      "团队协作时，你愿意先做什么？"
+    ],
+    "tabs": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "candidate-draft-intro",
+        "test": null,
+        "href": null,
+        "label": "什么样的社交方式让你恢复精力？"
+      }
+    ],
+    "introFocus": {
+      "tag": "H2",
+      "id": "test-modal-title",
+      "action": null,
+      "test": null,
+      "href": null,
+      "label": "什么样的社交方式让你恢复精力？"
+    },
+    "msg": "已答 1 / 7 题 · 回到第 2 题"
+  },
+  "journeys": [
+    {
+      "id": "ei-person",
+      "entry": "Space",
+      "item": "Enter",
+      "order": [
+        "什么样的社交方式让你恢复精力？",
+        "团队协作时，你愿意先做什么？"
+      ],
+      "tabs": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "candidate-draft-intro",
+          "test": null,
+          "href": null,
+          "label": "什么样的社交方式让你恢复精力？"
+        }
+      ],
+      "introFocus": {
+        "tag": "H2",
+        "id": "test-modal-title",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": "什么样的社交方式让你恢复精力？"
+      },
+      "msg": "已答 1 / 7 题 · 回到第 2 题",
+      "actionsFromFinder": 3,
+      "current": 2,
+      "answered": 1,
+      "questionFocus": {
+        "tag": "H2",
+        "id": "test-modal-title",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": "手头的事告一段落，接下来半小时可以自由安排。哪种休息更合适？"
+      },
+      "exit": "已保存的本机进度若未改变，可以在测试介绍页继续。退出前会再次核对。",
+      "afterExitFocus": {
+        "tag": "BUTTON",
+        "id": "mq-find-drafts",
+        "action": "candidate-find-drafts",
+        "test": null,
+        "href": null,
+        "label": "查找本机进度"
+      }
+    },
+    {
+      "id": "meeting-role",
+      "entry": "Enter",
+      "item": "click",
+      "order": [
+        "什么样的社交方式让你恢复精力？",
+        "团队协作时，你愿意先做什么？"
+      ],
+      "tabs": [],
+      "introFocus": {
+        "tag": "H2",
+        "id": "test-modal-title",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": "团队协作时，你愿意先做什么？"
+      },
+      "msg": "已答 2 / 5 题 · 回到第 3 题",
+      "actionsFromFinder": 3,
+      "current": 3,
+      "answered": 2,
+      "questionFocus": {
+        "tag": "H2",
+        "id": "test-modal-title",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": "小组在做一页社区活动介绍。桌上放了几份旧材料，你现在能推进其中一件事。你想接哪件？"
+      },
+      "exit": "已保存的本机进度若未改变，可以在测试介绍页继续。退出前会再次核对。",
+      "afterExitFocus": {
+        "tag": "BUTTON",
+        "id": "mq-find-drafts",
+        "action": "candidate-find-drafts",
+        "test": null,
+        "href": null,
+        "label": "查找本机进度"
+      }
+    }
+  ],
+  "firstItem": {
+    "label": "什么样的社交方式让你恢复精力？",
+    "box": [
+      18,
+      199.171875,
+      302,
+      310.171875
+    ],
+    "inView": true,
+    "onTop": true,
+    "fits": true
+  },
+  "onePage": true,
+  "documents": 3,
+  "externalRequests": 0,
+  "storageAfterResume": {
+    "ei-person": {
+      "answered": 1,
+      "returnTo": 2,
+      "remainingSeconds": 86361,
+      "unexpired": true,
+      "contentAndScoringMatch": true,
+      "answersMatch": true,
+      "rawSha256": "e60f454bcd1954089cd6480216274eddaebf39f76503f54d59f2aee75473bc04"
+    },
+    "meeting-role": {
+      "answered": 2,
+      "returnTo": 3,
+      "remainingSeconds": 86364,
+      "unexpired": true,
+      "contentAndScoringMatch": true,
+      "answersMatch": true,
+      "rawSha256": "87e207bd5d1b07bf3e1cfd4b8becb94e71b50f33a7333fa809a3d2e158a30433"
+    }
+  },
+  "rawUnchangedAfterResume": true,
+  "complete": true
+}

@@ -759,3 +759,49 @@ test('a conflict is final before a delayed lock receipt reaches its caller', asy
   assert.equal(storage.getItem(key), 'reviewed');
   assert.equal(storage.removeItem.mock.callCount(), 0);
 });
+
+test('draft lookup is opt-in, bounded to five keys and never cleans up, extends or exports a stored answer', async context => {
+  const { findCandidateDrafts } = await import('../../js/productHistory.js');
+  const { renderCandidateHistory } = await import('../../js/productView.js');
+  const ids = ['spirit-animal', 'communication-style', 'happiness-source', 'ei-person', 'meeting-role'];
+  const prefix = 'mindquiz.p02-r01.draft.';
+  const keys = ids.map(id => prefix + id);
+  const storage = useLocalStorage(context);
+  const reads = [];
+  const expiresAt = Date.now() + 60_000;
+  function fixture(test, choices, expiry = expiresAt) {
+    return JSON.stringify({ questionId: test.questions[0].id, choices, expiresAt: expiry,
+      contentVersion: test.versions.content, scoringVersion: test.versions.scoring });
+  }
+  const social = getCandidateTest(ids[3]);
+  const team = getCandidateTest(ids[4]);
+  const full = Object.fromEntries(team.questions.map(q => [q.id, q.options[0].id]));
+  const values = ['{', fixture(quiz, {}, Date.now() - 1), null, fixture(social, {}), fixture(team, full, expiresAt + 50)];
+  storage.getItem = key => {
+    reads.push(key);
+    if (key === keys[2]) throw new Error('denied');
+    return values[keys.indexOf(key)];
+  };
+  const container = {};
+  renderCandidateHistory([], container);
+  assert.deepEqual(reads, []);
+  assert.match(container.innerHTML, /查找本机进度/);
+  assert.ok(!container.innerHTML.includes(team.name));
+  const found = findCandidateDrafts();
+  assert.deepEqual(reads, keys);
+  assert.equal(found.unavailable, true);
+  assert.equal(found.stale, true);
+  assert.equal(found.expiresAt, expiresAt);
+  assert.deepEqual(found.rows.map(row => row.name), [social.name, team.name]);
+  assert.doesNotMatch(JSON.stringify(found.rows), /choices|answers|raw|questionId|optionId|expiresAt/);
+  assert.equal(found.rows[0].currentId(), social.id);
+  assert.equal(found.rows[1].currentId(), team.id);
+  values[4] = fixture(team, {});
+  assert.equal(found.rows[1].currentId(), null);
+  values[3] = null;
+  assert.equal(found.rows[0].currentId(), null);
+  storage.getItem = () => null;
+  assert.deepEqual(findCandidateDrafts(), { rows: [], expiresAt: null, unavailable: false, stale: false });
+  assert.equal(storage.setItem.mock.callCount(), 0);
+  assert.equal(storage.removeItem.mock.callCount(), 0);
+});

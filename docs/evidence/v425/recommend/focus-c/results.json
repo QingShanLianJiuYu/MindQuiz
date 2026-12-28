@@ -1,0 +1,359 @@
+{
+  "manifest": "2956b08f7b400d7ff3e5b26b8b7aae6dc713a1c0dac498c123b24d05fad7e441",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "sourceTest": "meeting-role",
+  "sourceVector": "14253",
+  "targetTest": "spirit-animal",
+  "scope": "Single Chromium process and page. Product UI writes only, fictional choices. The recommendation card is scrolled to overlap a button measured in a prior introduction.",
+  "shots": {
+    "saved-mouse-preview": "d1acef889f792ca500cf09be0b4444426da0295b1eda3908d0aa188144afb96b",
+    "saved-mouse-card": "558cd50e4ecc20460e18f7fc5b7bcd1b10c9a1bf41dd903cfba99fd165c44bea",
+    "saved-mouse-after": "449e423c3081b01a60bb10bd86c8bad5b8025a70aa3600aaa91b478c50651876",
+    "saved-mouse-enter": "240a0a05fe63931c02fdb3862bb54a0d9f3e46ed1c5430753a78c1ea0420fa56",
+    "saved-mouse-back": "630c446b73d011c56f827112fb3f23024388b366b582c0ad4142c191d0b37a48",
+    "saved-touch-after": "449e423c3081b01a60bb10bd86c8bad5b8025a70aa3600aaa91b478c50651876",
+    "saved-touch-enter": "240a0a05fe63931c02fdb3862bb54a0d9f3e46ed1c5430753a78c1ea0420fa56"
+  },
+  "runs": [
+    {
+      "tag": "saved-mouse",
+      "kind": "mouse",
+      "saved": true,
+      "preview": {
+        "title": "你的灵魂动物是什么？",
+        "returnOffered": true,
+        "current": null,
+        "answered": null,
+        "resume": true,
+        "intro": true,
+        "report": false,
+        "focus": "test-modal-title"
+      },
+      "p": {
+        "x": 196,
+        "y": 352,
+        "box": {
+          "x": 125.5,
+          "y": 329.5,
+          "width": 141,
+          "height": 44
+        }
+      },
+      "aligned": {
+        "hit": true,
+        "bounds": [
+          19.5,
+          290.34375,
+          370.5,
+          414.5625
+        ],
+        "scrollTop": 1384
+      },
+      "events": [
+        {
+          "type": "pointerdown",
+          "kind": "mouse",
+          "action": "open-recommend",
+          "detail": 0,
+          "point": [
+            196,
+            352
+          ],
+          "time": 19924,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "kind": "mouse",
+          "action": "open-recommend",
+          "detail": 1,
+          "point": [
+            196,
+            352
+          ],
+          "time": 19985.199999999255,
+          "trusted": true,
+          "prevented": false
+        },
+        {
+          "type": "pointerdown",
+          "kind": "mouse",
+          "action": "restart-test",
+          "detail": 0,
+          "point": [
+            196,
+            352
+          ],
+          "time": 20068,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "kind": "mouse",
+          "action": "restart-test",
+          "detail": 2,
+          "point": [
+            196,
+            352
+          ],
+          "time": 20121.699999999255,
+          "trusted": true,
+          "prevented": true
+        }
+      ],
+      "gap": 136.5,
+      "hit": true,
+      "before": "e9262cad03e75662b7e61e4e40bbb94dc26b4ea3822a8d94cd3d07b5853f87e9",
+      "after": "e9262cad03e75662b7e61e4e40bbb94dc26b4ea3822a8d94cd3d07b5853f87e9",
+      "sameRaw": true,
+      "screen": {
+        "title": "你的灵魂动物是什么？",
+        "returnOffered": true,
+        "current": null,
+        "answered": null,
+        "resume": true,
+        "intro": true,
+        "report": false,
+        "focus": "restart-test"
+      },
+      "sourceReport": "d1d3e0e4109b21e55c99f4ad635ed8f30e7b933ffa6ea1ef3e739946596e1485",
+      "calibrationReturned": true,
+      "enter": {
+        "keys": [
+          {
+            "type": "keydown",
+            "key": "Enter",
+            "trusted": true,
+            "repeat": false,
+            "focus": "restart-test"
+          },
+          {
+            "type": "keyup",
+            "key": "Enter",
+            "trusted": true,
+            "repeat": false,
+            "focus": ""
+          }
+        ],
+        "focusBefore": "restart-test",
+        "screen": {
+          "title": "故事里的森林快入夜了，原来的路已经看不清。你会怎么写下一步？",
+          "returnOffered": false,
+          "current": "1",
+          "answered": "0",
+          "resume": false,
+          "intro": false,
+          "report": false,
+          "focus": "test-modal-title"
+        },
+        "raw": null,
+        "unchanged": false,
+        "events": [
+          {
+            "type": "click",
+            "kind": "",
+            "action": "restart-test",
+            "detail": 0,
+            "point": [
+              0,
+              0
+            ],
+            "time": 21186.5,
+            "trusted": true,
+            "prevented": false
+          }
+        ]
+      },
+      "returnMethod": "browser-back",
+      "back": {
+        "title": "团队协作时，你愿意先做什么？",
+        "returnOffered": false,
+        "current": null,
+        "answered": null,
+        "resume": false,
+        "intro": true,
+        "report": false,
+        "focus": "test-modal-title"
+      },
+      "originalReturned": false,
+      "focusRestored": false,
+      "limit": 500,
+      "inWindow": true,
+      "nativeRepeat": true,
+      "noSummary": true
+    },
+    {
+      "tag": "saved-touch",
+      "kind": "touch",
+      "saved": true,
+      "preview": {
+        "title": "你的灵魂动物是什么？",
+        "returnOffered": true,
+        "current": null,
+        "answered": null,
+        "resume": true,
+        "intro": true,
+        "report": false,
+        "focus": "test-modal-title"
+      },
+      "p": {
+        "x": 196,
+        "y": 352,
+        "box": {
+          "x": 125.5,
+          "y": 329.5,
+          "width": 141,
+          "height": 44
+        }
+      },
+      "aligned": {
+        "hit": true,
+        "bounds": [
+          19.5,
+          290.34375,
+          370.5,
+          414.5625
+        ],
+        "scrollTop": 1384
+      },
+      "events": [
+        {
+          "type": "pointerdown",
+          "kind": "touch",
+          "action": "open-recommend",
+          "detail": 0,
+          "point": [
+            196,
+            352
+          ],
+          "time": 7524.9000000003725,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "kind": "touch",
+          "action": "open-recommend",
+          "detail": 1,
+          "point": [
+            196,
+            352
+          ],
+          "time": 7525,
+          "trusted": true,
+          "prevented": false
+        },
+        {
+          "type": "pointerdown",
+          "kind": "touch",
+          "action": "restart-test",
+          "detail": 0,
+          "point": [
+            196,
+            352
+          ],
+          "time": 7649.5,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "kind": "touch",
+          "action": "restart-test",
+          "detail": 2,
+          "point": [
+            196,
+            352
+          ],
+          "time": 7649.5999999996275,
+          "trusted": true,
+          "prevented": true
+        }
+      ],
+      "gap": 124.59999999962747,
+      "hit": true,
+      "before": "41ea0bc7822424c7bbd80ae144c72400e651bc34e6e572ca6615602fa6f45502",
+      "after": "41ea0bc7822424c7bbd80ae144c72400e651bc34e6e572ca6615602fa6f45502",
+      "sameRaw": true,
+      "screen": {
+        "title": "你的灵魂动物是什么？",
+        "returnOffered": true,
+        "current": null,
+        "answered": null,
+        "resume": true,
+        "intro": true,
+        "report": false,
+        "focus": "restart-test"
+      },
+      "sourceReport": "d1d3e0e4109b21e55c99f4ad635ed8f30e7b933ffa6ea1ef3e739946596e1485",
+      "calibrationReturned": true,
+      "enter": {
+        "keys": [
+          {
+            "type": "keydown",
+            "key": "Enter",
+            "trusted": true,
+            "repeat": false,
+            "focus": "restart-test"
+          },
+          {
+            "type": "keyup",
+            "key": "Enter",
+            "trusted": true,
+            "repeat": false,
+            "focus": ""
+          }
+        ],
+        "focusBefore": "restart-test",
+        "screen": {
+          "title": "故事里的森林快入夜了，原来的路已经看不清。你会怎么写下一步？",
+          "returnOffered": false,
+          "current": "1",
+          "answered": "0",
+          "resume": false,
+          "intro": false,
+          "report": false,
+          "focus": "test-modal-title"
+        },
+        "raw": null,
+        "unchanged": false,
+        "events": [
+          {
+            "type": "click",
+            "kind": "",
+            "action": "restart-test",
+            "detail": 0,
+            "point": [
+              0,
+              0
+            ],
+            "time": 8330.599999999627,
+            "trusted": true,
+            "prevented": false
+          }
+        ]
+      },
+      "returnMethod": "browser-back",
+      "back": {
+        "title": "团队协作时，你愿意先做什么？",
+        "returnOffered": false,
+        "current": null,
+        "answered": null,
+        "resume": false,
+        "intro": true,
+        "report": false,
+        "focus": "test-modal-title"
+      },
+      "originalReturned": false,
+      "focusRestored": false,
+      "limit": 500,
+      "inWindow": true,
+      "nativeRepeat": true,
+      "noSummary": true
+    }
+  ],
+  "errors": [],
+  "engine": "141.0.7390.37",
+  "complete": true
+}

@@ -33,7 +33,7 @@ export function readCandidateDraft(test, expectedRaw) {
         return { questionIndex, optionIndex };
       });
       if (answers.every(({ questionIndex, optionIndex }) => questionIndex >= 0 && optionIndex >= 0)) {
-        return { draft: { index, answers, raw }, notice: '' };
+        return { draft: { index, answers, raw }, expiresAt: record.expiresAt, notice: '' };
       }
     }
     // A read never deletes. Only a screen that actually reviews the stale
@@ -51,7 +51,7 @@ export function readCandidateDraft(test, expectedRaw) {
       },
     };
   } catch {
-    return { draft: null, notice: '当前浏览器无法读取草稿，可以直接开始。' };
+    return { draft: null, unavailable: true, notice: '当前浏览器无法读取草稿，可以直接开始。' };
   }
 }
 
@@ -163,6 +163,19 @@ export function writeCandidateDraft(test, engine, cursor) {
 
 export function clearCandidateDraft(test, cursor) {
   return updateDraft(test, cursor, null);
+}
+
+export function observeCandidateDrafts(ids, retract) {
+  const keys = new Set(ids.map(id => draftPrefix + id));
+  window.addEventListener('storage', event => {
+    if (event.key !== null && !keys.has(event.key)) return;
+    try {
+      if (event.storageArea !== localStorage) return;
+    } catch {
+      // A denied read cannot justify leaving the list visible.
+    }
+    retract();
+  });
 }
 
 export function observeCandidateHistory(refresh) {

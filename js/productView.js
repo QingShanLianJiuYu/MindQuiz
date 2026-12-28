@@ -35,6 +35,8 @@ function notice(value, draftStatus = false) {
 
 /** Swap only the presentation in the existing app shell. Called after candidate entry is authorized. */
 export function activateCandidateView() {
+  guardQuizAdvanceTap(document.getElementById('modal-content'),
+    '[data-action="open-intro"], [data-action="candidate-draft-intro"]');
   const banner = document.querySelector('.hero-banner');
   const nav = document.getElementById('nav-logo').closest('nav');
   const tests = document.getElementById('tests-section');
@@ -490,7 +492,12 @@ export function renderCandidateHistory(rows, container, { notice: message = '', 
       ${total > 1 && !partial ? `<button type="button" class="mq-link mq-remove" data-action="candidate-remove-one" aria-expanded="false" aria-label="移除第 ${index + 1} 条摘要，${text(historyResultName(record))}">移除</button>` : ''}
     </li>`).join('')}</ul>` : partial ? '' : '<p>当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。</p>'}
     ${total && !partial ? `<button type="button" class="mq-link mq-remove" data-action="candidate-clear-history" aria-expanded="false">清除全部 ${total} 条摘要</button>` : ''}
-    <p class="mq-hint">续答进度单独保存。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。</p>`;
+    <div class="mq-draft-lookup">
+      <button type="button" id="mq-find-drafts" class="mq-button" data-action="candidate-find-drafts" aria-expanded="false" aria-controls="mq-draft-results" aria-describedby="mq-draft-hint">查找本机进度</button>
+      <p id="mq-draft-message" aria-live="polite"></p>
+      <div id="mq-draft-results" hidden></div>
+      <p class="mq-hint" id="mq-draft-hint">续答进度单独保存。查找会显示当前地址可续答的测试名称。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。</p>
+    </div>`;
 }
 
 export function renderRemovalPrompt(button, row, total) {

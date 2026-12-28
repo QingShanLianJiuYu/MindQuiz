@@ -12,19 +12,48 @@ globalThis.matchMedia?.('(orientation: landscape)')?.addEventListener?.('change'
 const touchGuardedPanels = new WeakSet();
 export const repeatWindowMs = 350;
 const repeatRadiusPx = 6;
+// Two touch clicks 406 ms apart reached Clear after opening an introduction
+// in WebKit. Only this destructive handoff needs the longer interval.
+const clearAfterOpeningMs = 500;
 
 function sameTouchPoint(first, second) {
   return Math.hypot(first.clientX - second.clientX, first.clientY - second.clientY) <= repeatRadiusPx;
 }
 
+function trustedPress(down, event) {
+  if (!event.isTrusted || !down) return false;
+  if (down.pointerType !== 'touch') return event.detail > 0 && sameTouchPoint(down, event);
+  return event.pointerType === 'touch'
+    ? down.pointerId === event.pointerId : sameTouchPoint(down, event);
+}
+
 // Chromium can snap a touch click to a nearby button. Pair by pointer ID
 // and compare the original presses. WebKit may emit a mouse click instead.
-export function guardQuizAdvanceTap(content) {
+export function guardQuizAdvanceTap(content, openerSelector) {
   if (touchGuardedPanels.has(content)) return;
   touchGuardedPanels.add(content);
   let pointerDown;
   let previousMove;
+  // A catalog control and the new introduction can occupy the same pixels.
+  // The opener is outside this panel. Remember just the raw point, never
+  // the element or test, and only after an actual activation.
+  if (openerSelector) {
+    const root = content.ownerDocument;
+    let opening;
+    root.addEventListener('pointerdown', event => {
+      opening = event.isTrusted && event.target.closest(openerSelector)
+        ? { clientX: event.clientX, clientY: event.clientY, pointerId: event.pointerId, pointerType: event.pointerType } : undefined;
+    }, true);
+    root.addEventListener('pointercancel', () => { opening = undefined; }, true);
+    root.addEventListener('click', event => {
+      const point = opening;
+      opening = undefined;
+      if (!trustedPress(point, event) || !event.target.closest(openerSelector)) return;
+      previousMove = { ...point, entry: true, opener: true, timeStamp: event.timeStamp };
+    }, true);
+  }
   content.addEventListener('keydown', event => {
+    if (previousMove?.opener) previousMove = undefined;
     if (event.repeat && event.key === 'Enter' && content.querySelector('[data-action="candidate-report-actions"]')) {
       event.preventDefault();
     }
@@ -37,27 +66,37 @@ export function guardQuizAdvanceTap(content) {
   content.addEventListener('click', event => {
     const down = pointerDown;
     pointerDown = undefined;
-    const trustedTouch = event.isTrusted && down?.pointerType === 'touch' && (event.pointerType === 'touch'
-      ? down.pointerId === event.pointerId : sameTouchPoint(down, event));
-    const trustedPointer = trustedTouch || (event.isTrusted && down && down.pointerType !== 'touch' &&
-      event.detail > 0 && sameTouchPoint(down, event));
-    if (!trustedPointer) {
+    if (!trustedPress(down, event)) {
       previousMove = undefined;
       return;
     }
 
+    const trustedTouch = down.pointerType === 'touch';
     const action = event.target.closest('[data-action]')?.dataset.action;
+    // Both the report and a saved summary can open a different test with
+    // an existing draft. Their buttons are already inside this panel.
+    if (action === 'open-recommend') {
+      previousMove = { entry: true, opener: true, timeStamp: event.timeStamp,
+        clientX: down.clientX, clientY: down.clientY };
+      return;
+    }
     const question = content.querySelector('[data-quiz-current]')?.textContent;
     // A stale Start can repaint the intro with "clear and restart" under
     // the same finger or mouse. No question number changes on that path.
     const entry = !question && (action === 'start-test' || action === 'resume-test' ||
       action === 'restart-test' || action === 'retry-test');
     const moved = previousMove?.jump || (previousMove?.entry && entry) ||
-      (trustedTouch && question && previousMove && previousMove.question !== question);
-    if (moved
-        && event.timeStamp - previousMove.timeStamp <= repeatWindowMs && sameTouchPoint(previousMove, down)) {
+      (trustedTouch && question && previousMove && !previousMove.opener && previousMove.question !== question);
+    // A system double-click may span more than the touch window.
+    const repeatedOpener = previousMove?.opener && event.detail > 1;
+    const limit = previousMove?.opener && action === 'restart-test' ? clearAfterOpeningMs : repeatWindowMs;
+    if (moved && (repeatedOpener || event.timeStamp - previousMove.timeStamp <= limit)
+        && sameTouchPoint(previousMove, down)) {
       event.preventDefault();
       event.stopImmediatePropagation();
+      // Pointerdown may already have focused Clear. Do not leave the next
+      // Enter on an action that the user has never deliberately selected.
+      if (previousMove.opener) content.querySelector('[data-quiz-heading]')?.focus({ preventScroll: true });
       previousMove.jump?.focus({ preventScroll: true });
       return;
     }

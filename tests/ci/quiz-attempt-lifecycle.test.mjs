@@ -125,3 +125,46 @@ test('a rapid repeat on Next compares raw touch positions even when the click is
   assert.equal(blocked({ down: { isTrusted: false } }), false);
   assert.equal(blocked({ click: { isTrusted: false } }), false);
 });
+
+test('an external opener cannot deliver the repeat of its pointer gesture to a new introduction', () => {
+  function repeat({ type = 'touch', action = 'restart-test', detail = 1, delay = 130,
+    shift = 0, key = false, cancel = false, clicked = true, trusted = true, webkit = false, within = false } = {}) {
+    const inside = {}, outside = {};
+    let focusedHeading = false;
+    const heading = { focus: () => { focusedHeading = true; } };
+    const origin = { closest: selector => selector === '.opener' ? origin : null };
+    guardQuizAdvanceTap({
+      ownerDocument: { addEventListener: (name, fn) => { outside[name] = fn; } },
+      addEventListener: (name, fn) => { inside[name] = fn; },
+      querySelector: selector => selector === '[data-quiz-heading]' ? heading : null,
+    }, '.opener');
+    const initial = { isTrusted: trusted, pointerType: type, pointerId: 5, clientX: 189, clientY: 191,
+      target: origin, timeStamp: 100, detail: 1 };
+    if (within) initial.target = { closest: () => ({ dataset: { action: 'open-recommend' } }) };
+    const opener = within ? inside : outside;
+    opener.pointerdown(initial);
+    if (cancel) opener.pointercancel(initial);
+    const fallback = webkit ? { pointerType: 'mouse', pointerId: 1 } : {};
+    if (clicked) opener.click({ ...initial, ...fallback, clientY: webkit || type === 'mouse' ? 191 : 200 });
+    if (key) inside.keydown({ key: 'Tab' });
+    const down = { ...initial, isTrusted: true, pointerId: 6, clientY: 191 + shift,
+      target: { closest: () => ({ dataset: { action } }) }, timeStamp: 100 + delay };
+    inside.pointerdown(down);
+    let stopped = false;
+    inside.click({ ...down, ...fallback, detail, preventDefault() {}, stopImmediatePropagation() { stopped = true; } });
+    assert.equal(focusedHeading, stopped, 'a blocked click must not leave Enter on a destructive action');
+    return stopped;
+  }
+  assert.ok(repeat());
+  assert.ok(repeat({ type: 'mouse', delay: 449, detail: 2 }));
+  assert.ok(repeat({ webkit: true, delay: 308 }), 'touch presses followed by mouse clicks');
+  assert.ok(repeat({ webkit: true, delay: 406 }), 'observed second touch reaching Clear');
+  assert.ok(repeat({ delay: 500 }));
+  assert.ok(repeat({ within: true, webkit: true }), 'recommendation and history buttons inside the panel');
+  assert.ok(repeat({ within: true, type: 'mouse', delay: 440, detail: 2 }));
+  for (const action of ['resume-test', 'start-test', 'restart-test']) assert.ok(repeat({ action, shift: 6 }));
+  for (const options of [{ key: true }, { cancel: true }, { clicked: false }, { trusted: false },
+    { shift: 7 }, { delay: 351, action: 'resume-test' }, { delay: 501 }, { type: 'mouse', detail: 0 }, { action: 'close-modal' }]) {
+    assert.equal(repeat(options), false, JSON.stringify(options));
+  }
+});

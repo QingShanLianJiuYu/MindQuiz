@@ -8244,9 +8244,9 @@
       "priority": "P2",
       "user_value": "核实工具人数的人能得到核对人数的办法，查过原书的能带走页码记录。前两项一样时也能挑到自己的第三个场景。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "6bdeba853ee191466446bebefb50a1ee7cf387ff",
-      "tested_code": null,
+      "tested_code": "cac48f4a98dd0b909da23ba30a9fb4439dd2875e",
       "acceptance": [
         "实答 11335 和 15421、31224 和 31215，按选中的工具、库存、通知与页码提供不同的可复制行动，不根据单题推断能力",
         "独立 25 个位置与 3125 个理论输入核对计分、并列、接近、来源与完整明细。11111 五向并列和 14253 单向满分均有具体行动",
@@ -8272,12 +8272,91 @@
         "docs/evidence/v424/audit.json",
         "docs/evidence/v424/interaction/README.md",
         "docs/evidence/v424/five-chromium.jsonl",
-        "docs/evidence/v424/v32-webkit.jsonl"
+        "docs/evidence/v424/v32-webkit.jsonl",
+        "docs/evidence/v424/after.jsonl",
+        "docs/evidence/v424/migration/README.md",
+        "docs/evidence/v424/hosted.json",
+        "docs/evidence/v424/views.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。五项 b569ef62、十二项 68259cbe，154 项通过。实测窄屏大字，核对六份最终结果、两内核 24 份工作台迁移及完整回归。"
+      "next": "cac48f4 的六组检查 52293541870 通过。五项、十二项双内核均过，工作台实际各 24 份升级。连点保护另见 MQD-241。"
+    },
+    {
+      "id": "MQD-240",
+      "stage": "V4.25",
+      "title": "主动查找当前地址能续答的测试，保留介绍页确认",
+      "track": "D",
+      "priority": "P2",
+      "user_value": "保存几项后忘了测试名字，能一次找回可继续的项目。在共用电脑上默认不暴露哪些测试做过。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "cac48f4a98dd0b909da23ba30a9fb4439dd2875e",
+      "tested_code": null,
+      "acceptance": [
+        "同址实答保存社交 1 题、团队 2 题。初始不读取或提示草稿，主动展开只显示能续答的测试名称，进入介绍确认后恢复第 2 和 3 题",
+        "仅查常规五项。拒读、损坏、过期、部分有效和空列表不误报、不清理、不续期。摘要与草稿分开，换页、离开、过期、另一页变更和激活前改写可撤回",
+        "两内核检查键盘、窄屏大字、焦点返回、两页、刷新、清除和目录隔离。不得改变计分或新增保存内容"
+      ],
+      "files": [
+        "js/productHistory.js",
+        "js/productStorage.js",
+        "js/productView.js",
+        "js/main.js",
+        "scripts/candidate-build/project-entry.mjs",
+        "css/product-candidate.css",
+        "tests/ci/product-storage.test.mjs",
+        "tests/ci/product-history-remove-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v425/before/README.md",
+        "docs/evidence/v425/lookup/README.md",
+        "docs/evidence/v425/five-chromium.jsonl",
+        "docs/evidence/v425/v32-webkit.jsonl",
+        "docs/evidence/v425/final-five-chromium.jsonl",
+        "docs/evidence/v425/final-v32-webkit.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。两页五项 Chromium 与十二项 WebKit 通过。十二项初次等待狐狸超时，原门限重跑通过。十个文件 178 项通过，核对全量集成与固定体验。"
+    },
+    {
+      "id": "MQD-241",
+      "stage": "V4.25",
+      "title": "拦住从目录、进度列表和其他报告连点进入介绍页的误清操作",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "只想打开介绍时，重复点击同一点不应清掉已保存的答卷。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "cac48f4a98dd0b909da23ba30a9fb4439dd2875e",
+      "tested_code": null,
+      "acceptance": [
+        "保留 375 × 812 原目录同点双击与连触误清证据。原卡和查找入口均保护，确认第二次实际命中清除控件",
+        "覆盖真实双击、原始触点、键盘、异点、正常清除、另一页更新和旧介绍重绘。保持显式继续和清除路径",
+        "验证两引擎、普通和扩展目录，以及共享模态框的键盘、答题连点和工作台隔离",
+        "团队 14253 从继续探索打开另一项时，第二击不能清除旧进度或直接开始，仍能返回刚才的团队报告。",
+        "拦下误触后焦点不留在清除按钮。按 Enter 不得触发该清除，后续明确选择仍有效。"
+      ],
+      "files": [
+        "js/productView.js",
+        "js/quizModal.js",
+        "tests/ci/quiz-attempt-lifecycle.test.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v425/README.md",
+        "docs/evidence/v425/double-before/README.md",
+        "docs/evidence/v425/double-first/README.md",
+        "docs/evidence/v425/double-paired/README.md",
+        "docs/evidence/v425/double-final/README.md",
+        "docs/evidence/v425/recommend/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。五项 02a1d6a0 双内核八组命中清除、回焦与 Enter 均通过，推荐四组成功，待核对完整集成与固定体验。"
     }
   ]
 }

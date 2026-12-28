@@ -1744,7 +1744,7 @@ if (decisionChecklistRequested) {
     loadCandidateResearch(),
   ]).then(([content, view, { createCandidateShareActions }, storage, { createCandidateRoutes },
     { mountCandidateHistory }, { createCandidateReportPresentation }, research]) => {
-    const candidateHistory = mountCandidateHistory(historyContainer, openCandidateHistoryRecord, attemptLifecycle, modalContent);
+    const candidateHistory = mountCandidateHistory(historyContainer, openCandidateHistoryRecord, attemptLifecycle, modalContent, openTestIntro);
     const reportPresentation = createCandidateReportPresentation(modalContent, focusModalHeading, candidateHistory.revealLookup);
     product = {
       content, view, storage, research, reportPresentation,

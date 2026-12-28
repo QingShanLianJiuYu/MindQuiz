@@ -129,12 +129,138 @@ async function check(browser) {
   }
 }
 
+// Run against both catalogs. A draft discovered here still belongs to the
+// introduction, including when the storage event has not arrived yet.
+async function checkLookup(browser) {
+  const prefix = 'mindquiz.p02-r01.draft.';
+  const keys = ['spirit-animal', 'communication-style', 'happiness-source', 'ei-person', 'meeting-role'].map(id => prefix + id);
+  const replacement = keep[keys[0]].replace('A-01-B', 'A-01-D');
+  const other = JSON.stringify({ ...JSON.parse(replacement), contentVersion: direct.version.content,
+    questionId: 'C-02', choices: { 'C-01': 'C-01-D' } });
+  const stored = { ...keep, [keys[1]]: other, [keys[2]]: '{', [keys[3]]: 'unreadable',
+    [prefix + 'relationship-plans']: 'excluded', [historyKey]: initial };
+  const context = await browser.newContext({
+    viewport: { width: 320, height: 568 }, reducedMotion: 'reduce',
+    storageState: { cookies: [], origins: [{ origin: site.origin,
+      localStorage: Object.entries(stored).map(([name, value]) => ({ name, value })) }] },
+  });
+  const errors = [];
+  context.on('page', tab => tab.on('pageerror', error => errors.push(error.message)));
+  try {
+    await context.clock.install();
+    const writer = await context.newPage();
+    await writer.goto(url);
+    const page = await context.newPage();
+    await page.addInitScript(({ prefix, blocked }) => {
+      window.probes = [];
+      window.writes = 0;
+      for (const method of ['getItem', 'setItem', 'removeItem']) {
+        const native = Storage.prototype[method];
+        Storage.prototype[method] = function (key, ...args) {
+          if (this === localStorage && key.startsWith(prefix)) {
+            if (method === 'getItem') {
+              window.probes.push(key);
+              if (key === blocked) throw new DOMException('Unavailable', 'SecurityError');
+            } else window.writes++;
+          }
+          return native.call(this, key, ...args);
+        };
+      }
+    }, { prefix, blocked: keys[3] });
+    const button = page.locator('[data-action=candidate-find-drafts]');
+    const list = page.locator('#mq-draft-results');
+    const items = list.locator('button');
+    const note = page.locator('#mq-draft-message');
+    const unchanged = async () => {
+      assert.equal(await page.evaluate(() => window.writes), 0);
+      assert.deepEqual(await writer.evaluate(() => ({ ...localStorage })), stored);
+    };
+    const collapsed = async () => {
+      await page.locator('#mq-find-drafts[aria-expanded=false]').waitFor();
+      assert.equal(await items.count(), 0);
+      assert.equal(await list.textContent(), '');
+      assert.ok(await list.isHidden());
+    };
+    await page.goto(url);
+    await collapsed();
+    assert.deepEqual(await page.evaluate(() => window.probes), []);
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await button.press('Enter');
+    assert.deepEqual(await page.evaluate(() => window.probes), keys);
+    assert.deepEqual(await items.allTextContents(), [fox.testName, direct.testName]);
+    assert.match(await note.innerText(), /无法读取.*未列出/);
+    assert.doesNotMatch(await list.innerHTML(), /A-01|C-01|choices|draft\.|expiresAt/);
+    assert.ok(await items.first().evaluate(node => {
+      const r = node.getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= innerHeight && document.documentElement.scrollWidth <= innerWidth;
+    }));
+    await unchanged();
+    await page.keyboard.press('Tab');
+    assert.ok(await items.first().evaluate(node => node === document.activeElement));
+    await page.keyboard.press('Escape');
+    await collapsed();
+    assert.ok(await button.evaluate(node => node === document.activeElement));
+
+    await button.press('Space');
+    await writer.evaluate(([key, raw]) => localStorage.setItem(key, raw), [keys[0], replacement]);
+    stored[keys[0]] = replacement;
+    await collapsed();
+    assert.match(await note.innerText(), /重新查找/);
+    await button.press('Enter');
+    // Same document, no storage event. An old row cannot activate a replacement.
+    await items.first().evaluate((node, [key, raw]) => {
+      localStorage.setItem(key, raw);
+      window.writes = 0;
+      node.click();
+    }, [keys[0], keep[keys[0]]]);
+    stored[keys[0]] = keep[keys[0]];
+    await collapsed();
+    assert.match(await note.innerText(), /无法确认/);
+    assert.equal(await page.locator('[data-action=resume-test]').count(), 0);
+    await unchanged();
+
+    await button.press('Enter');
+    await writer.evaluate(key => localStorage.removeItem(key), keys[1]);
+    delete stored[keys[1]];
+    await collapsed();
+    assert.match(await note.innerText(), /重新查找/);
+    await button.press('Enter');
+    assert.deepEqual(await items.allTextContents(), [fox.testName]);
+    await page.reload();
+    await collapsed();
+    assert.deepEqual(await page.evaluate(() => window.probes), []);
+    await button.press('Enter');
+    await items.first().press('Enter');
+    await collapsed();
+    await page.locator('[data-action=resume-test]').press('Enter');
+    await page.locator('[data-quiz-current]').waitFor();
+    assert.equal(await page.locator('[data-quiz-current]').innerText(), '2');
+    await unchanged();
+    await page.goto(url);
+    await button.press('Enter');
+    await items.first().waitFor();
+    await context.clock.fastForward(3600001);
+    await collapsed();
+    assert.match(await note.innerText(), /过期/);
+    await button.press('Enter');
+    assert.equal(await items.count(), 0);
+    assert.match(await note.innerText(), /无法读取.*未列出/);
+    await unchanged();
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ draftLookup: true, initialReads: 0, queried: keys.length, resumable: 2,
+      partial: true, invalidated: ['update', 'same-page', 'remove', 'reload', 'expiry'], resumed: 2, writes: 0 }));
+  } finally {
+    await context.close();
+  }
+}
+
 let browser;
 try {
   browser = await engine.launch({ executablePath });
   console.log(JSON.stringify({ scope: internal ? 'C' : 'A', engine: engine.name(), version: browser.version(),
     digest: createHash('sha256').update(manifest).digest('hex') }));
   await check(browser);
+  await checkLookup(browser);
 } finally {
   await browser?.close();
   await site.close();

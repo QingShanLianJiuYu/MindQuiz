@@ -43,7 +43,7 @@ export function projectCandidateEntry(js, parseModule) {
         node.declarations.length === 1 && node.declarations[0].id.name === name, name))),
     nodeText(take(program.body, node => node.type === 'VariableDeclaration' &&
       nodeText(node) === 'const { open: openModal, focusHeading: focusModalHeading } = quizModal;', 'shared modal method bindings')),
-    'const candidateHistory = mountCandidateHistory(historyContainer, openCandidateHistoryRecord, attemptLifecycle, modalContent);',
+    'const candidateHistory = mountCandidateHistory(historyContainer, openCandidateHistoryRecord, attemptLifecycle, modalContent, openTestIntro);',
     'const reportPresentation = createCandidateReportPresentation(modalContent, focusModalHeading, candidateHistory.revealLookup);',
     'const product = { content, view, storage, reportPresentation, routes: createCandidateRoutes(candidateIntroPath),\n' +
       '  handleShareAction: createCandidateShareActions(modalContent, {\n' +
@@ -162,7 +162,7 @@ export function projectCandidateEntry(js, parseModule) {
   assert.doesNotMatch(entry, /renderCurrentCandidateReport|renderCandidateResult|data-result-heading/);
   assert.match(entry, /product\.handleShareAction\(action, target, attempt\)/);
   assert.doesNotMatch(entry, /renderCurrentCandidateShare|downloadCandidateCard|navigator\.clipboard|attempt\.downloading|case 'candidate-(?:share|download|copy-link)/);
-  assert.match(entry, /mountCandidateHistory\(historyContainer, openCandidateHistoryRecord, attemptLifecycle, modalContent\)/);
+  assert.match(entry, /mountCandidateHistory\(historyContainer, openCandidateHistoryRecord, attemptLifecycle, modalContent, openTestIntro\)/);
   assert.doesNotMatch(entry, /\bhistoryNotice\b|candidate-clear-history|data-action="candidate-history"|readCandidateHistory|clearCandidateHistory|renderCandidateHistory\(/);
   assert.doesNotMatch(entry, /\b(?:popstate|pagehide|pageshow|followRoute)\b|history\.(?:pushState|replaceState)/);
   for (const method of ['mount', 'pushIntro', 'returnToCatalog']) {

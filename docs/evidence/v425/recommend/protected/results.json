@@ -1,0 +1,512 @@
+{
+  "manifest": "2956b08f7b400d7ff3e5b26b8b7aae6dc713a1c0dac498c123b24d05fad7e441",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "sourceTest": "meeting-role",
+  "sourceVector": "14253",
+  "targetTest": "spirit-animal",
+  "scope": "Single Chromium process and page. Product UI writes only, fictional choices. The recommendation card is scrolled to overlap a button measured in a prior introduction.",
+  "shots": {
+    "saved-mouse-preview": "d1acef889f792ca500cf09be0b4444426da0295b1eda3908d0aa188144afb96b",
+    "saved-mouse-card": "558cd50e4ecc20460e18f7fc5b7bcd1b10c9a1bf41dd903cfba99fd165c44bea",
+    "saved-mouse-after": "449e423c3081b01a60bb10bd86c8bad5b8025a70aa3600aaa91b478c50651876",
+    "saved-mouse-back": "e454f6bf0170397f07dec3ddb66f73317e1ae17358119536a6b9d3ba734452e3",
+    "saved-touch-after": "449e423c3081b01a60bb10bd86c8bad5b8025a70aa3600aaa91b478c50651876",
+    "empty-mouse-preview": "ac2e8dd68d763f2c2128dd8aede7644b98618771afd934be60a13a1bef04ce6f",
+    "empty-mouse-card": "2b4ac63e14b44704c26858b190cb6f462d1aae76c7375f31c109a8bb816121a6",
+    "empty-mouse-after": "127cfff87f8a8abc34f3d6ca7241310edadcf920db2b53196f3c90216514bc09",
+    "empty-mouse-back": "3886367776749b1fc59f980e937462df744cb8b83489ae49e26491355eea1d2c",
+    "empty-touch-after": "127cfff87f8a8abc34f3d6ca7241310edadcf920db2b53196f3c90216514bc09"
+  },
+  "runs": [
+    {
+      "tag": "saved-mouse",
+      "kind": "mouse",
+      "saved": true,
+      "preview": {
+        "title": "你的灵魂动物是什么？",
+        "returnOffered": true,
+        "current": null,
+        "answered": null,
+        "resume": true,
+        "intro": true,
+        "report": false,
+        "focus": "test-modal-title"
+      },
+      "p": {
+        "x": 196,
+        "y": 352,
+        "box": {
+          "x": 125.5,
+          "y": 329.5,
+          "width": 141,
+          "height": 44
+        }
+      },
+      "aligned": {
+        "hit": true,
+        "bounds": [
+          19.5,
+          290.34375,
+          370.5,
+          414.5625
+        ],
+        "scrollTop": 1384
+      },
+      "events": [
+        {
+          "type": "pointerdown",
+          "kind": "mouse",
+          "action": "open-recommend",
+          "detail": 0,
+          "point": [
+            196,
+            352
+          ],
+          "time": 15614.299999998882,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "kind": "mouse",
+          "action": "open-recommend",
+          "detail": 1,
+          "point": [
+            196,
+            352
+          ],
+          "time": 15693,
+          "trusted": true,
+          "prevented": false
+        },
+        {
+          "type": "pointerdown",
+          "kind": "mouse",
+          "action": "restart-test",
+          "detail": 0,
+          "point": [
+            196,
+            352
+          ],
+          "time": 15853.5,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "kind": "mouse",
+          "action": "restart-test",
+          "detail": 2,
+          "point": [
+            196,
+            352
+          ],
+          "time": 15934.799999998882,
+          "trusted": true,
+          "prevented": true
+        }
+      ],
+      "gap": 241.7999999988824,
+      "hit": true,
+      "before": "8e359ded6553806b5957e434fd68948dd4af8a227189847dbd938730fb4712a1",
+      "after": "8e359ded6553806b5957e434fd68948dd4af8a227189847dbd938730fb4712a1",
+      "sameRaw": true,
+      "screen": {
+        "title": "你的灵魂动物是什么？",
+        "returnOffered": true,
+        "current": null,
+        "answered": null,
+        "resume": true,
+        "intro": true,
+        "report": false,
+        "focus": "restart-test"
+      },
+      "sourceReport": "d1d3e0e4109b21e55c99f4ad635ed8f30e7b933ffa6ea1ef3e739946596e1485",
+      "calibrationReturned": true,
+      "returnMethod": "Escape",
+      "back": {
+        "title": "明确议题",
+        "returnOffered": false,
+        "current": null,
+        "answered": null,
+        "resume": false,
+        "intro": false,
+        "report": true,
+        "focus": "open-recommend"
+      },
+      "originalReturned": true,
+      "focusRestored": true,
+      "limit": 500,
+      "inWindow": true,
+      "nativeRepeat": true,
+      "noSummary": true
+    },
+    {
+      "tag": "saved-touch",
+      "kind": "touch",
+      "saved": true,
+      "preview": {
+        "title": "你的灵魂动物是什么？",
+        "returnOffered": true,
+        "current": null,
+        "answered": null,
+        "resume": true,
+        "intro": true,
+        "report": false,
+        "focus": "test-modal-title"
+      },
+      "p": {
+        "x": 196,
+        "y": 352,
+        "box": {
+          "x": 125.5,
+          "y": 329.5,
+          "width": 141,
+          "height": 44
+        }
+      },
+      "aligned": {
+        "hit": true,
+        "bounds": [
+          19.5,
+          290.34375,
+          370.5,
+          414.5625
+        ],
+        "scrollTop": 1384
+      },
+      "events": [
+        {
+          "type": "pointerdown",
+          "kind": "touch",
+          "action": "open-recommend",
+          "detail": 0,
+          "point": [
+            196,
+            352
+          ],
+          "time": 7585.700000001118,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "kind": "touch",
+          "action": "open-recommend",
+          "detail": 1,
+          "point": [
+            196,
+            352
+          ],
+          "time": 7585.800000000745,
+          "trusted": true,
+          "prevented": false
+        },
+        {
+          "type": "pointerdown",
+          "kind": "touch",
+          "action": "restart-test",
+          "detail": 0,
+          "point": [
+            196,
+            352
+          ],
+          "time": 7818.300000000745,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "kind": "touch",
+          "action": "restart-test",
+          "detail": 2,
+          "point": [
+            196,
+            352
+          ],
+          "time": 7818.300000000745,
+          "trusted": true,
+          "prevented": true
+        }
+      ],
+      "gap": 232.5,
+      "hit": true,
+      "before": "8e359ded6553806b5957e434fd68948dd4af8a227189847dbd938730fb4712a1",
+      "after": "8e359ded6553806b5957e434fd68948dd4af8a227189847dbd938730fb4712a1",
+      "sameRaw": true,
+      "screen": {
+        "title": "你的灵魂动物是什么？",
+        "returnOffered": true,
+        "current": null,
+        "answered": null,
+        "resume": true,
+        "intro": true,
+        "report": false,
+        "focus": "restart-test"
+      },
+      "sourceReport": "d1d3e0e4109b21e55c99f4ad635ed8f30e7b933ffa6ea1ef3e739946596e1485",
+      "calibrationReturned": true,
+      "returnMethod": "Escape",
+      "back": {
+        "title": "明确议题",
+        "returnOffered": false,
+        "current": null,
+        "answered": null,
+        "resume": false,
+        "intro": false,
+        "report": true,
+        "focus": "open-recommend"
+      },
+      "originalReturned": true,
+      "focusRestored": true,
+      "limit": 500,
+      "inWindow": true,
+      "nativeRepeat": true,
+      "noSummary": true
+    },
+    {
+      "tag": "empty-mouse",
+      "kind": "mouse",
+      "saved": false,
+      "preview": {
+        "title": "你的灵魂动物是什么？",
+        "returnOffered": true,
+        "current": null,
+        "answered": null,
+        "resume": false,
+        "intro": true,
+        "report": false,
+        "focus": "test-modal-title"
+      },
+      "p": {
+        "x": 68,
+        "y": 453,
+        "box": {
+          "x": 19.5,
+          "y": 430.75,
+          "width": 96,
+          "height": 44
+        }
+      },
+      "aligned": {
+        "hit": true,
+        "bounds": [
+          19.5,
+          391.34375,
+          370.5,
+          515.5625
+        ],
+        "scrollTop": 1283
+      },
+      "events": [
+        {
+          "type": "pointerdown",
+          "kind": "mouse",
+          "action": "open-recommend",
+          "detail": 0,
+          "point": [
+            68,
+            453
+          ],
+          "time": 7413.89999999851,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "kind": "mouse",
+          "action": "open-recommend",
+          "detail": 1,
+          "point": [
+            68,
+            453
+          ],
+          "time": 7477.799999998882,
+          "trusted": true,
+          "prevented": false
+        },
+        {
+          "type": "pointerdown",
+          "kind": "mouse",
+          "action": "start-test",
+          "detail": 0,
+          "point": [
+            68,
+            453
+          ],
+          "time": 7617.5,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "kind": "mouse",
+          "action": "start-test",
+          "detail": 2,
+          "point": [
+            68,
+            453
+          ],
+          "time": 7722.39999999851,
+          "trusted": true,
+          "prevented": true
+        }
+      ],
+      "gap": 244.59999999962747,
+      "hit": true,
+      "before": null,
+      "after": null,
+      "sameRaw": true,
+      "screen": {
+        "title": "你的灵魂动物是什么？",
+        "returnOffered": true,
+        "current": null,
+        "answered": null,
+        "resume": false,
+        "intro": true,
+        "report": false,
+        "focus": "start-test"
+      },
+      "sourceReport": "d1d3e0e4109b21e55c99f4ad635ed8f30e7b933ffa6ea1ef3e739946596e1485",
+      "calibrationReturned": true,
+      "returnMethod": "Escape",
+      "back": {
+        "title": "明确议题",
+        "returnOffered": false,
+        "current": null,
+        "answered": null,
+        "resume": false,
+        "intro": false,
+        "report": true,
+        "focus": "open-recommend"
+      },
+      "originalReturned": true,
+      "focusRestored": true,
+      "limit": 350,
+      "inWindow": true,
+      "nativeRepeat": true,
+      "noSummary": true
+    },
+    {
+      "tag": "empty-touch",
+      "kind": "touch",
+      "saved": false,
+      "preview": {
+        "title": "你的灵魂动物是什么？",
+        "returnOffered": true,
+        "current": null,
+        "answered": null,
+        "resume": false,
+        "intro": true,
+        "report": false,
+        "focus": "test-modal-title"
+      },
+      "p": {
+        "x": 68,
+        "y": 453,
+        "box": {
+          "x": 19.5,
+          "y": 430.75,
+          "width": 96,
+          "height": 44
+        }
+      },
+      "aligned": {
+        "hit": true,
+        "bounds": [
+          19.5,
+          391.34375,
+          370.5,
+          515.5625
+        ],
+        "scrollTop": 1283
+      },
+      "events": [
+        {
+          "type": "pointerdown",
+          "kind": "touch",
+          "action": "open-recommend",
+          "detail": 0,
+          "point": [
+            68,
+            453
+          ],
+          "time": 6228.5,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "kind": "touch",
+          "action": "open-recommend",
+          "detail": 1,
+          "point": [
+            68,
+            453
+          ],
+          "time": 6228.60000000149,
+          "trusted": true,
+          "prevented": false
+        },
+        {
+          "type": "pointerdown",
+          "kind": "touch",
+          "action": "start-test",
+          "detail": 0,
+          "point": [
+            68,
+            453
+          ],
+          "time": 6360.200000001118,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "kind": "touch",
+          "action": "start-test",
+          "detail": 2,
+          "point": [
+            68,
+            453
+          ],
+          "time": 6360.300000000745,
+          "trusted": true,
+          "prevented": true
+        }
+      ],
+      "gap": 131.69999999925494,
+      "hit": true,
+      "before": null,
+      "after": null,
+      "sameRaw": true,
+      "screen": {
+        "title": "你的灵魂动物是什么？",
+        "returnOffered": true,
+        "current": null,
+        "answered": null,
+        "resume": false,
+        "intro": true,
+        "report": false,
+        "focus": "start-test"
+      },
+      "sourceReport": "d1d3e0e4109b21e55c99f4ad635ed8f30e7b933ffa6ea1ef3e739946596e1485",
+      "calibrationReturned": true,
+      "returnMethod": "Escape",
+      "back": {
+        "title": "明确议题",
+        "returnOffered": false,
+        "current": null,
+        "answered": null,
+        "resume": false,
+        "intro": false,
+        "report": true,
+        "focus": "open-recommend"
+      },
+      "originalReturned": true,
+      "focusRestored": true,
+      "limit": 350,
+      "inWindow": true,
+      "nativeRepeat": true,
+      "noSummary": true
+    }
+  ],
+  "errors": [],
+  "engine": "141.0.7390.37",
+  "complete": true
+}

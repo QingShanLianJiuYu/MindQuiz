@@ -4,7 +4,9 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。先核对工作树、远端和在途托管。执行 `node --test tests/ci/product-expansion.test.mjs tests/ci/product-storage.test.mjs tests/ci/candidate-guide.test.mjs`。研发为[团队记录 v3](evidence/v424/README.md)，核对工作台两内核各 24 条升级。固定[指南](RC15.md) 1a08dd8、脚本 151a670、产品 6bdeba8。[六组与 Windows 八入口已过](evidence/v423/README.md)，MQD-236 原命令三次启动及停止均通过。团队产品 cac48f4 的[质量检查](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52293541870)另核。
+**V4.25 实测**　查看[进度和连点](evidence/v425/README.md)，先查分支、工作树和在途运行。执行 `node --test tests/ci/product-storage.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs` 和 `node docs/evidence/v425/lookup/assert.mjs`。核对 MQD-240 与 241 两内核和清单再固定新版。旧版原目录仍可能同点误清。
+
+**V4.24 对照**　codex/mindquiz-development。先核对工作树、远端和在途托管。执行 `node --test tests/ci/product-expansion.test.mjs tests/ci/product-storage.test.mjs tests/ci/candidate-guide.test.mjs`。研发为[团队记录 v3](evidence/v424/README.md)，工作台两内核各 24 条升级已过。固定[指南](RC15.md) 1a08dd8、脚本 151a670、产品 6bdeba8。[六组与 Windows 八入口已过](evidence/v423/README.md)，MQD-236 原命令三次启动及停止均通过。团队产品 cac48f4 的[质量检查](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52293541870)六组均过。
 
 **V4.20 对照**　[当时的 RC15](https://github.com/QingShanLianJiuYu/MindQuiz/blob/c898c36ef9230367ee1cefc0523dcfdb1e9a2895/docs/RC15.md) 固定产品 87d6267，脚本 a935c98，指南 c898c36。查看[三次启动记录、托管八入口和回退](evidence/v420/README.md)。87d6267 的 Linux 十二项改写检查超时，按释放时机分开处理，查看后续实跑。
 

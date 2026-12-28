@@ -245,7 +245,16 @@ body.mq-product {
 .mq-product .mq-remove-panel .mq-button { max-width: 100%; overflow-wrap: anywhere; }
 .mq-product .mq-remove-panel [data-action="candidate-remove-confirm"] { color: #873c29; border-color: currentColor; }
 .mq-product #history-container > .mq-notice { margin-block: 12px; }
-.mq-product #history-container > .mq-hint { margin-block: 12px; }
+.mq-product .mq-draft-lookup {
+  margin-top: 18px;
+  padding-block: 16px;
+  border-block-start: 1px solid var(--mq-line);
+}
+.mq-product .mq-draft-lookup .mq-hint { margin-top: 8px; max-width: 38em; }
+.mq-product #mq-draft-message:not(:empty) { margin-block: 12px 4px; }
+.mq-product #mq-draft-results:not([hidden]) { display: grid; justify-items: start; }
+.mq-product .mq-draft-lookup button { scroll-margin-block: 8px; max-width: 100%; overflow-wrap: anywhere; }
+.mq-product #mq-draft-results .mq-link { padding: 8px 0; }
 @media (max-width: 30rem) {
   .mq-product .mq-history-list li { gap: 6px; padding-inline: 10px; }
   .mq-product .mq-history-list li > div:first-child { display: contents; }

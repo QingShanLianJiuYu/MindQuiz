@@ -1,8 +1,12 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.25 · 查找和误清
+
+[查找两份与大字复验](evidence/v425/README.md)。分别核对空白、两项实答、可续答列表、进入介绍和双页变动。另测滚动后卡片与清除按钮重合时的连续点按。
+
 ## V4.24 · 团队记录
 
-[六份实答、独立题位和窄屏](evidence/v424/README.md)核对同分异源、并列和第三条依据。旧题版不变。[6bdeba8](evidence/v423/README.md) 集成六组与 Windows 八入口通过。
+[六份实答、独立题位和窄屏](evidence/v424/README.md)核对同分异源、并列和第三条依据。旧题版不变。cac48f4 六组均过，见[工作台实测及四份报告记录](evidence/v424/views.json)。[6bdeba8](evidence/v423/README.md) 集成六组与 Windows 八入口通过。
 
 ## V4.23 · 取消保存
 

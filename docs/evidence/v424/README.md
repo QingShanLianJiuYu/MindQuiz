@@ -32,3 +32,7 @@ node tests/ci/workbench-source-browser.mjs "$V32"
 375 像素宽的[六份改后实答](after.jsonl)核对了 16 张卡片。截图截取单张完整卡片，按内容长度延伸。[工具](after/11335-verification.png)和[通知](after/15421-verification.png)分别落在可参与人数、通知时间地点。[引文](after/31224-last.png)和[库存](after/31215-last.png)切换后可直接核对原选项，分别提示版本页码和可用数量。[五向](after/11111-verification.png)与[明确议题](after/14253-framing.png)保留全部加分详情入口。
 
 [工作台独立复核](migration/README.md)在实际十二项制品运行编辑器逻辑。24 份迁移后重导，50 份错误来源和 2 份异常摘要均在确认前拒绝。直接与分步升级只差修订计数。双内核工作台实测另记。
+
+## 集成回归
+
+[cac48f4 的六组质量检查](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52293541870)全部通过。[实际运行](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52293541870/job/161722702386)中五项 b569ef62、十二项 68259cbe 与本地实测清单一致。Chromium 和 WebKit 的四组各通过 [44 个草稿场景](hosted.json)，另有四份关系项目的隐私与邀请检查。[团队报告、复制与历史](views.json)包括 31215、11111 和工作台两个内核各 24 份升级。此处没有验证随后发现的目录同点连击，见[进度与误清](../v425/README.md)。

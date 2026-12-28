@@ -1,0 +1,722 @@
+{
+  "manifest": "b569ef62470c69a4257b054ac14c96a272795475b97da7d7317afb993e22315d",
+  "viewport": [
+    390,
+    844
+  ],
+  "scope": "Chromium, one empty context, one page, fictional answers, one local origin, no storage injection or clock changes",
+  "observations": {
+    "empty": {
+      "initialFocus": {
+        "tag": "BODY",
+        "id": "",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": ""
+      },
+      "bodyText": "跳到测试\nMindQuiz\n心测\n探索测试\n本机历史\n方法与隐私\n慢一点，认识自己。\n\n用几分钟探索故事里的自己，或想一想日常里的沟通、休息和选择。做完就能看到依据和一个小建议。\n\n选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n森林里天色渐暗，来时的路已经看不清。你会怎么走？\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→\n生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。\n6 题 · 约 2 分钟\n→\n社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。\n7 题 · 约 3 分钟\n→\n团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。\n5 题 · 约 2 分钟\n→\n本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n续答进度单独保存。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。\n\n方法与隐私\n\n测试按这次的选择生成报告。开始前可以查看方法与适用范围。\n\n进度和摘要只在保存时的浏览器和地址可见。重启后端口可能会变，清除当前地址的记录不会清除其他地址的记录。\n\n开启本机续答后，最后一次保存起 24 小时内可恢复。草稿包含题号和选项。下次打开这项测试时会尝试清除过期草稿。\n\n结果摘要需主动保存，包含测试和结果名称、标识、保存时间与版本。在「本机历史」中移除摘要，不会删除续答进度。遇到无法识别的记录时，暂停改写和清除，避免误删。",
+      "cards": [
+        {
+          "id": "spirit-animal",
+          "text": "趣味故事 你的灵魂动物是什么？ 森林里天色渐暗，来时的路已经看不清。你会怎么走？ 10 题 · 约 3 分钟 →",
+          "ariaLabel": null
+        },
+        {
+          "id": "communication-style",
+          "text": "沟通反思 你的沟通风格是什么？ 从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。 6 题 · 约 2 分钟 →",
+          "ariaLabel": null
+        },
+        {
+          "id": "happiness-source",
+          "text": "生活反思 你的幸福感来源于什么？ 回顾过去两周让你觉得满足的片段，从中挑一个小行动。 6 题 · 约 2 分钟 →",
+          "ariaLabel": null
+        },
+        {
+          "id": "ei-person",
+          "text": "社交恢复反思 什么样的社交方式让你恢复精力？ 想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。 7 题 · 约 3 分钟 →",
+          "ariaLabel": null
+        },
+        {
+          "id": "meeting-role",
+          "text": "团队协作 团队协作时，你愿意先做什么？ 在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。 5 题 · 约 2 分钟 →",
+          "ariaLabel": null
+        }
+      ],
+      "historyText": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n续答进度单独保存。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "controls": [
+        {
+          "tag": "A",
+          "name": "跳到测试",
+          "action": null,
+          "target": "#tests-section"
+        },
+        {
+          "tag": "A",
+          "name": "MindQuiz 心测首页",
+          "action": null,
+          "target": "#candidate-home"
+        },
+        {
+          "tag": "A",
+          "name": "探索测试",
+          "action": null,
+          "target": "#tests-section"
+        },
+        {
+          "tag": "A",
+          "name": "本机历史",
+          "action": null,
+          "target": "#history-section"
+        },
+        {
+          "tag": "A",
+          "name": "方法与隐私",
+          "action": null,
+          "target": "#candidate-privacy"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "趣味故事 你的灵魂动物是什么？ 森林里天色渐暗，来时的路已经看不清。你会怎么走？ 10 题 · 约 3 分钟 →",
+          "action": "open-intro",
+          "target": "spirit-animal"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "沟通反思 你的沟通风格是什么？ 从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。 6 题 · 约 2 分钟 →",
+          "action": "open-intro",
+          "target": "communication-style"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "生活反思 你的幸福感来源于什么？ 回顾过去两周让你觉得满足的片段，从中挑一个小行动。 6 题 · 约 2 分钟 →",
+          "action": "open-intro",
+          "target": "happiness-source"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "社交恢复反思 什么样的社交方式让你恢复精力？ 想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。 7 题 · 约 3 分钟 →",
+          "action": "open-intro",
+          "target": "ei-person"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "团队协作 团队协作时，你愿意先做什么？ 在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。 5 题 · 约 2 分钟 →",
+          "action": "open-intro",
+          "target": "meeting-role"
+        }
+      ],
+      "introVisible": false,
+      "resumeVisible": false,
+      "tabs": [
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#tests-section",
+          "label": "跳到测试"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#candidate-home",
+          "label": "MindQuiz 心测首页"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#tests-section",
+          "label": "探索测试"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#history-section",
+          "label": "本机历史"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#candidate-privacy",
+          "label": "方法与隐私"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "spirit-animal",
+          "href": null,
+          "label": "趣味故事\n你的灵魂动物是什么？\n森林里天色渐暗，来时的路已经看不清。你会怎么走？\n1"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "communication-style",
+          "href": null,
+          "label": "沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "happiness-source",
+          "href": null,
+          "label": "生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "ei-person",
+          "href": null,
+          "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "meeting-role",
+          "href": null,
+          "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下"
+        }
+      ],
+      "historyFocus": {
+        "tag": "BODY",
+        "id": "",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": ""
+      },
+      "historyAfterNavigation": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n续答进度单独保存。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。"
+    },
+    "two": {
+      "initialFocus": {
+        "tag": "BODY",
+        "id": "",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": ""
+      },
+      "bodyText": "跳到测试\nMindQuiz\n心测\n探索测试\n本机历史\n方法与隐私\n慢一点，认识自己。\n\n用几分钟探索故事里的自己，或想一想日常里的沟通、休息和选择。做完就能看到依据和一个小建议。\n\n选一个想探索的主题\n\n免登录 · 免费完整报告\n\n趣味故事\n你的灵魂动物是什么？\n森林里天色渐暗，来时的路已经看不清。你会怎么走？\n10 题 · 约 3 分钟\n→\n沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。\n6 题 · 约 2 分钟\n→\n生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。\n6 题 · 约 2 分钟\n→\n社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。\n7 题 · 约 3 分钟\n→\n团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。\n5 题 · 约 2 分钟\n→\n本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n续答进度单独保存。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。\n\n方法与隐私\n\n测试按这次的选择生成报告。开始前可以查看方法与适用范围。\n\n进度和摘要只在保存时的浏览器和地址可见。重启后端口可能会变，清除当前地址的记录不会清除其他地址的记录。\n\n开启本机续答后，最后一次保存起 24 小时内可恢复。草稿包含题号和选项。下次打开这项测试时会尝试清除过期草稿。\n\n结果摘要需主动保存，包含测试和结果名称、标识、保存时间与版本。在「本机历史」中移除摘要，不会删除续答进度。遇到无法识别的记录时，暂停改写和清除，避免误删。",
+      "cards": [
+        {
+          "id": "spirit-animal",
+          "text": "趣味故事 你的灵魂动物是什么？ 森林里天色渐暗，来时的路已经看不清。你会怎么走？ 10 题 · 约 3 分钟 →",
+          "ariaLabel": null
+        },
+        {
+          "id": "communication-style",
+          "text": "沟通反思 你的沟通风格是什么？ 从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。 6 题 · 约 2 分钟 →",
+          "ariaLabel": null
+        },
+        {
+          "id": "happiness-source",
+          "text": "生活反思 你的幸福感来源于什么？ 回顾过去两周让你觉得满足的片段，从中挑一个小行动。 6 题 · 约 2 分钟 →",
+          "ariaLabel": null
+        },
+        {
+          "id": "ei-person",
+          "text": "社交恢复反思 什么样的社交方式让你恢复精力？ 想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。 7 题 · 约 3 分钟 →",
+          "ariaLabel": null
+        },
+        {
+          "id": "meeting-role",
+          "text": "团队协作 团队协作时，你愿意先做什么？ 在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。 5 题 · 约 2 分钟 →",
+          "ariaLabel": null
+        }
+      ],
+      "historyText": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n续答进度单独保存。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。",
+      "controls": [
+        {
+          "tag": "A",
+          "name": "跳到测试",
+          "action": null,
+          "target": "#tests-section"
+        },
+        {
+          "tag": "A",
+          "name": "MindQuiz 心测首页",
+          "action": null,
+          "target": "#candidate-home"
+        },
+        {
+          "tag": "A",
+          "name": "探索测试",
+          "action": null,
+          "target": "#tests-section"
+        },
+        {
+          "tag": "A",
+          "name": "本机历史",
+          "action": null,
+          "target": "#history-section"
+        },
+        {
+          "tag": "A",
+          "name": "方法与隐私",
+          "action": null,
+          "target": "#candidate-privacy"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "趣味故事 你的灵魂动物是什么？ 森林里天色渐暗，来时的路已经看不清。你会怎么走？ 10 题 · 约 3 分钟 →",
+          "action": "open-intro",
+          "target": "spirit-animal"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "沟通反思 你的沟通风格是什么？ 从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。 6 题 · 约 2 分钟 →",
+          "action": "open-intro",
+          "target": "communication-style"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "生活反思 你的幸福感来源于什么？ 回顾过去两周让你觉得满足的片段，从中挑一个小行动。 6 题 · 约 2 分钟 →",
+          "action": "open-intro",
+          "target": "happiness-source"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "社交恢复反思 什么样的社交方式让你恢复精力？ 想想和人相处之后，你想怎样休息。做完挑一个今天可以试的小安排。 7 题 · 约 3 分钟 →",
+          "action": "open-intro",
+          "target": "ei-person"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "团队协作 团队协作时，你愿意先做什么？ 在五个小组情境里选出愿意先做的一步，找一个下次合作能用的办法。 5 题 · 约 2 分钟 →",
+          "action": "open-intro",
+          "target": "meeting-role"
+        }
+      ],
+      "introVisible": false,
+      "resumeVisible": false,
+      "tabs": [
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#tests-section",
+          "label": "跳到测试"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#candidate-home",
+          "label": "MindQuiz 心测首页"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#tests-section",
+          "label": "探索测试"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#history-section",
+          "label": "本机历史"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "action": null,
+          "test": null,
+          "href": "#candidate-privacy",
+          "label": "方法与隐私"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "spirit-animal",
+          "href": null,
+          "label": "趣味故事\n你的灵魂动物是什么？\n森林里天色渐暗，来时的路已经看不清。你会怎么走？\n1"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "communication-style",
+          "href": null,
+          "label": "沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "happiness-source",
+          "href": null,
+          "label": "生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "ei-person",
+          "href": null,
+          "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "open-intro",
+          "test": "meeting-role",
+          "href": null,
+          "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下"
+        }
+      ],
+      "historyFocus": {
+        "tag": "BODY",
+        "id": "",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": ""
+      },
+      "historyAfterNavigation": "本机历史\n\n当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。\n\n续答进度单独保存。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。"
+    }
+  },
+  "screens": {
+    "empty-home": {
+      "width": 390,
+      "height": 1700,
+      "sha256": "1310ce24eb5e24684bdc14778d45d2cee8918e51d8002912e476a0d037a2f1de"
+    },
+    "empty-history": {
+      "width": 390,
+      "height": 844,
+      "sha256": "603bab69d8f3460eece4360b093761cb111a1af6756a200e91db8d339f318099"
+    },
+    "two-home": {
+      "width": 390,
+      "height": 1700,
+      "sha256": "4a7bdd10ae46992d801f324f3bb38172dddf2d2e9593954e2714e64f38b37961"
+    },
+    "two-history": {
+      "width": 390,
+      "height": 844,
+      "sha256": "603bab69d8f3460eece4360b093761cb111a1af6756a200e91db8d339f318099"
+    },
+    "intro-ei-person": {
+      "width": 390,
+      "height": 844,
+      "sha256": "a9e3be1bddc14c6c2ca1970e6028bee617991b1e1564f3a4595fc6e9b6276f12"
+    },
+    "intro-meeting-role": {
+      "width": 390,
+      "height": 844,
+      "sha256": "53c449a8bc2a932c30cac2af58575f503e823bf071cbec3d2a93a77c39442f7e"
+    }
+  },
+  "errors": [],
+  "engine": "141.0.7390.37",
+  "emptyStorage": {},
+  "saved": [
+    {
+      "id": "ei-person",
+      "receipt": "本机已保存进度。同一地址可续答 24 小时。",
+      "help": "保存成功后，用同一浏览器和地址从介绍页继续。取消勾选可清除进度。",
+      "exit": "已保存的本机进度若未改变，可以在测试介绍页继续。退出前会再次核对。",
+      "afterExitFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "open-intro",
+        "test": "ei-person",
+        "href": null,
+        "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑"
+      },
+      "storage": {
+        "ei-person": {
+          "answered": 1,
+          "returnTo": 2,
+          "remainingSeconds": 86399,
+          "unexpired": true,
+          "contentAndScoringMatch": true,
+          "answersMatch": true,
+          "rawSha256": "01e36c6c903c6a178b27b61ad3d46d63ed8d424ebf00cf3e86436c0f12c16ad5"
+        }
+      }
+    },
+    {
+      "id": "meeting-role",
+      "receipt": "本机已保存进度。同一地址可续答 24 小时。",
+      "help": "保存成功后，用同一浏览器和地址从介绍页继续。取消勾选可清除进度。",
+      "exit": "已保存的本机进度若未改变，可以在测试介绍页继续。退出前会再次核对。",
+      "afterExitFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "open-intro",
+        "test": "meeting-role",
+        "href": null,
+        "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下"
+      },
+      "storage": {
+        "ei-person": {
+          "answered": 1,
+          "returnTo": 2,
+          "remainingSeconds": 86396,
+          "unexpired": true,
+          "contentAndScoringMatch": true,
+          "answersMatch": true,
+          "rawSha256": "01e36c6c903c6a178b27b61ad3d46d63ed8d424ebf00cf3e86436c0f12c16ad5"
+        },
+        "meeting-role": {
+          "answered": 2,
+          "returnTo": 3,
+          "remainingSeconds": 86399,
+          "unexpired": true,
+          "contentAndScoringMatch": true,
+          "answersMatch": true,
+          "rawSha256": "37796ed923d09beea549d4ede5290d342750e21224f8d5b7cb0ff49f0bbbcb49"
+        }
+      }
+    }
+  ],
+  "afterReloadStorage": {
+    "ei-person": {
+      "answered": 1,
+      "returnTo": 2,
+      "remainingSeconds": 86393,
+      "unexpired": true,
+      "contentAndScoringMatch": true,
+      "answersMatch": true,
+      "rawSha256": "01e36c6c903c6a178b27b61ad3d46d63ed8d424ebf00cf3e86436c0f12c16ad5"
+    },
+    "meeting-role": {
+      "answered": 2,
+      "returnTo": 3,
+      "remainingSeconds": 86396,
+      "unexpired": true,
+      "contentAndScoringMatch": true,
+      "answersMatch": true,
+      "rawSha256": "37796ed923d09beea549d4ede5290d342750e21224f8d5b7cb0ff49f0bbbcb49"
+    }
+  },
+  "equal": {
+    "initialFocus": true,
+    "bodyText": true,
+    "cards": true,
+    "historyText": true,
+    "controls": true,
+    "introVisible": true,
+    "resumeVisible": true,
+    "tabs": true,
+    "historyFocus": true,
+    "historyAfterNavigation": true,
+    "homeImage": false,
+    "historyImage": true
+  },
+  "unchangedThroughHistory": true,
+  "scan": [
+    {
+      "id": "spirit-animal",
+      "title": "你的灵魂动物是什么？",
+      "canResume": false,
+      "progress": "",
+      "focus": {
+        "tag": "H2",
+        "id": "test-modal-title",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": "你的灵魂动物是什么？"
+      },
+      "activation": 1,
+      "afterReturn": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "open-intro",
+        "test": "spirit-animal",
+        "href": null,
+        "label": "趣味故事\n你的灵魂动物是什么？\n森林里天色渐暗，来时的路已经看不清。你会怎么走？\n1"
+      }
+    },
+    {
+      "id": "communication-style",
+      "title": "你的沟通风格是什么？",
+      "canResume": false,
+      "progress": "",
+      "focus": {
+        "tag": "H2",
+        "id": "test-modal-title",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": "你的沟通风格是什么？"
+      },
+      "activation": 3,
+      "afterReturn": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "open-intro",
+        "test": "communication-style",
+        "href": null,
+        "label": "沟通反思\n你的沟通风格是什么？\n从六个真实可遇的情境，找一句自己愿意尝试的沟通开场。"
+      }
+    },
+    {
+      "id": "happiness-source",
+      "title": "你的幸福感来源于什么？",
+      "canResume": false,
+      "progress": "",
+      "focus": {
+        "tag": "H2",
+        "id": "test-modal-title",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": "你的幸福感来源于什么？"
+      },
+      "activation": 5,
+      "afterReturn": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "open-intro",
+        "test": "happiness-source",
+        "href": null,
+        "label": "生活反思\n你的幸福感来源于什么？\n回顾过去两周让你觉得满足的片段，从中挑一个小行动。"
+      }
+    },
+    {
+      "id": "ei-person",
+      "title": "什么样的社交方式让你恢复精力？",
+      "canResume": true,
+      "progress": "已答 1 / 7 题 · 回到第 2 题",
+      "focus": {
+        "tag": "H2",
+        "id": "test-modal-title",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": "什么样的社交方式让你恢复精力？"
+      },
+      "activation": 7,
+      "afterReturn": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "open-intro",
+        "test": "ei-person",
+        "href": null,
+        "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑"
+      }
+    },
+    {
+      "id": "meeting-role",
+      "title": "团队协作时，你愿意先做什么？",
+      "canResume": true,
+      "progress": "已答 2 / 5 题 · 回到第 3 题",
+      "focus": {
+        "tag": "H2",
+        "id": "test-modal-title",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": "团队协作时，你愿意先做什么？"
+      },
+      "activation": 9,
+      "afterReturn": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "open-intro",
+        "test": "meeting-role",
+        "href": null,
+        "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下"
+      }
+    }
+  ],
+  "unchangedThroughScan": true,
+  "direct": [
+    {
+      "id": "ei-person",
+      "activations": 2,
+      "current": 2,
+      "answered": 1,
+      "active": {
+        "tag": "H2",
+        "id": "test-modal-title",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": "手头的事告一段落，接下来半小时可以自由安排。哪种休息更合适？"
+      },
+      "enabled": true,
+      "exit": "已保存的本机进度若未改变，可以在测试介绍页继续。退出前会再次核对。",
+      "afterExitFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "open-intro",
+        "test": "ei-person",
+        "href": null,
+        "label": "社交恢复反思\n什么样的社交方式让你恢复精力？\n想想和人相处之后，你想怎样休息。做完挑"
+      }
+    },
+    {
+      "id": "meeting-role",
+      "activations": 2,
+      "current": 3,
+      "answered": 2,
+      "active": {
+        "tag": "H2",
+        "id": "test-modal-title",
+        "action": null,
+        "test": null,
+        "href": null,
+        "label": "小组在做一页社区活动介绍。桌上放了几份旧材料，你现在能推进其中一件事。你想接哪件？"
+      },
+      "enabled": true,
+      "exit": "已保存的本机进度若未改变，可以在测试介绍页继续。退出前会再次核对。",
+      "afterExitFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "open-intro",
+        "test": "meeting-role",
+        "href": null,
+        "label": "团队协作\n团队协作时，你愿意先做什么？\n在五个小组情境里选出愿意先做的一步，找一个下"
+      }
+    }
+  ],
+  "onePage": true,
+  "documents": 4,
+  "externalRequests": 0,
+  "storageAfterResume": {
+    "ei-person": {
+      "answered": 1,
+      "returnTo": 2,
+      "remainingSeconds": 86377,
+      "unexpired": true,
+      "contentAndScoringMatch": true,
+      "answersMatch": true,
+      "rawSha256": "01e36c6c903c6a178b27b61ad3d46d63ed8d424ebf00cf3e86436c0f12c16ad5"
+    },
+    "meeting-role": {
+      "answered": 2,
+      "returnTo": 3,
+      "remainingSeconds": 86381,
+      "unexpired": true,
+      "contentAndScoringMatch": true,
+      "answersMatch": true,
+      "rawSha256": "37796ed923d09beea549d4ede5290d342750e21224f8d5b7cb0ff49f0bbbcb49"
+    }
+  },
+  "rawUnchangedAfterResume": true,
+  "complete": true
+}

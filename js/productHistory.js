@@ -1,4 +1,4 @@
-import { candidateHistoryPractices, hasCandidateSummary, observeCandidateHistory, removeCandidateSummaries, readCandidateHistory } from './productStorage.js';
+import { readCandidateDraft, observeCandidateDrafts, candidateHistoryPractices, hasCandidateSummary, observeCandidateHistory, removeCandidateSummaries, readCandidateHistory } from './productStorage.js';
 import { getCandidateTest } from './productContent.js';
 import { localSummaryText, renderCandidateHistory, renderRemovalPrompt } from './productView.js';
 
@@ -44,8 +44,119 @@ function sameRow(matches, row) {
     JSON.stringify(matches[row.ordinal]) === JSON.stringify(row.record);
 }
 
-export function mountCandidateHistory(container, openRecord, lifecycle, modalContent) {
+// Internal catalogs also contain memory-only activities. Opening the history
+// must not probe those keys, enumerate storage, or even read these five.
+const draftIds = ['spirit-animal', 'communication-style', 'happiness-source', 'ei-person', 'meeting-role'];
+
+function draftRow(test, raw) {
+  return {
+    name: test.name,
+    currentId: () => readCandidateDraft(test, raw).draft ? test.id : null,
+  };
+}
+
+export function findCandidateDrafts() {
+  const result = { rows: [], expiresAt: null, unavailable: false, stale: false };
+  for (const id of draftIds) {
+    const test = getCandidateTest(id);
+    if (!test) continue;
+    const reading = readCandidateDraft(test);
+    if (reading.draft) {
+      result.rows.push(draftRow(test, reading.draft.raw));
+      result.expiresAt = Math.min(result.expiresAt ?? Infinity, reading.expiresAt);
+    } else if (reading.unavailable) result.unavailable = true;
+    else if (reading.staleRaw !== undefined) result.stale = true;
+  }
+  return result;
+}
+
+function bindDraftLookup(container, modalContent, openIntro) {
+  let active;
+  const toggle = () => container.querySelector('[data-action="candidate-find-drafts"]');
+  const output = () => container.querySelector('#mq-draft-results');
+
+  function dismiss(message = '', focus = false) {
+    if (!active) return;
+    clearTimeout(active.timer);
+    active = null;
+    const button = toggle();
+    const panel = output();
+    button.setAttribute('aria-expanded', 'false');
+    button.textContent = '查找本机进度';
+    if (focus || panel.contains(document.activeElement)) button.focus({ preventScroll: !focus && document.hidden });
+    panel.replaceChildren();
+    panel.hidden = true;
+    container.querySelector('#mq-draft-message').textContent = message;
+  }
+
+  function reveal() {
+    const { rows, expiresAt, unavailable, stale } = findCandidateDrafts();
+    const targets = new Map();
+    const panel = output();
+    for (const row of rows) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'mq-link';
+      item.dataset.action = 'candidate-draft-intro';
+      item.textContent = row.name;
+      targets.set(item, row.currentId);
+      panel.append(item);
+    }
+    const button = toggle();
+    const message = container.querySelector('#mq-draft-message');
+    message.textContent = [
+      rows.length ? '选一项，先看介绍。' : '',
+      unavailable ? '部分进度无法读取，请稍后再查。' : '',
+      stale ? '已过期或无法识别的进度未列出。' : '',
+      !rows.length && !stale && !unavailable ? '当前地址没有可续答的进度。换过端口时，请在原地址查找。' : '',
+    ].join('');
+    button.setAttribute('aria-expanded', 'true');
+    button.textContent = '收起进度列表';
+    panel.hidden = false;
+    active = { targets };
+    if (expiresAt !== null) {
+      active.timer = setTimeout(() => dismiss('进度可能已过期，请重新查找。'),
+        Math.min(2147483647, Math.max(0, expiresAt - Date.now())));
+    }
+    button.focus({ preventScroll: true });
+    button.parentElement.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
+  // Invalidation is one-way. Only another explicit request can reveal names.
+  observeCandidateDrafts(draftIds, () => dismiss('本机进度有变化，请重新查找。'));
+  window.addEventListener('pagehide', () => dismiss());
+  window.addEventListener('blur', () => dismiss());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) dismiss(); });
+  modalContent.addEventListener('focusin', () => dismiss());
+  return {
+    dismiss,
+    escape() {
+      if (!active) return false;
+      dismiss('', true);
+      return true;
+    },
+    click(button) {
+      if (button === toggle()) {
+        if (active) dismiss('', true);
+        else reveal();
+        return true;
+      }
+      const currentId = active?.targets.get(button);
+      if (!currentId) {
+        dismiss();
+        return false;
+      }
+      const id = currentId();
+      dismiss(id ? '' : '暂时无法确认这份进度，请重新查找。', true);
+      if (id) openIntro(id);
+      return true;
+    },
+  };
+}
+
+export function mountCandidateHistory(container, openRecord, lifecycle, modalContent, openIntro) {
   if (!container) return { refresh() {}, revealLookup() {} };
+  const drafts = bindDraftLookup(container, modalContent, openIntro);
   let notice = '';
   let observing = false;
   const readers = new WeakMap();
@@ -100,6 +211,7 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
       observing = true;
       observeCandidateHistory(refresh);
     }
+    drafts.dismiss();
     const focused = container.contains(document.activeElement) ? document.activeElement : null;
     const previousRow = entries.get(focused);
     const history = readCandidateHistory({ forClear: true });
@@ -128,7 +240,7 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
       // Do not move a destructive control onto another record during refresh.
       const replacement = Array.from(container.querySelectorAll('button')).find(button => {
         if (button.dataset.action !== focused.dataset.action) return false;
-        if (button.dataset.action === 'candidate-retry-history') return true;
+        if (['candidate-retry-history', 'candidate-find-drafts'].includes(button.dataset.action)) return true;
         if (button.dataset.action === 'candidate-history') return button.id === focused.id;
         const row = entries.get(button);
         return row?.count === 1 && previousRow?.count === 1 &&
@@ -155,7 +267,8 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
       event.preventDefault();
       return;
     }
-    if (!pending || removing || event.key !== 'Escape') return;
+    if (removing || event.key !== 'Escape') return;
+    if (!pending && !drafts.escape()) return;
     event.preventDefault();
     cancelRemoval(true);
   });
@@ -184,6 +297,7 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     }
     if (button === pending?.button) return cancelRemoval(true);
     cancelRemoval(false);
+    if (drafts.click(button)) return;
     if (action === 'candidate-clear-history' || action === 'candidate-remove-one') {
       const row = entries.get(button);
       if (action === 'candidate-remove-one' && !row) return;
