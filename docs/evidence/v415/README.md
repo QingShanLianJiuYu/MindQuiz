@@ -24,8 +24,20 @@ Chromium 在持有同一测试的独占锁时，普通清除被拒绝。另一�
 
 ## 固定入口
 
-[原命令](../../RC15.md)按[脚本提交和摘要](owner-guide.json)复建 c0a22d7。[六套清单](profiles.json)从独立干净目录生成，逐文件回验。与 012b97b 相比，五、六、十二项仅入口、存储、视图和历史模块变化，三份独立原创仅共用视图变化。启动脚本 5008639 固定到这组制品。两个指南检查已过，真实启停与托管另记。默认免费免登录，个人 Windows 和正式批准仍待本人。
+[原命令](https://github.com/QingShanLianJiuYu/MindQuiz/blob/8506eaad71d5acf3583b3df81e809bca5ea6d46f/docs/RC15.md)按[脚本提交和摘要](owner-guide.json)复建 c0a22d7。[六套清单](profiles.json)从独立干净目录生成，逐文件回验。与 012b97b 相比，五、六、十二项仅入口、存储、视图和历史模块变化，三份独立原创仅共用视图变化。启动脚本 5008639 固定到这组制品。两个指南检查已过，真实启停与托管另记。默认免费免登录，个人 Windows 和正式批准仍待本人。
 
 1c2f230 的五项清单 b54179b3… 通过 Chromium 七个到期场景和 WebKit 十一个独立场景，包含持锁清理、拒绝读写删除、停用锁接口、另一页更新或清除。在删除动作前刻意停顿的旧版两内核都出现先报保存成功再丢稿。修正后删除期间持有同题锁，另一页不能误报保存成功。
 
 [1c2f230 托管 Linux](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52267559056)六组通过。[对应日志核对](locks-ci.json)包括五项、十二项各两个内核各 32 场景，以及关系练习两内核各两项。c0a22d7 之后固定入口的 [Windows 52269991654](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52269991654)已按[实际返回结果](windows.json)核对八个范围、文件和清单。独立的同屏练习固定 be2e3ad。8506eaa 的 Linux 52270007248 在 product-release-browser.mjs 第 318 行未通过，提示「保存后」漏了成功条件。后续恢复「保存成功后」并保留浏览器和地址要求。不能用旧日志签收这个改动。
+
+## 实际复查
+
+- 同题锁的 WebKit [旧版](locks/before.png)和[修正后](locks/after.png)。受控时钟、原生锁、暂停删除与拒绝存储分开检查。[旧 Chromium](locks/chromium-before.jsonl)和[旧 WebKit](locks/wk-red.jsonl)保留失败。1c2f230 的[十一项 WebKit](locks/wk-after.jsonl)与[七项 Chromium](locks/edge-green.jsonl)通过。完整原时限见[托管记录](locks-ci.json)。
+- 012b97b → c0a22d7 的同浏览器换址、关停、拒读写与原文比较见 [Chromium](ports/chromium.json) 和 [WebKit](ports/webkit.json)，两者均 9 步完成，改后各 18 张截图与 46 个文件核对通过。[旧空态](ports/chromium-before.png) · [新空态](ports/chromium-after.png) · [双倍字号确认](ports/webkit-confirm-320.png) · [按键清除回执](ports/webkit-cleared-320.png)。[40796d0 单独补验](ports/retest.jsonl)的制品为 9faea777…，不能用 c0a22d7 的实屏证明新文字。
+
+将 QA_BROWSER_DIR 指向项目准备的 Playwright 目录。SRC 为干净的受测检出根，FIVE 为匹配制品，OUT 为专用空目录。锁实验对 1c2f230 运行。换址复验用 012b97b 与 c0a22d7 各自源码和制品，两轮保留不同输出。对两个内核分别执行。
+
+```sh
+node docs/evidence/v415/locks/check.mjs "$SRC" "$FIVE" webkit "$OUT/lock" busy-exit busy-open pause-remove without-expiry without-changed gated-intro denied-remove denied-read denied-save changed-open cleared-open
+node docs/evidence/v415/ports/reopen.mjs "$SRC" "$FIVE" "$OUT/ports" chromium
+```
