@@ -233,8 +233,9 @@ async function readDraft(file, progress = false) {
 // Only the editor can propose this migration. Ordinary import and candidate
 // admission still require an exact current source. Never mix revision histories.
 const reportUpgrades = new Map([
-  ['spirit-animal-p02-r02-report-v1', 'spirit-animal-p02-r02-report-v3'],
-  ['spirit-animal-p02-r02-report-v2', 'spirit-animal-p02-r02-report-v3'],
+  ['spirit-animal-p02-r02-report-v1', 'spirit-animal-p02-r02-report-v4'],
+  ['spirit-animal-p02-r02-report-v2', 'spirit-animal-p02-r02-report-v4'],
+  ['spirit-animal-p02-r02-report-v3', 'spirit-animal-p02-r02-report-v4'],
   ['communication-style-p02-r02-report-v2', 'communication-style-p02-r02-report-v3'],
   ['happiness-source-p02-r02-report-v1', 'happiness-source-p02-r02-report-v4'],
   ['happiness-source-p02-r02-report-v2', 'happiness-source-p02-r02-report-v4'],
@@ -252,7 +253,7 @@ async function upgradeReport(file) {
   if (!current || previous.content !== (team ? 'meeting-role-p03-r01-content-v1' : current.id + '-p02-r01-content-v1') ||
       previous.scoring !== (team ? 'meeting-role-p03-r01-scoring-v1' : 'p02-r01-weighted-highest-ties-v1') ||
       reportUpgrades.get(previous.report) !== current.versions.report) {
-    throw new Error('仅支持灵魂动物报告 v1、v2，幸福来源报告 v1、v2、v3，沟通风格报告 v2，团队协作报告 v1。当前版本请使用普通导入。');
+    throw new Error('仅支持灵魂动物报告 v1、v2、v3，幸福来源报告 v1、v2、v3，沟通风格报告 v2，团队协作报告 v1。当前版本请使用普通导入。');
   }
   if (old.id === draft?.id) throw new Error('这项测试已在编辑，请在独立标签页迁移。');
   const candidate = structuredClone(old);

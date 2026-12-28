@@ -196,7 +196,7 @@ export function renderCandidateQuestion(test, index, selectedOption, container, 
         <button type="button" class="mq-button" data-action="go-back" ${index === 0 ? 'disabled' : ''}>上一题</button>
         <button type="button" class="mq-button mq-primary" data-action="next-question">${label}</button>
       </div>
-      ${showDraftControl ? `<div class="mq-draft"><label><input type="checkbox" data-action="candidate-draft" aria-describedby="candidate-draft-hint"${draftEnabled ? ' checked' : ''}> 在本机保留进度（24 小时）</label><p id="candidate-draft-hint">保存后，用同一浏览器和地址从介绍页继续。取消勾选可清除进度。</p></div>` : ''}
+      ${showDraftControl ? `<div class="mq-draft"><label><input type="checkbox" data-action="candidate-draft" aria-describedby="candidate-draft-hint"${draftEnabled ? ' checked' : ''}> 在本机保留进度（24 小时）</label><p id="candidate-draft-hint">保存成功后，用同一浏览器和地址从介绍页继续。取消勾选可清除进度。</p></div>` : ''}
       ${notice(message, showDraftControl)}
     </div>
   </div>`;
@@ -329,6 +329,11 @@ function reportEntry(test, winner, format, tied) {
   const caption = numbered && tied ? winner.headline : (tied || !winner.basis) && roleCaption;
   function block([key, heading]) {
     if (key === 'evidence' && !winner.evidence.length) return '';
+    if (key === 'example' && winner.sceneFrom) {
+      const cue = winner.basis.contributions.find(row => row.optionId === winner.sceneFrom);
+      heading = `从第 ${cue.questionNumber} 题续写一幕${cue.primary ? '' : '（辅分）'}`;
+    }
+    if (key === 'action' && winner.sceneFrom) heading = '想试试这一招吗？';
     if (key === 'example' && (winner.preferenceOnly || winner.secondaryRecall)) heading = '想象一个你期待的片段';
     const content = key === 'evidence' ? reportEvidence(test, winner.evidence, winner.basis) : `<p>${text(winner[key])}</p>`;
     return `<section class="mq-report-block${key === 'action' ? ' mq-action-note' : ''}" data-report-block="${key}">
@@ -348,7 +353,7 @@ function reportEntry(test, winner, format, tied) {
     </div>
     ${tied && test.reportKind === 'character' ? reportArtwork(winner) : ''}
     ${sections.map(block).join('')}
-    ${numbered ? `<details class="mq-context"><summary>什么时候适合，什么时候换个做法？</summary>
+    ${numbered ? `<details class="mq-context"><summary>${winner.sceneFrom ? '这个角色还有哪些长处和局限？' : '什么时候适合，什么时候换个做法？'}</summary>
       ${format.sections.filter(context).map(block).join('')}</details>` : ''}
     ${score?.breakdown ?? ''}
     ${tied ? '<div class="mq-result-return"><button class="mq-link" type="button" data-action="candidate-report-top">返回并列结果</button></div>' : ''}

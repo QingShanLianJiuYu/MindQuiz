@@ -198,7 +198,7 @@ test('new advice has its own report version and preserves completed-record names
     assert.deepEqual(quiz.versions, {
       content: `${quiz.id}-p02-r01-content-v1`,
       scoring: 'p02-r01-weighted-highest-ties-v1',
-      report: `${quiz.id}-p02-r02-report-v${id === 'happiness-source' ? 4 : 3}`,
+      report: `${quiz.id}-p02-r02-report-v${id === 'communication-style' ? 3 : 4}`,
     });
 
     const results = Object.values(quiz.results);
@@ -253,7 +253,7 @@ test('the second question can break a tie on an otherwise unseen secondary point
   }
 });
 
-test('animal v2 and v3 keep top weights, surface co-primary evidence and account for every point', () => {
+test('animal v2, v3 and v4 keep top weights, surface co-primary evidence and account for every point', () => {
   for (const [letters, keys] of [
     ['AAAAAACDCB', ['dolphin']],
     ['AAAAAAAACB', ['owl', 'dolphin', 'lion']],
@@ -415,4 +415,52 @@ test('reflection distinguishes secondary recall from both direct recall and wish
         [['relational', 8, true], ['serenity', 8, false]]);
     }
   }
+});
+
+test('a character scene starts with a visible contribution, even for a tie or a secondary-only result', () => {
+  const pairs = [
+    ['1222223241', '2241314113', 'wolf', 8],
+    ['3421422313', '3231314444', 'fox', 7],
+    ['1111113311', '1113113424', 'bear', 8],
+  ];
+  function read(digits) {
+    const letters = [...digits].map(n => 'ABCD'[Number(n) - 1]).join('');
+    const { quiz, engine, result } = complete({ testId: 'spirit-animal', letters });
+    const report = buildCandidateReport(quiz, result, engine.answers);
+    const oldQuiz = { ...quiz, versions: { ...quiz.versions, report: 'spirit-animal-p02-r02-report-v3' } };
+    const old = buildCandidateReport(oldQuiz, result, engine.answers);
+    for (const [index, winner] of report.winners.entries()) {
+      assert.deepEqual(winner.basis, old.winners[index].basis);
+      assert.deepEqual(winner.evidence, old.winners[index].evidence);
+      const from = winner.basis.contributions.find(c => c.optionId === winner.sceneFrom);
+      assert.ok(from && winner.evidence.some(row => row.optionId === from.optionId), digits);
+      assert.equal(from.primary, winner.basis.primary > 0);
+      assert.equal(old.winners[index].sceneFrom, undefined);
+      assert.equal(old.winners[index].action, quiz.results[winner.key].action);
+      assert.notEqual(winner.action, old.winners[index].action);
+    }
+    for (const include of [false,true]) {
+      assert.deepEqual(candidateCardFields(quiz, report, include), candidateCardFields(oldQuiz, old, include));
+    }
+    return report.winners;
+  }
+  for (const [left, right, key, score] of pairs) {
+    const [a, b] = [read(left)[0], read(right)[0]];
+    for (const x of [a,b]) {
+      assert.equal(x.key, key);
+      assert.equal(x.basis.score, score);
+    }
+    assert.notEqual(a.example, b.example);
+    assert.notEqual(a.action, b.action);
+  }
+  assert.match(read('1222223241')[0].example, /直觉/);
+  assert.match(read('3421422313')[0].example, /冷场/);
+  assert.equal(read('1222223141')[0].key, 'owl');
+  const tie = read('1111111132');
+  assert.deepEqual(tie.map(x => x.key), ['owl','dolphin','lion']);
+  assert.equal(new Set(tie.map(x => x.action)).size, tie.length);
+  const shared = read('1143134442').filter(row => row.sceneFrom === 'A-10-B');
+  assert.deepEqual(shared.map(x => x.key), ['dolphin', 'lion']);
+  assert.notEqual(shared[0].action, shared[1].action);
+  assert.notEqual(shared[0].example, shared[1].example);
 });

@@ -1,0 +1,336 @@
+{
+  "previous": "79602aa390093f5884e9081dd3fd40d85413c52e6997de7965f9fcc7fbcf4293",
+  "current": "d63471c015c28dce94165e1a602527bc344d9001ab80b84e92a4b564eea07bf8",
+  "gridHash": "6866a98dae6ce56134aefbf658148537657e4970527f73c24d9bffb4a62986bd",
+  "visits": 1048576,
+  "winners": 1337172,
+  "secondaryOnly": 23534,
+  "ties": 225757,
+  "pairs": 480,
+  "sharedPairs": 832,
+  "jointAnswers": 68857,
+  "witnesses": 1035,
+  "testedEntries": 3182,
+  "sharedSceneReports": 109,
+  "scenes": 67,
+  "sharedExamples": {
+    "A-06-A": {
+      "digits": "1111213311",
+      "total": 2,
+      "linked": [
+        "wolf",
+        "bear"
+      ]
+    },
+    "A-05-C": {
+      "digits": "1312313134",
+      "total": 3,
+      "linked": [
+        "dolphin",
+        "turtle"
+      ]
+    },
+    "A-06-C": {
+      "digits": "1122231423",
+      "total": 4,
+      "linked": [
+        "owl",
+        "snake"
+      ]
+    },
+    "A-03-D": {
+      "digits": "1141213321",
+      "total": 2,
+      "linked": [
+        "wolf",
+        "bear"
+      ]
+    },
+    "A-10-B": {
+      "digits": "1422122432",
+      "total": 3,
+      "linked": [
+        "butterfly",
+        "lion"
+      ]
+    },
+    "A-10-D": {
+      "digits": "2233234344",
+      "total": 2,
+      "linked": [
+        "bear",
+        "deer"
+      ]
+    },
+    "A-08-C": {
+      "digits": "4234214341",
+      "total": 3,
+      "linked": [
+        "dolphin",
+        "deer"
+      ]
+    },
+    "A-10-C": {
+      "digits": "2222342233",
+      "total": 3,
+      "linked": [
+        "leopard",
+        "butterfly"
+      ]
+    },
+    "A-10-A": {
+      "digits": "2122333221",
+      "total": 3,
+      "linked": [
+        "turtle",
+        "snake"
+      ]
+    },
+    "A-03-B": {
+      "digits": "1322113134",
+      "total": 3,
+      "linked": [
+        "deer",
+        "turtle"
+      ]
+    },
+    "A-02-D": {
+      "digits": "1433421311",
+      "total": 3,
+      "linked": [
+        "wolf",
+        "bear"
+      ]
+    },
+    "A-02-A": {
+      "digits": "2131114133",
+      "total": 3,
+      "linked": [
+        "dolphin",
+        "deer"
+      ]
+    },
+    "A-06-D": {
+      "digits": "2142342221",
+      "total": 6,
+      "linked": [
+        "leopard",
+        "lion"
+      ]
+    },
+    "A-06-B": {
+      "digits": "2421122233",
+      "total": 6,
+      "linked": [
+        "fox",
+        "dolphin"
+      ]
+    },
+    "A-07-C": {
+      "digits": "2133333213",
+      "total": 2,
+      "linked": [
+        "bear",
+        "leopard"
+      ]
+    },
+    "A-03-C": {
+      "digits": "3131421142",
+      "total": 2,
+      "linked": [
+        "eagle",
+        "fox"
+      ]
+    },
+    "A-03-A": {
+      "digits": "2111414134",
+      "total": 3,
+      "linked": [
+        "dolphin",
+        "butterfly"
+      ]
+    },
+    "A-01-C": {
+      "digits": "3141341241",
+      "total": 4,
+      "linked": [
+        "eagle",
+        "leopard"
+      ]
+    },
+    "A-05-B": {
+      "digits": "4224233412",
+      "total": 4,
+      "linked": [
+        "wolf",
+        "bear"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "key": "wolf",
+      "combinations": 58,
+      "winners": 189621,
+      "covered": 189621,
+      "scenes": {
+        "A-06-A": 83846,
+        "A-08-B": 28832,
+        "A-05-B": 8474,
+        "A-10-D": 761,
+        "A-03-D": 67633,
+        "A-02-D": 75
+      }
+    },
+    {
+      "key": "eagle",
+      "combinations": 34,
+      "winners": 76243,
+      "covered": 76243,
+      "scenes": {
+        "A-05-A": 19503,
+        "A-10-C": 4262,
+        "A-04-B": 50994,
+        "A-03-C": 1344,
+        "A-01-C": 140
+      }
+    },
+    {
+      "key": "bear",
+      "combinations": 54,
+      "winners": 90713,
+      "covered": 90713,
+      "scenes": {
+        "A-07-C": 602,
+        "A-10-D": 15891,
+        "A-06-A": 2478,
+        "A-03-D": 11570,
+        "A-02-D": 54879,
+        "A-05-B": 5293
+      }
+    },
+    {
+      "key": "fox",
+      "combinations": 26,
+      "winners": 69719,
+      "covered": 69719,
+      "scenes": {
+        "A-09-B": 3490,
+        "A-03-C": 20128,
+        "A-02-B": 46066,
+        "A-06-B": 35
+      }
+    },
+    {
+      "key": "owl",
+      "combinations": 43,
+      "winners": 154431,
+      "covered": 154431,
+      "scenes": {
+        "A-08-A": 50843,
+        "A-01-A": 5224,
+        "A-07-B": 28402,
+        "A-06-C": 69854,
+        "A-10-A": 108
+      }
+    },
+    {
+      "key": "dolphin",
+      "combinations": 56,
+      "winners": 192453,
+      "covered": 192453,
+      "scenes": {
+        "A-10-B": 791,
+        "A-08-C": 58311,
+        "A-03-A": 272,
+        "A-06-B": 68534,
+        "A-05-C": 11639,
+        "A-04-D": 52899,
+        "A-02-A": 7
+      }
+    },
+    {
+      "key": "deer",
+      "combinations": 46,
+      "winners": 119592,
+      "covered": 119592,
+      "scenes": {
+        "A-02-A": 69696,
+        "A-09-C": 10052,
+        "A-10-D": 616,
+        "A-08-C": 176,
+        "A-03-B": 39049,
+        "A-04-D": 3
+      }
+    },
+    {
+      "key": "leopard",
+      "combinations": 25,
+      "winners": 72168,
+      "covered": 72168,
+      "scenes": {
+        "A-07-C": 41704,
+        "A-08-D": 26060,
+        "A-10-C": 277,
+        "A-06-D": 4,
+        "A-01-C": 4123
+      }
+    },
+    {
+      "key": "butterfly",
+      "combinations": 33,
+      "winners": 91461,
+      "covered": 91461,
+      "scenes": {
+        "A-07-D": 43857,
+        "A-03-A": 40575,
+        "A-05-D": 6654,
+        "A-10-C": 197,
+        "A-10-B": 177,
+        "A-04-B": 1
+      }
+    },
+    {
+      "key": "turtle",
+      "combinations": 39,
+      "winners": 78348,
+      "covered": 78348,
+      "scenes": {
+        "A-05-C": 134,
+        "A-10-A": 1968,
+        "A-04-C": 21545,
+        "A-03-B": 1296,
+        "A-08-A": 3,
+        "A-01-D": 53402
+      }
+    },
+    {
+      "key": "lion",
+      "combinations": 35,
+      "winners": 120845,
+      "covered": 120845,
+      "scenes": {
+        "A-09-A": 32867,
+        "A-07-A": 44452,
+        "A-10-B": 271,
+        "A-06-D": 39782,
+        "A-05-A": 1,
+        "A-01-B": 3472
+      }
+    },
+    {
+      "key": "snake",
+      "combinations": 31,
+      "winners": 81578,
+      "covered": 81578,
+      "scenes": {
+        "A-04-A": 22747,
+        "A-09-D": 2403,
+        "A-06-C": 100,
+        "A-02-C": 56275,
+        "A-10-A": 53
+      }
+    }
+  ],
+  "missing": []
+}

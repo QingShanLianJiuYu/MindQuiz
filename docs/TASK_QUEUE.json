@@ -7650,9 +7650,9 @@
       "depends_on": [
         "MQD-222"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "8e9de2c5de0bd049167e8a829b36f52648a2a815",
-      "tested_code": null,
+      "tested_code": "1c2f230256988ffd2a7d0e9462b513d548a69ff1",
       "acceptance": [
         "介绍、开始、续答与退出前复查均不能在另一页持锁时移除原文，释放后新稿能按原选择和期限恢复",
         "区分独占锁占用、原文更改、清理成功或失败。清除后不自动续存，拒绝存储不误报，保留无锁降级边界",
@@ -7670,7 +7670,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。8e9de2c 之后 js/main.js 和 js/productStorage.js 修复自动清理，继续双引擎同源场景、关系练习和固定入口复验。"
+      "next": "已通过同题锁竞争和关系练习禁存复验。无 Web Locks 的同步检查仍不具备跨页互斥保证。"
     },
     {
       "id": "MQD-225",
@@ -7737,7 +7737,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。脚本 5008639 固定产品 c0a22d7。继续核对实际下载、浏览器资源与双页进度保护、停止和托管回执。"
+      "next": "已实现待验证。8506eaa 的 Windows 八入口已通过。Linux 52270007248 的触屏提示缺「保存成功」，研发分支已恢复并局部复验，继续新制品回归。"
     },
     {
       "id": "MQD-227",
@@ -7762,12 +7762,14 @@
         "scripts/content-workbench/editor.js"
       ],
       "evidence": [
-        "docs/evidence/v416/README.md"
+        "docs/evidence/v416/README.md",
+        "docs/evidence/v416/all.json",
+        "docs/evidence/v416/after.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "在 c0a22d7 对比两份狼 8 的加分、情境和建议，核对另外两对角色及前后实屏。"
+      "next": "已实现待验证。8506eaa 后灵魂动物报告 v4 已核对 67 个情境，旧摘要、题纸、主辅和角色卡字段通过。继续双引擎报告与工作台迁移和固定入口。"
     }
   ]
 }

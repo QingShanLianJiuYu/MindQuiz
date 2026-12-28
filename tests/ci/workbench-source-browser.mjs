@@ -26,9 +26,15 @@ const archivedV2 = structuredClone(original);
 archivedV2.revision++;
 archivedV2.source.versions.report = 'spirit-animal-p02-r02-report-v2';
 archivedV2.versions.content = 'spirit-animal-workbench-content-92c68bee251ad07fa7b5c9c6fecea2d954842c43f75247c8b88b407db2e786e9';
-const expected = structuredClone(archivedV2);
-expected.source.versions.report = 'spirit-animal-p02-r02-report-v3';
-expected.versions.content = 'spirit-animal-workbench-content-f94fb50e887fc91d1ce395ce46ec0bacf8aebfa7db2f3c9733372a935289a455';
+// Reconstruct the v1 → v3 download pinned in v414/migration/browser-{0,1}.jsonl.
+// Its author edits differ from today's catalog. The revision is independent of the source report.
+const animalV3 = structuredClone(archivedV2);
+animalV3.source.versions.report = 'spirit-animal-p02-r02-report-v3';
+animalV3.versions.content = 'spirit-animal-workbench-content-f94fb50e887fc91d1ce395ce46ec0bacf8aebfa7db2f3c9733372a935289a455';
+assert.equal(sha(JSON.stringify(animalV3)), '17c0ab1bc955968fd377d552f33f13a5030eb7a7a55d6e47f5c41abcb585e4f4');
+const expected = structuredClone(animalV3);
+expected.source.versions.report = 'spirit-animal-p02-r02-report-v4';
+expected.versions.content = 'spirit-animal-workbench-content-f18f73d53127d9a081b71f7e05108e0d97cb966fb90bfadea73b98a210d4b852';
 
 const site = await startContentInspector({ profile: 'v32', directory });
 async function delayedEditor(page) {
@@ -165,6 +171,9 @@ async function migrations(browser) {
     [happinessV3, { content: 'happiness-source-p02-r01-content-v2' }],
     [happinessV3, { scoring: 'p02-r01-weighted-highest-ties-v2' }],
     [happinessV3, { report: 'spirit-animal-p02-r02-report-v2' }],
+    [animalV3, { content: 'spirit-animal-p02-r01-content-v2' }],
+    [animalV3, { scoring: 'p02-r01-weighted-highest-ties-v2' }],
+    [animalV3, { report: 'happiness-source-p02-r02-report-v3' }],
   ]) {
     const invalid = structuredClone(old);
     Object.assign(invalid.source.versions, versions);
@@ -177,7 +186,8 @@ async function migrations(browser) {
   }
   const happyContent = 'happiness-source-workbench-content-691cc2fad6272224aadc0b8320886c75e2087f7a1f6132746934bd4a390eab9f';
   for (const [old, version, content] of [
-    [original, 3, expected.versions.content], [archivedV2, 3, expected.versions.content],
+    [original, 4, expected.versions.content], [archivedV2, 4, expected.versions.content],
+    [animalV3, 4, expected.versions.content],
     [communication, 3, 'previous-conversation-workbench-content-2a10e69e8d9ac913cdfc201d9f01e7bc5a1c8df6823c291a7a5eeff22f62c466'],
     [happiness, 4, happyContent], [happinessV2, 4, happyContent], [happinessV3, 4, happyContent],
     [team, 2, 'previous-team-workbench-content-ba2aeb980394786c09c0ad5d2acb4baf38484da50b81e824bfc0d1b767e22b1e'],
@@ -187,7 +197,11 @@ async function migrations(browser) {
     next.source.versions.report = old.source.versions.report.replace(/v\d+$/u, 'v' + version);
     next.versions.content = content;
     const unfinished = { ...old, name: '', revision: old.revision + 1 };
-    for (const input of old === happinessV3 ? v3Files : [json(old), progress(unfinished)]) {
+    const inputs = old === happinessV3 ? v3Files : [json(old), progress(unfinished)];
+    if (old === animalV3) {
+      assert.equal(sha(inputs[1].buffer), 'a580e01f044035d42239de9a6be0e15ec4aad401f87a6e93caa183aac4629143');
+    }
+    for (const input of inputs) {
       await choose(page, '#import-file', input);
       assert.match(await feedback(page), /来源/);
       approve = false;
@@ -213,6 +227,10 @@ async function migrations(browser) {
         next.revision = unfinished.revision + 1;
         const saved = await download(page, true);
         assert.deepEqual(saved.buffer, progress({ ...unfinished, source: next.source, revision: next.revision }).buffer);
+        if (old === animalV3) {
+          assert.equal(saved.name, 'spirit-animal-v5-6a6e67987d.progress.json');
+          assert.equal(sha(saved.buffer), '8f76b97d77a3d07d5b55e8c16be99c0c1207267ca93ccb07c03ebefc3063f5a5');
+        }
         if (old === happinessV3) {
           assert.equal(saved.name, 'happiness-source-v3-e9b16aaea0.progress.json');
           assert.equal(sha(saved.buffer), 'a0d740aadda19bdb9524f6d3820d3cfd33d9ac953e53bc598a28f0e55cdf9541');
@@ -224,6 +242,11 @@ async function migrations(browser) {
       }
       const full = await download(page);
       assert.deepEqual(JSON.parse(full.buffer), next);
+      if (old === animalV3) {
+        assert.equal(sha(full.buffer), input === inputs[0]
+          ? 'b5eeef08b579ee33886e5c046807eae503596669f21d8e48e01c70118d539ca9'
+          : '306f6a29943bd5a8a20686cae739b1c138e1e51d809d4c83d55785ca9d1ff157');
+      }
       if (old === happinessV3) {
         assert.equal(sha(full.buffer), input === v3Files[0]
           ? '15f445447b6bab282f64f867ad28dac2df61864189381ad331bd584a161876a8'
@@ -234,7 +257,7 @@ async function migrations(browser) {
       await choose(page, '#import-file', full);
       assert.match(await status(page), /草稿.*文件已核对/);
       assert.deepEqual((await download(page)).buffer, full.buffer);
-      if (old === happinessV3) {
+      if (old === happinessV3 || old === animalV3) {
         await choose(page, '#upgrade-file', full);
         assert.match(await feedback(page), /当前版本请使用普通导入/);
         assert.deepEqual(prompts, []);
@@ -403,6 +426,8 @@ try {
   await choose(page, '#upgrade-file', file);
   assert.deepEqual(dialogs.map(([type]) => type), ['confirm']);
   assert.match(dialogs[0][1], /spirit-animal.*v2.*v3/);
+  assert.match(dialogs[0][1], /报告从 v1 更新到 v4/);
+  assert.match(await page.locator('details').filter({ has: page.locator('#upgrade-file') }).innerText(), /灵魂动物报告 v1、v2、v3/);
   assert.ok(await page.locator('#welcome').isVisible());
   assert.ok(await page.locator('#draft').isHidden());
   assert.deepEqual(await history(page), []);
@@ -414,6 +439,7 @@ try {
   assert.match(await status(page), /草稿 v3.*尚未导出/);
   const upgraded = await download(page);
   assert.deepEqual(JSON.parse(upgraded.buffer), expected);
+  assert.equal(sha(upgraded.buffer), '2625c0347938e2aa3a7a394e1c5915bff998b4b8b68ddf22e3f3ff2d8a9953b2');
 
   await page.reload();
   assert.ok(await page.locator('#draft').isHidden());

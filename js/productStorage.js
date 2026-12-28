@@ -194,10 +194,10 @@ const happinessPractices = Object.freeze({
 });
 
 const previousPracticeEditions = Object.freeze([
-  freezePracticeEdition('spirit-animal', '你的灵魂动物是什么？', {
+  ...[2, 3].map(revision => freezePracticeEdition('spirit-animal', '你的灵魂动物是什么？', {
     content: 'spirit-animal-p02-r01-content-v1',
     scoring: 'p02-r01-weighted-highest-ties-v1',
-    report: 'spirit-animal-p02-r02-report-v2',
+    report: `spirit-animal-p02-r02-report-v${revision}`,
   }, {
     wolf: { name: '狼', action: '下次约朋友出门，试着确认一个大家都能到的时间，并给迟到的人留一个会合点。' },
     eagle: { name: '鹰', action: '给两个待选计划各写一句「一周后我希望看到什么」，再给更贴近的一项写下第一步。' },
@@ -211,7 +211,7 @@ const previousPracticeEditions = Object.freeze([
     turtle: { name: '龟', action: '把一件费力的事切成今天能完成的一段，提前写好「做到哪里就可以停」。' },
     lion: { name: '狮子', action: '小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」' },
     snake: { name: '蛇', action: '信息不足又有人催回复时，试说「我还要核对一件事，今晚给你回复」。' },
-  }),
+  })),
   freezePracticeEdition('communication-style', '你的沟通风格是什么？', {
     content: 'communication-style-p02-r01-content-v1',
     scoring: 'p02-r01-weighted-highest-ties-v1',

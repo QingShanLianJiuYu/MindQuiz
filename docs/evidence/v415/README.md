@@ -27,3 +27,5 @@ Chromium 在持有同一测试的独占锁时，普通清除被拒绝。另一�
 [原命令](../../RC15.md)按[脚本提交和摘要](owner-guide.json)复建 c0a22d7。[六套清单](profiles.json)从独立干净目录生成，逐文件回验。与 012b97b 相比，五、六、十二项仅入口、存储、视图和历史模块变化，三份独立原创仅共用视图变化。启动脚本 5008639 固定到这组制品。两个指南检查已过，真实启停与托管另记。默认免费免登录，个人 Windows 和正式批准仍待本人。
 
 1c2f230 的五项清单 b54179b3… 通过 Chromium 七个到期场景和 WebKit 十一个独立场景，包含持锁清理、拒绝读写删除、停用锁接口、另一页更新或清除。在删除动作前刻意停顿的旧版两内核都出现先报保存成功再丢稿。修正后删除期间持有同题锁，另一页不能误报保存成功。
+
+[1c2f230 托管 Linux](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52267559056)六组通过。[对应日志核对](locks-ci.json)包括五项、十二项各两个内核各 32 场景，以及关系练习两内核各两项。c0a22d7 之后固定入口的 [Windows 52269991654](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52269991654)已按[实际返回结果](windows.json)核对八个范围、文件和清单。独立的同屏练习固定 be2e3ad。8506eaa 的 Linux 52270007248 在 product-release-browser.mjs 第 318 行未通过，提示「保存后」漏了成功条件。后续恢复「保存成功后」并保留浏览器和地址要求。不能用旧日志签收这个改动。

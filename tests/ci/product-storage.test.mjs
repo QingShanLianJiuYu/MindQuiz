@@ -151,9 +151,10 @@ test('history practices require a complete, unambiguous match with the bundled e
 });
 
 // SHA-256 of JSON [key, name, action] rows sorted by key, extracted from
-// a9c5c2b, 88f2ebd and 1b5d9db. No current action is the source of an old one.
+// a9c5c2b, 88f2ebd, 1b5d9db and c0a22d7. No current action is the source of an old one.
 for (const [id, revision, digest] of [
   ['spirit-animal', 2, '34a33daf48604bda74a088f767776cb3742967d4b55e1783fb639e5b77b5021a'],
+  ['spirit-animal', 3, '34a33daf48604bda74a088f767776cb3742967d4b55e1783fb639e5b77b5021a'],
   ['communication-style', 2, '5afb6cb7c7e3819ec8706dbd5e94deb5c959c740432454dbf1e4489362cf3203'],
   ['happiness-source', 1, '5a9da1c60b559b3768c7c00e56a9a903b0918af002a1e0cbf1f24d931f4747b1'],
   ['happiness-source', 2, '5a9da1c60b559b3768c7c00e56a9a903b0918af002a1e0cbf1f24d931f4747b1'],
@@ -163,7 +164,7 @@ for (const [id, revision, digest] of [
   const current = getCandidateTest(id);
   const team = id === 'meeting-role';
   const series = team ? 'p03-r01' : 'p02-r02';
-  const currentRevision = team ? 2 : id === 'happiness-source' ? 4 : 3;
+  const currentRevision = team ? 2 : id === 'communication-style' ? 3 : 4;
   const firstRevision = team || id === 'happiness-source' ? 1 : 2;
   const version = {
     content: `${id}-${team ? 'p03' : 'p02'}-r01-content-v1`,
