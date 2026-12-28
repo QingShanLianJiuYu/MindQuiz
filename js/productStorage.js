@@ -43,7 +43,7 @@ export function readCandidateDraft(test, expectedRaw) {
       draft: null, staleRaw: raw, notice: '正在核对本机进度…',
       async cleanup() {
         const result = await clearCandidateDraft(test, { raw });
-        if (result === 'changed') return { retained: raw, notice: '本机进度正在使用或已经改变。请重新打开测试核对。' };
+        if (result === 'changed' || result === 'busy') return { retained: raw, notice: '本机进度正在使用或已经改变。请重新打开测试核对。' };
         if (result !== true) return { retained: raw, failed: true, notice: '未能清除旧进度。仍可答题，暂时无法保存进度。' };
         return expired && expectedRaw === raw
           ? { expiredHere: true, notice: '本机进度已过期。' }
@@ -113,7 +113,9 @@ function updateDraft(test, cursor, next) {
     // Do not queue a second page behind a competing writer. Its storage
     // cache may still contain the preceding version when a lock is granted.
     return locks.request(key, { mode: 'exclusive', ifAvailable: true }, async lock => {
-      if (!lock) return 'changed';
+      // Missing this lock says nothing about the bytes. Stop this attempt
+      // to write, but let an explicit retry compare the same original value.
+      if (!lock) return 'busy';
       batch.flush();
       if (batch.active) await new Promise(resolve => setTimeout(resolve, 16));
       batch.active = false;

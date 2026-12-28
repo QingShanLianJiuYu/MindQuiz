@@ -108,13 +108,20 @@ async function play(page,stage,draft,changed=false){
   }
   await target.locator('[data-result-key]').first().waitFor();
   assert.deepEqual(await target.locator('[data-result-key]').evaluateAll(rows=>rows.map(row=>row.dataset.resultKey)),winners);
-  assert.equal(await target.locator('[data-result-key=amiable] [data-report-block=action] p').innerText(),test.results.amiable.action);
+  const action = await target.locator('[data-result-key=amiable] [data-report-block=action] p').innerText();
+  // A v4 live report uses the only listening primary in 111112. Edited
+  // workbench copies and the historical journey use the authored action.
+  if (!draft && test.versions.report === 'communication-style-p02-r02-report-v4') {
+    assert.equal(test.questions[3].options[0].id, 'C-04-A');
+    assert.equal(action, '这件事现在最让你担心的是什么？我们一起看看能怎么改。');
+    assert.notEqual(action, test.results.amiable.action);
+  } else assert.equal(action, test.results.amiable.action);
   if(draft) {
     assert.equal(await page.locator('[data-action=candidate-share],[data-action=candidate-save]').count(),0);
     await target.locator('[data-action=close-modal]').first().click();
     await page.locator('#editor').waitFor();
   }
-  log({stage,totals,winners,action:test.results.amiable.action});
+  log({stage,totals,winners,action});
 }
 async function editor(){
   const page=await pageAt(site.url);

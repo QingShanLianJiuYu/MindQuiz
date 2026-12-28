@@ -626,10 +626,146 @@ async function restart(first, writer, repeated = false) {
   assert.ok(await read(writer, other) === keep, 'Restart discarded a different test’s draft');
 }
 
+// Hold a real Web Lock without changing the draft. A reader may retry after
+// release, but that action still belongs to the version seen by this reader.
+async function interrupted(first, writer, scenario) {
+  const key = 'mindquiz.p02-r01.draft.' + id;
+  const finish = ['busy-complete', 'update-denied'].includes(scenario);
+  const old = await prepare(first, finish ? 10 : 2);
+  const output = first.locator('[data-candidate-draft-status]');
+  const retry = control(first, 'retry-draft-clear');
+  const warning = first.locator('[data-draft-clear-warning]');
+  if (scenario === 'update-denied') {
+    await first.evaluate(key => {
+      const set = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (name, value) {
+        if (this !== localStorage || name !== key) return set.call(this, name, value);
+        Storage.prototype.setItem = set;
+        throw new DOMException('Refuse one change', 'QuotaExceededError');
+      };
+    }, key);
+    await select(first, 'A');
+    await output.filter({ hasText: /不能保存/ }).waitFor();
+    await checkProgress(first, 10, 10, 'A');
+    assert.equal(await draft(first).isChecked(), false);
+    assert.equal(await read(first), old);
+    await press(first, 'next-question');
+    await warning.filter({ hasText: /之前的进度.*介绍页/ }).waitFor();
+    await press(first, 'candidate-save');
+    await first.getByText(/已保存结果摘要到本机历史/).waitFor();
+    await press(first, 'candidate-share');
+    await press(first, 'candidate-share-back');
+    assert.match(await warning.innerText(), /之前的进度/);
+    await control(first, 'open-recommend').first().press('Enter');
+    await first.getByRole('button', { name: '返回上一份报告' }).press('Enter');
+    assert.match(await warning.innerText(), /之前的进度/);
+    assert.equal(await read(first), old);
+    await intro(first);
+    await press(first, 'resume-test');
+    await checkProgress(first, 10, 10, fox[9]);
+    return;
+  }
+  await intro(writer);
+  await control(writer, 'resume-test').waitFor();
+  await writer.evaluate(key => new Promise(ready => {
+    window.heldDraft = navigator.locks.request(key, () => new Promise(done => {
+      window.releaseDraft = done;
+      ready();
+    }));
+  }), key);
+  const removing = scenario === 'busy-clear' || scenario === 'busy-newer';
+  try {
+    if (finish) {
+      await press(first, 'next-question');
+      await warning.filter({ hasText: /未能清除/ }).waitFor();
+    } else {
+      if (removing) await draft(first).press('Space');
+      else await select(first, 'A');
+      await output.filter({ hasText: '正忙' }).waitFor();
+      assert.doesNotMatch(await output.innerText(), /已在别处更改|已清除|保存成功/);
+      assert.equal(await draft(first).isChecked(), false);
+      assert.equal(await retry.count(), Number(removing));
+    }
+    assert.equal(await read(first), old);
+  } finally {
+    await writer.evaluate(() => { window.releaseDraft(); return window.heldDraft; });
+  }
+  assert.equal(await read(writer), old);
+  if (finish) return;
+  if (scenario === 'busy-newer' || scenario === 'busy-removed') {
+    if (removing) {
+      await press(writer, 'resume-test');
+      await select(writer, 'C');
+      await writer.waitForFunction(key => JSON.parse(localStorage.getItem(key)).choices['A-02'] === 'A-02-C', key);
+    } else {
+      await press(writer, 'restart-test');
+      await checkProgress(writer, 1, 0);
+    }
+    const changed = await read(writer);
+    assert.notEqual(changed, old);
+    assert.equal(Boolean(changed), removing);
+    await first.bringToFront();
+    if (removing) await retry.press('Enter');
+    else await draft(first).press('Space');
+    await output.filter({ hasText: /其他页面|别处更改/ }).waitFor();
+    assert.equal(await read(first), changed);
+    assert.equal(await draft(first).isChecked(), false);
+    return;
+  }
+  if (removing) {
+    await retry.press('Enter');
+    await output.filter({ hasText: /已清除/ }).waitFor();
+    assert.equal(await read(first), null);
+    assert.equal(await draft(first).isChecked(), false);
+    return;
+  }
+  await draft(first).press('Space');
+  await saved(first);
+  assert.equal(await draft(first).isChecked(), true);
+  const current = JSON.parse(await read(first));
+  assert.equal(current.choices['A-02'], 'A-02-A');
+  assert.ok(current.expiresAt > JSON.parse(old).expiresAt);
+  await intro(first);
+  await press(first, 'resume-test');
+  await checkProgress(first, 2, 2, 'A');
+}
+
+// Pause only the request for the finishing page. The second page uses
+// the actual restart flow and both pages still acquire native locks.
+async function removedAtFinish(first, writer) {
+  await prepare(first, 10);
+  await intro(writer);
+  await control(writer, 'resume-test').waitFor();
+  await first.evaluate(key => {
+    const locks = navigator.locks;
+    const request = locks.request.bind(locks);
+    locks.request = (name, ...args) => {
+      if (name !== key) return request(name, ...args);
+      delete locks.request;
+      return new Promise(resolve => {
+        window.allowFinish = () => resolve(request(name, ...args));
+      });
+    };
+  }, 'mindquiz.p02-r01.draft.' + id);
+  await press(first, 'next-question');
+  await first.waitForFunction(() => typeof window.allowFinish === 'function');
+  await press(writer, 'restart-test');
+  await checkProgress(writer, 1, 0);
+  assert.equal(await read(writer), null);
+  await first.waitForFunction(key => localStorage.getItem(key) === null, 'mindquiz.p02-r01.draft.' + id);
+  await first.evaluate(() => window.allowFinish());
+  await control(first, 'candidate-save').waitFor();
+  assert.equal(await read(first), null);
+  const message = await first.locator('#modal-content').innerText();
+  assert.doesNotMatch(message, /已保留其他页面/);
+  assert.match(message, /进度.*不一致/);
+}
+
+const interruptions = ['busy-save', 'busy-clear', 'busy-newer', 'busy-removed', 'busy-complete', 'update-denied'];
 console.log(JSON.stringify({ engine: engine.name(), version: browser.version(),
   digest: createHash('sha256').update(manifest).digest('hex') }));
 try {
-  for (const scenario of ['expired-stale-start', 'expired-refused', 'busy-intro', 'busy-confirm', 'expired-local', 'expired-open', 'expired-replaced', 'save-again', 'idle-clear', 'idle-edit', 'intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
+  for (const scenario of [...interruptions, 'removed-at-finish', 'expired-stale-start', 'expired-refused', 'busy-intro', 'busy-confirm', 'expired-local', 'expired-open', 'expired-replaced', 'save-again', 'idle-clear', 'idle-edit', 'intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
     'revised-restart', 'revised-resume', 'cleared-resume', 'exit-continue', 'exit-confirm', 'exit-repeat', 'large-exit', 'exit-large', 'large-receipt',
     'refused-clear', 'refused-replaced', 'refused-finish', 'late-removal']) {
     const viewport = scenario === 'large-exit' ? { width: 320, height: 568 }
@@ -640,7 +776,9 @@ try {
     try {
       const first = await context.newPage();
       const writer = await context.newPage();
-      if (scenario === 'expired-stale-start') await staleEmptyIntro(first, writer);
+      if (interruptions.includes(scenario)) await interrupted(first, writer, scenario);
+      else if (scenario === 'removed-at-finish') await removedAtFinish(first, writer);
+      else if (scenario === 'expired-stale-start') await staleEmptyIntro(first, writer);
       else if (scenario === 'expired-refused') await refusedExpiry(first);
       else if (scenario.startsWith('busy-')) await busyExpiry(first, writer, scenario === 'busy-intro');
       else if (scenario.startsWith('expired-')) await expiredExit(first, writer, scenario);

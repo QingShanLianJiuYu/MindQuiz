@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.20 · 重试与清理
+
+[命令与证据](evidence/v420/README.md)含锁忙与真实冲突对照、三组改前改后、删除与交卷顺序和十二项 WebKit 本地超时。
+
 ## V4.19 · 选项、练习与旧稿
 
 [沟通复核](evidence/v419/README.md)在五项 4cef9194… 完成 Chromium、WebKit 大字实答与 4096 份枚举。`node --test tests/ci/product-content.test.mjs tests/ci/product-storage.test.mjs tests/ci/internal-candidate.test.mjs tests/ci/candidate-guide.test.mjs tests/ci/workbench-contract.test.mjs` 98 项通过。十二项 e4719d00… 已单独构建并校验。

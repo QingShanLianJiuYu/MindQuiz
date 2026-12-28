@@ -7915,7 +7915,7 @@
       "depends_on": [],
       "status": "RUNNING",
       "started_from": "8a2cad5689c2f5808a902b6376192c42a611cbf3",
-      "tested_code": null,
+      "tested_code": "dab4d2a6720e1fb3463c4cd9485636cd0c28943b",
       "acceptance": [
         "121141 与 444314 四向分相同，开场和适用提示分别回到本次情境。4096 份理论答卷的四种方式都只提供本方向主分情境，不更改权重或顺序",
         "并列可各自选择。键盘和窄屏大字可用，复制只写当前一句，切换后没有旧回执，分享、摘要与草稿不加入练习内容",
@@ -7946,7 +7946,76 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。五项 4cef9194、十二项 e4719d00。98 项通过，双内核 320 宽实测六种情境，离线全量 4096。复核两制品的复制、并列、历史和完整迁移。"
+      "next": "已实现待验证。五项 4cef9194、十二项 e4719d00。独立 20 条迁移和 4096 份复核通过，核对 dab4d2a 的 Linux 52280751845 及真实制品。"
+    },
+    {
+      "id": "MQD-232",
+      "stage": "V4.19",
+      "title": "让 Windows 体验与本次沟通报告、工作台迁移来源一致",
+      "track": "C",
+      "priority": "P1",
+      "user_value": "默认固定指南仍是旧的沟通解释。让体验者能用相同答卷练习自己的开场，同时保留上一版的启动与回退依据。",
+      "depends_on": [
+        "MQD-231",
+        "MQD-233"
+      ],
+      "status": "RUNNING",
+      "started_from": "dab4d2a6720e1fb3463c4cd9485636cd0c28943b",
+      "tested_code": null,
+      "acceptance": [
+        "干净检出重建六套，核对每套范围、脚本固定提交及摘要、实际清单和工作台入口，保留同屏练习独立版本",
+        "从固定命令下载并实际作答，验证换场景、复制、分享隔离、旧摘要与工作台，停止后核对端口",
+        "核对托管 Windows 八入口与完整回归，隔离验证退回路径，MQD-116 保留本人签收"
+      ],
+      "files": [
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "docs/RC15.md",
+        ".github/workflows/windows-delivery.yml",
+        "tests/ci/rebuild-candidate.ps1"
+      ],
+      "evidence": [
+        "docs/evidence/v419/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。dab4d2a 已复建六套，沟通报告与工作台旧稿均已核验，固定入口先等 MQD-233 解决受阻后无法重试和静默保留进度，再一并更新和验收。"
+    },
+    {
+      "id": "MQD-233",
+      "stage": "V4.20",
+      "title": "保存锁短时占用后允许主动重试，清除或写入失败后说明旧进度",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "刚刚修改的答案在锁释放后仍无法保存，完成报告时也看不出旧选择可能留在本机。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "dab4d2a6720e1fb3463c4cd9485636cd0c28943b",
+      "tested_code": null,
+      "acceptance": [
+        "双页持锁不改动时，写入和清除均不触碰存储，释放后仅由用户主动重试，刷新能恢复正确选择或确认已清除",
+        "若真实字节改变或被清除，重试不可覆盖或复活，保留禁存、到期、无锁与读写失败防护",
+        "保存被拒、旧稿仍在时报告明确提示，重开分享、保存摘要或返回报告不丢提示。检查两内核、窄屏键盘、默认与扩展制品"
+      ],
+      "files": [
+        "js/productStorage.js",
+        "js/main.js",
+        "tests/ci/product-storage.test.mjs",
+        "tests/ci/product-draft-conflicts-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v420/README.md",
+        "docs/evidence/v420/before-chromium.jsonl",
+        "docs/evidence/v420/before-webkit.jsonl",
+        "docs/evidence/v420/final-ch.jsonl",
+        "docs/evidence/v420/final-wk.jsonl",
+        "docs/evidence/v420/check/compare.json",
+        "docs/evidence/v420/removed-after.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。五项 a71e86e6 双内核三组和 49 项存储通过。十二项 b7c3a461 WebKit 首轮前四条按键超时，保留原 4 秒门槛对照。继续核对托管与真实启停。"
     }
   ]
 }

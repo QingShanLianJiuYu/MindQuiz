@@ -804,6 +804,10 @@ async function persistCandidateDraft(attempt, announce = false) {
     }
     return;
   }
+  if (saved === 'busy') {
+    stopDraftSaving(attempt, '本机进度正忙，未保存这次选择。请稍后重新勾选。');
+    return;
+  }
   stopDraftSaving(attempt, saved === 'changed'
     ? '本机进度已在别处更改。本页已停止保存，仍可继续答题。'
     : '当前浏览器不能保存进度。可在本次会话完成测试。');
@@ -878,10 +882,11 @@ async function setCandidateDraft(enabled, retry = false) {
     const cleared = await removal;
     if (!isCurrentAttempt(attempt) || attempt.draftWrite !== removal || attempt.draftEnabled) return;
     attempt.draftWrite = null;
-    attempt.draftClearFailed = cleared === false;
+    attempt.draftClearFailed = cleared === false || cleared === 'busy';
     attempt.draftNotice = cleared === true ? '已清除本机草稿，仅限当前地址。'
-      : cleared === 'changed' ? '本页已停止保存。其他页面更改的进度未被清除。'
-        : '旧进度未能清除。本页已停止保存。';
+      : cleared === 'changed' ? '进度已在其他页面更改或清除。本页已停止保存。'
+        : cleared === 'busy' ? '本机进度正忙，未能清除。本页已停止保存，请稍后重试。'
+          : '旧进度未能清除。本页已停止保存。';
     if (attempt.phase !== 'answering') return;
     modalContent.querySelector('.mq-draft')?.removeAttribute('aria-busy');
     showDraftNotice(attempt.draftNotice, true, attempt.draftClearFailed);
@@ -924,9 +929,20 @@ async function publishCandidateReport(attempt, result) {
   if (!isCurrentAttempt(attempt)) return;
   attempt.phase = 'complete';
   attempt.report = report;
-  attempt.reportNotice = cleared === 'changed' ? '已保留其他页面更改的进度。' : '';
-  if (cleared === false) {
-    attempt.draftClearWarning = '未能清除本机进度。请回到这项测试的介绍页核对，仍有进度时可选「清除进度并重答」。';
+  if (cleared === 'changed' || attempt.draftCursor.conflict) {
+    // The competing operation could also have deleted the record.
+    attempt.draftClearWarning = '本机进度与本页记录不一致。可回到这项测试的介绍页核对。';
+  } else if (cleared === false || cleared === 'busy') {
+    attempt.draftClearWarning = attempt.draftCursor.raw === null
+      ? '无法确认本机进度。可回到这项测试的介绍页核对。'
+      : '未能清除本机进度。请回到这项测试的介绍页核对，仍有进度时可选「清除进度并重答」。';
+  } else if (!attempt.draftEnabled && attempt.draftCursor.raw !== null) {
+    // An interrupted write leaves a snapshot behind unless another page
+    // has removed it. A read alone never clears or renews a draft.
+    const { draft, notice } = product.storage.readCandidateDraft(attempt.test);
+    if (draft || notice) {
+      attempt.draftClearWarning = '本页已停止保存。之前的进度可能仍在本机，和这份报告的选择不一定相同。可回到这项测试的介绍页核对。';
+    }
   }
   product.reportPresentation.show(attempt);
 }

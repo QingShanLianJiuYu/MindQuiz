@@ -541,6 +541,7 @@ test('denied reads and failed writes leave the last good draft alone', async con
 
 test('a busy draft lock rejects changes without touching storage', async context => {
   const storage = useLocalStorage(context);
+  context.mock.method(storage, 'getItem');
   useLocks(context, (key, options, run) => {
     assert.equal(options.ifAvailable, true);
     return run(null);
@@ -548,8 +549,11 @@ test('a busy draft lock rejects changes without touching storage', async context
   const engine = new TestEngine();
   engine.startTest(quiz);
   const cursor = { raw: null };
-  assert.equal(await writeCandidateDraft(quiz, engine, cursor), 'changed');
-  assert.equal(await clearCandidateDraft(quiz, cursor), 'changed');
+  assert.equal(await writeCandidateDraft(quiz, engine, cursor), 'busy');
+  assert.equal(await clearCandidateDraft(quiz, cursor), 'busy');
+  assert.equal(cursor.conflict, undefined);
+  assert.equal(cursor.raw, null);
+  assert.equal(storage.getItem.mock.callCount(), 0);
   assert.equal(storage.setItem.mock.callCount(), 0);
   assert.equal(storage.removeItem.mock.callCount(), 0);
 });
@@ -638,4 +642,39 @@ test('empty history distinguishes a new address from unreadable or unrecognized 
     assert.doesNotMatch(container.innerHTML, /暂无|没有摘要|没有保存|换了端口/);
   }
   assert.match(container.innerHTML, /重新读取本机历史/);
+});
+
+test('a temporarily busy draft can be retried against unchanged bytes, an actual conflict stays rejected', async context => {
+  const storage = useLocalStorage(context);
+  let held = false;
+  const requests = useLocks(context, (name, options, run) => {
+    assert.deepEqual(options, { mode: 'exclusive', ifAvailable: true });
+    return run(held ? null : { name });
+  });
+  const engine = new TestEngine();
+  engine.startTest(quiz);
+  engine.selectAnswer(0, 0);
+  const cursor = { raw: null };
+  assert.equal(await writeCandidateDraft(quiz, engine, cursor), true);
+  const old = cursor.raw;
+  held = true;
+  engine.selectAnswer(0, 1);
+  assert.equal(await writeCandidateDraft(quiz, engine, cursor), 'busy');
+  assert.equal(cursor.raw, old);
+  assert.equal(storage.setItem.mock.callCount(), 1);
+  held = false;
+  assert.equal(await writeCandidateDraft(quiz, engine, cursor), true);
+  assert.equal(readCandidateDraft(quiz).draft.answers[0].optionIndex, 1);
+  const newer = cursor.raw;
+  held = true;
+  assert.equal(await clearCandidateDraft(quiz, cursor), 'busy');
+  assert.equal(cursor.raw, newer);
+  held = false;
+  assert.equal(await clearCandidateDraft(quiz, { raw: newer }), true);
+  assert.equal(await writeCandidateDraft(quiz, engine, cursor), 'changed');
+  assert.equal(await clearCandidateDraft(quiz, cursor), 'changed');
+  assert.equal(requests.mock.callCount(), 6);
+  assert.equal(storage.setItem.mock.callCount(), 2);
+  assert.equal(storage.removeItem.mock.callCount(), 1);
+  assert.equal(readCandidateDraft(quiz).draft, null);
 });

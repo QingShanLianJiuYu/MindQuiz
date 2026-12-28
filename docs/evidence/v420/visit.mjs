@@ -1,0 +1,112 @@
+// Run against a foreground five or v32 process started by the pinned launcher.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { readFile, mkdir } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+
+const [url, dir, output, engine, profiles] = process.argv.slice(2);
+assert.match(url, /^http:\/\/127\.0\.0\.1:\d+\/candidate\/$/);
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const load = async file => JSON.parse(await readFile(file));
+const receipt = await load(join(dir, 'receipt.json'));
+const pinned = await load(profiles);
+assert.equal(receipt.source.commit, pinned.commit);
+assert.equal(receipt.source.checkoutDirty, false);
+const bytes = await readFile(join(dir, 'artifact', receipt.manifestFile));
+assert.equal(sha(bytes), pinned.profiles.find(item => item.name === receipt.profile).manifest_sha256);
+assert.equal(sha(bytes), receipt.manifestSha256);
+const files = new Map(JSON.parse(bytes).files.map(row => [row.path, row.sha256]));
+const expected = new Set(['js/candidate-entry.js','js/productStorage.js','js/productView.js',
+  'js/productReportPresentation.js','js/productContent.js','css/product-candidate.css']);
+await mkdir(output);
+const browsers = createRequire(resolve(process.env.QA_BROWSER_DIR, 'package.json'))('playwright');
+const browser = await browsers[engine].launch({executablePath:process.env['MQ_'+engine.toUpperCase()+'_EXECUTABLE']});
+const log = row => console.log(JSON.stringify(row));
+try {
+  const page = await browser.newPage({viewport:{width:375,height:812},locale:'zh-CN',reducedMotion:'reduce'});
+  page.setDefaultTimeout(60000);
+  const errors = [], assets = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('response', response => {
+    const u = new URL(response.url()), path = u.pathname.slice(1);
+    if (u.origin !== new URL(url).origin || response.status() !== 200) errors.push(path);
+    if (expected.delete(path)) assets.push(response.body().then(body => [path,sha(body)]));
+  });
+  await page.addInitScript(() => {
+    window.writes = [];
+    Object.defineProperty(navigator, 'clipboard', { value:{ async writeText(value){window.writes.push(value);} } });
+  });
+  const modal = page.locator('#modal-content');
+  const press = name => modal.locator('[data-action="'+name+'"]').press('Enter');
+  const opt = n => modal.locator('[data-option-index="'+(n-1)+'"]').press('Enter');
+  const history = () => page.evaluate(() => localStorage.getItem('mindquiz.p02-r01.history'));
+  await page.goto(url+'tests/communication-style');
+  await press('start-test');
+  await opt(4);
+  const draft = modal.locator('[data-action=candidate-draft]');
+  await draft.press('Space');
+  await modal.getByText(/本机已保存进度/).waitFor();
+  const key = 'mindquiz.p02-r01.draft.communication-style';
+  const raw = () => page.evaluate(k => localStorage.getItem(k), key);
+  const old = await raw();
+  const writer = await page.context().newPage();
+  await writer.goto(url);
+  await writer.evaluate(k => new Promise(ready => {
+    window.hold = navigator.locks.request(k, () => new Promise(done => {window.release=done;ready();}));
+  }),key);
+  await page.bringToFront();
+  await press('next-question');
+  await modal.getByText(/进度正忙/).waitFor();
+  assert.equal(await raw(),old);
+  assert.equal(await draft.isChecked(),false);
+  await writer.evaluate(()=>{window.release();return window.hold;});
+  await writer.close();
+  await opt(4);
+  assert.equal(await raw(),old);
+  await draft.press('Space');
+  await modal.getByText(/本机已保存进度/).waitFor();
+  assert.equal(Object.keys(JSON.parse(await raw()).choices).length,2);
+  const matched=Object.fromEntries(await Promise.all(assets));
+  assert.equal(expected.size,0);
+  for(const [file,hash] of Object.entries(matched)) assert.equal(hash,files.get(file));
+  log({source:pinned.commit,profile:receipt.profile,digest:sha(bytes),engine,version:browser.version(),matched});
+  await page.reload();
+  await press('resume-test');
+  assert.equal(await modal.locator('[data-quiz-answered]').innerText(),'2');
+  assert.equal(await modal.locator('[data-option-index="3"]').getAttribute('aria-pressed'),'true');
+  for(const d of '4314') { await press('next-question'); await opt(Number(d)); }
+  await press('next-question');
+  const direct=modal.locator('[data-result-key=direct]');
+  const picker=direct.locator('select');
+  await picker.waitFor();
+  assert.equal(await raw(),null);
+  assert.match(await direct.locator('.mq-score-note').innerText(),/8 分/);
+  assert.equal(await picker.inputValue(),'C-05-A');
+  const line=direct.locator('.mq-action-note p');
+  assert.match(await line.innerText(),/用不上/);
+  await picker.selectOption('C-06-D');
+  const text=await line.innerText();
+  assert.match(text,/不同看法/);
+  await picker.evaluate(n=>n.scrollIntoView({block:'center'}));
+  await page.screenshot({path:join(output,'opener.png')});
+  await press('candidate-copy-action');
+  assert.deepEqual(await page.evaluate(()=>window.writes),[text]);
+  await press('candidate-share');
+  await modal.locator('.mq-share-preview canvas').waitFor();
+  assert.ok(!(await modal.innerText()).includes(text));
+  await press('candidate-share-back');
+  assert.equal(await picker.inputValue(),'C-06-D');
+  await press('candidate-save');
+  await modal.getByText(/已保存结果摘要到本机历史/).waitFor();
+  const saved=await history();
+  assert.equal(JSON.parse(saved)[0].version.report,'communication-style-p02-r02-report-v4');
+  assert.ok(!saved.includes(text) && !saved.includes('C-06-D'));
+  await page.goto(url+'#history-section');
+  await page.locator('[data-action=candidate-history][data-record-id=communication-style]').press('Enter');
+  await modal.locator('button[data-history-practice]').press('Enter');
+  assert.match(await modal.innerText(),/今晚发。你最担心哪一步/);
+  assert.deepEqual(errors,[]);
+  log({digits:'444314',afterBusy:2,resumed:2,cleared:true,changed:['C-05-A','C-06-D'],
+    simulatedWrites:1,invitationOnly:true,history:'generic v4',errors});
+} finally { await browser.close(); }

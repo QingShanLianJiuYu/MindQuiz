@@ -20,3 +20,5 @@ node docs/evidence/v419/viewport.mjs "$FIVE" "$SIZES" webkit
 ## 旧稿
 
 从 8a2cad5 工作台在隔离副本修改一条建议和一个权重，记录[两个真实下载](migration-capture.jsonl)。仅将报告来源升到 v4 的试验副本[拒绝两个 v3 文件](migration-red.jsonl)。补上明确迁移路径后，独立副本用 Chromium [重新导出六份稿件](migration-copied.jsonl)，逐项核对旧版 v2 和 v3 的[内容、计分和报告指纹](migration-compare.jsonl)。正式题库没有采用作者的测试权重。独立副本仅验证工作台路径，完整制品另查。
+
+dab4d2a 已在干净检出复建并校验六套，五项 4cef9194…、十二项 e4719d00… 与受测目录逐文件一致。[WebKit 五项](webkit.jsonl)核对两份沟通报告、延迟拒绝、主动复制、狐狸及并列和两份幸福来源。固化前在同一制品上[发现保存受阻问题](../v420/README.md)。先修复再统一交付，未把中间版当作 Windows 固定体验。
