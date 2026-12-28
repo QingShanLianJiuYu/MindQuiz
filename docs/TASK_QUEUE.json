@@ -7974,12 +7974,14 @@
         "tests/ci/rebuild-candidate.ps1"
       ],
       "evidence": [
-        "docs/evidence/v419/README.md"
+        "docs/evidence/v419/README.md",
+        "docs/evidence/v420/README.md",
+        "docs/evidence/v420/profiles.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。dab4d2a 已复建六套，沟通报告与工作台旧稿均已核验，固定入口先等 MQD-233 解决受阻后无法重试和静默保留进度，再一并更新和验收。"
+      "next": "已实现待验证。已核对 V4.20 产品 87d6267 的六套制品、工作台入口和两份浏览器受测制品。下一步单独提交固定脚本，再用其提交和 SHA-256 更新 RC15，复验真实启停、切换情境、复制开场、历史与迁移。"
     },
     {
       "id": "MQD-233",
