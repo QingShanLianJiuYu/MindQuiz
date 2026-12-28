@@ -473,6 +473,94 @@ async function largeExit(page) {
   await page.locator('#test-modal').waitFor({ state: 'hidden' });
 }
 
+async function staleEmptyIntro(page, writer) {
+  const clock = page.context().clock;
+  await clock.setFixedTime(new Date('2026-01-01T00:00:00Z'));
+  await intro(page);
+  await control(page, 'start-test').waitFor();
+  const { expiresAt } = JSON.parse(await prepare(writer, 2));
+  await writer.close();
+  await clock.setFixedTime(new Date(expiresAt));
+  await press(page, 'start-test');
+  await page.locator('.mq-intro-main [role=status]').filter({ hasText: '已过期' }).waitFor();
+  assert.equal(await read(page), null);
+  await press(page, 'start-test');
+  await select(page, 'A');
+  await draft(page).press('Space');
+  await saved(page);
+  const fresh = JSON.parse(await read(page));
+  assert.equal(fresh.expiresAt, expiresAt + 86400000);
+  await intro(page);
+  await press(page, 'resume-test');
+  await checkProgress(page, 1, 1, 'A');
+}
+
+async function refusedExpiry(page) {
+  const clock = page.context().clock;
+  await clock.setFixedTime(new Date('2026-01-01T00:00:00Z'));
+  const original = await prepare(page, fox.length);
+  await clock.setFixedTime(new Date(JSON.parse(original).expiresAt));
+  await page.evaluate(() => {
+    Storage.prototype.removeItem = () => { throw new DOMException('Refused', 'SecurityError'); };
+  });
+  await page.keyboard.press('Escape');
+  await page.locator('#quiz-exit-message').filter({ hasText: '未能清除' }).waitFor();
+  await page.keyboard.press('Escape');
+  await control(page, 'retry-draft-clear').waitFor();
+  await press(page, 'next-question');
+  await page.locator('[data-draft-clear-warning]').waitFor();
+  assert.equal(await read(page), original);
+}
+
+async function busyExpiry(writer, other, introOnly) {
+  const clock = writer.context().clock;
+  await clock.setFixedTime(new Date('2026-01-01T00:00:00Z'));
+  const original = await prepare(writer, 2);
+  const { expiresAt } = JSON.parse(original);
+  if (!introOnly) {
+    await intro(other);
+    await press(other, 'resume-test');
+    await clock.setFixedTime(new Date(expiresAt - 1));
+    await other.keyboard.press('Escape');
+    await other.locator('#quiz-exit-message').filter({ hasText: '已保存' }).waitFor();
+  }
+  await clock.setFixedTime(new Date(expiresAt));
+  const key = 'mindquiz.p02-r01.draft.' + id;
+  await writer.evaluate(key => new Promise(ready => {
+    window.heldDraft = navigator.locks.request(key, () => new Promise(done => {
+      window.releaseDraft = done;
+      ready();
+    }));
+  }), key);
+  try {
+    if (introOnly) {
+      await intro(other);
+      await other.locator('.mq-intro-main [role=status]').filter({ hasText: '正在使用或已经改变' }).waitFor();
+      assert.equal(await control(other, 'resume-test').count(), 0);
+    } else {
+      await other.locator('[data-confirm=exit]').press('Enter');
+      await other.locator('#quiz-exit-message').filter({ hasText: '无法确认' }).waitFor();
+      assert.ok(await other.locator('[data-confirm=cancel]:focus').count());
+      await other.keyboard.press('Escape');
+      await checkProgress(other, 2, 2, fox[1]);
+      assert.equal(await draft(other).isChecked(), false);
+    }
+    assert.equal(await read(other), original);
+    assert.equal(await read(writer), original);
+  } finally {
+    await writer.evaluate(() => { window.releaseDraft(); return window.heldDraft; });
+  }
+  await select(writer, 'B');
+  await writer.locator('.mq-draft:not([aria-busy=true])').waitFor();
+  await saved(writer);
+  const fresh = await read(writer);
+  assert.equal(JSON.parse(fresh).expiresAt, expiresAt + 86400000);
+  await intro(other);
+  await press(other, 'resume-test');
+  await checkProgress(other, 2, 2, 'B');
+  assert.equal(await read(other), fresh);
+}
+
 async function expiredExit(page, writer, scenario) {
   const clock = page.context().clock;
   await clock.setFixedTime(new Date('2026-01-01T00:00:00Z'));
@@ -488,6 +576,7 @@ async function expiredExit(page, writer, scenario) {
     await page.locator('[data-confirm=exit]').press('Enter');
     assert.ok(await page.locator('[data-confirm=cancel]:focus').count());
   } else await page.keyboard.press('Escape');
+  await page.locator('#quiz-exit-message').filter({ hasText: '已过期' }).waitFor();
   assert.equal(await read(page), null);
   assert.match(await page.locator('#quiz-exit-message').innerText(), /过期/);
   await page.locator('[data-confirm=cancel]').press('Enter');
@@ -540,7 +629,7 @@ async function restart(first, writer, repeated = false) {
 console.log(JSON.stringify({ engine: engine.name(), version: browser.version(),
   digest: createHash('sha256').update(manifest).digest('hex') }));
 try {
-  for (const scenario of ['expired-local', 'expired-open', 'expired-replaced', 'save-again', 'idle-clear', 'idle-edit', 'intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
+  for (const scenario of ['expired-stale-start', 'expired-refused', 'busy-intro', 'busy-confirm', 'expired-local', 'expired-open', 'expired-replaced', 'save-again', 'idle-clear', 'idle-edit', 'intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
     'revised-restart', 'revised-resume', 'cleared-resume', 'exit-continue', 'exit-confirm', 'exit-repeat', 'large-exit', 'exit-large', 'large-receipt',
     'refused-clear', 'refused-replaced', 'refused-finish', 'late-removal']) {
     const viewport = scenario === 'large-exit' ? { width: 320, height: 568 }
@@ -551,7 +640,10 @@ try {
     try {
       const first = await context.newPage();
       const writer = await context.newPage();
-      if (scenario.startsWith('expired-')) await expiredExit(first, writer, scenario);
+      if (scenario === 'expired-stale-start') await staleEmptyIntro(first, writer);
+      else if (scenario === 'expired-refused') await refusedExpiry(first);
+      else if (scenario.startsWith('busy-')) await busyExpiry(first, writer, scenario === 'busy-intro');
+      else if (scenario.startsWith('expired-')) await expiredExit(first, writer, scenario);
       else if (scenario === 'save-again') await resumeSaving(first);
       else if (scenario.startsWith('idle-')) await idleAfterSave(first, writer, scenario === 'idle-clear');
       else if (scenario === 'intro') await staleIntro(first, writer);

@@ -36,14 +36,20 @@ export function readCandidateDraft(test, expectedRaw) {
         return { draft: { index, answers, raw }, notice: '' };
       }
     }
-    if (localStorage.getItem(key) === raw) {
-      localStorage.removeItem(key);
-      if (expectedRaw === raw && Number.isFinite(record?.expiresAt) &&
-          record.expiresAt <= Date.now() && localStorage.getItem(key) === null) {
-        return { draft: null, notice: '本机进度已过期。', expiredHere: true };
-      }
-    }
-    return { draft: null, notice: '旧草稿已过期或与当前版本不符，请重新开始。' };
+    // A read never deletes. Only a screen that actually reviews the stale
+    // record may request cleanup, under the same lock as an explicit clear.
+    const expired = Number.isFinite(record?.expiresAt) && record.expiresAt <= Date.now();
+    return {
+      draft: null, staleRaw: raw, notice: '正在核对本机进度…',
+      async cleanup() {
+        const result = await clearCandidateDraft(test, { raw });
+        if (result === 'changed') return { retained: raw, notice: '本机进度正在使用或已经改变。请重新打开测试核对。' };
+        if (result !== true) return { retained: raw, failed: true, notice: '未能清除旧进度。仍可答题，暂时无法保存进度。' };
+        return expired && expectedRaw === raw
+          ? { expiredHere: true, notice: '本机进度已过期。' }
+          : { notice: '旧草稿已过期或与当前版本不符，请重新开始。' };
+      },
+    };
   } catch {
     return { draft: null, notice: '当前浏览器无法读取草稿，可以直接开始。' };
   }
@@ -70,7 +76,10 @@ function updateDraft(test, cursor, next) {
   function commit() {
     if (localStorage.getItem(key) !== cursor.raw) return 'changed';
     if (next !== null) localStorage.setItem(key, next);
-    else if (cursor.raw !== null) localStorage.removeItem(key);
+    else if (cursor.raw !== null) {
+      localStorage.removeItem(key);
+      if (localStorage.getItem(key) !== null) return false;
+    }
     cursor.raw = next;
     return true;
   }

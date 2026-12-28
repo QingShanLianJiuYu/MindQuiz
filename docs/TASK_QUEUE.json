@@ -7638,6 +7638,70 @@
       "blocker": null,
       "unblock_when": null,
       "next": "已实现待验证。固定脚本 df7f69b 与产品 012b97b，继续核实实际下载、回滚及托管。"
+    },
+    {
+      "id": "MQD-224",
+      "stage": "V4.15",
+      "title": "过期清理也遵守同一份进度的写锁",
+      "track": "A",
+      "priority": "P0",
+      "user_value": "一页仍在改答，另一页检查旧进度时，保护已经保存或正在保存的选择。",
+      "depends_on": [
+        "MQD-222"
+      ],
+      "status": "RUNNING",
+      "started_from": "8e9de2c5de0bd049167e8a829b36f52648a2a815",
+      "tested_code": null,
+      "acceptance": [
+        "介绍、开始、续答与退出前复查均不能在另一页持锁时移除原文，释放后新稿能按原选择和期限恢复",
+        "区分独占锁占用、原文更改、清理成功或失败。清除后不自动续存，拒绝存储不误报，保留无锁降级边界",
+        "双引擎验证两个同源标签页、锁释放、弹窗到期、拒读写和关系练习禁存，保留主动清除、刷新及大字键盘操作"
+      ],
+      "files": [
+        "js/productStorage.js",
+        "js/main.js",
+        "tests/ci/product-storage.test.mjs",
+        "tests/ci/product-draft-conflicts-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v415/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。8e9de2c 之后 js/main.js 和 js/productStorage.js 修复自动清理，继续双引擎同源场景、关系练习和固定入口复验。"
+    },
+    {
+      "id": "MQD-225",
+      "stage": "V4.15",
+      "title": "说明续答与结果摘要在本机的实际可见范围",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "重新启动后能分辨换地址和记录被清除，使用共享设备时知道要在哪里清理。",
+      "depends_on": [
+        "MQD-222"
+      ],
+      "status": "RUNNING",
+      "started_from": "8e9de2c5de0bd049167e8a829b36f52648a2a815",
+      "tested_code": null,
+      "acceptance": [
+        "同址、不同端口、换浏览器配置、停服后受控返回旧地址，进度和摘要不跨地址转移",
+        "清除一边不影响另一边，区分到期与拒绝读写，提示与实际存储一致",
+        "桌面、窄屏、320 宽两倍字号和键盘，关系练习禁存与固定命令复核"
+      ],
+      "files": [
+        "js/productView.js",
+        "js/productHistory.js",
+        "js/main.js",
+        "docs/RC15.md"
+      ],
+      "evidence": [
+        "docs/evidence/v415/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已在五项 466268f7 观察到新端口列表为空，清空新地址后旧记录均能恢复。下一步调整范围说明，复验清除和拒绝存储。"
     }
   ]
 }

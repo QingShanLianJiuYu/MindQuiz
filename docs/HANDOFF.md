@@ -4,7 +4,9 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。受测产品 012b97b，固定脚本 df7f69b。[V4.14](evidence/v414/README.md)复核幸福来源并列、历史兼容和过期后主动保留进度。干净重建六套，五项与十二项同受测目录逐字节一致。检查本地未推送、未提交及远端差异后，下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。继续 MQD-223 实际下载、停止及回滚。Linux 51906876935 和新指南的 Windows 作业分开核对。
+**当前断点**　codex/mindquiz-development 从 8e9de2c 继续。MQD-224 已实现跨页清理保护，复验五项、十二项与关系练习。下一条命令 `node --test tests/ci/product-storage.test.mjs tests/ci/candidate-guide.test.mjs`。同时继续 [MQD-225](evidence/v415/README.md) 双地址可见性。托管 Windows [52264420818](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52264420818) 实际重建下述固定版本，不覆盖后续研发修改。
+
+**固定体验**　codex/mindquiz-development。受测产品 012b97b，固定脚本 df7f69b。[V4.14](evidence/v414/README.md)复核幸福来源并列、历史兼容和过期后主动保留进度。干净重建六套，五项与十二项同受测目录逐字节一致。检查本地未推送、未提交及远端差异后，下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。继续 MQD-223 实际下载、停止及回滚。Linux 51906876935 和新指南的 Windows 作业分开核对。
 
 **上次固定体验**　[V4.13](evidence/v413/README.md) 产品 1b5d9db、脚本 d1b2892、指南 1c22032。托管 Linux 51903792792 六组及 Windows 51904031465 通过。MQD-116、真机和正式批准仍独立。仅有 main 的检出可先查[研发分支交接](https://github.com/QingShanLianJiuYu/MindQuiz/blob/codex/mindquiz-development/docs/HANDOFF.md)。
 

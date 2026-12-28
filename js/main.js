@@ -277,23 +277,46 @@ function forceCloseModal() {
 function draftExitNotice(attempt) {
   const changed = { changed: true, message: '无法确认本机进度与本页一致。本页未保存的选择会在退出后丢失。' };
   if (attempt?.draftInterrupted) return changed;
+  const checking = pending => ({ pending, message: '正在核对本机进度…' });
+  if (attempt?.draftExpiry) return checking(attempt.draftExpiry);
   if (attempt?.draftWrite && !attempt.draftEnabled) {
     return { message: '正在清除本机进度。请稍后再退出。' };
   }
   if (attempt?.draftClearFailed) {
-    return { message: '未能清除旧进度。可继续答题并重试清除。未保存的选择会在退出后丢失。' };
+    return { discard: true, message: '未能清除旧进度。可继续答题并重试清除。未保存的选择会在退出后丢失。' };
   }
   if (!attempt?.draftEnabled) {
     const previous = attempt?.draftCursor?.raw ? '如有已保存的进度，可在测试介绍页查看。' : '';
     return { message: '本次答题未保存的选择会在退出后丢失。' + previous };
   }
   if (attempt.draftWrite) return { message: '正在保存本机进度。请稍后再退出。' };
-  const { draft, expiredHere } = product.storage.readCandidateDraft(attempt.test, attempt.draftCursor.raw);
-  if (expiredHere) {
-    // Only this page's confirmed cleanup lets a fresh opt-in save into an
-    // empty slot. Another page's deletion or replacement remains a conflict.
-    attempt.draftCursor.raw = null;
-    return { expired: true, message: '本机进度已过期。退出会丢失本次选择。可继续答题，再勾选保留进度。' };
+  const { draft, cleanup } = product.storage.readCandidateDraft(attempt.test, attempt.draftCursor.raw);
+  if (cleanup) {
+    // Continue and Escape stay available while the lock is checked. Never
+    // renew the expired record from an edit made during that check.
+    stopDraftSaving(attempt, '正在核对本机进度…');
+    const input = modalContent.querySelector('[data-action="candidate-draft"]');
+    if (input) input.disabled = true;
+    attempt.draftExpiry = cleanup().then(result => {
+      attempt.draftExpiry = null;
+      attempt.draftClearFailed = Boolean(result.failed);
+      if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering') return changed;
+      const current = modalContent.querySelector('[data-action="candidate-draft"]');
+      if (current) current.disabled = false;
+      if (result.failed) {
+        attempt.draftNotice = '旧进度未能清除。本页已停止保存。';
+        showDraftNotice(attempt.draftNotice, false, true);
+        return draftExitNotice(attempt);
+      }
+      if (!result.expiredHere) {
+        stopDraftSaving(attempt, '无法确认本机进度。本页已停止保存，仍可继续答题。');
+        return changed;
+      }
+      attempt.draftCursor.raw = null;
+      stopDraftSaving(attempt, '本机进度已过期。要保留当前选择，请重新勾选。');
+      return { discard: true, message: '本机进度已过期。退出会丢失本次选择。可继续答题，再勾选保留进度。' };
+    });
+    return checking(attempt.draftExpiry);
   }
   return draft && draft.raw === attempt.draftCursor.raw
     ? { resumable: true, message: '已保存的本机进度若未改变，可以在测试介绍页继续。退出前会再次核对。' }
@@ -327,8 +350,14 @@ function showConfirmDialog() {
   const exit = dialog.querySelector('[data-confirm="exit"]');
   function updateNotice() {
     dialog.querySelector('p').textContent = notice.message;
-    if (notice.expired) {
-      stopDraftSaving(attempt, '本机进度已过期。要保留当前选择，请重新勾选。');
+    exit.disabled = Boolean(notice.pending);
+    if (notice.pending) {
+      notice.pending.then(result => {
+        if (!dialog.isConnected || !isCurrentAttempt(attempt)) return;
+        notice = result;
+        updateNotice();
+      });
+    } else if (notice.discard) {
       exit.textContent = '放弃并退出';
     } else if (notice.changed) {
       stopDraftSaving(attempt, '无法确认本机进度。本页已停止保存，仍可继续答题。');
@@ -343,7 +372,6 @@ function showConfirmDialog() {
       if (!dialog.isConnected || !isCurrentAttempt(attempt)) return;
       notice = draftExitNotice(attempt);
       updateNotice();
-      exit.disabled = false;
     });
   }
   stay.focus();
@@ -372,7 +400,9 @@ function showConfirmDialog() {
     }
     dialog.remove();
     if (button?.dataset.confirm === 'exit') forceCloseModal();
-    else previousFocus?.focus({ preventScroll: true });
+    else if (previousFocus?.disabled) {
+      modalContent.querySelector('[data-candidate-draft-status]')?.focus({ preventScroll: true });
+    } else previousFocus?.focus({ preventScroll: true });
   });
 }
 
@@ -415,9 +445,26 @@ function openTestIntro(testId, updateRoute = true, message = '', previous = null
     if (openingResearch) {
       research.renderIntro(test, modalContent, { stageBar: product.view.stageBar });
     } else {
-      const { draft, notice } = product.storage.readCandidateDraft(test);
+      const { draft, notice, cleanup } = product.storage.readCandidateDraft(test);
       const progress = draft ? { count: draft.answers.length, question: draft.index + 1 } : null;
       product.view.renderCandidateIntro(test, modalContent, { progress, notice: message || notice });
+      if (cleanup) {
+        const start = modalContent.querySelector('[data-action="start-test"]');
+        const status = modalContent.querySelector('.mq-intro-main .mq-notice');
+        start.disabled = true;
+        cleanup().then(result => {
+          // A later route or report owns a different set of controls.
+          if (!modalContent.contains(start)) return;
+          start.disabled = false;
+          status.textContent = result.notice;
+          if (result.retained) {
+            // An explicit decision to continue without this invalid draft
+            // must not get stuck re-opening the same introduction.
+            reviewedDrafts.set(start, result.retained);
+            start.textContent = '仅本次答题';
+          }
+        });
+      }
       if (draft) {
         for (const button of modalContent.querySelectorAll('[data-action="resume-test"], [data-action="restart-test"]')) {
           reviewedDrafts.set(button, draft.raw);
@@ -436,9 +483,15 @@ function openTestIntro(testId, updateRoute = true, message = '', previous = null
 function startAnswering(draft = null) {
   if (!currentTestData || ['answering', 'submitting'].includes(attemptLifecycle.current?.phase)) return;
   const research = isResearchTest(currentTestData);
-  if (product && !research && !draft && product.storage.readCandidateDraft(currentTestData).draft) {
-    openTestIntro(currentTestData.id, false);
-    return;
+  let sessionOnly = false;
+  if (product && !research && !draft) {
+    const review = product.storage.readCandidateDraft(currentTestData);
+    const start = modalContent.querySelector('[data-action="start-test"]');
+    if (review.draft || (review.cleanup && reviewedDrafts.get(start) !== review.staleRaw)) {
+      openTestIntro(currentTestData.id, false);
+      return;
+    }
+    sessionOnly = Boolean(review.cleanup);
   }
   product?.routes.endPreview();
   const attempt = attemptLifecycle.start({
@@ -448,6 +501,7 @@ function startAnswering(draft = null) {
     authRevision: getAuthRevision(),
     draftEnabled: !research && Boolean(draft),
     draftCursor: { raw: draft?.raw ?? null },
+    sessionOnly,
   });
   if (!product) playSound('success');
   engine.startTest(currentTestData);
@@ -475,10 +529,11 @@ function showCurrentQuestion(message = '') {
       answeredCount: engine.answers.length,
       error: message,
       draftEnabled: attempt.draftEnabled,
-      showDraftControl: !research,
+      showDraftControl: !research && !attempt.sessionOnly,
       notice: attempt.draftNotice,
       renderVisual: research?.renderVisual,
     });
+    if (attempt.draftExpiry) modalContent.querySelector('[data-action="candidate-draft"]').disabled = true;
     if (attempt.draftWrite) modalContent.querySelector('.mq-draft')?.setAttribute('aria-busy', 'true');
     if (attempt.draftClearFailed) showDraftNotice(attempt.draftNotice, false, true);
   } else {
@@ -770,6 +825,7 @@ function showDraftNotice(message, reveal = true, retryClear = false) {
   if (!status) {
     status = document.createElement('p');
     status.dataset.candidateDraftStatus = '';
+    status.tabIndex = -1;
     status.className = 'mq-notice';
     status.setAttribute('role', 'status');
   }
@@ -802,6 +858,7 @@ function showDraftNotice(message, reveal = true, retryClear = false) {
 async function setCandidateDraft(enabled, retry = false) {
   const attempt = attemptLifecycle.current;
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'answering' || isResearchTest(attempt.test)) return;
+  if (attempt.draftExpiry || attempt.sessionOnly) return;
   if (retry && (!attempt.draftClearFailed || attempt.draftEnabled)) return;
   attempt.draftInterrupted = false;
   attempt.draftClearFailed = false;
@@ -860,6 +917,7 @@ async function publishCandidateReport(attempt, result) {
   }
   // A user may finish before the last removal has settled. Wait for
   // that decision without issuing another write or retrying implicitly.
+  if (attempt.draftExpiry) await attempt.draftExpiry;
   let cleared = !attempt.draftClearFailed;
   if (attempt.draftEnabled) cleared = await product.storage.clearCandidateDraft(attempt.test, attempt.draftCursor);
   else if (attempt.draftWrite) cleared = await attempt.draftWrite;

@@ -565,7 +565,7 @@ test('fast edits and opting out share one in-flight lock and never recreate a cl
   assert.equal(readCandidateDraft(quiz).draft, null);
 });
 
-test('an exit only clears its own expired draft and distinguishes refusal from removal', context => {
+test('an exit only clears its own expired draft and distinguishes refusal from removal', async context => {
   const key = 'mindquiz.p02-r01.draft.' + quiz.id;
   const expired = JSON.stringify({ contentVersion: quiz.versions.content, scoringVersion: quiz.versions.scoring,
     questionId: quiz.questions[0].id, choices: {}, expiresAt: Date.now() - 10 });
@@ -573,10 +573,49 @@ test('an exit only clears its own expired draft and distinguishes refusal from r
   assert.equal(readCandidateDraft(quiz, 'different').expiredHere, undefined);
   assert.equal(storage.removeItem.mock.callCount(), 0);
   storage.removeItem.mock.mockImplementationOnce(() => { throw new Error('refused'); });
-  assert.equal(readCandidateDraft(quiz, expired).expiredHere, undefined);
+  assert.equal((await readCandidateDraft(quiz, expired).cleanup()).expiredHere, undefined);
   assert.equal(storage.getItem(key), expired);
-  assert.equal(readCandidateDraft(quiz, expired).expiredHere, true);
+  assert.equal((await readCandidateDraft(quiz, expired).cleanup()).expiredHere, true);
   assert.equal(storage.getItem(key), null);
   assert.equal(readCandidateDraft(quiz, expired).expiredHere, undefined);
   assert.equal(storage.setItem.mock.callCount(), 0);
+});
+
+test('a competing draft writer blocks automatic cleanup on both introduction and exit', async context => {
+  const key = 'mindquiz.p02-r01.draft.' + quiz.id;
+  const raw = JSON.stringify({ expiresAt: Date.now() - 1000, questionId: quiz.questions[0].id,
+    contentVersion: quiz.versions.content, scoringVersion: quiz.versions.scoring, choices: {} });
+  const storage = useLocalStorage(context, { [key]: raw });
+  const requests = useLocks(context, (name, options, callback) => {
+    assert.equal(name, key);
+    assert.deepEqual(options, { mode: 'exclusive', ifAvailable: true });
+    return callback(null);
+  });
+  for (const expected of [undefined, raw]) {
+    const review = readCandidateDraft(quiz, expected);
+    assert.equal(storage.getItem(key), raw);
+    const result = await review.cleanup();
+    assert.equal(result.expiredHere, undefined);
+    assert.doesNotMatch(result.notice, /已清除/);
+    assert.equal(storage.getItem(key), raw);
+  }
+  assert.equal(requests.mock.callCount(), 2);
+  assert.equal(storage.removeItem.mock.callCount(), 0);
+});
+
+test('delayed cleanup rechecks the exact bytes and never reports a refused clear as successful', async context => {
+  const key = 'mindquiz.p02-r01.draft.' + quiz.id;
+  const expired = JSON.stringify({ expiresAt: Date.now() - 1000 });
+  const storage = useLocalStorage(context, { [key]: expired });
+  const pending = readCandidateDraft(quiz, expired);
+  const engine = new TestEngine();
+  engine.startTest(quiz);
+  const owner = { raw: expired };
+  assert.equal(await writeCandidateDraft(quiz, engine, owner), true);
+  assert.equal((await pending.cleanup()).expiredHere, undefined);
+  assert.equal(storage.getItem(key), owner.raw);
+  assert.equal(storage.removeItem.mock.callCount(), 0);
+  storage.removeItem.mock.mockImplementationOnce(() => {});
+  assert.equal(await clearCandidateDraft(quiz, owner), false);
+  assert.equal(storage.getItem(key), owner.raw);
 });
