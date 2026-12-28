@@ -103,6 +103,58 @@ async function answer(page, draft, choices, winners) {
   assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
 }
 
+// Validation errors can collapse and put the new download receipt under
+// the pointer. Exercise two distinct trusted clicks, including a refused file.
+async function repeatedExport() {
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce', acceptDownloads: false });
+  page.setDefaultTimeout(7000);
+  const prompts = [];
+  page.on('dialog', async dialog => { prompts.push(dialog.message()); await dialog.dismiss(); });
+  try {
+    await page.goto(site.origin + '/content-workbench/');
+    await page.locator('#new-id').fill('desk');
+    await click(page, '#blank');
+    await edit(page, 'name', '雨后书桌');
+    await edit(page, 'summary', '虚构的周末计划，留作工作台进度回读。');
+    await click(page, '#validate');
+    await page.locator('#feedback.error button').first().waitFor();
+    const point = await page.locator('#save-progress').evaluate(async button => {
+      await document.fonts.ready;
+      button.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const box = button.getBoundingClientRect();
+      window.presses = [];
+      document.addEventListener('click', e => {
+        if (e.isTrusted) window.presses.push(e.target.id);
+      }, true);
+      return { x: Math.round(box.left + 40), y: Math.round(box.bottom - 9) };
+    });
+    const [download] = await Promise.all([page.waitForEvent('download'), page.mouse.click(point.x, point.y)]);
+    const confirm = page.locator('#confirm-download');
+    await confirm.waitFor();
+    // Font metrics differ between runners. Recreate the overlap if needed.
+    await confirm.evaluate((button, { x, y }) => {
+      if (document.elementFromPoint(x, y) === button) return;
+      const rect = button.getBoundingClientRect();
+      window.scrollBy({ top: rect.top + rect.height / 2 - y, behavior: 'instant' });
+    }, point);
+    await page.mouse.down({ clickCount: 2 });
+    await page.mouse.up({ clickCount: 2 });
+    assert.deepEqual(await page.evaluate(() => window.presses), ['save-progress', 'confirm-download']);
+    await assert.rejects(download.path(), /acceptDownloads|cancel/i);
+    assert.match(await page.locator('#status').innerText(), /请检查下载/);
+    await page.locator('#new-id').fill('another-fiction');
+    await click(page, '#blank');
+    await idle(page);
+    assert.equal(prompts.length, 1);
+    assert.match(prompts[0], /未保存或核对/);
+    assert.equal(await field(page, 'name').inputValue(), '雨后书桌');
+    assert.equal(await field(page, 'summary').inputValue(), '虚构的周末计划，留作工作台进度回读。');
+    notes.repeatedExport = { unchecked: true, cancelledSwitch: true };
+  } finally {
+    await page.close();
+  }
+}
+
 async function incompleteBank() {
   const page = await open();
   await page.locator('#new-id').fill('recovery-note');
@@ -372,6 +424,7 @@ try {
       errors.push(request.url());
     }
   });
+  await repeatedExport();
   const blank = await incompleteBank();
   const copy = await incompleteCopy();
   await isolation(blank, copy);

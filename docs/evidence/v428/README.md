@@ -43,3 +43,7 @@ MQ_INTERNAL_WEBKIT=1 node tests/ci/product-role-journey-browser.mjs "$V32" .
 ```
 
 两个探针同样可设 MQ_INTERNAL_WEBKIT=1，改用 V32 和新目录复放。
+
+## 托管首次运行
+
+[52304794179](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52304794179) 对应 d2dd111，首次五组通过。独立制品任务 161760311770 安装浏览器依赖用时 21 分 23 秒，其中系统包 222 MB 下载占 17 分 23 秒。首个浏览器步骤在 22 分钟任务期限附近被取消，未运行后续分享断言。仅重试该任务，保留原限制。

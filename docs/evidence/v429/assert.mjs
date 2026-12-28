@@ -42,6 +42,13 @@ for (const [dir, engine, digest] of [
       assert.match(done.status, name === 'success' ? /已保存/ : /未保存这次选择/);
     }
   }
+  verifySettlement(dir, engine, digest, before);
+  console.log(dir, engine, digest.slice(0, 8), '3 pending, 3 settled');
+}
+verifySettlement('wide', 'webkit', '2e42260a914d408bfa52b4c2c58ede0a63cda5a6832587d58c51bd8afa59697b', false);
+console.log('wide webkit 2e42260a 3 settled');
+
+function verifySettlement(dir, engine, digest, before) {
   const late = events('late/' + dir, engine, digest, before);
   for (const name of ['replace', 'clear', 'delivered-first']) {
     const control = name === 'delivered-first';
@@ -63,5 +70,4 @@ for (const [dir, engine, digest] of [
     assert.equal(end.resumable, name !== 'clear');
     assert.equal(end.selected, end.resumable ? 'A-01-C' : null);
   }
-  console.log(dir, engine, digest.slice(0, 8), '3 pending, 3 settled');
 }

@@ -41,3 +41,9 @@ node --test --test-concurrency=1 tests/ci/{quiz-attempt-lifecycle,product-storag
 node docs/evidence/v429/pending.mjs "$FIVE" . "$OUT1" after
 MQ_INTERNAL_WEBKIT=1 node docs/evidence/v429/pending.mjs "$V32" . "$OUT2" after
 ```
+
+## 同址回退与干净检出
+
+[79ff2b1](https://github.com/QingShanLianJiuYu/MindQuiz/commit/79ff2b11a16a5fe55a767e3e9bbbb50fb433fefb) 独立检出，复核两条指南断言及前三次验证记录。六套制品各重新构建并校验。[逐文件比较](compare.json)与 0fcd48d 相比，五项、六项和十二项各有四份静态资源改变，三份独立内容保持原样。五项和十二项与本次浏览器实测目录全部一致。
+
+[同址四次接管](rollback/README.md)在五项中真实勾选、撤回、重新勾选，再由 A 改成 C。刷新、回退 V4.27、重新升级都读到 C，摘要和草稿期限未变。两版各两次下载和预览相符。另计 [V4.28 异常插画](../v428/README.md)的修复，不据此签收慢加载或解码失败。

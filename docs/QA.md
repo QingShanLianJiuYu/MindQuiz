@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.30
+
+[原版失败、原点连击和独立文件回读](evidence/v430/README.md)。两内核进度场景及 31 项通过。另附 [V4.29 桌面 WebKit 补测](evidence/v429/late/README.md)。
+
 ## V4.29
 
 [等待与实际恢复](evidence/v429/README.md)及[另一页删除、替换与反序对照](evidence/v429/late/README.md)。十文件 190 项通过。WebKit 首屏等待超时和窄屏结果分开记录。运行 `node docs/evidence/v429/assert.mjs`。

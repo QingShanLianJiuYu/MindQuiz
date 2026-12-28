@@ -1,5 +1,9 @@
 # MindQuiz 持续研发状态
 
+## 研发 · V4.30
+
+[工作台](evidence/v430/README.md)阻止同位置连击误认已经核对下载。五项分享和续答已经修复，当前固定体验仍为 V4.27。交付按 MQD-249 独立核实。
+
 ## 研发 · V4.29
 
 [写入前的等待](evidence/v429/README.md)和[跨页迟到的回执](evidence/v429/late/README.md)已修。固定 Windows 仍是 0fcd48d，八入口已核对。新版的托管和交付分开验。

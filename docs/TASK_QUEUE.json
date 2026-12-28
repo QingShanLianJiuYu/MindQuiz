@@ -8558,7 +8558,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。js/main.js、js/productStorage.js 与两份测试。190 项通过，五项 29055d4a 和十二项 2e42260a 原文及界面核对通过。待托管、WebKit 宽屏反序对照及同址回退。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52308323832"
+      "next": "已实现待验证。79ff2b1 同址回退与桌面 WebKit 三组补测通过。首轮独立制品通过，账号隔离在检出时超时，单独重试。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52308323832"
     },
     {
       "id": "MQD-247",
@@ -8585,12 +8585,13 @@
         "docs/evidence/v429/late/before/events.jsonl",
         "docs/evidence/v429/assert.mjs",
         "docs/evidence/v429/late/five/events.jsonl",
-        "docs/evidence/v429/late/v32/events.jsonl"
+        "docs/evidence/v429/late/v32/events.jsonl",
+        "docs/evidence/v429/late/wide/events.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。js/main.js、js/productStorage.js 与两份测试。190 项通过，五项 29055d4a 和十二项 2e42260a 原文及界面核对通过。待托管、WebKit 宽屏反序对照及同址回退。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52308323832"
+      "next": "已实现待验证。79ff2b1 同址回退与桌面 WebKit 三组补测通过。首轮独立制品通过，账号隔离在检出时超时，单独重试。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52308323832"
     },
     {
       "id": "MQD-248",
@@ -8614,12 +8615,54 @@
       ],
       "evidence": [
         "docs/evidence/v430/before/README.md",
-        "docs/evidence/v430/before/pair.jsonl"
+        "docs/evidence/v430/before/pair.jsonl",
+        "docs/evidence/v430/README.md",
+        "docs/evidence/v430/assert.mjs",
+        "docs/evidence/v430/after/checks.jsonl",
+        "docs/evidence/v430/chromium.json",
+        "docs/evidence/v430/webkit.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已在 79ff2b1 复现 161 ms 误核对。先增加导出未完成稿的失败断言，再拦截同点重复核对，保持另一次有意确认。"
+      "next": "已实现待验证。编辑器与 workbench-progress-browser.mjs 两内核通过，31 项测试通过，待干净复建、六套字节核对和托管。"
+    },
+    {
+      "id": "MQD-249",
+      "stage": "V4.30",
+      "title": "把角色卡、保存回执和工作台修复固定到可核验的启动命令",
+      "track": "C",
+      "priority": "P1",
+      "user_value": "体验者拿到与实测一致的五项入口，作者启动的工作台也含误核对修复。",
+      "depends_on": [
+        "MQD-245",
+        "MQD-246",
+        "MQD-247",
+        "MQD-248"
+      ],
+      "status": "RUNNING",
+      "started_from": "79ff2b11a16a5fe55a767e3e9bbbb50fb433fefb",
+      "tested_code": null,
+      "acceptance": [
+        "独立干净检出复建六套，静态资源与 79ff2b1 一致。工作台实际返回内容只变动编辑器，保留 V4.27 同址回退比较。",
+        "固定产品、脚本提交和 SHA-256，再独立提交指南和来源说明。八入口的托管源、清单、路由均可追溯，同屏练习独立。",
+        "按固定指南实启五项、十二项和工作台，核对实屏、资源和进程清理。本人签收独立阻塞。"
+      ],
+      "files": [
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml",
+        "docs/RC15.md"
+      ],
+      "evidence": [
+        "docs/evidence/v429/compare.json",
+        "docs/evidence/v429/rollback/README.md",
+        "docs/evidence/v430/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "V4.29 回退已复核，发现工作台 P1。先从 MQD-248 修复提交复建，不将已知问题固定给体验者。"
     }
   ]
 }

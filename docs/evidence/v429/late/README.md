@@ -37,3 +37,9 @@ node docs/evidence/v429/late/settle.mjs "$FIVE" . "$OUT3" after
 MQ_NARROW=1 MQ_INTERNAL_WEBKIT=1 node docs/evidence/v429/late/settle.mjs "$V32" . "$OUT4" after
 node docs/evidence/v429/assert.mjs
 ```
+
+在 79ff2b1 干净检出复建的 v32 上，单独运行下列命令。[桌面 WebKit 1180 × 920](wide/events.jsonl) 三组均通过，保留原等待上限。反序对照先收到锁结果，再收到同址另一页的替换事件。[原页仍选 B、保存已停](wide/delivered-first-settled.png)，刷新续答选中 C。此前超时原因未确定。
+
+```sh
+DEBUG=pw:api MQ_INTERNAL_WEBKIT=1 node docs/evidence/v429/late/settle.mjs "$V32" . "$OUT5" after
+```

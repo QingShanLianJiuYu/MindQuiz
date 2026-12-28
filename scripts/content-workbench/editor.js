@@ -343,16 +343,28 @@ async function importDrafts(files) {
   feedback('文件已重新校验，共 ' + snapshots.length + ' 个版本，当前为草稿 v' + current.revision + '。');
 }
 
-function confirmDownload(item, target) {
+// Clearing validation errors may move a receipt under the export button.
+// Remember the original point, including across a burst of touch clicks
+// that each report detail 1. Keyboard activation has no pointer location.
+let exportPress;
+function confirmDownload(event, item, target) {
   if (fileState.get(item) !== 'requested') return;
+  if (event.detail && exportPress &&
+      (event.detail > 1 || event.timeStamp - exportPress.at <= 500) &&
+      Math.hypot(event.clientX - exportPress.x, event.clientY - exportPress.y) <= 6) {
+    exportPress.at = performance.now();
+    $('title').focus({ preventScroll: true });
+    return;
+  }
+  exportPress = null;
   fileState.set(item, 'checked');
   status();
   target.focus();
 }
-$('confirm-download').onclick = () => confirmDownload(partial ?? last(), $(partial ? 'save-progress' : 'export'));
-confirmSnapshot.onclick = () => confirmDownload(selected(), exportSnapshot);
+$('confirm-download').onclick = event => confirmDownload(event, partial ?? last(), $(partial ? 'save-progress' : 'export'));
+confirmSnapshot.onclick = event => confirmDownload(event, selected(), exportSnapshot);
 
-async function saveProgress() {
+async function saveProgress(event) {
   $('return-progress')?.remove();
   inspectSource(draft);
   const item = structuredClone(draft);
@@ -369,17 +381,18 @@ async function saveProgress() {
   partial = item;
   draft.revision = item.revision;
   dirty = false;
-  download(item, json);
+  download(event, item, json);
   feedback('请核对下载的 .progress.json 文件。它只保存编辑进度，不能用于候选生成。');
 }
 
-function download(item, progressJson) {
+function download(event, item, progressJson) {
   const blob = new Blob([progressJson ?? JSON.stringify(item)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = item.id + '-v' + item.revision + (progressJson ? '-' + progressLabel(item) + '.progress.json' : '.json');
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  exportPress = event.detail ? { x: event.clientX, y: event.clientY, at: performance.now() } : null;
   fileState.set(item, 'requested');
   status();
 }
@@ -671,7 +684,7 @@ function showSession(visible) {
 }
 $('pause-preview').onclick = () => showSession(false);
 $('resume-preview').onclick = () => showSession(true);
-async function check(kind) {
+async function check(kind, event) {
   $('return-progress')?.remove();
   validateFields = validateDraft;
   const report = validateFields(draft);
@@ -695,7 +708,7 @@ async function check(kind) {
   }, 'jump-checks'));
   indicate();
   status();
-  if (kind === 'export') return download(last());
+  if (kind === 'export') return download(event, last());
   if (kind !== 'preview') return;
   if (frozen && !confirm('开始新预览将清除暂存的旧答卷。继续吗？')) return;
   frozen?.dispose();
@@ -712,11 +725,11 @@ async function check(kind) {
 // replace newer keystrokes, or export text under a stale version digest.
 let focusAfter;
 function bind(id, run, event = 'onclick') {
-  $(id)[event] = async () => {
+  $(id)[event] = async input => {
     if ($('editor').inert) return;
     focusAfter = id;
     $('editor').inert = true;
-    try { await run(); }
+    try { await run(input); }
     catch (error) { feedback(error.message, true); }
     finally {
       $('editor').inert = false;
@@ -726,12 +739,12 @@ function bind(id, run, event = 'onclick') {
   };
 }
 for (const action of ['blank', 'copy', 'revise']) bind(action, () => create(action));
-for (const action of ['validate', 'export', 'preview']) bind(action, () => check(action));
+for (const action of ['validate', 'export', 'preview']) bind(action, event => check(action, event));
 bind('save-progress', saveProgress);
-bind('export-snapshot', () => {
+bind('export-snapshot', event => {
   const item = selected();
   if (!item) return;
-  download(item);
+  download(event, item);
   focusAfter = confirmSnapshot.hidden ? 'confirm-download' : 'confirm-snapshot';
 });
 bind('restore', restore);
