@@ -46,6 +46,44 @@ async function firstScreen(locator) {
   return box;
 }
 
+// Download while the first render is held. A second render would see a
+// different decode outcome and could export artwork absent from the preview.
+async function downloadDuringPreview(page, toggle, download) {
+  await page.evaluate(() => {
+    const decode = HTMLImageElement.prototype.decode;
+    const gate = window.foxPreview = { calls: 0 };
+    const hold = new Promise(resolve => { gate.release = resolve; });
+    HTMLImageElement.prototype.decode = async function () {
+      if (!this.src.endsWith('/assets/p02-r02/fox.webp')) return decode.call(this);
+      const first = ++gate.calls === 1;
+      await decode.call(this);
+      if (first) {
+        await hold;
+        HTMLImageElement.prototype.decode = decode;
+        throw new DOMException('First fox image unavailable', 'EncodingError');
+      }
+    };
+  });
+  await toggle.press('Space');
+  await page.waitForFunction(() => window.foxPreview.calls > 0);
+  const [file] = await Promise.all([
+    page.waitForEvent('download'),
+    (async () => {
+      await download.press('Enter');
+      await page.evaluate(() => window.foxPreview.release());
+    })(),
+  ]);
+  assert.equal(file.suggestedFilename(), '心测-角色卡-灵魂动物.png');
+  const canvas = page.locator('.mq-share-preview canvas[data-card-variant="role"][data-card-art-fallback]');
+  await canvas.waitFor();
+  const bytes = await readFile(await file.path());
+  const visible = await canvas.evaluate(node => node.toDataURL().split(',')[1]);
+  const digest = data => createHash('sha256').update(data).digest('hex');
+  assert.equal(digest(bytes), digest(Buffer.from(visible, 'base64')));
+  assert.equal(await page.evaluate(() => window.foxPreview.calls), 1);
+  console.log(JSON.stringify({ pendingPreview: 'fox', fallback: true, png: digest(bytes) }));
+}
+
 async function journey(browser, viewport) {
   const touch = viewport.width === 320;
   const page = await browser.newPage({ viewport, hasTouch: touch, isMobile: touch, reducedMotion: 'reduce' });
@@ -118,6 +156,7 @@ async function journey(browser, viewport) {
         assert.ok(await share.evaluate(node => node === document.activeElement));
         await press(share);
         assert.equal(await preview(false), invite);
+        if (!touch) await downloadDuringPreview(page, toggle, action('candidate-download'));
         await press(action('candidate-share-back'));
       }
       if (winners.length > 1) {

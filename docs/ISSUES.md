@@ -2,7 +2,7 @@
 
 ## 分享预览与下载
 
-P2 [MQD-245](evidence/v428/README.md) 生成中下载的 PNG 与最后预览可能不同。已在 0fcd48d 实测。P1 [MQD-244](evidence/v427/README.md) 已改，含三连触，本地通过，完整检查在途。
+P2 [MQD-245](evidence/v428/README.md) 生成中下载的 PNG 与最后预览可能不同。已在 0fcd48d 实测。开发版修复后两内核的下载和预览一致。P1 [MQD-244](evidence/v427/README.md) 已改，含三连触，本地通过，完整检查在途。
 
 ## V4.27 · 历史确认
 

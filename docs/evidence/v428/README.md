@@ -20,3 +20,26 @@ node docs/evidence/v428/explore.mjs "$FIVE" . "$OUTPUT" before
 ```sh
 node docs/evidence/v428/boundaries.mjs "$FIVE" . "$OTHER_OUTPUT" before
 ```
+
+## 同一个预览只绘制一次
+
+每次打开分享或切换是否加入结果都会建立新视图。点击下载等待当前视图首次绘图完成，使用同一画布。单个图符回退视为成功。整张失败后再次点击才重绘，页面和文件一起更新。离开过该视图，即使重新打开也会丢弃旧请求。
+
+新增的自动回归用 3421422313 纯辅分狐狸，经键盘加入、下载、放行解码，再比对浏览器保存的文件。用旧制品单独执行新断言，文件 e960ac1f 与可见图 caede9b5 不符。修复后 Node 十文件 184 项通过。两次完整角色流程含 320 触摸及桌面键盘，以下摘要均指同次对照，跨内核绘图不要求相同。
+
+| 制品与引擎 | 狐狸预览与下载 | 三方并列 | 封面重试 | 完整流程 |
+|---|---|---|---|---|
+| five c4687253 Chromium | [caede9b5](five/04-complete.png) · [PNG](five/03-downloaded.png) | [dbed4616](five/edges/tie.png) | [邀请预览](five/edges/cover-retry.png) | [回执](five/journey.jsonl) |
+| v32 06e52fc3 WebKit | [408ddd42](v32/04-complete.png) · [PNG](v32/03-downloaded.png) | [3843dc48](v32/edges/tie.png) | [邀请预览](v32/edges/cover-retry.png) | [回执](v32/journey.jsonl) |
+
+两次独立探针均无提前下载，撤回、重开、关闭各无迟到下载。角色与邀请文件名相符，邀请内容与初始一致，历史和草稿均为空。WebKit 第一次执行 explore.mjs 在 open-intro 等待可点击时 8000 ms [超时](v32/first-timeout.png)，同机另有浏览器运行。独立重跑加 DEBUG=pw:api，原限时通过，原因未定。
+
+```sh
+node docs/evidence/v428/assert.mjs
+node docs/evidence/v428/explore.mjs "$FIVE" . "$OUT1" after
+node docs/evidence/v428/boundaries.mjs "$FIVE" . "$OUT2" after
+node tests/ci/product-role-journey-browser.mjs "$FIVE" .
+MQ_INTERNAL_WEBKIT=1 node tests/ci/product-role-journey-browser.mjs "$V32" .
+```
+
+两个探针同样可设 MQ_INTERNAL_WEBKIT=1，改用 V32 和新目录复放。

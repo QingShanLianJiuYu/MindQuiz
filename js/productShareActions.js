@@ -2,6 +2,7 @@ import { candidatePublicUrl, downloadCandidateCard } from './productShare.js';
 import { renderCandidateCopyFeedback, renderCandidateDownloadFeedback, renderCandidateShare } from './productView.js';
 
 export function createCandidateShareActions(modalContent, { isCurrentAttempt, focusHeading, renderReport }) {
+  const previews = new WeakMap();
   let latestCopy;
   let keyboardToggle;
 
@@ -30,9 +31,10 @@ export function createCandidateShareActions(modalContent, { isCurrentAttempt, fo
 
   function renderCurrentCandidateShare(attempt) {
     attempt.screen = 'share';
-    renderCandidateShare(attempt.test, attempt.report, modalContent, {
+    const ensurePreview = renderCandidateShare(attempt.test, attempt.report, modalContent, {
       includeResult: Boolean(attempt.includeResult),
     });
+    previews.set(modalContent.firstElementChild, ensurePreview);
   }
 
   function isCurrentShareView(attempt, view) {
@@ -87,11 +89,12 @@ export function createCandidateShareActions(modalContent, { isCurrentAttempt, fo
       case 'candidate-download': {
         if (target.disabled) return;
         const includeResult = attempt.includeResult;
-        const previewCanvas = modalContent.querySelector('.mq-share-preview canvas');
         const pendingView = modalContent.firstElementChild;
         renderCandidateDownloadFeedback(modalContent, { pending: true });
         const stillSharing = () => isCurrentShareView(attempt, pendingView);
-        const downloaded = await downloadCandidateCard(attempt.test, attempt.report, {
+        const previewCanvas = await previews.get(pendingView)();
+        if (!stillSharing()) return;
+        const downloaded = previewCanvas && await downloadCandidateCard(attempt.test, attempt.report, {
           includeResult,
           previewCanvas,
           shouldDownload: stillSharing,

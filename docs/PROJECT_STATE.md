@@ -2,7 +2,7 @@
 
 ## 研发 · V4.28
 
-0fcd48d 已含[连续误清修复](evidence/v427/README.md)和沟通 v5。[分享预览](evidence/v428/README.md)另行修复。体验时请等预览完成再下载。
+0fcd48d 已含[连续误清修复](evidence/v427/README.md)和沟通 v5。[分享预览](evidence/v428/README.md)改为复用同一画布，两内核实下载已验。0fcd48d 体验时请等预览完成再下载。
 
 ## 研发 · V4.27
 

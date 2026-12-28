@@ -8503,12 +8503,17 @@
       ],
       "evidence": [
         "docs/evidence/v428/README.md",
-        "docs/evidence/v428/before/events.jsonl"
+        "docs/evidence/v428/before/events.jsonl",
+        "docs/evidence/v428/assert.mjs",
+        "docs/evidence/v428/five/journey.jsonl",
+        "docs/evidence/v428/v32/journey.jsonl",
+        "docs/evidence/v428/five/edges/events.jsonl",
+        "docs/evidence/v428/v32/edges/events.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "0fcd48d 实测下载为插画，预览为图符。独立目录先增加实际下载比对，再让同一视图挂起的请求复用画布。"
+      "next": "已实现待验证。184 项与两内核实下载、撤回和重试通过。对照本次产品提交检查托管与干净复建。"
     }
   ]
 }

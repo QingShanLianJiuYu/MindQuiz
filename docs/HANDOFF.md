@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development 的 0fcd48d，先看[六组检查](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52302289886)和同址回退。执行 `node docs/evidence/v427/assert.mjs`。固定体验仍为 6bdeba8，只作对照。另查独立工作树的[分享修复](evidence/v428/README.md)，当前提交仅有改前记录。
+**当前断点**　codex/mindquiz-development。运行 `node docs/evidence/v428/assert.mjs` 核对[分享改前后](evidence/v428/README.md)。五项 c4687253，十二项 06e52fc3。核对 0fcd48d 的[质量检查](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52302289886)及回退，再做 MQD-242。另复查改选时的保存回执。
 
 **V4.25 实测**　查看[进度和连点](evidence/v425/README.md)，先查分支、工作树和在途运行。执行 `node --test tests/ci/product-storage.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs` 和 `node docs/evidence/v425/lookup/assert.mjs`。核对 MQD-240 与 241 两内核和清单再固定新版。旧版原目录仍可能同点误清。
 

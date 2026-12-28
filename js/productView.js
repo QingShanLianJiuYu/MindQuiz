@@ -602,15 +602,28 @@ export function renderCandidateShare(test, report, container, { includeResult = 
     </figure>
   </div>`;
   const preview = container.querySelector('.mq-share-art');
-  renderCandidateCardPreview(fields).then(canvas => {
-    if (!preview.isConnected) return;
-    preview.replaceChildren(canvas);
-    if (canvas.hasAttribute('data-card-art-fallback')) {
-      preview.insertAdjacentHTML('beforeend', '<p class="mq-save-hint" role="status">部分插画未能加载。卡片保留角色名称和对应图符。</p>');
-    }
-  }).catch(() => {
-    if (preview.isConnected) preview.firstElementChild.textContent = '图片预览暂时不可用。你可以重试下载。';
-  });
+  // Keep one rendering per share view. A fallback symbol is a successful
+  // preview. Only a failed card can be drawn again on an explicit retry.
+  let drawing;
+  function ensurePreview() {
+    if (drawing) return drawing;
+    preview.firstElementChild.textContent = '正在生成卡片预览';
+    drawing = renderCandidateCardPreview(fields).then(canvas => {
+      if (!preview.isConnected) return null;
+      preview.replaceChildren(canvas);
+      if (canvas.hasAttribute('data-card-art-fallback')) {
+        preview.insertAdjacentHTML('beforeend', '<p class="mq-save-hint" role="status">部分插画未能加载。卡片保留角色名称和对应图符。</p>');
+      }
+      return canvas;
+    }).catch(() => {
+      drawing = null;
+      if (preview.isConnected) preview.firstElementChild.textContent = '图片预览暂时不可用。你可以重试下载。';
+      return null;
+    });
+    return drawing;
+  }
+  ensurePreview();
+  return ensurePreview;
 }
 
 export function renderCandidateCopyFeedback(url, container, copied) {
