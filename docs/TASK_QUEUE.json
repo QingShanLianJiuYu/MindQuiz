@@ -7735,12 +7735,14 @@
       "evidence": [
         "docs/evidence/v415/README.md",
         "docs/evidence/v415/profiles.json",
-        "docs/evidence/v415/owner-guide.json"
+        "docs/evidence/v415/owner-guide.json",
+        "docs/evidence/v416/README.md",
+        "docs/evidence/v416/profiles.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。8506eaa 的 Windows 八入口已通过。Linux 52270007248 的触屏提示缺「保存成功」，研发分支已恢复并局部复验，继续新制品回归。"
+      "next": "已实现待验证。V4.15 的 Linux 52270007248 在触屏保存提示失败。V4.16 已按 40796d0 固定六套制品及工作台摘要。下一步单独提交脚本，再用新提交和摘要更新 RC15，复验触屏、报告和交付。"
     },
     {
       "id": "MQD-227",
