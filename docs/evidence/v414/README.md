@@ -34,3 +34,16 @@
 ## MQD-222 · 过期后保留本次选择
 
 [复现、实现与验证](expiry/README.md) · [时钟和双页独立验证](expiry/RESULT.md)。从退出弹窗返回，可以继续之前的选择。只有重新勾选且未出现另一页的更改时，才重新保留进度。
+
+## MQD-223 · 本机体验
+
+[Windows 命令](../../RC15.md) · [各范围清单](profiles.json) · [下载记录](owner-guide.json)。固定产品 012b97b，脚本 df7f69b。干净检出重建并校验六套，五项和十二项与修复后实测目录逐文件一致。对比 1b5d9db，五项、六项和十二项各改变入口、内容、存储、视图四个脚本。三份独立测试更新了打包的内容及视图脚本，目录未变化。工作台另核对模板、五份静态文件及填入题库后的入口响应。更换启动脚本后，旧指南的两项检查均失败，同步命令和验收记录后再测。仅用虚构答卷。
+
+[草稿四组回归](expiry/matrix.json)均对应 012b97b 干净复建的清单，各 28 个场景。恢复现场后逐项复核两个制品的所有文件。另有关系练习两组各 2 项通过。跨页风险中，竞争写锁期间的到期清除仍列为单独验证项。
+
+| 研发源码 | Linux | Windows | 当时 Windows 命令实际重建 |
+| --- | --- | --- | --- |
+| 9ec39e5 | [六组通过](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51905913741) | [通过](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51905912352) | 1b5d9db |
+| 012b97b | [六组通过](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51906876935) | [通过](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51906875624/job/160482876828) | 1b5d9db |
+
+从中断时保留的 df7f69b 继续。旧命令固定 5d33467d…，脚本实际为 e5bd33b0…，MQD-116 的来源仍指向 1b5d9db。同步 RC15、复建版本和验收记录后，两条原断言均通过。新脚本的下载启动与托管记录须另验。未取得本人实机反馈。

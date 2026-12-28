@@ -1,12 +1,12 @@
 # MindQuiz 持续研发状态
 
-## 当前研发 · V4.14
+## 固定体验 · V4.14
 
-[幸福来源报告 v4](evidence/v414/README.md)区分回忆只给辅分与完全由愿望加分，保留历史行动和迁移。9ec39e5 已干净检出。另修复[过期后重新保存](evidence/v414/expiry/RESULT.md)，继续复核交付。固定入口仍指向下列 V4.13。
+[幸福来源报告 v4](evidence/v414/README.md)区分回忆只给辅分与完全由愿望加分，保留历史行动和迁移。9ec39e5 已干净检出。另修复[过期后重新保存](evidence/v414/expiry/RESULT.md)。[本机体验](RC15.md)使用产品 012b97b 和脚本 df7f69b。MQD-223 继续核实八个入口、恢复及托管。默认仍为免费免登录的五项和完整报告。
 
-## 固定体验 · V4.13
+## 历史交付复核 · V4.13
 
-[独立测试及草稿预览](evidence/v413/README.md)已实测三份独立制品和工作台。按住 Enter 退出预览不再自动重开。[当前启动命令](RC15.md)固定产品 1b5d9db、脚本 d1b2892。八个入口启动与停止、隔离恢复和 Windows、Linux 托管已通过。默认五项免费免登录，其他入口分开。
+[独立测试及草稿预览](evidence/v413/README.md)已实测三份独立制品和工作台。按住 Enter 退出预览不再自动重开。[当时命令](https://github.com/QingShanLianJiuYu/MindQuiz/blob/1c22032d56b2c2749513d3fea62ca0eee2cd155a/docs/RC15.md)固定产品 1b5d9db、脚本 d1b2892。八个入口启动与停止、隔离恢复和 Windows、Linux 托管已通过。默认五项免费免登录，其他入口分开。
 
 ## 交互复验 · V4.12
 

@@ -3670,7 +3670,7 @@
         "tests/ci/candidate-delivery-windows.ps1",
         "docs/RC15.md"
       ],
-      "tested_code": "1b5d9dbea3aa0e647ae59b408c7429f134831fd4",
+      "tested_code": "012b97b07158eb99a56d45ab928537862ee97f46",
       "evidence": [
         "docs/evidence/v32/final/delivery.json",
         "docs/evidence/v32/final/private-delivery-status.json",
@@ -3686,16 +3686,17 @@
         "docs/evidence/v48/owner-guide.json",
         "docs/evidence/v410/owner-guide.json",
         "docs/evidence/v411/owner-guide.json",
-        "docs/evidence/v413/owner-guide.json"
+        "docs/evidence/v413/owner-guide.json",
+        "docs/evidence/v414/owner-guide.json"
       ],
       "attempts": 4,
       "blocker": "尚无负责人在本人 Windows 设备复建、启动与停止的实测记录。未授权向外传送 ZIP。",
       "unblock_when": "本人在获准设备按固定脚本复建，核对清单并反馈启动与停止，或明确指定内部制品、收件人和私有目的地后执行交付、核对摘要与接收。两条路径分别记录。",
       "next": "按 docs/RC15.md 首段运行 five 并依 RC10 核对本人反馈。运行反馈与外部 ZIP 接收分别记录。",
       "current_rebuild": {
-        "script": "d1b2892d3649591ff0deede23c99838d54ba24e2",
-        "source": "1b5d9dbea3aa0e647ae59b408c7429f134831fd4",
-        "checks": "docs/evidence/v413/owner-guide.json",
+        "script": "df7f69bd5c7ce19506f1e2eb7462d0fb3d530884",
+        "source": "012b97b07158eb99a56d45ab928537862ee97f46",
+        "checks": "docs/evidence/v414/owner-guide.json",
         "owner_received": false
       }
     },
@@ -7527,7 +7528,7 @@
       "depends_on": [
         "MQD-203"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "1c22032d56b2c2749513d3fea62ca0eee2cd155a",
       "tested_code": "9ec39e5d7851e2715e129dda73ad22ed06f5870e",
       "acceptance": [
@@ -7563,7 +7564,7 @@
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。受测 9ec39e5 干净检出 229 项通过，两版目录一致。五项和十二项双引擎各 8 项，继续核对 51905913741 与 51905912352。"
+      "next": "9ec39e5 的 51905913741 六组通过。旧指南在 Windows 51905912352 仍是 1b5d9db。新入口另验 MQD-223。"
     },
     {
       "id": "MQD-222",
@@ -7575,9 +7576,9 @@
       "depends_on": [
         "MQD-217"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "9ec39e5d7851e2715e129dda73ad22ed06f5870e",
-      "tested_code": null,
+      "tested_code": "012b97b07158eb99a56d45ab928537862ee97f46",
       "acceptance": [
         "受控时钟前后核验 24 小时边界，退出时准确告知过期，继续答题保留选择但不自动写回",
         "本页删除的同一份到期原文，重新明确勾选才创建新的 24 小时记录。恢复同一题及全部选择",
@@ -7595,12 +7596,13 @@
         "docs/evidence/v414/expiry/RESULT.md",
         "docs/evidence/v414/expiry/checks.json",
         "docs/evidence/v414/expiry/comparison.json",
-        "docs/evidence/v414/expiry/checksums.json"
+        "docs/evidence/v414/expiry/checksums.json",
+        "docs/evidence/v414/expiry/matrix.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。匹配到期原文并确认已清除，独立双引擎各 15 项通过。下一步从产品提交复建核对。"
+      "next": "012b97b 干净重建一致。51906876935 六组通过。51906875624 仍用 1b5d9db 复建。过期读取时锁被占用的情况另行验证。"
     },
     {
       "id": "MQD-223",
@@ -7629,12 +7631,13 @@
       ],
       "evidence": [
         "docs/evidence/v414/profiles.json",
-        "docs/evidence/v414/README.md"
+        "docs/evidence/v414/README.md",
+        "docs/evidence/v414/owner-guide.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已按 012b97b 固定清单。需更新指南，重放真实下载、回滚和终止。"
+      "next": "已实现待验证。固定脚本 df7f69b 与产品 012b97b，继续核实实际下载、回滚及托管。"
     }
   ]
 }

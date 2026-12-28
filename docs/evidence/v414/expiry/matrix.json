@@ -1,0 +1,79 @@
+{
+  "source": "012b97b07158eb99a56d45ab928537862ee97f46",
+  "drafts": [
+    {
+      "profile": "five",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "digest": "466268f71a45b25ca821a0ddaaeeedf0577b189b8ebfa6fbecd59574eba4680e",
+      "count": 28,
+      "logSha256": "59e2da87ed4354751cbed2209fcd9bd75efd2fee077625a0d8e5ff683fd81d70"
+    },
+    {
+      "profile": "five",
+      "engine": "webkit",
+      "version": "26.0",
+      "digest": "466268f71a45b25ca821a0ddaaeeedf0577b189b8ebfa6fbecd59574eba4680e",
+      "count": 28,
+      "logSha256": "0129607c9c6157e213b18d24b92efe61825cc8451c94ce2bf98fe2b6f0203190"
+    },
+    {
+      "profile": "v32",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "digest": "6cba899f775dae90d56f9ff4129f5732178695e0aa80976eebca9a1dab4ba65b",
+      "count": 28,
+      "logSha256": "759ec1de2f70d3d9bf02f9deb32e5edd31973c8ea688f90a44c3bd079c54cf4d"
+    },
+    {
+      "profile": "v32",
+      "engine": "webkit",
+      "version": "26.0",
+      "digest": "6cba899f775dae90d56f9ff4129f5732178695e0aa80976eebca9a1dab4ba65b",
+      "count": 28,
+      "logSha256": "969d4c1348e00e735503f4997b9d775497c49e6a56af0b792439a7d8791e66f5"
+    }
+  ],
+  "related": [
+    {
+      "engine": "chromium",
+      "passed": 2,
+      "logSha256": "c12536a1449cb6698cd9c4247f5b7217f374da6462331bfbb3978c6cf444ab70"
+    },
+    {
+      "engine": "webkit",
+      "passed": 2,
+      "logSha256": "4981615fc16a0c6f376f39033705fc6c58206bac172e539f7d580a37a979fd96"
+    }
+  ],
+  "scenarios": [
+    "expired-local",
+    "expired-open",
+    "expired-replaced",
+    "save-again",
+    "idle-clear",
+    "idle-edit",
+    "intro",
+    "finish",
+    "finish-saved",
+    "edit",
+    "go-back",
+    "next-question",
+    "disable",
+    "restart",
+    "repeat-restart",
+    "revised-restart",
+    "revised-resume",
+    "cleared-resume",
+    "exit-continue",
+    "exit-confirm",
+    "exit-repeat",
+    "large-exit",
+    "exit-large",
+    "large-receipt",
+    "refused-clear",
+    "refused-replaced",
+    "refused-finish",
+    "late-removal"
+  ]
+}

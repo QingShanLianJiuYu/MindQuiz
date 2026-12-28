@@ -4,13 +4,13 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development 的 [MQD-221](evidence/v414/README.md) 在 9ec39e5 新检出 229 项通过。[MQD-222](evidence/v414/expiry/README.md) 在该提交上增量实测，涉及退出、到期记录和关系练习禁存检查。下一条命令 `node --test tests/ci/product-storage.test.mjs tests/ci/internal-candidate.test.mjs tests/ci/candidate-guide.test.mjs`，核对实际提交后从干净检出重建。固定版为产品 1b5d9db、脚本 d1b2892、指南 1c22032。[逆向恢复、八入口和托管](evidence/v413/README.md)均已复核。
+**当前断点**　codex/mindquiz-development。受测产品 012b97b，固定脚本 df7f69b。[V4.14](evidence/v414/README.md)复核幸福来源并列、历史兼容和过期后主动保留进度。干净重建六套，五项与十二项同受测目录逐字节一致。检查本地未推送、未提交及远端差异后，下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。继续 MQD-223 实际下载、停止及回滚。Linux 51906876935 和新指南的 Windows 作业分开核对。
 
-**上次固定体验**　[V4.11](evidence/v411/README.md) 产品 b4f36c0、脚本 345b80a、指南 622ad94。托管 Linux 51899704814 六组及 Windows 51900237846 通过。MQD-116、真机和正式批准仍独立。仅有 main 的检出可先查[研发分支交接](https://github.com/QingShanLianJiuYu/MindQuiz/blob/codex/mindquiz-development/docs/HANDOFF.md)。
+**上次固定体验**　[V4.13](evidence/v413/README.md) 产品 1b5d9db、脚本 d1b2892、指南 1c22032。托管 Linux 51903792792 六组及 Windows 51904031465 通过。MQD-116、真机和正式批准仍独立。仅有 main 的检出可先查[研发分支交接](https://github.com/QingShanLianJiuYu/MindQuiz/blob/codex/mindquiz-development/docs/HANDOFF.md)。
 
 ## 当前体验与研发恢复
 
-[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v413/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
+[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v414/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
 
 从仓库根目录开始，先读 [AGENTS](../AGENTS.md)。比对本地、远端及其他工作树，保护脏文件和未推送提交。研发使用 `codex/mindquiz-development`，目标仓库为 QingShanLianJiuYu/MindQuiz。
 
@@ -61,7 +61,7 @@ node scripts/serve-product-candidate.mjs
 开发者复建固定五项时，从上面的研发检出用干净目录，要求 Git 可访问固定提交、Node.js 22 与 npm。浅克隆缺提交时先按指定完整提交获取历史。最后一条启动后按 Ctrl+C，再用 `cd -` 回到原研发检出。固定源码树只用于构建，其自带指南仍对应此前的体验版本。请在原研发检出查看现行 RC15、QA 和任务。更多双引擎命令见 [QA](QA.md)。
 
 ```sh
-git worktree add --detach ../mq-verified 1b5d9dbea3aa0e647ae59b408c7429f134831fd4
+git worktree add --detach ../mq-verified 012b97b07158eb99a56d45ab928537862ee97f46
 cd ../mq-verified
 npm ci --prefix scripts/candidate-build --no-audit --no-fund
 node scripts/build-candidate.mjs ../mq-five
