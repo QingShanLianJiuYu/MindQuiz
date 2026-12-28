@@ -3670,7 +3670,7 @@
         "tests/ci/candidate-delivery-windows.ps1",
         "docs/RC15.md"
       ],
-      "tested_code": "012b97b07158eb99a56d45ab928537862ee97f46",
+      "tested_code": "c0a22d75f6a6a91d9d861d9c751b4f4fc89f019a",
       "evidence": [
         "docs/evidence/v32/final/delivery.json",
         "docs/evidence/v32/final/private-delivery-status.json",
@@ -3687,16 +3687,17 @@
         "docs/evidence/v410/owner-guide.json",
         "docs/evidence/v411/owner-guide.json",
         "docs/evidence/v413/owner-guide.json",
-        "docs/evidence/v414/owner-guide.json"
+        "docs/evidence/v414/owner-guide.json",
+        "docs/evidence/v415/owner-guide.json"
       ],
       "attempts": 4,
       "blocker": "尚无负责人在本人 Windows 设备复建、启动与停止的实测记录。未授权向外传送 ZIP。",
       "unblock_when": "本人在获准设备按固定脚本复建，核对清单并反馈启动与停止，或明确指定内部制品、收件人和私有目的地后执行交付、核对摘要与接收。两条路径分别记录。",
       "next": "按 docs/RC15.md 首段运行 five 并依 RC10 核对本人反馈。运行反馈与外部 ZIP 接收分别记录。",
       "current_rebuild": {
-        "script": "df7f69bd5c7ce19506f1e2eb7462d0fb3d530884",
-        "source": "012b97b07158eb99a56d45ab928537862ee97f46",
-        "checks": "docs/evidence/v414/owner-guide.json",
+        "script": "5008639cef419e9adb41360f6553e31acb0caffd",
+        "source": "c0a22d75f6a6a91d9d861d9c751b4f4fc89f019a",
+        "checks": "docs/evidence/v415/owner-guide.json",
         "owner_received": false
       }
     },
@@ -7730,12 +7731,13 @@
       ],
       "evidence": [
         "docs/evidence/v415/README.md",
-        "docs/evidence/v415/profiles.json"
+        "docs/evidence/v415/profiles.json",
+        "docs/evidence/v415/owner-guide.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。按 c0a22d7 固定六套清单及工作台响应。单独提交脚本后，用该提交和摘要更新 RC15，核对实际下载、浏览器、停止与托管记录。"
+      "next": "已实现待验证。脚本 5008639 固定产品 c0a22d7。继续核对实际下载、浏览器资源与双页进度保护、停止和托管回执。"
     },
     {
       "id": "MQD-227",
