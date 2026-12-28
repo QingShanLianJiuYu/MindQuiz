@@ -8396,12 +8396,14 @@
         "docs/evidence/v424/README.md",
         "docs/evidence/v425/README.md",
         "docs/evidence/v425/rollback/README.md",
-        "docs/evidence/v427/rollback/README.md"
+        "docs/evidence/v427/rollback/README.md",
+        "docs/evidence/v427/README.md",
+        "docs/evidence/v427/profiles.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已核对 6bdeba8 与 0fcd48d 同址两轮回退，团队和沟通各跨版本恢复。核对新制品与固定脚本、八入口及实际启动。"
+      "next": "已实现待验证。已核对 V4.27 产品 0fcd48d 的六套制品、工作台入口和两份浏览器受测制品。下一步单独提交固定脚本，再用其提交和 SHA-256 更新 RC15，复验真实启停、主动查找进度、目录、进度列表和摘要删除确认的连点保护、清除与冲突、沟通 v5 的作答依据、团队协作的 25 条记录、复制、旧摘要及工作台迁移。"
     },
     {
       "id": "MQD-243",
