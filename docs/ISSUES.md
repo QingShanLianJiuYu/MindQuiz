@@ -2,11 +2,11 @@
 
 ## 改选时的保存回执
 
-P1 [MQD-246](evidence/v429/README.md) d2dd111。上次成功后改选，草稿还没更新就刷新可能只恢复上次选择。正在核对两页的实际写入。
+P1 [MQD-246](evidence/v429/README.md) d2dd111。上次成功后改选，草稿还没更新就刷新可能只恢复上次选择。[MQD-247](evidence/v429/late/README.md) 在受控延迟下也会错过另一页的改写。两处均在复验。
 
 ## 分享预览与下载
 
-P2 [MQD-245](evidence/v428/README.md) 生成中下载的 PNG 与最后预览可能不同。已在 0fcd48d 实测。开发版修复后两内核的下载和预览一致。P1 [MQD-244](evidence/v427/README.md) 已改，含三连触，本地通过，完整检查在途。
+P2 [MQD-245](evidence/v428/README.md) 生成中下载的 PNG 与最后预览可能不同。已在 0fcd48d 实测。开发版修复后两内核的下载和预览一致。P1 [MQD-244](evidence/v427/README.md) 已验证。0fcd48d 六组通过，覆盖三连触。
 
 ## V4.27 · 历史确认
 

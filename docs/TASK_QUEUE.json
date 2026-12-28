@@ -8451,7 +8451,7 @@
       "priority": "P1",
       "user_value": "在屏幕底端打开删除确认时，重复点按仍有机会取消，保住已存摘要。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "6aff0ba8b1738bc0ff7945dda67d9bee96fdfb80",
       "tested_code": "0fcd48d78d82debf7073eaaa824b8e966c83016c",
       "acceptance": [
@@ -8474,12 +8474,15 @@
         "docs/evidence/v427/final/intro/events.jsonl",
         "docs/evidence/v427/final/five-single.jsonl",
         "docs/evidence/v427/final/v32-single.jsonl",
-        "docs/evidence/v427/assert.mjs"
+        "docs/evidence/v427/assert.mjs",
+        "docs/evidence/v427/hosted.json",
+        "docs/evidence/v427/lookup.json",
+        "docs/evidence/v427/views.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。五项 cff588e6 与十二项 13ed27af，184 项、八组双击和双触、四组三触及双页回归通过。全量质量检查和干净检出待验，另核对分享预览在途下载。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52302289886"
+      "next": "0fcd48d 六组通过，双目录双内核每组 44 个进度场景、连续点按确认和查找均通过。固定脚本与实启另见 MQD-242。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52302289886"
     },
     {
       "id": "MQD-245",
@@ -8544,6 +8547,35 @@
       "blocker": null,
       "unblock_when": null,
       "next": "已实测三组 B 仍标已保存但实际是 A。先在现有锁等待断言检查状态，再原位更新已有提示。"
+    },
+    {
+      "id": "MQD-247",
+      "stage": "V4.29",
+      "title": "锁释放后另一页改写或清空，迟到的成功回执不能生效",
+      "track": "A",
+      "priority": "P2",
+      "user_value": "第二页有新选择或已经取消保存时，第一页不会显示过期的成功回执。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "d2dd1112e1fc8a125feea75bcfc9c81f9ac9d0b3",
+      "tested_code": null,
+      "acceptance": [
+        "延迟交还已经释放的锁结果，另一页实际改写或清除，旧页收到可信事件后不显示保存成功、取消保留勾选，本页作答保留",
+        "先收到回执再变动的对照仍撤下提示。刷新实际恢复另一页的值或无草稿，旧页不覆盖另一页",
+        "清除后的迟到回执及读取受拒不误报成功。保留无锁、锁忙、同批取消、退出和过期保护。"
+      ],
+      "files": [
+        "js/productStorage.js",
+        "tests/ci/product-storage.test.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v429/late/README.md",
+        "docs/evidence/v429/late/before/events.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "两组改前真实通知早于回执，旧页仍报成功。先做锁释放后的字节变化断言，再同 246 复验。"
     }
   ]
 }

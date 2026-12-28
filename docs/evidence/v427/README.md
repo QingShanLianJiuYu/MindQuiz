@@ -58,3 +58,7 @@ node --test --test-concurrency=1 tests/ci/{quiz-attempt-lifecycle,product-storag
 ## 同址回退
 
 [五项两轮实测](rollback/README.md)从 6bdeba8 升到 0fcd48d 再退回、重进。团队和沟通的新版摘要均能在旧版读取，重新升级后显示对应通用建议。8 次续答，72 次浏览器响应及另行发出的 360 次资源请求通过核对。用 `python3 -B docs/evidence/v427/rollback/validate.py` 核对精简记录。有效期按保存时间核算。最初两次工具异常见[记录](rollback/attempts.json)。
+
+## 托管复验
+
+[52302289886](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52302289886) 对应 0fcd48d，六组通过。五项和十二项各跑 Chromium、WebKit，[每组 44 种草稿操作](hosted.json)。连续两次操作命中确认时仍可取消，双页更改被截住。[查找](lookup.json)首次进入不读进度，主动查询五项，无写入。四组清单与[报告、复制和工作台](views.json)一致，两个内核各核对 26 份迁移。此处未覆盖后来发现的保存回执和生成中下载。
