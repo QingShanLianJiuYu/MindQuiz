@@ -1,0 +1,136 @@
+{
+  "product": "52b3aaa3f5ac62206858c3bdd241721dcb84f7fd",
+  "byte_baseline": "79ff2b11a16a5fe55a767e3e9bbbb50fb433fefb",
+  "approved_changes": {
+    "scripts/content-workbench/editor.js": "947047a9173a04b1d1fe4ac3c6a319e7a845ac710588fe3b8e6105dd99d4da40",
+    "tests/ci/workbench-progress-browser.mjs": "ff5ad6f0acbb542348943f1f0898feb4bfb83d2f0a4b59830c442b8833f382c4"
+  },
+  "editor_previous": "7ded4e4a56fe55ce4b11d0d760fd547307f3d1a9004a056d11a82d2039c6588c",
+  "previous": "0fcd48d78d82debf7073eaaa824b8e966c83016c",
+  "previous_script": "cee9cf22516bc58d85d6d86998378f510c4693bc",
+  "previous_guide": "79c912faf5ad6f0f8f4cdee5b80b394b07f7d475",
+  "scope_checks": {
+    "five": {
+      "manifest": [
+        "cff588e6dd2d006c458ad4e779eab8da5724ed9148eaa9bddb6056b369238ea7",
+        "29055d4aeeed7e4c66b77f81c337e81c4f2f2e14f56c126da8d440e99ffca5ee"
+      ],
+      "v429_baseline": "29055d4aeeed7e4c66b77f81c337e81c4f2f2e14f56c126da8d440e99ffca5ee",
+      "matching_v429_files": 46,
+      "unchanged_payload_count": 41,
+      "changed": {
+        "js/candidate-entry.js": [
+          "12bcd544e09cb678f04e1ae62924927d4fd3b46d9b0fb0672c1e0a601556243b",
+          "bbb3173afcbcef423afe884a66659228378cd952d9bab878128956ae528686c0"
+        ],
+        "js/productShareActions.js": [
+          "344c6dc41131cc66456d8299daa753b637e9bcd045d5d826df3d3ad92c6ccf3f",
+          "45b91556bea6ea38db1d0e45483c77974acd806fe8f02e10664e9c2a0a96b0c6"
+        ],
+        "js/productStorage.js": [
+          "4fc7b3f3df748026d61095ecee270863ff375e68e3385f0cd25b3b665ab6aa79",
+          "172b0c12de57141e5a203c059bd335a46129732bcb22b30af90cd06fbf55d2c1"
+        ],
+        "js/productView.js": [
+          "02b590d07c89d46ef6120d4c356e29a8d79a2919324041bd816cb6c7c49db4e5",
+          "35486b24f099163ba63d72bab8526e21853bd92500fed1e562c889546abe2df8"
+        ]
+      }
+    },
+    "six": {
+      "manifest": [
+        "5763b4a316d3f24e75381357efdd1369a77b36e75bf58dab1d0c0caee1f9bd5b",
+        "c34ee20b7b1c5f1f7eb2f5cb2e06388a95926361dafe01554efef927a901dc5e"
+      ],
+      "v429_baseline": "c34ee20b7b1c5f1f7eb2f5cb2e06388a95926361dafe01554efef927a901dc5e",
+      "matching_v429_files": 52,
+      "unchanged_payload_count": 47,
+      "changed": {
+        "js/candidate-entry.js": [
+          "12bcd544e09cb678f04e1ae62924927d4fd3b46d9b0fb0672c1e0a601556243b",
+          "bbb3173afcbcef423afe884a66659228378cd952d9bab878128956ae528686c0"
+        ],
+        "js/productShareActions.js": [
+          "344c6dc41131cc66456d8299daa753b637e9bcd045d5d826df3d3ad92c6ccf3f",
+          "45b91556bea6ea38db1d0e45483c77974acd806fe8f02e10664e9c2a0a96b0c6"
+        ],
+        "js/productStorage.js": [
+          "4fc7b3f3df748026d61095ecee270863ff375e68e3385f0cd25b3b665ab6aa79",
+          "172b0c12de57141e5a203c059bd335a46129732bcb22b30af90cd06fbf55d2c1"
+        ],
+        "js/productView.js": [
+          "8abd6681c1b6002d8caf7ca3e924a81c77d0a92bd6c165635f80fccf7b691c9f",
+          "a720c0da51b790fd542dbae18ab46a61b042b890f7bbc7d549eff79503816dbf"
+        ]
+      }
+    },
+    "v32": {
+      "manifest": [
+        "13ed27af37f07f6c071bbebcdf737d2532b0f251da1d421a231eb167e0cd6e99",
+        "2e42260a914d408bfa52b4c2c58ede0a63cda5a6832587d58c51bd8afa59697b"
+      ],
+      "v429_baseline": "2e42260a914d408bfa52b4c2c58ede0a63cda5a6832587d58c51bd8afa59697b",
+      "matching_v429_files": 92,
+      "unchanged_payload_count": 87,
+      "changed": {
+        "js/candidate-entry.js": [
+          "8f05ea5ec63f923bc8c5457769710b21e8bdda1bb5228cde58c47c91714b4a3c",
+          "7ffc6cfa5a36aba6f2d779ebefebfab933b1faa676f5b6425d317bab05440974"
+        ],
+        "js/productShareActions.js": [
+          "344c6dc41131cc66456d8299daa753b637e9bcd045d5d826df3d3ad92c6ccf3f",
+          "45b91556bea6ea38db1d0e45483c77974acd806fe8f02e10664e9c2a0a96b0c6"
+        ],
+        "js/productStorage.js": [
+          "448ba941b64454ddb549e140ad5662f659a58a21f55164715b95a8a2b4cbaea2",
+          "552ccbe936f16dccdf91a71d150474b0cc47970b548ab99a6d3822d2f530f1a1"
+        ],
+        "js/productView.js": [
+          "c649e9166db40a7aff4e8fdcf466942c4bc6d337ab61b94bb62e24efbcb5928f",
+          "d02a50c88d49aa6142cd6bd9ef8f9c56142c5e76e598919942f038e3a7919cfc"
+        ]
+      }
+    },
+    "resume-task": {
+      "manifest": [
+        "9a3ef5a24fa58f1f44f6c57a9bd69b4c2fa81ea7ab866f6d1327cd3dec4dc865",
+        "9a3ef5a24fa58f1f44f6c57a9bd69b4c2fa81ea7ab866f6d1327cd3dec4dc865"
+      ],
+      "v429_baseline": "9a3ef5a24fa58f1f44f6c57a9bd69b4c2fa81ea7ab866f6d1327cd3dec4dc865",
+      "matching_v429_files": 20,
+      "unchanged_payload_count": 19,
+      "changed": {}
+    },
+    "night-shop": {
+      "manifest": [
+        "ca73b93d618000d7f7c63c1855893d2709161f3be75a910ff3cdff24871c365e",
+        "ca73b93d618000d7f7c63c1855893d2709161f3be75a910ff3cdff24871c365e"
+      ],
+      "v429_baseline": "ca73b93d618000d7f7c63c1855893d2709161f3be75a910ff3cdff24871c365e",
+      "matching_v429_files": 22,
+      "unchanged_payload_count": 21,
+      "changed": {}
+    },
+    "rain-radio": {
+      "manifest": [
+        "c0c1d6d805a478f8a546c9f3c5f9b00d8eb8b3258f9717e1a7f701074f0fe306",
+        "c0c1d6d805a478f8a546c9f3c5f9b00d8eb8b3258f9717e1a7f701074f0fe306"
+      ],
+      "v429_baseline": "c0c1d6d805a478f8a546c9f3c5f9b00d8eb8b3258f9717e1a7f701074f0fe306",
+      "matching_v429_files": 20,
+      "unchanged_payload_count": 19,
+      "changed": {}
+    }
+  },
+  "workbench_entry": "f4b3c32326545d69d412b9b2a599b81c97462a6aa66a1d7e755da8dc62bcd0ec",
+  "served_sha256": "7761533f45c2ccb256d0f7d7b53140ea973d3c42fa2f602e639c791a07dc42ca",
+  "changed_workbench_responses_vs_v429": [
+    "content-workbench/editor.js"
+  ],
+  "preview_sha256": {
+    "scripts/candidate-delivery/Rebuild-MindQuiz.ps1": "34f9c939fc4edf0fb289a65adbc19f8a3797c08a33356d72c0c96f0afb5fbf42",
+    "docs/evidence/v430/profiles.json": "19ffa4e31487a61f693c0b9f3d8098148a955b2bb85568e27012abb44008f5a4",
+    "tests/ci/rebuild-candidate.ps1": "6d607d3b41caf4ecccfcd83880efb37d44c27845fe40c7c3efe0c923a5a07c8d",
+    ".github/workflows/windows-delivery.yml": "0db6c015d4cdde82297cb764921858b429af2ca19e9521056997f8e9c07c9505"
+  }
+}

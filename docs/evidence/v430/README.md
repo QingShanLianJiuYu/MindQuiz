@@ -21,3 +21,7 @@ node docs/evidence/v430/after/verify.mjs . "$V32" "$OUT"
 ## MQD-249 · 交付取舍
 
 [六套差异](../v429/compare.json)和[旧版回退](../v429/rollback/README.md)已实测。79ff2b1 仍会误确认未完成稿，暂不固定这个中间版本。先核对修复后的工作台与六套制品，再把分享、进度和工作台修复放进同一条可复建命令。Windows 托管、Linux 试启与本人实机各自记录。
+
+[52b3aaa](https://github.com/QingShanLianJiuYu/MindQuiz/commit/52b3aaa3f5ac62206858c3bdd241721dcb84f7fd) 干净检出后，核对记录和源码、启动指南两项、六套构建与校验输出。[六套比较](compare.json)中 252 个文件（含清单）逐一与 79ff2b1 相同。实际服务响应中只改变工作台 editor.js。另在 Chromium 实跑 [26 组历史迁移及预览](source-chromium.json)。命令为 `node tests/ci/workbench-source-browser.mjs "$V32"`。
+
+[MQD-250](../v431/README.md) 在相同的五项入口上复现了长按重新展开。继续使用 MQD-249 跟踪合并交付，52b3aaa 仅作工作台与制品隔离基线。

@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.28 至 V4.31
+
+[角色卡下载](evidence/v428/preview.json)、[进度冲突](evidence/v429/hosted.json)、[工作台复建隔离](evidence/v430/compare.json)和[长按对照](evidence/v431/README.md)分别注明制品版本。五项即使无并列也应能收起。
+
 ## V4.30
 
 [原版失败、原点连击和独立文件回读](evidence/v430/README.md)。两内核进度场景及 31 项通过。另附 [V4.29 桌面 WebKit 补测](evidence/v429/late/README.md)。

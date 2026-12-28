@@ -47,3 +47,5 @@ MQ_INTERNAL_WEBKIT=1 node tests/ci/product-role-journey-browser.mjs "$V32" .
 ## 托管首次运行
 
 [52304794179](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52304794179) 对应 d2dd111，首次五组通过。独立制品任务 161760311770 安装浏览器依赖用时 21 分 23 秒，其中系统包 222 MB 下载占 17 分 23 秒。首个浏览器步骤在 22 分钟任务期限附近被取消，未运行后续分享断言。仅重试该任务，保留原限制。
+
+[单项重跑 161778018066](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52304794179/job/161778018066) 完成，六组通过。[五项狐狸下载](preview.json)在 Chromium 和 WebKit 分别与同页预览逐字节相符。两组实际 PNG 摘要与本地实跑不同，未把跨环境像素完全相同列为通过条件。托管工作流这条分享断言只跑五项，内部目录结果见前面的本地实跑。两个目录在两内核还核对了[冲突](hosted.json)、[报告和迁移](views.json)及[查找和历史](lookup.json)。

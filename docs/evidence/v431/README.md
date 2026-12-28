@@ -1,0 +1,22 @@
+# MQD-250 · 收起摘要后，长按回车再次展示旧结果
+
+在 79ff2b1 的五项制品上，先保存狐狸摘要，再做海豚答卷，展开核对。按住 Enter 收起，271 毫秒后浏览器的重复按键让[狐狸重新出现](before/single-after-repeat.png)。历史中的小行动也重新展开。三项并列的对照能保持收起。更重要的是，在一次长按内，另一页把狐狸替换为狼，当前页[先要求重新核对](before/other-page-before-repeat.png)，下一个 repeat 却[展示了狼](before/other-page-after-repeat.png)。
+
+[原始事件](before/record.jsonl)含真实按键、点击和同址存储更新。跨页组在两次 keydown 之间安排第二页提交，浏览器持续报告焦点。替换需要第二页主动确认。其余操作不改历史。这组实验证明输入可重复触发，未测用户发生频率。52b3aaa 的五项制品清单与全部文件均和 79ff2b1 相同。
+
+按键保护只覆盖带 data-action 的按钮等控件，并列报告还有另一层保护。核对按钮和历史小行动没有 data-action。这个问题会在用户收起后重新显示本机信息。相比只发生过一次的检出超时，当前先修明确可复现的隐私问题。复放可用 `node docs/evidence/v431/held.mjs "$FIVE" . "$NEW" baseline`，修复后用 verify。每次用新目录。
+
+## 同场景复核
+
+先给 product-history-practice-browser 增加收起后再次 keydown 的断言。隔离副本初次未安装候选构建依赖，离线 npm ci 后在原制品运行，第二次 keydown 及松开后 aria-expanded 实际为 true，期望 false。
+
+修复使弹窗内带 aria-expanded 的按钮沿用原有回车保护。[修改后事件](after/record.jsonl)来自五项制品 8bd6e330。四组均收起，焦点在原按钮。每组都有两次可信 keydown，第二次被阻止，每组只记录一次点击。跨页组在两个按键之间收到存储事件，[保持“请重新核对”](after/other-page-after-repeat.png)，松键后再按才显示狼。[单项也保持收起](after/single-after-repeat.png)。历史原文与写入页一致。
+
+```sh
+node docs/evidence/v431/assert.mjs
+node docs/evidence/v431/held.mjs "$FIVE" . "$NEW" verify
+node tests/ci/product-history-practice-browser.mjs "$FIVE" .
+node tests/ci/product-summary-conflicts-browser.mjs "$FIVE" .
+```
+
+五项 Chromium 的单项和三向并列历史、七项摘要冲突首轮通过。独立复核后，另加松键后焦点断言并用当前焦点重新按键。十二项 WebKit 首跑与 Chromium 并行。小行动通过回车断言后，另一页已定位「清除全部 1 条摘要」，在等待按钮可见、启用和稳定时超过 6000 ms。测试止于该处，不能据此判定清除通过或判定根因。

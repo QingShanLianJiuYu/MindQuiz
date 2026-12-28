@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。MQD-248 在两内核通过进度测试。运行 `node docs/evidence/v430/assert.mjs --source`，从含修复的干净检出复建六套并对照 [交付检查](evidence/v430/README.md)。核对 52304794179、52308323832 单任务重跑结果。V4.27 [固定指南](RC15.md)仍在用，工作台须先确认文件落地再切换。MQD-116 与真机继续独立。
+**当前断点**　codex/mindquiz-development。52b3aaa 复建六套通过。[MQD-250](evidence/v431/README.md)在 29055d4a 复现，8bd6e330 实屏核对通过，输入修复和新增回归还在验证中。先用 `node docs/evidence/v431/assert.mjs` 核对两版事件，再查 js/main.js 及两份测试的实际差异、WebKit 单独复跑和 52312677841。MQD-249 合并验证后再固定，当前仍使用 V4.27。
 
 **V4.25 实测**　查看[进度和连点](evidence/v425/README.md)，先查分支、工作树和在途运行。执行 `node --test tests/ci/product-storage.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs` 和 `node docs/evidence/v425/lookup/assert.mjs`。核对 MQD-240 与 241 两内核和清单再固定新版。旧版原目录仍可能同点误清。
 

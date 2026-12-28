@@ -8501,7 +8501,7 @@
       "priority": "P2",
       "user_value": "即使图片加载慢或回落到图符，实际保存的图片仍和预览一致。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "0fcd48d78d82debf7073eaaa824b8e966c83016c",
       "tested_code": "d2dd1112e1fc8a125feea75bcfc9c81f9ac9d0b3",
       "acceptance": [
@@ -8521,12 +8521,16 @@
         "docs/evidence/v428/five/journey.jsonl",
         "docs/evidence/v428/v32/journey.jsonl",
         "docs/evidence/v428/five/edges/events.jsonl",
-        "docs/evidence/v428/v32/edges/events.jsonl"
+        "docs/evidence/v428/v32/edges/events.jsonl",
+        "docs/evidence/v428/preview.json",
+        "docs/evidence/v428/views.json",
+        "docs/evidence/v428/hosted.json",
+        "docs/evidence/v428/lookup.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。d2dd111 托管第一次五组通过，独立制品安装依赖 21 分 23 秒，浏览器首项被取消。只重跑该任务。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52304794179"
+      "next": "d2dd111 单独重跑独立制品成功，托管六项通过，五项两内核下载与预览对应。内部另有本地实跑。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52304794179"
     },
     {
       "id": "MQD-246",
@@ -8536,7 +8540,7 @@
       "priority": "P1",
       "user_value": "刷新前能分辨当前答案是否写入，避免误信旧提示而丢失改选。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "d2dd1112e1fc8a125feea75bcfc9c81f9ac9d0b3",
       "tested_code": "79ff2b11a16a5fe55a767e3e9bbbb50fb433fefb",
       "acceptance": [
@@ -8553,12 +8557,17 @@
         "docs/evidence/v429/before/events.jsonl",
         "docs/evidence/v429/assert.mjs",
         "docs/evidence/v429/five/events.jsonl",
-        "docs/evidence/v429/v32/events.jsonl"
+        "docs/evidence/v429/v32/events.jsonl",
+        "docs/evidence/v429/hosted.json",
+        "docs/evidence/v429/lookup.json",
+        "docs/evidence/v429/views.json",
+        "docs/evidence/v429/preview.json",
+        "docs/evidence/v429/rollback/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。79ff2b1 同址回退与桌面 WebKit 三组补测通过。首轮独立制品通过，账号隔离在检出时超时，单独重试。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52308323832"
+      "next": "79ff2b1 六组托管通过。账号隔离首次检出被取消后单独重跑通过。同址回退及桌面 WebKit 三组对照通过。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52308323832"
     },
     {
       "id": "MQD-247",
@@ -8568,7 +8577,7 @@
       "priority": "P2",
       "user_value": "第二页有新选择或已经取消保存时，第一页不会显示过期的成功回执。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "d2dd1112e1fc8a125feea75bcfc9c81f9ac9d0b3",
       "tested_code": "79ff2b11a16a5fe55a767e3e9bbbb50fb433fefb",
       "acceptance": [
@@ -8586,12 +8595,17 @@
         "docs/evidence/v429/assert.mjs",
         "docs/evidence/v429/late/five/events.jsonl",
         "docs/evidence/v429/late/v32/events.jsonl",
-        "docs/evidence/v429/late/wide/events.jsonl"
+        "docs/evidence/v429/late/wide/events.jsonl",
+        "docs/evidence/v429/hosted.json",
+        "docs/evidence/v429/lookup.json",
+        "docs/evidence/v429/views.json",
+        "docs/evidence/v429/preview.json",
+        "docs/evidence/v429/rollback/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。79ff2b1 同址回退与桌面 WebKit 三组补测通过。首轮独立制品通过，账号隔离在检出时超时，单独重试。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52308323832"
+      "next": "79ff2b1 六组托管通过。账号隔离首次检出被取消后单独重跑通过。同址回退及桌面 WebKit 三组对照通过。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52308323832"
     },
     {
       "id": "MQD-248",
@@ -8603,7 +8617,7 @@
       "depends_on": [],
       "status": "RUNNING",
       "started_from": "79ff2b11a16a5fe55a767e3e9bbbb50fb433fefb",
-      "tested_code": null,
+      "tested_code": "52b3aaa3f5ac62206858c3bdd241721dcb84f7fd",
       "acceptance": [
         "320×568 校验失败后同位置两击，第二击确实命中核对按钮仍保持待核对、离开保护和切换警告，取消后两个字段完整",
         "核对真实鼠标、触摸、禁用下载、单击对照和连续三次。允许下载时原件可读，单独明确核对后可正常切换。保留完整稿与旧快照的核对能力",
@@ -8620,16 +8634,18 @@
         "docs/evidence/v430/assert.mjs",
         "docs/evidence/v430/after/checks.jsonl",
         "docs/evidence/v430/chromium.json",
-        "docs/evidence/v430/webkit.json"
+        "docs/evidence/v430/webkit.json",
+        "docs/evidence/v430/source-chromium.json",
+        "docs/evidence/v430/compare.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。编辑器与 workbench-progress-browser.mjs 两内核通过，31 项测试通过，待干净复建、六套字节核对和托管。"
+      "next": "已实现待验证。52b3aaa 六套独立复建与 79ff2b1 逐文件相同。两内核进度和 Chromium 26 组迁移通过，待托管 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52312677841"
     },
     {
       "id": "MQD-249",
-      "stage": "V4.30",
+      "stage": "V4.30–4.31",
       "title": "把角色卡、保存回执和工作台修复固定到可核验的启动命令",
       "track": "C",
       "priority": "P1",
@@ -8638,13 +8654,14 @@
         "MQD-245",
         "MQD-246",
         "MQD-247",
-        "MQD-248"
+        "MQD-248",
+        "MQD-250"
       ],
       "status": "RUNNING",
       "started_from": "79ff2b11a16a5fe55a767e3e9bbbb50fb433fefb",
       "tested_code": null,
       "acceptance": [
-        "独立干净检出复建六套，静态资源与 79ff2b1 一致。工作台实际返回内容只变动编辑器，保留 V4.27 同址回退比较。",
+        "先核 52b3aaa 六套与 79ff2b1 静态资源一致、工作台只改编辑器。再独立复建含 MQD-250 的版本，三套目录只额外改变输入处理，三份独立内容保持原样。保留 V4.27 同址回退比较。",
         "固定产品、脚本提交和 SHA-256，再独立提交指南和来源说明。八入口的托管源、清单、路由均可追溯，同屏练习独立。",
         "按固定指南实启五项、十二项和工作台，核对实屏、资源和进程清理。本人签收独立阻塞。"
       ],
@@ -8657,12 +8674,45 @@
       "evidence": [
         "docs/evidence/v429/compare.json",
         "docs/evidence/v429/rollback/README.md",
-        "docs/evidence/v430/README.md"
+        "docs/evidence/v430/README.md",
+        "docs/evidence/v430/compare.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "V4.29 回退已复核，发现工作台 P1。先从 MQD-248 修复提交复建，不将已知问题固定给体验者。"
+      "next": "52b3aaa 工作台隔离已核。MQD-250 可重复显示另一页结果，合入修复后再固定，保留两次交付间的源文件和制品差异。"
+    },
+    {
+      "id": "MQD-250",
+      "stage": "V4.31",
+      "title": "收起摘要后不让同一次长按重新展示本机结果",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "用键盘收起历史或另一页更新结果后，松键前不会意外再次公开旧摘要或换入的新摘要。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "52b3aaa3f5ac62206858c3bdd241721dcb84f7fd",
+      "tested_code": null,
+      "acceptance": [
+        "单项报告收起时长按回车，重复事件不再触发核对。另一页替换之后，继续按住仍不显示新结果，重新主动核对才可见。",
+        "并列报告、历史小行动、主动再次按键、失效和焦点回归。核对历史原文，除主动替换外不改变存储。",
+        "在五项和十二项核对，覆盖两个浏览器内核与独立输入记录，不改变分享、评分或历史格式。"
+      ],
+      "files": [
+        "js/main.js",
+        "tests/ci/product-history-practice-browser.mjs",
+        "tests/ci/product-summary-conflicts-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v431/README.md",
+        "docs/evidence/v431/before/record.jsonl",
+        "docs/evidence/v431/after/record.jsonl",
+        "docs/evidence/v431/assert.mjs"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。js/main.js 和两份浏览器测试未提交。五项四组实屏与历史通过。核对加强后的焦点及七项冲突，单跑十二项 WebKit 在另一页等清除按钮时的 6000 ms 超时。"
     }
   ]
 }
