@@ -3670,7 +3670,7 @@
         "tests/ci/candidate-delivery-windows.ps1",
         "docs/RC15.md"
       ],
-      "tested_code": "87d62677b95e475bc6fb04e737142ce6224d5ca0",
+      "tested_code": "6bdeba853ee191466446bebefb50a1ee7cf387ff",
       "evidence": [
         "docs/evidence/v32/final/delivery.json",
         "docs/evidence/v32/final/private-delivery-status.json",
@@ -3691,16 +3691,17 @@
         "docs/evidence/v415/owner-guide.json",
         "docs/evidence/v416/owner-guide.json",
         "docs/evidence/v418/owner-guide.json",
-        "docs/evidence/v420/owner-guide.json"
+        "docs/evidence/v420/owner-guide.json",
+        "docs/evidence/v423/owner-guide.json"
       ],
       "attempts": 4,
       "blocker": "尚无负责人在本人 Windows 设备复建、启动与停止的实测记录。未授权向外传送 ZIP。",
       "unblock_when": "本人在获准设备按固定脚本复建，核对清单并反馈启动与停止，或明确指定内部制品、收件人和私有目的地后执行交付、核对摘要与接收。两条路径分别记录。",
       "next": "按 docs/RC15.md 首段运行 five 并依 RC10 核对本人反馈。运行反馈与外部 ZIP 接收分别记录。",
       "current_rebuild": {
-        "script": "a935c98ce0d6a7f7c54fcd2769eb258c6fcf3528",
-        "source": "87d62677b95e475bc6fb04e737142ce6224d5ca0",
-        "checks": "docs/evidence/v420/owner-guide.json",
+        "script": "151a670310ba1a91b77a1e37796e480e2d7390a8",
+        "source": "6bdeba853ee191466446bebefb50a1ee7cf387ff",
+        "checks": "docs/evidence/v423/owner-guide.json",
         "owner_received": false
       }
     },
@@ -8146,12 +8147,13 @@
         "docs/evidence/v421/README.md",
         "docs/evidence/v422/README.md",
         "docs/evidence/v423/README.md",
-        "docs/evidence/v423/profiles.json"
+        "docs/evidence/v423/profiles.json",
+        "docs/evidence/v423/owner-guide.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。已核对 V4.23 产品 6bdeba8 的六套制品、工作台入口和两份浏览器受测制品。下一步单独提交固定脚本，再用其提交和 SHA-256 更新 RC15，复验真实启停、改选后立即取消保存的回执、单次拒绝后的明确操作、两处预览按 Esc 返回、社交恢复的休息顺序、复制、历史与迁移。"
+      "next": "已实现待验证。脚本 151a670 固定产品 6bdeba8，指南已更新。继续核对八入口、改选后立即取消保存的回执、单次拒绝后的重试、预览按 Esc 返回、社交恢复 v2 休息顺序与复制、旧摘要、工作台迁移、回退、停止与托管回执。"
     },
     {
       "id": "MQD-237",

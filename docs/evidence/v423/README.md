@@ -28,3 +28,7 @@ node tests/ci/product-draft-conflicts-browser.mjs "$FIVE" .
 ```
 
 [独立题位检查](audit.json)覆盖社交 16,384 份理论答卷。用上版 audit.mjs 的副本，仅将第 93 行期望引文中的 `w.basis.contributions[n].text` 改成 `w.basis.contributions[n].text.replace(/。$/, '')`，然后对五项制品执行。选项与计分原文仍逐字检查。另跑 product-storage、product-content、product-expansion、candidate-guide 与 internal-candidate 五个 Node 测试文件，共 119 项通过。
+
+## 固定体验
+
+从 6bdeba8 干净检出构建并校验[六套制品](profiles.json)，与 87d6267 对照。五项及十二项另与改后实测目录全树比对相同。工作台另外比对实际入口及四份静态资源。同屏练习独立沿用 be2e3ad。脚本 151a670 已固定，见[启动命令](../../RC15.md)和[对应摘要](owner-guide.json)。两项指南检查通过。[产品托管运行](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52290303807)、Windows 重建、实际启动和本人签收分开记录。
