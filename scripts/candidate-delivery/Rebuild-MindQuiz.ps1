@@ -24,18 +24,18 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # Pin both the source and the static bytes. Never follow a moving branch.
-$commit = '40796d084b28d5c4f8eadba64da98c94173e4ddd'
+$commit = 'c4137a1cd23f1954def3f59ba7dc61c0da4157a7'
 $pair = $Scope -ceq 'pair-turn'
 if ($pair) { $commit = 'be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b' }
 $repository = 'https://github.com/QingShanLianJiuYu/MindQuiz.git'
 $lock = '90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258'
 $expected = @{
-    five = @{ Count = 5;  Files = 46; Digest = '9faea77745c79a09d769ce4a8a0ac5cdcd85887fb8edf69cbe37e820e5634fae' }
-    six  = @{ Count = 6;  Files = 52; Digest = '73cd09226d7ba6b514eb7614d4af360cf2a2e65e874a0c4d3e37f0dbb8045afe' }
-    v32  = @{ Count = 12; Files = 92; Digest = '8994a21cbd57cd59b81061edcd2ccd27c5fd7cb30b73354a93f1b52011ae92ba' }
-    'resume-task' = @{ Count = 1; Files = 20; Digest = 'd472e8635e2e537c89a4ee47b43725dca21e3fdd26f5d316f8242693484baaa1' }
-    'night-shop' = @{ Count = 1; Files = 22; Digest = 'ae1aaad843f5351a9ddc7a2a539fd46957efc88b6be9e20c2be89cd8d25534ce' }
-    'rain-radio' = @{ Count = 1; Files = 20; Digest = '9a3bf56c9c2a183e0fd278d677a9da24770d9d1abacb02eb672c103f790b5008' }
+    five = @{ Count = 5;  Files = 46; Digest = '6a67a564e9c6993e87e6717ed7a39d8059f218838def8c0f2d4336147ce1c785' }
+    six  = @{ Count = 6;  Files = 52; Digest = 'ee0fb8b0f16ff3233985fbd85e4e1c2591aa88c3295a227eaf3f87c5113d1ae3' }
+    v32  = @{ Count = 12; Files = 92; Digest = '565e58954ddff29c1981198ba8d30024b37cd17cebfc55c3bf71a2d0e5beafcd' }
+    'resume-task' = @{ Count = 1; Files = 20; Digest = '94514820246bc9e87b9791e740110ce24f908d51477f69959c217d3f9fdfa860' }
+    'night-shop' = @{ Count = 1; Files = 22; Digest = '3df18aaff90e47f97ec560dba2e674698a14653d87ba1646519b2194fd8e6e10' }
+    'rain-radio' = @{ Count = 1; Files = 20; Digest = 'dadcd372b7cbec67dd01403fe9b95f01594a32f1b1d23380303437c400902686' }
 }
 
 function Resolve-MindQuizTool([string]$Name) {
@@ -89,7 +89,25 @@ try {
     # Keep Git archive in the provenance subprocess byte-identical on Windows.
     Invoke-MindQuizTool $git @('config', '--local', 'core.autocrlf', 'false')
     Write-Host 'Downloading the pinned source from GitHub...'
-    Invoke-MindQuizTool $git ($options + @('fetch', '--quiet', '--no-tags', '--depth=1', $repository, $commit))
+    # Apply non-interactive settings to the fetch child only. The calling
+    # terminal and its configured helpers must keep their original environment.
+    $fetch = [Diagnostics.ProcessStartInfo]::new($git)
+    $fetch.WorkingDirectory = $source
+    $fetch.UseShellExecute = $false
+    $fetch.Environment['GIT_TERMINAL_PROMPT'] = '0'
+    $fetch.Environment['GCM_INTERACTIVE'] = 'never'
+    foreach ($argument in ($options + @('fetch', '--quiet', '--no-tags', '--depth=1', $repository, $commit))) {
+        $fetch.ArgumentList.Add($argument)
+    }
+    $download = [Diagnostics.Process]::Start($fetch)
+    try {
+        $download.WaitForExit()
+        if ($download.ExitCode -ne 0) {
+            throw "Pinned source download failed without prompting (exit $($download.ExitCode)). Check GitHub access and network connectivity, then retry."
+        }
+    } finally {
+        $download.Dispose()
+    }
     if ((Invoke-MindQuizTool $git ($options + @('rev-parse', '--verify', 'FETCH_HEAD^{commit}'))) -cne $commit) {
         throw 'Fetched revision differs from the trusted commit.'
     }
@@ -152,9 +170,9 @@ try {
         if ($Scope -eq 'workbench') {
             # Editor assets are served separately from the v32 catalog.
             $editorAssets = @{
-                'index.html' = '0b3cb78785882a190fa4fcf559824a63b94a72a91ae93a4761fa80ff40a63f8d'
+                'index.html' = 'b64e9129c7c2041e6ebe4d5204838779a2ded797f08052eb9f52fbcf582a1fbf'
                 'editor.css' = 'b0e33013f51f04282190e4e2bc3c58bf837ecd24dd499a09945dcb993c4997b1'
-                'editor.js' = '90b98e05c66457194c8ca5f8e85547fb33eb32671051ed086cb3d758c3fd18f4'
+                'editor.js' = '59046aff8b911ab2daf315397c040ee2675d404f3ee439cfb00865a9079d919e'
                 'contract.js' = '10105d5bdf7e85debe8d324bead07e45dce20f1dca6e4db5be12acdd6c678068'
                 'runtime.js' = 'e8c4d4b24805d8c777a43de77497ef171c79d0d7ada36e7443ff1c69c70ca8dd'
                 'runtime.css' = '22f7f029ccb905213531fe905429b4f882661c1b9145d7f7039d3e5645e0f617'

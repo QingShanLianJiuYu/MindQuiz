@@ -7722,7 +7722,7 @@
         "MQD-224",
         "MQD-225"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "c0a22d75f6a6a91d9d861d9c751b4f4fc89f019a",
       "tested_code": "40796d084b28d5c4f8eadba64da98c94173e4ddd",
       "acceptance": [
@@ -7744,12 +7744,13 @@
         "docs/evidence/v416/profiles.json",
         "docs/evidence/v416/owner-guide.json",
         "docs/evidence/v416/windows.json",
-        "docs/evidence/v416/hosted.json"
+        "docs/evidence/v416/hosted.json",
+        "docs/evidence/v416/launch/workbench.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。Windows 八项及本机 five、v32 启停通过。workbench 首次下载停在用户名提示后超时，未提供凭据。继续新目录非交互重试。"
+      "next": "固定产品 40796d0、脚本 09050c5、指南 7c0f694 的 Windows 八项、Linux 六组和本机三项启停均通过。首次 Git 询问的退路另由 MQD-230 跟进。"
     },
     {
       "id": "MQD-227",
@@ -7821,7 +7822,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。dbfa15e 在 52274892199 的版本焦点第 74 行失败，原上限遗漏三次复制停靠。原版同样失败，改后逐个核对 19 项，平板已通过，继续新版完整回归。"
+      "next": "已实现待验证。原版版本说明定位失败已通过三屏回归。继续核对 c4137a1 的完整托管和工作台隔离。"
     },
     {
       "id": "MQD-229",
@@ -7833,7 +7834,7 @@
       "depends_on": [],
       "status": "RUNNING",
       "started_from": "162e18d499b3202974aac1a5033c5e8429acbc8d",
-      "tested_code": null,
+      "tested_code": "c4137a1cd23f1954def3f59ba7dc61c0da4157a7",
       "acceptance": [
         "143112 和 214223 同分不同情境与行动，混合依据不漏掉未展开的主分选项，不更改任何权重",
         "检查 134121、344134 和三份既定探索答卷。并列只改变相关方向，愿望与辅分不写成既有经历",
@@ -7849,12 +7850,13 @@
         "docs/evidence/v418/README.md",
         "docs/evidence/v418/verify/proven.json",
         "docs/evidence/v418/chromium.jsonl",
-        "docs/evidence/v418/initial-migration.json"
+        "docs/evidence/v418/initial-migration.json",
+        "docs/evidence/v418/webkit.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。基于 dbfa15e 的 6a67a564… 通过 4096 份组合核对和 Chromium 九例。继续最终 WebKit、旧稿迁移和复制回归。"
+      "next": "已实现待验证。九份实屏两内核通过，4096 组合全量对照通过，仍需核对新制品的工作台迁移和复制回归。"
     },
     {
       "id": "MQD-230",
@@ -7883,12 +7885,13 @@
       ],
       "evidence": [
         "docs/evidence/v416/README.md",
-        "docs/evidence/v418/README.md"
+        "docs/evidence/v418/README.md",
+        "docs/evidence/v418/profiles.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "从 7c0f694 workbench 提示用户名超时的记录和隔离复现出发，复核无凭据失败退路。将已验产品在干净检出重建后分开固定脚本和指南。"
+      "next": "已核对 c4137a1 的六套制品、工作台入口和两份浏览器受测制品。下一步单独提交固定脚本，再用其提交和 SHA-256 更新 RC15，复验启动、复制建议、历史与迁移。"
     }
   ]
 }

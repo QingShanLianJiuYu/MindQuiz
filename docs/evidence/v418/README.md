@@ -20,3 +20,18 @@ MQD-229。个人报告中，行动与实际依据不一致最容易让读者觉�
 [Chromium 九份报告](chromium.jsonl)在 6a67a564… 实答。113211 引用的第 4 题选项自带英文双引号，补充依据中会套一层中文引号，原题文字未变。
 
 复制历史与分享的首轮浏览器检查分别见 [Chromium](initial-copy-chromium.jsonl) 与 [WebKit](initial-copy-webkit.jsonl)。两份 JSONL 记录对应 f97d2c0e…，没有用这两份记录签收后加的补充依据。
+
+c4137a1 对应五项清单 6a67a564… 的 [WebKit 九份实答](webkit.jsonl)与 Chromium 提取的各项分数、依据、时间提示、补充主分、示例与行动逐项一致。独立的[托管运行](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52277045480)须按实际步骤核对。
+
+## MQD-230 · 下载与版本核对
+
+在 c4137a1 的干净检出中复建并校验[六组制品](profiles.json)。五项与十二项同浏览器受测目录逐文件一致，工作台入口响应 030e2035…，独立同屏练习保留 be2e3ad。固定版本的复建记录与正式发行独立。
+
+[旧版工作台原命令](../v416/README.md)在下载源码时出现用户名提示。把关闭终端询问和 Git Credential Manager 交互的设置限定在 fetch 子进程。第一种实现临时改写父进程并还原，但 PowerShell 7.4 赋回原本存在的空字符串会移除该变量。改用 ProcessStartInfo 单独传参，保留外层环境、原目录、已配置的访问方式、提交核对与构建锁。
+
+Linux PowerShell 7.4.19 的[离线对照](fetch/before.jsonl)使用本地测试替身，未访问账户或联网。旧脚本命中模拟交互。新脚本[六组](fetch/after.jsonl)覆盖原本空值、未设置和自定义设置、下载失败立即停止、FETCH_HEAD 不符、独立练习 HEAD 不符及构建锁不符。返回码 91 和 47 由替身给出。离线检查不证明实际网络成功，也未限制正常下载时间。复验时从仓库根执行以下命令，OLD 指向 09050c5 中的原脚本。
+
+```sh
+python3 -I docs/evidence/v418/fetch/offline.py "$OLD" --baseline
+python3 -I docs/evidence/v418/fetch/offline.py scripts/candidate-delivery/Rebuild-MindQuiz.ps1
+```
