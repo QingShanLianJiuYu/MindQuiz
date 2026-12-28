@@ -1,0 +1,70 @@
+{
+  "source": "c4137a1cd23f1954def3f59ba7dc61c0da4157a7",
+  "job": 161667756842,
+  "groups": [
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "digest": "6a67a564e9c6993e87e6717ed7a39d8059f218838def8c0f2d4336147ce1c785",
+      "verified": 32
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "digest": "6a67a564e9c6993e87e6717ed7a39d8059f218838def8c0f2d4336147ce1c785",
+      "verified": 32
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "digest": "565e58954ddff29c1981198ba8d30024b37cd17cebfc55c3bf71a2d0e5beafcd",
+      "verified": 32
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "digest": "565e58954ddff29c1981198ba8d30024b37cd17cebfc55c3bf71a2d0e5beafcd",
+      "verified": 32
+    }
+  ],
+  "scenarios": [
+    "expired-stale-start",
+    "expired-refused",
+    "busy-intro",
+    "busy-confirm",
+    "expired-local",
+    "expired-open",
+    "expired-replaced",
+    "save-again",
+    "idle-clear",
+    "idle-edit",
+    "intro",
+    "finish",
+    "finish-saved",
+    "edit",
+    "go-back",
+    "next-question",
+    "disable",
+    "restart",
+    "repeat-restart",
+    "revised-restart",
+    "revised-resume",
+    "cleared-resume",
+    "exit-continue",
+    "exit-confirm",
+    "exit-repeat",
+    "large-exit",
+    "exit-large",
+    "large-receipt",
+    "refused-clear",
+    "refused-replaced",
+    "refused-finish",
+    "late-removal"
+  ],
+  "relationship": [
+    "ok 1 - chromium relationship preview actual keyboard, privacy and identical invite at desktop",
+    "ok 2 - chromium relationship preview actual touch, short viewport, privacy and different outcome",
+    "ok 1 - webkit relationship preview actual keyboard, privacy and identical invite at desktop",
+    "ok 2 - webkit relationship preview actual touch, short viewport, privacy and different outcome"
+  ]
+}

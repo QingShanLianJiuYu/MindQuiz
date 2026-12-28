@@ -198,7 +198,7 @@ test('new advice has its own report version and preserves completed-record names
     assert.deepEqual(quiz.versions, {
       content: `${quiz.id}-p02-r01-content-v1`,
       scoring: 'p02-r01-weighted-highest-ties-v1',
-      report: `${quiz.id}-p02-r02-report-v${id === 'communication-style' ? 3 : id === 'happiness-source' ? 5 : 4}`,
+      report: `${quiz.id}-p02-r02-report-v${id === 'happiness-source' ? 5 : 4}`,
     });
 
     const results = Object.values(quiz.results);
@@ -530,4 +530,28 @@ test('reflection v5 distinguishes novelty, choice and a mix, including primary a
   for (const digits of ['232323', '214323', '212323']) {
     assert.equal(read(digits).freedom.action, agency.action);
   }
+});
+
+test('a communication opener comes from each primary choice, never the auxiliary side of a tie', () => {
+  const report = digits => {
+    const { quiz, result, engine } = complete({ testId: 'communication-style',
+      letters: [...digits].map(n => 'ABCD'[n - 1]).join('') });
+    const build = q => buildCandidateReport(q, result, engine.answers);
+    const old = build({ ...quiz, versions: { ...quiz.versions, report: 'communication-style-p02-r02-report-v3' } });
+    const current = build(quiz);
+    assert.deepEqual(current.winners.map(row => row.basis), old.winners.map(row => row.basis));
+    for (const row of old.winners) assert.equal(row.openings, undefined);
+    return current.winners;
+  };
+  const [plan] = report('121141'), [gift] = report('444314');
+  assert.equal(plan.basis.score, 8);
+  assert.equal(gift.basis.score, 8);
+  assert.notEqual(plan.action, gift.action);
+  assert.deepEqual(gift.openings.map(row => row.optionId), ['C-05-A','C-06-D']);
+  assert.match(gift.action, /谢谢.*用不上/);
+  assert.match(gift.openings[1].action, /不同|分歧/);
+  const listen = report('111112').find(row => row.key === 'amiable');
+  assert.deepEqual(listen.openings.map(row => row.optionId), ['C-04-A']);
+  const [direct] = report('123414');
+  assert.equal(direct.openings.length, 6);
 });

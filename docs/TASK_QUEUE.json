@@ -7795,9 +7795,9 @@
       "priority": "P1",
       "user_value": "重开历史只有角色通用建议。用户能在报告中主动复制这次可以试的小行动，摘要仍保持最小范围。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "40796d084b28d5c4f8eadba64da98c94173e4ddd",
-      "tested_code": "dbfa15ef2e002f3ef921f4eceb3f9394fbe19892",
+      "tested_code": "c4137a1cd23f1954def3f59ba7dc61c0da4157a7",
       "acceptance": [
         "提示在保存前和回执中说清区别，重开历史仍有原通用建议，储存和分享不增加本次建议或答卷",
         "仅在主动操作时写入本条建议，不读剪贴板。并列角色能分别使用，不串项，拒绝和不可用时能手动复制",
@@ -7818,12 +7818,13 @@
         "docs/evidence/v417/README.md",
         "docs/evidence/v417/chromium.jsonl",
         "docs/evidence/v417/webkit.jsonl",
-        "docs/evidence/v417/tab-order.json"
+        "docs/evidence/v417/tab-order.json",
+        "docs/evidence/v418/views.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。原版版本说明定位失败已通过三屏回归。继续核对 c4137a1 的完整托管和工作台隔离。"
+      "next": "已在 c4137a1 的两套制品和两个内核核对复制、历史与焦点。原 dbfa15e 托管失败保留。固定体验另见 MQD-230。"
     },
     {
       "id": "MQD-229",
@@ -7833,7 +7834,7 @@
       "priority": "P1",
       "user_value": "同为探索 9 分可以尝试与本次选择相关的事，只表达愿望的人不被预设已有经历。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "162e18d499b3202974aac1a5033c5e8429acbc8d",
       "tested_code": "c4137a1cd23f1954def3f59ba7dc61c0da4157a7",
       "acceptance": [
@@ -7852,12 +7853,13 @@
         "docs/evidence/v418/verify/proven.json",
         "docs/evidence/v418/chromium.jsonl",
         "docs/evidence/v418/initial-migration.json",
-        "docs/evidence/v418/webkit.jsonl"
+        "docs/evidence/v418/webkit.jsonl",
+        "docs/evidence/v418/views.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。九份实屏两内核通过，4096 组合全量对照通过，仍需核对新制品的工作台迁移和复制回归。"
+      "next": "已核对九份实答、4096 组合以及两内核各 18 份工作台迁移。保留旧报告和通用建议。固定体验另见 MQD-230。"
     },
     {
       "id": "MQD-230",
@@ -7870,9 +7872,9 @@
         "MQD-228",
         "MQD-229"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "dbfa15ef2e002f3ef921f4eceb3f9394fbe19892",
-      "tested_code": null,
+      "tested_code": "8a2cad5689c2f5808a902b6376192c42a611cbf3",
       "acceptance": [
         "干净目录复建六份制品，比对实际受测五项与十二项和工作台入口，独立练习保留原固定来源",
         "覆盖 Git 交互阻断，失败立即停止且不修改原终端配置，不绕过固定提交和摘要校验",
@@ -7888,12 +7890,63 @@
         "docs/evidence/v416/README.md",
         "docs/evidence/v418/README.md",
         "docs/evidence/v418/profiles.json",
-        "docs/evidence/v418/owner-guide.json"
+        "docs/evidence/v418/owner-guide.json",
+        "docs/evidence/v418/hosted.json",
+        "docs/evidence/v418/views.json",
+        "docs/evidence/v418/rollback/README.md",
+        "docs/evidence/v418/windows.json",
+        "docs/evidence/v418/launch/five-chromium.jsonl",
+        "docs/evidence/v418/launch/five-webkit.jsonl",
+        "docs/evidence/v418/launch/v32-chromium.jsonl",
+        "docs/evidence/v418/launch/workbench.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。脚本 62154d5 固定产品 c4137a1，指南已更新。继续核对八入口、建议复制、幸福来源解释及历史、工作台迁移、停止与托管回执。"
+      "next": "8a2cad5 原命令五项、十二项和工作台实际启停，Windows 八入口和独立回退通过。本人设备继续 MQD-116。"
+    },
+    {
+      "id": "MQD-231",
+      "stage": "V4.19",
+      "title": "让人从自己选过的对话中挑一句开场",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "同为先讲重点 8 分，婉拒礼物和讨论分工需要不同的第一句。读者可以从自己的主分选项换一个场合试说。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "8a2cad5689c2f5808a902b6376192c42a611cbf3",
+      "tested_code": null,
+      "acceptance": [
+        "121141 与 444314 四向分相同，开场和适用提示分别回到本次情境。4096 份理论答卷的四种方式都只提供本方向主分情境，不更改权重或顺序",
+        "并列可各自选择。键盘和窄屏大字可用，复制只写当前一句，切换后没有旧回执，分享、摘要与草稿不加入练习内容",
+        "旧 v2、v3 历史与工作台完整稿、进度稿可继续使用。核对默认和扩展目录、独立审查与双内核对照"
+      ],
+      "files": [
+        "js/productContent.js",
+        "js/productView.js",
+        "js/productReportPresentation.js",
+        "js/productStorage.js",
+        "css/product-candidate.css",
+        "scripts/content-workbench/editor.js",
+        "scripts/content-workbench/index.html",
+        "tests/ci/product-action-copy-browser.mjs",
+        "tests/ci/product-browser.mjs",
+        "tests/ci/product-content.test.mjs",
+        "tests/ci/product-storage.test.mjs",
+        "tests/ci/workbench-cases-browser.mjs",
+        "tests/ci/workbench-source-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v419/README.md",
+        "docs/evidence/v419/check/after.json",
+        "docs/evidence/v419/size-ch.jsonl",
+        "docs/evidence/v419/size-wk.jsonl",
+        "docs/evidence/v419/migration-compare.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。五项 4cef9194、十二项 e4719d00。98 项通过，双内核 320 宽实测六种情境，离线全量 4096。复核两制品的复制、并列、历史和完整迁移。"
     }
   ]
 }

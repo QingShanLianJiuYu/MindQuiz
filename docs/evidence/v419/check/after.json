@@ -1,0 +1,1764 @@
+{
+  "manifest": "4cef91945afd54041ed6bec6491de2fa75a44de02e137e9f94b87a646f915038",
+  "checkedFiles": 45,
+  "versions": {
+    "content": "communication-style-p02-r01-content-v1",
+    "scoring": "p02-r01-weighted-highest-ties-v1",
+    "report": "communication-style-p02-r02-report-v4"
+  },
+  "grid": "fdba4477b9edc3488c558b56b2a7afb263f42915bbe245f53d2736b434c551fd",
+  "scoreAndEvidence": "65caf4c9d64666c52e5b08203b5d2e6081434e18e89cf40859a9e9a8118d6ae8",
+  "scoreOrder": [
+    "direct",
+    "analytical",
+    "expressive",
+    "amiable"
+  ],
+  "sheets": 4096,
+  "sheetsByWinners": [
+    3100,
+    984,
+    12,
+    0
+  ],
+  "patterns": {
+    "direct": 848,
+    "direct+expressive+amiable": 12,
+    "amiable": 932,
+    "expressive": 694,
+    "direct+expressive": 188,
+    "analytical": 626,
+    "direct+analytical": 156,
+    "direct+amiable": 94,
+    "expressive+amiable": 266,
+    "analytical+expressive": 140,
+    "analytical+amiable": 140
+  },
+  "totals": {
+    "entries": 5104,
+    "primaryOnly": 934,
+    "secondaryOnly": 0,
+    "singlePrimary": 12,
+    "shownPrimary": 10196,
+    "shownSecondary": 12,
+    "morePrimary": 2744,
+    "hiddenPrimary": 3440,
+    "hiddenSecondary": 6356
+  },
+  "byTies": {
+    "1": {
+      "entries": 3100,
+      "primaryOnly": 786,
+      "secondaryOnly": 0,
+      "singlePrimary": 0,
+      "shownPrimary": 6200,
+      "shownSecondary": 0,
+      "morePrimary": 2548,
+      "hiddenPrimary": 3244,
+      "hiddenSecondary": 3548
+    },
+    "2": {
+      "entries": 1968,
+      "primaryOnly": 148,
+      "secondaryOnly": 0,
+      "singlePrimary": 0,
+      "shownPrimary": 3936,
+      "shownSecondary": 0,
+      "morePrimary": 196,
+      "hiddenPrimary": 196,
+      "hiddenSecondary": 2748
+    },
+    "3": {
+      "entries": 36,
+      "primaryOnly": 0,
+      "secondaryOnly": 0,
+      "singlePrimary": 12,
+      "shownPrimary": 60,
+      "shownSecondary": 12,
+      "morePrimary": 0,
+      "hiddenPrimary": 0,
+      "hiddenSecondary": 60
+    }
+  },
+  "byKey": {
+    "direct": {
+      "entries": 1298,
+      "primaryOnly": 217,
+      "secondaryOnly": 0,
+      "singlePrimary": 0,
+      "shownPrimary": 2596,
+      "shownSecondary": 0,
+      "morePrimary": 678,
+      "hiddenPrimary": 852,
+      "hiddenSecondary": 1632,
+      "distinct_actions": 5,
+      "distinct_examples": 5,
+      "distinct_shown": 15,
+      "distinct_contributions": 387
+    },
+    "expressive": {
+      "entries": 1300,
+      "primaryOnly": 233,
+      "secondaryOnly": 0,
+      "singlePrimary": 0,
+      "shownPrimary": 2600,
+      "shownSecondary": 0,
+      "morePrimary": 694,
+      "hiddenPrimary": 868,
+      "hiddenSecondary": 1488,
+      "distinct_actions": 5,
+      "distinct_examples": 5,
+      "distinct_shown": 15,
+      "distinct_contributions": 383
+    },
+    "amiable": {
+      "entries": 1444,
+      "primaryOnly": 140,
+      "secondaryOnly": 0,
+      "singlePrimary": 12,
+      "shownPrimary": 2876,
+      "shownSecondary": 12,
+      "morePrimary": 694,
+      "hiddenPrimary": 868,
+      "hiddenSecondary": 2312,
+      "distinct_actions": 6,
+      "distinct_examples": 6,
+      "distinct_shown": 19,
+      "distinct_contributions": 650
+    },
+    "analytical": {
+      "entries": 1062,
+      "primaryOnly": 344,
+      "secondaryOnly": 0,
+      "singlePrimary": 0,
+      "shownPrimary": 2124,
+      "shownSecondary": 0,
+      "morePrimary": 678,
+      "hiddenPrimary": 852,
+      "hiddenSecondary": 924,
+      "distinct_actions": 5,
+      "distinct_examples": 5,
+      "distinct_shown": 15,
+      "distinct_contributions": 216
+    }
+  },
+  "primaryPlusSecondary": {
+    "2+2": 1158,
+    "2+1": 1044,
+    "1+4": 12,
+    "2+3": 140,
+    "3+1": 932,
+    "3+2": 468,
+    "3+0": 640,
+    "4+0": 242,
+    "4+1": 236,
+    "3+3": 88,
+    "4+2": 62,
+    "5+1": 24,
+    "5+0": 48,
+    "6+0": 4,
+    "2+4": 6
+  },
+  "directFirst": {
+    "C-01-A": 554,
+    "C-01-B": 274,
+    "C-01-C": 244,
+    "C-01-D": 226
+  },
+  "comparisons": [
+    {
+      "key": "direct",
+      "a": "121141",
+      "b": "444314",
+      "scores": [
+        8,
+        7,
+        4,
+        5
+      ],
+      "overlap": [],
+      "sameExample": false,
+      "sameAction": false
+    },
+    {
+      "key": "analytical",
+      "a": "111141",
+      "b": "234312",
+      "scores": [
+        6,
+        9,
+        4,
+        5
+      ],
+      "overlap": [],
+      "sameExample": false,
+      "sameAction": false
+    },
+    {
+      "key": "expressive",
+      "a": "141141",
+      "b": "212212",
+      "scores": [
+        5,
+        6,
+        7,
+        6
+      ],
+      "overlap": [],
+      "sameExample": false,
+      "sameAction": false
+    },
+    {
+      "key": "amiable",
+      "a": "132221",
+      "b": "241113",
+      "scores": [
+        4,
+        3,
+        8,
+        9
+      ],
+      "overlap": [],
+      "sameExample": false,
+      "sameAction": false
+    }
+  ],
+  "singlePrimary": [
+    {
+      "code": "111112",
+      "key": "amiable",
+      "shown": [
+        "C-04-A",
+        "C-01-A"
+      ]
+    },
+    {
+      "code": "111213",
+      "key": "amiable",
+      "shown": [
+        "C-06-C",
+        "C-01-A"
+      ]
+    },
+    {
+      "code": "112212",
+      "key": "amiable",
+      "shown": [
+        "C-03-B",
+        "C-01-A"
+      ]
+    },
+    {
+      "code": "131211",
+      "key": "amiable",
+      "shown": [
+        "C-02-C",
+        "C-01-A"
+      ]
+    },
+    {
+      "code": "131312",
+      "key": "amiable",
+      "shown": [
+        "C-02-C",
+        "C-01-A"
+      ]
+    },
+    {
+      "code": "134212",
+      "key": "amiable",
+      "shown": [
+        "C-02-C",
+        "C-01-A"
+      ]
+    },
+    {
+      "code": "141111",
+      "key": "amiable",
+      "shown": [
+        "C-04-A",
+        "C-01-A"
+      ]
+    },
+    {
+      "code": "141313",
+      "key": "amiable",
+      "shown": [
+        "C-06-C",
+        "C-01-A"
+      ]
+    },
+    {
+      "code": "142211",
+      "key": "amiable",
+      "shown": [
+        "C-03-B",
+        "C-01-A"
+      ]
+    },
+    {
+      "code": "142312",
+      "key": "amiable",
+      "shown": [
+        "C-03-B",
+        "C-01-A"
+      ]
+    },
+    {
+      "code": "144112",
+      "key": "amiable",
+      "shown": [
+        "C-04-A",
+        "C-01-A"
+      ]
+    },
+    {
+      "code": "144213",
+      "key": "amiable",
+      "shown": [
+        "C-06-C",
+        "C-01-A"
+      ]
+    }
+  ],
+  "secondaryLabels": {
+    "C-01-A -> amiable": 12
+  },
+  "options": {
+    "C-01-A": {
+      "key": "direct",
+      "auxKey": "amiable",
+      "text": "先回建议的方案和预计时间",
+      "first": 554,
+      "second": 0,
+      "hidden": 0,
+      "secondaryShown": 12,
+      "secondaryHidden": 274,
+      "witness": "111111"
+    },
+    "C-01-B": {
+      "key": "analytical",
+      "auxKey": "direct",
+      "text": "看一下相关记录，再列出几个备选",
+      "first": 538,
+      "second": 0,
+      "hidden": 0,
+      "secondaryShown": 0,
+      "secondaryHidden": 274,
+      "witness": "211111"
+    },
+    "C-01-C": {
+      "key": "expressive",
+      "auxKey": "amiable",
+      "text": "先说明自己愿意接手，再讲为什么这样想",
+      "first": 592,
+      "second": 0,
+      "hidden": 0,
+      "secondaryShown": 0,
+      "secondaryHidden": 286,
+      "witness": "311111"
+    },
+    "C-01-D": {
+      "key": "amiable",
+      "auxKey": "expressive",
+      "text": "先问受影响的伙伴怎么看，再回到群里",
+      "first": 616,
+      "second": 0,
+      "hidden": 0,
+      "secondaryShown": 0,
+      "secondaryHidden": 262,
+      "witness": "411111"
+    },
+    "C-02-A": {
+      "key": "analytical",
+      "auxKey": "direct",
+      "text": "核对来源之后再说「这里可能需要确认一下」",
+      "first": 273,
+      "second": 202,
+      "hidden": 0,
+      "secondaryShown": 0,
+      "secondaryHidden": 271,
+      "witness": "111141"
+    },
+    "C-02-B": {
+      "key": "direct",
+      "auxKey": "analytical",
+      "text": "当场用一句话指出这个数字需要核对",
+      "first": 378,
+      "second": 207,
+      "hidden": 0,
+      "secondaryShown": 0,
+      "secondaryHidden": 231,
+      "witness": "121111"
+    },
+    "C-02-C": {
+      "key": "amiable",
+      "auxKey": "expressive",
+      "text": "讨论结束后找对方私下商量怎么核对",
+      "first": 405,
+      "second": 223,
+      "hidden": 0,
+      "secondaryShown": 0,
+      "secondaryHidden": 241,
+      "witness": "131111"
+    },
+    "C-02-D": {
+      "key": "expressive",
+      "auxKey": "amiable",
+      "text": "说明这个数字与自己看到的有差异，并举例澄清",
+      "first": 354,
+      "second": 217,
+      "hidden": 0,
+      "secondaryShown": 0,
+      "secondaryHidden": 295,
+      "witness": "141111"
+    },
+    "C-03-A": {
+      "key": "expressive",
+      "auxKey": "amiable",
+      "text": "说出自己听到后最明显的感受",
+      "first": 206,
+      "second": 301,
+      "hidden": 64,
+      "secondaryShown": 0,
+      "secondaryHidden": 295,
+      "witness": "111112"
+    },
+    "C-03-B": {
+      "key": "amiable",
+      "auxKey": "expressive",
+      "text": "先听完，再问朋友需要什么支持",
+      "first": 243,
+      "second": 321,
+      "hidden": 64,
+      "secondaryShown": 0,
+      "secondaryHidden": 241,
+      "witness": "112111"
+    },
+    "C-03-C": {
+      "key": "direct",
+      "auxKey": "analytical",
+      "text": "问朋友要不要一起想一个下一步",
+      "first": 220,
+      "second": 302,
+      "hidden": 63,
+      "secondaryShown": 0,
+      "secondaryHidden": 231,
+      "witness": "113111"
+    },
+    "C-03-D": {
+      "key": "analytical",
+      "auxKey": "direct",
+      "text": "先确认事情经过和仍不清楚的细节",
+      "first": 149,
+      "second": 263,
+      "hidden": 63,
+      "secondaryShown": 0,
+      "secondaryHidden": 271,
+      "witness": "114111"
+    },
+    "C-04-A": {
+      "key": "amiable",
+      "auxKey": "expressive",
+      "text": "先问对方最担心的影响，一起想怎样调整",
+      "first": 129,
+      "second": 339,
+      "hidden": 160,
+      "secondaryShown": 0,
+      "secondaryHidden": 241,
+      "witness": "111112"
+    },
+    "C-04-B": {
+      "key": "expressive",
+      "auxKey": "amiable",
+      "text": "讲清自己听到这件事时的感受和意图",
+      "first": 106,
+      "second": 305,
+      "hidden": 160,
+      "secondaryShown": 0,
+      "secondaryHidden": 295,
+      "witness": "111212"
+    },
+    "C-04-C": {
+      "key": "analytical",
+      "auxKey": "direct",
+      "text": "对照原来的约定，找出理解不一致的地方",
+      "first": 72,
+      "second": 246,
+      "hidden": 157,
+      "secondaryShown": 0,
+      "secondaryHidden": 271,
+      "witness": "111311"
+    },
+    "C-04-D": {
+      "key": "direct",
+      "auxKey": "analytical",
+      "text": "请对方说出最需要先改的一点",
+      "first": 110,
+      "second": 317,
+      "hidden": 158,
+      "secondaryShown": 0,
+      "secondaryHidden": 231,
+      "witness": "111411"
+    },
+    "C-05-A": {
+      "key": "direct",
+      "auxKey": "amiable",
+      "text": "当场感谢，并直接说明自己暂时用不上",
+      "first": 36,
+      "second": 256,
+      "hidden": 262,
+      "secondaryShown": 0,
+      "secondaryHidden": 286,
+      "witness": "111111"
+    },
+    "C-05-B": {
+      "key": "expressive",
+      "auxKey": "amiable",
+      "text": "说说自己收到心意时的感受",
+      "first": 42,
+      "second": 282,
+      "hidden": 268,
+      "secondaryShown": 0,
+      "secondaryHidden": 286,
+      "witness": "111121"
+    },
+    "C-05-C": {
+      "key": "amiable",
+      "auxKey": "expressive",
+      "text": "先道谢，找合适的时间私下说明自己是否用得上",
+      "first": 48,
+      "second": 300,
+      "hidden": 268,
+      "secondaryShown": 0,
+      "secondaryHidden": 262,
+      "witness": "111131"
+    },
+    "C-05-D": {
+      "key": "analytical",
+      "auxKey": "direct",
+      "text": "先问它的用途，弄清怎么用之后再回应",
+      "first": 30,
+      "second": 243,
+      "hidden": 265,
+      "secondaryShown": 0,
+      "secondaryHidden": 274,
+      "witness": "111141"
+    },
+    "C-06-A": {
+      "key": "analytical",
+      "auxKey": "direct",
+      "text": "先查一下支持不同看法的资料，准备一个问题",
+      "first": 0,
+      "second": 108,
+      "hidden": 367,
+      "secondaryShown": 0,
+      "secondaryHidden": 271,
+      "witness": "221121"
+    },
+    "C-06-B": {
+      "key": "expressive",
+      "auxKey": "amiable",
+      "text": "说出自己哪里不认同，再用一个例子解释为什么",
+      "first": 0,
+      "second": 195,
+      "hidden": 376,
+      "secondaryShown": 0,
+      "secondaryHidden": 295,
+      "witness": "111112"
+    },
+    "C-06-C": {
+      "key": "amiable",
+      "auxKey": "expressive",
+      "text": "等活动结束后私下请教讲者",
+      "first": 3,
+      "second": 249,
+      "hidden": 376,
+      "secondaryShown": 0,
+      "secondaryHidden": 241,
+      "witness": "111113"
+    },
+    "C-06-D": {
+      "key": "direct",
+      "auxKey": "analytical",
+      "text": "当场用一句话说明自己想讨论的分歧",
+      "first": 0,
+      "second": 216,
+      "hidden": 369,
+      "secondaryShown": 0,
+      "secondaryHidden": 231,
+      "witness": "111124"
+    }
+  },
+  "samples": {
+    "111112": {
+      "scores": [
+        7,
+        3,
+        7,
+        7
+      ],
+      "top": [
+        "direct",
+        "expressive",
+        "amiable"
+      ],
+      "entries": [
+        {
+          "key": "direct",
+          "primary": [
+            "C-01-A",
+            "C-05-A"
+          ],
+          "aux": [
+            "C-02-A"
+          ],
+          "shown": [
+            "C-01-A",
+            "C-05-A"
+          ],
+          "hidden": [
+            "C-02-A"
+          ],
+          "example": "先说自己能做什么、什么时候做完，再问同伴来不来得及。",
+          "action": "我先整理一页提纲，今晚发到群里。大家明早一起看，来得及吗？"
+        },
+        {
+          "key": "expressive",
+          "primary": [
+            "C-03-A",
+            "C-06-B"
+          ],
+          "aux": [
+            "C-04-A"
+          ],
+          "shown": [
+            "C-03-A",
+            "C-06-B"
+          ],
+          "hidden": [
+            "C-04-A"
+          ],
+          "example": "把感受留在自己身上，给朋友留出说话的地方。",
+          "action": "听到这里我有点心疼你。你当时是什么感受？"
+        },
+        {
+          "key": "amiable",
+          "primary": [
+            "C-04-A"
+          ],
+          "aux": [
+            "C-01-A",
+            "C-03-A",
+            "C-05-A",
+            "C-06-B"
+          ],
+          "shown": [
+            "C-04-A",
+            "C-01-A"
+          ],
+          "hidden": [
+            "C-03-A",
+            "C-05-A",
+            "C-06-B"
+          ],
+          "example": "先听对方担心的影响，再一起调整。",
+          "action": "这件事现在最让你担心的是什么？我们一起看看能怎么改。"
+        }
+      ]
+    },
+    "111114": {
+      "scores": [
+        10,
+        4,
+        4,
+        6
+      ],
+      "top": [
+        "direct"
+      ],
+      "entries": [
+        {
+          "key": "direct",
+          "primary": [
+            "C-01-A",
+            "C-05-A",
+            "C-06-D"
+          ],
+          "aux": [
+            "C-02-A"
+          ],
+          "shown": [
+            "C-01-A",
+            "C-05-A"
+          ],
+          "hidden": [
+            "C-06-D",
+            "C-02-A"
+          ],
+          "example": "先说自己能做什么、什么时候做完，再问同伴来不来得及。",
+          "action": "我先整理一页提纲，今晚发到群里。大家明早一起看，来得及吗？"
+        }
+      ]
+    },
+    "111124": {
+      "scores": [
+        7,
+        4,
+        7,
+        6
+      ],
+      "top": [
+        "direct",
+        "expressive"
+      ],
+      "entries": [
+        {
+          "key": "direct",
+          "primary": [
+            "C-01-A",
+            "C-06-D"
+          ],
+          "aux": [
+            "C-02-A"
+          ],
+          "shown": [
+            "C-01-A",
+            "C-06-D"
+          ],
+          "hidden": [
+            "C-02-A"
+          ],
+          "example": "先说自己能做什么、什么时候做完，再问同伴来不来得及。",
+          "action": "我先整理一页提纲，今晚发到群里。大家明早一起看，来得及吗？"
+        },
+        {
+          "key": "expressive",
+          "primary": [
+            "C-03-A",
+            "C-05-B"
+          ],
+          "aux": [
+            "C-04-A"
+          ],
+          "shown": [
+            "C-03-A",
+            "C-05-B"
+          ],
+          "hidden": [
+            "C-04-A"
+          ],
+          "example": "把感受留在自己身上，给朋友留出说话的地方。",
+          "action": "听到这里我有点心疼你。你当时是什么感受？"
+        }
+      ]
+    },
+    "111141": {
+      "scores": [
+        6,
+        9,
+        4,
+        5
+      ],
+      "top": [
+        "analytical"
+      ],
+      "entries": [
+        {
+          "key": "analytical",
+          "primary": [
+            "C-02-A",
+            "C-05-D",
+            "C-06-A"
+          ],
+          "aux": [],
+          "shown": [
+            "C-02-A",
+            "C-05-D"
+          ],
+          "hidden": [
+            "C-06-A"
+          ],
+          "example": "核对手边这份记录的出处，再请大家一起看。",
+          "action": "这里可能还要确认一下。咱们看的原表是同一个版本吗？"
+        }
+      ]
+    },
+    "111311": {
+      "scores": [
+        9,
+        9,
+        3,
+        3
+      ],
+      "top": [
+        "direct",
+        "analytical"
+      ],
+      "entries": [
+        {
+          "key": "direct",
+          "primary": [
+            "C-01-A",
+            "C-05-A"
+          ],
+          "aux": [
+            "C-02-A",
+            "C-04-C",
+            "C-06-A"
+          ],
+          "shown": [
+            "C-01-A",
+            "C-05-A"
+          ],
+          "hidden": [
+            "C-02-A",
+            "C-04-C",
+            "C-06-A"
+          ],
+          "example": "先说自己能做什么、什么时候做完，再问同伴来不来得及。",
+          "action": "我先整理一页提纲，今晚发到群里。大家明早一起看，来得及吗？"
+        },
+        {
+          "key": "analytical",
+          "primary": [
+            "C-02-A",
+            "C-04-C",
+            "C-06-A"
+          ],
+          "aux": [],
+          "shown": [
+            "C-02-A",
+            "C-04-C"
+          ],
+          "hidden": [
+            "C-06-A"
+          ],
+          "example": "核对手边这份记录的出处，再请大家一起看。",
+          "action": "这里可能还要确认一下。咱们看的原表是同一个版本吗？"
+        }
+      ]
+    },
+    "112111": {
+      "scores": [
+        8,
+        6,
+        2,
+        8
+      ],
+      "top": [
+        "direct",
+        "amiable"
+      ],
+      "entries": [
+        {
+          "key": "direct",
+          "primary": [
+            "C-01-A",
+            "C-05-A"
+          ],
+          "aux": [
+            "C-02-A",
+            "C-06-A"
+          ],
+          "shown": [
+            "C-01-A",
+            "C-05-A"
+          ],
+          "hidden": [
+            "C-02-A",
+            "C-06-A"
+          ],
+          "example": "先说自己能做什么、什么时候做完，再问同伴来不来得及。",
+          "action": "我先整理一页提纲，今晚发到群里。大家明早一起看，来得及吗？"
+        },
+        {
+          "key": "amiable",
+          "primary": [
+            "C-03-B",
+            "C-04-A"
+          ],
+          "aux": [
+            "C-01-A",
+            "C-05-A"
+          ],
+          "shown": [
+            "C-03-B",
+            "C-04-A"
+          ],
+          "hidden": [
+            "C-01-A",
+            "C-05-A"
+          ],
+          "example": "等朋友讲完，再问现在需要什么。",
+          "action": "你想让我再听一会儿，还是想一起商量接下来怎么办？"
+        }
+      ]
+    },
+    "121141": {
+      "scores": [
+        8,
+        7,
+        4,
+        5
+      ],
+      "top": [
+        "direct"
+      ],
+      "entries": [
+        {
+          "key": "direct",
+          "primary": [
+            "C-01-A",
+            "C-02-B"
+          ],
+          "aux": [
+            "C-05-D",
+            "C-06-A"
+          ],
+          "shown": [
+            "C-01-A",
+            "C-02-B"
+          ],
+          "hidden": [
+            "C-05-D",
+            "C-06-A"
+          ],
+          "example": "先说自己能做什么、什么时候做完，再问同伴来不来得及。",
+          "action": "我先整理一页提纲，今晚发到群里。大家明早一起看，来得及吗？"
+        }
+      ]
+    },
+    "132221": {
+      "scores": [
+        4,
+        3,
+        8,
+        9
+      ],
+      "top": [
+        "amiable"
+      ],
+      "entries": [
+        {
+          "key": "amiable",
+          "primary": [
+            "C-02-C",
+            "C-03-B"
+          ],
+          "aux": [
+            "C-01-A",
+            "C-04-B",
+            "C-05-B"
+          ],
+          "shown": [
+            "C-02-C",
+            "C-03-B"
+          ],
+          "hidden": [
+            "C-01-A",
+            "C-04-B",
+            "C-05-B"
+          ],
+          "example": "散会后找对方单独商量。",
+          "action": "刚才那个数字我这边有点出入。你现在方便一起对一下吗？"
+        }
+      ]
+    },
+    "141141": {
+      "scores": [
+        5,
+        6,
+        7,
+        6
+      ],
+      "top": [
+        "expressive"
+      ],
+      "entries": [
+        {
+          "key": "expressive",
+          "primary": [
+            "C-02-D",
+            "C-03-A"
+          ],
+          "aux": [
+            "C-04-A"
+          ],
+          "shown": [
+            "C-02-D",
+            "C-03-A"
+          ],
+          "hidden": [
+            "C-04-A"
+          ],
+          "example": "用一处具体差异说明你看到的情况。",
+          "action": "我看到的数字有点不同。比如这一栏，咱们一起对一下好吗？"
+        }
+      ]
+    },
+    "211123": {
+      "scores": [
+        2,
+        6,
+        8,
+        8
+      ],
+      "top": [
+        "expressive",
+        "amiable"
+      ],
+      "entries": [
+        {
+          "key": "expressive",
+          "primary": [
+            "C-03-A",
+            "C-05-B"
+          ],
+          "aux": [
+            "C-04-A",
+            "C-06-C"
+          ],
+          "shown": [
+            "C-03-A",
+            "C-05-B"
+          ],
+          "hidden": [
+            "C-04-A",
+            "C-06-C"
+          ],
+          "example": "把感受留在自己身上，给朋友留出说话的地方。",
+          "action": "听到这里我有点心疼你。你当时是什么感受？"
+        },
+        {
+          "key": "amiable",
+          "primary": [
+            "C-04-A",
+            "C-06-C"
+          ],
+          "aux": [
+            "C-03-A",
+            "C-05-B"
+          ],
+          "shown": [
+            "C-04-A",
+            "C-06-C"
+          ],
+          "hidden": [
+            "C-03-A",
+            "C-05-B"
+          ],
+          "example": "先听对方担心的影响，再一起调整。",
+          "action": "这件事现在最让你担心的是什么？我们一起看看能怎么改。"
+        }
+      ]
+    },
+    "211124": {
+      "scores": [
+        5,
+        7,
+        7,
+        5
+      ],
+      "top": [
+        "analytical",
+        "expressive"
+      ],
+      "entries": [
+        {
+          "key": "analytical",
+          "primary": [
+            "C-01-B",
+            "C-02-A"
+          ],
+          "aux": [
+            "C-06-D"
+          ],
+          "shown": [
+            "C-01-B",
+            "C-02-A"
+          ],
+          "hidden": [
+            "C-06-D"
+          ],
+          "example": "翻到上次的记录，挑两个可行的办法。",
+          "action": "我看了下记录，想到两个办法。咱们先一起试一轮，还是分头做？"
+        },
+        {
+          "key": "expressive",
+          "primary": [
+            "C-03-A",
+            "C-05-B"
+          ],
+          "aux": [
+            "C-04-A"
+          ],
+          "shown": [
+            "C-03-A",
+            "C-05-B"
+          ],
+          "hidden": [
+            "C-04-A"
+          ],
+          "example": "把感受留在自己身上，给朋友留出说话的地方。",
+          "action": "听到这里我有点心疼你。你当时是什么感受？"
+        }
+      ]
+    },
+    "211134": {
+      "scores": [
+        5,
+        7,
+        5,
+        7
+      ],
+      "top": [
+        "analytical",
+        "amiable"
+      ],
+      "entries": [
+        {
+          "key": "analytical",
+          "primary": [
+            "C-01-B",
+            "C-02-A"
+          ],
+          "aux": [
+            "C-06-D"
+          ],
+          "shown": [
+            "C-01-B",
+            "C-02-A"
+          ],
+          "hidden": [
+            "C-06-D"
+          ],
+          "example": "翻到上次的记录，挑两个可行的办法。",
+          "action": "我看了下记录，想到两个办法。咱们先一起试一轮，还是分头做？"
+        },
+        {
+          "key": "amiable",
+          "primary": [
+            "C-04-A",
+            "C-05-C"
+          ],
+          "aux": [
+            "C-03-A"
+          ],
+          "shown": [
+            "C-04-A",
+            "C-05-C"
+          ],
+          "hidden": [
+            "C-03-A"
+          ],
+          "example": "先听对方担心的影响，再一起调整。",
+          "action": "这件事现在最让你担心的是什么？我们一起看看能怎么改。"
+        }
+      ]
+    },
+    "212212": {
+      "scores": [
+        5,
+        6,
+        7,
+        6
+      ],
+      "top": [
+        "expressive"
+      ],
+      "entries": [
+        {
+          "key": "expressive",
+          "primary": [
+            "C-04-B",
+            "C-06-B"
+          ],
+          "aux": [
+            "C-03-B"
+          ],
+          "shown": [
+            "C-04-B",
+            "C-06-B"
+          ],
+          "hidden": [
+            "C-03-B"
+          ],
+          "example": "说出听到消息时的心情，也讲清你的用意。",
+          "action": "听你这么说，我有点着急。我想跟你一起把卡住的地方找出来。"
+        }
+      ]
+    },
+    "234312": {
+      "scores": [
+        6,
+        9,
+        4,
+        5
+      ],
+      "top": [
+        "analytical"
+      ],
+      "entries": [
+        {
+          "key": "analytical",
+          "primary": [
+            "C-01-B",
+            "C-03-D",
+            "C-04-C"
+          ],
+          "aux": [],
+          "shown": [
+            "C-01-B",
+            "C-03-D"
+          ],
+          "hidden": [
+            "C-04-C"
+          ],
+          "example": "翻到上次的记录，挑两个可行的办法。",
+          "action": "我看了下记录，想到两个办法。咱们先一起试一轮，还是分头做？"
+        }
+      ]
+    },
+    "241113": {
+      "scores": [
+        4,
+        3,
+        8,
+        9
+      ],
+      "top": [
+        "amiable"
+      ],
+      "entries": [
+        {
+          "key": "amiable",
+          "primary": [
+            "C-04-A",
+            "C-06-C"
+          ],
+          "aux": [
+            "C-02-D",
+            "C-03-A",
+            "C-05-A"
+          ],
+          "shown": [
+            "C-04-A",
+            "C-06-C"
+          ],
+          "hidden": [
+            "C-02-D",
+            "C-03-A",
+            "C-05-A"
+          ],
+          "example": "先听对方担心的影响，再一起调整。",
+          "action": "这件事现在最让你担心的是什么？我们一起看看能怎么改。"
+        }
+      ]
+    },
+    "444314": {
+      "scores": [
+        8,
+        7,
+        4,
+        5
+      ],
+      "top": [
+        "direct"
+      ],
+      "entries": [
+        {
+          "key": "direct",
+          "primary": [
+            "C-05-A",
+            "C-06-D"
+          ],
+          "aux": [
+            "C-03-D",
+            "C-04-C"
+          ],
+          "shown": [
+            "C-05-A",
+            "C-06-D"
+          ],
+          "hidden": [
+            "C-03-D",
+            "C-04-C"
+          ],
+          "example": "接住对方的好意，坦白说出自己的需要。",
+          "action": "谢谢你惦记我！这份礼物我暂时用不上，心意我收到了。"
+        }
+      ]
+    }
+  },
+  "openings": {
+    "counts": {
+      "presets": 12,
+      "pickers": 5092,
+      "events": 13624,
+      "entries": 5104,
+      "lines": 13636,
+      "extraPrimary": 3440,
+      "coWinners": 2004,
+      "secondaryShownExcluded": 12
+    },
+    "choice": {
+      "labels": [
+        "1. 群里分工",
+        "2. 数字有出入",
+        "3. 朋友倾诉",
+        "4. 方案受阻",
+        "5. 收到礼物",
+        "6. 观点不同"
+      ],
+      "revealed": 3440,
+      "alreadyVisible": 10184,
+      "clearedOnReturn": 2744,
+      "byOption": {
+        "C-06-D": {
+          "quote": "第 6 题你选了「当场用一句话说明自己想讨论的分歧」。",
+          "count": 369,
+          "witness": "111114"
+        },
+        "C-06-B": {
+          "quote": "第 6 题你选了「说出自己哪里不认同，再用一个例子解释为什么」。",
+          "count": 376,
+          "witness": "111122"
+        },
+        "C-06-C": {
+          "quote": "第 6 题你选了「等活动结束后私下请教讲者」。",
+          "count": 376,
+          "witness": "111133"
+        },
+        "C-06-A": {
+          "quote": "第 6 题你选了「先查一下支持不同看法的资料，准备一个问题」。",
+          "count": 367,
+          "witness": "111141"
+        },
+        "C-05-B": {
+          "quote": "第 5 题你选了「说说自己收到心意时的感受」。",
+          "count": 268,
+          "witness": "111221"
+        },
+        "C-05-D": {
+          "quote": "第 5 题你选了「先问它的用途，弄清怎么用之后再回应」。",
+          "count": 265,
+          "witness": "111341"
+        },
+        "C-05-A": {
+          "quote": "第 5 题你选了「当场感谢，并直接说明自己暂时用不上」。",
+          "count": 262,
+          "witness": "111411"
+        },
+        "C-05-C": {
+          "quote": "第 5 题你选了「先道谢，找合适的时间私下说明自己是否用得上」。",
+          "count": 268,
+          "witness": "112131"
+        },
+        "C-04-D": {
+          "quote": "第 4 题你选了「请对方说出最需要先改的一点」。",
+          "count": 158,
+          "witness": "113411"
+        },
+        "C-04-C": {
+          "quote": "第 4 题你选了「对照原来的约定，找出理解不一致的地方」。",
+          "count": 157,
+          "witness": "114311"
+        },
+        "C-03-C": {
+          "quote": "第 3 题你选了「问朋友要不要一起想一个下一步」。",
+          "count": 63,
+          "witness": "123111"
+        },
+        "C-04-A": {
+          "quote": "第 4 题你选了「先问对方最担心的影响，一起想怎样调整」。",
+          "count": 160,
+          "witness": "132111"
+        },
+        "C-04-B": {
+          "quote": "第 4 题你选了「讲清自己听到这件事时的感受和意图」。",
+          "count": 160,
+          "witness": "141211"
+        },
+        "C-03-D": {
+          "quote": "第 3 题你选了「先确认事情经过和仍不清楚的细节」。",
+          "count": 63,
+          "witness": "214111"
+        },
+        "C-03-A": {
+          "quote": "第 3 题你选了「说出自己听到后最明显的感受」。",
+          "count": 64,
+          "witness": "341111"
+        },
+        "C-03-B": {
+          "quote": "第 3 题你选了「先听完，再问朋友需要什么支持」。",
+          "count": 64,
+          "witness": "432111"
+        }
+      }
+    },
+    "issues": [],
+    "reviewed": [
+      {
+        "direction": "direct",
+        "choice": "先回建议的方案和预计时间",
+        "line": {
+          "optionId": "C-01-A",
+          "questionNumber": 1,
+          "topic": "群里分工",
+          "example": "先说自己能做什么、什么时候做完，再问同伴来不来得及。",
+          "action": "我先整理一页提纲，今晚发到群里。大家明早一起看，来得及吗？",
+          "strength": "说清时间，同伴就能安排接下来的一步。",
+          "limitation": "还没估好工作量时，可以先约个回话的时间。"
+        },
+        "count": 554,
+        "witness": "111111"
+      },
+      {
+        "direction": "analytical",
+        "choice": "看一下相关记录，再列出几个备选",
+        "line": {
+          "optionId": "C-01-B",
+          "questionNumber": 1,
+          "topic": "群里分工",
+          "example": "翻到上次的记录，挑两个可行的办法。",
+          "action": "我看了下记录，想到两个办法。咱们先一起试一轮，还是分头做？",
+          "strength": "把两个办法摆在一起，大家就能比较各自需要的时间。",
+          "limitation": "先确认这次的时间和人手是否有变化。"
+        },
+        "count": 538,
+        "witness": "211111"
+      },
+      {
+        "direction": "expressive",
+        "choice": "先说明自己愿意接手，再讲为什么这样想",
+        "line": {
+          "optionId": "C-01-C",
+          "questionNumber": 1,
+          "topic": "群里分工",
+          "example": "说说你为什么想接手。",
+          "action": "我想来试试，正好也想把这件事的来龙去脉弄清楚。",
+          "strength": "别人能听到你的意愿，也知道你为什么感兴趣。",
+          "limitation": "如果已有同伴在做，可以先问哪里需要搭把手。"
+        },
+        "count": 592,
+        "witness": "311111"
+      },
+      {
+        "direction": "amiable",
+        "choice": "先问受影响的伙伴怎么看，再回到群里",
+        "line": {
+          "optionId": "C-01-D",
+          "questionNumber": 1,
+          "topic": "群里分工",
+          "example": "先私下问一句，再确认哪些话可以带回群里。",
+          "action": "这样改会影响你的安排吗？你希望我怎么跟大家说？",
+          "strength": "受影响的人有机会先说出自己的顾虑。",
+          "limitation": "转述前和本人核对，只说对方同意分享的部分。"
+        },
+        "count": 616,
+        "witness": "411111"
+      },
+      {
+        "direction": "analytical",
+        "choice": "核对来源之后再说「这里可能需要确认一下」",
+        "line": {
+          "optionId": "C-02-A",
+          "questionNumber": 2,
+          "topic": "数字有出入",
+          "example": "核对手边这份记录的出处，再请大家一起看。",
+          "action": "这里可能还要确认一下。咱们看的原表是同一个版本吗？",
+          "strength": "先找版本差异，能缩小要查的范围。",
+          "limitation": "版本相同时，再看看单位和统计时段。"
+        },
+        "count": 475,
+        "witness": "111141"
+      },
+      {
+        "direction": "direct",
+        "choice": "当场用一句话指出这个数字需要核对",
+        "line": {
+          "optionId": "C-02-B",
+          "questionNumber": 2,
+          "topic": "数字有出入",
+          "example": "如果一个数字会影响决定，先把讨论停在这里。",
+          "action": "这个数字要再核对一下，我们先看一眼原表好吗？",
+          "strength": "大家能在作决定前留出核对的时间。",
+          "limitation": "如果暂时查不到，约好由谁在什么时候补上。"
+        },
+        "count": 585,
+        "witness": "121111"
+      },
+      {
+        "direction": "amiable",
+        "choice": "讨论结束后找对方私下商量怎么核对",
+        "line": {
+          "optionId": "C-02-C",
+          "questionNumber": 2,
+          "topic": "数字有出入",
+          "example": "散会后找对方单独商量。",
+          "action": "刚才那个数字我这边有点出入。你现在方便一起对一下吗？",
+          "strength": "单独谈可以留出时间慢慢看两份记录。",
+          "limitation": "如果马上就要据此决定，可以先提醒大家暂缓。"
+        },
+        "count": 628,
+        "witness": "131111"
+      },
+      {
+        "direction": "expressive",
+        "choice": "说明这个数字与自己看到的有差异，并举例澄清",
+        "line": {
+          "optionId": "C-02-D",
+          "questionNumber": 2,
+          "topic": "数字有出入",
+          "example": "用一处具体差异说明你看到的情况。",
+          "action": "我看到的数字有点不同。比如这一栏，咱们一起对一下好吗？",
+          "strength": "点出具体一栏，对方可以直接找到差异。",
+          "limitation": "例子只能说明这一处，其他部分还可以一起看。"
+        },
+        "count": 571,
+        "witness": "141111"
+      },
+      {
+        "direction": "expressive",
+        "choice": "说出自己听到后最明显的感受",
+        "line": {
+          "optionId": "C-03-A",
+          "questionNumber": 3,
+          "topic": "朋友倾诉",
+          "example": "把感受留在自己身上，给朋友留出说话的地方。",
+          "action": "听到这里我有点心疼你。你当时是什么感受？",
+          "strength": "一句回应能让朋友知道你在听。",
+          "limitation": "朋友的感受可能和你不同，先听对方怎么说。"
+        },
+        "count": 571,
+        "witness": "111112"
+      },
+      {
+        "direction": "amiable",
+        "choice": "先听完，再问朋友需要什么支持",
+        "line": {
+          "optionId": "C-03-B",
+          "questionNumber": 3,
+          "topic": "朋友倾诉",
+          "example": "等朋友讲完，再问现在需要什么。",
+          "action": "你想让我再听一会儿，还是想一起商量接下来怎么办？",
+          "strength": "朋友可以决定这次谈话需要哪种支持。",
+          "limitation": "如果对方也说不清，安静陪一会儿就好。"
+        },
+        "count": 628,
+        "witness": "112111"
+      },
+      {
+        "direction": "direct",
+        "choice": "问朋友要不要一起想一个下一步",
+        "line": {
+          "optionId": "C-03-C",
+          "questionNumber": 3,
+          "topic": "朋友倾诉",
+          "example": "先征求朋友的意见，再一起想办法。",
+          "action": "要不要一起想想，接下来哪一步能让你轻松一点？",
+          "strength": "朋友能决定现在要不要进入商量的阶段。",
+          "limitation": "如果朋友想接着说，先把办法放一放。"
+        },
+        "count": 585,
+        "witness": "113111"
+      },
+      {
+        "direction": "analytical",
+        "choice": "先确认事情经过和仍不清楚的细节",
+        "line": {
+          "optionId": "C-03-D",
+          "questionNumber": 3,
+          "topic": "朋友倾诉",
+          "example": "把没听清的一处问明白。",
+          "action": "我怕自己听岔了。你们是从哪一步开始有不同想法的？",
+          "strength": "确认先后顺序，能少一些猜测。",
+          "limitation": "如果朋友正难过，先听听感受，细节可以稍后再问。"
+        },
+        "count": 475,
+        "witness": "114111"
+      },
+      {
+        "direction": "amiable",
+        "choice": "先问对方最担心的影响，一起想怎样调整",
+        "line": {
+          "optionId": "C-04-A",
+          "questionNumber": 4,
+          "topic": "方案受阻",
+          "example": "先听对方担心的影响，再一起调整。",
+          "action": "这件事现在最让你担心的是什么？我们一起看看能怎么改。",
+          "strength": "听到具体顾虑，更容易找到要保留的部分。",
+          "limitation": "如果对方还在整理思路，可以约个时间再一起想。"
+        },
+        "count": 628,
+        "witness": "111112"
+      },
+      {
+        "direction": "expressive",
+        "choice": "讲清自己听到这件事时的感受和意图",
+        "line": {
+          "optionId": "C-04-B",
+          "questionNumber": 4,
+          "topic": "方案受阻",
+          "example": "说出听到消息时的心情，也讲清你的用意。",
+          "action": "听你这么说，我有点着急。我想跟你一起把卡住的地方找出来。",
+          "strength": "把着急的缘由说开，对方更容易听懂你的意图。",
+          "limitation": "说完停一停，让对方有时间补充情况。"
+        },
+        "count": 571,
+        "witness": "111212"
+      },
+      {
+        "direction": "analytical",
+        "choice": "对照原来的约定，找出理解不一致的地方",
+        "line": {
+          "optionId": "C-04-C",
+          "questionNumber": 4,
+          "topic": "方案受阻",
+          "example": "翻出当初的约定，核对一处可能的理解差异。",
+          "action": "咱们对着原来的约定看一遍吧。哪一步跟你当时想的不一样？",
+          "strength": "把两种理解摆到一起，更容易找到卡住的地方。",
+          "limitation": "如果条件已经变了，还要重新商量约定。"
+        },
+        "count": 475,
+        "witness": "111311"
+      },
+      {
+        "direction": "direct",
+        "choice": "请对方说出最需要先改的一点",
+        "line": {
+          "optionId": "C-04-D",
+          "questionNumber": 4,
+          "topic": "方案受阻",
+          "example": "请伙伴先挑出最想改的一点。",
+          "action": "要是今天只能先改一处，你最希望我们改哪里？",
+          "strength": "先确定一个着手点，讨论就容易开始。",
+          "limitation": "其他问题也可以记下来，约好下一次再看。"
+        },
+        "count": 585,
+        "witness": "111411"
+      },
+      {
+        "direction": "direct",
+        "choice": "当场感谢，并直接说明自己暂时用不上",
+        "line": {
+          "optionId": "C-05-A",
+          "questionNumber": 5,
+          "topic": "收到礼物",
+          "example": "接住对方的好意，坦白说出自己的需要。",
+          "action": "谢谢你惦记我！这份礼物我暂时用不上，心意我收到了。",
+          "strength": "对方能同时听到你的感谢和实际需要。",
+          "limitation": "如果旁边人多，具体原因可以留到私下再说。"
+        },
+        "count": 554,
+        "witness": "111111"
+      },
+      {
+        "direction": "expressive",
+        "choice": "说说自己收到心意时的感受",
+        "line": {
+          "optionId": "C-05-B",
+          "questionNumber": 5,
+          "topic": "收到礼物",
+          "example": "把收到心意时的感受说出来。",
+          "action": "刚认识就收到你的礼物，我挺惊喜的。谢谢你这份心意！",
+          "strength": "说出打动你的地方，感谢会更具体。",
+          "limitation": "换成自己的真实感受。需要婉拒时也可以直接说明。"
+        },
+        "count": 592,
+        "witness": "111121"
+      },
+      {
+        "direction": "amiable",
+        "choice": "先道谢，找合适的时间私下说明自己是否用得上",
+        "line": {
+          "optionId": "C-05-C",
+          "questionNumber": 5,
+          "topic": "收到礼物",
+          "example": "当面道谢，等两个人单独说话时再解释。",
+          "action": "刚才谢谢你了。我想单独跟你说一声，这个我眼下用不上。",
+          "strength": "私下说明给双方都留了回应的空间。",
+          "limitation": "需要当场决定是否收下时，先把自己的打算说清楚。"
+        },
+        "count": 616,
+        "witness": "111131"
+      },
+      {
+        "direction": "analytical",
+        "choice": "先问它的用途，弄清怎么用之后再回应",
+        "line": {
+          "optionId": "C-05-D",
+          "questionNumber": 5,
+          "topic": "收到礼物",
+          "example": "不太确定礼物怎么用时，先问一个小问题。",
+          "action": "谢谢你！能教教我这个怎么用吗？",
+          "strength": "了解用途后，你可以再决定怎么回应。",
+          "limitation": "如果已经决定婉拒，可以直接道谢并说明。"
+        },
+        "count": 538,
+        "witness": "111141"
+      },
+      {
+        "direction": "analytical",
+        "choice": "先查一下支持不同看法的资料，准备一个问题",
+        "line": {
+          "optionId": "C-06-A",
+          "questionNumber": 6,
+          "topic": "观点不同",
+          "example": "查过不同资料后，带着具体问题请教。",
+          "action": "我想核对一下适用范围。刚才提到的情况，换一群人还成立吗？",
+          "strength": "限定一个条件，有助于比较两种看法。",
+          "limitation": "记不清出处时，先确认资料再引用。"
+        },
+        "count": 475,
+        "witness": "111141"
+      },
+      {
+        "direction": "expressive",
+        "choice": "说出自己哪里不认同，再用一个例子解释为什么",
+        "line": {
+          "optionId": "C-06-B",
+          "questionNumber": 6,
+          "topic": "观点不同",
+          "example": "如果分歧在适用范围，可以拿初学者举例。",
+          "action": "我不太同意把这个办法用在所有场合。比如刚上手的时候，会不会还需要别的帮助？",
+          "strength": "具体例子让人听得出你在讨论哪一点。",
+          "limitation": "一个例子未必适用于所有情况，也可以问问讲者的看法。"
+        },
+        "count": 571,
+        "witness": "111112"
+      },
+      {
+        "direction": "amiable",
+        "choice": "等活动结束后私下请教讲者",
+        "line": {
+          "optionId": "C-06-C",
+          "questionNumber": 6,
+          "topic": "观点不同",
+          "example": "等活动结束，先问讲者是否方便聊两句。",
+          "action": "我对刚才最后一点有点不同的想法。您现在方便聊两句吗？",
+          "strength": "单独请教能给分歧多一点讨论空间。",
+          "limitation": "对方要赶时间时，可以问能否改天再请教。"
+        },
+        "count": 628,
+        "witness": "111113"
+      },
+      {
+        "direction": "direct",
+        "choice": "当场用一句话说明自己想讨论的分歧",
+        "line": {
+          "optionId": "C-06-D",
+          "questionNumber": 6,
+          "topic": "观点不同",
+          "example": "用一句话划出你想讨论的分歧。",
+          "action": "我有个不同看法，能聊聊这个办法在哪些情况下会失效吗？",
+          "strength": "点出分歧的范围，讲者能直接回应。",
+          "limitation": "如果只剩很短的时间，先把例子留到会后。"
+        },
+        "count": 585,
+        "witness": "111114"
+      }
+    ]
+  }
+}

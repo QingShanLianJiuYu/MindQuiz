@@ -304,11 +304,108 @@ async function reflection(browser, digits, key) {
   } finally { await page.close(); }
 }
 
+async function conversation(browser, digits) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 }, locale: 'zh-CN',
+    hasTouch: true, reducedMotion: 'reduce' });
+  page.setDefaultTimeout(60000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    await page.addInitScript(installClipboard);
+    const modal = page.locator('#modal-content');
+    const press = action => modal.locator('[data-action="' + action + '"]').press('Enter');
+    await page.goto(catalog + 'tests/communication-style');
+    await press('start-test');
+    for (const d of digits) {
+      await modal.locator('[data-option-index="' + (Number(d) - 1) + '"]').press('Enter');
+      await press('next-question');
+    }
+    const cards = modal.locator('[data-result-key]');
+    await cards.first().waitFor();
+    const tie = digits === '111112';
+    const direct = modal.locator('[data-result-key=direct]');
+    const picker = direct.getByRole('combobox', { name: /场景.*先讲重点/ });
+    const line = direct.locator('.mq-action-note p');
+    const button = direct.locator('[data-action=candidate-copy-action]');
+    const status = direct.locator('.mq-action-note [role=status]');
+    const values = await picker.locator('option').evaluateAll(rows => rows.map(item => item.value));
+    assert.deepEqual(values, tie ? ['C-01-A','C-05-A'] : ['C-05-A','C-06-D']);
+    assert.equal(await cards.count(), tie ? 3 : 1);
+    const start = await line.innerText();
+    const blocks = direct.locator('[data-report-block]:not([data-report-block=evidence]) p');
+    const first = await blocks.allTextContents();
+    assert.equal(first.length, 4);
+    assert.match(start, tie ? /群里/ : /用不上/);
+    const others = modal.locator('[data-result-key]:not([data-result-key=direct]) .mq-action-note p');
+    const untouched = await others.allTextContents();
+    if (tie) {
+      const listen = modal.locator('[data-result-key=amiable]');
+      assert.equal(await listen.getByRole('combobox').count(), 0);
+      assert.match(await listen.locator('[data-report-block=example]').innerText(), /第 4 题/);
+      assert.match(await listen.locator('.mq-action-note p').innerText(), /担心/);
+    }
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    const fit = await picker.evaluate(menu => {
+      const probe = menu.cloneNode(true);
+      probe.style.cssText = 'width:max-content;max-width:none;position:fixed;visibility:hidden';
+      menu.after(probe);
+      const fits = menu.getBoundingClientRect().width >= probe.getBoundingClientRect().width;
+      probe.remove();
+      return fits;
+    });
+    assert.ok(fit, 'a selected topic must remain readable with doubled type');
+    await picker.focus();
+    await page.keyboard.press('Tab');
+    assert.ok(await button.evaluate(el => el === document.activeElement));
+    await page.evaluate(() => { window.copyTest.mode = 'wait'; });
+    await button.press('Enter');
+    await status.filter({ hasText: '复制中' }).waitFor();
+    await picker.selectOption(values[1]);
+    await picker.selectOption(values[0]);
+    await page.evaluate(() => {
+      window.copyTest.reject(new DOMException('Late denial', 'NotAllowedError'));
+      window.copyTest.mode = 'ok';
+    });
+    assert.equal(await status.textContent(), '');
+    await picker.selectOption(values[1]);
+    const second = await line.innerText();
+    assert.match(second, tie ? /用不上/ : /不同看法/);
+    assert.ok((await blocks.allTextContents()).every((item, index) => item !== first[index]));
+    assert.deepEqual(await others.allTextContents(), untouched);
+    assert.equal(await modal.evaluate(el => el.scrollWidth <= el.clientWidth), true);
+    await button.tap();
+    await status.filter({ hasText: /已复制/ }).waitFor();
+    assert.deepEqual(await page.evaluate(() => [window.copyTest.writes, window.copyTest.attempts]), [[start, second], []]);
+    await press('candidate-share');
+    await modal.locator('.mq-share-preview canvas').waitFor();
+    assert.ok(!(await modal.innerText()).includes(second));
+    await press('candidate-share-back');
+    assert.equal(await picker.inputValue(), values[1]);
+    assert.equal(await line.innerText(), second);
+    assert.equal(await status.textContent(), '');
+    await press('candidate-save');
+    await modal.locator('.mq-report-tools [role=status]').filter({ hasText: /已保存.*通用建议/ }).waitFor();
+    assert.equal(await picker.inputValue(), values[1]);
+    const raw = await read(page);
+    assert.equal(JSON.parse(raw)[0].version.report, 'communication-style-p02-r02-report-v4');
+    assert.ok(!raw.includes(start) && !raw.includes(second) && !raw.includes('C-0'));
+    await page.goto(history);
+    await page.locator('[data-action=candidate-history][data-record-id=communication-style]').press('Enter');
+    await modal.locator('button[data-history-practice]').first().press('Enter');
+    assert.match(await modal.innerText(), /今晚发。你最担心哪一步/);
+    assert.ok(!(await modal.innerText()).includes(second));
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ conversation: digits, values, saved: 'summary', invitation: true, lateDenial: true }));
+  } finally { await page.close(); }
+}
+
 let browser;
 try {
   browser = await engine.launch({ executablePath });
   console.log(JSON.stringify({ scope: internal ? 'C' : 'A', engine: engine.name(), version: browser.version(),
     digest: createHash('sha256').update(manifest).digest('hex') }));
+  await conversation(browser, '444314');
+  await conversation(browser, '111112');
   await reflection(browser, '143112', 'freedom');
   await reflection(browser, '344134', 'relational');
   await check(browser, 'CDBADBBCAC', ['fox']);

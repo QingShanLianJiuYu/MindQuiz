@@ -37,3 +37,18 @@ python3 -I docs/evidence/v418/fetch/offline.py scripts/candidate-delivery/Rebuil
 ```
 
 [固定脚本与摘要](owner-guide.json)由 [RC15](../../RC15.md) 引用。脚本 62154d5，产品 c4137a1。指南与任务版本检查 2 项通过。托管和原命令实测分开登记。
+
+### 固定命令与托管检查
+
+[指南 8a2cad5](https://github.com/QingShanLianJiuYu/MindQuiz/blob/8a2cad5689c2f5808a902b6376192c42a611cbf3/docs/RC15.md) 的 [Windows](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52278082709/job/161671233196) 使用 PowerShell 7.6.11。核对 8 个入口的实际回执，包括 46 文件的默认 five 和 92 文件的 v32。工作台单独启动，复用十二项清单。同屏练习固定在 be2e3ad，独立 15 文件。入口均返回 200，外部 Host 为 403，POST 为 405。此项仅验证自动化复建和本地访问边界。
+
+产品 c4137a1 的 [Linux](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52277045480/job/161667756842) 6 组通过。从独立候选作业提取[草稿检查](hosted.json)和[报告与工作台回执](views.json)。核对五项与十二项的实际摘要。两内核各跑两种制品，每组 32 个草稿场景、关系练习禁存、狐狸与三向并列复制，以及 143112 和 344134 的分享隔离与摘要建议。Linux WebKit 的对照文本和报告都未收到原生复制事件，只验证手动选区与模拟剪贴板。两内核各有 18 份迁移回执，含幸福来源 v4 的完整稿和进度稿，文件摘要跨内核一致。
+
+[旧版失败](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52274892199)保留。新源码的桌面、平板与窄屏版本说明在独立制品及受控入口都验证了正反方向与首尾循环。见[修复过程](../v417/README.md)。
+
+[干净检出与回退](rollback/README.md)检查 8a2cad5 的指南与历史固定物，另跑 V4.16、V4.18、V4.16、V4.18 的同源切换。[回退时](rollback/416-v5-history.png)只读新版摘要信息，[恢复后](rollback/418-v5-history.png)能再查看 v5 两条行动。三次两题进度续答均保持原选项。
+
+[Windows 八入口回执](windows.json)与[原始命令](owner-guide.json)分开留存。Linux PowerShell 7.4.19 在带中文和空格的隔离目录分别下载、核对脚本、检出、构建和前台启动 five、v32、workbench。三次真实 Ctrl+C 后退出码 0，端口关闭，临时构建目录已清理。没有替代本人 Windows 实机或正式签收。
+
+- 默认五项 [Chromium](launch/five-chromium.jsonl)、[WebKit](launch/five-webkit.jsonl) 分别核对页面实际收到的静态资源，修改选项、保留两题再恢复，实答狐狸纯辅 7 分并查看历史。两个内核各核对邀请卡和主动加入角色后的 PNG 文件摘要。
+- [十二项](launch/v32-chromium.jsonl)在 Chromium 复核隔离目录、实际资源和两题续答。[工作台](launch/workbench.jsonl)实测入口、脚本、无效权重拒绝和修改、导出、重导、恢复。其余入口的本轮 Windows 检查未替代真机和人工交互验收。

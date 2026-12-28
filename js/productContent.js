@@ -301,7 +301,7 @@ const communicationStyle = defineCandidate({
     limitation: '当安排也影响到你时，听完之后给出你能接受的选项。',
     action: '可以问「现在你想我先听一会儿，还是一起想一个下一步？」',
   },
-}, { reportRevision: 3 });
+}, { reportRevision: 4 });
 
 const happinessSource = defineCandidate({
   id: 'happiness-source',
@@ -401,6 +401,81 @@ const candidateTests = {
 
 export function getCandidateTest(id) {
   return Object.hasOwn(candidateTests, id) ? candidateTests[id] : null;
+}
+
+// Practice lines for communication report v4. Only a chosen primary option
+// can supply a line. These examples never enter the quiz or a saved summary.
+const conversations = {
+  'C-01': '群里分工',
+  'C-02': '数字有出入',
+  'C-03': '朋友倾诉',
+  'C-04': '方案受阻',
+  'C-05': '收到礼物',
+  'C-06': '观点不同',
+};
+
+const openings = {
+  'C-01-A': ['先说自己能做什么、什么时候做完，再问同伴来不来得及。', '我先整理一页提纲，今晚发到群里。大家明早一起看，来得及吗？',
+    '说清时间，同伴就能安排接下来的一步。', '还没估好工作量时，可以先约个回话的时间。'],
+  'C-01-B': ['翻到上次的记录，挑两个可行的办法。', '我看了下记录，想到两个办法。咱们先一起试一轮，还是分头做？',
+    '把两个办法摆在一起，大家就能比较各自需要的时间。', '先确认这次的时间和人手是否有变化。'],
+  'C-01-C': ['说说你为什么想接手。', '我想来试试，正好也想把这件事的来龙去脉弄清楚。',
+    '别人能听到你的意愿，也知道你为什么感兴趣。', '如果已有同伴在做，可以先问哪里需要搭把手。'],
+  'C-01-D': ['先私下问一句，再确认哪些话可以带回群里。', '这样改会影响你的安排吗？你希望我怎么跟大家说？',
+    '受影响的人有机会先说出自己的顾虑。', '转述前和本人核对，只说对方同意分享的部分。'],
+
+  'C-02-A': ['核对手边这份记录的出处，再请大家一起看。', '这里可能还要确认一下。咱们看的原表是同一个版本吗？',
+    '先找版本差异，能缩小要查的范围。', '版本相同时，再看看单位和统计时段。'],
+  'C-02-B': ['如果一个数字会影响决定，先把讨论停在这里。', '这个数字要再核对一下，我们先看一眼原表好吗？',
+    '大家能在作决定前留出核对的时间。', '如果暂时查不到，约好由谁在什么时候补上。'],
+  'C-02-C': ['散会后找对方单独商量。', '刚才那个数字我这边有点出入。你现在方便一起对一下吗？',
+    '单独谈可以留出时间慢慢看两份记录。', '如果马上就要据此决定，可以先提醒大家暂缓。'],
+  'C-02-D': ['用一处具体差异说明你看到的情况。', '我看到的数字有点不同。比如这一栏，咱们一起对一下好吗？',
+    '点出具体一栏，对方可以直接找到差异。', '例子只能说明这一处，其他部分还可以一起看。'],
+
+  'C-03-A': ['把感受留在自己身上，给朋友留出说话的地方。', '听到这里我有点心疼你。你当时是什么感受？',
+    '一句回应能让朋友知道你在听。', '朋友的感受可能和你不同，先听对方怎么说。'],
+  'C-03-B': ['等朋友讲完，再问现在需要什么。', '你想让我再听一会儿，还是想一起商量接下来怎么办？',
+    '朋友可以决定这次谈话需要哪种支持。', '如果对方也说不清，安静陪一会儿就好。'],
+  'C-03-C': ['先征求朋友的意见，再一起想办法。', '要不要一起想想，接下来哪一步能让你轻松一点？',
+    '朋友能决定现在要不要进入商量的阶段。', '如果朋友想接着说，先把办法放一放。'],
+  'C-03-D': ['把没听清的一处问明白。', '我怕自己听岔了。你们是从哪一步开始有不同想法的？',
+    '确认先后顺序，能少一些猜测。', '如果朋友正难过，先听听感受，细节可以稍后再问。'],
+
+  'C-04-A': ['先听对方担心的影响，再一起调整。', '这件事现在最让你担心的是什么？我们一起看看能怎么改。',
+    '听到具体顾虑，更容易找到要保留的部分。', '如果对方还在整理思路，可以约个时间再一起想。'],
+  'C-04-B': ['说出听到消息时的心情，也讲清你的用意。', '听你这么说，我有点着急。我想跟你一起把卡住的地方找出来。',
+    '把着急的缘由说开，对方更容易听懂你的意图。', '说完停一停，让对方有时间补充情况。'],
+  'C-04-C': ['翻出当初的约定，核对一处可能的理解差异。', '咱们对着原来的约定看一遍吧。哪一步跟你当时想的不一样？',
+    '把两种理解摆到一起，更容易找到卡住的地方。', '如果条件已经变了，还要重新商量约定。'],
+  'C-04-D': ['请伙伴先挑出最想改的一点。', '要是今天只能先改一处，你最希望我们改哪里？',
+    '先确定一个着手点，讨论就容易开始。', '其他问题也可以记下来，约好下一次再看。'],
+
+  'C-05-A': ['接住对方的好意，坦白说出自己的需要。', '谢谢你惦记我！这份礼物我暂时用不上，心意我收到了。',
+    '对方能同时听到你的感谢和实际需要。', '如果旁边人多，具体原因可以留到私下再说。'],
+  'C-05-B': ['把收到心意时的感受说出来。', '刚认识就收到你的礼物，我挺惊喜的。谢谢你这份心意！',
+    '说出打动你的地方，感谢会更具体。', '换成自己的真实感受。需要婉拒时也可以直接说明。'],
+  'C-05-C': ['当面道谢，等两个人单独说话时再解释。', '刚才谢谢你了。我想单独跟你说一声，这个我眼下用不上。',
+    '私下说明给双方都留了回应的空间。', '需要当场决定是否收下时，先把自己的打算说清楚。'],
+  'C-05-D': ['不太确定礼物怎么用时，先问一个小问题。', '谢谢你！能教教我这个怎么用吗？',
+    '了解用途后，你可以再决定怎么回应。', '如果已经决定婉拒，可以直接道谢并说明。'],
+
+  'C-06-A': ['查过不同资料后，带着具体问题请教。', '我想核对一下适用范围。刚才提到的情况，换一群人还成立吗？',
+    '限定一个条件，有助于比较两种看法。', '记不清出处时，先确认资料再引用。'],
+  'C-06-B': ['如果分歧在适用范围，可以拿初学者举例。', '我不太同意把这个办法用在所有场合。比如刚上手的时候，会不会还需要别的帮助？',
+    '具体例子让人听得出你在讨论哪一点。', '一个例子未必适用于所有情况，也可以问问讲者的看法。'],
+  'C-06-C': ['等活动结束，先问讲者是否方便聊两句。', '我对刚才最后一点有点不同的想法。您现在方便聊两句吗？',
+    '单独请教能给分歧多一点讨论空间。', '对方要赶时间时，可以问能否改天再请教。'],
+  'C-06-D': ['用一句话划出你想讨论的分歧。', '我有个不同看法，能聊聊这个办法在哪些情况下会失效吗？',
+    '点出分歧的范围，讲者能直接回应。', '如果只剩很短的时间，先把例子留到会后。'],
+};
+
+function conversationOpenings(contributions) {
+  return contributions.filter(row => row.primary && Object.hasOwn(openings, row.optionId)).map(row => {
+    const [example, action, strength, limitation] = openings[row.optionId];
+    return { optionId: row.optionId, questionNumber: row.questionNumber, topic: conversations[row.questionId],
+      example, action, strength, limitation };
+  });
 }
 
 // Reflection v5. The two visible choices may omit a later primary answer.
@@ -566,7 +641,9 @@ export function buildCandidateReport(test, result, answers) {
   const numbered = counted || (test.reportKind === 'character' && [
       'spirit-animal-p02-r02-report-v3', 'spirit-animal-p02-r02-report-v4',
     ].includes(test.versions?.report)) ||
-    (test.reportKind === 'communication' && test.versions?.report === 'communication-style-p02-r02-report-v3') ||
+    (test.reportKind === 'communication' && [
+      'communication-style-p02-r02-report-v3', 'communication-style-p02-r02-report-v4',
+    ].includes(test.versions?.report)) ||
     (test.reportKind === 'reflection' && [
       'happiness-source-p02-r02-report-v2', 'happiness-source-p02-r02-report-v3', 'happiness-source-p02-r02-report-v4',
       'happiness-source-p02-r02-report-v5',
@@ -641,6 +718,13 @@ export function buildCandidateReport(test, result, answers) {
           ...(numbered ? { questionNumber: questionNumbers.get(row.questionId) } : {}),
         })),
       };
+    }
+    if (test.reportKind === 'communication' && test.versions?.report === 'communication-style-p02-r02-report-v4') {
+      const lines = conversationOpenings(winner.basis.contributions);
+      if (lines.length) {
+        const { example, action, strength, limitation } = lines[0];
+        Object.assign(winner, { openings: lines, example, action, strength, limitation });
+      }
     }
     if (winner.action !== test.results[key].action) winner.personalAction = true;
     return winner;

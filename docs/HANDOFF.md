@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。先核对工作树、未提交与远端差异，执行 `node --test tests/ci/candidate-guide.test.mjs`。[V4.18](evidence/v418/README.md)产品 c4137a1，脚本 62154d5。核对 [Linux](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52277045480) 的并列焦点、复制和迁移，按 [RC15](RC15.md) 实测下载、启停与受测资源。对照 MQD-228 至 230 尚缺的回执，不把 Windows 托管检查计为本人验收。
+**当前断点**　codex/mindquiz-development。先核对工作树、未提交与远端差异，执行 `node --test tests/ci/candidate-guide.test.mjs`。[V4.18](evidence/v418/README.md)产品 c4137a1，脚本 62154d5，指南 8a2cad5。Linux 六组和 Windows 八入口通过，原命令三入口实测和回退见 MQD-230。开发中的 [V4.19](evidence/v419/README.md) 已完成两份沟通答卷对照，下一步核对 MQD-231 的实际受测提交、复制、迁移及双内核结果。本人验收仍未完成。
 
 **V4.16 对照**　产品 40796d0，脚本 09050c5，指南 7c0f694。[验证记录](evidence/v416/README.md)包括工作台首次下载要求用户名和关闭交互后的复测。
 
@@ -16,7 +16,7 @@
 
 ## 当前体验与研发恢复
 
-[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v416/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
+[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v418/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
 
 从仓库根目录开始，先读 [AGENTS](../AGENTS.md)。比对本地、远端及其他工作树，保护脏文件和未推送提交。研发使用 `codex/mindquiz-development`，目标仓库为 QingShanLianJiuYu/MindQuiz。
 

@@ -179,7 +179,7 @@ export function readCandidateHistory({ forClear = false } = {}) {
   }
 }
 
-// Exact public actions from a9c5c2b, 88f2ebd, 1b5d9db, c0a22d7 and 40796d0. These editions are only for reading
+// Exact public actions from a9c5c2b, 88f2ebd, 1b5d9db, c0a22d7, 40796d0 and c4137a1. These editions are only for reading
 // summaries, never for reconstructing answers or authorizing a new save.
 function freezePracticeEdition(id, name, versions, results) {
   for (const result of Object.values(results)) Object.freeze(result);
@@ -212,16 +212,16 @@ const previousPracticeEditions = Object.freeze([
     lion: { name: '狮子', action: '小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」' },
     snake: { name: '蛇', action: '信息不足又有人催回复时，试说「我还要核对一件事，今晚给你回复」。' },
   })),
-  freezePracticeEdition('communication-style', '你的沟通风格是什么？', {
+  ...[2, 3].map(revision => freezePracticeEdition('communication-style', '你的沟通风格是什么？', {
     content: 'communication-style-p02-r01-content-v1',
     scoring: 'p02-r01-weighted-highest-ties-v1',
-    report: 'communication-style-p02-r02-report-v2',
+    report: `communication-style-p02-r02-report-v${revision}`,
   }, {
     direct: { name: '先讲重点', action: '下次群里需要定分工，可以说「我先整理出一页提纲，今晚发。你最担心哪一步？」' },
     analytical: { name: '先核对信息', action: '看到两份记录不一致时，可以说「我这份写的是周四。我们先对一下日期，再决定按哪份安排？」' },
     expressive: { name: '先说感受与意图', action: '可以说「我有点担心时间太紧，因为人数还没确认。我们先确认谁能来吗？」' },
     amiable: { name: '先听清彼此需求', action: '可以问「现在你想我先听一会儿，还是一起想一个下一步？」' },
-  }),
+  })),
   ...[1, 2, 3, 4].map(revision => freezePracticeEdition('happiness-source', '你的幸福感来源于什么？', {
     content: 'happiness-source-p02-r01-content-v1',
     scoring: 'p02-r01-weighted-highest-ties-v1',

@@ -9,6 +9,39 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
   // Keep no draft bytes when the user previews a recommended test.
   const clearWarnings = new WeakMap();
 
+  // Keep the chosen line only for the life of this report. Each change
+  // gets a distinct identity, even if the reader switches away and back.
+  const practice = new WeakMap();
+
+  function prepareOpenings(winner) {
+    const entry = [...modalContent.querySelectorAll('[data-result-key]')]
+      .find(node => node.dataset.resultKey === winner.key);
+    const picker = entry.querySelector('.mq-conversation');
+    if (!picker) return;
+    function display(line) {
+      const cue = entry.querySelector('[data-practice-choice]');
+      const shown = winner.evidence.some(item => item.optionId === line.optionId);
+      const choice = winner.basis.contributions.find(row => row.optionId === line.optionId);
+      cue.hidden = shown;
+      cue.textContent = shown ? '' : `第 ${line.questionNumber} 题你选了「${choice.text}」。`;
+      for (const field of ['example', 'action', 'strength', 'limitation']) {
+        entry.querySelector(`[data-report-block="${field}"] p`).textContent = line[field];
+      }
+      entry.querySelector('.mq-copy-action [role="status"]').textContent = '';
+    }
+    const previous = practice.get(winner);
+    if (previous) {
+      picker.value = previous.line.optionId;
+      display(previous.line);
+    }
+    picker.addEventListener('change', () => {
+      const line = winner.openings.find(row => row.optionId === picker.value);
+      if (!line) return;
+      practice.set(winner, { line });
+      display(line);
+    });
+  }
+
   function sectionKey(section) {
     const entry = section.closest('[data-result-key], [data-near-key]');
     const direction = entry?.dataset.resultKey ?? entry?.dataset.nearKey ?? '';
@@ -32,6 +65,9 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
       notice: attempt.reportNotice,
       relatedTests,
     });
+    for (const winner of attempt.report.winners) {
+      if (winner.openings) prepareOpenings(winner);
+    }
     if (attempt.draftClearWarning) clearWarnings.set(attempt.report, attempt.draftClearWarning);
     const warning = clearWarnings.get(attempt.report);
     if (warning) {
@@ -71,6 +107,8 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
     const key = button.closest('[data-result-key]')?.dataset.resultKey;
     const winner = attempt.report.winners.find(row => row.key === key);
     if (!winner?.personalAction) return;
+    const choice = practice.get(winner);
+    const sameLine = () => current() && choice === practice.get(winner);
     const block = button.closest('.mq-action-note');
     const message = block.querySelector('[role="status"]');
     // Serialize writes even across tied characters. A new render has its own controls.
@@ -85,10 +123,10 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
     const initial = selection?.toString();
     message.textContent = '复制中';
     try {
-      await navigator.clipboard.writeText(winner.action);
-      if (current()) message.textContent = '已复制';
+      await navigator.clipboard.writeText(choice?.line.action ?? winner.action);
+      if (sameLine()) message.textContent = '已复制';
     } catch {
-      if (!current()) return;
+      if (!sameLine()) return;
       message.textContent = '请手动复制';
       // A late permission response must not change another selection.
       if (document.activeElement === button && selection && selection.toString() === initial) {

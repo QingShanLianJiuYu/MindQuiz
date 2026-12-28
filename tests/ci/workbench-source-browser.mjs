@@ -140,8 +140,22 @@ async function migrations(browser) {
     assert.ok(await page.locator('#welcome').isVisible());
     assert.deepEqual(prompts, []);
   }
-  const communication = await previous('communication-style', 'previous-conversation', 2,
+  const communicationV2 = await previous('communication-style', 'previous-conversation', 2,
     '50cf3c497f68ae463368d5c1bc317e2ecd71440882cd9cdd4fddb2c562dc01bb');
+  // Reproduce both 8a2cad5 downloads with the author's changed weight and advice.
+  // The draft revision (2/3) and the source report (v3) are independent.
+  const edited = fromTest(getCandidateTest('communication-style'));
+  edited.source.versions.report = 'communication-style-p02-r02-report-v3';
+  edited.revision = 2;
+  edited.questions[0].options[0].scores.amiable = 2;
+  edited.results.direct.action = '轮到你排值班表时，试着问「我先填周三，谁方便接周四？」';
+  const communicationV3 = await versionDraft(edited);
+  const communicationFiles = [
+    { ...json(communicationV3), name: 'communication-style-v2.json' },
+    { ...progress({ ...communicationV3, name: '', revision: 3 }), name: 'communication-style-v3-4c0bec747c.progress.json' },
+  ];
+  assert.equal(sha(communicationFiles[0].buffer), '9ce32b63546333114c52afe94b18bd7a5a0a1d4a45f2134b327129d0a3e74074');
+  assert.equal(sha(communicationFiles[1].buffer), '534ef763c78435a79d7a314d5953a1cacd6aae10a518a328f0d439b0c903c845');
   const previousHappiness = await archivedFile('53bcfe4', 'happiness-source-v1.json',
     'b891c1fffeb4f6031742a5933b254657474b16d53c10d4fc4c02e29fd6d7edbf');
   const happinessV2 = JSON.parse(previousHappiness.buffer);
@@ -180,6 +194,10 @@ async function migrations(browser) {
   // Changing either source axis or borrowing another report must fail
   // even with valid draft and progress digests.
   for (const [old, versions] of [
+    [communicationV2, { report: 'communication-style-p02-r02-report-v1' }],
+    [communicationV3, { content: 'communication-style-p02-r01-content-v2' }],
+    [communicationV3, { scoring: 'p02-r01-weighted-highest-ties-v2' }],
+    [communicationV3, { report: 'spirit-animal-p02-r02-report-v3' }],
     [team, { content: 'meeting-role-p02-r01-content-v1' }],
     [team, { scoring: 'p02-r01-weighted-highest-ties-v1' }],
     [team, { report: 'happiness-source-p02-r02-report-v2' }],
@@ -202,15 +220,18 @@ async function migrations(browser) {
       assert.deepEqual(prompts, []);
     }
   }
-  assert.match(await page.locator('details').filter({ has: page.locator('#upgrade-file') }).innerText(),
-    /幸福来源报告 v1、v2、v3、v4/);
+  const instructions = await page.locator('details').filter({ has: page.locator('#upgrade-file') }).innerText();
+  assert.match(instructions, /幸福来源报告 v1、v2、v3、v4/);
+  assert.match(instructions, /沟通风格报告 v2、v3/);
   const happyContent = 'happiness-source-workbench-content-f57d6672fc2e2a82a99c5db63b6f9c9ef7a995a68ffad6760d56a63253ad9e92';
-  for (const [old, version, content] of [
+  for (const [old, version, content, downloads] of [
     [original, 4, expected.versions.content], [archivedV2, 4, expected.versions.content],
     [animalV3, 4, expected.versions.content],
-    [communication, 3, 'previous-conversation-workbench-content-2a10e69e8d9ac913cdfc201d9f01e7bc5a1c8df6823c291a7a5eeff22f62c466'],
+    [communicationV2, 4, 'previous-conversation-workbench-content-fa8ba627b61d9df67fc737e942083369941b8aa3e12a40a2d2a73e60a095f5bb'],
+    [communicationV3, 4, 'communication-style-workbench-content-f270e67cf5f62f64a92cfd7c6dec3e4351333434f0664077adf20e02de6c8bb3',
+      communicationFiles],
     [happiness, 5, happyContent], [happinessV2, 5, happyContent],
-    [happinessV3, 5, happyContent], [happinessV4, 5, happyContent],
+    [happinessV3, 5, happyContent, v3Files], [happinessV4, 5, happyContent, v4Files],
     [team, 2, 'previous-team-workbench-content-ba2aeb980394786c09c0ad5d2acb4baf38484da50b81e824bfc0d1b767e22b1e'],
   ]) {
     const next = structuredClone(old);
@@ -218,7 +239,7 @@ async function migrations(browser) {
     next.source.versions.report = old.source.versions.report.replace(/v\d+$/u, 'v' + version);
     next.versions.content = content;
     const unfinished = old === happinessV4 ? v4Partial : { ...old, name: '', revision: old.revision + 1 };
-    const inputs = old === happinessV3 ? v3Files : old === happinessV4 ? v4Files : [json(old), progress(unfinished)];
+    const inputs = downloads ?? [json(old), progress(unfinished)];
     if (old === animalV3) {
       assert.equal(sha(inputs[1].buffer), 'a580e01f044035d42239de9a6be0e15ec4aad401f87a6e93caa183aac4629143');
     }
@@ -248,6 +269,10 @@ async function migrations(browser) {
         next.revision = unfinished.revision + 1;
         const saved = await download(page, true);
         assert.deepEqual(saved.buffer, progress({ ...unfinished, source: next.source, revision: next.revision }).buffer);
+        if (old === communicationV3) {
+          assert.equal(saved.name, 'communication-style-v4-08ca937ff5.progress.json');
+          assert.equal(sha(saved.buffer), '611b74da9a22dbbc907975d1d51d3c7020355f68c076ada23dd60fba6f796101');
+        }
         if (old === animalV3) {
           assert.equal(saved.name, 'spirit-animal-v5-6a6e67987d.progress.json');
           assert.equal(sha(saved.buffer), '8f76b97d77a3d07d5b55e8c16be99c0c1207267ca93ccb07c03ebefc3063f5a5');
@@ -267,6 +292,11 @@ async function migrations(browser) {
       }
       const full = await download(page);
       assert.deepEqual(JSON.parse(full.buffer), next);
+      if (old === communicationV3) {
+        assert.equal(sha(full.buffer), input === communicationFiles[0]
+          ? 'f8314e236b8ed1a27b91e8b75db574ac1728b9b50679aa7e85a6b52cdf9f230f'
+          : 'ba0c4fea958d3e888743ff5b7af3496509878c529052e31bef1b079618ef0ce8');
+      }
       if (old === animalV3) {
         assert.equal(sha(full.buffer), input === inputs[0]
           ? 'b5eeef08b579ee33886e5c046807eae503596669f21d8e48e01c70118d539ca9'
@@ -287,7 +317,7 @@ async function migrations(browser) {
       await choose(page, '#import-file', full);
       assert.match(await status(page), /草稿.*文件已核对/);
       assert.deepEqual((await download(page)).buffer, full.buffer);
-      if (old === happinessV3 || old === happinessV4 || old === animalV3) {
+      if (old === communicationV3 || old === happinessV3 || old === happinessV4 || old === animalV3) {
         await choose(page, '#upgrade-file', full);
         assert.match(await feedback(page), /当前版本请使用普通导入/);
         assert.deepEqual(prompts, []);

@@ -338,14 +338,26 @@ function reportEntry(test, winner, format, tied) {
         (winner.preferenceOnly || winner.secondaryRecall || winner.personalAction)) {
       heading = '想象一个你期待的片段';
     }
+    let picker = '';
+    if (winner.openings && key === 'example') {
+      const [first] = winner.openings;
+      const multiple = winner.openings.length > 1;
+      heading = multiple ? '选个场景试着说' : `第 ${first.questionNumber} 题 · ${text(first.topic)}`;
+      if (multiple) {
+        picker = `<select class="mq-conversation" aria-label="选个场景试着说 · ${text(winner.name)}">${winner.openings.map(row =>
+          `<option value="${text(row.optionId)}">${row.questionNumber}. ${text(row.topic)}</option>`).join('')}</select><span class="mq-hint" data-practice-choice hidden></span>`;
+      }
+    }
+    if (winner.openings && key === 'action') heading = '试读一句，换成自己的话';
     const decision = key === 'example' && winner.decisionFrom &&
       winner.basis.contributions.find(row => row.primary && row.questionId === winner.decisionFrom);
     const source = decision
       ? `<span class="mq-hint" data-decision-source>第 ${decision.questionNumber} 题也选了「${text(decision.text)}」，主分 +${decision.weight}。</span>`
       : '';
-    const content = key === 'evidence' ? reportEvidence(test, winner.evidence, winner.basis) : `<p>${text(winner[key])}</p>`;
+    const content = key === 'evidence' ? reportEvidence(test, winner.evidence, winner.basis) :
+      `<p${key === 'action' && winner.openings ? ' aria-live="polite" aria-atomic="true"' : ''}>${text(winner[key])}</p>`;
     return `<section class="mq-report-block${key === 'action' ? ' mq-action-note' : ''}" data-report-block="${key}">
-        <h4>${heading}</h4>${source}${content}
+        <h4>${heading}</h4>${picker}${source}${content}
         ${key === 'action' && winner.personalAction ? `
           <div class="mq-copy-action">
             <button type="button" class="mq-link" data-action="candidate-copy-action" aria-label="复制这条建议 · ${text(winner.name)}">复制这条建议</button>

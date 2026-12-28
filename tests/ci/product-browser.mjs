@@ -788,7 +788,7 @@ async function verifyHistory(page, site, filename, id, expected) {
   assert.equal(summary.testName, testName);
   assert.deepEqual(Object.keys(summary.version).sort(), ['content', 'report', 'scoring']);
   assert.ok(summary.winners.every(winner => Object.keys(winner).sort().join(',') === 'key,name'));
-  if (id === 'communication-style') assert.equal(summary.version.report, 'communication-style-p02-r02-report-v3');
+  if (id === 'communication-style') assert.equal(summary.version.report, 'communication-style-p02-r02-report-v4');
   if (id === 'happiness-source') assert.equal(summary.version.report, 'happiness-source-p02-r02-report-v5');
   assert.deepEqual(summary.winners.map(winner => winner.key).sort(), expected.keys, 'only the exact winner summaries are saved');
   if (id === 'ei-person' || id === 'meeting-role') {

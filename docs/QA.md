@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.19 · 选项、练习与旧稿
+
+[沟通复核](evidence/v419/README.md)在五项 4cef9194… 完成 Chromium、WebKit 大字实答与 4096 份枚举。`node --test tests/ci/product-content.test.mjs tests/ci/product-storage.test.mjs tests/ci/internal-candidate.test.mjs tests/ci/candidate-guide.test.mjs tests/ci/workbench-contract.test.mjs` 98 项通过。十二项 e4719d00… 已单独构建并校验。
+
 [固定脚本和下载对照](evidence/v418/README.md)包含 Linux PowerShell 7.4.19 的六组离线验证。另核对 62154d5 原命令的真实网络结果。
 
 ## V4.17 与 V4.18 · 并列和行动

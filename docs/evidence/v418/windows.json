@@ -1,0 +1,112 @@
+{
+  "run": 52278082709,
+  "job": 161671233196,
+  "checkout": "8a2cad5689c2f5808a902b6376192c42a611cbf3",
+  "ownerReceived": false,
+  "checks": [
+    {
+      "scope": "five",
+      "os": "Microsoft Windows NT 10.0.20348.0",
+      "pwsh": "7.6.11",
+      "source": "c4137a1cd23f1954def3f59ba7dc61c0da4157a7",
+      "manifestSha256": "6a67a564e9c6993e87e6717ed7a39d8059f218838def8c0f2d4336147ce1c785",
+      "files": 46,
+      "route": "/candidate/",
+      "loopback": "127.0.0.1",
+      "home": 200,
+      "foreignHost": 403,
+      "post": 405
+    },
+    {
+      "scope": "six",
+      "os": "Microsoft Windows NT 10.0.20348.0",
+      "pwsh": "7.6.11",
+      "source": "c4137a1cd23f1954def3f59ba7dc61c0da4157a7",
+      "manifestSha256": "ee0fb8b0f16ff3233985fbd85e4e1c2591aa88c3295a227eaf3f87c5113d1ae3",
+      "files": 52,
+      "route": "/candidate/",
+      "loopback": "127.0.0.1",
+      "home": 200,
+      "foreignHost": 403,
+      "post": 405
+    },
+    {
+      "scope": "v32",
+      "os": "Microsoft Windows NT 10.0.20348.0",
+      "pwsh": "7.6.11",
+      "source": "c4137a1cd23f1954def3f59ba7dc61c0da4157a7",
+      "manifestSha256": "565e58954ddff29c1981198ba8d30024b37cd17cebfc55c3bf71a2d0e5beafcd",
+      "files": 92,
+      "route": "/candidate/",
+      "loopback": "127.0.0.1",
+      "home": 200,
+      "foreignHost": 403,
+      "post": 405
+    },
+    {
+      "scope": "night-shop",
+      "os": "Microsoft Windows NT 10.0.20348.0",
+      "pwsh": "7.6.11",
+      "source": "c4137a1cd23f1954def3f59ba7dc61c0da4157a7",
+      "manifestSha256": "3df18aaff90e47f97ec560dba2e674698a14653d87ba1646519b2194fd8e6e10",
+      "files": 22,
+      "route": "/",
+      "loopback": "127.0.0.1",
+      "home": 200,
+      "foreignHost": 403,
+      "post": 405
+    },
+    {
+      "scope": "resume-task",
+      "os": "Microsoft Windows NT 10.0.20348.0",
+      "pwsh": "7.6.11",
+      "source": "c4137a1cd23f1954def3f59ba7dc61c0da4157a7",
+      "manifestSha256": "94514820246bc9e87b9791e740110ce24f908d51477f69959c217d3f9fdfa860",
+      "files": 20,
+      "route": "/",
+      "loopback": "127.0.0.1",
+      "home": 200,
+      "foreignHost": 403,
+      "post": 405
+    },
+    {
+      "scope": "rain-radio",
+      "os": "Microsoft Windows NT 10.0.20348.0",
+      "pwsh": "7.6.11",
+      "source": "c4137a1cd23f1954def3f59ba7dc61c0da4157a7",
+      "manifestSha256": "dadcd372b7cbec67dd01403fe9b95f01594a32f1b1d23380303437c400902686",
+      "files": 20,
+      "route": "/",
+      "loopback": "127.0.0.1",
+      "home": 200,
+      "foreignHost": 403,
+      "post": 405
+    },
+    {
+      "scope": "workbench",
+      "os": "Microsoft Windows NT 10.0.20348.0",
+      "pwsh": "7.6.11",
+      "source": "c4137a1cd23f1954def3f59ba7dc61c0da4157a7",
+      "manifestSha256": "565e58954ddff29c1981198ba8d30024b37cd17cebfc55c3bf71a2d0e5beafcd",
+      "files": 92,
+      "route": "/content-inspector/",
+      "loopback": "127.0.0.1",
+      "home": 200,
+      "foreignHost": 403,
+      "post": 405
+    },
+    {
+      "scope": "pair-turn",
+      "os": "Microsoft Windows NT 10.0.20348.0",
+      "pwsh": "7.6.11",
+      "source": "be2e3ad0f3bf5b5bc866e0a87c3197d854cfc75b",
+      "manifestSha256": null,
+      "files": 15,
+      "route": "/candidate/research/pair-turn/",
+      "loopback": "127.0.0.1",
+      "home": 200,
+      "foreignHost": 403,
+      "post": 405
+    }
+  ]
+}
