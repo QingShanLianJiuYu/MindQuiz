@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。先核对工作树与远端。执行 `node docs/evidence/v423/batch.mjs .`，预期 35 条通过。再用 `node --test tests/ci/product-storage.test.mjs` 核对一次拒绝后的新请求与延迟返回。查 [V4.23](evidence/v423/README.md) 四组各 44 条、社交报告 v2 历史与 22 个工作台升级。MQD-236 的 [RC15](RC15.md) 已固定产品 6bdeba8、脚本 151a670，待核托管及实际启停。内容包括 [预览返回](evidence/v421/README.md)、[社交恢复](evidence/v422/README.md)与清除回执。此前 94beb91 两组历史检查预期旧版而失败。
+**当前断点**　codex/mindquiz-development。先核对工作树、远端和在途托管。执行 `node --test tests/ci/product-expansion.test.mjs tests/ci/product-storage.test.mjs tests/ci/candidate-guide.test.mjs`。研发为[团队记录 v3](evidence/v424/README.md)，核对工作台两内核各 24 条升级。固定[指南](RC15.md) 1a08dd8、脚本 151a670、产品 6bdeba8。[六组与 Windows 八入口已过](evidence/v423/README.md)，继续核对 MQD-236 的原命令和实测记录。
 
 **V4.20 对照**　[当时的 RC15](https://github.com/QingShanLianJiuYu/MindQuiz/blob/c898c36ef9230367ee1cefc0523dcfdb1e9a2895/docs/RC15.md) 固定产品 87d6267，脚本 a935c98，指南 c898c36。查看[三次启动记录、托管八入口和回退](evidence/v420/README.md)。87d6267 的 Linux 十二项改写检查超时，按释放时机分开处理，查看后续实跑。
 

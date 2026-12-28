@@ -1,0 +1,44 @@
+{
+  "branch": "codex/mindquiz-development",
+  "guide": "1a08dd843961d9b082639ab31372c4ac59e36b74",
+  "script": "151a670310ba1a91b77a1e37796e480e2d7390a8",
+  "source": "6bdeba853ee191466446bebefb50a1ee7cf387ff",
+  "localClone": {
+    "baseGuide": "c898c36ef9230367ee1cefc0523dcfdb1e9a2895",
+    "sharedHardlinkedPacks": 1,
+    "incrementFrom": "local development clone",
+    "detachedHead": "1a08dd843961d9b082639ab31372c4ac59e36b74",
+    "shallow": false,
+    "alternates": false,
+    "cleanAfter": true
+  },
+  "independentRemoteDownload": false,
+  "reusedSourceCheckouts": true,
+  "reusedFiveBuilds": true,
+  "node": "v22.24.0",
+  "playwright": "1.56.1",
+  "browser": "chromium 141.0.7390.37",
+  "viewport": [
+    390,
+    844
+  ],
+  "privateActionTimeoutMs": 90000,
+  "steps": [
+    420,
+    423,
+    420,
+    423
+  ],
+  "verifiedBrowserResponses": 28,
+  "screenshotsReviewed": 9,
+  "distinctScreenshotDigests": 7,
+  "windowsTestedInThisRun": false,
+  "ownerReceived": false,
+  "sha256": {
+    "guide.tap": "6a0896e3ec5d09792559e11d33e8b2352b0a485fe3a86f6b7c3198ee8f167af4",
+    "pins.jsonl": "8a5ea354008f26993aa2a9cde6f93dc3e80a4248baa6b56ec17124c4409fb4d2",
+    "pins.py": "43429e14c9154c5eb31d3fa6e087c801fad1a9ab623fea252fda4b8498b2bbf6",
+    "rollback.mjs": "e485685c6c312b4f074646db4de89f9abd59d44a0c262b607a24c24c2c858bb6",
+    "run1.jsonl": "56c93e39299ea76aef54b74245df56189ab2dbd111f7ffb18c499b03d596e20a"
+  }
+}

@@ -193,7 +193,7 @@ for (const contract of contracts) {
     assert.deepEqual(quiz.versions, {
       content: `${contract.id}-p03-r01-content-v1`,
       scoring: `${contract.id}-p03-r01-scoring-v1`,
-      report: `${contract.id}-p03-r01-report-v2`,
+      report: `${contract.id}-p03-r01-report-v${contract === team ? 3 : 2}`,
     });
     quiz.questions.forEach((question, index) => {
       assert.equal(question.id, questionId(contract, index));
@@ -286,16 +286,15 @@ for (const contract of contracts) {
       assert.deepEqual(actual.scores, points, choices);
       assert.deepEqual(actual.report.winners.map(({ key }) => key), winners, choices);
       assert.deepEqual((actual.report.near ?? []).map(({ key }) => key), near, choices);
-      if (contract === social) {
-        for (const entry of [...actual.report.winners, ...actual.report.near ?? []]) {
-          const chosen = [...choices].flatMap((letter, i) => expectedKey(contract, i, letter) === entry.key
-            ? [questionId(contract, i) + '-' + letter] : []);
-          assert.deepEqual(entry.breaks.map(row => row.optionId), chosen, choices);
-          assert.equal(entry.action, entry.breaks[0].action);
-          assert.equal(entry.example, entry.breaks[0].example);
-          assert.ok(entry.personalAction && entry.basis.counted);
-          assert.ok(entry.breaks.every(row => row.topic && row.action && row.example && row.questionNumber > 0));
-        }
+      for (const entry of [...actual.report.winners, ...actual.report.near ?? []]) {
+        const lines = contract === social ? entry.breaks : entry.steps;
+        const chosen = [...choices].flatMap((letter, i) => expectedKey(contract, i, letter) === entry.key
+          ? [questionId(contract, i) + '-' + letter] : []);
+        assert.deepEqual(lines.map(row => row.optionId), chosen, choices);
+        assert.equal(entry.action, lines[0].action);
+        assert.equal(entry.example, lines[0].example);
+        assert.ok(entry.personalAction && entry.basis.counted);
+        assert.ok(lines.every(row => row.topic && row.action && row.example && row.questionNumber > 0));
       }
       totals.combinations++;
       if (winners.length === 1) count(totals.singleLeader, winners[0]);
@@ -348,5 +347,38 @@ test('ei-person: choose a break where the answers actually earned a point, prese
     assert.equal(entry.breaks, undefined);
     assert.equal(entry.action, quiz.results[entry.key].action);
     assert.equal(entry.basis.counted, true);
+  }
+});
+
+test('meeting-role: use the actual source of each point for a working note', () => {
+  const quiz = getCandidateTest(team.id);
+  const read = (letters, bank = quiz) => calculate(bank, attempt(bank, letters, true)).report;
+  const [framing] = read('AAAAA').winners;
+  assert.match(framing.steps[0].action, /碰头前.*明天/);
+  assert.match(framing.steps[2].action, /旧材料.*待补/);
+  const other = read('ABCCD').near.find(row => row.key === 'alternatives');
+  assert.match(other.action, /短示范.*分组试做.*示范一步/);
+  const [supplies] = read('ACBDC').winners;
+  const [publication] = read('ABCCD').winners;
+  assert.equal(supplies.key, 'verification');
+  assert.equal(publication.key, supplies.key);
+  assert.notEqual(supplies.action, publication.action);
+  assert.match(supplies.action, /工具.*人/);
+  assert.doesNotMatch(supplies.example, /通知/);
+  assert.match(supplies.steps[1].action, /库存/);
+  assert.match(publication.action, /通知.*时间.*地点/);
+  assert.match(publication.steps[1].action, /原书.*页/);
+  const [book] = read('CCACB').winners;
+  const [count] = read('CCABC').winners;
+  assert.deepEqual(book.evidence, count.evidence);
+  assert.deepEqual(book.steps.map(row => row.optionId), ['T-01-C', 'T-02-C', 'T-04-C']);
+  assert.equal(count.steps[2].optionId, 'T-05-C');
+  assert.notEqual(book.steps[2].action, count.steps[2].action);
+  for (const revision of [1, 2]) {
+    const prior = { ...quiz, versions: { ...quiz.versions, report: 'meeting-role-p03-r01-report-v' + revision } };
+    const [old] = read('CCABC', prior).winners;
+    assert.equal(old.steps, undefined);
+    assert.equal(old.action, quiz.results.verification.action);
+    assert.deepEqual(old.basis, count.basis);
   }
 });

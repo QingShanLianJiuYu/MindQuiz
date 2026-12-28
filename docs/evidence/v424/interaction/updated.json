@@ -1,0 +1,686 @@
+{
+  "source": {
+    "tests": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b",
+    "productContent": "70d939c4367aa09e2adf7f0cf31b69e28db8114e20d5c720881492cb2d926684",
+    "productTeamContent": "a808abf32fdd4cad7b6fb2b183428d3f5619e0c6ecb32d23f907846b7aa764df",
+    "productView": "6e28ccfcec77c83006f2f7c5b7b280e6f895c67441b4ab51fd63f70fd97fd44a",
+    "productReportPresentation": "ff6e7b626ef775002fa9fa6322e32b6b658e7b5e4650ffe89928b9cffaa9509b",
+    "productShare": "fd7392f9a00c4767b98dde87cc45eba7ad4c93e37c99a41971aa62f4c7a35d4d",
+    "productStorage": "ab96a0b08acb50e216dac4adcf004d72a071a104e67469842ff066e3fe1dde36"
+  },
+  "manifest": null,
+  "entrances": {
+    "count": 5,
+    "team": [
+      "meeting-role"
+    ],
+    "workbench": "same and changed IDs, author action intact in three vectors each",
+    "legacy": {
+      "name": "你是会议中的什么角色？",
+      "questions": 6
+    }
+  },
+  "version": {
+    "content": "meeting-role-p03-r01-content-v1",
+    "scoring": "meeting-role-p03-r01-scoring-v1",
+    "report": "meeting-role-p03-r01-report-v3"
+  },
+  "scope": "Node only. Generated HTML, event adapter and simulated clipboard. No browser interaction.",
+  "stats": {
+    "answers": 3125,
+    "groups": {
+      "tie5": 120,
+      "near3": 1200,
+      "tie2": 900,
+      "clear": 705,
+      "near1": 200
+    },
+    "cards": 4505,
+    "near": 3800,
+    "nearThird": 0,
+    "changes": 8825,
+    "revealed": 1015,
+    "reset": 905,
+    "copies": 9425,
+    "rerenders": 10,
+    "independentTiedChanges": 3600,
+    "singleSource": 600,
+    "history": 3125,
+    "share": 6250
+  },
+  "samples": {
+    "11111": {
+      "scores": {
+        "framing": 1,
+        "alternatives": 1,
+        "verification": 1,
+        "coordination": 1,
+        "handoff": 1
+      },
+      "top": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "near": [],
+      "options": {
+        "framing": [
+          "T-01-A"
+        ],
+        "alternatives": [
+          "T-04-B"
+        ],
+        "verification": [
+          "T-02-C"
+        ],
+        "coordination": [
+          "T-05-D"
+        ],
+        "handoff": [
+          "T-03-E"
+        ]
+      }
+    },
+    "11335": {
+      "scores": {
+        "framing": 1,
+        "alternatives": 1,
+        "verification": 2,
+        "coordination": 1,
+        "handoff": 0
+      },
+      "top": [
+        "verification"
+      ],
+      "near": [
+        "framing",
+        "alternatives",
+        "coordination"
+      ],
+      "options": {
+        "verification": [
+          "T-02-C",
+          "T-05-C"
+        ],
+        "framing": [
+          "T-01-A"
+        ],
+        "alternatives": [
+          "T-03-B"
+        ],
+        "coordination": [
+          "T-04-D"
+        ]
+      }
+    },
+    "14253": {
+      "scores": {
+        "framing": 5,
+        "alternatives": 0,
+        "verification": 0,
+        "coordination": 0,
+        "handoff": 0
+      },
+      "top": [
+        "framing"
+      ],
+      "near": [],
+      "options": {
+        "framing": [
+          "T-01-A",
+          "T-02-A",
+          "T-03-A",
+          "T-04-A",
+          "T-05-A"
+        ]
+      }
+    },
+    "15421": {
+      "scores": {
+        "framing": 1,
+        "alternatives": 1,
+        "verification": 2,
+        "coordination": 1,
+        "handoff": 0
+      },
+      "top": [
+        "verification"
+      ],
+      "near": [
+        "framing",
+        "alternatives",
+        "coordination"
+      ],
+      "options": {
+        "verification": [
+          "T-03-C",
+          "T-04-C"
+        ],
+        "framing": [
+          "T-01-A"
+        ],
+        "alternatives": [
+          "T-02-B"
+        ],
+        "coordination": [
+          "T-05-D"
+        ]
+      }
+    },
+    "22222": {
+      "scores": {
+        "framing": 1,
+        "alternatives": 1,
+        "verification": 1,
+        "coordination": 1,
+        "handoff": 1
+      },
+      "top": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "near": [],
+      "options": {
+        "framing": [
+          "T-03-A"
+        ],
+        "alternatives": [
+          "T-01-B"
+        ],
+        "verification": [
+          "T-04-C"
+        ],
+        "coordination": [
+          "T-02-D"
+        ],
+        "handoff": [
+          "T-05-E"
+        ]
+      }
+    },
+    "31215": {
+      "scores": {
+        "framing": 1,
+        "alternatives": 1,
+        "verification": 3,
+        "coordination": 0,
+        "handoff": 0
+      },
+      "top": [
+        "verification"
+      ],
+      "near": [],
+      "options": {
+        "verification": [
+          "T-01-C",
+          "T-02-C",
+          "T-05-C"
+        ]
+      }
+    },
+    "31224": {
+      "scores": {
+        "framing": 1,
+        "alternatives": 1,
+        "verification": 3,
+        "coordination": 0,
+        "handoff": 0
+      },
+      "top": [
+        "verification"
+      ],
+      "near": [],
+      "options": {
+        "verification": [
+          "T-01-C",
+          "T-02-C",
+          "T-04-C"
+        ]
+      }
+    },
+    "33333": {
+      "scores": {
+        "framing": 1,
+        "alternatives": 1,
+        "verification": 1,
+        "coordination": 1,
+        "handoff": 1
+      },
+      "top": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "near": [],
+      "options": {
+        "framing": [
+          "T-05-A"
+        ],
+        "alternatives": [
+          "T-03-B"
+        ],
+        "verification": [
+          "T-01-C"
+        ],
+        "coordination": [
+          "T-04-D"
+        ],
+        "handoff": [
+          "T-02-E"
+        ]
+      }
+    },
+    "44444": {
+      "scores": {
+        "framing": 1,
+        "alternatives": 1,
+        "verification": 1,
+        "coordination": 1,
+        "handoff": 1
+      },
+      "top": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "near": [],
+      "options": {
+        "framing": [
+          "T-02-A"
+        ],
+        "alternatives": [
+          "T-05-B"
+        ],
+        "verification": [
+          "T-03-C"
+        ],
+        "coordination": [
+          "T-01-D"
+        ],
+        "handoff": [
+          "T-04-E"
+        ]
+      }
+    },
+    "55555": {
+      "scores": {
+        "framing": 1,
+        "alternatives": 1,
+        "verification": 1,
+        "coordination": 1,
+        "handoff": 1
+      },
+      "top": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "near": [],
+      "options": {
+        "framing": [
+          "T-04-A"
+        ],
+        "alternatives": [
+          "T-02-B"
+        ],
+        "verification": [
+          "T-05-C"
+        ],
+        "coordination": [
+          "T-03-D"
+        ],
+        "handoff": [
+          "T-01-E"
+        ]
+      }
+    }
+  },
+  "variants": {
+    "T-01-A": {
+      "key": "framing",
+      "answer": "写一句这次碰头需要定下的问题。",
+      "topic": "旧书交换",
+      "example": "假如只有一张桌子，提前收来的书可能还得找地方放。",
+      "action": "为旧书交换做准备时，碰头前写下「旧书提前收，还是当天带来换？」请同伴确认，这是不是明天要定的问题。",
+      "positions": {
+        "first": 377,
+        "near": 160
+      },
+      "witness": "11111"
+    },
+    "T-01-B": {
+      "key": "alternatives",
+      "answer": "草拟两种摆放方式，标出它们的差别。",
+      "topic": "旧书交换",
+      "example": "把书按主题摆容易找书，按摊主摆容易找到换书的人。",
+      "action": "给旧书交换画两张小桌面图，一张按主题摆，一张按摊主摆。请同伴各试一次找书，圈出最费事的地方。",
+      "positions": {
+        "first": 377,
+        "near": 160
+      },
+      "witness": "21111"
+    },
+    "T-01-C": {
+      "key": "verification",
+      "answer": "核对场地已经明确的使用条件。",
+      "topic": "旧书交换",
+      "example": "想多摆一张桌子，先翻翻场地说明，看看能用哪一块。",
+      "action": "翻到场地使用说明，记一行「可用区域___，出处___」。没写清的地方标「待核对」，再问场地方。",
+      "positions": {
+        "first": 377,
+        "near": 160
+      },
+      "witness": "31111"
+    },
+    "T-01-D": {
+      "key": "coordination",
+      "answer": "问参与筹备的人各自能腾出哪段时间。",
+      "topic": "旧书交换",
+      "example": "有人只能来布置，有人只能来收摊。问清能来的时间才能看出哪段缺人。",
+      "action": "发给旧书交换的伙伴「布置、交换、收摊，你哪段有空？请写个方便的起止时间，没定也可以。」",
+      "positions": {
+        "first": 377,
+        "near": 160
+      },
+      "witness": "41111"
+    },
+    "T-01-E": {
+      "key": "handoff",
+      "answer": "认领一项已经说清的准备工作，约好反馈时间。",
+      "topic": "旧书交换",
+      "example": "认领了书签制作，其他人可能只需要及时知道还缺多少纸。",
+      "action": "认领一件旧书交换的准备工作，约好「我来做___，到___时反馈进度。要是缺材料，我会一起说。」",
+      "positions": {
+        "first": 377,
+        "near": 160
+      },
+      "witness": "51111"
+    },
+    "T-02-A": {
+      "key": "framing",
+      "answer": "请大家先明确这场体验最想让新手学会哪一步。",
+      "topic": "新手体验",
+      "example": "一场体验可以教许多步骤。要是结束前只够自己做一次，哪一步最值得试？",
+      "action": "在新手体验的安排上补一句「结束时，希望新手能自己完成___」。请带队的人填一个看得见的动作。",
+      "positions": {
+        "second": 121,
+        "near": 160,
+        "first": 256
+      },
+      "witness": "14111"
+    },
+    "T-02-B": {
+      "key": "alternatives",
+      "answer": "写下第三种可比较的做法，比如示范一个步骤，再让大家试这个步骤。",
+      "topic": "新手体验",
+      "example": "示范第一步就停下来，让新手试一次，或许能早点发现工具够不够分。",
+      "action": "把新手体验的三种办法并排写下「先做短示范、分组试做、示范一步就试一步」。各估一估，新手等多久能上手？",
+      "positions": {
+        "first": 256,
+        "near": 160,
+        "second": 121
+      },
+      "witness": "15111"
+    },
+    "T-02-C": {
+      "key": "verification",
+      "answer": "数一下现有工具，核对两种做法各能安排几人。",
+      "topic": "新手体验",
+      "example": "同一套工具可以供大家看示范，分组试做时却可能要轮流用。",
+      "action": "清点能用的工具，填一行「工具___套，示范能容纳___人，分组能同时试做___人」。没数过的先标「待核对」。",
+      "positions": {
+        "first": 256,
+        "near": 160,
+        "second": 121
+      },
+      "witness": "11111"
+    },
+    "T-02-D": {
+      "key": "coordination",
+      "answer": "记下带新手和布置场地的人各自顾虑什么。",
+      "topic": "新手体验",
+      "example": "带新手的人想看清每个人的手势，布置场地的人可能在意过道有多宽。",
+      "action": "分别问一句「带新手时担心什么？布置场地时担心什么？」把两条顾虑并排写下，请两边各自确认。",
+      "positions": {
+        "first": 256,
+        "near": 160,
+        "second": 121
+      },
+      "witness": "12111"
+    },
+    "T-02-E": {
+      "key": "handoff",
+      "answer": "认领记录任务，约好把最终安排发给谁、何时发。",
+      "topic": "新手体验",
+      "example": "临时换了分组方式，最先要拿到新安排的可能是摆工具的人。",
+      "action": "发一条记录约定「新手体验的最终安排由我记录，___前发给___。有改动，我在同一份记录上注明。」",
+      "positions": {
+        "first": 256,
+        "near": 160,
+        "second": 121
+      },
+      "witness": "13111"
+    },
+    "T-03-A": {
+      "key": "framing",
+      "answer": "把这页主要要回答的问题写成一句。",
+      "topic": "活动介绍",
+      "example": "活动介绍上挤满了旧材料，第一次看到这页的人可能只想知道自己能不能参加。",
+      "action": "把「我能参加吗？」写在这页活动介绍开头。请同伴从旧材料里找一句能回答它的话，找不到就标「待补」。",
+      "positions": {
+        "second": 192,
+        "near": 160,
+        "hidden": 25,
+        "first": 160
+      },
+      "witness": "11211"
+    },
+    "T-03-B": {
+      "key": "alternatives",
+      "answer": "列出两种可用的内容顺序，让大家比较。",
+      "topic": "活动介绍",
+      "example": "先放一句活动亮点，和先写报名办法，读者第一眼能做的事会不同。",
+      "action": "试两种介绍顺序「活动亮点 → 报名办法」和「报名办法 → 活动亮点」。请一位读者各看开头，讲讲下一步会做什么。",
+      "positions": {
+        "first": 160,
+        "near": 160,
+        "second": 192,
+        "hidden": 25
+      },
+      "witness": "11311"
+    },
+    "T-03-C": {
+      "key": "verification",
+      "answer": "找原始通知，核对准备写进去的时间和地点。",
+      "topic": "活动介绍",
+      "example": "假如旧海报写着西门，新稿却是东门，你会去哪儿查最新的集合点？",
+      "action": "打开活动原通知，逐项填「时间___，地点___，通知日期___」。与介绍稿不同的地方先标「待核对」。",
+      "positions": {
+        "second": 192,
+        "near": 160,
+        "first": 160,
+        "hidden": 25
+      },
+      "witness": "11411"
+    },
+    "T-03-D": {
+      "key": "coordination",
+      "answer": "问报名和现场接待的伙伴各需要读者先看到什么。",
+      "topic": "活动介绍",
+      "example": "报名的人可能常被问截止日期，现场接待的人可能总在指路。",
+      "action": "请报名和现场接待的伙伴各补半句「希望读者先看到___，这样就能___」。把两句放到介绍稿旁边。",
+      "positions": {
+        "first": 160,
+        "near": 160,
+        "second": 192,
+        "hidden": 25
+      },
+      "witness": "11511"
+    },
+    "T-03-E": {
+      "key": "handoff",
+      "answer": "约定初稿交给谁复核，以及什么时候给对方。",
+      "topic": "活动介绍",
+      "example": "初稿写完还要有人核对报名信息。交稿时间会影响对方能不能赶上复核。",
+      "action": "约一次活动介绍交稿「我在___前把初稿交给___复核，想请你先看___。这个时间来得及吗？」",
+      "positions": {
+        "first": 160,
+        "near": 160,
+        "second": 192,
+        "hidden": 25
+      },
+      "witness": "11111"
+    },
+    "T-04-A": {
+      "key": "framing",
+      "answer": "写下这次同步需要大家共同定下来的一件事。",
+      "topic": "读书分享",
+      "example": "如果两个人都准备从同一段原文讲起，碰面时可以先定谁读这段。",
+      "action": "在读书分享的同步记录最上方写「这几分钟要一起定下___」。先请大家看看，这件事是否确实需要一起决定。",
+      "positions": {
+        "second": 228,
+        "hidden": 65,
+        "near": 160,
+        "first": 84
+      },
+      "witness": "11151"
+    },
+    "T-04-B": {
+      "key": "alternatives",
+      "answer": "为仍可调整的一段准备两种呈现方式。",
+      "topic": "读书分享",
+      "example": "同一句书里的话，先朗读再解释和先问听众一个问题，开场效果可能不同。",
+      "action": "为读书分享的同一段试讲两次，一次先读原文，一次先提问。请同伴说说哪一种更容易跟上。",
+      "positions": {
+        "first": 84,
+        "near": 160,
+        "second": 228,
+        "hidden": 65
+      },
+      "witness": "11111"
+    },
+    "T-04-C": {
+      "key": "verification",
+      "answer": "查原书，核对一处还没确认的引用页码。",
+      "topic": "读书分享",
+      "example": "群里的摘录只有一句话。不同版本的书，页码也可能不同。",
+      "action": "翻回原书找到引文，记下「版本___，第___页，开头几个字___」。找不到的引文先标「待核对」。",
+      "positions": {
+        "second": 228,
+        "near": 160,
+        "hidden": 65,
+        "first": 84
+      },
+      "witness": "11121"
+    },
+    "T-04-D": {
+      "key": "coordination",
+      "answer": "记下大家还在等哪一份材料，以及需要谁先提供。",
+      "topic": "读书分享",
+      "example": "假如做投影片的人等着配图，找图的人又在等章节范围，可以从这份范围开始问。",
+      "action": "读书分享还缺哪份材料？写下「___等___提供___」。问提供材料的人，在这之前还需要什么。",
+      "positions": {
+        "first": 84,
+        "near": 160,
+        "second": 228,
+        "hidden": 65
+      },
+      "witness": "11131"
+    },
+    "T-04-E": {
+      "key": "handoff",
+      "answer": "约定自己那一段由谁接收，以及何时交给对方。",
+      "topic": "读书分享",
+      "example": "自己的部分试讲完了，串场的人还需要拿到最后一句才能接下去。",
+      "action": "和接下一段的伙伴约好「我把分享的___这一段在___前交给你，开头和结尾都标出来。这样好接吗？」",
+      "positions": {
+        "second": 228,
+        "near": 160,
+        "first": 84,
+        "hidden": 65
+      },
+      "witness": "11141"
+    },
+    "T-05-A": {
+      "key": "framing",
+      "answer": "写一条这份清单怎样算够用的判断标准。",
+      "topic": "物资清单",
+      "example": "清单上每样物资都打了勾，可能还有一组分不到。先说清够用按人算还是按组算。",
+      "action": "给物资清单补一条够用标准「一共___组，每组需要___份，至少备齐___份」。请分发的人拿一项试算。",
+      "positions": {
+        "second": 240,
+        "hidden": 113,
+        "near": 160,
+        "first": 24
+      },
+      "witness": "11113"
+    },
+    "T-05-B": {
+      "key": "alternatives",
+      "answer": "列一种临时缺货时可替换的物资组合。",
+      "topic": "物资清单",
+      "example": "缺一整套彩笔时，几盒单色笔合起来也许能凑齐要用的颜色。",
+      "action": "给一项物资写个备用组合「___缺货时，换成___和___」。先确认这套替换能满足哪项用途，还有什么做不到。",
+      "positions": {
+        "second": 240,
+        "near": 160,
+        "first": 24,
+        "hidden": 113
+      },
+      "witness": "11114"
+    },
+    "T-05-C": {
+      "key": "verification",
+      "answer": "核对清单里的现有数量和实际库存。",
+      "topic": "物资清单",
+      "example": "假如盒里有十二把剪刀，其中两把要修，清单上可以把总数和能用的数量分开记。",
+      "action": "从清单挑一项到现场清点，记下「清单___件，实际库存___件，其中能用___件」。有出入的先标「待核对」。",
+      "positions": {
+        "second": 240,
+        "hidden": 113,
+        "near": 160,
+        "first": 24
+      },
+      "witness": "11115"
+    },
+    "T-05-D": {
+      "key": "coordination",
+      "answer": "问接手的人还有哪项准备需要别人配合。",
+      "topic": "物资清单",
+      "example": "接手采购的人也许只差一份确认过的数量，就能继续往下做。",
+      "action": "问物资清单的接手人「还需要谁配合哪一步？」记下对方缺的东西，没谈妥的配合先写「待确认」。",
+      "positions": {
+        "first": 24,
+        "near": 160,
+        "second": 240,
+        "hidden": 113
+      },
+      "witness": "11111"
+    },
+    "T-05-E": {
+      "key": "handoff",
+      "answer": "和接手的人约好清单交到哪里、什么时候确认收到。",
+      "topic": "物资清单",
+      "example": "清单发在聊天里很容易被新消息盖住。约定收件位置，接手的人就知道去哪里找。",
+      "action": "和接手人约好「物资清单放在___，请在___前确认收到。若打不开，就在这里告诉我。」",
+      "positions": {
+        "second": 240,
+        "hidden": 113,
+        "near": 160,
+        "first": 24
+      },
+      "witness": "11112"
+    }
+  }
+}

@@ -1,0 +1,1199 @@
+{
+  "manifest": {
+    "sha256": "b5d688983804210c08c5fa76770be653abfd7c9370e2ce4b2a489568c33e27d8",
+    "checkedEntries": 45
+  },
+  "matrix": {
+    "framing": "14253",
+    "alternatives": "25314",
+    "verification": "31425",
+    "coordination": "42531",
+    "handoff": "53142"
+  },
+  "checks": {
+    "11111": [
+      "ACEBD",
+      "11111"
+    ],
+    "11335": [
+      "ACBDC",
+      "11210"
+    ],
+    "14253": [
+      "AAAAA",
+      "50000"
+    ],
+    "15421": [
+      "ABCCD",
+      "11210"
+    ],
+    "22222": [
+      "BDACE",
+      "11111"
+    ],
+    "31215": [
+      "CCABC",
+      "11300"
+    ],
+    "31224": [
+      "CCACB",
+      "11300"
+    ],
+    "33333": [
+      "CEBDA",
+      "11111"
+    ],
+    "44444": [
+      "DACEB",
+      "11111"
+    ],
+    "55555": [
+      "EBDAC",
+      "11111"
+    ]
+  },
+  "files": {
+    "tests": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b",
+    "productContent": "7184ca2492235f830389262b5555ed2585470e9d76134c376c7242ba44f92f3c",
+    "productTeamContent": "2a9c8bc8b823b3ceaf5b6cc3555464cb3712c37f82657041f46d0b099882f0e1",
+    "productView": "97ab3ddf749f033ede092d38a486af41a0b4dd6b12c73afc090b573a07ae6996"
+  },
+  "versions": {
+    "content": "meeting-role-p03-r01-content-v1",
+    "scoring": "meeting-role-p03-r01-scoring-v1",
+    "report": "meeting-role-p03-r01-report-v2"
+  },
+  "options": {
+    "T-01-A": {
+      "position": 1,
+      "key": "framing",
+      "text": "写一句这次碰头需要定下的问题。"
+    },
+    "T-01-B": {
+      "position": 2,
+      "key": "alternatives",
+      "text": "草拟两种摆放方式，标出它们的差别。"
+    },
+    "T-01-C": {
+      "position": 3,
+      "key": "verification",
+      "text": "核对场地已经明确的使用条件。"
+    },
+    "T-01-D": {
+      "position": 4,
+      "key": "coordination",
+      "text": "问参与筹备的人各自能腾出哪段时间。"
+    },
+    "T-01-E": {
+      "position": 5,
+      "key": "handoff",
+      "text": "认领一项已经说清的准备工作，约好反馈时间。"
+    },
+    "T-02-A": {
+      "position": 4,
+      "key": "framing",
+      "text": "请大家先明确这场体验最想让新手学会哪一步。"
+    },
+    "T-02-B": {
+      "position": 5,
+      "key": "alternatives",
+      "text": "写下第三种可比较的做法，比如示范一个步骤，再让大家试这个步骤。"
+    },
+    "T-02-C": {
+      "position": 1,
+      "key": "verification",
+      "text": "数一下现有工具，核对两种做法各能安排几人。"
+    },
+    "T-02-D": {
+      "position": 2,
+      "key": "coordination",
+      "text": "记下带新手和布置场地的人各自顾虑什么。"
+    },
+    "T-02-E": {
+      "position": 3,
+      "key": "handoff",
+      "text": "认领记录任务，约好把最终安排发给谁、何时发。"
+    },
+    "T-03-A": {
+      "position": 2,
+      "key": "framing",
+      "text": "把这页主要要回答的问题写成一句。"
+    },
+    "T-03-B": {
+      "position": 3,
+      "key": "alternatives",
+      "text": "列出两种可用的内容顺序，让大家比较。"
+    },
+    "T-03-C": {
+      "position": 4,
+      "key": "verification",
+      "text": "找原始通知，核对准备写进去的时间和地点。"
+    },
+    "T-03-D": {
+      "position": 5,
+      "key": "coordination",
+      "text": "问报名和现场接待的伙伴各需要读者先看到什么。"
+    },
+    "T-03-E": {
+      "position": 1,
+      "key": "handoff",
+      "text": "约定初稿交给谁复核，以及什么时候给对方。"
+    },
+    "T-04-A": {
+      "position": 5,
+      "key": "framing",
+      "text": "写下这次同步需要大家共同定下来的一件事。"
+    },
+    "T-04-B": {
+      "position": 1,
+      "key": "alternatives",
+      "text": "为仍可调整的一段准备两种呈现方式。"
+    },
+    "T-04-C": {
+      "position": 2,
+      "key": "verification",
+      "text": "查原书，核对一处还没确认的引用页码。"
+    },
+    "T-04-D": {
+      "position": 3,
+      "key": "coordination",
+      "text": "记下大家还在等哪一份材料，以及需要谁先提供。"
+    },
+    "T-04-E": {
+      "position": 4,
+      "key": "handoff",
+      "text": "约定自己那一段由谁接收，以及何时交给对方。"
+    },
+    "T-05-A": {
+      "position": 3,
+      "key": "framing",
+      "text": "写一条这份清单怎样算够用的判断标准。"
+    },
+    "T-05-B": {
+      "position": 4,
+      "key": "alternatives",
+      "text": "列一种临时缺货时可替换的物资组合。"
+    },
+    "T-05-C": {
+      "position": 5,
+      "key": "verification",
+      "text": "核对清单里的现有数量和实际库存。"
+    },
+    "T-05-D": {
+      "position": 1,
+      "key": "coordination",
+      "text": "问接手的人还有哪项准备需要别人配合。"
+    },
+    "T-05-E": {
+      "position": 2,
+      "key": "handoff",
+      "text": "和接手的人约好清单交到哪里、什么时候确认收到。"
+    }
+  },
+  "answers": {
+    "tie5": 120,
+    "near3": 1200,
+    "tie2": 900,
+    "clear": 705,
+    "near1": 200
+  },
+  "cards": {
+    "tie5": {
+      "total": 600,
+      "support1": 600
+    },
+    "single": {
+      "total": 2105,
+      "support2": 1200,
+      "support3": 800,
+      "beyondTwoCards": 905,
+      "beyondTwoChoices": 1015,
+      "support4": 100,
+      "support5": 5
+    },
+    "near": {
+      "total": 3800,
+      "support1": 3600,
+      "support2": 200
+    },
+    "tie2": {
+      "total": 1800,
+      "support2": 1800
+    }
+  },
+  "verification": {
+    "tie5": {
+      "total": 120,
+      "onlyToolsOrInventory": 48,
+      "noNoticeChoice": 96,
+      "noticeExampleWithoutNoticeChoice": 96,
+      "quantityOnlyNoQuantityTermInAction": 48,
+      "onlyNoticeOrPage": 48
+    },
+    "near": {
+      "total": 760,
+      "onlyToolsOrInventory": 292,
+      "noNoticeChoice": 600,
+      "quantityOnlyNoQuantityTermInAction": 292,
+      "bothToolsAndInventory": 4,
+      "onlyNoticeOrPage": 292,
+      "bothNoticeAndPage": 4
+    },
+    "single": {
+      "total": 421,
+      "onlyToolsOrInventory": 24,
+      "noNoticeChoice": 212,
+      "bothToolsAndInventory": 24,
+      "noticeExampleWithoutNoticeChoice": 212,
+      "quantityOnlyNoQuantityTermInAction": 24,
+      "onlyNoticeOrPage": 24,
+      "bothNoticeAndPage": 24
+    },
+    "tie2": {
+      "total": 360,
+      "noNoticeChoice": 216,
+      "noticeExampleWithoutNoticeChoice": 216,
+      "onlyToolsOrInventory": 36,
+      "bothToolsAndInventory": 36,
+      "quantityOnlyNoQuantityTermInAction": 36,
+      "onlyNoticeOrPage": 36,
+      "bothNoticeAndPage": 36
+    }
+  },
+  "samples": {
+    "11111": {
+      "codes": "ACEBD",
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "winners": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "near": [],
+      "cards": [
+        {
+          "key": "framing",
+          "rank": "tie5",
+          "ids": [
+            "T-01-A"
+          ],
+          "shown": [
+            "T-01-A"
+          ],
+          "picker": [],
+          "example": "大家同时在谈地点、时长和报名。可以先写出今天必须定下的那个决定，把其他问题另列出来。",
+          "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。"
+        },
+        {
+          "key": "alternatives",
+          "rank": "tie5",
+          "ids": [
+            "T-04-B"
+          ],
+          "shown": [
+            "T-04-B"
+          ],
+          "picker": [],
+          "example": "如果原安排做不完，可以把「缩小范围」和「延后一次」并排写出来，让大家比较能接受的代价。",
+          "action": "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。"
+        },
+        {
+          "key": "verification",
+          "rank": "tie5",
+          "ids": [
+            "T-02-C"
+          ],
+          "shown": [
+            "T-02-C"
+          ],
+          "picker": [],
+          "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+          "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。"
+        },
+        {
+          "key": "coordination",
+          "rank": "tie5",
+          "ids": [
+            "T-05-D"
+          ],
+          "shown": [
+            "T-05-D"
+          ],
+          "picker": [],
+          "example": "海报还缺场地时间，发公告的人便无法发布。可以把需要确认的时间和相关两方写在同一条记录里。",
+          "action": "问一位受影响的成员「现在还等谁确认哪件事？」记下需求、对接人和当前状态。"
+        },
+        {
+          "key": "handoff",
+          "rank": "tie5",
+          "ids": [
+            "T-03-E"
+          ],
+          "shown": [
+            "T-03-E"
+          ],
+          "picker": [],
+          "example": "活动内容已经同意，接手的人却找不到初稿。可以写清初稿从哪里取，再请对方确认收到了。",
+          "action": "把一项已经同意的事项记成「交付内容｜谁接收｜何时确认收到」，请接收方看一眼。"
+        }
+      ],
+      "outsideDetails": "212ffb4a1d1e1da234f4367811ffa16b0e448dc224c7d1dda23932bf30df6de2"
+    },
+    "11335": {
+      "codes": "ACBDC",
+      "scores": [
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "winners": [
+        "verification"
+      ],
+      "near": [
+        "framing",
+        "alternatives",
+        "coordination"
+      ],
+      "cards": [
+        {
+          "key": "verification",
+          "rank": "single",
+          "ids": [
+            "T-02-C",
+            "T-05-C"
+          ],
+          "shown": [
+            "T-02-C",
+            "T-05-C"
+          ],
+          "picker": [],
+          "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+          "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。"
+        },
+        {
+          "key": "framing",
+          "rank": "near",
+          "ids": [
+            "T-01-A"
+          ],
+          "shown": [
+            "T-01-A"
+          ],
+          "picker": [],
+          "example": "",
+          "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。"
+        },
+        {
+          "key": "alternatives",
+          "rank": "near",
+          "ids": [
+            "T-03-B"
+          ],
+          "shown": [
+            "T-03-B"
+          ],
+          "picker": [],
+          "example": "",
+          "action": "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。"
+        },
+        {
+          "key": "coordination",
+          "rank": "near",
+          "ids": [
+            "T-04-D"
+          ],
+          "shown": [
+            "T-04-D"
+          ],
+          "picker": [],
+          "example": "",
+          "action": "问一位受影响的成员「现在还等谁确认哪件事？」记下需求、对接人和当前状态。"
+        }
+      ],
+      "outsideDetails": "1df22714e86dcf111f3dd48986c29923595e35d49d699dcb6df851c002d08798"
+    },
+    "14253": {
+      "codes": "AAAAA",
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winners": [
+        "framing"
+      ],
+      "near": [],
+      "cards": [
+        {
+          "key": "framing",
+          "rank": "single",
+          "ids": [
+            "T-01-A",
+            "T-02-A",
+            "T-03-A",
+            "T-04-A",
+            "T-05-A"
+          ],
+          "shown": [
+            "T-01-A",
+            "T-02-A"
+          ],
+          "picker": [],
+          "example": "大家同时在谈地点、时长和报名。可以先写出今天必须定下的那个决定，把其他问题另列出来。",
+          "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。"
+        }
+      ],
+      "outsideDetails": "4dd61c46a850f953f82ab0145f2403d7adc137400e081c637731b11b6592221d"
+    },
+    "15421": {
+      "codes": "ABCCD",
+      "scores": [
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "winners": [
+        "verification"
+      ],
+      "near": [
+        "framing",
+        "alternatives",
+        "coordination"
+      ],
+      "cards": [
+        {
+          "key": "verification",
+          "rank": "single",
+          "ids": [
+            "T-03-C",
+            "T-04-C"
+          ],
+          "shown": [
+            "T-03-C",
+            "T-04-C"
+          ],
+          "picker": [],
+          "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+          "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。"
+        },
+        {
+          "key": "framing",
+          "rank": "near",
+          "ids": [
+            "T-01-A"
+          ],
+          "shown": [
+            "T-01-A"
+          ],
+          "picker": [],
+          "example": "",
+          "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。"
+        },
+        {
+          "key": "alternatives",
+          "rank": "near",
+          "ids": [
+            "T-02-B"
+          ],
+          "shown": [
+            "T-02-B"
+          ],
+          "picker": [],
+          "example": "",
+          "action": "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。"
+        },
+        {
+          "key": "coordination",
+          "rank": "near",
+          "ids": [
+            "T-05-D"
+          ],
+          "shown": [
+            "T-05-D"
+          ],
+          "picker": [],
+          "example": "",
+          "action": "问一位受影响的成员「现在还等谁确认哪件事？」记下需求、对接人和当前状态。"
+        }
+      ],
+      "outsideDetails": "9d07e0396181a617bfe703020fb20cbc7a613de80af7ccf6b970c81867a62c6c"
+    },
+    "22222": {
+      "codes": "BDACE",
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "winners": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "near": [],
+      "cards": [
+        {
+          "key": "framing",
+          "rank": "tie5",
+          "ids": [
+            "T-03-A"
+          ],
+          "shown": [
+            "T-03-A"
+          ],
+          "picker": [],
+          "example": "大家同时在谈地点、时长和报名。可以先写出今天必须定下的那个决定，把其他问题另列出来。",
+          "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。"
+        },
+        {
+          "key": "alternatives",
+          "rank": "tie5",
+          "ids": [
+            "T-01-B"
+          ],
+          "shown": [
+            "T-01-B"
+          ],
+          "picker": [],
+          "example": "如果原安排做不完，可以把「缩小范围」和「延后一次」并排写出来，让大家比较能接受的代价。",
+          "action": "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。"
+        },
+        {
+          "key": "verification",
+          "rank": "tie5",
+          "ids": [
+            "T-04-C"
+          ],
+          "shown": [
+            "T-04-C"
+          ],
+          "picker": [],
+          "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+          "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。"
+        },
+        {
+          "key": "coordination",
+          "rank": "tie5",
+          "ids": [
+            "T-02-D"
+          ],
+          "shown": [
+            "T-02-D"
+          ],
+          "picker": [],
+          "example": "海报还缺场地时间，发公告的人便无法发布。可以把需要确认的时间和相关两方写在同一条记录里。",
+          "action": "问一位受影响的成员「现在还等谁确认哪件事？」记下需求、对接人和当前状态。"
+        },
+        {
+          "key": "handoff",
+          "rank": "tie5",
+          "ids": [
+            "T-05-E"
+          ],
+          "shown": [
+            "T-05-E"
+          ],
+          "picker": [],
+          "example": "活动内容已经同意，接手的人却找不到初稿。可以写清初稿从哪里取，再请对方确认收到了。",
+          "action": "把一项已经同意的事项记成「交付内容｜谁接收｜何时确认收到」，请接收方看一眼。"
+        }
+      ],
+      "outsideDetails": "58e3ef2d48589b29fc2180a81b365ad76fc2150c4f71865ee8b8e5f117dbf486"
+    },
+    "31215": {
+      "codes": "CCABC",
+      "scores": [
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "winners": [
+        "verification"
+      ],
+      "near": [],
+      "cards": [
+        {
+          "key": "verification",
+          "rank": "single",
+          "ids": [
+            "T-01-C",
+            "T-02-C",
+            "T-05-C"
+          ],
+          "shown": [
+            "T-01-C",
+            "T-02-C"
+          ],
+          "picker": [],
+          "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+          "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。"
+        }
+      ],
+      "outsideDetails": "93f0179dec75059acea99b422d01da8014cf191023b41e95549df5936956831d"
+    },
+    "31224": {
+      "codes": "CCACB",
+      "scores": [
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "winners": [
+        "verification"
+      ],
+      "near": [],
+      "cards": [
+        {
+          "key": "verification",
+          "rank": "single",
+          "ids": [
+            "T-01-C",
+            "T-02-C",
+            "T-04-C"
+          ],
+          "shown": [
+            "T-01-C",
+            "T-02-C"
+          ],
+          "picker": [],
+          "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+          "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。"
+        }
+      ],
+      "outsideDetails": "93f0179dec75059acea99b422d01da8014cf191023b41e95549df5936956831d"
+    },
+    "33333": {
+      "codes": "CEBDA",
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "winners": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "near": [],
+      "cards": [
+        {
+          "key": "framing",
+          "rank": "tie5",
+          "ids": [
+            "T-05-A"
+          ],
+          "shown": [
+            "T-05-A"
+          ],
+          "picker": [],
+          "example": "大家同时在谈地点、时长和报名。可以先写出今天必须定下的那个决定，把其他问题另列出来。",
+          "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。"
+        },
+        {
+          "key": "alternatives",
+          "rank": "tie5",
+          "ids": [
+            "T-03-B"
+          ],
+          "shown": [
+            "T-03-B"
+          ],
+          "picker": [],
+          "example": "如果原安排做不完，可以把「缩小范围」和「延后一次」并排写出来，让大家比较能接受的代价。",
+          "action": "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。"
+        },
+        {
+          "key": "verification",
+          "rank": "tie5",
+          "ids": [
+            "T-01-C"
+          ],
+          "shown": [
+            "T-01-C"
+          ],
+          "picker": [],
+          "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+          "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。"
+        },
+        {
+          "key": "coordination",
+          "rank": "tie5",
+          "ids": [
+            "T-04-D"
+          ],
+          "shown": [
+            "T-04-D"
+          ],
+          "picker": [],
+          "example": "海报还缺场地时间，发公告的人便无法发布。可以把需要确认的时间和相关两方写在同一条记录里。",
+          "action": "问一位受影响的成员「现在还等谁确认哪件事？」记下需求、对接人和当前状态。"
+        },
+        {
+          "key": "handoff",
+          "rank": "tie5",
+          "ids": [
+            "T-02-E"
+          ],
+          "shown": [
+            "T-02-E"
+          ],
+          "picker": [],
+          "example": "活动内容已经同意，接手的人却找不到初稿。可以写清初稿从哪里取，再请对方确认收到了。",
+          "action": "把一项已经同意的事项记成「交付内容｜谁接收｜何时确认收到」，请接收方看一眼。"
+        }
+      ],
+      "outsideDetails": "a18fdb72b7176b7dbb980456c986f3534e155da659ffe5f5e765dcfb6a5777f0"
+    },
+    "44444": {
+      "codes": "DACEB",
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "winners": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "near": [],
+      "cards": [
+        {
+          "key": "framing",
+          "rank": "tie5",
+          "ids": [
+            "T-02-A"
+          ],
+          "shown": [
+            "T-02-A"
+          ],
+          "picker": [],
+          "example": "大家同时在谈地点、时长和报名。可以先写出今天必须定下的那个决定，把其他问题另列出来。",
+          "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。"
+        },
+        {
+          "key": "alternatives",
+          "rank": "tie5",
+          "ids": [
+            "T-05-B"
+          ],
+          "shown": [
+            "T-05-B"
+          ],
+          "picker": [],
+          "example": "如果原安排做不完，可以把「缩小范围」和「延后一次」并排写出来，让大家比较能接受的代价。",
+          "action": "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。"
+        },
+        {
+          "key": "verification",
+          "rank": "tie5",
+          "ids": [
+            "T-03-C"
+          ],
+          "shown": [
+            "T-03-C"
+          ],
+          "picker": [],
+          "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+          "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。"
+        },
+        {
+          "key": "coordination",
+          "rank": "tie5",
+          "ids": [
+            "T-01-D"
+          ],
+          "shown": [
+            "T-01-D"
+          ],
+          "picker": [],
+          "example": "海报还缺场地时间，发公告的人便无法发布。可以把需要确认的时间和相关两方写在同一条记录里。",
+          "action": "问一位受影响的成员「现在还等谁确认哪件事？」记下需求、对接人和当前状态。"
+        },
+        {
+          "key": "handoff",
+          "rank": "tie5",
+          "ids": [
+            "T-04-E"
+          ],
+          "shown": [
+            "T-04-E"
+          ],
+          "picker": [],
+          "example": "活动内容已经同意，接手的人却找不到初稿。可以写清初稿从哪里取，再请对方确认收到了。",
+          "action": "把一项已经同意的事项记成「交付内容｜谁接收｜何时确认收到」，请接收方看一眼。"
+        }
+      ],
+      "outsideDetails": "c48696bac7c9ccfd94c22b81ab8d5c9c6601938a5a49366abeec6f800c99321d"
+    },
+    "55555": {
+      "codes": "EBDAC",
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "winners": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "near": [],
+      "cards": [
+        {
+          "key": "framing",
+          "rank": "tie5",
+          "ids": [
+            "T-04-A"
+          ],
+          "shown": [
+            "T-04-A"
+          ],
+          "picker": [],
+          "example": "大家同时在谈地点、时长和报名。可以先写出今天必须定下的那个决定，把其他问题另列出来。",
+          "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。"
+        },
+        {
+          "key": "alternatives",
+          "rank": "tie5",
+          "ids": [
+            "T-02-B"
+          ],
+          "shown": [
+            "T-02-B"
+          ],
+          "picker": [],
+          "example": "如果原安排做不完，可以把「缩小范围」和「延后一次」并排写出来，让大家比较能接受的代价。",
+          "action": "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。"
+        },
+        {
+          "key": "verification",
+          "rank": "tie5",
+          "ids": [
+            "T-05-C"
+          ],
+          "shown": [
+            "T-05-C"
+          ],
+          "picker": [],
+          "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+          "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。"
+        },
+        {
+          "key": "coordination",
+          "rank": "tie5",
+          "ids": [
+            "T-03-D"
+          ],
+          "shown": [
+            "T-03-D"
+          ],
+          "picker": [],
+          "example": "海报还缺场地时间，发公告的人便无法发布。可以把需要确认的时间和相关两方写在同一条记录里。",
+          "action": "问一位受影响的成员「现在还等谁确认哪件事？」记下需求、对接人和当前状态。"
+        },
+        {
+          "key": "handoff",
+          "rank": "tie5",
+          "ids": [
+            "T-01-E"
+          ],
+          "shown": [
+            "T-01-E"
+          ],
+          "picker": [],
+          "example": "活动内容已经同意，接手的人却找不到初稿。可以写清初稿从哪里取，再请对方确认收到了。",
+          "action": "把一项已经同意的事项记成「交付内容｜谁接收｜何时确认收到」，请接收方看一眼。"
+        }
+      ],
+      "outsideDetails": "7c80ab49158e316d2c350300e9c98eaa38d790a7977acb067cf1296bbe021176"
+    }
+  },
+  "oneSource": {
+    "T-01-A": {
+      "digits": "11111",
+      "target": "本次碰头要定的事",
+      "subjectTermInAction": true
+    },
+    "T-01-B": {
+      "digits": "22222",
+      "target": "两种摆法的一处差别",
+      "subjectTermInAction": false
+    },
+    "T-01-C": {
+      "digits": "33333",
+      "target": "场地的使用限制",
+      "subjectTermInAction": false
+    },
+    "T-01-D": {
+      "digits": "44444",
+      "target": "各人可用的时段",
+      "subjectTermInAction": false
+    },
+    "T-01-E": {
+      "digits": "55555",
+      "target": "认领内容和反馈时间",
+      "subjectTermInAction": false
+    },
+    "T-02-A": {
+      "digits": "44444",
+      "target": "新手应学会的步骤",
+      "subjectTermInAction": false
+    },
+    "T-02-B": {
+      "digits": "55555",
+      "target": "示范与试做的第三方案",
+      "subjectTermInAction": false
+    },
+    "T-02-C": {
+      "digits": "11111",
+      "target": "工具与可参加人数",
+      "subjectTermInAction": false
+    },
+    "T-02-D": {
+      "digits": "22222",
+      "target": "带教方与场地方的顾虑",
+      "subjectTermInAction": false
+    },
+    "T-02-E": {
+      "digits": "33333",
+      "target": "记录发给谁和发送时间",
+      "subjectTermInAction": false
+    },
+    "T-03-A": {
+      "digits": "22222",
+      "target": "这一页要回答的问题",
+      "subjectTermInAction": false
+    },
+    "T-03-B": {
+      "digits": "33333",
+      "target": "两种内容顺序",
+      "subjectTermInAction": false
+    },
+    "T-03-C": {
+      "digits": "44444",
+      "target": "原通知中的时间和地点",
+      "subjectTermInAction": true
+    },
+    "T-03-D": {
+      "digits": "55555",
+      "target": "报名与接待方各要读者先看到什么",
+      "subjectTermInAction": false
+    },
+    "T-03-E": {
+      "digits": "11111",
+      "target": "初稿复核人和交付时间",
+      "subjectTermInAction": false
+    },
+    "T-04-A": {
+      "digits": "55555",
+      "target": "同步进度时共同确定的事",
+      "subjectTermInAction": false
+    },
+    "T-04-B": {
+      "digits": "11111",
+      "target": "同一段的两种展示方式",
+      "subjectTermInAction": false
+    },
+    "T-04-C": {
+      "digits": "22222",
+      "target": "引文的出处和页码",
+      "subjectTermInAction": false
+    },
+    "T-04-D": {
+      "digits": "33333",
+      "target": "材料由谁先提供",
+      "subjectTermInAction": false
+    },
+    "T-04-E": {
+      "digits": "44444",
+      "target": "分享段落交给谁和何时交",
+      "subjectTermInAction": false
+    },
+    "T-05-A": {
+      "digits": "33333",
+      "target": "物资清单够用的标准",
+      "subjectTermInAction": false
+    },
+    "T-05-B": {
+      "digits": "44444",
+      "target": "缺货时替换组合",
+      "subjectTermInAction": false
+    },
+    "T-05-C": {
+      "digits": "55555",
+      "target": "清单数量和实物库存",
+      "subjectTermInAction": false
+    },
+    "T-05-D": {
+      "digits": "11111",
+      "target": "接手前还需要哪项配合",
+      "subjectTermInAction": false
+    },
+    "T-05-E": {
+      "digits": "22222",
+      "target": "清单交到哪里及何时确认",
+      "subjectTermInAction": false
+    }
+  },
+  "sameCollapsedReport31224And31215": true,
+  "unorderedPairsPerDirection": {
+    "framing": {
+      "tie5": {
+        "differentSourceQuestions": 5760,
+        "disjointSources": 5760,
+        "disjointSameDefault": 5760
+      },
+      "near": {
+        "differentSourceQuestions": 17460,
+        "disjointSources": 17340,
+        "disjointSameDefault": 17340
+      },
+      "single": {
+        "differentSourceQuestions": 7780,
+        "disjointSources": 2160,
+        "disjointSameDefault": 2160,
+        "sameFirstTwo": 152,
+        "sameMarkupOutsideDetails": 152
+      },
+      "tie2": {
+        "differentSourceQuestions": 4860,
+        "disjointSources": 1620,
+        "disjointSameDefault": 1620
+      }
+    },
+    "alternatives": {
+      "tie5": {
+        "differentSourceQuestions": 5760,
+        "disjointSources": 5760,
+        "disjointSameDefault": 5760
+      },
+      "near": {
+        "differentSourceQuestions": 17460,
+        "disjointSources": 17340,
+        "disjointSameDefault": 17340
+      },
+      "single": {
+        "differentSourceQuestions": 7780,
+        "disjointSources": 2160,
+        "disjointSameDefault": 2160,
+        "sameFirstTwo": 152,
+        "sameMarkupOutsideDetails": 152
+      },
+      "tie2": {
+        "differentSourceQuestions": 4860,
+        "disjointSources": 1620,
+        "disjointSameDefault": 1620
+      }
+    },
+    "verification": {
+      "tie5": {
+        "differentSourceQuestions": 5760,
+        "disjointSources": 5760,
+        "disjointSameDefault": 5760
+      },
+      "near": {
+        "differentSourceQuestions": 17460,
+        "disjointSources": 17340,
+        "disjointSameDefault": 17340,
+        "toolsAndInventoryVsNoticeAndPage": 4
+      },
+      "single": {
+        "differentSourceQuestions": 7780,
+        "disjointSources": 2160,
+        "disjointSameDefault": 2160,
+        "toolsAndInventoryVsNoticeAndPage": 144,
+        "sameFirstTwo": 152,
+        "sameMarkupOutsideDetails": 152
+      },
+      "tie2": {
+        "differentSourceQuestions": 4860,
+        "disjointSources": 1620,
+        "disjointSameDefault": 1620,
+        "toolsAndInventoryVsNoticeAndPage": 108
+      }
+    },
+    "coordination": {
+      "tie5": {
+        "differentSourceQuestions": 5760,
+        "disjointSources": 5760,
+        "disjointSameDefault": 5760
+      },
+      "near": {
+        "differentSourceQuestions": 17460,
+        "disjointSources": 17340,
+        "disjointSameDefault": 17340
+      },
+      "single": {
+        "differentSourceQuestions": 7780,
+        "disjointSources": 2160,
+        "disjointSameDefault": 2160,
+        "sameFirstTwo": 152,
+        "sameMarkupOutsideDetails": 152
+      },
+      "tie2": {
+        "differentSourceQuestions": 4860,
+        "disjointSources": 1620,
+        "disjointSameDefault": 1620
+      }
+    },
+    "handoff": {
+      "tie5": {
+        "differentSourceQuestions": 5760,
+        "disjointSources": 5760,
+        "disjointSameDefault": 5760
+      },
+      "single": {
+        "differentSourceQuestions": 7780,
+        "disjointSources": 2160,
+        "disjointSameDefault": 2160,
+        "sameFirstTwo": 152,
+        "sameMarkupOutsideDetails": 152
+      },
+      "near": {
+        "differentSourceQuestions": 17460,
+        "disjointSources": 17340,
+        "disjointSameDefault": 17340
+      },
+      "tie2": {
+        "differentSourceQuestions": 4860,
+        "disjointSources": 1620,
+        "disjointSameDefault": 1620
+      }
+    }
+  }
+}

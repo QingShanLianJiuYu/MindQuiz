@@ -250,17 +250,17 @@ const previousPracticeEditions = Object.freeze([
     open: { name: '轻松接触一点新鲜感', action: '今天找一处可以随时离开的公共活动或开放交流，给自己十分钟随意听听。' },
     mixed: { name: '把恢复分成两段', action: '今天试一个两段式小休息。五分钟自己待着，另留五分钟给轻松的交流，两段顺序由你定。' },
   }),
-  freezePracticeEdition('meeting-role', '团队协作时，你愿意先做什么？', {
+  ...[1, 2].map(revision => freezePracticeEdition('meeting-role', '团队协作时，你愿意先做什么？', {
     content: 'meeting-role-p03-r01-content-v1',
     scoring: 'meeting-role-p03-r01-scoring-v1',
-    report: 'meeting-role-p03-r01-report-v1',
+    report: `meeting-role-p03-r01-report-v${revision}`,
   }, {
     framing: { name: '明确议题', action: '下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。' },
     alternatives: { name: '提出备选', action: '写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。' },
     verification: { name: '核实信息', action: '挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。' },
     coordination: { name: '协调需求', action: '问一位受影响的成员「现在还等谁确认哪件事？」记下需求、对接人和当前状态。' },
     handoff: { name: '落实交接', action: '把一项已经同意的事项记成「交付内容｜谁接收｜何时确认收到」，请接收方看一眼。' },
-  }),
+  })),
 ]);
 
 // A tie gets all of its actions from a single matching edition or none at all.

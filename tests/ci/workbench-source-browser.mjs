@@ -202,6 +202,44 @@ async function migrations(browser) {
   const previousTeam = await archivedFile('53bcfe4', 'previous-team-v1.json',
     '0aa75701b308e2e33d393055fcc26eec16159138d558c3363024465b38618399');
   const team = JSON.parse(previousTeam.buffer);
+  assert.equal(team.source.versions.report, 'meeting-role-p03-r01-report-v1');
+  // Keep the pinned v1 → v2 copy as a check on the old content fingerprint.
+  const copy = structuredClone(team);
+  copy.source.versions.report = 'meeting-role-p03-r01-report-v2';
+  copy.revision++;
+  const previousCopy = await versionDraft(copy);
+  assert.equal(previousCopy.versions.content, 'previous-team-workbench-content-ba2aeb980394786c09c0ad5d2acb4baf38484da50b81e824bfc0d1b767e22b1e');
+  assert.equal(sha(JSON.stringify(previousCopy)), '543062534369ee130ac8b6bb66751b6355e7a91a9c889b298aec3de9f0cc3fb8');
+  // Reproduce 6bdeba8 editor exports from the frozen v1 bytes. The v2 bank
+  // changed a limitation. The author revised T-02-C and the verification action.
+  const teamV2 = structuredClone(copy);
+  teamV2.id = 'meeting-role';
+  teamV2.results.verification.limitation = '暂时查不到可靠来源时，先标为「待核对」，等查到原件再更新。';
+  assert.equal(teamV2.questions[1].options[0].id, 'T-02-C');
+  teamV2.questions[1].options[0].scores.verification = 2;
+  teamV2.results.verification.action = '把工具分成已清点和还没数的两堆，给每堆留张小纸条。';
+  teamV2.versions = {
+    content: 'meeting-role-workbench-content-26914f5da0679096ed23099f8db7842aec29c1d1cc793ef43128c10af2ce68b5',
+    scoring: 'meeting-role-workbench-scoring-c49653b6d6292ed455db18df4fbbb5acce301840769382a8a48a39496378716c',
+    report: 'meeting-role-workbench-report-a16f1f3fb715108c58bc41e967712bb46c9257542976efbf5b330f8795564020',
+  };
+  const teamFiles = [
+    { ...json(teamV2), name: 'meeting-role-v2.json' },
+    { ...progress({ ...teamV2, name: '', revision: 3 }), name: 'meeting-role-v3-1ad1088cc1.progress.json' },
+  ];
+  assert.equal(sha(teamFiles[0].buffer), '70f06bf1f7f90849a0a74c2e76c250974579e78adc6e213a68dd88f3282ae57a');
+  assert.equal(sha(teamFiles[1].buffer), '5b4bac21e99b3042b98f79b0e21eb14c09afe2e22b0c33bc121eb72696b7b6ed');
+  const changedProgress = JSON.parse(teamFiles[1].buffer);
+  changedProgress.draft.questions[1].options[0].scores.verification = 1;
+  for (const invalid of [
+    json({ ...teamV2, summary: teamV2.summary + '改动' }),
+    { ...json(changedProgress), name: teamFiles[1].name },
+  ]) {
+    await choose(page, '#upgrade-file', invalid);
+    assert.match(await feedback(page), /摘要不一致/);
+    assert.ok(await page.locator('#welcome').isVisible());
+    assert.deepEqual(prompts, []);
+  }
   // Changing either source axis or borrowing another report must fail
   // even with valid draft and progress digests.
   for (const [old, versions] of [
@@ -216,6 +254,11 @@ async function migrations(browser) {
     [team, { content: 'meeting-role-p02-r01-content-v1' }],
     [team, { scoring: 'p02-r01-weighted-highest-ties-v1' }],
     [team, { report: 'happiness-source-p02-r02-report-v2' }],
+    [teamV2, { content: 'meeting-role-p03-r01-content-v2' }],
+    [teamV2, { scoring: 'meeting-role-p03-r01-scoring-v2' }],
+    [teamV2, { scoring: 'ei-person-p03-r01-scoring-v1' }],
+    [teamV2, { report: 'ei-person-p03-r01-report-v1' }],
+    [teamV2, { report: 'meeting-role-p03-r01-report-v4' }],
     [happinessV3, { content: 'happiness-source-p02-r01-content-v2' }],
     [happinessV3, { scoring: 'p02-r01-weighted-highest-ties-v2' }],
     [happinessV3, { report: 'spirit-animal-p02-r02-report-v2' }],
@@ -239,6 +282,7 @@ async function migrations(browser) {
   assert.match(instructions, /幸福来源报告 v1、v2、v3、v4/);
   assert.match(instructions, /沟通风格报告 v2、v3/);
   assert.match(instructions, /社交恢复报告 v1/);
+  assert.match(instructions, /团队协作报告 v1、v2/);
   const happyContent = 'happiness-source-workbench-content-f57d6672fc2e2a82a99c5db63b6f9c9ef7a995a68ffad6760d56a63253ad9e92';
   for (const [old, version, content, downloads] of [
     [original, 4, expected.versions.content], [archivedV2, 4, expected.versions.content],
@@ -249,7 +293,8 @@ async function migrations(browser) {
     [happiness, 5, happyContent], [happinessV2, 5, happyContent],
     [happinessV3, 5, happyContent, v3Files], [happinessV4, 5, happyContent, v4Files],
     [social, 2, 'ei-person-workbench-content-fda54368c76b7b0599e790d403359e4cb0c1729da531390c49fe87ae3f43a362', socialFiles],
-    [team, 2, 'previous-team-workbench-content-ba2aeb980394786c09c0ad5d2acb4baf38484da50b81e824bfc0d1b767e22b1e'],
+    [team, 3, 'previous-team-workbench-content-e8274f85dcb31e4f64e59786cf0e4d2397ef2b0ca116f8c1e9480fee1d3093ae'],
+    [teamV2, 3, 'meeting-role-workbench-content-789ce6937d2d6d42e4ec62f85d3ffa80f2f0d8da9b38c9f21f55cf2b041ce887', teamFiles],
   ]) {
     const next = structuredClone(old);
     next.revision++;
@@ -286,6 +331,12 @@ async function migrations(browser) {
         next.revision = unfinished.revision + 1;
         const saved = await download(page, true);
         assert.deepEqual(saved.buffer, progress({ ...unfinished, source: next.source, revision: next.revision }).buffer);
+        if (old === team || old === teamV2) {
+          assert.equal(saved.name, old === team ? 'previous-team-v3-5bc9c42577.progress.json' : 'meeting-role-v4-bd69bae661.progress.json');
+          assert.equal(sha(saved.buffer), old === team
+            ? 'ce3680da0963e605dc10f96bdde8a9ac2252b4c19158f58be6772f1faaa55f30'
+            : '9d300af72bf32def1d5b7b68afe0922dc62fec973a98ff00f1a56b062e5e54e5');
+        }
         if (old === social) {
           assert.equal(saved.name, 'ei-person-v3-a097d45c1f.progress.json');
           assert.equal(sha(saved.buffer), '5dfa2bf7c4a77c3845a6118c2b24da6749d67ef06c016a9dda41b044794792e5');
@@ -313,6 +364,16 @@ async function migrations(browser) {
       }
       const full = await download(page);
       assert.deepEqual(JSON.parse(full.buffer), next);
+      if (old === team) {
+        assert.equal(sha(full.buffer), input === inputs[0]
+          ? '2d48cfa1a862548bbb4b1738617e43cf2bdf1eb0e3cde72c62c3045b2cf19ae7'
+          : '8df7363c95822c64a89fec3c203d1a6cbba4094b651b80ff4b8a835d9bd04f0b');
+      }
+      if (old === teamV2) {
+        assert.equal(sha(full.buffer), input === teamFiles[0]
+          ? '33ded1c1736cf0a3e9d8bb08f211d71fc6857d727f1f9806c9f8e0423380898d'
+          : '2075b9c4f03c81fcee5f24bedc702ffce5023e8f78db794419afe016179a746a');
+      }
       if (old === social) {
         assert.equal(sha(full.buffer), input === socialFiles[0]
           ? '630f5e126faf060e17ae52dde346e9f04515e8c51fd89428956fe284cd1a8356'
@@ -343,7 +404,7 @@ async function migrations(browser) {
       await choose(page, '#import-file', full);
       assert.match(await status(page), /草稿.*文件已核对/);
       assert.deepEqual((await download(page)).buffer, full.buffer);
-      if (downloads || old === animalV3) {
+      if (downloads || old === animalV3 || old === team) {
         await choose(page, '#upgrade-file', full);
         assert.match(await feedback(page), /当前版本请使用普通导入/);
         assert.deepEqual(prompts, []);

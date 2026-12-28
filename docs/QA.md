@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.24 · 团队记录
+
+[六份实答、独立题位和窄屏](evidence/v424/README.md)核对同分异源、并列和第三条依据。旧题版不变。[6bdeba8](evidence/v423/README.md) 集成六组与 Windows 八入口通过。
+
 ## V4.23 · 取消保存
 
 [最后一次选择](evidence/v423/intent/README.md)核对锁内拒绝、延迟回执和无锁返回值。[清除回执](evidence/v423/README.md)核对立即改选、拒绝删除和锁占用。保留[旧版历史断言失败](evidence/v422/README.md)与 [969d6a4 六组通过](evidence/v421/README.md)的独立记录。

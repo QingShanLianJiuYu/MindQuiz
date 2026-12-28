@@ -32,3 +32,9 @@ node tests/ci/product-draft-conflicts-browser.mjs "$FIVE" .
 ## 固定体验
 
 从 6bdeba8 干净检出构建并校验[六套制品](profiles.json)，与 87d6267 对照。五项及十二项另与改后实测目录全树比对相同。工作台另外比对实际入口及四份静态资源。同屏练习独立沿用 be2e3ad。脚本 151a670 已固定，见[启动命令](../../RC15.md)和[对应摘要](owner-guide.json)。两项指南检查通过。[产品托管运行](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52290303807)、Windows 重建、实际启动和本人签收分开记录。
+
+### 重建和产品验证
+
+[6bdeba8](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52290303807) 六组通过，包括 94beb91 失败的两个历史步骤。按日志中的实际清单，五项 b5d68898、十二项 44a47b5e 在 Chromium 和 WebKit 各通过 [44 个进度场景](hosted.json)。[报告及工作台](views.json)的四组清单逐一匹配，每种引擎各校验 22 份迁移。此前失败没有改判。
+
+[1a08dd8 的 Windows 托管验证](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52290867378/job/161713833779)八入口均通过。逐项核对回环、首页 200、异主机头 403、POST 405、实际产品提交、文件数和清单。另在[干净指南检出](rollback/README.md)核对两套各 46 个文件、四次同源启动共 28 项真实响应。复用已有本地 Git 对象和实测制品。Windows 本人验收、真机、Safari、读屏和 MQ-001 至 005 仍待独立确认。

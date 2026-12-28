@@ -793,7 +793,7 @@ async function verifyHistory(page, site, filename, id, expected) {
   assert.deepEqual(summary.winners.map(winner => winner.key).sort(), expected.keys, 'only the exact winner summaries are saved');
   if (id === 'ei-person' || id === 'meeting-role') {
     for (const version of ['content', 'scoring', 'report']) {
-      const revision = version === 'report' ? 2 : 1;
+      const revision = version === 'report' ? (id === 'meeting-role' ? 3 : 2) : 1;
       assert.equal(summary.version[version], `${id}-p03-r01-${version}-v${revision}`);
     }
   }

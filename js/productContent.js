@@ -1,7 +1,7 @@
 // Candidate content is isolated from the legacy catalog. The first three definitions
 // preserve their frozen P01-R02 option IDs and weights. See docs/CONTENT.md for provenance.
 import { createSocialRecovery, recoveryBreaks } from './productSocialContent.js';
-import { createTeamContribution } from './productTeamContent.js';
+import { createTeamContribution, teamSteps } from './productTeamContent.js';
 
 function question(id, title, options) {
   return {
@@ -635,7 +635,7 @@ export function buildCandidateReport(test, result, answers) {
   if (scoreByKey.size !== resultKeys.length) return null;
   // The two one-vote catalogs use a count, never primary/secondary weights.
   const counted = (test.reportKind === 'team-contribution' && [
-    'meeting-role-p03-r01-report-v1', 'meeting-role-p03-r01-report-v2',
+    'meeting-role-p03-r01-report-v1', 'meeting-role-p03-r01-report-v2', 'meeting-role-p03-r01-report-v3',
   ].includes(test.versions?.report)) ||
     (test.reportKind === 'social-recovery' && [
       'ei-person-p03-r01-report-v1', 'ei-person-p03-r01-report-v2',
@@ -734,6 +734,13 @@ export function buildCandidateReport(test, result, answers) {
       if (breaks.length) {
         const { example, action } = breaks[0];
         Object.assign(winner, { breaks, example, action });
+      }
+    }
+    if (test.reportKind === 'team-contribution' && test.versions?.report === 'meeting-role-p03-r01-report-v3') {
+      const steps = teamSteps(winner.basis.contributions);
+      if (steps.length) {
+        const { example, action } = steps[0];
+        Object.assign(winner, { steps, example, action });
       }
     }
     if (winner.action !== test.results[key].action) winner.personalAction = true;

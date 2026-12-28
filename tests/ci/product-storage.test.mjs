@@ -151,7 +151,7 @@ test('history practices require a complete, unambiguous match with the bundled e
 });
 
 // SHA-256 of JSON [key, name, action] rows sorted by key, extracted from
-// a9c5c2b, 88f2ebd, 1b5d9db, c0a22d7, 40796d0, c4137a1 and 969d6a4. No current action is the source of an old one.
+// a9c5c2b, 88f2ebd, 1b5d9db, c0a22d7, 40796d0, c4137a1, 969d6a4 and 6bdeba8. No current action is the source of an old one.
 for (const [id, revision, digest] of [
   ['spirit-animal', 2, '34a33daf48604bda74a088f767776cb3742967d4b55e1783fb639e5b77b5021a'],
   ['spirit-animal', 3, '34a33daf48604bda74a088f767776cb3742967d4b55e1783fb639e5b77b5021a'],
@@ -163,11 +163,12 @@ for (const [id, revision, digest] of [
   ['happiness-source', 4, '5a9da1c60b559b3768c7c00e56a9a903b0918af002a1e0cbf1f24d931f4747b1'],
   ['ei-person', 1, 'fc6cc041ea5fa3bf682a0ed1a9fe25c556e66a499551d316970a0caa4ab704a0'],
   ['meeting-role', 1, '04a8a67bc1154d513f42dee66bdb6ba955dbc4bee26912d656e537ddd0590e5a'],
+  ['meeting-role', 2, '04a8a67bc1154d513f42dee66bdb6ba955dbc4bee26912d656e537ddd0590e5a'],
 ]) {
   const current = getCandidateTest(id);
   const counted = id === 'ei-person' || id === 'meeting-role';
   const series = counted ? 'p03-r01' : 'p02-r02';
-  const currentRevision = counted ? 2 : id === 'happiness-source' ? 5 : 4;
+  const currentRevision = id === 'meeting-role' ? 3 : counted ? 2 : id === 'happiness-source' ? 5 : 4;
   const firstRevision = counted || id === 'happiness-source' ? 1 : 2;
   const version = {
     content: `${id}-${counted ? 'p03' : 'p02'}-r01-content-v1`,

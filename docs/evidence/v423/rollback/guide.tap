@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: default owner instructions match the checked-in launcher and candidate inventory
+ok 1 - default owner instructions match the checked-in launcher and candidate inventory
+  ---
+  duration_ms: 436.961211
+  type: 'test'
+  ...
+# Subtest: owner acceptance task references the same rebuild and its verification record
+ok 2 - owner acceptance task references the same rebuild and its verification record
+  ---
+  duration_ms: 56.254016
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1243.047803

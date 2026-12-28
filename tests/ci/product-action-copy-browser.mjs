@@ -481,11 +481,94 @@ async function socialBreak(browser, digits) {
   } finally { await page.close(); }
 }
 
+async function teamNote(browser, digits) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 }, locale: 'zh-CN', reducedMotion: 'reduce' });
+  page.setDefaultTimeout(45000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const tie = digits === '11111';
+  try {
+    await page.addInitScript(installClipboard);
+    const modal = page.locator('#modal-content');
+    const press = name => modal.locator('[data-action="' + name + '"]').press('Enter');
+    await page.goto(catalog + 'tests/meeting-role');
+    await press('start-test');
+    for (const digit of digits) {
+      await modal.locator('[data-option-index="' + (Number(digit) - 1) + '"]').press('Enter');
+      await press('next-question');
+    }
+    const entry = modal.locator('[data-result-key=verification]');
+    const line = entry.locator('.mq-action-note p');
+    const button = entry.locator('[data-action=candidate-copy-action]');
+    await button.waitFor();
+    const start = await line.innerText();
+    const others = modal.locator('[data-result-key]:not([data-result-key=verification]) .mq-action-note p');
+    const before = await others.allTextContents();
+    const picker = entry.getByRole('combobox', { name: /选件事，试着记一笔.*核实信息/ });
+    const status = entry.locator('.mq-action-note [role=status]');
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await page.evaluate(() => document.fonts.ready);
+    let fit;
+    if (tie) {
+      assert.equal(before.length, 4);
+      assert.equal(await modal.locator('[data-result-key] select').count(), 0);
+      assert.equal(await modal.locator('[data-action=candidate-copy-action]').count(), 5);
+      assert.match(start, /工具.*示范.*人.*分组.*人/);
+      assert.match(await entry.locator('[data-report-block=example] h4').innerText(), /第 2 题.*新手体验/);
+    } else {
+      assert.match(start, /场地.*待核对/);
+      assert.deepEqual(await picker.locator('option').evaluateAll(nodes => nodes.map(n => n.value)),
+        ['T-01-C', 'T-02-C', 'T-05-C']);
+      fit = await picker.evaluate(menu => {
+        const probe = menu.cloneNode(true);
+        probe.style.cssText = 'width:max-content;max-width:none;position:fixed;visibility:hidden';
+        menu.after(probe);
+        const sizes = [menu.getBoundingClientRect().width, probe.getBoundingClientRect().width];
+        probe.remove();
+        return sizes;
+      });
+      assert.ok(fit[0] >= fit[1], 'team note options must fit at 200%: ' + fit);
+      await picker.selectOption('T-02-C');
+      assert.match(await line.innerText(), /工具.*人/);
+      await picker.selectOption('T-05-C');
+      assert.match(await line.innerText(), /清单.*库存/);
+      assert.equal(await entry.locator('[data-practice-choice]').innerText(),
+        '第 5 题你选了「核对清单里的现有数量和实际库存」。');
+      await picker.focus();
+      await page.keyboard.press('Tab');
+      assert.ok(await button.evaluate(el => el === document.activeElement));
+    }
+    assert.ok(await modal.evaluate(el => el.scrollWidth <= el.clientWidth));
+    const text = await line.innerText();
+    await button.press('Enter');
+    await status.filter({ hasText: /已复制/ }).waitFor();
+    assert.deepEqual(await page.evaluate(() => [window.copyTest.writes, window.copyTest.attempts]), [[text], []]);
+    assert.deepEqual(await others.allTextContents(), before);
+    await press('candidate-share');
+    await modal.locator('canvas').waitFor();
+    assert.ok(!(await modal.innerText()).includes(text));
+    await page.keyboard.press('Escape');
+    assert.equal(await line.innerText(), text);
+    if (!tie) assert.equal(await picker.inputValue(), 'T-05-C');
+    await press('candidate-save');
+    await modal.locator('.mq-report-tools [role=status]').filter({ hasText: /已保存.*通用建议/ }).waitFor();
+    const raw = await read(page);
+    const [saved] = JSON.parse(raw);
+    assert.equal(saved.version.report, 'meeting-role-p03-r01-report-v3');
+    assert.equal(saved.winners.length, tie ? 5 : 1);
+    assert.ok(!raw.includes(text) && !raw.includes('T-0'));
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ team: digits, fit, copied: 1, others: before.length, history: 'generic' }));
+  } finally { await page.close(); }
+}
+
 let browser;
 try {
   browser = await engine.launch({ executablePath });
   console.log(JSON.stringify({ scope: internal ? 'C' : 'A', engine: engine.name(), version: browser.version(),
     digest: createHash('sha256').update(manifest).digest('hex') }));
+  await teamNote(browser, '31215');
+  await teamNote(browser, '11111');
   await socialBreak(browser, '4141143');
   await socialBreak(browser, '1111331');
   await conversation(browser, '444314');

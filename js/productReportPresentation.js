@@ -16,7 +16,7 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
   function preparePractice(winner, lines) {
     const entry = [...modalContent.querySelectorAll('[data-result-key]')]
       .find(node => node.dataset.resultKey === winner.key);
-    const picker = entry.querySelector(winner.breaks ? '.mq-break-choice' : '.mq-conversation');
+    const picker = entry.querySelector(winner.steps ? '.mq-team-step' : winner.breaks ? '.mq-break-choice' : '.mq-conversation');
     if (!picker) return;
     function display(line) {
       const cue = entry.querySelector('[data-practice-choice]');
@@ -66,7 +66,7 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
       relatedTests,
     });
     for (const winner of attempt.report.winners) {
-      const lines = winner.openings ?? winner.breaks;
+      const lines = winner.openings ?? winner.breaks ?? winner.steps;
       if (lines) preparePractice(winner, lines);
     }
     if (attempt.draftClearWarning) clearWarnings.set(attempt.report, attempt.draftClearWarning);

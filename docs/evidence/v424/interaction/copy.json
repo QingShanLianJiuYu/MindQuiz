@@ -1,0 +1,53 @@
+{
+  "scope": "Node only. Simulated permission responses, selection and DOM state. No OS clipboard.",
+  "source": {
+    "tests": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b",
+    "productContent": "70d939c4367aa09e2adf7f0cf31b69e28db8114e20d5c720881492cb2d926684",
+    "productTeamContent": "a808abf32fdd4cad7b6fb2b183428d3f5619e0c6ecb32d23f907846b7aa764df",
+    "productView": "6e28ccfcec77c83006f2f7c5b7b280e6f895c67441b4ab51fd63f70fd97fd44a",
+    "productReportPresentation": "ff6e7b626ef775002fa9fa6322e32b6b658e7b5e4650ffe89928b9cffaa9509b",
+    "productShare": "fd7392f9a00c4767b98dde87cc45eba7ad4c93e37c99a41971aa62f4c7a35d4d",
+    "productStorage": "ab96a0b08acb50e216dac4adcf004d72a071a104e67469842ff066e3fe1dde36"
+  },
+  "manifest": "b569ef62470c69a4257b054ac14c96a272795475b97da7d7317afb993e22315d",
+  "timing": [
+    {
+      "code": "11111",
+      "top": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "active": "T-01-A",
+      "switch": false,
+      "serializedWithinRender": true,
+      "deniedFallback": true,
+      "lateResponseIgnoredAfterRender": true
+    },
+    {
+      "code": "11224",
+      "top": [
+        "framing",
+        "verification"
+      ],
+      "active": "T-03-A",
+      "switch": true,
+      "serializedWithinRender": true,
+      "deniedFallback": true,
+      "lateResponseIgnoredAfterRender": true
+    },
+    {
+      "code": "14253",
+      "top": [
+        "framing"
+      ],
+      "active": "T-05-A",
+      "switch": true,
+      "serializedWithinRender": true,
+      "deniedFallback": true,
+      "lateResponseIgnoredAfterRender": true
+    }
+  ]
+}

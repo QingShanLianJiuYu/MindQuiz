@@ -339,17 +339,18 @@ function reportEntry(test, winner, format, tied) {
       heading = '想象一个你期待的片段';
     }
     let picker = '';
-    const choices = winner.openings ?? winner.breaks;
+    const choices = winner.openings ?? winner.breaks ?? winner.steps;
     if (choices && key === 'example') {
-      const label = winner.breaks ? '挑个时候歇一歇' : '选个场景试着说';
+      const label = winner.steps ? '选件事，试着记一笔' : winner.breaks ? '挑个时候歇一歇' : '选个场景试着说';
       const [first] = choices;
       const multiple = choices.length > 1;
       heading = multiple ? label : `第 ${first.questionNumber} 题 · ${text(first.topic)}`;
       if (multiple) {
-        picker = `<select class="${winner.breaks ? 'mq-break-choice' : 'mq-conversation'}" aria-label="${label} · ${text(winner.name)}">${choices.map(row =>
+        picker = `<select class="${winner.steps ? 'mq-team-step' : winner.breaks ? 'mq-break-choice' : 'mq-conversation'}" aria-label="${label} · ${text(winner.name)}">${choices.map(row =>
           `<option value="${text(row.optionId)}">${row.questionNumber}. ${text(row.topic)}</option>`).join('')}</select><span class="mq-hint" data-practice-choice hidden></span>`;
       }
     }
+    if (winner.steps && key === 'action') heading = '可以这样记';
     if (winner.openings && key === 'action') heading = '试读一句，换成自己的话';
     const decision = key === 'example' && winner.decisionFrom &&
       winner.basis.contributions.find(row => row.primary && row.questionId === winner.decisionFrom);

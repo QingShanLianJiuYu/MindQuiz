@@ -1,0 +1,1319 @@
+{
+  "manifest": {
+    "sha256": "b569ef62470c69a4257b054ac14c96a272795475b97da7d7317afb993e22315d",
+    "checkedEntries": 45
+  },
+  "matrix": {
+    "framing": "14253",
+    "alternatives": "25314",
+    "verification": "31425",
+    "coordination": "42531",
+    "handoff": "53142"
+  },
+  "checks": {
+    "11111": [
+      "ACEBD",
+      "11111"
+    ],
+    "11335": [
+      "ACBDC",
+      "11210"
+    ],
+    "14253": [
+      "AAAAA",
+      "50000"
+    ],
+    "15421": [
+      "ABCCD",
+      "11210"
+    ],
+    "22222": [
+      "BDACE",
+      "11111"
+    ],
+    "31215": [
+      "CCABC",
+      "11300"
+    ],
+    "31224": [
+      "CCACB",
+      "11300"
+    ],
+    "33333": [
+      "CEBDA",
+      "11111"
+    ],
+    "44444": [
+      "DACEB",
+      "11111"
+    ],
+    "55555": [
+      "EBDAC",
+      "11111"
+    ]
+  },
+  "files": {
+    "tests": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b",
+    "productContent": "70d939c4367aa09e2adf7f0cf31b69e28db8114e20d5c720881492cb2d926684",
+    "productTeamContent": "a808abf32fdd4cad7b6fb2b183428d3f5619e0c6ecb32d23f907846b7aa764df",
+    "productView": "6e28ccfcec77c83006f2f7c5b7b280e6f895c67441b4ab51fd63f70fd97fd44a"
+  },
+  "versions": {
+    "content": "meeting-role-p03-r01-content-v1",
+    "scoring": "meeting-role-p03-r01-scoring-v1",
+    "report": "meeting-role-p03-r01-report-v3"
+  },
+  "options": {
+    "T-01-A": {
+      "position": 1,
+      "key": "framing",
+      "text": "写一句这次碰头需要定下的问题。"
+    },
+    "T-01-B": {
+      "position": 2,
+      "key": "alternatives",
+      "text": "草拟两种摆放方式，标出它们的差别。"
+    },
+    "T-01-C": {
+      "position": 3,
+      "key": "verification",
+      "text": "核对场地已经明确的使用条件。"
+    },
+    "T-01-D": {
+      "position": 4,
+      "key": "coordination",
+      "text": "问参与筹备的人各自能腾出哪段时间。"
+    },
+    "T-01-E": {
+      "position": 5,
+      "key": "handoff",
+      "text": "认领一项已经说清的准备工作，约好反馈时间。"
+    },
+    "T-02-A": {
+      "position": 4,
+      "key": "framing",
+      "text": "请大家先明确这场体验最想让新手学会哪一步。"
+    },
+    "T-02-B": {
+      "position": 5,
+      "key": "alternatives",
+      "text": "写下第三种可比较的做法，比如示范一个步骤，再让大家试这个步骤。"
+    },
+    "T-02-C": {
+      "position": 1,
+      "key": "verification",
+      "text": "数一下现有工具，核对两种做法各能安排几人。"
+    },
+    "T-02-D": {
+      "position": 2,
+      "key": "coordination",
+      "text": "记下带新手和布置场地的人各自顾虑什么。"
+    },
+    "T-02-E": {
+      "position": 3,
+      "key": "handoff",
+      "text": "认领记录任务，约好把最终安排发给谁、何时发。"
+    },
+    "T-03-A": {
+      "position": 2,
+      "key": "framing",
+      "text": "把这页主要要回答的问题写成一句。"
+    },
+    "T-03-B": {
+      "position": 3,
+      "key": "alternatives",
+      "text": "列出两种可用的内容顺序，让大家比较。"
+    },
+    "T-03-C": {
+      "position": 4,
+      "key": "verification",
+      "text": "找原始通知，核对准备写进去的时间和地点。"
+    },
+    "T-03-D": {
+      "position": 5,
+      "key": "coordination",
+      "text": "问报名和现场接待的伙伴各需要读者先看到什么。"
+    },
+    "T-03-E": {
+      "position": 1,
+      "key": "handoff",
+      "text": "约定初稿交给谁复核，以及什么时候给对方。"
+    },
+    "T-04-A": {
+      "position": 5,
+      "key": "framing",
+      "text": "写下这次同步需要大家共同定下来的一件事。"
+    },
+    "T-04-B": {
+      "position": 1,
+      "key": "alternatives",
+      "text": "为仍可调整的一段准备两种呈现方式。"
+    },
+    "T-04-C": {
+      "position": 2,
+      "key": "verification",
+      "text": "查原书，核对一处还没确认的引用页码。"
+    },
+    "T-04-D": {
+      "position": 3,
+      "key": "coordination",
+      "text": "记下大家还在等哪一份材料，以及需要谁先提供。"
+    },
+    "T-04-E": {
+      "position": 4,
+      "key": "handoff",
+      "text": "约定自己那一段由谁接收，以及何时交给对方。"
+    },
+    "T-05-A": {
+      "position": 3,
+      "key": "framing",
+      "text": "写一条这份清单怎样算够用的判断标准。"
+    },
+    "T-05-B": {
+      "position": 4,
+      "key": "alternatives",
+      "text": "列一种临时缺货时可替换的物资组合。"
+    },
+    "T-05-C": {
+      "position": 5,
+      "key": "verification",
+      "text": "核对清单里的现有数量和实际库存。"
+    },
+    "T-05-D": {
+      "position": 1,
+      "key": "coordination",
+      "text": "问接手的人还有哪项准备需要别人配合。"
+    },
+    "T-05-E": {
+      "position": 2,
+      "key": "handoff",
+      "text": "和接手的人约好清单交到哪里、什么时候确认收到。"
+    }
+  },
+  "answers": {
+    "tie5": 120,
+    "near3": 1200,
+    "tie2": 900,
+    "clear": 705,
+    "near1": 200
+  },
+  "cards": {
+    "tie5": {
+      "total": 600,
+      "support1": 600
+    },
+    "single": {
+      "total": 2105,
+      "support2": 1200,
+      "support3": 800,
+      "beyondTwoCards": 905,
+      "beyondTwoChoices": 1015,
+      "support4": 100,
+      "support5": 5
+    },
+    "near": {
+      "total": 3800,
+      "support1": 3600,
+      "support2": 200
+    },
+    "tie2": {
+      "total": 1800,
+      "support2": 1800
+    }
+  },
+  "verification": {
+    "tie5": {
+      "total": 120,
+      "onlyToolsOrInventory": 48,
+      "noNoticeChoice": 96,
+      "onlyNoticeOrPage": 48
+    },
+    "near": {
+      "total": 760,
+      "onlyToolsOrInventory": 292,
+      "noNoticeChoice": 600,
+      "bothToolsAndInventory": 4,
+      "onlyNoticeOrPage": 292,
+      "bothNoticeAndPage": 4
+    },
+    "single": {
+      "total": 421,
+      "onlyToolsOrInventory": 24,
+      "noNoticeChoice": 212,
+      "bothToolsAndInventory": 24,
+      "onlyNoticeOrPage": 24,
+      "bothNoticeAndPage": 24
+    },
+    "tie2": {
+      "total": 360,
+      "noNoticeChoice": 216,
+      "onlyToolsOrInventory": 36,
+      "bothToolsAndInventory": 36,
+      "onlyNoticeOrPage": 36,
+      "bothNoticeAndPage": 36
+    }
+  },
+  "samples": {
+    "11111": {
+      "codes": "ACEBD",
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "winners": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "near": [],
+      "cards": [
+        {
+          "key": "framing",
+          "rank": "tie5",
+          "ids": [
+            "T-01-A"
+          ],
+          "shown": [
+            "T-01-A"
+          ],
+          "picker": [],
+          "example": "假如只有一张桌子，提前收来的书可能还得找地方放。",
+          "action": "为旧书交换做准备时，碰头前写下「旧书提前收，还是当天带来换？」请同伴确认，这是不是明天要定的问题。"
+        },
+        {
+          "key": "alternatives",
+          "rank": "tie5",
+          "ids": [
+            "T-04-B"
+          ],
+          "shown": [
+            "T-04-B"
+          ],
+          "picker": [],
+          "example": "同一句书里的话，先朗读再解释和先问听众一个问题，开场效果可能不同。",
+          "action": "为读书分享的同一段试讲两次，一次先读原文，一次先提问。请同伴说说哪一种更容易跟上。"
+        },
+        {
+          "key": "verification",
+          "rank": "tie5",
+          "ids": [
+            "T-02-C"
+          ],
+          "shown": [
+            "T-02-C"
+          ],
+          "picker": [],
+          "example": "同一套工具可以供大家看示范，分组试做时却可能要轮流用。",
+          "action": "清点能用的工具，填一行「工具___套，示范能容纳___人，分组能同时试做___人」。没数过的先标「待核对」。"
+        },
+        {
+          "key": "coordination",
+          "rank": "tie5",
+          "ids": [
+            "T-05-D"
+          ],
+          "shown": [
+            "T-05-D"
+          ],
+          "picker": [],
+          "example": "接手采购的人也许只差一份确认过的数量，就能继续往下做。",
+          "action": "问物资清单的接手人「还需要谁配合哪一步？」记下对方缺的东西，没谈妥的配合先写「待确认」。"
+        },
+        {
+          "key": "handoff",
+          "rank": "tie5",
+          "ids": [
+            "T-03-E"
+          ],
+          "shown": [
+            "T-03-E"
+          ],
+          "picker": [],
+          "example": "初稿写完还要有人核对报名信息。交稿时间会影响对方能不能赶上复核。",
+          "action": "约一次活动介绍交稿「我在___前把初稿交给___复核，想请你先看___。这个时间来得及吗？」"
+        }
+      ],
+      "outsideDetails": "ab831d333b1dd6c71347214e21b3381de01dfd3df203c214eb4115de56c5c536"
+    },
+    "11335": {
+      "codes": "ACBDC",
+      "scores": [
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "winners": [
+        "verification"
+      ],
+      "near": [
+        "framing",
+        "alternatives",
+        "coordination"
+      ],
+      "cards": [
+        {
+          "key": "verification",
+          "rank": "single",
+          "ids": [
+            "T-02-C",
+            "T-05-C"
+          ],
+          "shown": [
+            "T-02-C",
+            "T-05-C"
+          ],
+          "picker": [
+            "T-02-C",
+            "T-05-C"
+          ],
+          "example": "同一套工具可以供大家看示范，分组试做时却可能要轮流用。",
+          "action": "清点能用的工具，填一行「工具___套，示范能容纳___人，分组能同时试做___人」。没数过的先标「待核对」。"
+        },
+        {
+          "key": "framing",
+          "rank": "near",
+          "ids": [
+            "T-01-A"
+          ],
+          "shown": [
+            "T-01-A"
+          ],
+          "picker": [],
+          "example": "",
+          "action": "为旧书交换做准备时，碰头前写下「旧书提前收，还是当天带来换？」请同伴确认，这是不是明天要定的问题。"
+        },
+        {
+          "key": "alternatives",
+          "rank": "near",
+          "ids": [
+            "T-03-B"
+          ],
+          "shown": [
+            "T-03-B"
+          ],
+          "picker": [],
+          "example": "",
+          "action": "试两种介绍顺序「活动亮点 → 报名办法」和「报名办法 → 活动亮点」。请一位读者各看开头，讲讲下一步会做什么。"
+        },
+        {
+          "key": "coordination",
+          "rank": "near",
+          "ids": [
+            "T-04-D"
+          ],
+          "shown": [
+            "T-04-D"
+          ],
+          "picker": [],
+          "example": "",
+          "action": "读书分享还缺哪份材料？写下「___等___提供___」。问提供材料的人，在这之前还需要什么。"
+        }
+      ],
+      "outsideDetails": "fb7f24b5b7c45e9e99c78fdff226c43273343f4abd96bc41e867e30ae537b92b"
+    },
+    "14253": {
+      "codes": "AAAAA",
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winners": [
+        "framing"
+      ],
+      "near": [],
+      "cards": [
+        {
+          "key": "framing",
+          "rank": "single",
+          "ids": [
+            "T-01-A",
+            "T-02-A",
+            "T-03-A",
+            "T-04-A",
+            "T-05-A"
+          ],
+          "shown": [
+            "T-01-A",
+            "T-02-A"
+          ],
+          "picker": [
+            "T-01-A",
+            "T-02-A",
+            "T-03-A",
+            "T-04-A",
+            "T-05-A"
+          ],
+          "example": "假如只有一张桌子，提前收来的书可能还得找地方放。",
+          "action": "为旧书交换做准备时，碰头前写下「旧书提前收，还是当天带来换？」请同伴确认，这是不是明天要定的问题。"
+        }
+      ],
+      "outsideDetails": "e83b7e8787d9cbc5ecef6c361c09b9d64faa48adbdbae7030fdb3d39cafe968a"
+    },
+    "15421": {
+      "codes": "ABCCD",
+      "scores": [
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "winners": [
+        "verification"
+      ],
+      "near": [
+        "framing",
+        "alternatives",
+        "coordination"
+      ],
+      "cards": [
+        {
+          "key": "verification",
+          "rank": "single",
+          "ids": [
+            "T-03-C",
+            "T-04-C"
+          ],
+          "shown": [
+            "T-03-C",
+            "T-04-C"
+          ],
+          "picker": [
+            "T-03-C",
+            "T-04-C"
+          ],
+          "example": "假如旧海报写着西门，新稿却是东门，你会去哪儿查最新的集合点？",
+          "action": "打开活动原通知，逐项填「时间___，地点___，通知日期___」。与介绍稿不同的地方先标「待核对」。"
+        },
+        {
+          "key": "framing",
+          "rank": "near",
+          "ids": [
+            "T-01-A"
+          ],
+          "shown": [
+            "T-01-A"
+          ],
+          "picker": [],
+          "example": "",
+          "action": "为旧书交换做准备时，碰头前写下「旧书提前收，还是当天带来换？」请同伴确认，这是不是明天要定的问题。"
+        },
+        {
+          "key": "alternatives",
+          "rank": "near",
+          "ids": [
+            "T-02-B"
+          ],
+          "shown": [
+            "T-02-B"
+          ],
+          "picker": [],
+          "example": "",
+          "action": "把新手体验的三种办法并排写下「先做短示范、分组试做、示范一步就试一步」。各估一估，新手等多久能上手？"
+        },
+        {
+          "key": "coordination",
+          "rank": "near",
+          "ids": [
+            "T-05-D"
+          ],
+          "shown": [
+            "T-05-D"
+          ],
+          "picker": [],
+          "example": "",
+          "action": "问物资清单的接手人「还需要谁配合哪一步？」记下对方缺的东西，没谈妥的配合先写「待确认」。"
+        }
+      ],
+      "outsideDetails": "2a87e730915825b04d7f7d807a29e998eb9a929e1a297249f47f1d6e86e81589"
+    },
+    "22222": {
+      "codes": "BDACE",
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "winners": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "near": [],
+      "cards": [
+        {
+          "key": "framing",
+          "rank": "tie5",
+          "ids": [
+            "T-03-A"
+          ],
+          "shown": [
+            "T-03-A"
+          ],
+          "picker": [],
+          "example": "活动介绍上挤满了旧材料，第一次看到这页的人可能只想知道自己能不能参加。",
+          "action": "把「我能参加吗？」写在这页活动介绍开头。请同伴从旧材料里找一句能回答它的话，找不到就标「待补」。"
+        },
+        {
+          "key": "alternatives",
+          "rank": "tie5",
+          "ids": [
+            "T-01-B"
+          ],
+          "shown": [
+            "T-01-B"
+          ],
+          "picker": [],
+          "example": "把书按主题摆容易找书，按摊主摆容易找到换书的人。",
+          "action": "给旧书交换画两张小桌面图，一张按主题摆，一张按摊主摆。请同伴各试一次找书，圈出最费事的地方。"
+        },
+        {
+          "key": "verification",
+          "rank": "tie5",
+          "ids": [
+            "T-04-C"
+          ],
+          "shown": [
+            "T-04-C"
+          ],
+          "picker": [],
+          "example": "群里的摘录只有一句话。不同版本的书，页码也可能不同。",
+          "action": "翻回原书找到引文，记下「版本___，第___页，开头几个字___」。找不到的引文先标「待核对」。"
+        },
+        {
+          "key": "coordination",
+          "rank": "tie5",
+          "ids": [
+            "T-02-D"
+          ],
+          "shown": [
+            "T-02-D"
+          ],
+          "picker": [],
+          "example": "带新手的人想看清每个人的手势，布置场地的人可能在意过道有多宽。",
+          "action": "分别问一句「带新手时担心什么？布置场地时担心什么？」把两条顾虑并排写下，请两边各自确认。"
+        },
+        {
+          "key": "handoff",
+          "rank": "tie5",
+          "ids": [
+            "T-05-E"
+          ],
+          "shown": [
+            "T-05-E"
+          ],
+          "picker": [],
+          "example": "清单发在聊天里很容易被新消息盖住。约定收件位置，接手的人就知道去哪里找。",
+          "action": "和接手人约好「物资清单放在___，请在___前确认收到。若打不开，就在这里告诉我。」"
+        }
+      ],
+      "outsideDetails": "56dd61a57e19b0473a47309b5a02a0839c87ee1323533c0c8268a48e6af21cc1"
+    },
+    "31215": {
+      "codes": "CCABC",
+      "scores": [
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "winners": [
+        "verification"
+      ],
+      "near": [],
+      "cards": [
+        {
+          "key": "verification",
+          "rank": "single",
+          "ids": [
+            "T-01-C",
+            "T-02-C",
+            "T-05-C"
+          ],
+          "shown": [
+            "T-01-C",
+            "T-02-C"
+          ],
+          "picker": [
+            "T-01-C",
+            "T-02-C",
+            "T-05-C"
+          ],
+          "example": "想多摆一张桌子，先翻翻场地说明，看看能用哪一块。",
+          "action": "翻到场地使用说明，记一行「可用区域___，出处___」。没写清的地方标「待核对」，再问场地方。"
+        }
+      ],
+      "outsideDetails": "d40d4acc3940470e0f95a4c85f97aaa1deb51cf90a740b53657ce18b788de042"
+    },
+    "31224": {
+      "codes": "CCACB",
+      "scores": [
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "winners": [
+        "verification"
+      ],
+      "near": [],
+      "cards": [
+        {
+          "key": "verification",
+          "rank": "single",
+          "ids": [
+            "T-01-C",
+            "T-02-C",
+            "T-04-C"
+          ],
+          "shown": [
+            "T-01-C",
+            "T-02-C"
+          ],
+          "picker": [
+            "T-01-C",
+            "T-02-C",
+            "T-04-C"
+          ],
+          "example": "想多摆一张桌子，先翻翻场地说明，看看能用哪一块。",
+          "action": "翻到场地使用说明，记一行「可用区域___，出处___」。没写清的地方标「待核对」，再问场地方。"
+        }
+      ],
+      "outsideDetails": "1471fc5a71f1ee381db96de5ad712139f174c319ab52a22dda250862b37f84d1"
+    },
+    "33333": {
+      "codes": "CEBDA",
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "winners": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "near": [],
+      "cards": [
+        {
+          "key": "framing",
+          "rank": "tie5",
+          "ids": [
+            "T-05-A"
+          ],
+          "shown": [
+            "T-05-A"
+          ],
+          "picker": [],
+          "example": "清单上每样物资都打了勾，可能还有一组分不到。先说清够用按人算还是按组算。",
+          "action": "给物资清单补一条够用标准「一共___组，每组需要___份，至少备齐___份」。请分发的人拿一项试算。"
+        },
+        {
+          "key": "alternatives",
+          "rank": "tie5",
+          "ids": [
+            "T-03-B"
+          ],
+          "shown": [
+            "T-03-B"
+          ],
+          "picker": [],
+          "example": "先放一句活动亮点，和先写报名办法，读者第一眼能做的事会不同。",
+          "action": "试两种介绍顺序「活动亮点 → 报名办法」和「报名办法 → 活动亮点」。请一位读者各看开头，讲讲下一步会做什么。"
+        },
+        {
+          "key": "verification",
+          "rank": "tie5",
+          "ids": [
+            "T-01-C"
+          ],
+          "shown": [
+            "T-01-C"
+          ],
+          "picker": [],
+          "example": "想多摆一张桌子，先翻翻场地说明，看看能用哪一块。",
+          "action": "翻到场地使用说明，记一行「可用区域___，出处___」。没写清的地方标「待核对」，再问场地方。"
+        },
+        {
+          "key": "coordination",
+          "rank": "tie5",
+          "ids": [
+            "T-04-D"
+          ],
+          "shown": [
+            "T-04-D"
+          ],
+          "picker": [],
+          "example": "假如做投影片的人等着配图，找图的人又在等章节范围，可以从这份范围开始问。",
+          "action": "读书分享还缺哪份材料？写下「___等___提供___」。问提供材料的人，在这之前还需要什么。"
+        },
+        {
+          "key": "handoff",
+          "rank": "tie5",
+          "ids": [
+            "T-02-E"
+          ],
+          "shown": [
+            "T-02-E"
+          ],
+          "picker": [],
+          "example": "临时换了分组方式，最先要拿到新安排的可能是摆工具的人。",
+          "action": "发一条记录约定「新手体验的最终安排由我记录，___前发给___。有改动，我在同一份记录上注明。」"
+        }
+      ],
+      "outsideDetails": "9b4394cf032f7755f6574d999492801da58418275f5146f20778ea4b41d3ec0b"
+    },
+    "44444": {
+      "codes": "DACEB",
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "winners": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "near": [],
+      "cards": [
+        {
+          "key": "framing",
+          "rank": "tie5",
+          "ids": [
+            "T-02-A"
+          ],
+          "shown": [
+            "T-02-A"
+          ],
+          "picker": [],
+          "example": "一场体验可以教许多步骤。要是结束前只够自己做一次，哪一步最值得试？",
+          "action": "在新手体验的安排上补一句「结束时，希望新手能自己完成___」。请带队的人填一个看得见的动作。"
+        },
+        {
+          "key": "alternatives",
+          "rank": "tie5",
+          "ids": [
+            "T-05-B"
+          ],
+          "shown": [
+            "T-05-B"
+          ],
+          "picker": [],
+          "example": "缺一整套彩笔时，几盒单色笔合起来也许能凑齐要用的颜色。",
+          "action": "给一项物资写个备用组合「___缺货时，换成___和___」。先确认这套替换能满足哪项用途，还有什么做不到。"
+        },
+        {
+          "key": "verification",
+          "rank": "tie5",
+          "ids": [
+            "T-03-C"
+          ],
+          "shown": [
+            "T-03-C"
+          ],
+          "picker": [],
+          "example": "假如旧海报写着西门，新稿却是东门，你会去哪儿查最新的集合点？",
+          "action": "打开活动原通知，逐项填「时间___，地点___，通知日期___」。与介绍稿不同的地方先标「待核对」。"
+        },
+        {
+          "key": "coordination",
+          "rank": "tie5",
+          "ids": [
+            "T-01-D"
+          ],
+          "shown": [
+            "T-01-D"
+          ],
+          "picker": [],
+          "example": "有人只能来布置，有人只能来收摊。问清能来的时间才能看出哪段缺人。",
+          "action": "发给旧书交换的伙伴「布置、交换、收摊，你哪段有空？请写个方便的起止时间，没定也可以。」"
+        },
+        {
+          "key": "handoff",
+          "rank": "tie5",
+          "ids": [
+            "T-04-E"
+          ],
+          "shown": [
+            "T-04-E"
+          ],
+          "picker": [],
+          "example": "自己的部分试讲完了，串场的人还需要拿到最后一句才能接下去。",
+          "action": "和接下一段的伙伴约好「我把分享的___这一段在___前交给你，开头和结尾都标出来。这样好接吗？」"
+        }
+      ],
+      "outsideDetails": "fe4472eddbf843d503f2a31cf23d87421efefbec69a3c28f05c8419febe2051d"
+    },
+    "55555": {
+      "codes": "EBDAC",
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "winners": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "near": [],
+      "cards": [
+        {
+          "key": "framing",
+          "rank": "tie5",
+          "ids": [
+            "T-04-A"
+          ],
+          "shown": [
+            "T-04-A"
+          ],
+          "picker": [],
+          "example": "如果两个人都准备从同一段原文讲起，碰面时可以先定谁读这段。",
+          "action": "在读书分享的同步记录最上方写「这几分钟要一起定下___」。先请大家看看，这件事是否确实需要一起决定。"
+        },
+        {
+          "key": "alternatives",
+          "rank": "tie5",
+          "ids": [
+            "T-02-B"
+          ],
+          "shown": [
+            "T-02-B"
+          ],
+          "picker": [],
+          "example": "示范第一步就停下来，让新手试一次，或许能早点发现工具够不够分。",
+          "action": "把新手体验的三种办法并排写下「先做短示范、分组试做、示范一步就试一步」。各估一估，新手等多久能上手？"
+        },
+        {
+          "key": "verification",
+          "rank": "tie5",
+          "ids": [
+            "T-05-C"
+          ],
+          "shown": [
+            "T-05-C"
+          ],
+          "picker": [],
+          "example": "假如盒里有十二把剪刀，其中两把要修，清单上可以把总数和能用的数量分开记。",
+          "action": "从清单挑一项到现场清点，记下「清单___件，实际库存___件，其中能用___件」。有出入的先标「待核对」。"
+        },
+        {
+          "key": "coordination",
+          "rank": "tie5",
+          "ids": [
+            "T-03-D"
+          ],
+          "shown": [
+            "T-03-D"
+          ],
+          "picker": [],
+          "example": "报名的人可能常被问截止日期，现场接待的人可能总在指路。",
+          "action": "请报名和现场接待的伙伴各补半句「希望读者先看到___，这样就能___」。把两句放到介绍稿旁边。"
+        },
+        {
+          "key": "handoff",
+          "rank": "tie5",
+          "ids": [
+            "T-01-E"
+          ],
+          "shown": [
+            "T-01-E"
+          ],
+          "picker": [],
+          "example": "认领了书签制作，其他人可能只需要及时知道还缺多少纸。",
+          "action": "认领一件旧书交换的准备工作，约好「我来做___，到___时反馈进度。要是缺材料，我会一起说。」"
+        }
+      ],
+      "outsideDetails": "2714dac525c926ca90307171b0ab27ec219824d7a558d580144ec6262c04c753"
+    }
+  },
+  "oneSource": {
+    "T-01-A": {
+      "digits": "11111",
+      "target": "本次碰头要定的事",
+      "subjectTermInAction": true
+    },
+    "T-01-B": {
+      "digits": "22222",
+      "target": "两种摆法的一处差别",
+      "subjectTermInAction": true
+    },
+    "T-01-C": {
+      "digits": "33333",
+      "target": "场地的使用限制",
+      "subjectTermInAction": true
+    },
+    "T-01-D": {
+      "digits": "44444",
+      "target": "各人可用的时段",
+      "subjectTermInAction": true
+    },
+    "T-01-E": {
+      "digits": "55555",
+      "target": "认领内容和反馈时间",
+      "subjectTermInAction": true
+    },
+    "T-02-A": {
+      "digits": "44444",
+      "target": "新手应学会的步骤",
+      "subjectTermInAction": true
+    },
+    "T-02-B": {
+      "digits": "55555",
+      "target": "示范与试做的第三方案",
+      "subjectTermInAction": true
+    },
+    "T-02-C": {
+      "digits": "11111",
+      "target": "工具与可参加人数",
+      "subjectTermInAction": true
+    },
+    "T-02-D": {
+      "digits": "22222",
+      "target": "带教方与场地方的顾虑",
+      "subjectTermInAction": true
+    },
+    "T-02-E": {
+      "digits": "33333",
+      "target": "记录发给谁和发送时间",
+      "subjectTermInAction": true
+    },
+    "T-03-A": {
+      "digits": "22222",
+      "target": "这一页要回答的问题",
+      "subjectTermInAction": true
+    },
+    "T-03-B": {
+      "digits": "33333",
+      "target": "两种内容顺序",
+      "subjectTermInAction": true
+    },
+    "T-03-C": {
+      "digits": "44444",
+      "target": "原通知中的时间和地点",
+      "subjectTermInAction": true
+    },
+    "T-03-D": {
+      "digits": "55555",
+      "target": "报名与接待方各要读者先看到什么",
+      "subjectTermInAction": true
+    },
+    "T-03-E": {
+      "digits": "11111",
+      "target": "初稿复核人和交付时间",
+      "subjectTermInAction": true
+    },
+    "T-04-A": {
+      "digits": "55555",
+      "target": "同步进度时共同确定的事",
+      "subjectTermInAction": true
+    },
+    "T-04-B": {
+      "digits": "11111",
+      "target": "同一段的两种展示方式",
+      "subjectTermInAction": true
+    },
+    "T-04-C": {
+      "digits": "22222",
+      "target": "引文的出处和页码",
+      "subjectTermInAction": true
+    },
+    "T-04-D": {
+      "digits": "33333",
+      "target": "材料由谁先提供",
+      "subjectTermInAction": true
+    },
+    "T-04-E": {
+      "digits": "44444",
+      "target": "分享段落交给谁和何时交",
+      "subjectTermInAction": true
+    },
+    "T-05-A": {
+      "digits": "33333",
+      "target": "物资清单够用的标准",
+      "subjectTermInAction": true
+    },
+    "T-05-B": {
+      "digits": "44444",
+      "target": "缺货时替换组合",
+      "subjectTermInAction": true
+    },
+    "T-05-C": {
+      "digits": "55555",
+      "target": "清单数量和实物库存",
+      "subjectTermInAction": true
+    },
+    "T-05-D": {
+      "digits": "11111",
+      "target": "接手前还需要哪项配合",
+      "subjectTermInAction": true
+    },
+    "T-05-E": {
+      "digits": "22222",
+      "target": "清单交到哪里及何时确认",
+      "subjectTermInAction": true
+    }
+  },
+  "sameCollapsedReport31224And31215": false,
+  "unorderedPairsPerDirection": {
+    "framing": {
+      "tie5": {
+        "differentSourceQuestions": 5760,
+        "disjointSources": 5760
+      },
+      "near": {
+        "differentSourceQuestions": 17460,
+        "disjointSources": 17340
+      },
+      "single": {
+        "differentSourceQuestions": 7780,
+        "disjointSources": 2160,
+        "sameFirstTwo": 152,
+        "distinctMenus": 152
+      },
+      "tie2": {
+        "differentSourceQuestions": 4860,
+        "disjointSources": 1620
+      }
+    },
+    "alternatives": {
+      "tie5": {
+        "differentSourceQuestions": 5760,
+        "disjointSources": 5760
+      },
+      "near": {
+        "differentSourceQuestions": 17460,
+        "disjointSources": 17340
+      },
+      "single": {
+        "differentSourceQuestions": 7780,
+        "disjointSources": 2160,
+        "sameFirstTwo": 152,
+        "distinctMenus": 152
+      },
+      "tie2": {
+        "differentSourceQuestions": 4860,
+        "disjointSources": 1620
+      }
+    },
+    "verification": {
+      "tie5": {
+        "differentSourceQuestions": 5760,
+        "disjointSources": 5760
+      },
+      "near": {
+        "differentSourceQuestions": 17460,
+        "disjointSources": 17340,
+        "toolsAndInventoryVsNoticeAndPage": 4
+      },
+      "single": {
+        "differentSourceQuestions": 7780,
+        "disjointSources": 2160,
+        "toolsAndInventoryVsNoticeAndPage": 144,
+        "sameFirstTwo": 152,
+        "distinctMenus": 152
+      },
+      "tie2": {
+        "differentSourceQuestions": 4860,
+        "disjointSources": 1620,
+        "toolsAndInventoryVsNoticeAndPage": 108
+      }
+    },
+    "coordination": {
+      "tie5": {
+        "differentSourceQuestions": 5760,
+        "disjointSources": 5760
+      },
+      "near": {
+        "differentSourceQuestions": 17460,
+        "disjointSources": 17340
+      },
+      "single": {
+        "differentSourceQuestions": 7780,
+        "disjointSources": 2160,
+        "sameFirstTwo": 152,
+        "distinctMenus": 152
+      },
+      "tie2": {
+        "differentSourceQuestions": 4860,
+        "disjointSources": 1620
+      }
+    },
+    "handoff": {
+      "tie5": {
+        "differentSourceQuestions": 5760,
+        "disjointSources": 5760
+      },
+      "single": {
+        "differentSourceQuestions": 7780,
+        "disjointSources": 2160,
+        "sameFirstTwo": 152,
+        "distinctMenus": 152
+      },
+      "near": {
+        "differentSourceQuestions": 17460,
+        "disjointSources": 17340
+      },
+      "tie2": {
+        "differentSourceQuestions": 4860,
+        "disjointSources": 1620
+      }
+    }
+  },
+  "practice": {
+    "T-01-A": {
+      "topic": "旧书交换",
+      "example": "假如只有一张桌子，提前收来的书可能还得找地方放。",
+      "action": "为旧书交换做准备时，碰头前写下「旧书提前收，还是当天带来换？」请同伴确认，这是不是明天要定的问题。"
+    },
+    "T-01-B": {
+      "topic": "旧书交换",
+      "example": "把书按主题摆容易找书，按摊主摆容易找到换书的人。",
+      "action": "给旧书交换画两张小桌面图，一张按主题摆，一张按摊主摆。请同伴各试一次找书，圈出最费事的地方。"
+    },
+    "T-01-C": {
+      "topic": "旧书交换",
+      "example": "想多摆一张桌子，先翻翻场地说明，看看能用哪一块。",
+      "action": "翻到场地使用说明，记一行「可用区域___，出处___」。没写清的地方标「待核对」，再问场地方。"
+    },
+    "T-01-D": {
+      "topic": "旧书交换",
+      "example": "有人只能来布置，有人只能来收摊。问清能来的时间才能看出哪段缺人。",
+      "action": "发给旧书交换的伙伴「布置、交换、收摊，你哪段有空？请写个方便的起止时间，没定也可以。」"
+    },
+    "T-01-E": {
+      "topic": "旧书交换",
+      "example": "认领了书签制作，其他人可能只需要及时知道还缺多少纸。",
+      "action": "认领一件旧书交换的准备工作，约好「我来做___，到___时反馈进度。要是缺材料，我会一起说。」"
+    },
+    "T-02-A": {
+      "topic": "新手体验",
+      "example": "一场体验可以教许多步骤。要是结束前只够自己做一次，哪一步最值得试？",
+      "action": "在新手体验的安排上补一句「结束时，希望新手能自己完成___」。请带队的人填一个看得见的动作。"
+    },
+    "T-02-B": {
+      "topic": "新手体验",
+      "example": "示范第一步就停下来，让新手试一次，或许能早点发现工具够不够分。",
+      "action": "把新手体验的三种办法并排写下「先做短示范、分组试做、示范一步就试一步」。各估一估，新手等多久能上手？"
+    },
+    "T-02-C": {
+      "topic": "新手体验",
+      "example": "同一套工具可以供大家看示范，分组试做时却可能要轮流用。",
+      "action": "清点能用的工具，填一行「工具___套，示范能容纳___人，分组能同时试做___人」。没数过的先标「待核对」。"
+    },
+    "T-02-D": {
+      "topic": "新手体验",
+      "example": "带新手的人想看清每个人的手势，布置场地的人可能在意过道有多宽。",
+      "action": "分别问一句「带新手时担心什么？布置场地时担心什么？」把两条顾虑并排写下，请两边各自确认。"
+    },
+    "T-02-E": {
+      "topic": "新手体验",
+      "example": "临时换了分组方式，最先要拿到新安排的可能是摆工具的人。",
+      "action": "发一条记录约定「新手体验的最终安排由我记录，___前发给___。有改动，我在同一份记录上注明。」"
+    },
+    "T-03-A": {
+      "topic": "活动介绍",
+      "example": "活动介绍上挤满了旧材料，第一次看到这页的人可能只想知道自己能不能参加。",
+      "action": "把「我能参加吗？」写在这页活动介绍开头。请同伴从旧材料里找一句能回答它的话，找不到就标「待补」。"
+    },
+    "T-03-B": {
+      "topic": "活动介绍",
+      "example": "先放一句活动亮点，和先写报名办法，读者第一眼能做的事会不同。",
+      "action": "试两种介绍顺序「活动亮点 → 报名办法」和「报名办法 → 活动亮点」。请一位读者各看开头，讲讲下一步会做什么。"
+    },
+    "T-03-C": {
+      "topic": "活动介绍",
+      "example": "假如旧海报写着西门，新稿却是东门，你会去哪儿查最新的集合点？",
+      "action": "打开活动原通知，逐项填「时间___，地点___，通知日期___」。与介绍稿不同的地方先标「待核对」。"
+    },
+    "T-03-D": {
+      "topic": "活动介绍",
+      "example": "报名的人可能常被问截止日期，现场接待的人可能总在指路。",
+      "action": "请报名和现场接待的伙伴各补半句「希望读者先看到___，这样就能___」。把两句放到介绍稿旁边。"
+    },
+    "T-03-E": {
+      "topic": "活动介绍",
+      "example": "初稿写完还要有人核对报名信息。交稿时间会影响对方能不能赶上复核。",
+      "action": "约一次活动介绍交稿「我在___前把初稿交给___复核，想请你先看___。这个时间来得及吗？」"
+    },
+    "T-04-A": {
+      "topic": "读书分享",
+      "example": "如果两个人都准备从同一段原文讲起，碰面时可以先定谁读这段。",
+      "action": "在读书分享的同步记录最上方写「这几分钟要一起定下___」。先请大家看看，这件事是否确实需要一起决定。"
+    },
+    "T-04-B": {
+      "topic": "读书分享",
+      "example": "同一句书里的话，先朗读再解释和先问听众一个问题，开场效果可能不同。",
+      "action": "为读书分享的同一段试讲两次，一次先读原文，一次先提问。请同伴说说哪一种更容易跟上。"
+    },
+    "T-04-C": {
+      "topic": "读书分享",
+      "example": "群里的摘录只有一句话。不同版本的书，页码也可能不同。",
+      "action": "翻回原书找到引文，记下「版本___，第___页，开头几个字___」。找不到的引文先标「待核对」。"
+    },
+    "T-04-D": {
+      "topic": "读书分享",
+      "example": "假如做投影片的人等着配图，找图的人又在等章节范围，可以从这份范围开始问。",
+      "action": "读书分享还缺哪份材料？写下「___等___提供___」。问提供材料的人，在这之前还需要什么。"
+    },
+    "T-04-E": {
+      "topic": "读书分享",
+      "example": "自己的部分试讲完了，串场的人还需要拿到最后一句才能接下去。",
+      "action": "和接下一段的伙伴约好「我把分享的___这一段在___前交给你，开头和结尾都标出来。这样好接吗？」"
+    },
+    "T-05-A": {
+      "topic": "物资清单",
+      "example": "清单上每样物资都打了勾，可能还有一组分不到。先说清够用按人算还是按组算。",
+      "action": "给物资清单补一条够用标准「一共___组，每组需要___份，至少备齐___份」。请分发的人拿一项试算。"
+    },
+    "T-05-B": {
+      "topic": "物资清单",
+      "example": "缺一整套彩笔时，几盒单色笔合起来也许能凑齐要用的颜色。",
+      "action": "给一项物资写个备用组合「___缺货时，换成___和___」。先确认这套替换能满足哪项用途，还有什么做不到。"
+    },
+    "T-05-C": {
+      "topic": "物资清单",
+      "example": "假如盒里有十二把剪刀，其中两把要修，清单上可以把总数和能用的数量分开记。",
+      "action": "从清单挑一项到现场清点，记下「清单___件，实际库存___件，其中能用___件」。有出入的先标「待核对」。"
+    },
+    "T-05-D": {
+      "topic": "物资清单",
+      "example": "接手采购的人也许只差一份确认过的数量，就能继续往下做。",
+      "action": "问物资清单的接手人「还需要谁配合哪一步？」记下对方缺的东西，没谈妥的配合先写「待确认」。"
+    },
+    "T-05-E": {
+      "topic": "物资清单",
+      "example": "清单发在聊天里很容易被新消息盖住。约定收件位置，接手的人就知道去哪里找。",
+      "action": "和接手人约好「物资清单放在___，请在___前确认收到。若打不开，就在这里告诉我。」"
+    }
+  }
+}
