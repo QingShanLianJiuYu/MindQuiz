@@ -1,0 +1,44 @@
+[
+  {
+    "attempt": 1,
+    "exit": 1,
+    "toolHash": "bb49b1d471a604dbcce0a3b86edc88990711003efee5b27659e74a72e70085b0",
+    "logHash": "297c3c23adede094c642923069cc665ed4e03b0a05992292546da7eacb4d9a34",
+    "errorHash": "d4ddf2b6fa167549fe5f4f4ff833e68fbfb7d6295c2312c77eaeea6b1042309d",
+    "finalEvent": {
+      "phase": "team",
+      "result": "failed",
+      "stage": "swap candidate",
+      "type": "Error"
+    },
+    "completedLoads": 1,
+    "passedRounds": [],
+    "error": "ERR_SERVER_NOT_RUNNING",
+    "isolatedVerifierCause": "ERR_MODULE_NOT_FOUND: acorn",
+    "isolatedErrorHash": "f2c5fae67129ed2cb083017802de56127d1f1e8911d611ce2d2a890df00a1c28"
+  },
+  {
+    "attempt": 2,
+    "exit": 1,
+    "toolHash": "9d513080b6ff5f16badb887a3a44a19f2b5d1ee95f2625cd992b504b6538f4fb",
+    "logHash": "ef609faf60fb03cfd82b3373322788562ce8a609116b91d1097137acbbe731d9",
+    "errorHash": "5eac27b2564a5f86e7dd89f3866dfade4c15561f6de6edfdeed93a255db19938",
+    "finalEvent": {
+      "phase": "isolation",
+      "result": "failed",
+      "stage": "lookup pair",
+      "type": "AssertionError"
+    },
+    "completedLoads": 8,
+    "passedRounds": [
+      "team",
+      "voice"
+    ],
+    "error": "AssertionError",
+    "expression": "initial.every(e=>e.method==='getItem'&&e.key===historyKey)",
+    "priorSaves": [
+      "team-pair",
+      "voice-pair"
+    ]
+  }
+]

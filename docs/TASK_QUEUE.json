@@ -8395,12 +8395,13 @@
       "evidence": [
         "docs/evidence/v424/README.md",
         "docs/evidence/v425/README.md",
-        "docs/evidence/v425/rollback/README.md"
+        "docs/evidence/v425/rollback/README.md",
+        "docs/evidence/v427/rollback/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "5ac6102 已重建六套、同址回退及集成。新增摘要连击误删风险，固定目标改为含修复和新版沟通报告的实测提交。重新核对全部交付证据。"
+      "next": "已核对 6bdeba8 与 0fcd48d 同址两轮回退，团队和沟通各跨版本恢复。核对新制品与固定脚本、八入口及实际启动。"
     },
     {
       "id": "MQD-243",
@@ -8490,7 +8491,7 @@
       "depends_on": [],
       "status": "RUNNING",
       "started_from": "0fcd48d78d82debf7073eaaa824b8e966c83016c",
-      "tested_code": null,
+      "tested_code": "d2dd1112e1fc8a125feea75bcfc9c81f9ac9d0b3",
       "acceptance": [
         "狐狸首个插画解码结果延迟并失败时，点击下载不提前导出。生成后只用一次解码，实际 PNG 与预览字节及角色卡文件名相符",
         "验证并列、默认邀请、撤回与关窗、返回重开。旧下载不生效，邀请卡无结果。整张预览失败后能重新生成一致的预览和文件",
@@ -8513,7 +8514,36 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。184 项与两内核实下载、撤回和重试通过。对照本次产品提交检查托管与干净复建。"
+      "next": "已实现待验证。184 项与两内核实下载、撤回和重试通过。对照本次产品提交检查托管与干净复建。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52304794179"
+    },
+    {
+      "id": "MQD-246",
+      "stage": "V4.29",
+      "title": "改选时撤下上一份草稿的保存成功提示",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "刷新前能分辨当前答案是否写入，避免误信旧提示而丢失改选。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "d2dd1112e1fc8a125feea75bcfc9c81f9ac9d0b3",
+      "tested_code": null,
+      "acceptance": [
+        "已保存后改选，新锁尚未获得时只有等待提示。已选内容、忙状态和实际旧字节保持一致，清除意愿变更时不被覆盖",
+        "真实写入成功后恢复新选项，另一页持锁或写入前刷新恢复原选项。锁忙时明确没有保存本次选择",
+        "不改变草稿格式、授权、期限或题库。两个目录和内核复查，覆盖进行中取消、重勾选、退出及历史保护"
+      ],
+      "files": [
+        "js/main.js",
+        "tests/ci/product-draft-conflicts-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v429/README.md",
+        "docs/evidence/v429/before/events.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实测三组 B 仍标已保存但实际是 A。先在现有锁等待断言检查状态，再原位更新已有提示。"
     }
   ]
 }

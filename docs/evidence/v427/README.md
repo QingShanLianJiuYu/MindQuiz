@@ -54,3 +54,7 @@ node docs/evidence/v427/assert.mjs
 ```sh
 node --test --test-concurrency=1 tests/ci/{quiz-attempt-lifecycle,product-storage,product-content,product-expansion,candidate-guide,candidate-build,workbench-contract,workbench-isolation,workbench-runtime,workbench-build}.test.mjs
 ```
+
+## 同址回退
+
+[五项两轮实测](rollback/README.md)从 6bdeba8 升到 0fcd48d 再退回、重进。团队和沟通的新版摘要均能在旧版读取，重新升级后显示对应通用建议。8 次续答，72 次浏览器响应及另行发出的 360 次资源请求通过核对。用 `python3 -B docs/evidence/v427/rollback/validate.py` 核对精简记录。有效期按保存时间核算。最初两次工具异常见[记录](rollback/attempts.json)。
