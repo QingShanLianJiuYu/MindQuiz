@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## 固定版三入口实启
+
+[五项、十二项与工作台](evidence/v431/README.md)均在独立临时目录按固定命令重建并实际操作，Ctrl+C 后检查进程、监听和临时目录。[增补实屏与实际下载](evidence/v431/launch/probes/README.md)。Linux PowerShell 7，托管 Windows 记录另见同页。
+
 ## V4.32 研发与 V4.31 固定版
 
 [V4.32 本地](evidence/v432/README.md) 44 项、4096 种理论答卷、60 次旧版渲染与两内核实答。三份独立测试制品不变。[V4.31 托管](evidence/v431/README.md)六项及 Windows 八入口通过。本地十二项 WebKit 两次各过五组的结果单列。

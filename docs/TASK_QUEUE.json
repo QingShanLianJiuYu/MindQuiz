@@ -8685,12 +8685,17 @@
         "docs/evidence/v431/compare.json",
         "docs/evidence/v431/profiles.json",
         "docs/evidence/v431/owner-guide.json",
-        "docs/evidence/v431/windows.json"
+        "docs/evidence/v431/windows.json",
+        "docs/evidence/v431/launch/five-chromium.jsonl",
+        "docs/evidence/v431/launch/five-webkit.jsonl",
+        "docs/evidence/v431/launch/v32-chromium.jsonl",
+        "docs/evidence/v431/launch/workbench-v5.jsonl",
+        "docs/evidence/v431/launch/probes/receipt.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "5dafa30 Windows 八入口已过。按 24a0428 检查 7f9d26f 的五项、十二项及工作台启动和停止。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52317749705"
+      "next": "三入口前台实启、停止与资源核对通过。V4.27 ↔ V4.29 实测已保留，另做 V4.31 同址进退验证。本人验收独立。"
     },
     {
       "id": "MQD-250",
@@ -8748,7 +8753,7 @@
       ],
       "status": "RUNNING",
       "started_from": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
-      "tested_code": null,
+      "tested_code": "e418e06acc184ad7d77c2bc3d17b352612bdd229",
       "acceptance": [
         "复核 121323 与 121221、112423 与 112213 同分答卷的实际报告，区分回忆主分、愿望、回忆仅辅分。只给需要回看且未展示回忆主分的方向补第一条。并列分别核对。",
         "独立枚举 4096 个理论组合。核对分数、顺序、显示的两条依据、完整加分、行动与分享不变。已显示回忆主分的方向不复述，不将辅分解释成经历。探索的自主选择提示不变。",
@@ -8773,7 +8778,40 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "本地对照 4096、旧版 60、独立 23、Node 44、两内核各六份与另两份复制下载历史已验。待核本次提交托管与清单。"
+      "next": "核对托管六项、回归证据及清单。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52319107354"
+    },
+    {
+      "id": "MQD-252",
+      "stage": "V4.33",
+      "title": "从测试链接直接进入时先加载当前插画，返回后再加载目录封面",
+      "track": "A",
+      "priority": "P2",
+      "user_value": "在手机上从分享或书签进入介绍时，避免下载弹窗下方看不见的无关目录封面。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "e418e06acc184ad7d77c2bc3d17b352612bdd229",
+      "tested_code": null,
+      "acceptance": [
+        "在五项、十二项的独立浏览器环境实测直达时的 WebP 请求与响应体。以灵魂动物和团队协作为例，区分目录、介绍和重新返回。按实测确认范围，不推断耗时根因。",
+        "直达仅请求当前介绍所需图。按键和按钮返回、刷新后返回、快速重开、介绍进入答题和报告不丢图。核对窄屏、桌面、键盘焦点及失败占位。",
+        "保留普通目录和按需加载、无观察器回退、静态路由和独立测试隔离。两个浏览器内核复核。"
+      ],
+      "files": [
+        "js/productView.js",
+        "js/productRoutes.js",
+        "scripts/internal-candidate/directory-images-extension.mjs",
+        "tests/ci/product-report-return-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v433/README.md",
+        "docs/evidence/v433/before/five/events.jsonl",
+        "docs/evidence/v433/before/v32/events.jsonl",
+        "docs/evidence/v433/before/preview-six.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实测发现多请求并完成修复。六项内部版初稿收到 503 时重复解绑，已修复，续查两内核返回和快捷重开。"
     }
   ]
 }

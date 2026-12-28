@@ -1,0 +1,196 @@
+{
+  "kind": "supplementary-launch-probes",
+  "versions": {
+    "guide": "5dafa30161e9de809176aa15d3ea3fe7eaeb2e07",
+    "script": "24a0428c62c7add22c6f56587e810f516fdc2da7",
+    "script_sha256": "17c80fd6b93ca2bfef83d1254f251a904c3914a53446b53ff96d03d44ba70931",
+    "product": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
+    "profiles_sha256": "537e921e7cbff682355b30226a3a32f1c259147b8a637d1b76a6eb68f38b710c"
+  },
+  "probe_sha256": {
+    "new/launch.mjs": "d53a9567e95cc96e6bc5963eb378fe9ca52fd2a7729c374312c49dbc28232fb8",
+    "new/verify.py": "63a3b1bc879efc07a1c77d01ee099b281e0f104cb1158990e6d4b0ee96f01603",
+    "owner/verify.py": "f90dc881a2510690a3ef8edd03eeb109296e7f2bde74dbbeb65707c750ccf49d"
+  },
+  "runs": {
+    "five": {
+      "input": {
+        "scope": "five",
+        "source": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
+        "manifest": "8bd6e330b8b6270d5c83ff71d4f68402f6140bc965ada79308ac9d6da9253e8b",
+        "probe": "d53a9567e95cc96e6bc5963eb378fe9ca52fd2a7729c374312c49dbc28232fb8",
+        "asset": "76e47db793beac641b6637d9be40a02a1eb2c0f0918331bf111c272c81d724c0"
+      },
+      "result": {
+        "scope": "five",
+        "asset": "76e47db793beac641b6637d9be40a02a1eb2c0f0918331bf111c272c81d724c0",
+        "chromium": "141.0.7390.37",
+        "held": "collapsed",
+        "deliberate": "fox",
+        "unchanged": "efe6f8ca12efb04a0bd043aa0a13e6c531eba78c0186c7636c61271b4ec8af10",
+        "errors": []
+      },
+      "viewport": [
+        375,
+        812
+      ],
+      "screens": {
+        "retracted.png": {
+          "width": 375,
+          "height": 812,
+          "bytes": 80999,
+          "sha256": "d493b4742641c975234c5fe357d7d0dec8b9af10b70b8efb79015d5f29a8b211"
+        },
+        "explicit.png": {
+          "width": 375,
+          "height": 812,
+          "bytes": 85733,
+          "sha256": "556894e1c66023a779091d9c144ee129ac57725312f928b9720ace32f9d46964"
+        }
+      },
+      "cards": {
+        "invite": {
+          "name": "心测-邀请卡-灵魂动物.png",
+          "sha256": "cabf86cd0ff817164d7ac8134dfaffbcafbaa18dcb15617c20d9b3d395614391",
+          "bytes": 666913
+        },
+        "role": {
+          "name": "心测-角色卡-灵魂动物.png",
+          "sha256": "e960ac1fc0c4b6d407af9dfc2dda16072102fa4117eb85519f30f4e044c2b6ff",
+          "bytes": 1069958
+        },
+        "withdrawal": true
+      },
+      "raw_sha256": {
+        "cards.json": "3e27b51f34a1e692060d28da5162a5d21a6f3030cfba47f13a0faa7ef09da30a",
+        "explicit.png": "556894e1c66023a779091d9c144ee129ac57725312f928b9720ace32f9d46964",
+        "input.json": "72305ff6ee431dfe912cae28dfafe4365b3eea1acc3dc1075920f612a5680fde",
+        "invite.png": "cabf86cd0ff817164d7ac8134dfaffbcafbaa18dcb15617c20d9b3d395614391",
+        "result.json": "095324f52ab4f84aa584d1d7216ac5dfa1a04c23993eb5d63c9dd4f6efd54fc0",
+        "retracted.png": "d493b4742641c975234c5fe357d7d0dec8b9af10b70b8efb79015d5f29a8b211",
+        "role.png": "e960ac1fc0c4b6d407af9dfc2dda16072102fa4117eb85519f30f4e044c2b6ff"
+      },
+      "images": {
+        "explicit.png": "five-explicit.png",
+        "invite.png": "invite.png",
+        "retracted.png": "retracted.png",
+        "role.png": "role.png"
+      }
+    },
+    "v32": {
+      "input": {
+        "scope": "v32",
+        "source": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
+        "manifest": "c03e877a639e8154bca64a83a014ca6916565026a582203acf0ee3c9477415a1",
+        "probe": "d53a9567e95cc96e6bc5963eb378fe9ca52fd2a7729c374312c49dbc28232fb8",
+        "asset": "c7551d3e725f4bea71a653caf96b28626480dddfba03e80f3410eed077718816"
+      },
+      "result": {
+        "scope": "v32",
+        "asset": "c7551d3e725f4bea71a653caf96b28626480dddfba03e80f3410eed077718816",
+        "chromium": "141.0.7390.37",
+        "held": "collapsed",
+        "deliberate": "fox",
+        "unchanged": "41a0e410201d9227d8bc715aea9b5b18c1165c02f22d099ee46878da7b5b9191",
+        "errors": []
+      },
+      "viewport": [
+        375,
+        812
+      ],
+      "screens": {
+        "retracted.png": {
+          "width": 375,
+          "height": 812,
+          "bytes": 80999,
+          "sha256": "d493b4742641c975234c5fe357d7d0dec8b9af10b70b8efb79015d5f29a8b211"
+        },
+        "explicit.png": {
+          "width": 375,
+          "height": 812,
+          "bytes": 85668,
+          "sha256": "6985a3f5b076592bc610100aaf6bc75918377e8cd514c80ccb0a5cd459244a10"
+        }
+      },
+      "cards": {
+        "invite": {
+          "name": "心测-邀请卡-灵魂动物.png",
+          "sha256": "cabf86cd0ff817164d7ac8134dfaffbcafbaa18dcb15617c20d9b3d395614391",
+          "bytes": 666913
+        },
+        "role": {
+          "name": "心测-角色卡-灵魂动物.png",
+          "sha256": "e960ac1fc0c4b6d407af9dfc2dda16072102fa4117eb85519f30f4e044c2b6ff",
+          "bytes": 1069958
+        },
+        "withdrawal": true
+      },
+      "raw_sha256": {
+        "cards.json": "3e27b51f34a1e692060d28da5162a5d21a6f3030cfba47f13a0faa7ef09da30a",
+        "explicit.png": "6985a3f5b076592bc610100aaf6bc75918377e8cd514c80ccb0a5cd459244a10",
+        "input.json": "3699d91651fa3569c5fcbb8a50a3f9df3d1ed1a6d34c0e74872509c8d5a7afea",
+        "invite.png": "cabf86cd0ff817164d7ac8134dfaffbcafbaa18dcb15617c20d9b3d395614391",
+        "result.json": "0eacf2e8473affe612bc9c14c36ab49c0ddc685cec8ea4fd540b7845ef5f3fb8",
+        "retracted.png": "d493b4742641c975234c5fe357d7d0dec8b9af10b70b8efb79015d5f29a8b211",
+        "role.png": "e960ac1fc0c4b6d407af9dfc2dda16072102fa4117eb85519f30f4e044c2b6ff"
+      },
+      "images": {
+        "explicit.png": "v32-explicit.png",
+        "invite.png": "invite.png",
+        "retracted.png": "retracted.png",
+        "role.png": "role.png"
+      }
+    },
+    "workbench": {
+      "input": {
+        "scope": "workbench",
+        "source": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
+        "manifest": "c03e877a639e8154bca64a83a014ca6916565026a582203acf0ee3c9477415a1",
+        "probe": "d53a9567e95cc96e6bc5963eb378fe9ca52fd2a7729c374312c49dbc28232fb8",
+        "asset": "947047a9173a04b1d1fe4ac3c6a319e7a845ac710588fe3b8e6105dd99d4da40"
+      },
+      "result": {
+        "scope": "workbench",
+        "asset": "947047a9173a04b1d1fe4ac3c6a319e7a845ac710588fe3b8e6105dd99d4da40",
+        "chromium": "141.0.7390.37",
+        "point": [
+          204,
+          297
+        ],
+        "hit": "confirm-download",
+        "denied": true,
+        "prompted": true,
+        "keptBoth": true,
+        "errors": []
+      },
+      "viewport": [
+        320,
+        568
+      ],
+      "screens": {
+        "denied.png": {
+          "width": 320,
+          "height": 568,
+          "bytes": 40632,
+          "sha256": "1bc7489085b18ea9cc9fcf3ec27170004eb03cb155473901b46b987a144f2019"
+        },
+        "retained.png": {
+          "width": 320,
+          "height": 568,
+          "bytes": 38629,
+          "sha256": "7bed09648dc43122301e5e8113d08481a44b812e1899e4cede790a77c197ec88"
+        }
+      },
+      "raw_sha256": {
+        "denied.png": "1bc7489085b18ea9cc9fcf3ec27170004eb03cb155473901b46b987a144f2019",
+        "input.json": "cb44edd9fcff483ab3b7248fb6e1b283e163f87ff04814071d7fcdcd0cf688b1",
+        "result.json": "7a3ae8c7d5f52f2cf0ac69014d0cf0c715d39d92851c7f969c6aa6b510ee8821",
+        "retained.png": "7bed09648dc43122301e5e8113d08481a44b812e1899e4cede790a77c197ec88"
+      },
+      "images": {
+        "denied.png": "denied.png",
+        "retained.png": "retained.png"
+      }
+    }
+  }
+}

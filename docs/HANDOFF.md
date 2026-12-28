@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。先执行 `node --test tests/ci/product-content.test.mjs tests/ci/workbench-runtime.test.mjs`。核对 [MQD-251](evidence/v432/README.md) 托管与两清单。固定体验仍按 [RC15](RC15.md) 查 7f9d26f 和脚本 24a0428。MQD-250 已核，MQD-249 待三次实启，MQD-116 仍阻塞。
+**当前断点**　codex/mindquiz-development。执行 `node --test tests/ci/candidate-guide.test.mjs` 并核对 [V4.31](evidence/v431/README.md) 三次实启。MQD-249 补查新版同址回退，MQD-251 查 [e418e06 托管](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52319107354)。MQD-252 直接进入介绍时的封面请求已复现，核对两个内核及目录恢复。MQD-116 仍阻塞。
 
 **V4.25 实测**　查看[进度和连点](evidence/v425/README.md)，先查分支、工作树和在途运行。执行 `node --test tests/ci/product-storage.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs` 和 `node docs/evidence/v425/lookup/assert.mjs`。核对 MQD-240 与 241 两内核和清单再固定新版。旧版原目录仍可能同点误清。
 
