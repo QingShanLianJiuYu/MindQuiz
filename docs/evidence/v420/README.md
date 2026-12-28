@@ -27,3 +27,7 @@ node tests/ci/product-draft-conflicts-browser.mjs "$FIVE"
 ## MQD-232 · 内部体验
 
 从 87d6267 干净复建[六套制品](profiles.json)。五项和十二项与以上最终实测目录逐文件相同。启动脚本 a935c98 固定六套摘要，工作台单独核验入口字节，同屏练习沿用 be2e3ad。[指南](../../RC15.md)与[脚本摘要](owner-guide.json)两项一致性测试通过。[产品回归](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52282715320)、Windows 托管与本机启动分开检查。负责人尚未签收。
+
+[本地十二项 WebKit](local-v32.json) 首轮全量 31 条通过，8 条在按键或等候控件时超时。只将循环列表改成这 8 条，在同一制品、相同 4000 毫秒上限单独复测，8 条均通过。首轮与复测分列，不合计为一次全过。
+
+[指南 c898c36](https://github.com/QingShanLianJiuYu/MindQuiz/blob/c898c36ef9230367ee1cefc0523dcfdb1e9a2895/docs/RC15.md) 的 [Windows 作业](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52283643012/job/161689688172) 八个入口均通过。已从作业日志核对版本、文件数、清单及回环响应，five 为 87d6267、46 文件、a71e86e6…，工作台依托 v32。本人电脑的浏览器验证和发布批准仍未收到。

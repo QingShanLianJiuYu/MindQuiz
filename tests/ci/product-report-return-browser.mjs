@@ -108,15 +108,25 @@ async function check(browser, scenario) {
     }
     const expanded = () => modal.locator('details').evaluateAll(rows =>
       rows.map(row => [row.className, row.open]));
+    const returning = ['button', 'back', 'escape'].includes(scenario);
+    async function escapePreview(trigger) {
+      await page.keyboard.down('Escape');
+      await trigger.waitFor();
+      await page.keyboard.down('Escape'); // Key repeat after replacing the preview.
+      await page.keyboard.up('Escape');
+      assert.ok(await trigger.evaluate(node => document.activeElement === node));
+    }
     let reading;
-    if (scenario === 'button' || scenario === 'back') {
+    if (returning) {
       await report.locator('.mq-breakdown summary').press('Enter');
       await modal.locator('.mq-versions summary').press('Enter');
       reading = await expanded();
       assert.deepEqual(reading.filter(([, open]) => open).map(([name]) => name), ['mq-breakdown', 'mq-versions']);
       await action('candidate-share').press('Enter');
       await action('candidate-share-toggle').press('Space');
-      await action('candidate-share-back').press('Enter');
+      assert.ok(await action('candidate-share-toggle').isChecked());
+      if (scenario === 'escape') await escapePreview(action('candidate-share'));
+      else await action('candidate-share-back').press('Enter');
       assert.deepEqual(await expanded(), reading, 'preserve only open sections after share');
       await action('candidate-share').press('Enter');
       assert.equal(await action('candidate-share-toggle').isChecked(), false);
@@ -138,8 +148,9 @@ async function check(browser, scenario) {
     }
     assert.ok(card.art && card.art === intro.art, 'Missing or inconsistent artwork');
 
-    if (scenario === 'button' || scenario === 'back') {
+    if (returning) {
       if (scenario === 'button') await back.click();
+      else if (scenario === 'escape') await escapePreview(sourceLink);
       else await page.goBack();
       await report.waitFor();
       await checkRoute(page, original);
@@ -154,8 +165,15 @@ async function check(browser, scenario) {
       await page.keyboard.press('Tab');
       assert.ok(await sourceLink.evaluate(node =>
         node.nextElementSibling === document.activeElement && !document.activeElement.disabled));
-      await page.goForward();
-      await plainIntro(target);
+      if (scenario === 'escape') {
+        await page.keyboard.press('Escape');
+        await modal.waitFor({ state: 'hidden' });
+        await checkRoute(page);
+        assert.ok(await opener.evaluate(node => document.activeElement === node));
+      } else {
+        await page.goForward();
+        await plainIntro(target);
+      }
     } else if (scenario === 'catalog') {
       await action('close-modal').first().click();
       await modal.waitFor({ state: 'hidden' });
@@ -274,7 +292,7 @@ try {
     digest: createHash('sha256').update(manifest).digest('hex') }));
   await reflectionJumps(browser);
   await reverseFromReport(browser);
-  for (const scenario of ['button', 'back', 'catalog', 'start', 'reload', 'short']) await check(browser, scenario);
+  for (const scenario of ['escape', 'button', 'back', 'catalog', 'start', 'reload', 'short']) await check(browser, scenario);
 } finally {
   await browser?.close();
   await site.close();

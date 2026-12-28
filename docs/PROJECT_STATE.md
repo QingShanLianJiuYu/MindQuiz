@@ -1,6 +1,10 @@
 # MindQuiz 持续研发状态
 
-## 研发 · V4.20
+## 研发 · V4.21
+
+[关闭预览](evidence/v421/README.md)时按 Escape 回到报告，恢复刚才选的练习和阅读位置。固定体验仍是 V4.20。
+
+## 固定体验 · V4.20
 
 [MQD-233](evidence/v420/README.md) 修正短时占用、重试和交卷回执。[MQD-232](RC15.md) 已固定沟通场景与草稿修复，产品 87d6267、脚本 a935c98。托管、干净目录运行和本人试用分别记账。
 
@@ -8,9 +12,9 @@
 
 [沟通开场](evidence/v419/README.md)支持选择主分场景。开发中的沟通风格解释 v4，题库与计分保持原版本。V4.18 固定命令的沟通风格是 v3。
 
-## 固定体验 · V4.18
+## 历史体验 · V4.18
 
-[Windows 指南](RC15.md)使用脚本 62154d5，产品 c4137a1，五项清单 6a67a564…，独立同屏练习 be2e3ad。[新版幸福来源](evidence/v418/README.md)对照试新和自主的行动，保留旧解释。MQD-230 原命令三入口、Windows 托管八入口及回退已核对。MQD-116 仍待本人验收。
+[当时指南](https://github.com/QingShanLianJiuYu/MindQuiz/blob/8a2cad5689c2f5808a902b6376192c42a611cbf3/docs/RC15.md)使用脚本 62154d5，产品 c4137a1，五项清单 6a67a564…，独立同屏练习 be2e3ad。[新版幸福来源](evidence/v418/README.md)对照试新和自主的行动，保留旧解释。MQD-230 原命令三入口、Windows 托管八入口及回退已核对。MQD-116 仍待本人验收。
 
 ## 研发 · V4.17
 
@@ -18,7 +22,7 @@
 
 ## 固定体验复核 · V4.16
 
-[Windows 指南](RC15.md)固定脚本 09050c5 到产品 40796d0，五项清单 9faea777…，同屏练习固定 be2e3ad。MQD-116 保持阻塞。
+[当时指南](https://github.com/QingShanLianJiuYu/MindQuiz/blob/7c0f694c2b3c52909c493176c7462a65f71bbc62/docs/RC15.md)固定脚本 09050c5 到产品 40796d0，五项清单 9faea777…，同屏练习固定 be2e3ad。MQD-116 保持阻塞。
 
 [MQD-227](evidence/v416/README.md) 复核加分依据与行动建议。先从同分但选项不相同的角色切入，保留旧版和公共计分。
 

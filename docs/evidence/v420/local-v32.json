@@ -1,0 +1,87 @@
+{
+  "engine": "webkit",
+  "version": "26.0",
+  "digest": "b7c3a4619d6a62448ac6507e5a01c885b4f7f039f39ae622f61bbd9d384a8459",
+  "initial": {
+    "passed": [
+      "busy-complete",
+      "update-denied",
+      "removed-at-finish",
+      "expired-stale-start",
+      "expired-refused",
+      "busy-intro",
+      "busy-confirm",
+      "expired-local",
+      "expired-open",
+      "expired-replaced",
+      "save-again",
+      "idle-clear",
+      "idle-edit",
+      "go-back",
+      "next-question",
+      "disable",
+      "restart",
+      "repeat-restart",
+      "revised-restart",
+      "revised-resume",
+      "cleared-resume",
+      "exit-continue",
+      "exit-confirm",
+      "exit-repeat",
+      "large-exit",
+      "exit-large",
+      "large-receipt",
+      "refused-clear",
+      "refused-replaced",
+      "refused-finish",
+      "late-removal"
+    ],
+    "failed": [
+      {
+        "scenario": "busy-save",
+        "reason": "locator.press: Timeout 4000ms exceeded."
+      },
+      {
+        "scenario": "busy-clear",
+        "reason": "locator.press: Timeout 4000ms exceeded."
+      },
+      {
+        "scenario": "busy-newer",
+        "reason": "locator.press: Timeout 4000ms exceeded."
+      },
+      {
+        "scenario": "busy-removed",
+        "reason": "locator.press: Timeout 4000ms exceeded."
+      },
+      {
+        "scenario": "intro",
+        "reason": "locator.waitFor: Timeout 4000ms exceeded."
+      },
+      {
+        "scenario": "finish",
+        "reason": "locator.press: Timeout 4000ms exceeded."
+      },
+      {
+        "scenario": "finish-saved",
+        "reason": "locator.press: Timeout 4000ms exceeded."
+      },
+      {
+        "scenario": "edit",
+        "reason": "locator.press: Timeout 4000ms exceeded."
+      }
+    ]
+  },
+  "isolatedRetry": {
+    "timeoutMs": 4000,
+    "passed": [
+      "busy-save",
+      "busy-clear",
+      "busy-newer",
+      "busy-removed",
+      "intro",
+      "finish",
+      "finish-saved",
+      "edit"
+    ]
+  }
+}

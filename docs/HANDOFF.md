@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。先核对工作树、未提交与远端差异，执行 `node --test tests/ci/product-storage.test.mjs tests/ci/candidate-guide.test.mjs`。固定 [V4.20](RC15.md) 产品 87d6267，脚本 a935c98。核对 [Linux](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52282715320)、本次指南的 Windows 日志与[体验记录](evidence/v420/owner-guide.json)。继续验证实际下载、停止及旧版回退，留意 WebKit 本地超时。分享和探索两处预览按 Escape 意外回到目录，未保存报告丢失，下一步保留回归并修复。
+**当前断点**　codex/mindquiz-development。先核对工作树、未提交与远端差异，执行 `node --test tests/ci/product-storage.test.mjs tests/ci/candidate-guide.test.mjs`。固定 [V4.20](RC15.md) 产品 87d6267，脚本 a935c98。核对 [Linux](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52282715320)、本次指南的 Windows 日志与[体验记录](evidence/v420/owner-guide.json)。继续验证实际下载、停止及旧版回退，留意 WebKit 本地超时。[MQD-234](evidence/v421/README.md) 已修复键盘关闭预览时丢报告。核对两内核在五项和十二项上的 escape、button、back、catalog、reload 及 exit-repeat 回执。
 
 **V4.18 对照**　产品 c4137a1、脚本 62154d5、指南 8a2cad5。[验证记录](evidence/v418/README.md)。
 
@@ -18,7 +18,7 @@
 
 ## 当前体验与研发恢复
 
-[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v418/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
+[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v420/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
 
 从仓库根目录开始，先读 [AGENTS](../AGENTS.md)。比对本地、远端及其他工作树，保护脏文件和未推送提交。研发使用 `codex/mindquiz-development`，目标仓库为 QingShanLianJiuYu/MindQuiz。
 

@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.21 · Escape 返回
+
+[同场景键盘实答](evidence/v421/README.md)核查主动切换场景和重复按键。运行 `node tests/ci/product-report-return-browser.mjs "$ARTIFACT"`，五项及十二项分别覆盖 Chromium 和 MQ_INTERNAL_WEBKIT=1 的 WebKit。
+
 ## V4.20 · 重试与清理
 
 [命令与证据](evidence/v420/README.md)含锁忙与真实冲突对照、三组改前改后、删除与交卷顺序和十二项 WebKit 本地超时。

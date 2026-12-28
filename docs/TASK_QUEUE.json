@@ -8014,12 +8014,46 @@
         "docs/evidence/v420/final-ch.jsonl",
         "docs/evidence/v420/final-wk.jsonl",
         "docs/evidence/v420/check/compare.json",
-        "docs/evidence/v420/removed-after.jsonl"
+        "docs/evidence/v420/removed-after.jsonl",
+        "docs/evidence/v420/local-v32.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。五项 a71e86e6 双内核三组和 49 项存储通过。十二项 b7c3a461 WebKit 首轮前四条按键超时，保留原 4 秒门槛对照。继续核对托管与真实启停。"
+      "next": "已实现待验证。五项双内核三组和 49 项存储通过。十二项 WebKit 首轮 31 过 8 超时，8 条单独复测均过。核对托管全部场景与实际启动。"
+    },
+    {
+      "id": "MQD-234",
+      "stage": "V4.21",
+      "title": "分享和探索预览按 Escape 回到刚读的报告",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "键盘用户从未保存的报告查看邀请图或下一项介绍，关闭预览后还能读完整依据、继续练习刚选的场景。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "c898c36ef9230367ee1cefc0523dcfdb1e9a2895",
+      "tested_code": null,
+      "acceptance": [
+        "两种预览首次 Escape 与各自的返回按钮效果一致，保留报告、主动展开和收起、练习选择及可见焦点，复开分享默认仍为邀请",
+        "长按不连续退出，松开后再按可离开普通报告。退出确认和原生前进后退、刷新不改，不新增存储记录",
+        "默认和扩展制品覆盖键盘与两内核，检查窄屏、评分详情、重新进入与隐私"
+      ],
+      "files": [
+        "js/main.js",
+        "tests/ci/product-report-return-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v421/README.md",
+        "docs/evidence/v421/before.jsonl",
+        "docs/evidence/v421/after.jsonl",
+        "docs/evidence/v421/after-wk.jsonl",
+        "docs/evidence/v421/fox-chromium.jsonl",
+        "docs/evidence/v421/fox-webkit.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。沟通双内核、狐狸五项 Chromium 和十二项 WebKit 的预览返回已过，继续核对完整导航、退出确认和分享回归。"
     }
   ]
 }

@@ -1526,7 +1526,11 @@ function initKeyboardShortcuts() {
     }
     if (event.key === 'Escape') {
       event.preventDefault();
-      if (!event.repeat) closeModal();
+      if (event.repeat) return;
+      // Dismiss only the preview. Its own return control restores the report and focus.
+      const back = product && modalContent.querySelector('[data-action="candidate-share-back"], [data-report-return]');
+      if (back) back.click();
+      else closeModal();
       return;
     }
     const attempt = attemptLifecycle.current;
