@@ -22,3 +22,14 @@ node tests/ci/product-summary-conflicts-browser.mjs "$FIVE" .
 五项 Chromium 的单项和三向并列历史、七项摘要冲突首轮通过。独立复核后，另加松键后焦点断言并用当前焦点重新按键。十二项 WebKit 首跑与 Chromium 并行。小行动通过回车断言后，另一页已定位「清除全部 1 条摘要」，在等待按钮可见、启用和稳定时超过 6000 ms。测试止于该处，不能据此判定清除通过或判定根因。
 
 [十二项 Chromium](local/v32-chromium.jsonl) 加强后的七组全部通过，保留实际记录并省去随机端口。跨页主动替换后，按住回车的页面仍要求核对。重复事件结束后确认原按钮仍有焦点，再由键盘直接发起新核对。十二项 WebKit 首跑中 clear、replace 在开始答题点击超时，后续 first 和 held-lock 已通过。五项原有的完整摘要冲突测试现也加入十二项托管循环，保留同一套断言、两种内核与原等待期限。
+
+## 干净检出
+
+[7f9d26f](https://github.com/QingShanLianJiuYu/MindQuiz/commit/7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a) 重新核对 V4.27 至 V4.31 记录和两条启动指南断言。构建及校验六套。五项和十二项与改后实测目录一致。[逐文件差异](compare.json)中，相对 52b3aaa，五项、六项、十二项各仅入口脚本和清单改变，三个独立测试逐字节相同。工作台页面和检查快照带入新的底座清单，编辑器未再变化。
+
+[五项 Chromium](local/history-chromium.jsonl) 和 [十二项 WebKit](local/history-webkit.jsonl) 的历史小行动、清除与撤回后的焦点检查通过。后者在干净检出单独执行，保持原 6000 ms 限制。WebKit 摘要冲突初次七组过五组，单跑时 clear 已过，replace 仍在两页同时准备答卷的「开始答题」点击阶段超过 8000 ms。此时尚未进入保存确认框。另一个跨页长按组 saved-replace 已在首轮通过。
+
+```sh
+MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-practice-browser.mjs "$V32" .
+MQ_INTERNAL_WEBKIT=1 node tests/ci/product-summary-conflicts-browser.mjs "$V32" .
+```

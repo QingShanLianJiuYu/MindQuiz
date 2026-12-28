@@ -1,0 +1,743 @@
+{
+  "job": 161786954249,
+  "run": 52312677841,
+  "source": "52b3aaa3f5ac62206858c3bdd241721dcb84f7fd",
+  "upgrades": [
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "upgrades": [
+        {
+          "from": "spirit-animal-p02-r02-report-v1",
+          "input": "test.json",
+          "sha256": "2625c0347938e2aa3a7a394e1c5915bff998b4b8b68ddf22e3f3ff2d8a9953b2"
+        },
+        {
+          "from": "spirit-animal-p02-r02-report-v1",
+          "input": "old.progress.json",
+          "sha256": "b5eeef08b579ee33886e5c046807eae503596669f21d8e48e01c70118d539ca9"
+        },
+        {
+          "from": "spirit-animal-p02-r02-report-v2",
+          "input": "test.json",
+          "sha256": "b5eeef08b579ee33886e5c046807eae503596669f21d8e48e01c70118d539ca9"
+        },
+        {
+          "from": "spirit-animal-p02-r02-report-v2",
+          "input": "old.progress.json",
+          "sha256": "306f6a29943bd5a8a20686cae739b1c138e1e51d809d4c83d55785ca9d1ff157"
+        },
+        {
+          "from": "spirit-animal-p02-r02-report-v3",
+          "input": "test.json",
+          "sha256": "b5eeef08b579ee33886e5c046807eae503596669f21d8e48e01c70118d539ca9"
+        },
+        {
+          "from": "spirit-animal-p02-r02-report-v3",
+          "input": "old.progress.json",
+          "sha256": "306f6a29943bd5a8a20686cae739b1c138e1e51d809d4c83d55785ca9d1ff157"
+        },
+        {
+          "from": "communication-style-p02-r02-report-v2",
+          "input": "test.json",
+          "sha256": "7988e011ec45812f25273020fbb8cb3378ec0360a6c8e52befd085e07fa38f7c"
+        },
+        {
+          "from": "communication-style-p02-r02-report-v2",
+          "input": "old.progress.json",
+          "sha256": "aec1cccd80e130561820e27dd9f5d7c600a075b8aff4a9d6d4a7dc900552627c"
+        },
+        {
+          "from": "communication-style-p02-r02-report-v3",
+          "input": "communication-style-v2.json",
+          "sha256": "f5bfc6f7d2e02144b27ec3662093fc9fa570d368b0924e808ab09129ca48217e"
+        },
+        {
+          "from": "communication-style-p02-r02-report-v3",
+          "input": "communication-style-v3-4c0bec747c.progress.json",
+          "sha256": "a30defc0939fd3f6c8b442a2912be6ad6c9594ea1cc084c1081494c2a6f12c15"
+        },
+        {
+          "from": "communication-style-p02-r02-report-v4",
+          "input": "communication-style-v3.json",
+          "sha256": "a30defc0939fd3f6c8b442a2912be6ad6c9594ea1cc084c1081494c2a6f12c15"
+        },
+        {
+          "from": "communication-style-p02-r02-report-v4",
+          "input": "communication-style-v4-08ca937ff5.progress.json",
+          "sha256": "b21f511673de714634c366767bb32de47eb9d31d9551e88b6e5ca908441b5f8e"
+        },
+        {
+          "from": "happiness-source-p02-r02-report-v1",
+          "input": "test.json",
+          "sha256": "e916aaf36a382ba17f4359c9a218848a7846e926efd07a99bdd8d04ecd61bca1"
+        },
+        {
+          "from": "happiness-source-p02-r02-report-v1",
+          "input": "old.progress.json",
+          "sha256": "417e636501742902bed4e56b86f7195863fa07553ef3277f80cf55195c87fea3"
+        },
+        {
+          "from": "happiness-source-p02-r02-report-v2",
+          "input": "test.json",
+          "sha256": "e916aaf36a382ba17f4359c9a218848a7846e926efd07a99bdd8d04ecd61bca1"
+        },
+        {
+          "from": "happiness-source-p02-r02-report-v2",
+          "input": "old.progress.json",
+          "sha256": "417e636501742902bed4e56b86f7195863fa07553ef3277f80cf55195c87fea3"
+        },
+        {
+          "from": "happiness-source-p02-r02-report-v3",
+          "input": "happiness-source-v1.json",
+          "sha256": "be19aee9dfe9920435967a9ca5a0de5af54208952174dbf8360ba08ff46bb189"
+        },
+        {
+          "from": "happiness-source-p02-r02-report-v3",
+          "input": "happiness-source-v2-6ec0ae05f0.progress.json",
+          "sha256": "88a00ab54632a648b3e77306fe19a35d56baf54b0b83dc5675d8afbf4e5af417"
+        },
+        {
+          "from": "happiness-source-p02-r02-report-v4",
+          "input": "happiness-source-v2.json",
+          "sha256": "88a00ab54632a648b3e77306fe19a35d56baf54b0b83dc5675d8afbf4e5af417"
+        },
+        {
+          "from": "happiness-source-p02-r02-report-v4",
+          "input": "happiness-source-v3-e9b16aaea0.progress.json",
+          "sha256": "ac7d93d2466392e7bc96320a6edeea201b47ccfb85267d3d3197c96325f8d571"
+        },
+        {
+          "from": "ei-person-p03-r01-report-v1",
+          "input": "ei-person-v1.json",
+          "sha256": "630f5e126faf060e17ae52dde346e9f04515e8c51fd89428956fe284cd1a8356"
+        },
+        {
+          "from": "ei-person-p03-r01-report-v1",
+          "input": "ei-person-v2-361407e34c.progress.json",
+          "sha256": "5f82282f83f4c2997122eefae7a31000d58253d22b40cec6e7b5bf8a51673bde"
+        },
+        {
+          "from": "meeting-role-p03-r01-report-v1",
+          "input": "test.json",
+          "sha256": "2d48cfa1a862548bbb4b1738617e43cf2bdf1eb0e3cde72c62c3045b2cf19ae7"
+        },
+        {
+          "from": "meeting-role-p03-r01-report-v1",
+          "input": "old.progress.json",
+          "sha256": "8df7363c95822c64a89fec3c203d1a6cbba4094b651b80ff4b8a835d9bd04f0b"
+        },
+        {
+          "from": "meeting-role-p03-r01-report-v2",
+          "input": "meeting-role-v2.json",
+          "sha256": "33ded1c1736cf0a3e9d8bb08f211d71fc6857d727f1f9806c9f8e0423380898d"
+        },
+        {
+          "from": "meeting-role-p03-r01-report-v2",
+          "input": "meeting-role-v3-1ad1088cc1.progress.json",
+          "sha256": "2075b9c4f03c81fcee5f24bedc702ffce5023e8f78db794419afe016179a746a"
+        }
+      ],
+      "preview": "CDBADBBCAC → fox"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "upgrades": [
+        {
+          "from": "spirit-animal-p02-r02-report-v1",
+          "input": "test.json",
+          "sha256": "2625c0347938e2aa3a7a394e1c5915bff998b4b8b68ddf22e3f3ff2d8a9953b2"
+        },
+        {
+          "from": "spirit-animal-p02-r02-report-v1",
+          "input": "old.progress.json",
+          "sha256": "b5eeef08b579ee33886e5c046807eae503596669f21d8e48e01c70118d539ca9"
+        },
+        {
+          "from": "spirit-animal-p02-r02-report-v2",
+          "input": "test.json",
+          "sha256": "b5eeef08b579ee33886e5c046807eae503596669f21d8e48e01c70118d539ca9"
+        },
+        {
+          "from": "spirit-animal-p02-r02-report-v2",
+          "input": "old.progress.json",
+          "sha256": "306f6a29943bd5a8a20686cae739b1c138e1e51d809d4c83d55785ca9d1ff157"
+        },
+        {
+          "from": "spirit-animal-p02-r02-report-v3",
+          "input": "test.json",
+          "sha256": "b5eeef08b579ee33886e5c046807eae503596669f21d8e48e01c70118d539ca9"
+        },
+        {
+          "from": "spirit-animal-p02-r02-report-v3",
+          "input": "old.progress.json",
+          "sha256": "306f6a29943bd5a8a20686cae739b1c138e1e51d809d4c83d55785ca9d1ff157"
+        },
+        {
+          "from": "communication-style-p02-r02-report-v2",
+          "input": "test.json",
+          "sha256": "7988e011ec45812f25273020fbb8cb3378ec0360a6c8e52befd085e07fa38f7c"
+        },
+        {
+          "from": "communication-style-p02-r02-report-v2",
+          "input": "old.progress.json",
+          "sha256": "aec1cccd80e130561820e27dd9f5d7c600a075b8aff4a9d6d4a7dc900552627c"
+        },
+        {
+          "from": "communication-style-p02-r02-report-v3",
+          "input": "communication-style-v2.json",
+          "sha256": "f5bfc6f7d2e02144b27ec3662093fc9fa570d368b0924e808ab09129ca48217e"
+        },
+        {
+          "from": "communication-style-p02-r02-report-v3",
+          "input": "communication-style-v3-4c0bec747c.progress.json",
+          "sha256": "a30defc0939fd3f6c8b442a2912be6ad6c9594ea1cc084c1081494c2a6f12c15"
+        },
+        {
+          "from": "communication-style-p02-r02-report-v4",
+          "input": "communication-style-v3.json",
+          "sha256": "a30defc0939fd3f6c8b442a2912be6ad6c9594ea1cc084c1081494c2a6f12c15"
+        },
+        {
+          "from": "communication-style-p02-r02-report-v4",
+          "input": "communication-style-v4-08ca937ff5.progress.json",
+          "sha256": "b21f511673de714634c366767bb32de47eb9d31d9551e88b6e5ca908441b5f8e"
+        },
+        {
+          "from": "happiness-source-p02-r02-report-v1",
+          "input": "test.json",
+          "sha256": "e916aaf36a382ba17f4359c9a218848a7846e926efd07a99bdd8d04ecd61bca1"
+        },
+        {
+          "from": "happiness-source-p02-r02-report-v1",
+          "input": "old.progress.json",
+          "sha256": "417e636501742902bed4e56b86f7195863fa07553ef3277f80cf55195c87fea3"
+        },
+        {
+          "from": "happiness-source-p02-r02-report-v2",
+          "input": "test.json",
+          "sha256": "e916aaf36a382ba17f4359c9a218848a7846e926efd07a99bdd8d04ecd61bca1"
+        },
+        {
+          "from": "happiness-source-p02-r02-report-v2",
+          "input": "old.progress.json",
+          "sha256": "417e636501742902bed4e56b86f7195863fa07553ef3277f80cf55195c87fea3"
+        },
+        {
+          "from": "happiness-source-p02-r02-report-v3",
+          "input": "happiness-source-v1.json",
+          "sha256": "be19aee9dfe9920435967a9ca5a0de5af54208952174dbf8360ba08ff46bb189"
+        },
+        {
+          "from": "happiness-source-p02-r02-report-v3",
+          "input": "happiness-source-v2-6ec0ae05f0.progress.json",
+          "sha256": "88a00ab54632a648b3e77306fe19a35d56baf54b0b83dc5675d8afbf4e5af417"
+        },
+        {
+          "from": "happiness-source-p02-r02-report-v4",
+          "input": "happiness-source-v2.json",
+          "sha256": "88a00ab54632a648b3e77306fe19a35d56baf54b0b83dc5675d8afbf4e5af417"
+        },
+        {
+          "from": "happiness-source-p02-r02-report-v4",
+          "input": "happiness-source-v3-e9b16aaea0.progress.json",
+          "sha256": "ac7d93d2466392e7bc96320a6edeea201b47ccfb85267d3d3197c96325f8d571"
+        },
+        {
+          "from": "ei-person-p03-r01-report-v1",
+          "input": "ei-person-v1.json",
+          "sha256": "630f5e126faf060e17ae52dde346e9f04515e8c51fd89428956fe284cd1a8356"
+        },
+        {
+          "from": "ei-person-p03-r01-report-v1",
+          "input": "ei-person-v2-361407e34c.progress.json",
+          "sha256": "5f82282f83f4c2997122eefae7a31000d58253d22b40cec6e7b5bf8a51673bde"
+        },
+        {
+          "from": "meeting-role-p03-r01-report-v1",
+          "input": "test.json",
+          "sha256": "2d48cfa1a862548bbb4b1738617e43cf2bdf1eb0e3cde72c62c3045b2cf19ae7"
+        },
+        {
+          "from": "meeting-role-p03-r01-report-v1",
+          "input": "old.progress.json",
+          "sha256": "8df7363c95822c64a89fec3c203d1a6cbba4094b651b80ff4b8a835d9bd04f0b"
+        },
+        {
+          "from": "meeting-role-p03-r01-report-v2",
+          "input": "meeting-role-v2.json",
+          "sha256": "33ded1c1736cf0a3e9d8bb08f211d71fc6857d727f1f9806c9f8e0423380898d"
+        },
+        {
+          "from": "meeting-role-p03-r01-report-v2",
+          "input": "meeting-role-v3-1ad1088cc1.progress.json",
+          "sha256": "2075b9c4f03c81fcee5f24bedc702ffce5023e8f78db794419afe016179a746a"
+        }
+      ],
+      "preview": "CDBADBBCAC → fox"
+    }
+  ],
+  "focus": [
+    {
+      "case": "desktop",
+      "viewport": [
+        1440,
+        900
+      ],
+      "testId": "communication-style",
+      "tiedReport": false,
+      "reportVersions": "closed/open reverse, forward and both wraps passed",
+      "historyVersions": "closed/open reverse, forward and both wraps passed"
+    },
+    {
+      "case": "tablet",
+      "viewport": [
+        768,
+        1024
+      ],
+      "testId": "spirit-animal",
+      "tiedReport": true,
+      "reportVersions": "closed/open reverse, forward and both wraps passed",
+      "historyVersions": "closed/open reverse, forward and both wraps passed"
+    },
+    {
+      "case": "mobile",
+      "viewport": [
+        320,
+        600
+      ],
+      "testId": "happiness-source",
+      "tiedReport": false,
+      "reportVersions": "closed/open reverse, forward and both wraps passed",
+      "historyVersions": "closed/open reverse, forward and both wraps passed"
+    },
+    {
+      "case": "desktop",
+      "viewport": [
+        1440,
+        900
+      ],
+      "testId": "communication-style",
+      "tiedReport": false,
+      "reportVersions": "closed/open reverse, forward and both wraps passed",
+      "historyVersions": "closed/open reverse, forward and both wraps passed"
+    },
+    {
+      "case": "tablet",
+      "viewport": [
+        768,
+        1024
+      ],
+      "testId": "spirit-animal",
+      "tiedReport": true,
+      "reportVersions": "closed/open reverse, forward and both wraps passed",
+      "historyVersions": "closed/open reverse, forward and both wraps passed"
+    },
+    {
+      "case": "mobile",
+      "viewport": [
+        320,
+        600
+      ],
+      "testId": "happiness-source",
+      "tiedReport": false,
+      "reportVersions": "closed/open reverse, forward and both wraps passed",
+      "historyVersions": "closed/open reverse, forward and both wraps passed"
+    }
+  ],
+  "groups": [
+    [
+      {
+        "scope": "A",
+        "engine": "chromium",
+        "version": "141.0.7390.37",
+        "digest": "29055d4aeeed7e4c66b77f81c337e81c4f2f2e14f56c126da8d440e99ffca5ee"
+      },
+      {
+        "team": "31215",
+        "fit": [
+          207,
+          207
+        ],
+        "copied": 1,
+        "others": 0,
+        "history": "generic"
+      },
+      {
+        "team": "11111",
+        "copied": 1,
+        "others": 4,
+        "history": "generic"
+      },
+      {
+        "social": "4141143",
+        "key": "mixed",
+        "selected": "SR-06-D",
+        "fit": [
+          239,
+          239
+        ],
+        "unaffected": 0,
+        "history": "generic"
+      },
+      {
+        "social": "1111331",
+        "key": "solo",
+        "selected": "SR-06-C",
+        "fit": [
+          207,
+          207
+        ],
+        "unaffected": 2,
+        "history": "generic"
+      },
+      {
+        "conversation": "444314",
+        "values": [
+          "C-05-A",
+          "C-06-D"
+        ],
+        "saved": "summary",
+        "invitation": true,
+        "lateDenial": true
+      },
+      {
+        "conversation": "111112",
+        "values": [
+          "C-01-A",
+          "C-05-A"
+        ],
+        "saved": "summary",
+        "invitation": true,
+        "lateDenial": true
+      },
+      {
+        "reflection": "143112",
+        "key": "freedom",
+        "history": true,
+        "invitationOnly": true
+      },
+      {
+        "reflection": "344134",
+        "key": "relational",
+        "history": true,
+        "invitationOnly": true
+      },
+      {
+        "winners": [
+          "fox"
+        ],
+        "writes": 7,
+        "history": true,
+        "share": true
+      },
+      {
+        "winners": [
+          "owl",
+          "dolphin",
+          "lion"
+        ],
+        "writes": 7,
+        "history": true,
+        "share": true
+      }
+    ],
+    [
+      {
+        "scope": "A",
+        "engine": "webkit",
+        "version": "26.0",
+        "digest": "29055d4aeeed7e4c66b77f81c337e81c4f2f2e14f56c126da8d440e99ffca5ee"
+      },
+      {
+        "team": "31215",
+        "fit": [
+          213,
+          213
+        ],
+        "copied": 1,
+        "others": 0,
+        "history": "generic"
+      },
+      {
+        "team": "11111",
+        "copied": 1,
+        "others": 4,
+        "history": "generic"
+      },
+      {
+        "social": "4141143",
+        "key": "mixed",
+        "selected": "SR-06-D",
+        "fit": [
+          245,
+          245
+        ],
+        "unaffected": 0,
+        "history": "generic"
+      },
+      {
+        "social": "1111331",
+        "key": "solo",
+        "selected": "SR-06-C",
+        "fit": [
+          213,
+          213
+        ],
+        "unaffected": 2,
+        "history": "generic"
+      },
+      {
+        "conversation": "444314",
+        "values": [
+          "C-05-A",
+          "C-06-D"
+        ],
+        "saved": "summary",
+        "invitation": true,
+        "lateDenial": true
+      },
+      {
+        "conversation": "111112",
+        "values": [
+          "C-01-A",
+          "C-05-A"
+        ],
+        "saved": "summary",
+        "invitation": true,
+        "lateDenial": true
+      },
+      {
+        "reflection": "143112",
+        "key": "freedom",
+        "history": true,
+        "invitationOnly": true
+      },
+      {
+        "reflection": "344134",
+        "key": "relational",
+        "history": true,
+        "invitationOnly": true
+      },
+      {
+        "manualSelection": true,
+        "nativeCopyEvent": "unavailable on control and report"
+      },
+      {
+        "winners": [
+          "fox"
+        ],
+        "writes": 7,
+        "history": true,
+        "share": true
+      },
+      {
+        "winners": [
+          "owl",
+          "dolphin",
+          "lion"
+        ],
+        "writes": 7,
+        "history": true,
+        "share": true
+      }
+    ],
+    [
+      {
+        "scope": "C",
+        "engine": "chromium",
+        "version": "141.0.7390.37",
+        "digest": "2e42260a914d408bfa52b4c2c58ede0a63cda5a6832587d58c51bd8afa59697b"
+      },
+      {
+        "team": "31215",
+        "fit": [
+          207,
+          207
+        ],
+        "copied": 1,
+        "others": 0,
+        "history": "generic"
+      },
+      {
+        "team": "11111",
+        "copied": 1,
+        "others": 4,
+        "history": "generic"
+      },
+      {
+        "social": "4141143",
+        "key": "mixed",
+        "selected": "SR-06-D",
+        "fit": [
+          239,
+          239
+        ],
+        "unaffected": 0,
+        "history": "generic"
+      },
+      {
+        "social": "1111331",
+        "key": "solo",
+        "selected": "SR-06-C",
+        "fit": [
+          207,
+          207
+        ],
+        "unaffected": 2,
+        "history": "generic"
+      },
+      {
+        "conversation": "444314",
+        "values": [
+          "C-05-A",
+          "C-06-D"
+        ],
+        "saved": "summary",
+        "invitation": true,
+        "lateDenial": true
+      },
+      {
+        "conversation": "111112",
+        "values": [
+          "C-01-A",
+          "C-05-A"
+        ],
+        "saved": "summary",
+        "invitation": true,
+        "lateDenial": true
+      },
+      {
+        "reflection": "143112",
+        "key": "freedom",
+        "history": true,
+        "invitationOnly": true
+      },
+      {
+        "reflection": "344134",
+        "key": "relational",
+        "history": true,
+        "invitationOnly": true
+      },
+      {
+        "winners": [
+          "fox"
+        ],
+        "writes": 7,
+        "history": true,
+        "share": true
+      },
+      {
+        "winners": [
+          "owl",
+          "dolphin",
+          "lion"
+        ],
+        "writes": 7,
+        "history": true,
+        "share": true
+      }
+    ],
+    [
+      {
+        "scope": "C",
+        "engine": "webkit",
+        "version": "26.0",
+        "digest": "2e42260a914d408bfa52b4c2c58ede0a63cda5a6832587d58c51bd8afa59697b"
+      },
+      {
+        "team": "31215",
+        "fit": [
+          213,
+          213
+        ],
+        "copied": 1,
+        "others": 0,
+        "history": "generic"
+      },
+      {
+        "team": "11111",
+        "copied": 1,
+        "others": 4,
+        "history": "generic"
+      },
+      {
+        "social": "4141143",
+        "key": "mixed",
+        "selected": "SR-06-D",
+        "fit": [
+          245,
+          245
+        ],
+        "unaffected": 0,
+        "history": "generic"
+      },
+      {
+        "social": "1111331",
+        "key": "solo",
+        "selected": "SR-06-C",
+        "fit": [
+          213,
+          213
+        ],
+        "unaffected": 2,
+        "history": "generic"
+      },
+      {
+        "conversation": "444314",
+        "values": [
+          "C-05-A",
+          "C-06-D"
+        ],
+        "saved": "summary",
+        "invitation": true,
+        "lateDenial": true
+      },
+      {
+        "conversation": "111112",
+        "values": [
+          "C-01-A",
+          "C-05-A"
+        ],
+        "saved": "summary",
+        "invitation": true,
+        "lateDenial": true
+      },
+      {
+        "reflection": "143112",
+        "key": "freedom",
+        "history": true,
+        "invitationOnly": true
+      },
+      {
+        "reflection": "344134",
+        "key": "relational",
+        "history": true,
+        "invitationOnly": true
+      },
+      {
+        "manualSelection": true,
+        "nativeCopyEvent": "unavailable on control and report"
+      },
+      {
+        "winners": [
+          "fox"
+        ],
+        "writes": 7,
+        "history": true,
+        "share": true
+      },
+      {
+        "winners": [
+          "owl",
+          "dolphin",
+          "lion"
+        ],
+        "writes": 7,
+        "history": true,
+        "share": true
+      }
+    ]
+  ]
+}

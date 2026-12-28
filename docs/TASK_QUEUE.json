@@ -8615,7 +8615,7 @@
       "priority": "P1",
       "user_value": "即使下载被阻止，重复点按另存后仍有机会取消切换并找回编辑内容。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "79ff2b11a16a5fe55a767e3e9bbbb50fb433fefb",
       "tested_code": "52b3aaa3f5ac62206858c3bdd241721dcb84f7fd",
       "acceptance": [
@@ -8636,12 +8636,17 @@
         "docs/evidence/v430/chromium.json",
         "docs/evidence/v430/webkit.json",
         "docs/evidence/v430/source-chromium.json",
-        "docs/evidence/v430/compare.json"
+        "docs/evidence/v430/compare.json",
+        "docs/evidence/v430/hosted.json",
+        "docs/evidence/v430/progress.json",
+        "docs/evidence/v430/views.json",
+        "docs/evidence/v430/preview.json",
+        "docs/evidence/v430/lookup.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。52b3aaa 六套独立复建与 79ff2b1 逐文件相同。两内核进度和 Chromium 26 组迁移通过，待托管 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52312677841"
+      "next": "52b3aaa 工作台两内核、26 组迁移和六套隔离通过，托管六项通过。固定体验另跟 MQD-249。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52312677841"
     },
     {
       "id": "MQD-249",
@@ -8675,12 +8680,13 @@
         "docs/evidence/v429/compare.json",
         "docs/evidence/v429/rollback/README.md",
         "docs/evidence/v430/README.md",
-        "docs/evidence/v430/compare.json"
+        "docs/evidence/v430/compare.json",
+        "docs/evidence/v431/compare.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "52b3aaa 工作台隔离已核。MQD-250 可重复显示另一页结果，合入修复后再固定，保留两次交付间的源文件和制品差异。"
+      "next": "7f9d26f 六套复建和差异通过，Windows 脚本与清单已在隔离副本核对，待托管与固定。"
     },
     {
       "id": "MQD-250",
@@ -8692,7 +8698,7 @@
       "depends_on": [],
       "status": "RUNNING",
       "started_from": "52b3aaa3f5ac62206858c3bdd241721dcb84f7fd",
-      "tested_code": null,
+      "tested_code": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
       "acceptance": [
         "单项报告收起时长按回车，重复事件不再触发核对。另一页替换之后，继续按住仍不显示新结果，重新主动核对才可见。",
         "并列报告、历史小行动、主动再次按键、失效和焦点回归。核对历史原文，除主动替换外不改变存储。",
@@ -8709,12 +8715,50 @@
         "docs/evidence/v431/before/record.jsonl",
         "docs/evidence/v431/after/record.jsonl",
         "docs/evidence/v431/assert.mjs",
-        "docs/evidence/v431/local/v32-chromium.jsonl"
+        "docs/evidence/v431/local/v32-chromium.jsonl",
+        "docs/evidence/v431/compare.json",
+        "docs/evidence/v431/local/history-chromium.jsonl",
+        "docs/evidence/v431/local/history-webkit.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。js/main.js 新增弹窗展开控件保护，两份历史测试加强，十二项加入完整摘要冲突测试。五项 Chromium 独立四组通过，十二项 Chromium 加强焦点后七项通过。WebKit 等待开始答题和清除按钮超时，继续核对原参数独跑和托管。"
+      "next": "已实现待验证。7f9d26f 工作台无变动。核对 WebKit 首轮等待超时、单独重跑及两目录托管。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52315134266"
+    },
+    {
+      "id": "MQD-251",
+      "stage": "V4.32",
+      "title": "把幸福来源的回忆主分放到回看提示旁",
+      "track": "D",
+      "priority": "P2",
+      "user_value": "两条可见依据都在谈愿望时，仍可看出哪次选择让本次报告建议回想一段经历。",
+      "depends_on": [
+        "MQD-221",
+        "MQD-229"
+      ],
+      "status": "RUNNING",
+      "started_from": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
+      "tested_code": null,
+      "acceptance": [
+        "复核 121323 与 121221、112423 与 112213 同分答卷的实际报告，区分回忆主分、愿望、回忆仅辅分。只给需要回看且未展示回忆主分的方向补第一条。并列分别核对。",
+        "独立枚举 4096 个理论组合。核对分数、顺序、显示的两条依据、完整加分、行动与分享不变。已显示回忆主分的方向不复述，不将辅分解释成经历。探索的自主选择提示不变。",
+        "核对真实报告的大字窄屏、详情、复制边界、历史和兼容性。两内核、五项与十二项分别留证。"
+      ],
+      "files": [
+        "js/productView.js",
+        "tests/ci/product-content.test.mjs",
+        "scripts/content-workbench/project-view.mjs",
+        "tests/ci/workbench-runtime.test.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v432/README.md",
+        "docs/evidence/v432/before/events.jsonl",
+        "docs/evidence/v432/before/choices.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。隔离副本中报告和独立投影两处修改，新增断言由红转绿。待实跑改后报告、对照 4096 种组合、工作台和独立测试。"
     }
   ]
 }
