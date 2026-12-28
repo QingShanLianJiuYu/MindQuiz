@@ -1,0 +1,77 @@
+{
+  "mode": "Node, editor functions and file stubs",
+  "editor": "7ded4e4a56fe55ce4b11d0d760fd547307f3d1a9004a056d11a82d2039c6588c",
+  "oldEditor": "321d3493f2b5b12efc79399d081a05d62bf6d3c8d3e4b43b8e8d5fcbfaa56252",
+  "matrix": "3c347c0afe901f440c1199bf9e30baf692ba6f269a5088809e5162cdca87adf7",
+  "contract": "10105d5bdf7e85debe8d324bead07e45dce20f1dca6e4db5be12acdd6c678068",
+  "oldSource": "70d939c4367aa09e2adf7f0cf31b69e28db8114e20d5c720881492cb2d926684",
+  "manifest": "0f23f9a199d9623ae44c40da5788f626f15917aaa594b352d9dd5f8177ba1071",
+  "verifiedFiles": 91,
+  "report": "communication-style-p02-r02-report-v5",
+  "passed": 26,
+  "outputs": "6857ea18860f2dd64361e7fbaf19cf311c04342b9c4cc3752a968f5af8a1d7a2",
+  "rejectedSources": 58,
+  "rejectedDamagedFiles": 4,
+  "communication": [
+    [
+      "communication-style-p02-r02-report-v2",
+      "test.json",
+      "7988e011ec45812f25273020fbb8cb3378ec0360a6c8e52befd085e07fa38f7c"
+    ],
+    [
+      "communication-style-p02-r02-report-v2",
+      "old.progress.json",
+      "aec1cccd80e130561820e27dd9f5d7c600a075b8aff4a9d6d4a7dc900552627c"
+    ],
+    [
+      "communication-style-p02-r02-report-v3",
+      "communication-style-v2.json",
+      "f5bfc6f7d2e02144b27ec3662093fc9fa570d368b0924e808ab09129ca48217e"
+    ],
+    [
+      "communication-style-p02-r02-report-v3",
+      "communication-style-v3-4c0bec747c.progress.json",
+      "a30defc0939fd3f6c8b442a2912be6ad6c9594ea1cc084c1081494c2a6f12c15"
+    ],
+    [
+      "communication-style-p02-r02-report-v4",
+      "communication-style-v3.json",
+      "a30defc0939fd3f6c8b442a2912be6ad6c9594ea1cc084c1081494c2a6f12c15"
+    ],
+    [
+      "communication-style-p02-r02-report-v4",
+      "communication-style-v4-08ca937ff5.progress.json",
+      "b21f511673de714634c366767bb32de47eb9d31d9551e88b6e5ca908441b5f8e"
+    ]
+  ],
+  "chain": [
+    {
+      "from": "communication-style-p02-r02-report-v2",
+      "partial": false,
+      "intermediate": "6bad3f1000f7c87421d969c82f26521b4bafafd4edbb403013004745b79654f5",
+      "direct": 2,
+      "chained": 3
+    },
+    {
+      "from": "communication-style-p02-r02-report-v2",
+      "partial": true,
+      "intermediate": "73a87e4d6d0af4b7d1ddf98f09b65be8aa29b52db5fb57867def1c4e68c24b0a",
+      "direct": 3,
+      "chained": 4
+    },
+    {
+      "from": "communication-style-p02-r02-report-v3",
+      "partial": false,
+      "intermediate": "f8314e236b8ed1a27b91e8b75db574ac1728b9b50679aa7e85a6b52cdf9f230f",
+      "direct": 3,
+      "chained": 4
+    },
+    {
+      "from": "communication-style-p02-r02-report-v3",
+      "partial": true,
+      "intermediate": "611b74da9a22dbbc907975d1d51d3c7020355f68c076ada23dd60fba6f796101",
+      "direct": 4,
+      "chained": 5
+    }
+  ]
+}

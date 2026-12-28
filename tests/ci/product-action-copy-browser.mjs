@@ -324,6 +324,15 @@ async function conversation(browser, digits) {
     await cards.first().waitFor();
     const tie = digits === '111112';
     const direct = modal.locator('[data-result-key=direct]');
+    if (tie) {
+      const heard = modal.locator('[data-result-key=amiable] .mq-result-headline');
+      assert.match(await heard.innerText(), /第 4 题.*先问/);
+      assert.doesNotMatch(await heard.innerText(), /第 1 题/);
+    } else {
+      assert.match(await modal.locator('[data-quiz-heading]').innerText(), /立场/);
+      assert.match(await modal.locator('.mq-report-heading .mq-lead').innerText(), /第 5、6 题/);
+      assert.match(await direct.locator('.mq-score-note').innerText(), /先讲重点.*8 分/);
+    }
     const picker = direct.getByRole('combobox', { name: /场景.*先讲重点/ });
     const line = direct.locator('.mq-action-note p');
     const button = direct.locator('[data-action=candidate-copy-action]');
@@ -387,7 +396,7 @@ async function conversation(browser, digits) {
     await modal.locator('.mq-report-tools [role=status]').filter({ hasText: /已保存.*通用建议/ }).waitFor();
     assert.equal(await picker.inputValue(), values[1]);
     const raw = await read(page);
-    assert.equal(JSON.parse(raw)[0].version.report, 'communication-style-p02-r02-report-v4');
+    assert.equal(JSON.parse(raw)[0].version.report, 'communication-style-p02-r02-report-v5');
     assert.ok(!raw.includes(start) && !raw.includes(second) && !raw.includes('C-0'));
     await page.goto(history);
     await page.locator('[data-action=candidate-history][data-record-id=communication-style]').press('Enter');

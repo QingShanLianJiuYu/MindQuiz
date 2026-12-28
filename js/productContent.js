@@ -301,7 +301,7 @@ const communicationStyle = defineCandidate({
     limitation: '当安排也影响到你时，听完之后给出你能接受的选项。',
     action: '可以问「现在你想我先听一会儿，还是一起想一个下一步？」',
   },
-}, { reportRevision: 4 });
+}, { reportRevision: 5 });
 
 const happinessSource = defineCandidate({
   id: 'happiness-source',
@@ -478,6 +478,75 @@ function conversationOpenings(contributions) {
   });
 }
 
+// The score name describes a group of responses. Identify the actual choices
+// separately, so that an example or a private exchange is not mistaken for a
+// feeling or request. Nothing in this table is saved with the result.
+const conversationPatterns = {
+  amiable: {
+    mixed: '先问对方，也找机会私下聊',
+    groups: [
+      ['先听听对方怎么想', '先问', {
+        'C-01-D': '受影响的伙伴怎么看', 'C-03-B': '朋友需要什么支持', 'C-04-A': '对方最担心什么',
+      }],
+      ['找个机会私下说', '选择私下', {
+        'C-02-C': '商量怎么核对数字', 'C-05-C': '说明礼物是否用得上', 'C-06-C': '请教讲者',
+      }],
+    ],
+  },
+  expressive: {
+    mixed: '说出自己的想法，也用例子解释',
+    groups: [
+      ['说出自己的想法', '说出', {
+        'C-01-C': '愿意接手的理由', 'C-03-A': '听到朋友倾诉时的感受',
+        'C-04-B': '自己的感受和意图', 'C-05-B': '收到心意时的感受',
+      }],
+      ['举个例子讲清分歧', '用例子说明', {
+        'C-02-D': '数字差在哪里', 'C-06-B': '为什么不认同讲者的观点',
+      }],
+    ],
+  },
+  direct: {
+    mixed: '把眼前要谈的事说清楚',
+    groups: [
+      ['直接说出要点', '直接说出', {
+        'C-01-A': '建议的方案和时间', 'C-02-B': '哪个数字要核对',
+      }],
+      ['用问题引出下一步', '先问', {
+        'C-03-C': '要不要一起想办法', 'C-04-D': '哪一点最需要先改',
+      }],
+      ['当场说清自己的立场', '当场表明立场，', {
+        'C-05-A': '说明自己暂时用不上礼物', 'C-06-D': '说出和讲者的分歧',
+      }],
+    ],
+  },
+  analytical: {
+    mixed: '查对资料，也弄清细节',
+    groups: [
+      ['先对照已有的信息', '先查对', {
+        'C-01-B': '相关记录', 'C-02-A': '数据来源', 'C-04-C': '原来的约定', 'C-06-A': '支持不同看法的资料',
+      }],
+      ['先弄清具体情况', '先弄清', {
+        'C-03-D': '事情经过和疑点', 'C-05-D': '礼物的用途',
+      }],
+    ],
+  },
+};
+
+function describeConversation(key, lines) {
+  const pattern = conversationPatterns[key];
+  const groups = pattern.groups.flatMap(([title, verb, phrases]) => {
+    const matches = lines.filter(line => Object.hasOwn(phrases, line.optionId));
+    if (!matches.length) return [];
+    const numbers = matches.map(line => line.questionNumber).join('、');
+    const actions = matches.map(line => phrases[line.optionId]).join('、');
+    return [{ title, detail: `第 ${numbers} 题，你${verb}${actions}。` }];
+  });
+  return {
+    title: groups.length === 1 ? groups[0].title : pattern.mixed,
+    detail: groups.map(group => group.detail).join(''),
+  };
+}
+
 // Reflection v5. The two visible choices may omit a later primary answer.
 // The groups describe the wording of those answers, never additional scores.
 function reflectOnChoices(winner, primary) {
@@ -644,7 +713,7 @@ export function buildCandidateReport(test, result, answers) {
       'spirit-animal-p02-r02-report-v3', 'spirit-animal-p02-r02-report-v4',
     ].includes(test.versions?.report)) ||
     (test.reportKind === 'communication' && [
-      'communication-style-p02-r02-report-v3', 'communication-style-p02-r02-report-v4',
+      'communication-style-p02-r02-report-v3', 'communication-style-p02-r02-report-v4', 'communication-style-p02-r02-report-v5',
     ].includes(test.versions?.report)) ||
     (test.reportKind === 'reflection' && [
       'happiness-source-p02-r02-report-v2', 'happiness-source-p02-r02-report-v3', 'happiness-source-p02-r02-report-v4',
@@ -721,11 +790,16 @@ export function buildCandidateReport(test, result, answers) {
         })),
       };
     }
-    if (test.reportKind === 'communication' && test.versions?.report === 'communication-style-p02-r02-report-v4') {
+    if (test.reportKind === 'communication' && [
+      'communication-style-p02-r02-report-v4', 'communication-style-p02-r02-report-v5',
+    ].includes(test.versions?.report)) {
       const lines = conversationOpenings(winner.basis.contributions);
       if (lines.length) {
         const { example, action, strength, limitation } = lines[0];
         Object.assign(winner, { openings: lines, example, action, strength, limitation });
+        if (test.versions.report === 'communication-style-p02-r02-report-v5') {
+          winner.conversation = describeConversation(key, lines);
+        }
       }
     }
     if (test.reportKind === 'social-recovery' && test.versions?.report === 'ei-person-p03-r01-report-v2') {

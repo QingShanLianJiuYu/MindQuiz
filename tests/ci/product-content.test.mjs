@@ -198,7 +198,7 @@ test('new advice has its own report version and preserves completed-record names
     assert.deepEqual(quiz.versions, {
       content: `${quiz.id}-p02-r01-content-v1`,
       scoring: 'p02-r01-weighted-highest-ties-v1',
-      report: `${quiz.id}-p02-r02-report-v${id === 'happiness-source' ? 5 : 4}`,
+      report: `${quiz.id}-p02-r02-report-v${id === 'spirit-animal' ? 4 : 5}`,
     });
 
     const results = Object.values(quiz.results);
@@ -554,4 +554,52 @@ test('a communication opener comes from each primary choice, never the auxiliary
   assert.deepEqual(listen.openings.map(row => row.optionId), ['C-04-A']);
   const [direct] = report('123414');
   assert.equal(direct.openings.length, 6);
+});
+
+test('conversation lead describes the primary choices even when totals match and the fixed direction covers two ways of speaking', () => {
+  function row(digits, key) {
+    const { quiz, engine, result } = complete({ testId: 'communication-style',
+      letters: [...digits].map(n => 'ABCD'[n - 1]).join('') });
+    const current = buildCandidateReport(quiz, result, engine.answers);
+    const prior = buildCandidateReport({ ...quiz, versions: { ...quiz.versions, report: 'communication-style-p02-r02-report-v4' } }, result, engine.answers);
+    assert.deepEqual(current.winners.map(({ conversation, ...rest }) => rest), prior.winners);
+    assert.deepEqual(candidateCardFields(quiz, current, true), candidateCardFields(quiz, prior, true));
+    const winner = current.winners.find(w => w.key === key);
+    assert.equal(winner.name, quiz.results[key].name);
+    assert.ok(winner.conversation, digits);
+    return winner.conversation;
+  }
+  for (const digits of ['134333', '333333']) {
+    const chat = row(digits, 'amiable');
+    assert.match(chat.title, /私下/);
+    assert.match(chat.detail, /第 2、5、6 题.*私下/);
+    assert.doesNotMatch(chat.detail, /先问|需要什么/);
+  }
+  const needs = row('412111', 'amiable');
+  assert.match(needs.detail, /第 1、3、4 题.*先问/);
+  assert.doesNotMatch(needs.title + needs.detail, /私下/);
+  assert.match(row('144332', 'expressive').detail, /第 2、6 题.*例子/);
+  assert.match(row('111121', 'expressive').detail, /第 3、5 题.*感受/);
+  assert.match(row('444314', 'direct').detail, /第 5、6 题.*立场/);
+  assert.notEqual(row('121141', 'direct').title, row('444314', 'direct').title);
+  assert.match(row('112113', 'amiable').detail, /第 3、4 题.*先问.*第 6 题.*私下/);
+  assert.match(row('111122', 'expressive').detail, /第 3、5 题.*感受.*第 6 题.*例子/);
+  assert.match(row('111112', 'amiable').detail, /第 4 题.*先问/);
+});
+
+test('conversation captions name the selected concern, without appending unchosen questions', () => {
+  const byDigits = digits => {
+    const { quiz, result, engine } = complete({ testId: 'communication-style',
+      letters: [...digits].map(n => 'ABCD'[n - 1]).join('') });
+    return buildCandidateReport(quiz, result, engine.answers);
+  };
+  const heard = byDigits('111112').winners.find(row => row.key === 'amiable');
+  assert.match(heard.conversation.detail, /担心/);
+  assert.doesNotMatch(heard.conversation.detail, /看法|朋友|支持|私下|礼物/);
+  assert.doesNotMatch(byDigits('111121').winners[0].conversation.detail, /听完|先听|支持/);
+  assert.match(byDigits('134333').winners[0].conversation.detail, /数字.*礼物.*讲者/);
+  assert.match(byDigits('144332').winners[0].conversation.detail, /数字.*讲者/);
+  const [privateOnly] = byDigits('111213').winners.filter(row => row.key === 'amiable');
+  assert.match(privateOnly.conversation.detail, /第 6 题.*请教讲者/);
+  assert.doesNotMatch(privateOnly.conversation.detail, /数字|礼物|担心|支持/);
 });

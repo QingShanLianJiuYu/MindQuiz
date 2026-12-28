@@ -13,3 +13,28 @@ MQD-243。五项均已能按所选场景给建议。沟通报告会在计分方�
 ```sh
 node docs/evidence/v426/observe.mjs "$FIVE" "$OUTPUT" chromium v4
 ```
+
+## 开头按选择写，计分按原方向算
+
+沟通报告 v5 按 24 个选项的主分写开场方式，依次说明对应的题号和做法。并列卡和接近项各自用自己的依据。保留计分方向名称、辅分和完整计分。保存的摘要只留通用结果，旧版仍按原来的说明打开。
+
+先在旧源码加对照测试，134333 没有按实际选择给出的开头，退出 1。初稿 c5cfea14 在 111112 第 4 题只问担心什么，却把询问看法和需要也写入概括。增加反例复现后按原选项拆分。第二稿 e6597ca3 把 111121 的「听到」写成「听完」，反例再次退出 1。修订为「听到朋友倾诉时的感受」。
+
+- [八份真实答题对照](after.jsonl)由虚构输入重放，五项 Chromium 375 × 812。[私下商量](after/134333-lead.png)与[询问对方](after/412111-lead.png)、[用例子](after/144332-lead.png)与[说感受](after/111121-lead.png)、[当场说立场](after/444314-lead.png)与[直说要点](after/121141-lead.png)不再共用开头。111112 的三个入口逐一按 Enter，焦点进入对应标题。[第四题](after/111112-amiable.png)只解释一个主分，另有四次辅分。
+- [独立核对](audit/README.md)分别枚举两个目录的 4,096 种理论输入。逐项对照 5,104 个最高项和 13,636 次主分引用。除了新增解释和版本，两版报告逐字段一致。未用组合数估计真实人数。
+- [工作台仿真](migration/README.md)通过 26 份正向、4 条跨版链，拒绝 58 份错误来源、4 份损坏文件。内部目录 91 个文件、嵌入五项与来源相符。真实浏览器导出另查集成回执。
+- [五项 Chromium](chromium/result.jsonl)和[十二项 WebKit](webkit/result.jsonl)各抽取 product-action-copy-browser 的沟通场景实跑 444314 和 111112，增加大字实屏及横向溢出断言。[单项](chromium/444314-headline.png)和[并列](webkit/111112-headline.png)标题可换行，选择框内容可读，键盘跳到复制按钮。模拟剪贴板延迟拒绝，查看邀请预览返回后保留场景，保存摘要未含练习内容。没有测试系统剪贴板、真机或读屏。
+
+以下从仓库根目录运行。FIVE、V32 分别为本轮五项和十二项的干净制品，QA_BROWSER_DIR 指向含锁定 Playwright 的依赖目录，OUTPUT 是不存在的截图目录。后两条执行完整脚本。
+
+```sh
+node docs/evidence/v426/mirror.mjs "$FIVE" "$OUTPUT" chromium v5
+node tests/ci/product-action-copy-browser.mjs "$FIVE" .
+MQ_INTERNAL_WEBKIT=1 node tests/ci/product-action-copy-browser.mjs "$V32" .
+```
+
+十个文件的 182 项通过。受测五项清单 1c637369 与十二项 0f23f9a1 均与构建测试回执一致。另发现历史移除时连续点按能直接确认，先处理这一风险再更新固定入口。
+
+```sh
+node --test --test-concurrency=1 tests/ci/{quiz-attempt-lifecycle,product-storage,product-content,product-expansion,candidate-guide,candidate-build,workbench-contract,workbench-isolation,workbench-runtime,workbench-build}.test.mjs
+```

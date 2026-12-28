@@ -271,7 +271,8 @@ function scoreExplanation(test, winner) {
   const source = (counts.length === 1 ? '全部来自 ' : '来自 ') +
     counts.map((count, i) => `<span>${count}${i === counts.length - 1 ? '。' : ''}</span>`).join('和 ');
   const note = counted ? `${test.questions.length} 题中选了 ${score} 次，共 ${score} 分。`
-    : `${text(winner.name)}的 ${score} 分${source}`;
+    : winner.conversation ? `这一组选择计入「${text(winner.name)}」。${score} 分${source}`
+      : `${text(winner.name)}的 ${score} 分${source}`;
   const rule = counted ? '每次选择只给一个方向加 1 分。次数相同且最多的方向并列。'
     : numbered
       ? '同一个选择可以给几个方向加分。得分最多的方向记主分，其他有分的方向记辅分。两种分都算，总分同为最高时并列。分数只用于这次排序。'
@@ -328,7 +329,7 @@ function reportEntry(test, winner, format, tied) {
   const roleCaption = test.reportKind === 'character' && winner.headline !== winner.name ? winner.headline : '';
   const score = winner.basis && scoreExplanation(test, winner);
   const numbered = winner.basis?.contributions[0]?.questionNumber !== undefined;
-  const caption = numbered && tied ? winner.headline : (tied || !winner.basis) && roleCaption;
+  const caption = numbered && tied ? (winner.conversation?.detail ?? winner.headline) : (tied || !winner.basis) && roleCaption;
   function block([key, heading]) {
     if (key === 'evidence' && !winner.evidence.length) return '';
     if (key === 'example' && winner.sceneFrom) {
@@ -374,7 +375,7 @@ function reportEntry(test, winner, format, tied) {
   const sections = numbered ? format.sections.filter(row => !context(row)) : format.sections;
   return `<article class="mq-result-entry" data-result-key="${text(winner.key)}">
     <div class="mq-result-entry-head">
-      <h3 data-result-heading tabindex="-1">${text(tied ? winner.name : winner.basis ? `为什么是${winner.name}？` : format.heading)}</h3>
+      <h3 data-result-heading tabindex="-1">${text(tied ? winner.name : winner.conversation ? '这些选择怎样计分？' : winner.basis ? `为什么是${winner.name}？` : format.heading)}</h3>
       ${caption ? `<p class="mq-result-headline">${text(caption)}</p>` : ''}
       ${(tied || winner.basis) && !numbered && winner.rationale ? `<p class="mq-result-rationale">${text(winner.rationale)}</p>` : ''}
       ${score ? `<p class="mq-score-note">${score.note}</p>` : ''}
@@ -397,6 +398,7 @@ function reportNear(test, near) {
     <p>以下方向与最高分相差 ${test.nearScoreGap} 分。可以结合当时的情境比较。</p>
     ${near.map(result => `<article data-near-key="${text(result.key)}">
       <h4>${text(result.name)}${result.basis ? ` · ${result.basis.score} 分` : ''}</h4>
+      ${result.conversation ? `<p>${text(result.conversation.detail)}</p>` : ''}
       <p>${text(result.action)}</p>
       ${reportEvidence(test, result.evidence, result.basis)}
       ${result.basis ? scoreExplanation(test, result).breakdown : ''}
@@ -427,8 +429,9 @@ export function renderCandidateResult(test, report, container, { saved = false, 
   const heroArt = !tied && test.reportKind === 'character' ? reportArtwork(winners[0]) : '';
   const related = relatedTests.filter(item => item.id !== test.id);
   const first = winners[0];
+  const conversation = !tied && first.conversation;
   const lead = first.basis
-    ? (tied ? '点选下方名称，查看每一项对应的选择。' : first.headline)
+    ? (tied ? '点选下方名称，查看每一项对应的选择。' : conversation?.detail ?? first.headline)
     : (tied ? '这些结果在本次选择中的分数相同。可选择一个结果查看依据。' : first.rationale || format.summary);
   useTopic(container, test.id);
   container.innerHTML = `${stageBar()}
@@ -436,7 +439,7 @@ export function renderCandidateResult(test, report, container, { saved = false, 
     <header class="mq-report-heading${heroArt ? ' mq-report-with-art' : ''}">
       <div>
         <p class="mq-category">${text(test.claimStatus)}结果</p>
-        <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${tied ? '并列结果' : text(winners[0].name)}</h2>
+        <h2 id="test-modal-title" data-quiz-heading tabindex="-1">${conversation ? text(conversation.title) : tied ? '并列结果' : text(winners[0].name)}</h2>
         ${tied ? `<button type="button" class="mq-link" data-action="candidate-report-actions">${report.counts ? '跳到分享预览' : '跳到分享与保存'}</button>` : ''}
         ${roleCard ? `<p class="mq-result-headline">${text(winners[0].headline)}</p>${roleCard}`
           : `<p class="mq-lead">${text(lead)}</p>`}

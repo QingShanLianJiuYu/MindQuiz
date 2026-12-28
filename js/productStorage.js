@@ -238,7 +238,7 @@ const previousPracticeEditions = Object.freeze([
     lion: { name: '狮子', action: '小组卡住时，试说「我提一个起点，大家先说哪部分最需要改？」' },
     snake: { name: '蛇', action: '信息不足又有人催回复时，试说「我还要核对一件事，今晚给你回复」。' },
   })),
-  ...[2, 3].map(revision => freezePracticeEdition('communication-style', '你的沟通风格是什么？', {
+  ...[2, 3, 4].map(revision => freezePracticeEdition('communication-style', '你的沟通风格是什么？', {
     content: 'communication-style-p02-r01-content-v1',
     scoring: 'p02-r01-weighted-highest-ties-v1',
     report: `communication-style-p02-r02-report-v${revision}`,
