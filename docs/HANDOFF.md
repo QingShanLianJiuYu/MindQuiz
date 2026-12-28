@@ -4,7 +4,9 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。先核对工作树、未提交与远端差异，执行 `node --test tests/ci/product-storage.test.mjs tests/ci/candidate-guide.test.mjs`。固定 [V4.20](RC15.md) 产品 87d6267，脚本 a935c98。核对 [Linux](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52282715320)、本次指南的 Windows 日志与[体验记录](evidence/v420/owner-guide.json)。继续验证实际下载、停止及旧版回退，留意 WebKit 本地超时。[MQD-234](evidence/v421/README.md) 已修复键盘关闭预览时丢报告。核对两内核在五项和十二项上的 escape、button、back、catalog、reload 及 exit-repeat 回执。
+**当前断点**　codex/mindquiz-development。先核对工作树、未提交与远端差异，执行 `node --test tests/ci/product-expansion.test.mjs tests/ci/product-storage.test.mjs tests/ci/candidate-guide.test.mjs`。研发已实现[返回预览](evidence/v421/README.md)和[社交恢复](evidence/v422/README.md)。查 [969d6a4 回归](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52285681268)与 MQD-235 最新托管步骤，MQD-236 从固化产品复建开始，避免重复登记。
+
+**V4.20 对照**　[RC15](RC15.md) 固定产品 87d6267，脚本 a935c98，指南 c898c36。查看[三次启动记录、托管八入口和回退](evidence/v420/README.md)。87d6267 的 Linux 十二项改写检查超时，按释放时机分开处理，查看后续实跑。
 
 **V4.18 对照**　产品 c4137a1、脚本 62154d5、指南 8a2cad5。[验证记录](evidence/v418/README.md)。
 

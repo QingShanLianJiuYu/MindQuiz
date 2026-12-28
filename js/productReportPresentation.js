@@ -13,10 +13,10 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
   // gets a distinct identity, even if the reader switches away and back.
   const practice = new WeakMap();
 
-  function prepareOpenings(winner) {
+  function preparePractice(winner, lines) {
     const entry = [...modalContent.querySelectorAll('[data-result-key]')]
       .find(node => node.dataset.resultKey === winner.key);
-    const picker = entry.querySelector('.mq-conversation');
+    const picker = entry.querySelector(winner.breaks ? '.mq-break-choice' : '.mq-conversation');
     if (!picker) return;
     function display(line) {
       const cue = entry.querySelector('[data-practice-choice]');
@@ -25,7 +25,7 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
       cue.hidden = shown;
       cue.textContent = shown ? '' : `第 ${line.questionNumber} 题你选了「${choice.text}」。`;
       for (const field of ['example', 'action', 'strength', 'limitation']) {
-        entry.querySelector(`[data-report-block="${field}"] p`).textContent = line[field];
+        if (Object.hasOwn(line, field)) entry.querySelector(`[data-report-block="${field}"] p`).textContent = line[field];
       }
       entry.querySelector('.mq-copy-action [role="status"]').textContent = '';
     }
@@ -35,7 +35,7 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
       display(previous.line);
     }
     picker.addEventListener('change', () => {
-      const line = winner.openings.find(row => row.optionId === picker.value);
+      const line = lines.find(row => row.optionId === picker.value);
       if (!line) return;
       practice.set(winner, { line });
       display(line);
@@ -66,7 +66,8 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
       relatedTests,
     });
     for (const winner of attempt.report.winners) {
-      if (winner.openings) prepareOpenings(winner);
+      const lines = winner.openings ?? winner.breaks;
+      if (lines) preparePractice(winner, lines);
     }
     if (attempt.draftClearWarning) clearWarnings.set(attempt.report, attempt.draftClearWarning);
     const warning = clearWarnings.get(attempt.report);

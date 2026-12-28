@@ -339,12 +339,14 @@ function reportEntry(test, winner, format, tied) {
       heading = '想象一个你期待的片段';
     }
     let picker = '';
-    if (winner.openings && key === 'example') {
-      const [first] = winner.openings;
-      const multiple = winner.openings.length > 1;
-      heading = multiple ? '选个场景试着说' : `第 ${first.questionNumber} 题 · ${text(first.topic)}`;
+    const choices = winner.openings ?? winner.breaks;
+    if (choices && key === 'example') {
+      const label = winner.breaks ? '挑个时候歇一歇' : '选个场景试着说';
+      const [first] = choices;
+      const multiple = choices.length > 1;
+      heading = multiple ? label : `第 ${first.questionNumber} 题 · ${text(first.topic)}`;
       if (multiple) {
-        picker = `<select class="mq-conversation" aria-label="选个场景试着说 · ${text(winner.name)}">${winner.openings.map(row =>
+        picker = `<select class="${winner.breaks ? 'mq-break-choice' : 'mq-conversation'}" aria-label="${label} · ${text(winner.name)}">${choices.map(row =>
           `<option value="${text(row.optionId)}">${row.questionNumber}. ${text(row.topic)}</option>`).join('')}</select><span class="mq-hint" data-practice-choice hidden></span>`;
       }
     }
@@ -355,7 +357,7 @@ function reportEntry(test, winner, format, tied) {
       ? `<span class="mq-hint" data-decision-source>第 ${decision.questionNumber} 题也选了「${text(decision.text)}」，主分 +${decision.weight}。</span>`
       : '';
     const content = key === 'evidence' ? reportEvidence(test, winner.evidence, winner.basis) :
-      `<p${key === 'action' && winner.openings ? ' aria-live="polite" aria-atomic="true"' : ''}>${text(winner[key])}</p>`;
+      `<p${key === 'action' && choices ? ' aria-live="polite" aria-atomic="true"' : ''}>${text(winner[key])}</p>`;
     return `<section class="mq-report-block${key === 'action' ? ' mq-action-note' : ''}" data-report-block="${key}">
         <h4>${heading}</h4>${picker}${source}${content}
         ${key === 'action' && winner.personalAction ? `

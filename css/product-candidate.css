@@ -503,7 +503,8 @@ body.mq-product {
 .mq-product .mq-evidence-list strong { text-spacing-trim: space-all; text-wrap: balance; }
 .mq-product .mq-evidence-list span { display: block; color: var(--mq-muted); font-size: .82rem; }
 .mq-product .mq-evidence-list .mq-weight { color: var(--mq-accent); font-weight: 660; }
-.mq-product .mq-conversation {
+.mq-product .mq-conversation,
+.mq-product .mq-break-choice {
   display: block;
   margin-block: 8px;
   max-inline-size: 100%;

@@ -193,7 +193,7 @@ for (const contract of contracts) {
     assert.deepEqual(quiz.versions, {
       content: `${contract.id}-p03-r01-content-v1`,
       scoring: `${contract.id}-p03-r01-scoring-v1`,
-      report: `${contract.id}-p03-r01-report-v${contract.id === 'meeting-role' ? 2 : 1}`,
+      report: `${contract.id}-p03-r01-report-v2`,
     });
     quiz.questions.forEach((question, index) => {
       assert.equal(question.id, questionId(contract, index));
@@ -286,6 +286,17 @@ for (const contract of contracts) {
       assert.deepEqual(actual.scores, points, choices);
       assert.deepEqual(actual.report.winners.map(({ key }) => key), winners, choices);
       assert.deepEqual((actual.report.near ?? []).map(({ key }) => key), near, choices);
+      if (contract === social) {
+        for (const entry of [...actual.report.winners, ...actual.report.near ?? []]) {
+          const chosen = [...choices].flatMap((letter, i) => expectedKey(contract, i, letter) === entry.key
+            ? [questionId(contract, i) + '-' + letter] : []);
+          assert.deepEqual(entry.breaks.map(row => row.optionId), chosen, choices);
+          assert.equal(entry.action, entry.breaks[0].action);
+          assert.equal(entry.example, entry.breaks[0].example);
+          assert.ok(entry.personalAction && entry.basis.counted);
+          assert.ok(entry.breaks.every(row => row.topic && row.action && row.example && row.questionNumber > 0));
+        }
+      }
       totals.combinations++;
       if (winners.length === 1) count(totals.singleLeader, winners[0]);
       if (winners.length > 1) count(totals.tieWidths, winners.length);
@@ -306,5 +317,36 @@ test('meeting-role: repeatedly choosing any one display position cannot privileg
     engine.startTest(quiz);
     for (const index of quiz.questions.keys()) assert.equal(engine.selectAnswer(index, slot), true);
     assertOutcome(team, quiz, engine, { choices, points: [1, 1, 1, 1, 1], winners });
+  }
+});
+test('ei-person: choose a break where the answers actually earned a point, preserving the order', () => {
+  const quiz = getCandidateTest(social.id);
+  const read = (digits, bank = quiz) =>
+    calculate(bank, attempt(bank, [...digits].map(n => 'ABCD'[Number(n) - 1]).join(''), true)).report;
+  const alone = read('2324314'), outside = read('1123132');
+  const [a] = alone.winners, [b] = outside.winners;
+  assert.notEqual(a.action, b.action);
+  assert.match(a.action, /半小时/);
+  assert.doesNotMatch(a.action, /散场|聚会|消息/);
+  assert.match(b.action, /散场/);
+  assert.equal(alone.near[0].key, 'familiar');
+  assert.match(alone.near[0].action, /散场.*熟/);
+  const puzzle = read('1411312').near.find(entry => entry.key === 'open');
+  assert.equal(puzzle.breaks[0].optionId, 'SR-02-D');
+  assert.match(puzzle.action, /拼图.*边角/);
+  const [quiet] = read('4141123').winners;
+  const [company] = read('2114243').winners;
+  assert.match(quiet.action, /先.*安静.*再.*聊/);
+  assert.match(company.action, /先.*聊.*再.*自己/);
+  const [edited] = read('4141143').winners;
+  assert.deepEqual(edited.evidence, quiet.evidence);
+  assert.deepEqual(edited.breaks.map(item => item.optionId), ['SR-01-D', 'SR-04-A', 'SR-06-D', 'SR-07-C']);
+  assert.match(edited.breaks[2].action, /先.*听.*再.*安静/);
+  assert.match(edited.breaks[3].action, /顺序.*自己/);
+  const previous = { ...quiz, versions: { ...quiz.versions, report: 'ei-person-p03-r01-report-v1' } };
+  for (const entry of read('4141143', previous).winners) {
+    assert.equal(entry.breaks, undefined);
+    assert.equal(entry.action, quiz.results[entry.key].action);
+    assert.equal(entry.basis.counted, true);
   }
 });

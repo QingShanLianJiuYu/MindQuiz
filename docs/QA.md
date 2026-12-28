@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.22 · 社交恢复
+
+[实答与独立枚举](evidence/v422/README.md)核对独处、陪伴、开放参与和两段的实际场合。五项和十二项均检查双倍字号、三向并列、选择和复制，历史按 v1 和 v2 分开核对。
+
 ## V4.21 · Escape 返回
 
 [同场景键盘实答](evidence/v421/README.md)核查主动切换场景和重复按键。运行 `node tests/ci/product-report-return-browser.mjs "$ARTIFACT"`，五项及十二项分别覆盖 Chromium 和 MQ_INTERNAL_WEBKIT=1 的 WebKit。

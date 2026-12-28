@@ -1,6 +1,6 @@
 // Candidate content is isolated from the legacy catalog. The first three definitions
 // preserve their frozen P01-R02 option IDs and weights. See docs/CONTENT.md for provenance.
-import { createSocialRecovery } from './productSocialContent.js';
+import { createSocialRecovery, recoveryBreaks } from './productSocialContent.js';
 import { createTeamContribution } from './productTeamContent.js';
 
 function question(id, title, options) {
@@ -637,7 +637,9 @@ export function buildCandidateReport(test, result, answers) {
   const counted = (test.reportKind === 'team-contribution' && [
     'meeting-role-p03-r01-report-v1', 'meeting-role-p03-r01-report-v2',
   ].includes(test.versions?.report)) ||
-    (test.reportKind === 'social-recovery' && test.versions?.report === 'ei-person-p03-r01-report-v1');
+    (test.reportKind === 'social-recovery' && [
+      'ei-person-p03-r01-report-v1', 'ei-person-p03-r01-report-v2',
+    ].includes(test.versions?.report));
   const numbered = counted || (test.reportKind === 'character' && [
       'spirit-animal-p02-r02-report-v3', 'spirit-animal-p02-r02-report-v4',
     ].includes(test.versions?.report)) ||
@@ -724,6 +726,14 @@ export function buildCandidateReport(test, result, answers) {
       if (lines.length) {
         const { example, action, strength, limitation } = lines[0];
         Object.assign(winner, { openings: lines, example, action, strength, limitation });
+      }
+    }
+    if (test.reportKind === 'social-recovery' && test.versions?.report === 'ei-person-p03-r01-report-v2') {
+      // Two visible examples can hide a different order later in the answers.
+      const breaks = recoveryBreaks(winner.basis.contributions);
+      if (breaks.length) {
+        const { example, action } = breaks[0];
+        Object.assign(winner, { breaks, example, action });
       }
     }
     if (winner.action !== test.results[key].action) winner.personalAction = true;

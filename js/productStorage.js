@@ -229,6 +229,16 @@ const previousPracticeEditions = Object.freeze([
     scoring: 'p02-r01-weighted-highest-ties-v1',
     report: `happiness-source-p02-r02-report-v${revision}`,
   }, happinessPractices)),
+  freezePracticeEdition('ei-person', '什么样的社交方式让你恢复精力？', {
+    content: 'ei-person-p03-r01-content-v1',
+    scoring: 'ei-person-p03-r01-scoring-v1',
+    report: 'ei-person-p03-r01-report-v1',
+  }, {
+    solo: { name: '先留一点自己的时间', action: '今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。' },
+    familiar: { name: '和熟悉的人待一会儿', action: '今天找一个你想联系的人，问问能否散十分钟的步，或简单互发两条消息。' },
+    open: { name: '轻松接触一点新鲜感', action: '今天找一处可以随时离开的公共活动或开放交流，给自己十分钟随意听听。' },
+    mixed: { name: '把恢复分成两段', action: '今天试一个两段式小休息。五分钟自己待着，另留五分钟给轻松的交流，两段顺序由你定。' },
+  }),
   freezePracticeEdition('meeting-role', '团队协作时，你愿意先做什么？', {
     content: 'meeting-role-p03-r01-content-v1',
     scoring: 'meeting-role-p03-r01-scoring-v1',

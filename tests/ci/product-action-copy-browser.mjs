@@ -399,11 +399,95 @@ async function conversation(browser, digits) {
   } finally { await page.close(); }
 }
 
+async function socialBreak(browser, digits) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 }, locale: 'zh-CN', reducedMotion: 'reduce' });
+  page.setDefaultTimeout(45000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const tie = digits === '1111331';
+  const key = tie ? 'solo' : 'mixed';
+  const values = tie ? ['SR-01-A', 'SR-06-C'] : ['SR-01-D', 'SR-04-A', 'SR-06-D', 'SR-07-C'];
+  try {
+    await page.addInitScript(installClipboard);
+    const modal = page.locator('#modal-content');
+    const press = name => modal.locator('[data-action="' + name + '"]').press('Enter');
+    await page.goto(catalog + 'tests/ei-person');
+    await press('start-test');
+    for (const d of digits) {
+      await modal.locator('[data-option-index="' + (Number(d) - 1) + '"]').press('Enter');
+      await press('next-question');
+    }
+    const entry = modal.locator('[data-result-key="' + key + '"]');
+    const picker = entry.getByRole('combobox', { name: /挑个时候歇一歇/ });
+    const action = entry.locator('.mq-action-note p');
+    const others = modal.locator('[data-result-key]:not([data-result-key="' + key + '"]) .mq-action-note p');
+    const cue = entry.locator('[data-practice-choice]');
+    await picker.waitFor();
+    const untouched = await others.allTextContents();
+    assert.equal(untouched.length, tie ? 2 : 0);
+    assert.deepEqual(await picker.locator('option').evaluateAll(rows => rows.map(item => item.value)), values);
+    assert.match(await action.innerText(), tie ? /散场/ : /先.*安静.*再.*聊/);
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await page.evaluate(() => document.fonts.ready);
+    const fit = await picker.evaluate(menu => {
+      const probe = menu.cloneNode(true);
+      probe.style.cssText = 'width:max-content;max-width:none;position:fixed;visibility:hidden';
+      menu.after(probe);
+      const sizes = [menu.getBoundingClientRect().width, probe.getBoundingClientRect().width];
+      probe.remove();
+      return sizes;
+    });
+    assert.ok(fit[0] >= fit[1], 'Break picker at 200%: ' + fit);
+    if (!tie) {
+      await picker.selectOption('SR-07-C');
+      assert.match(await action.innerText(), /顺序.*自己/);
+      assert.match(await cue.innerText(), /第 7 题.*一段时间有人相伴/);
+    }
+    const selected = tie ? 'SR-06-C' : 'SR-06-D';
+    await picker.selectOption(selected);
+    assert.equal(await cue.isVisible(), !tie);
+    if (!tie) assert.match(await cue.innerText(), /第 6 题.*旁听/);
+    const text = await action.innerText();
+    assert.match(text, tie ? /静音/ : /先.*旁听.*再.*安静/);
+    assert.deepEqual(await others.allTextContents(), untouched);
+    assert.ok(await modal.evaluate(node => node.scrollWidth <= node.clientWidth));
+    await picker.focus();
+    await page.keyboard.press('Tab');
+    assert.ok(await entry.locator('[data-action=candidate-copy-action]').evaluate(el => document.activeElement === el));
+    await page.keyboard.press('Enter');
+    await entry.getByText('已复制', { exact: true }).waitFor();
+    assert.deepEqual(await page.evaluate(() => window.copyTest.writes), [text]);
+    await press('candidate-share');
+    await modal.locator('canvas').waitFor();
+    assert.ok(!(await modal.innerText()).includes(text));
+    await page.keyboard.press('Escape');
+    assert.equal(await picker.inputValue(), selected);
+    assert.equal(await action.innerText(), text);
+    assert.deepEqual(await others.allTextContents(), untouched);
+    await press('candidate-save');
+    await modal.locator('.mq-report-tools [role=status]').filter({ hasText: /已保存.*通用建议/ }).waitFor();
+    const raw = await read(page);
+    const [saved] = JSON.parse(raw);
+    assert.equal(saved.version.report, 'ei-person-p03-r01-report-v2');
+    assert.equal(saved.winners.length, tie ? 3 : 1);
+    assert.ok(!raw.includes(text) && !raw.includes('SR-0'));
+    await page.goto(history);
+    await page.locator('[data-action=candidate-history][data-record-id=ei-person]').press('Enter');
+    await modal.locator('button[data-history-practice]').first().press('Enter');
+    assert.match(await modal.innerText(), tie ? /安静五分钟/ : /五分钟自己待着/);
+    assert.ok(!(await modal.innerText()).includes(text));
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ social: digits, key, selected, fit, unaffected: untouched.length, history: 'generic' }));
+  } finally { await page.close(); }
+}
+
 let browser;
 try {
   browser = await engine.launch({ executablePath });
   console.log(JSON.stringify({ scope: internal ? 'C' : 'A', engine: engine.name(), version: browser.version(),
     digest: createHash('sha256').update(manifest).digest('hex') }));
+  await socialBreak(browser, '4141143');
+  await socialBreak(browser, '1111331');
   await conversation(browser, '444314');
   await conversation(browser, '111112');
   await reflection(browser, '143112', 'freedom');

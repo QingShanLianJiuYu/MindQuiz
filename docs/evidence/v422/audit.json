@@ -1,0 +1,723 @@
+{
+  "source": {
+    "tests": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b",
+    "productContent": "7184ca2492235f830389262b5555ed2585470e9d76134c376c7242ba44f92f3c",
+    "productSocialContent": "71af89556bc49dcaf52232bbaab2e448257775773a320ba36ac6a88caefb8556",
+    "productView": "97ab3ddf749f033ede092d38a486af41a0b4dd6b12c73afc090b573a07ae6996",
+    "productReportPresentation": "b62cad509079bbe0bf55707fb0d4b4bb66d6d494ecb2117fdec85c60f04ea028"
+  },
+  "manifest": "d764db7a52546485405ac1604a31462902c56c4082e266de6438bae6288023a5",
+  "version": {
+    "content": "ei-person-p03-r01-content-v1",
+    "scoring": "ei-person-p03-r01-scoring-v1",
+    "report": "ei-person-p03-r01-report-v2"
+  },
+  "scope": "Node only. Generated HTML, event adapter and simulated clipboard. No browser interaction.",
+  "stats": {
+    "answers": 16384,
+    "groups": {
+      "tie3": 2520,
+      "near1": 5460,
+      "clear": 4204,
+      "near2": 2520,
+      "tie2": 1680
+    },
+    "cards": 23104,
+    "near": 10500,
+    "nearThird": 420,
+    "changes": 67312,
+    "revealed": 21104,
+    "reset": 15544,
+    "copies": 67312,
+    "rerenders": 11,
+    "independentTiedChanges": 25200,
+    "mixed": {
+      "tied": {
+        "quietFirst": 294,
+        "bothVisible": 1224,
+        "companyFirst": 1140,
+        "bothHidden": 72
+      },
+      "near": {
+        "quietFirst": 363,
+        "bothVisible": 1023,
+        "companyFirst": 1230,
+        "bothHidden": 9
+      },
+      "single": {
+        "bothVisible": 1945,
+        "companyFirst": 684,
+        "bothHidden": 363,
+        "quietFirst": 54
+      }
+    },
+    "affected": {
+      "thirdQuestionDDefault": 945,
+      "thirdQuestionDSelectable": 2404,
+      "open357": 78,
+      "nearHiddenReverse": 9
+    }
+  },
+  "samples": {
+    "1111331": {
+      "scores": {
+        "solo": 2,
+        "familiar": 2,
+        "open": 2,
+        "mixed": 1
+      },
+      "top": [
+        "solo",
+        "familiar",
+        "open"
+      ],
+      "near": [],
+      "options": {
+        "solo": [
+          "SR-01-A",
+          "SR-06-C"
+        ],
+        "familiar": [
+          "SR-02-A",
+          "SR-05-C"
+        ],
+        "open": [
+          "SR-03-A",
+          "SR-07-A"
+        ]
+      }
+    },
+    "1111431": {
+      "scores": {
+        "solo": 2,
+        "familiar": 1,
+        "open": 3,
+        "mixed": 1
+      },
+      "top": [
+        "open"
+      ],
+      "near": [
+        "solo"
+      ],
+      "options": {
+        "open": [
+          "SR-03-A",
+          "SR-05-D",
+          "SR-07-A"
+        ],
+        "solo": [
+          "SR-01-A",
+          "SR-06-C"
+        ]
+      }
+    },
+    "1144111": {
+      "scores": {
+        "solo": 3,
+        "familiar": 3,
+        "open": 1,
+        "mixed": 0
+      },
+      "top": [
+        "solo",
+        "familiar"
+      ],
+      "near": [],
+      "options": {
+        "solo": [
+          "SR-01-A",
+          "SR-04-D",
+          "SR-05-A"
+        ],
+        "familiar": [
+          "SR-02-A",
+          "SR-03-D",
+          "SR-06-A"
+        ]
+      }
+    },
+    "1443314": {
+      "scores": {
+        "solo": 2,
+        "familiar": 4,
+        "open": 1,
+        "mixed": 0
+      },
+      "top": [
+        "familiar"
+      ],
+      "near": [],
+      "options": {
+        "familiar": [
+          "SR-03-D",
+          "SR-04-C",
+          "SR-05-C",
+          "SR-06-A"
+        ]
+      }
+    },
+    "2114243": {
+      "scores": {
+        "solo": 1,
+        "familiar": 2,
+        "open": 1,
+        "mixed": 3
+      },
+      "top": [
+        "mixed"
+      ],
+      "near": [
+        "familiar"
+      ],
+      "options": {
+        "mixed": [
+          "SR-05-B",
+          "SR-06-D",
+          "SR-07-C"
+        ],
+        "familiar": [
+          "SR-01-B",
+          "SR-02-A"
+        ]
+      }
+    },
+    "2211323": {
+      "scores": {
+        "solo": 0,
+        "familiar": 2,
+        "open": 2,
+        "mixed": 3
+      },
+      "top": [
+        "mixed"
+      ],
+      "near": [
+        "familiar",
+        "open"
+      ],
+      "options": {
+        "mixed": [
+          "SR-02-B",
+          "SR-04-A",
+          "SR-07-C"
+        ],
+        "familiar": [
+          "SR-01-B",
+          "SR-05-C"
+        ],
+        "open": [
+          "SR-03-A",
+          "SR-06-B"
+        ]
+      }
+    },
+    "2324314": {
+      "scores": {
+        "solo": 4,
+        "familiar": 3,
+        "open": 0,
+        "mixed": 0
+      },
+      "top": [
+        "solo"
+      ],
+      "near": [
+        "familiar"
+      ],
+      "options": {
+        "solo": [
+          "SR-02-C",
+          "SR-03-B",
+          "SR-04-D",
+          "SR-07-D"
+        ],
+        "familiar": [
+          "SR-01-B",
+          "SR-05-C",
+          "SR-06-A"
+        ]
+      }
+    },
+    "4141123": {
+      "scores": {
+        "solo": 1,
+        "familiar": 2,
+        "open": 1,
+        "mixed": 3
+      },
+      "top": [
+        "mixed"
+      ],
+      "near": [
+        "familiar"
+      ],
+      "options": {
+        "mixed": [
+          "SR-01-D",
+          "SR-04-A",
+          "SR-07-C"
+        ],
+        "familiar": [
+          "SR-02-A",
+          "SR-03-D"
+        ]
+      }
+    },
+    "4141143": {
+      "scores": {
+        "solo": 1,
+        "familiar": 2,
+        "open": 0,
+        "mixed": 4
+      },
+      "top": [
+        "mixed"
+      ],
+      "near": [],
+      "options": {
+        "mixed": [
+          "SR-01-D",
+          "SR-04-A",
+          "SR-06-D",
+          "SR-07-C"
+        ]
+      }
+    },
+    "4231243": {
+      "scores": {
+        "solo": 0,
+        "familiar": 0,
+        "open": 0,
+        "mixed": 7
+      },
+      "top": [
+        "mixed"
+      ],
+      "near": [],
+      "options": {
+        "mixed": [
+          "SR-01-D",
+          "SR-02-B",
+          "SR-03-C",
+          "SR-04-A",
+          "SR-05-B",
+          "SR-06-D",
+          "SR-07-C"
+        ]
+      }
+    },
+    "4321144": {
+      "scores": {
+        "solo": 4,
+        "familiar": 0,
+        "open": 0,
+        "mixed": 3
+      },
+      "top": [
+        "solo"
+      ],
+      "near": [
+        "mixed"
+      ],
+      "options": {
+        "solo": [
+          "SR-02-C",
+          "SR-03-B",
+          "SR-05-A",
+          "SR-07-D"
+        ],
+        "mixed": [
+          "SR-01-D",
+          "SR-04-A",
+          "SR-06-D"
+        ]
+      }
+    }
+  },
+  "variants": {
+    "SR-01-A": {
+      "key": "solo",
+      "answer": "自己安静待一小会儿，让刚才的声音和话题过去。",
+      "topic": "多人散场",
+      "example": "人群散了，门口还有人聊得正热。你已经可以道别了。",
+      "action": "散场时先找个清静的角落坐几分钟。等周围的声音慢慢远了，再动身。",
+      "positions": {
+        "first": 2404,
+        "near": 765
+      },
+      "witness": "1111111"
+    },
+    "SR-01-B": {
+      "key": "familiar",
+      "answer": "和一位熟悉的人慢慢聊两句，聊到哪算哪。",
+      "topic": "多人散场",
+      "example": "大家在门口分头走，一个老朋友也还没走。",
+      "action": "散场时问问熟悉的朋友「要不要一起走到下个路口？」一路上随便聊聊。",
+      "positions": {
+        "first": 2404,
+        "near": 765
+      },
+      "witness": "2111111"
+    },
+    "SR-01-C": {
+      "key": "open",
+      "answer": "换到一个轻松的公共地方，随意听听或和人打个招呼。",
+      "topic": "多人散场",
+      "example": "会场外有个小广场，有人遛狗，也有人在看棋。",
+      "action": "散场后去有点人气的地方歇一会儿。有人看过来就点个头，想走就走。",
+      "positions": {
+        "first": 2404,
+        "near": 765
+      },
+      "witness": "3111111"
+    },
+    "SR-01-D": {
+      "key": "mixed",
+      "answer": "先自己缓几分钟，再找人说两句。",
+      "topic": "多人散场",
+      "example": "门外比会场静些，朋友们还在收东西。",
+      "action": "散场后先到一旁安静几分钟，再找一个人聊聊刚才最有意思的片段。",
+      "order": "quietFirst",
+      "positions": {
+        "first": 2404,
+        "near": 765
+      },
+      "witness": "4111111"
+    },
+    "SR-02-A": {
+      "key": "familiar",
+      "answer": "找熟悉的人散一小段路，或互发几条轻松的消息。",
+      "topic": "半小时空档",
+      "example": "手头的事收了尾，离下一件事还有半小时。",
+      "action": "有半小时空档时，给朋友发句「我想下楼走走，要不要一起？」对方不方便就改天。",
+      "positions": {
+        "first": 1548,
+        "near": 765,
+        "second": 856
+      },
+      "witness": "1111111"
+    },
+    "SR-02-B": {
+      "key": "mixed",
+      "answer": "先和熟悉的人碰个面，再把剩下的时间留给自己。",
+      "topic": "半小时空档",
+      "example": "刚忙完，熟人约你去买点喝的。来回只需十来分钟。",
+      "action": "有半小时空档时，先和熟人碰个面，买完饮料再留一段时间给自己慢慢喝。",
+      "order": "companyFirst",
+      "positions": {
+        "first": 1548,
+        "near": 765,
+        "second": 856
+      },
+      "witness": "1211111"
+    },
+    "SR-02-C": {
+      "key": "solo",
+      "answer": "找个不用回应别人的地方，把半小时留给自己。",
+      "topic": "半小时空档",
+      "example": "一件事刚做完，下一件还没开始。此刻没人等着你。",
+      "action": "腾出半小时给自己，把手边的事合上。坐一会儿，想做什么再慢慢挑。",
+      "positions": {
+        "second": 856,
+        "near": 765,
+        "first": 1548
+      },
+      "witness": "1311111"
+    },
+    "SR-02-D": {
+      "key": "open",
+      "answer": "参加一项随时能离开的轻松活动，和不同的人做一件小事。",
+      "topic": "半小时空档",
+      "example": "空出的半小时里，旁边有人在拼一幅很大的拼图。",
+      "action": "趁空档找个随时能离开的小活动。比如看到有人拼图，就问「我能一起找几块边角吗？」玩一会儿就好。",
+      "positions": {
+        "first": 1548,
+        "near": 765,
+        "second": 856
+      },
+      "witness": "1411111"
+    },
+    "SR-03-A": {
+      "key": "open",
+      "answer": "愿意一起坐坐，认识一下，什么时候走由自己决定。",
+      "topic": "朋友邀约",
+      "example": "受邀去坐坐，桌边有老朋友，也有第一次见面的人。",
+      "action": "今天先想一句自在的招呼，比如「我来坐一会儿」。见到新朋友时，听到感兴趣的话题再加入。",
+      "positions": {
+        "first": 945,
+        "near": 765,
+        "second": 1206,
+        "hidden": 253
+      },
+      "witness": "1111111"
+    },
+    "SR-03-B": {
+      "key": "solo",
+      "answer": "今天先按自己的节奏休息，改天再见。",
+      "topic": "朋友邀约",
+      "example": "朋友临时发来邀约，你今天想留在自己的节奏里。",
+      "action": "接到邀约时，试试说「今天想自己歇歇，改天我们再约吧」。把这段时间空出来。",
+      "positions": {
+        "second": 1206,
+        "near": 765,
+        "hidden": 253,
+        "first": 945
+      },
+      "witness": "1121111"
+    },
+    "SR-03-C": {
+      "key": "mixed",
+      "answer": "先和大家短暂碰个面，之后留一段安静的时间给自己。",
+      "topic": "朋友邀约",
+      "example": "朋友约你见见新伙伴，你也想给自己留一个清静的晚上。",
+      "action": "见新朋友前约好只坐一会儿。先和大家打个招呼，再留点安静的时间独自散步。",
+      "order": "companyFirst",
+      "positions": {
+        "first": 945,
+        "near": 765,
+        "second": 1206,
+        "hidden": 253
+      },
+      "witness": "1131111"
+    },
+    "SR-03-D": {
+      "key": "familiar",
+      "answer": "这次先和熟悉的朋友单独聊一会儿。",
+      "topic": "朋友邀约",
+      "example": "听说聚会还有几位新朋友，你更想和邀请你的人叙叙旧。",
+      "action": "今天可以先问问熟悉的朋友「这次见面时，咱俩能先单独聊一会儿吗？」",
+      "positions": {
+        "second": 1206,
+        "near": 765,
+        "first": 945,
+        "hidden": 253
+      },
+      "witness": "1141111"
+    },
+    "SR-04-A": {
+      "key": "mixed",
+      "answer": "先安静几分钟，再和身边的人轻松聊两句。",
+      "topic": "十分钟短休",
+      "example": "两件事之间有十分钟，旁边的人也在歇脚。",
+      "action": "短休时先安静坐一会儿，再问身边的人想不想聊两句。",
+      "order": "quietFirst",
+      "positions": {
+        "first": 531,
+        "near": 765,
+        "second": 1242,
+        "hidden": 631
+      },
+      "witness": "1111113"
+    },
+    "SR-04-B": {
+      "key": "open",
+      "answer": "到有人来往的地方坐坐，感受一点热闹，遇到人就打个招呼。",
+      "topic": "十分钟短休",
+      "example": "刚好有十分钟，窗边能看见来来往往的人。",
+      "action": "短休时去有人走动的地方坐坐，碰见认识的人就挥挥手。",
+      "positions": {
+        "second": 1242,
+        "near": 765,
+        "first": 531,
+        "hidden": 631
+      },
+      "witness": "1112111"
+    },
+    "SR-04-C": {
+      "key": "familiar",
+      "answer": "给一位熟悉的人发个问候，聊一两句就好。",
+      "topic": "十分钟短休",
+      "example": "短短的空档里，你想起朋友最近开始养花。",
+      "action": "短休时给熟人发句问候，比如「那盆花开了吗？」发完就可以继续休息。",
+      "positions": {
+        "second": 1242,
+        "near": 765,
+        "hidden": 631,
+        "first": 531
+      },
+      "witness": "1113111"
+    },
+    "SR-04-D": {
+      "key": "solo",
+      "answer": "在安静处坐一会儿，把手机放到一边。",
+      "topic": "十分钟短休",
+      "example": "空出十分钟，眼前正好有一张空椅子。",
+      "action": "短休时先把手机收进口袋，找个安静的地方坐一会儿，看看窗外。",
+      "positions": {
+        "second": 1242,
+        "near": 765,
+        "hidden": 631,
+        "first": 531
+      },
+      "witness": "1114111"
+    },
+    "SR-05-A": {
+      "key": "solo",
+      "answer": "散场后留一段由自己决定的时间，慢慢走或坐一会儿。",
+      "topic": "周末活动",
+      "example": "周末活动结束后，你还可以给回家路上留点空白。",
+      "action": "下次小活动散场后，给自己留十分钟。慢慢走还是坐一会儿，到时候再挑。",
+      "positions": {
+        "second": 1092,
+        "near": 765,
+        "hidden": 1054,
+        "first": 258
+      },
+      "witness": "1111111"
+    },
+    "SR-05-B": {
+      "key": "mixed",
+      "answer": "先和认识的人聊聊刚才的活动，再各自休息。",
+      "topic": "周末活动",
+      "example": "活动里有个让你笑出声的瞬间，同行的人也看到了。",
+      "action": "小活动结束时，先和同伴聊聊印象最深的一幕，再各自回去，留点时间给自己。",
+      "order": "companyFirst",
+      "positions": {
+        "second": 1092,
+        "near": 765,
+        "first": 258,
+        "hidden": 1054
+      },
+      "witness": "1111211"
+    },
+    "SR-05-C": {
+      "key": "familiar",
+      "answer": "和熟悉的一两个人一起走一段轻松的路。",
+      "topic": "周末活动",
+      "example": "周末活动快结束了，一位熟人也顺路。",
+      "action": "小活动结束时，约一两个熟悉的人一起走到车站。脚步放慢一点，不必一直找话题。",
+      "positions": {
+        "second": 1092,
+        "near": 765,
+        "hidden": 1054,
+        "first": 258
+      },
+      "witness": "1111311"
+    },
+    "SR-05-D": {
+      "key": "open",
+      "answer": "换到一个有轻松交流的地方，可以听、做或偶尔说两句。",
+      "topic": "周末活动",
+      "example": "周末小活动散了，隔壁还有个能随时加入的手作摊。",
+      "action": "小活动结束后，找个能停下来围观的地方。先看别人做，想试时再问能否搭把手。",
+      "positions": {
+        "second": 1092,
+        "near": 765,
+        "hidden": 1054,
+        "first": 258
+      },
+      "witness": "1111411"
+    },
+    "SR-06-A": {
+      "key": "familiar",
+      "answer": "和一位熟悉的人互发几条随意的消息。",
+      "topic": "回完消息",
+      "example": "刚回完一连串正事，想和熟人说点轻松的。",
+      "action": "回完消息后，给熟人发一张今天遇见的趣图，配一句你想到的话。对方有空再聊。",
+      "positions": {
+        "second": 840,
+        "near": 765,
+        "hidden": 1474,
+        "first": 90
+      },
+      "witness": "1111111"
+    },
+    "SR-06-B": {
+      "key": "open",
+      "answer": "随意进一个感兴趣的公开活动听一会儿，想离开就离开。",
+      "topic": "回完消息",
+      "example": "回完消息，还有十分钟可以听感兴趣的话题。",
+      "action": "回完消息后，找一场可自由进出的公开分享，只听一个小段落就退出。",
+      "positions": {
+        "second": 840,
+        "near": 765,
+        "hidden": 1474,
+        "first": 90
+      },
+      "witness": "1111121"
+    },
+    "SR-06-C": {
+      "key": "solo",
+      "answer": "把消息静音，做一件自己能慢慢完成的小事。",
+      "topic": "回完消息",
+      "example": "消息回得差不多了，手边那杯茶还一口没喝。",
+      "action": "回完消息后，给聊天提醒静音十分钟，慢慢喝杯水。到点再打开提醒。",
+      "positions": {
+        "hidden": 1474,
+        "second": 840,
+        "near": 765,
+        "first": 90
+      },
+      "witness": "1111131"
+    },
+    "SR-06-D": {
+      "key": "mixed",
+      "answer": "先去旁听一小段感兴趣的交流，退出后安静待几分钟。",
+      "topic": "回完消息",
+      "example": "屏幕上刚才都是要你回应的话，现在可以换成听别人说。",
+      "action": "回完消息后，先旁听一小段感兴趣的交流，退出后再给自己几分钟安静。",
+      "order": "companyFirst",
+      "positions": {
+        "second": 840,
+        "near": 765,
+        "hidden": 1474,
+        "first": 90
+      },
+      "witness": "1111141"
+    },
+    "SR-07-A": {
+      "key": "open",
+      "answer": "可以接触一点新事或新面孔，待多久自己做主。",
+      "topic": "下次想保留",
+      "example": "下次想换换气氛时，也许刚好有个没逛过的小集市。",
+      "action": "今天先挑一处想顺路逛的地方。下次出门，给自己留十分钟看看新鲜事，想走就走。",
+      "positions": {
+        "second": 540,
+        "hidden": 1864,
+        "near": 765
+      },
+      "witness": "1111111"
+    },
+    "SR-07-B": {
+      "key": "familiar",
+      "answer": "身边是熟悉的人，可以自在说话，也可以不说话。",
+      "topic": "下次想保留",
+      "example": "和熟人坐在一起，各做各的，偶尔抬头说一句。",
+      "action": "想有人陪时，问问熟人「要不要一起坐坐？我们各自看会儿书也行」。",
+      "positions": {
+        "hidden": 1864,
+        "second": 540,
+        "near": 765
+      },
+      "witness": "1111112"
+    },
+    "SR-07-C": {
+      "key": "mixed",
+      "answer": "一段时间有人相伴，另一段时间留给自己。",
+      "topic": "下次想保留",
+      "example": "你想给陪伴和独处各留一段时间。这一题没指定谁在前面。",
+      "action": "今天留两小段时间，一段与人相伴，一段独处。先后顺序由你自己定。",
+      "order": "unspecified",
+      "positions": {
+        "second": 540,
+        "near": 765,
+        "hidden": 1864
+      },
+      "witness": "1111113"
+    },
+    "SR-07-D": {
+      "key": "solo",
+      "answer": "身边安静，暂时不用回应别人。",
+      "topic": "下次想保留",
+      "example": "下次和人相处之后，你也许想留一小段不用回应的空白。",
+      "action": "给下一次见面后的自己留一点安静时间。可以提前说「我想歇会儿，晚点再聊」。",
+      "positions": {
+        "hidden": 1864,
+        "second": 540,
+        "near": 765
+      },
+      "witness": "1111114"
+    }
+  }
+}

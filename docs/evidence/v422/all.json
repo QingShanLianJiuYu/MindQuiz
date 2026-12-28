@@ -1,0 +1,789 @@
+{
+  "hashes": {
+    "tests.js": "ed67f6371f4a99fa2087836a729ee8e8df11c9d0f8b92371a193e38cf589408b",
+    "productContent.js": "d91b2bddc3eb2ebc1372fcb858519b48f90738360489423b9e0ea146310c19c4",
+    "productTeamContent.js": "2a9c8bc8b823b3ceaf5b6cc3555464cb3712c37f82657041f46d0b099882f0e1",
+    "productSocialContent.js": "be6caf27f63836cdc331e5cd2ad0b2c424f04c614d6718f8ef33f0ead30a3c7b",
+    "productView.js": "1a5f6f3391b69cc8efd5f52c57aa5946c8bbfe453d0efb2a3446fe77420648b7"
+  },
+  "tests": {
+    "ei-person": {
+      "versions": {
+        "content": "ei-person-p03-r01-content-v1",
+        "scoring": "ei-person-p03-r01-scoring-v1",
+        "report": "ei-person-p03-r01-report-v1"
+      },
+      "order": [
+        "solo",
+        "familiar",
+        "open",
+        "mixed"
+      ],
+      "total": 16384,
+      "summary": {
+        "tied": 4200,
+        "near": 7980,
+        "clear": 4204
+      },
+      "winners": {
+        "solo": {
+          "tied": 2730,
+          "single": 3046,
+          "differentContributingQuestionSets": 120,
+          "differentExampleAndActionPairs": 1
+        },
+        "familiar": {
+          "tied": 2730,
+          "single": 3046,
+          "differentContributingQuestionSets": 120,
+          "differentExampleAndActionPairs": 1
+        },
+        "open": {
+          "tied": 2730,
+          "single": 3046,
+          "differentContributingQuestionSets": 120,
+          "differentExampleAndActionPairs": 1
+        },
+        "mixed": {
+          "tied": 2730,
+          "single": 3046,
+          "differentContributingQuestionSets": 120,
+          "differentExampleAndActionPairs": 1
+        }
+      },
+      "examples": [
+        {
+          "digits": "1114331",
+          "labels": "SFOSFSO",
+          "points": [
+            3,
+            2,
+            2,
+            0
+          ],
+          "key": "solo",
+          "status": "single",
+          "near": [
+            "familiar",
+            "open"
+          ],
+          "selected": [
+            "自己安静待一小会儿，让刚才的声音和话题过去。",
+            "找熟悉的人散一小段路，或互发几条轻松的消息。",
+            "愿意一起坐坐，认识一下，什么时候走由自己决定。",
+            "在安静处坐一会儿，把手机放到一边。",
+            "和熟悉的一两个人一起走一段轻松的路。",
+            "把消息静音，做一件自己能慢慢完成的小事。",
+            "可以接触一点新事或新面孔，待多久自己做主。"
+          ],
+          "contributions": [
+            "SR-01-A",
+            "SR-04-D",
+            "SR-06-C"
+          ],
+          "visible": [
+            "SR-01-A",
+            "SR-04-D"
+          ],
+          "action": "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。",
+          "example": "结束一场多人活动后，可以先自己坐几分钟，等想好再回消息。",
+          "strength": "做过之后，留意让你舒服的是少一点声音，还是能自己决定什么时候再回应。"
+        },
+        {
+          "digits": "1123132",
+          "labels": "SFSFSSF",
+          "points": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "key": "solo",
+          "status": "single",
+          "near": [
+            "familiar"
+          ],
+          "selected": [
+            "自己安静待一小会儿，让刚才的声音和话题过去。",
+            "找熟悉的人散一小段路，或互发几条轻松的消息。",
+            "今天先按自己的节奏休息，改天再见。",
+            "给一位熟悉的人发个问候，聊一两句就好。",
+            "散场后留一段由自己决定的时间，慢慢走或坐一会儿。",
+            "把消息静音，做一件自己能慢慢完成的小事。",
+            "身边是熟悉的人，可以自在说话，也可以不说话。"
+          ],
+          "contributions": [
+            "SR-01-A",
+            "SR-03-B",
+            "SR-05-A",
+            "SR-06-C"
+          ],
+          "visible": [
+            "SR-01-A",
+            "SR-03-B"
+          ],
+          "action": "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。",
+          "example": "结束一场多人活动后，可以先自己坐几分钟，等想好再回消息。",
+          "strength": "做过之后，留意让你舒服的是少一点声音，还是能自己决定什么时候再回应。"
+        },
+        {
+          "digits": "1324113",
+          "labels": "SSSSSFM",
+          "points": [
+            5,
+            1,
+            0,
+            1
+          ],
+          "key": "solo",
+          "status": "single",
+          "near": [],
+          "selected": [
+            "自己安静待一小会儿，让刚才的声音和话题过去。",
+            "找个不用回应别人的地方，把半小时留给自己。",
+            "今天先按自己的节奏休息，改天再见。",
+            "在安静处坐一会儿，把手机放到一边。",
+            "散场后留一段由自己决定的时间，慢慢走或坐一会儿。",
+            "和一位熟悉的人互发几条随意的消息。",
+            "一段时间有人相伴，另一段时间留给自己。"
+          ],
+          "contributions": [
+            "SR-01-A",
+            "SR-02-C",
+            "SR-03-B",
+            "SR-04-D",
+            "SR-05-A"
+          ],
+          "visible": [
+            "SR-01-A",
+            "SR-02-C"
+          ],
+          "action": "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。",
+          "example": "结束一场多人活动后，可以先自己坐几分钟，等想好再回消息。",
+          "strength": "做过之后，留意让你舒服的是少一点声音，还是能自己决定什么时候再回应。"
+        },
+        {
+          "digits": "1324314",
+          "labels": "SSSSFFS",
+          "points": [
+            5,
+            2,
+            0,
+            0
+          ],
+          "key": "solo",
+          "status": "single",
+          "near": [],
+          "selected": [
+            "自己安静待一小会儿，让刚才的声音和话题过去。",
+            "找个不用回应别人的地方，把半小时留给自己。",
+            "今天先按自己的节奏休息，改天再见。",
+            "在安静处坐一会儿，把手机放到一边。",
+            "和熟悉的一两个人一起走一段轻松的路。",
+            "和一位熟悉的人互发几条随意的消息。",
+            "身边安静，暂时不用回应别人。"
+          ],
+          "contributions": [
+            "SR-01-A",
+            "SR-02-C",
+            "SR-03-B",
+            "SR-04-D",
+            "SR-07-D"
+          ],
+          "visible": [
+            "SR-01-A",
+            "SR-02-C"
+          ],
+          "action": "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。",
+          "example": "结束一场多人活动后，可以先自己坐几分钟，等想好再回消息。",
+          "strength": "做过之后，留意让你舒服的是少一点声音，还是能自己决定什么时候再回应。"
+        },
+        {
+          "digits": "1324332",
+          "labels": "SSSSFSF",
+          "points": [
+            5,
+            2,
+            0,
+            0
+          ],
+          "key": "solo",
+          "status": "single",
+          "near": [],
+          "selected": [
+            "自己安静待一小会儿，让刚才的声音和话题过去。",
+            "找个不用回应别人的地方，把半小时留给自己。",
+            "今天先按自己的节奏休息，改天再见。",
+            "在安静处坐一会儿，把手机放到一边。",
+            "和熟悉的一两个人一起走一段轻松的路。",
+            "把消息静音，做一件自己能慢慢完成的小事。",
+            "身边是熟悉的人，可以自在说话，也可以不说话。"
+          ],
+          "contributions": [
+            "SR-01-A",
+            "SR-02-C",
+            "SR-03-B",
+            "SR-04-D",
+            "SR-06-C"
+          ],
+          "visible": [
+            "SR-01-A",
+            "SR-02-C"
+          ],
+          "action": "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。",
+          "example": "结束一场多人活动后，可以先自己坐几分钟，等想好再回消息。",
+          "strength": "做过之后，留意让你舒服的是少一点声音，还是能自己决定什么时候再回应。"
+        },
+        {
+          "digits": "2114243",
+          "labels": "FFOSMMM",
+          "points": [
+            1,
+            2,
+            1,
+            3
+          ],
+          "key": "mixed",
+          "status": "single",
+          "near": [
+            "familiar"
+          ],
+          "selected": [
+            "和一位熟悉的人慢慢聊两句，聊到哪算哪。",
+            "找熟悉的人散一小段路，或互发几条轻松的消息。",
+            "愿意一起坐坐，认识一下，什么时候走由自己决定。",
+            "在安静处坐一会儿，把手机放到一边。",
+            "先和认识的人聊聊刚才的活动，再各自休息。",
+            "先去旁听一小段感兴趣的交流，退出后安静待几分钟。",
+            "一段时间有人相伴，另一段时间留给自己。"
+          ],
+          "contributions": [
+            "SR-05-B",
+            "SR-06-D",
+            "SR-07-C"
+          ],
+          "visible": [
+            "SR-05-B",
+            "SR-06-D"
+          ],
+          "action": "今天试一个两段式小休息。五分钟自己待着，另留五分钟给轻松的交流，两段顺序由你定。",
+          "example": "散场后先和同行的人说两句，再给自己留一段不赶着回应的时间。顺序也可以反过来试。",
+          "strength": "做过之后，留意哪一段让你更从容，以及在两段之间留多少空档合适。"
+        },
+        {
+          "digits": "2324314",
+          "labels": "FSSSFFS",
+          "points": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "key": "solo",
+          "status": "single",
+          "near": [
+            "familiar"
+          ],
+          "selected": [
+            "和一位熟悉的人慢慢聊两句，聊到哪算哪。",
+            "找个不用回应别人的地方，把半小时留给自己。",
+            "今天先按自己的节奏休息，改天再见。",
+            "在安静处坐一会儿，把手机放到一边。",
+            "和熟悉的一两个人一起走一段轻松的路。",
+            "和一位熟悉的人互发几条随意的消息。",
+            "身边安静，暂时不用回应别人。"
+          ],
+          "contributions": [
+            "SR-02-C",
+            "SR-03-B",
+            "SR-04-D",
+            "SR-07-D"
+          ],
+          "visible": [
+            "SR-02-C",
+            "SR-03-B"
+          ],
+          "action": "今天在一段活动或聊天结束后，试着先安静五分钟，再决定要不要回下一条消息。",
+          "example": "结束一场多人活动后，可以先自己坐几分钟，等想好再回消息。",
+          "strength": "做过之后，留意让你舒服的是少一点声音，还是能自己决定什么时候再回应。"
+        },
+        {
+          "digits": "4141123",
+          "labels": "MFFMSOM",
+          "points": [
+            1,
+            2,
+            1,
+            3
+          ],
+          "key": "mixed",
+          "status": "single",
+          "near": [
+            "familiar"
+          ],
+          "selected": [
+            "先自己缓几分钟，再找人说两句。",
+            "找熟悉的人散一小段路，或互发几条轻松的消息。",
+            "这次先和熟悉的朋友单独聊一会儿。",
+            "先安静几分钟，再和身边的人轻松聊两句。",
+            "散场后留一段由自己决定的时间，慢慢走或坐一会儿。",
+            "随意进一个感兴趣的公开活动听一会儿，想离开就离开。",
+            "一段时间有人相伴，另一段时间留给自己。"
+          ],
+          "contributions": [
+            "SR-01-D",
+            "SR-04-A",
+            "SR-07-C"
+          ],
+          "visible": [
+            "SR-01-D",
+            "SR-04-A"
+          ],
+          "action": "今天试一个两段式小休息。五分钟自己待着，另留五分钟给轻松的交流，两段顺序由你定。",
+          "example": "散场后先和同行的人说两句，再给自己留一段不赶着回应的时间。顺序也可以反过来试。",
+          "strength": "做过之后，留意哪一段让你更从容，以及在两段之间留多少空档合适。"
+        },
+        {
+          "digits": "4231243",
+          "labels": "MMMMMMM",
+          "points": [
+            0,
+            0,
+            0,
+            7
+          ],
+          "key": "mixed",
+          "status": "single",
+          "near": [],
+          "selected": [
+            "先自己缓几分钟，再找人说两句。",
+            "先和熟悉的人碰个面，再把剩下的时间留给自己。",
+            "先和大家短暂碰个面，之后留一段安静的时间给自己。",
+            "先安静几分钟，再和身边的人轻松聊两句。",
+            "先和认识的人聊聊刚才的活动，再各自休息。",
+            "先去旁听一小段感兴趣的交流，退出后安静待几分钟。",
+            "一段时间有人相伴，另一段时间留给自己。"
+          ],
+          "contributions": [
+            "SR-01-D",
+            "SR-02-B",
+            "SR-03-C",
+            "SR-04-A",
+            "SR-05-B",
+            "SR-06-D",
+            "SR-07-C"
+          ],
+          "visible": [
+            "SR-01-D",
+            "SR-02-B"
+          ],
+          "action": "今天试一个两段式小休息。五分钟自己待着，另留五分钟给轻松的交流，两段顺序由你定。",
+          "example": "散场后先和同行的人说两句，再给自己留一段不赶着回应的时间。顺序也可以反过来试。",
+          "strength": "做过之后，留意哪一段让你更从容，以及在两段之间留多少空档合适。"
+        }
+      ],
+      "mixed": {
+        "tied": {
+          "quietFirst": 294,
+          "both": 1296,
+          "companyFirst": 1140,
+          "bothCompanyQs5_6": 162,
+          "bothQuietQs": 114
+        },
+        "near": {
+          "quietFirst": 363,
+          "both": 1032,
+          "companyFirst": 1230,
+          "bothCompanyQs5_6": 129,
+          "bothQuietQs": 123
+        },
+        "single": {
+          "both": 2308,
+          "companyFirst": 684,
+          "bothCompanyQs5_6": 252,
+          "quietFirst": 54,
+          "bothQuietQs": 54
+        }
+      },
+      "solo": {
+        "tied": {
+          "noQuietFirstAtEitherEvent": 760,
+          "onlyFamiliarOrOpenAfterBothEventsAndMessages": 148,
+          "onlyFamiliarAfterBothEventsAndMessages": 8
+        },
+        "near": {
+          "noQuietFirstAtEitherEvent": 820,
+          "onlyFamiliarOrOpenAfterBothEventsAndMessages": 236,
+          "onlyFamiliarAfterBothEventsAndMessages": 28
+        },
+        "single": {
+          "noQuietFirstAtEitherEvent": 456,
+          "onlyFamiliarOrOpenAfterBothEventsAndMessages": 56,
+          "onlyFamiliarAfterBothEventsAndMessages": 1
+        }
+      },
+      "verify": {}
+    },
+    "meeting-role": {
+      "versions": {
+        "content": "meeting-role-p03-r01-content-v1",
+        "scoring": "meeting-role-p03-r01-scoring-v1",
+        "report": "meeting-role-p03-r01-report-v2"
+      },
+      "order": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "total": 3125,
+      "summary": {
+        "tied": 1020,
+        "near": 1400,
+        "clear": 705
+      },
+      "winners": {
+        "framing": {
+          "tied": 480,
+          "single": 421,
+          "differentContributingQuestionSets": 31,
+          "differentExampleAndActionPairs": 1
+        },
+        "alternatives": {
+          "tied": 480,
+          "single": 421,
+          "differentContributingQuestionSets": 31,
+          "differentExampleAndActionPairs": 1
+        },
+        "verification": {
+          "tied": 480,
+          "single": 421,
+          "differentContributingQuestionSets": 31,
+          "differentExampleAndActionPairs": 1
+        },
+        "coordination": {
+          "tied": 480,
+          "single": 421,
+          "differentContributingQuestionSets": 31,
+          "differentExampleAndActionPairs": 1
+        },
+        "handoff": {
+          "tied": 480,
+          "single": 421,
+          "differentContributingQuestionSets": 31,
+          "differentExampleAndActionPairs": 1
+        }
+      },
+      "examples": [
+        {
+          "digits": "11111",
+          "labels": "ACEBD",
+          "points": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "key": "framing",
+          "status": "tied",
+          "near": [],
+          "selected": [
+            "写一句这次碰头需要定下的问题。",
+            "数一下现有工具，核对两种做法各能安排几人。",
+            "约定初稿交给谁复核，以及什么时候给对方。",
+            "为仍可调整的一段准备两种呈现方式。",
+            "问接手的人还有哪项准备需要别人配合。"
+          ],
+          "contributions": [
+            "T-01-A"
+          ],
+          "visible": [
+            "T-01-A"
+          ],
+          "action": "下次碰头前写一句「今天想定下的是___」，请同伴确认有没有需要改的地方。",
+          "example": "大家同时在谈地点、时长和报名。可以先写出今天必须定下的那个决定，把其他问题另列出来。",
+          "strength": "当观点很多、讨论目的还很散，一句共同的问题能帮助大家把精力用在同一件事上。"
+        },
+        {
+          "digits": "11111",
+          "labels": "ACEBD",
+          "points": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "key": "alternatives",
+          "status": "tied",
+          "near": [],
+          "selected": [
+            "写一句这次碰头需要定下的问题。",
+            "数一下现有工具，核对两种做法各能安排几人。",
+            "约定初稿交给谁复核，以及什么时候给对方。",
+            "为仍可调整的一段准备两种呈现方式。",
+            "问接手的人还有哪项准备需要别人配合。"
+          ],
+          "contributions": [
+            "T-04-B"
+          ],
+          "visible": [
+            "T-04-B"
+          ],
+          "action": "写下两条都能尝试的路线，各补一行「先要准备什么」，请小组先比较一项差别。",
+          "example": "如果原安排做不完，可以把「缩小范围」和「延后一次」并排写出来，让大家比较能接受的代价。",
+          "strength": "当原方案卡住而小组还有调整空间时，几条具体备选能让讨论转向可以尝试的行动。"
+        },
+        {
+          "digits": "11111",
+          "labels": "ACEBD",
+          "points": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "key": "verification",
+          "status": "tied",
+          "near": [],
+          "selected": [
+            "写一句这次碰头需要定下的问题。",
+            "数一下现有工具，核对两种做法各能安排几人。",
+            "约定初稿交给谁复核，以及什么时候给对方。",
+            "为仍可调整的一段准备两种呈现方式。",
+            "问接手的人还有哪项准备需要别人配合。"
+          ],
+          "contributions": [
+            "T-02-C"
+          ],
+          "visible": [
+            "T-02-C"
+          ],
+          "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。",
+          "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+          "strength": "某个细节会改变小组安排时，查到出处能给后续决定提供一个共同的起点。"
+        },
+        {
+          "digits": "11111",
+          "labels": "ACEBD",
+          "points": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "key": "coordination",
+          "status": "tied",
+          "near": [],
+          "selected": [
+            "写一句这次碰头需要定下的问题。",
+            "数一下现有工具，核对两种做法各能安排几人。",
+            "约定初稿交给谁复核，以及什么时候给对方。",
+            "为仍可调整的一段准备两种呈现方式。",
+            "问接手的人还有哪项准备需要别人配合。"
+          ],
+          "contributions": [
+            "T-05-D"
+          ],
+          "visible": [
+            "T-05-D"
+          ],
+          "action": "问一位受影响的成员「现在还等谁确认哪件事？」记下需求、对接人和当前状态。",
+          "example": "海报还缺场地时间，发公告的人便无法发布。可以把需要确认的时间和相关两方写在同一条记录里。",
+          "strength": "几个人的工作互相等待时，一份简短的依赖记录能帮助他们找到要一起确认的环节。"
+        },
+        {
+          "digits": "11111",
+          "labels": "ACEBD",
+          "points": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "key": "handoff",
+          "status": "tied",
+          "near": [],
+          "selected": [
+            "写一句这次碰头需要定下的问题。",
+            "数一下现有工具，核对两种做法各能安排几人。",
+            "约定初稿交给谁复核，以及什么时候给对方。",
+            "为仍可调整的一段准备两种呈现方式。",
+            "问接手的人还有哪项准备需要别人配合。"
+          ],
+          "contributions": [
+            "T-03-E"
+          ],
+          "visible": [
+            "T-03-E"
+          ],
+          "action": "把一项已经同意的事项记成「交付内容｜谁接收｜何时确认收到」，请接收方看一眼。",
+          "example": "活动内容已经同意，接手的人却找不到初稿。可以写清初稿从哪里取，再请对方确认收到了。",
+          "strength": "方向已定、任务会换人接着做时，简单的交接约定能减少寻找材料和反复确认。"
+        },
+        {
+          "digits": "11335",
+          "labels": "ACBDC",
+          "points": [
+            1,
+            1,
+            2,
+            1,
+            0
+          ],
+          "key": "verification",
+          "status": "single",
+          "near": [
+            "framing",
+            "alternatives",
+            "coordination"
+          ],
+          "selected": [
+            "写一句这次碰头需要定下的问题。",
+            "数一下现有工具，核对两种做法各能安排几人。",
+            "列出两种可用的内容顺序，让大家比较。",
+            "记下大家还在等哪一份材料，以及需要谁先提供。",
+            "核对清单里的现有数量和实际库存。"
+          ],
+          "contributions": [
+            "T-02-C",
+            "T-05-C"
+          ],
+          "visible": [
+            "T-02-C",
+            "T-05-C"
+          ],
+          "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。",
+          "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+          "strength": "某个细节会改变小组安排时，查到出处能给后续决定提供一个共同的起点。"
+        },
+        {
+          "digits": "11425",
+          "labels": "ACCCC",
+          "points": [
+            1,
+            0,
+            4,
+            0,
+            0
+          ],
+          "key": "verification",
+          "status": "single",
+          "near": [],
+          "selected": [
+            "写一句这次碰头需要定下的问题。",
+            "数一下现有工具，核对两种做法各能安排几人。",
+            "找原始通知，核对准备写进去的时间和地点。",
+            "查原书，核对一处还没确认的引用页码。",
+            "核对清单里的现有数量和实际库存。"
+          ],
+          "contributions": [
+            "T-02-C",
+            "T-03-C",
+            "T-04-C",
+            "T-05-C"
+          ],
+          "visible": [
+            "T-02-C",
+            "T-03-C"
+          ],
+          "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。",
+          "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+          "strength": "某个细节会改变小组安排时，查到出处能给后续决定提供一个共同的起点。"
+        },
+        {
+          "digits": "15421",
+          "labels": "ABCCD",
+          "points": [
+            1,
+            1,
+            2,
+            1,
+            0
+          ],
+          "key": "verification",
+          "status": "single",
+          "near": [
+            "framing",
+            "alternatives",
+            "coordination"
+          ],
+          "selected": [
+            "写一句这次碰头需要定下的问题。",
+            "写下第三种可比较的做法，比如示范一个步骤，再让大家试这个步骤。",
+            "找原始通知，核对准备写进去的时间和地点。",
+            "查原书，核对一处还没确认的引用页码。",
+            "问接手的人还有哪项准备需要别人配合。"
+          ],
+          "contributions": [
+            "T-03-C",
+            "T-04-C"
+          ],
+          "visible": [
+            "T-03-C",
+            "T-04-C"
+          ],
+          "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。",
+          "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+          "strength": "某个细节会改变小组安排时，查到出处能给后续决定提供一个共同的起点。"
+        },
+        {
+          "digits": "31425",
+          "labels": "CCCCC",
+          "points": [
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          "key": "verification",
+          "status": "single",
+          "near": [],
+          "selected": [
+            "核对场地已经明确的使用条件。",
+            "数一下现有工具，核对两种做法各能安排几人。",
+            "找原始通知，核对准备写进去的时间和地点。",
+            "查原书，核对一处还没确认的引用页码。",
+            "核对清单里的现有数量和实际库存。"
+          ],
+          "contributions": [
+            "T-01-C",
+            "T-02-C",
+            "T-03-C",
+            "T-04-C",
+            "T-05-C"
+          ],
+          "visible": [
+            "T-01-C",
+            "T-02-C"
+          ],
+          "action": "挑一条会影响下一步的说法，记入「有出处」或「待核对」。需要核对时，再给它写一个复查时间。",
+          "example": "公告快要发出，会合地点却有两个版本。可以找出影响来访者的那一条，回到通知原件核对。",
+          "strength": "某个细节会改变小组安排时，查到出处能给后续决定提供一个共同的起点。"
+        }
+      ],
+      "mixed": {},
+      "solo": {},
+      "verify": {
+        "tied": {
+          "onlyToolsAndStock": 84,
+          "onlyNoticeAndBook": 84
+        },
+        "near": {
+          "onlyToolsAndStock": 292,
+          "onlyNoticeAndBook": 292
+        },
+        "single": {
+          "onlyToolsAndStock": 24,
+          "onlyNoticeAndBook": 24
+        }
+      }
+    }
+  }
+}

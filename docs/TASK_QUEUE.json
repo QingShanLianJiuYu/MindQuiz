@@ -8057,6 +8057,85 @@
       "blocker": null,
       "unblock_when": null,
       "next": "已实现待验证。沟通双内核、狐狸五项 Chromium 和十二项 WebKit 的预览返回已过，继续核对完整导航、退出确认和分享回归。"
+    },
+    {
+      "id": "MQD-235",
+      "stage": "V4.22",
+      "title": "按当时选的场合与先后次序安排一次休息",
+      "track": "A",
+      "priority": "P2",
+      "user_value": "散场想找熟人、空闲才想独处时，固定建议却叫人散场独坐。让读者从自己选过的场景挑一个今天能试的小安排。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "969d6a4546333b36c8ff0418ddbc333de73d0b7c",
+      "tested_code": null,
+      "acceptance": [
+        "逐项独立核对 16384 份理论答卷，计分、近分和并列不变。每一条可试安排都有真实的加分选项，单项和两段按题意，最后一题不预设先后",
+        "实答 2324314 对 1123132、4141123 对 2114243 和改一题的 4141143，后面题目也可选，切换后复制、预览、返回、重开与存储范围正确",
+        "保留 v1 历史和原题进度，工作台兼容旧稿。验证两内核、窄屏大字、键盘和五项及扩展构建"
+      ],
+      "files": [
+        "js/productSocialContent.js",
+        "js/productContent.js",
+        "js/productStorage.js",
+        "js/productView.js",
+        "js/productReportPresentation.js",
+        "scripts/content-workbench/editor.js",
+        "tests/ci/product-expansion.test.mjs",
+        "css/product-candidate.css",
+        "tests/ci/product-action-copy-browser.mjs",
+        "tests/ci/product-storage.test.mjs",
+        "tests/ci/workbench-source-browser.mjs",
+        "scripts/content-workbench/index.html",
+        "tests/ci/fixtures/workbench-87d6267/ei-person-v1.json"
+      ],
+      "evidence": [
+        "docs/evidence/v422/README.md",
+        "docs/evidence/v422/before.jsonl",
+        "docs/evidence/v422/after.jsonl",
+        "docs/evidence/v422/audit.json",
+        "docs/evidence/v422/workbench.jsonl",
+        "docs/evidence/v422/five-chromium.jsonl",
+        "docs/evidence/v422/v32-webkit.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。131 项通过，16384 份理论答卷独立核对，五项 d764db7a 六份和十二项 d61dcde7 两份实答，320 双倍字号与复制复测。核查完整托管与同源回退。"
+    },
+    {
+      "id": "MQD-236",
+      "stage": "V4.22",
+      "title": "把预览返回和社交恢复新版交给内部体验",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "使用固定命令体验最新报告、切换和草稿保护，保留 V4.20 及更早版本的重建依据。",
+      "depends_on": [
+        "MQD-234",
+        "MQD-235"
+      ],
+      "status": "RUNNING",
+      "started_from": "fd8bae75efe075b3906013b09dcdfd728466b861",
+      "tested_code": null,
+      "acceptance": [
+        "干净检出固定产品，六份制品范围、字节、脚本及指南摘要一致，工作台与同屏练习隔离",
+        "按实际指南启动五项、十二项与工作台，实答切换、关闭预览、摘要及进度，核对实际资源及停止",
+        "托管 Windows 八入口与 Linux 产品回归分开验证，干净恢复、同源回退，不代替本人验收"
+      ],
+      "files": [
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "docs/RC15.md",
+        ".github/workflows/windows-delivery.yml",
+        "tests/ci/rebuild-candidate.ps1"
+      ],
+      "evidence": [
+        "docs/evidence/v421/README.md",
+        "docs/evidence/v422/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "提交受测源码后干净复建六套，五项、十二项与最终浏览器受测目录逐文件核对。"
     }
   ]
 }
