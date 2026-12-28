@@ -108,7 +108,20 @@ for(const id of testIds) {
     const hint=html.match(/<div class="mq-report-tools">\s*<p class="mq-hint">([\s\S]*?)<\/p>/)?.[1]||'';
     const n=winners.length,b=hasButton.length, mixed=b>0 && b<n;
     const genericTail=mixed && !hasButton.includes(expected.at(-1));
+    const expectedLinks = mixed || near.length ? hasButton : [];
+    const jumps = [...hint.matchAll(/data-action="candidate-find-action" data-winner-key="([^"]+)">([^<]+)</g)];
     if(mode==='--before') assert.equal(hint,b?baseline:'',code);
+    else {
+      assert.deepEqual(jumps.map(m=>m[1]),expectedLinks,code);
+      assert.equal((html.match(/data-action="candidate-find-action"/g)||[]).length,jumps.length,code);
+      if (!jumps.length) assert.equal(hint,b?baseline:'',code);
+      for (const [,key,label] of jumps) {
+        assert(label.includes(t.results[key].name),code);
+        assert(hint.includes('历史只显示通用建议'),code);
+        for(const k of [...expected,...close]) if(!hasButton.includes(k)) assert(!hint.includes(t.results[k].name),code);
+      }
+      audit.links=(audit.links||0)+jumps.length;
+    }
     audit.checked++;
     audit.winners+=n; audit.buttons+=b;
     if(n>1) audit.ties++;

@@ -60,3 +60,5 @@ MQ_INTERNAL_WEBKIT=1 node tests/ci/product-report-return-browser.mjs "$V32" .
 [2efd8c2 的 Windows 任务](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52323291784)八入口通过。[实际记录](windows.json)中默认五项仍固定为 7f9d26f，不能证明新版封面行为。
 
 [Linux 首次](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52323305787/job/161823281013)另五项通过。五项 WebKit 的 held-lock 在等待开始按钮时超过 8000 ms，调用日志只记录等待定位器，尚未申请写锁。该内核同轮其他六组通过。保留原期限，单独重启[失败作业](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52323305787/job/161829307865)。
+
+重试成功，六项均通过。托管五项 adf58888 和十二项 9f901f79 均与本地制品吻合，两内核各通过[44 组草稿交错](hosted.json)、[摘要写入与重新核对](disclosure.json)、[历史进度](lookup.json)和[建议及版本切换](views.json)。另核对[下载](preview.json)和[工作台导出](progress.json)。未改等待时间，未证实首次超时根因。

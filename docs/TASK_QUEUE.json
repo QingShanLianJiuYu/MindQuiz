@@ -8795,7 +8795,7 @@
       "priority": "P2",
       "user_value": "在手机上从分享或书签进入介绍时，避免下载弹窗下方看不见的无关目录封面。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "e418e06acc184ad7d77c2bc3d17b352612bdd229",
       "tested_code": "2efd8c2f13065f6b2a4f35809df1afc5921c7e17",
       "acceptance": [
@@ -8820,12 +8820,19 @@
         "docs/evidence/v433/after/five-webkit/events.jsonl",
         "docs/evidence/v433/after/v32-webkit/events.jsonl",
         "docs/evidence/v433/after/six-503.jsonl",
-        "docs/evidence/v433/after/v32-503.jsonl"
+        "docs/evidence/v433/after/v32-503.jsonl",
+        "docs/evidence/v433/hosted.json",
+        "docs/evidence/v433/disclosure.json",
+        "docs/evidence/v433/lookup.json",
+        "docs/evidence/v433/views.json",
+        "docs/evidence/v433/progress.json",
+        "docs/evidence/v433/preview.json",
+        "docs/evidence/v433/windows.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。2efd8c2 直达实测已通过。Linux 首次 5/6，WebKit 进入 held-lock 之前等待开始按钮 8000 ms 超时，单项重试 161829307865。Windows 重建仍为 7f9d26f。"
+      "next": "2efd8c2 首次 WebKit 等待开始按钮超时，原期限重试 161829307865 通过，52323305787 结论 6/6。固定入口仍是 V4.31。"
     },
     {
       "id": "MQD-253",
@@ -8839,7 +8846,7 @@
       ],
       "status": "RUNNING",
       "started_from": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
-      "tested_code": null,
+      "tested_code": "55efe6d248207dd26f07143f3dcd2b761c880d20",
       "acceptance": [
         "两页虚构答卷，分别按住空格、鼠标准备收起，另一页真实替换。记录存储事件、焦点、按钮状态、释放后文本和历史原文。",
         "若复现，首次操作保持撤回，另一次主动核对仍能打开。核对正常开关、按键重复、更新与取消。",
@@ -8861,12 +8868,14 @@
         "docs/evidence/v434/local/five-history.jsonl",
         "docs/evidence/v434/local/v32-history.jsonl",
         "docs/evidence/v434/local/rebuilt.jsonl",
-        "docs/evidence/v434/local/touch.jsonl"
+        "docs/evidence/v434/local/touch.jsonl",
+        "docs/evidence/v434/local/webkit-draft-release.jsonl",
+        "docs/evidence/v434/local/webkit-release.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。2efd8c2 上四文件改动，两内核历史大字与 Chromium 跨页实答通过。继续五项 WebKit 分项实答和托管检查。"
+      "next": "已实现待验证。55efe6d 五项两内核松键实答与历史大字通过。回查 52326949748 的五项与十二项检查。"
     },
     {
       "id": "MQD-254",
@@ -8884,19 +8893,69 @@
       "acceptance": [
         "用独立计分和报告按钮核对同分不同建议的幸福来源 111122、114121、111112、114111 及 112213。核查社交恢复 1111112、团队协作 11112 的接近分。",
         "仅部分有按钮时按实际方向点名并可定位原文。无按钮不提示，全有按钮保持原样。主动复制仍只给当前建议，不把建议或选择写入历史或分享。",
-        "键盘、窄屏、大字、桌面、两内核和独立测试隔离。复核原有可复制范围、分享、保存及历史版本。"
+        "键盘、窄屏、大字、桌面、两内核和独立测试隔离。复核原有可复制范围、分享、保存及历史版本。",
+        "回看与复制或保存相互独立。同点连击不写入，拦截后回车保持安全。原有分享保存快捷入口仍聚焦实际操作。"
       ],
-      "files": [],
+      "files": [
+        "js/productView.js",
+        "js/productReportPresentation.js",
+        "js/main.js",
+        "js/quizModal.js",
+        "css/product-candidate.css",
+        "tests/ci/product-action-copy-browser.mjs",
+        "tests/ci/product-content.test.mjs",
+        "tests/ci/quiz-attempt-lifecycle.test.mjs"
+      ],
       "evidence": [
         "docs/evidence/v435/before/pairs.jsonl",
         "docs/evidence/v435/before/matrix.json",
         "docs/evidence/v435/README.md",
-        "docs/evidence/v435/before/record.jsonl"
+        "docs/evidence/v435/before/record.jsonl",
+        "docs/evidence/v435/trial/double.jsonl",
+        "docs/evidence/v435/after/double.jsonl",
+        "docs/evidence/v435/after/record.jsonl",
+        "docs/evidence/v435/after/pairs.jsonl",
+        "docs/evidence/v435/after/five-history.jsonl",
+        "docs/evidence/v435/after/matrix.json",
+        "docs/evidence/v435/after/webkit.jsonl",
+        "docs/evidence/v435/after/v32-history.jsonl",
+        "docs/evidence/v435/after/double-webkit.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已核对 28228 份理论答卷并在 2b5a4694 实答 6 份 × 3 种布局。隔离初稿可按方向跳转。查连续点按是否误触复制，确认后再接入。"
+      "next": "已实现待验证。55efe6d 上八个实现和测试文件。179 项本地测试、28228 组矩阵、两内核 36 组实答布局和十组同点连击通过。继续核对托管和干净检出。"
+    },
+    {
+      "id": "MQD-255",
+      "stage": "V4.35",
+      "title": "把跨页收起修复、直达介绍和建议定位带到固定入口",
+      "track": "C",
+      "priority": "P1",
+      "user_value": "体验者按固定命令能拿到经过隐私和实答核验的版本，原有本机记录在同址前进与回退后仍可核对。",
+      "depends_on": [
+        "MQD-251",
+        "MQD-252",
+        "MQD-253",
+        "MQD-254"
+      ],
+      "status": "RUNNING",
+      "started_from": "55efe6d248207dd26f07143f3dcd2b761c880d20",
+      "tested_code": null,
+      "acceptance": [
+        "7f9d26f 可复现意外展开。以修复后的干净检出独立构建并逐文件比较五、六、十二及三份独立候选，单核工作台与同屏练习。",
+        "在校验产品后固定脚本及摘要，独立固定指南。核对托管八入口和本机 PowerShell 可复制说明，区分托管与本人实机。",
+        "按指南实际启动五项、十二项、工作台，核对默认免费入口、资源、退出清理和同址进退。保留 MQD-116 阻塞和原有发布边界。"
+      ],
+      "files": [],
+      "evidence": [
+        "docs/evidence/v434/before/record.jsonl",
+        "docs/evidence/v435/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "先核对固定入口风险与 2eeb2d1c、d098e2a1 的对应行为，再从产品提交干净检出，运行 node docs/evidence/v435/assert.mjs 后重建。"
     }
   ]
 }

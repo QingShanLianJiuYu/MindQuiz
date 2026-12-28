@@ -13,8 +13,9 @@ const touchGuardedPanels = new WeakSet();
 export const repeatWindowMs = 350;
 const repeatRadiusPx = 6;
 // Two touch clicks 406 ms apart reached Clear after opening an introduction
-// in WebKit. Reserve this longer interval for destructive actions.
-const clearAfterOpeningMs = 500;
+// in WebKit. Use the same margin for a jump that can put Copy or Save
+// under the original press.
+const sensitivePressMs = 500;
 
 function sameTouchPoint(first, second) {
   return Math.hypot(first.clientX - second.clientX, first.clientY - second.clientY) <= repeatRadiusPx;
@@ -46,13 +47,25 @@ export function trackConfirmationPresses(container) {
   };
 }
 
-export function consumeRepeatedClear(opening, point, click = point) {
+function consumeRepeatedPress(opening, point, click = point) {
   if (!opening || !point || !sameTouchPoint(opening, point)) return false;
-  if (!(click.detail > 1 || click.timeStamp - opening.timeStamp <= clearAfterOpeningMs)) return false;
+  if (!(click.detail > 1 || click.timeStamp - opening.timeStamp <= sensitivePressMs)) return false;
   // WebKit reports taps in a series as separate single clicks. Extend time
   // after each blocked tap but never follow the finger to a new position.
   opening.timeStamp = click.timeStamp;
   return true;
+}
+
+export { consumeRepeatedPress as consumeRepeatedClear };
+
+// The guard and the keyboard jump must agree on where focus belongs.
+// The first control in the footer can also be a lookup or a suggestion.
+export function reportJumpTarget(content, winnerKey) {
+  if (winnerKey === undefined) {
+    return content.querySelector('.mq-report-tools .mq-actions button, [data-action="restart-test"]');
+  }
+  const entry = [...content.querySelectorAll('[data-result-key]')].find(row => row.dataset.resultKey === winnerKey);
+  return entry?.querySelector('[data-action="candidate-copy-action"]') && entry.querySelector('.mq-action-note > p');
 }
 
 // Chromium can snap a touch click to a nearby button. Pair by pointer ID
@@ -100,7 +113,15 @@ export function guardQuizAdvanceTap(content, openerSelector) {
     }
 
     const trustedTouch = down.pointerType === 'touch';
-    const action = event.target.closest('[data-action]')?.dataset.action;
+    const control = event.target.closest('[data-action]');
+    const action = control?.dataset.action;
+    if (previousMove?.suggestion && consumeRepeatedPress(previousMove, down, event)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      // The second pointerdown can already have focused Copy or Save.
+      previousMove.jump.focus({ preventScroll: true });
+      return;
+    }
     // Both the report and a saved summary can open a different test with
     // an existing draft. Their buttons are already inside this panel.
     if (action === 'open-recommend') {
@@ -118,7 +139,7 @@ export function guardQuizAdvanceTap(content, openerSelector) {
     // A system double-click may span more than the touch window.
     const repeatedOpener = previousMove?.opener && event.detail > 1;
     const repeated = moved && (previousMove?.opener && action === 'restart-test'
-      ? consumeRepeatedClear(previousMove, down, event)
+      ? consumeRepeatedPress(previousMove, down, event)
       : (repeatedOpener || event.timeStamp - previousMove.timeStamp <= repeatWindowMs)
           && sameTouchPoint(previousMove, down));
     if (repeated) {
@@ -131,11 +152,12 @@ export function guardQuizAdvanceTap(content, openerSelector) {
       return;
     }
 
-    const jump = action === 'candidate-report-actions'
-      ? content.querySelector('.mq-report-tools button, [data-action="restart-test"]') : null;
+    const suggestion = action === 'candidate-find-action';
+    const jump = suggestion || action === 'candidate-report-actions'
+      ? reportJumpTarget(content, suggestion ? control.dataset.winnerKey : undefined) : null;
     const movesQuiz = question && (action === 'next-question' || action === 'go-back');
     previousMove = jump || entry || (trustedTouch && movesQuiz)
-      ? { question, entry, jump, timeStamp: event.timeStamp, clientX: down.clientX, clientY: down.clientY }
+      ? { question, entry, jump, suggestion, timeStamp: event.timeStamp, clientX: down.clientX, clientY: down.clientY }
       : undefined;
   }, { capture: true });
 }

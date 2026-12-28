@@ -282,8 +282,20 @@ async function reflection(browser, digits, key) {
     if (key === 'relational') {
       assert.equal(await modal.locator('[data-result-key=serenity] .mq-action-note').count(), 1);
       assert.match(text, /聊聊近况/);
-    } else assert.match(text, /没试过/);
-    await entry.locator('[data-action=candidate-copy-action]').press('Enter');
+      const jump = modal.locator('.mq-report-tools [data-action=candidate-find-action]');
+      assert.equal(await jump.getAttribute('data-winner-key'), key);
+      assert.match(await jump.innerText(), /连接与陪伴/);
+      await jump.press('Enter');
+      assert.ok(await entry.locator('.mq-action-note p').evaluate(p => p === document.activeElement));
+      await page.keyboard.press('Tab');
+      assert.ok(await entry.locator('[data-action=candidate-copy-action]').evaluate(b => b === document.activeElement));
+      assert.deepEqual(await page.evaluate(() => window.copyTest.writes), []);
+      assert.equal(await read(page), null);
+      await page.keyboard.press('Enter');
+    } else {
+      assert.match(text, /没试过/);
+      await entry.locator('[data-action=candidate-copy-action]').press('Enter');
+    }
     assert.deepEqual(await page.evaluate(() => window.copyTest.writes), [text]);
     await press('candidate-share');
     await modal.locator('.mq-share-preview canvas').waitFor();

@@ -204,3 +204,36 @@ test('a third press extends the protected time at the original location without 
   assert.equal(consumeRepeatedClear(opening, point(4810, 138)), false);
   assert.equal(consumeRepeatedClear(opening, point(5310, 131)), false);
 });
+
+test('a second press after locating a suggestion cannot copy, save or move focus away from its text', () => {
+  function repeat(action, { delay = 100, dx = 0, detail = 1, from = 'candidate-find-action' } = {}) {
+    const handlers = {};
+    const text = { focus() { focused = 'text'; } };
+    const tools = { focus() { focused = 'tools'; } };
+    let stopped = false, focused;
+    const entry = { dataset: { resultKey: 'freedom' }, querySelector: () => text };
+    guardQuizAdvanceTap({
+      addEventListener(name, fn) { handlers[name] = fn; },
+      querySelectorAll: () => [entry],
+      querySelector: selector => selector.includes('.mq-report-tools .mq-actions button') ? tools : null,
+    });
+    function press(name, timeStamp, clientX, count) {
+      const control = { dataset: { action: name, winnerKey: name === 'candidate-find-action' ? 'freedom' : undefined } };
+      const event = { target: { closest: () => control }, clientX, clientY: 346, timeStamp, detail: count,
+        isTrusted: true, pointerType: 'mouse', preventDefault() {}, stopImmediatePropagation() { stopped = true; } };
+      handlers.pointerdown(event);
+      handlers.click(event);
+    }
+    press(from, 100, 130, 1);
+    press(action, 100 + delay, 130 + dx, detail);
+    return { stopped, focused };
+  }
+  for (const action of ['candidate-copy-action', 'candidate-save', 'candidate-share', 'open-recommend']) {
+    assert.deepEqual(repeat(action), { stopped: true, focused: 'text' }, action);
+  }
+  assert.equal(repeat('candidate-save', { delay: 490 }).stopped, true);
+  assert.equal(repeat('candidate-copy-action', { dx: 7 }).stopped, false);
+  assert.equal(repeat('candidate-copy-action', { delay: 600 }).stopped, false);
+  assert.equal(repeat('candidate-save', { delay: 600, detail: 2 }).stopped, true);
+  assert.equal(repeat('candidate-save', { from: 'candidate-report-actions' }).focused, 'tools');
+});

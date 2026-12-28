@@ -1,0 +1,836 @@
+{
+  "node": "v22.24.0",
+  "manifest": "2eeb2d1ce46835af41b3c6a3a9a2b7d783720f2c9c29bc6d65e00901462bd2e2",
+  "verifiedFiles": 45,
+  "method": "1-based displayed options. Full enumeration except animal. Only initial generated markup and copy buttons. No browser or clipboard.",
+  "tests": {
+    "spirit-animal": {
+      "version": "spirit-animal-p02-r02-report-v4",
+      "optionGrid": "6866a98dae6ce56134aefbf658148537657e4970527f73c24d9bffb4a62986bd",
+      "keyOrder": [
+        "wolf",
+        "eagle",
+        "bear",
+        "fox",
+        "owl",
+        "dolphin",
+        "deer",
+        "leopard",
+        "butterfly",
+        "turtle",
+        "lion",
+        "snake"
+      ],
+      "total": 1048576,
+      "coverage": "sample",
+      "checked": 527,
+      "ties": 105,
+      "winners": 672,
+      "buttons": 672,
+      "multipleButtons": 105,
+      "mixed": 0,
+      "mixedLastGeneric": 0,
+      "withNear": 0,
+      "nearEntries": 0,
+      "nearButtons": 0,
+      "nearAfterCopyable": 0,
+      "hints": 527,
+      "oldHint": 527,
+      "oldHintAfterGenericOrNear": 0,
+      "byWinnerAndButtonCount": {
+        "1/1": 422,
+        "3/3": 23,
+        "9/9": 1,
+        "2/2": 76,
+        "4/4": 5
+      },
+      "samples": {
+        "1111111132": {
+          "scores": [
+            7,
+            5,
+            3,
+            2,
+            8,
+            8,
+            6,
+            1,
+            6,
+            3,
+            8,
+            5
+          ],
+          "top": 8,
+          "winners": [
+            "owl",
+            "dolphin",
+            "lion"
+          ],
+          "buttons": [
+            "owl",
+            "dolphin",
+            "lion"
+          ],
+          "near": [],
+          "hint": "历史只显示通用建议。本次建议可单独复制。"
+        },
+        "3421422313": {
+          "scores": [
+            5,
+            4,
+            5,
+            7,
+            5,
+            6,
+            6,
+            5,
+            6,
+            2,
+            4,
+            6
+          ],
+          "top": 7,
+          "winners": [
+            "fox"
+          ],
+          "buttons": [
+            "fox"
+          ],
+          "near": [],
+          "hint": "历史只显示通用建议。本次建议可单独复制。"
+        },
+        "3443422143": {
+          "scores": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            6,
+            6,
+            6,
+            1,
+            6
+          ],
+          "top": 6,
+          "winners": [
+            "wolf",
+            "eagle",
+            "bear",
+            "fox",
+            "owl",
+            "leopard",
+            "butterfly",
+            "turtle",
+            "snake"
+          ],
+          "buttons": [
+            "wolf",
+            "eagle",
+            "bear",
+            "fox",
+            "owl",
+            "leopard",
+            "butterfly",
+            "turtle",
+            "snake"
+          ],
+          "near": [],
+          "hint": "历史只显示通用建议。本次建议可单独复制。"
+        }
+      },
+      "links": 0,
+      "first": {
+        "multi": {
+          "code": "1111111132",
+          "scores": [
+            7,
+            5,
+            3,
+            2,
+            8,
+            8,
+            6,
+            1,
+            6,
+            3,
+            8,
+            5
+          ],
+          "top": 8,
+          "winners": [
+            "owl",
+            "dolphin",
+            "lion"
+          ],
+          "buttons": [
+            "owl",
+            "dolphin",
+            "lion"
+          ],
+          "near": [],
+          "hint": "历史只显示通用建议。本次建议可单独复制。"
+        }
+      },
+      "directionsSeen": 12,
+      "scenesSeen": 44
+    },
+    "communication-style": {
+      "version": "communication-style-p02-r02-report-v5",
+      "optionGrid": "fdba4477b9edc3488c558b56b2a7afb263f42915bbe245f53d2736b434c551fd",
+      "keyOrder": [
+        "direct",
+        "analytical",
+        "expressive",
+        "amiable"
+      ],
+      "total": 4096,
+      "coverage": "all",
+      "checked": 4096,
+      "ties": 996,
+      "winners": 5104,
+      "buttons": 5104,
+      "multipleButtons": 996,
+      "mixed": 0,
+      "mixedLastGeneric": 0,
+      "withNear": 0,
+      "nearEntries": 0,
+      "nearButtons": 0,
+      "nearAfterCopyable": 0,
+      "hints": 4096,
+      "oldHint": 4096,
+      "oldHintAfterGenericOrNear": 0,
+      "byWinnerAndButtonCount": {
+        "1/1": 3100,
+        "3/3": 12,
+        "2/2": 984
+      },
+      "samples": {},
+      "links": 0,
+      "first": {
+        "multi": {
+          "code": "111112",
+          "scores": [
+            7,
+            3,
+            7,
+            7
+          ],
+          "top": 7,
+          "winners": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "buttons": [
+            "direct",
+            "expressive",
+            "amiable"
+          ],
+          "near": [],
+          "hint": "历史只显示通用建议。本次建议可单独复制。"
+        }
+      },
+      "directionsSeen": 4,
+      "scoreGroups": 170,
+      "scoreGroupsChangingButtons": 0,
+      "sheetsInChangingGroups": 0
+    },
+    "happiness-source": {
+      "version": "happiness-source-p02-r02-report-v5",
+      "optionGrid": "c1db58c163f4f716c01979433c25c77dece4576db133ec59894fa0c67025c99f",
+      "keyOrder": [
+        "relational",
+        "achievement",
+        "freedom",
+        "serenity"
+      ],
+      "total": 4096,
+      "coverage": "all",
+      "checked": 4096,
+      "ties": 1240,
+      "winners": 5336,
+      "buttons": 1560,
+      "multipleButtons": 12,
+      "mixed": 669,
+      "mixedLastGeneric": 231,
+      "withNear": 0,
+      "nearEntries": 0,
+      "nearButtons": 0,
+      "nearAfterCopyable": 0,
+      "hints": 1548,
+      "oldHint": 879,
+      "oldHintAfterGenericOrNear": 0,
+      "byWinnerAndButtonCount": {
+        "2/0": 559,
+        "2/1": 669,
+        "1/0": 1989,
+        "1/1": 867,
+        "2/2": 12
+      },
+      "mixedByDirections": {
+        "freedom*+serenity": 170,
+        "achievement+freedom*": 320,
+        "relational+freedom*": 118,
+        "relational*+serenity": 24,
+        "relational*+achievement": 37
+      },
+      "samples": {
+        "112213": {
+          "scores": [
+            3,
+            3,
+            9,
+            9
+          ],
+          "top": 9,
+          "winners": [
+            "freedom",
+            "serenity"
+          ],
+          "buttons": [
+            "freedom"
+          ],
+          "near": [],
+          "hint": "历史只显示通用建议。<button type=\"button\" class=\"mq-link\" data-action=\"candidate-find-action\" data-winner-key=\"freedom\">查看可复制的建议 · 探索与选择</button>"
+        },
+        "121221": {
+          "scores": [
+            0,
+            12,
+            12,
+            0
+          ],
+          "top": 12,
+          "winners": [
+            "achievement",
+            "freedom"
+          ],
+          "buttons": [
+            "freedom"
+          ],
+          "near": [],
+          "hint": "历史只显示通用建议。<button type=\"button\" class=\"mq-link\" data-action=\"candidate-find-action\" data-winner-key=\"freedom\">查看可复制的建议 · 探索与选择</button>"
+        },
+        "344134": {
+          "scores": [
+            8,
+            4,
+            4,
+            8
+          ],
+          "top": 8,
+          "winners": [
+            "relational",
+            "serenity"
+          ],
+          "buttons": [
+            "relational"
+          ],
+          "near": [],
+          "hint": "历史只显示通用建议。<button type=\"button\" class=\"mq-link\" data-action=\"candidate-find-action\" data-winner-key=\"relational\">查看可复制的建议 · 连接与陪伴</button>"
+        }
+      },
+      "links": 669,
+      "first": {
+        "tieWithoutButtons": {
+          "code": "111111",
+          "scores": [
+            5,
+            7,
+            5,
+            7
+          ],
+          "top": 7,
+          "winners": [
+            "achievement",
+            "serenity"
+          ],
+          "buttons": [],
+          "near": [],
+          "hint": ""
+        },
+        "genericTail": {
+          "code": "111113",
+          "scores": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "top": 7,
+          "winners": [
+            "freedom",
+            "serenity"
+          ],
+          "buttons": [
+            "freedom"
+          ],
+          "near": [],
+          "hint": "历史只显示通用建议。<button type=\"button\" class=\"mq-link\" data-action=\"candidate-find-action\" data-winner-key=\"freedom\">查看可复制的建议 · 探索与选择</button>"
+        },
+        "copyableTail": {
+          "code": "111121",
+          "scores": [
+            4,
+            8,
+            8,
+            4
+          ],
+          "top": 8,
+          "winners": [
+            "achievement",
+            "freedom"
+          ],
+          "buttons": [
+            "freedom"
+          ],
+          "near": [],
+          "hint": "历史只显示通用建议。<button type=\"button\" class=\"mq-link\" data-action=\"candidate-find-action\" data-winner-key=\"freedom\">查看可复制的建议 · 探索与选择</button>"
+        },
+        "multi": {
+          "code": "114121",
+          "scores": [
+            7,
+            5,
+            7,
+            5
+          ],
+          "top": 7,
+          "winners": [
+            "relational",
+            "freedom"
+          ],
+          "buttons": [
+            "relational",
+            "freedom"
+          ],
+          "near": [],
+          "hint": "历史只显示通用建议。本次建议可单独复制。"
+        }
+      },
+      "directionsSeen": 4,
+      "scoreGroups": 139,
+      "scoreGroupsChangingButtons": 18,
+      "sheetsInChangingGroups": 920,
+      "changes": {
+        "8,4,4,8": {
+          "-": {
+            "first": "111112",
+            "count": 108
+          },
+          "relational": {
+            "first": "114111",
+            "count": 12
+          }
+        },
+        "7,5,7,5": {
+          "freedom": {
+            "first": "111122",
+            "count": 108
+          },
+          "relational,freedom": {
+            "first": "114121",
+            "count": 12
+          }
+        },
+        "7,7,5,5": {
+          "-": {
+            "first": "111132",
+            "count": 108
+          },
+          "relational": {
+            "first": "114131",
+            "count": 12
+          }
+        },
+        "8,2,6,8": {
+          "-": {
+            "first": "112122",
+            "count": 54
+          },
+          "relational": {
+            "first": "114113",
+            "count": 6
+          }
+        },
+        "7,7,6,4": {
+          "relational": {
+            "first": "131111",
+            "count": 24
+          },
+          "-": {
+            "first": "131312",
+            "count": 36
+          }
+        },
+        "10,4,5,5": {
+          "-": {
+            "first": "131112",
+            "count": 54
+          },
+          "relational": {
+            "first": "134111",
+            "count": 6
+          }
+        },
+        "8,4,5,7": {
+          "relational": {
+            "first": "131114",
+            "count": 24
+          },
+          "-": {
+            "first": "131412",
+            "count": 36
+          }
+        },
+        "9,5,8,2": {
+          "-": {
+            "first": "131122",
+            "count": 27
+          },
+          "relational": {
+            "first": "134121",
+            "count": 3
+          }
+        },
+        "9,7,6,2": {
+          "-": {
+            "first": "131132",
+            "count": 27
+          },
+          "relational": {
+            "first": "134131",
+            "count": 3
+          }
+        },
+        "11,1,4,8": {
+          "-": {
+            "first": "132112",
+            "count": 27
+          },
+          "relational": {
+            "first": "134114",
+            "count": 3
+          }
+        },
+        "8,2,7,7": {
+          "relational": {
+            "first": "132113",
+            "count": 12
+          },
+          "-": {
+            "first": "132212",
+            "count": 18
+          }
+        },
+        "10,2,7,5": {
+          "-": {
+            "first": "132122",
+            "count": 27
+          },
+          "relational": {
+            "first": "134113",
+            "count": 3
+          }
+        },
+        "8,6,2,8": {
+          "-": {
+            "first": "211111",
+            "count": 54
+          },
+          "relational": {
+            "first": "314131",
+            "count": 6
+          }
+        },
+        "10,6,3,5": {
+          "-": {
+            "first": "231111",
+            "count": 27
+          },
+          "relational": {
+            "first": "334131",
+            "count": 3
+          }
+        },
+        "11,3,2,8": {
+          "-": {
+            "first": "231114",
+            "count": 27
+          },
+          "relational": {
+            "first": "334111",
+            "count": 3
+          }
+        },
+        "9,9,4,2": {
+          "-": {
+            "first": "231131",
+            "count": 9
+          },
+          "relational": {
+            "first": "434131",
+            "count": 1
+          }
+        },
+        "8,6,3,7": {
+          "-": {
+            "first": "231314",
+            "count": 18
+          },
+          "relational": {
+            "first": "331111",
+            "count": 12
+          }
+        },
+        "12,0,1,11": {
+          "-": {
+            "first": "232114",
+            "count": 9
+          },
+          "relational": {
+            "first": "334114",
+            "count": 1
+          }
+        }
+      }
+    },
+    "ei-person": {
+      "version": "ei-person-p03-r01-report-v2",
+      "optionGrid": "135f03c5ced1efe4e7224c1963009674069ceec9bf2ff40d57edbb9163d1c954",
+      "keyOrder": [
+        "solo",
+        "familiar",
+        "open",
+        "mixed"
+      ],
+      "total": 16384,
+      "coverage": "all",
+      "checked": 16384,
+      "ties": 4200,
+      "winners": 23104,
+      "buttons": 23104,
+      "multipleButtons": 4200,
+      "mixed": 0,
+      "mixedLastGeneric": 0,
+      "withNear": 7980,
+      "nearEntries": 10500,
+      "nearButtons": 0,
+      "nearAfterCopyable": 7980,
+      "hints": 16384,
+      "oldHint": 8404,
+      "oldHintAfterGenericOrNear": 0,
+      "byWinnerAndButtonCount": {
+        "3/3": 2520,
+        "1/1": 12184,
+        "2/2": 1680
+      },
+      "samples": {
+        "4141143": {
+          "scores": [
+            1,
+            2,
+            0,
+            4
+          ],
+          "top": 4,
+          "winners": [
+            "mixed"
+          ],
+          "buttons": [
+            "mixed"
+          ],
+          "near": [],
+          "hint": "历史只显示通用建议。本次建议可单独复制。"
+        }
+      },
+      "links": 7980,
+      "first": {
+        "multi": {
+          "code": "1111111",
+          "scores": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "top": 2,
+          "winners": [
+            "solo",
+            "familiar",
+            "open"
+          ],
+          "buttons": [
+            "solo",
+            "familiar",
+            "open"
+          ],
+          "near": [],
+          "hint": "历史只显示通用建议。本次建议可单独复制。"
+        },
+        "near": {
+          "code": "1111112",
+          "scores": [
+            2,
+            3,
+            1,
+            1
+          ],
+          "top": 3,
+          "winners": [
+            "familiar"
+          ],
+          "buttons": [
+            "familiar"
+          ],
+          "near": [
+            "solo"
+          ],
+          "hint": "历史只显示通用建议。<button type=\"button\" class=\"mq-link\" data-action=\"candidate-find-action\" data-winner-key=\"familiar\">查看可复制的建议 · 和熟悉的人待一会儿</button>"
+        }
+      },
+      "directionsSeen": 4,
+      "scoreGroups": 120,
+      "scoreGroupsChangingButtons": 0,
+      "sheetsInChangingGroups": 0
+    },
+    "meeting-role": {
+      "version": "meeting-role-p03-r01-report-v3",
+      "optionGrid": "32abff1623b9a6fab41dee9cb2b848baf2c891283afc36c2fc191eae59a953a3",
+      "keyOrder": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "total": 3125,
+      "coverage": "all",
+      "checked": 3125,
+      "ties": 1020,
+      "winners": 4505,
+      "buttons": 4505,
+      "multipleButtons": 1020,
+      "mixed": 0,
+      "mixedLastGeneric": 0,
+      "withNear": 1400,
+      "nearEntries": 3800,
+      "nearButtons": 0,
+      "nearAfterCopyable": 1400,
+      "hints": 3125,
+      "oldHint": 1725,
+      "oldHintAfterGenericOrNear": 0,
+      "byWinnerAndButtonCount": {
+        "5/5": 120,
+        "1/1": 2105,
+        "2/2": 900
+      },
+      "samples": {
+        "11111": {
+          "scores": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "top": 1,
+          "winners": [
+            "framing",
+            "alternatives",
+            "verification",
+            "coordination",
+            "handoff"
+          ],
+          "buttons": [
+            "framing",
+            "alternatives",
+            "verification",
+            "coordination",
+            "handoff"
+          ],
+          "near": [],
+          "hint": "历史只显示通用建议。本次建议可单独复制。"
+        },
+        "14253": {
+          "scores": [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "top": 5,
+          "winners": [
+            "framing"
+          ],
+          "buttons": [
+            "framing"
+          ],
+          "near": [],
+          "hint": "历史只显示通用建议。本次建议可单独复制。"
+        }
+      },
+      "links": 1400,
+      "first": {
+        "multi": {
+          "code": "11111",
+          "scores": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "top": 1,
+          "winners": [
+            "framing",
+            "alternatives",
+            "verification",
+            "coordination",
+            "handoff"
+          ],
+          "buttons": [
+            "framing",
+            "alternatives",
+            "verification",
+            "coordination",
+            "handoff"
+          ],
+          "near": [],
+          "hint": "历史只显示通用建议。本次建议可单独复制。"
+        },
+        "near": {
+          "code": "11112",
+          "scores": [
+            1,
+            1,
+            1,
+            0,
+            2
+          ],
+          "top": 2,
+          "winners": [
+            "handoff"
+          ],
+          "buttons": [
+            "handoff"
+          ],
+          "near": [
+            "framing",
+            "alternatives",
+            "verification"
+          ],
+          "hint": "历史只显示通用建议。<button type=\"button\" class=\"mq-link\" data-action=\"candidate-find-action\" data-winner-key=\"handoff\">查看可复制的建议 · 落实交接</button>"
+        }
+      },
+      "directionsSeen": 5,
+      "scoreGroups": 126,
+      "scoreGroupsChangingButtons": 0,
+      "sheetsInChangingGroups": 0
+    }
+  }
+}

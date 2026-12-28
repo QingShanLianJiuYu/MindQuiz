@@ -439,6 +439,17 @@ function relatedCard(item) {
   </button>`;
 }
 
+function actionHint(winners, near) {
+  const actions = winners.filter(winner => winner.personalAction);
+  if (!actions.length) return '';
+  if (actions.length === winners.length && !near.length) {
+    return '<p class="mq-hint">历史只显示通用建议。本次建议可单独复制。</p>';
+  }
+  return `<p class="mq-hint">历史只显示通用建议。${actions.map(winner =>
+    `<button type="button" class="mq-link" data-action="candidate-find-action" data-winner-key="${text(winner.key)}">查看可复制的建议 · ${text(winner.name)}</button>`
+  ).join('')}</p>`;
+}
+
 export function renderCandidateResult(test, report, container, { saved = false, notice: message = '', relatedTests = [] } = {}) {
   const { winners, near = [] } = report;
   const tied = winners.length > 1;
@@ -471,7 +482,7 @@ export function renderCandidateResult(test, report, container, { saved = false, 
       <div class="mq-report-entries">${winners.map(winner => reportEntry(test, winner, format, tied)).join('')}
         ${reportNear(test, near)}
         <div class="mq-report-tools">
-          ${winners.some(winner => winner.personalAction) ? '<p class="mq-hint">历史只显示通用建议。本次建议可单独复制。</p>' : ''}
+          ${actionHint(winners, near)}
           <div class="mq-summary-check" hidden>
             <button type="button" class="mq-link" data-check-summary aria-expanded="false" aria-controls="mq-local-summary">核对本机历史</button>
             <p id="mq-local-summary" class="mq-hint" aria-live="polite" aria-atomic="true"></p>

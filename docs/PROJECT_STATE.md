@@ -1,5 +1,9 @@
 # MindQuiz 持续研发状态
 
+## 研发 · V4.35
+
+[可复制的建议](evidence/v435/README.md)按方向回看当前句子，复制仍要主动操作。两内核已复核同点连击。[V4.33](evidence/v433/README.md) 托管已过。[V4.34](evidence/v434/README.md) 55efe6d 含松键保护。MQD-255 正核对新固定入口。现有指南仍是 V4.31。
+
 ## 研发 · V4.34
 
 [收起查找](evidence/v434/README.md)保留到松键，另一页保存重建按钮也不多读进度。默认五项与历史格式未变。[固定入口](RC15.md)仍为 V4.31，尚未包含修复。[下一步](evidence/v435/README.md)已复现混合报告末尾的提示歧义。

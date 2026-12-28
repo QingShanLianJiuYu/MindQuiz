@@ -1,3 +1,4 @@
+import { reportJumpTarget } from './quizModal.js';
 import { listCandidateTests } from './productContent.js';
 import { renderCandidateResult } from './productView.js';
 
@@ -147,11 +148,15 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
     modalContent.scrollTop = 0;
   }
 
-  function goToActions(attempt) {
+  function goToActions(attempt, winnerKey) {
     if (attempt.screen !== 'report') return;
-    const action = modalContent.querySelector('.mq-report-tools .mq-actions button, [data-action="restart-test"]');
-    action?.focus({ preventScroll: true });
-    action?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const target = reportJumpTarget(modalContent, winnerKey);
+    if (!target) return;
+    // Focus the current sentence, leaving copying for a separate action.
+    if (winnerKey !== undefined) target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    const block = target.offsetHeight > modalContent.clientHeight ? 'start' : 'center';
+    target.scrollIntoView({ block, behavior: 'instant' });
   }
 
   return { show, remember, jumpToWinner, copyAction, goToTop, goToActions };

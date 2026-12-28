@@ -13,3 +13,34 @@ node docs/evidence/v435/pairs.mjs "$FIVE" --before
 node docs/evidence/v435/matrix.mjs "$FIVE" --before
 node docs/evidence/v435/read.mjs "$FIVE" . "$OUT" baseline
 ```
+
+## 先回看，另行复制
+
+在 55efe6d 的五项和十二项产品上修改报告正文的定位与快捷操作。只有部分方向有本次建议或下方还有接近分时，在末尾按方向提供回看按钮。没有对应的复制按钮就不做入口。全都可以复制且没有接近分时，原提示不变。
+
+初稿没有处理第二击。独立评审指出滚动后另一个按钮可能落到原位。先通过键盘测量跳转后的按钮，再只滚动报告，在两个实际可点击区域的交点连续点两次。没有移动单个控件。[初稿五项 8871a950](trial/double.jsonl)在窄屏误复制三次，其中两次触摸和一次鼠标。在桌面另两次未经单独操作就保存了并列摘要。范围仅限可控重现，不能据此推断自然使用频率。剪贴板由模拟对象接收，保存写入全新隔离上下文。
+
+修正后，回看按钮与分享快捷按钮各自使用与实际跳转一致的焦点目标。连续点按沿用距离 6 px 和 500 ms 的敏感操作保护，另认系统连击。首次点击只聚焦建议正文，按 Tab 才到复制。原位连击被拦截后焦点仍回正文。没有增加报告数据或存储字段。
+
+| 场景 | 实测 |
+| --- | --- |
+| 112213 | [回看入口](after/112213-narrow-tools.png)只列探索与选择，按回车转到[其当前原文](after/112213-narrow-target.png)。 |
+| 1111112、11112 | 大字展示[社交恢复](after/1111112-large-tools.png)与[团队协作](after/11112-large-tools.png)主方向。切换场景后的[实际建议](after/1111112-large-target.png)和[主动复制](after/11112-large-copied.png)一致。 |
+| 112213、111122 连击 | Chromium [五组全部拦截](after/double.jsonl)，紧接着回车不写入。600 ms 后再次主动点按正确写入。大字对照为[初稿误复制](trial/large-touch-double.png)、[改后无写入](after/large-touch-double.png)、[再次主动复制](after/large-touch-deliberate.png)。 |
+| 五项 2eeb2d1c 与十二项 d098e2a1 | [Chromium 141](after/record.jsonl)、[WebKit 26](after/webkit.jsonl)各 6 份实答 × 3 种布局。每次均核对焦点、可见范围、方向及实际写入原文。三种布局按顺序共用同份作答。之前已复制的回执可保留，以模拟写入次数判定跳转有没有额外复制。 |
+| 分享和历史 | 从 product-action-copy-browser 单独抽取 143112、344134。[五项](after/five-history.jsonl)和[十二项](after/v32-history.jsonl)都通过。邀请不包含原文，保存后回读是通用建议。 |
+
+[复核全部样本](after/matrix.json)和[八组对照](after/pairs.jsonl)。按选项贡献独立计算总分和接近分，再按实际行动与题库通用行动的差异核对可复制性。新增入口覆盖幸福来源 669 组、社交恢复 7980 组和团队协作 1400 组。其他报告保持原有提示或无提示。没有改题库、权重、可复制范围和内容版本。Node 两批 41 加 138 项通过，包含独立构建与工作台隔离。
+
+```sh
+node --test --test-concurrency=1 tests/ci/{quiz-attempt-lifecycle,product-content}.test.mjs
+node --test --test-concurrency=1 tests/ci/{candidate-build,internal-candidate,workbench-runtime,workbench-build,workbench-isolation,product-storage,product-expansion}.test.mjs
+node docs/evidence/v435/pairs.mjs "$FIVE" --named
+node docs/evidence/v435/matrix.mjs "$FIVE"
+node docs/evidence/v435/read.mjs "$FIVE" . "$OUT1" verify
+MQ_INTERNAL_WEBKIT=1 node docs/evidence/v435/read.mjs "$V32" . "$OUT2" verify
+node docs/evidence/v435/same-point.mjs "$FIVE" . "$OUT3" verify
+node tests/ci/product-action-copy-browser.mjs "$FIVE" .
+```
+
+[十二项 WebKit 五组连击](after/double-webkit.jsonl)也通过。三组触摸收到的第二次点击次数都是 1，仍在同点被拦截。每组都测试随后按回车和 600 ms 后单独点击。复现用 `MQ_INTERNAL_WEBKIT=1 node docs/evidence/v435/same-point.mjs "$V32" . "$OUT4" verify`。运行 `node docs/evidence/v435/assert.mjs` 离线核对 V4.33 至 V4.35 的记录。该检查不重新运行浏览器。

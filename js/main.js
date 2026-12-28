@@ -958,6 +958,9 @@ async function handleCandidateCompleteAction(action, target) {
   switch (action) {
     case 'candidate-copy-action':
       return product.reportPresentation.copyAction(attempt, target, isCurrentAttempt);
+    case 'candidate-find-action':
+      product.reportPresentation.goToActions(attempt, target.dataset.winnerKey);
+      break;
     case 'candidate-report-jump':
       product.reportPresentation.jumpToWinner(attempt, target.dataset.winnerKey);
       break;

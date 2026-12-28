@@ -39,3 +39,5 @@ node docs/evidence/v434/replacement.mjs "$FIVE" . "$OUT5" verify
 | [大字读数](local/five-history.jsonl) | 额外读取 0，查找写入 0。保留取消删除、同页过期、刷新和主动续答断言。 |
 
 [十二项 WebKit 26](local/v32-history.jsonl)的历史删除和大字进度查找也通过，重建后的松键同样未多读。五项 WebKit 两页实答与正式 CI 分列核对。
+
+[55efe6d](https://github.com/QingShanLianJiuYu/MindQuiz/commit/55efe6d248207dd26f07143f3dcd2b761c880d20) 的五项 2b5a4694 在 WebKit 设置 MQ_INTERNAL_WEBKIT=1，复验[报告](local/webkit-release.jsonl)和[进度](local/webkit-draft-release.jsonl)。空格松开和鼠标释放都未展示新记录。该内核两例鼠标都有 pointerup，但未产生最终 click。Chromium 的鼠标及触摸记录另证实收到原生 click 时仍保持收起。

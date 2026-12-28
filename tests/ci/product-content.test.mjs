@@ -359,6 +359,36 @@ test('published answer positions explain every point, including single-choice ne
   }
 });
 
+test('report footer identifies only the copyable actions among generic or one-point alternatives', () => {
+  for (const [id, positions, buttons, links] of [
+    ['happiness-source', '112213', ['freedom'], ['freedom']],
+    ['happiness-source', '111122', ['freedom'], ['freedom']],
+    ['happiness-source', '114121', ['relational', 'freedom'], []],
+    ['happiness-source', '111112', [], []],
+    ['happiness-source', '114111', ['relational'], ['relational']],
+    ['ei-person', '1111112', ['familiar'], ['familiar']],
+    ['meeting-role', '11112', ['handoff'], ['handoff']],
+    ['meeting-role', '11111', ['framing', 'alternatives', 'verification', 'coordination', 'handoff'], []],
+  ]) {
+    const quiz = getCandidateTest(id);
+    const engine = new TestEngine();
+    engine.startTest(quiz);
+    [...positions].forEach((digit, index) => engine.selectAnswer(index, Number(digit) - 1));
+    const report = buildCandidateReport(quiz, engine.calculateResult(), engine.answers);
+    const view = { dataset: {}, querySelectorAll: () => [] };
+    renderCandidateResult(quiz, report, view);
+    const html = view.innerHTML;
+    const labels = [...html.matchAll(/data-action="candidate-copy-action" aria-label="复制这条建议 · ([^"]+)"/g)];
+    assert.deepEqual(labels.map(m => m[1]), buttons.map(key => quiz.results[key].name), positions);
+    const footer = html.split('<div class="mq-report-tools">')[1].split('<div class="mq-summary-check"')[0];
+    const jumps = [...footer.matchAll(/data-action="candidate-find-action" data-winner-key="([^"]+)">([^<]*)</g)];
+    assert.deepEqual(jumps.map(m => m[1]), links, positions);
+    for (const [, key, label] of jumps) assert.ok(label.includes(quiz.results[key].name));
+    assert.equal(footer.includes('历史只显示通用建议'), Boolean(buttons.length));
+    assert.equal(footer.includes('本次建议可单独复制'), Boolean(buttons.length && !links.length));
+  }
+});
+
 test('reflection distinguishes preference-only contributions and the action works with a single change', () => {
   for (const [letters, onlyPreferences] of [['ACCCDA', true], ['AADBCC', false]]) {
     const { quiz, engine, result } = complete({ testId: 'happiness-source', letters });
