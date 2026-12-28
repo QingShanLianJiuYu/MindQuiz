@@ -38,3 +38,7 @@ MQ_INTERNAL_WEBKIT=1 node tests/ci/product-action-copy-browser.mjs "$V32" .
 ```sh
 node --test --test-concurrency=1 tests/ci/{quiz-attempt-lifecycle,product-storage,product-content,product-expansion,candidate-guide,candidate-build,workbench-contract,workbench-isolation,workbench-runtime,workbench-build}.test.mjs
 ```
+
+## 受测提交
+
+[6aff0ba](https://github.com/QingShanLianJiuYu/MindQuiz/commit/6aff0ba8b1738bc0ff7945dda67d9bee96fdfb80) 的[产品质量检查](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52300303200)六组全部通过。五项与十二项的 SHA-256 和本地实测相同。[报告、焦点与旧稿](views.json)含两引擎各 26 份工作台迁移，其中各 6 份来自沟通 v2、v3、v4，普通稿与待修复稿各一，迁移文件摘要逐份一致。四组[并发](hosted.json)各 44 项与[进度查找](lookup.json)通过。连续按删除及分享生成中的下载由后续任务单独核对。启动脚本与本人验收另记。

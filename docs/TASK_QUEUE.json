@@ -8410,7 +8410,7 @@
       "priority": "P2",
       "user_value": "私下澄清数据的人不被写成先询问支持，用例子解释分歧的人不被写成先说感受。保留每次具体练习和原分数。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "5ac61022a22fe007146bbb35eb44dcc68894c257",
       "tested_code": "6aff0ba8b1738bc0ff7945dda67d9bee96fdfb80",
       "acceptance": [
@@ -8432,12 +8432,15 @@
         "docs/evidence/v426/audit/README.md",
         "docs/evidence/v426/migration/README.md",
         "docs/evidence/v426/chromium/result.jsonl",
-        "docs/evidence/v426/webkit/result.jsonl"
+        "docs/evidence/v426/webkit/result.jsonl",
+        "docs/evidence/v426/views.json",
+        "docs/evidence/v426/hosted.json",
+        "docs/evidence/v426/lookup.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。沟通 v5 五项 1c637369 与十二项 0f23f9a1，182 项、独立 4096 份理论输入、两引擎抽测通过。工作台真实导入及完整集成待验。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52300303200"
+      "next": "6aff0ba 的 52300303200 六组通过。两内核各 26 份迁移通过，包含沟通 v2、v3、v4 原稿与待修复稿。受测清单与两份独立枚举相符。固定体验独立见 MQD-242。"
     },
     {
       "id": "MQD-244",
