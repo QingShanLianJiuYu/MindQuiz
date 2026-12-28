@@ -800,7 +800,7 @@ async function persistCandidateDraft(attempt, announce = false) {
   modalContent.querySelector('.mq-draft')?.removeAttribute('aria-busy');
   if (saved === true) {
     if (announce || modalContent.querySelector('[data-candidate-draft-status]')) {
-      showDraftNotice('本机已保存进度。最后保存起 24 小时内可继续。');
+      showDraftNotice('本机已保存进度。同一地址可续答 24 小时。');
     }
     return;
   }
@@ -879,7 +879,7 @@ async function setCandidateDraft(enabled, retry = false) {
     if (!isCurrentAttempt(attempt) || attempt.draftWrite !== removal || attempt.draftEnabled) return;
     attempt.draftWrite = null;
     attempt.draftClearFailed = cleared === false;
-    attempt.draftNotice = cleared === true ? '已清除本机草稿。'
+    attempt.draftNotice = cleared === true ? '已清除本机草稿，仅限当前地址。'
       : cleared === 'changed' ? '本页已停止保存。其他页面更改的进度未被清除。'
         : '旧进度未能清除。本页已停止保存。';
     if (attempt.phase !== 'answering') return;
@@ -958,7 +958,7 @@ async function handleCandidateCompleteAction(action, target) {
         if (!active()) return;
         attempt.saved = status === 'saved';
         attempt.reportNotice = {
-          saved: '已保存结果摘要到本机历史。同一版本下，点开摘要还能看小行动。',
+          saved: '已保存结果摘要到本机历史。用同一浏览器和地址打开，可查看同版小行动。',
           ambiguous: '本机历史里有这项测试的多条摘要。为保留原记录，本次没有保存。',
           partial: '部分摘要无法识别。为保留原记录，本次没有保存。',
           full: '本机历史已满。现有记录都已保留，本次没有保存。',

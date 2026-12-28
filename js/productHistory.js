@@ -174,8 +174,8 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
       pending = null;
       removing = false;
       notice = !removed ? '未能移除。请核对当前列表后重试。'
-        : row ? '已移除这条摘要。其他摘要和续答进度未变。'
-        : `已清除本机历史中的全部 ${total} 条摘要。续答进度单独保留。`;
+        : row ? '已移除这条摘要。当前地址的其他摘要和续答进度未变。'
+        : `已清除本机历史中当前地址的全部 ${total} 条摘要。续答进度保留。`;
       refresh();
       const status = container.querySelector('[role="status"]');
       status.focus({ preventScroll: true });

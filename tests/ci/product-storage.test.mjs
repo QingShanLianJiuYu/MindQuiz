@@ -619,3 +619,16 @@ test('delayed cleanup rechecks the exact bytes and never reports a refused clear
   assert.equal(await clearCandidateDraft(quiz, owner), false);
   assert.equal(storage.getItem(key), owner.raw);
 });
+
+test('empty history distinguishes a new address from unreadable or unrecognized records', async () => {
+  const { renderCandidateHistory, localSummaryText } = await import('../../js/productView.js');
+  const container = {};
+  renderCandidateHistory([], container);
+  assert.match(container.innerHTML, /当前地址.*端口.*旧记录/);
+  assert.match(localSummaryText({ readable: true, records: [] }, quiz.id), /当前地址/);
+  for (const state of [{ partial: true }, { readable: false }]) {
+    renderCandidateHistory([], container, state);
+    assert.doesNotMatch(container.innerHTML, /暂无|没有摘要|没有保存|换了端口/);
+  }
+  assert.match(container.innerHTML, /重新读取本机历史/);
+});

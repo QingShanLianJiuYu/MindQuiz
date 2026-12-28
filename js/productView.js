@@ -75,7 +75,8 @@ export function activateCandidateView() {
   footer.innerHTML = `<div class="mq-shell" id="candidate-privacy">
     <h2>方法与隐私</h2>
     <p>测试按这次的选择生成报告。开始前可以查看方法与适用范围。</p>
-    <p>开启本机续答后，最后一次保存起 24 小时内可恢复。草稿包含题号和选项。过期草稿在下次打开对应测试时清除。</p>
+    <p>进度和摘要只在保存时的浏览器和地址可见。重启后端口可能会变，清除当前地址的记录不会清除其他地址的记录。</p>
+    <p>开启本机续答后，最后一次保存起 24 小时内可恢复。草稿包含题号和选项。下次打开这项测试时会尝试清除过期草稿。</p>
     <p>结果摘要需主动保存，包含测试和结果名称、标识、保存时间与版本。在「本机历史」中移除摘要，不会删除续答进度。遇到无法识别的记录时，暂停改写和清除，避免误删。</p>
   </div>`;
 }
@@ -195,7 +196,7 @@ export function renderCandidateQuestion(test, index, selectedOption, container, 
         <button type="button" class="mq-button" data-action="go-back" ${index === 0 ? 'disabled' : ''}>上一题</button>
         <button type="button" class="mq-button mq-primary" data-action="next-question">${label}</button>
       </div>
-      ${showDraftControl ? `<div class="mq-draft"><label><input type="checkbox" data-action="candidate-draft" aria-describedby="candidate-draft-hint"${draftEnabled ? ' checked' : ''}> 在本机保留进度（24 小时）</label><p id="candidate-draft-hint">勾选并保存成功后，可从介绍页继续。取消勾选会清除进度。</p></div>` : ''}
+      ${showDraftControl ? `<div class="mq-draft"><label><input type="checkbox" data-action="candidate-draft" aria-describedby="candidate-draft-hint"${draftEnabled ? ' checked' : ''}> 在本机保留进度（24 小时）</label><p id="candidate-draft-hint">保存后，用同一浏览器和地址从介绍页继续。取消勾选可清除进度。</p></div>` : ''}
       ${notice(message, showDraftControl)}
     </div>
   </div>`;
@@ -453,7 +454,7 @@ export function renderCandidateHistory(rows, container, { notice: message = '', 
         <small id="mq-record-${index}"><span>${text(completedDate(record))}</span><span>${count > 1 ? `同一测试第 ${ordinal + 1} 条` : practices.length ? '摘要与小行动' : '查看结果摘要'}</span></small>
       </div>
       ${total > 1 && !partial ? `<button type="button" class="mq-link mq-remove" data-action="candidate-remove-one" aria-expanded="false" aria-label="移除第 ${index + 1} 条摘要，${text(historyResultName(record))}">移除</button>` : ''}
-    </li>`).join('')}</ul>` : '<p>这里会显示你主动保存的测试结果摘要。</p>'}
+    </li>`).join('')}</ul>` : partial ? '' : '<p>当前地址还没有摘要。重启后如果换了端口，旧记录可能仍在原地址。</p>'}
     ${total && !partial ? `<button type="button" class="mq-link mq-remove" data-action="candidate-clear-history" aria-expanded="false">清除全部 ${total} 条摘要</button>` : ''}
     <p class="mq-hint">续答进度单独保存。要清除进度，请打开对应的测试介绍，选择「清除进度并重答」。</p>`;
 }
@@ -466,8 +467,8 @@ export function renderRemovalPrompt(button, row, total) {
   const label = row?.record.winners.length === 1
     ? historyResultName(row.record) : row?.record.testName;
   const subject = row
-    ? `移除第 ${row.index + 1} 条「${text(label)}」摘要吗？`
-    : `清除全部 ${total} 条本机摘要吗？`;
+    ? `移除当前地址第 ${row.index + 1} 条「${text(label)}」摘要吗？`
+    : `清除当前地址的全部 ${total} 条摘要吗？`;
   panel.innerHTML = `<p id="mq-remove-question">${subject}</p>
     <p id="mq-remove-effect" class="mq-hint">${row ? '只移除本条，无法恢复。' : '移除后无法恢复。'}续答进度保留。</p>
     <div class="mq-actions">
@@ -488,7 +489,7 @@ export function localSummaryText(history, testId) {
   if (history.partial) return '部分摘要无法识别，暂时无法核对这项测试。';
   const matches = history.records.filter(record => record.testId === testId);
   if (matches.length > 1) return '这项测试有多条摘要。请在本机历史中逐条核对。';
-  if (!matches.length) return '本机没有这项测试的摘要。';
+  if (!matches.length) return '当前地址没有这项测试的摘要。';
   const [record] = matches;
   return `本机上次保存（${completedDate(record)}）为「${historyResultName(record)}」。`;
 }
