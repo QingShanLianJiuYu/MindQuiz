@@ -7806,15 +7806,50 @@
         "js/productView.js",
         "js/main.js",
         "css/product-candidate.css",
-        "tests/ci/product-action-copy-browser.mjs"
+        "tests/ci/product-action-copy-browser.mjs",
+        "tests/ci/product-relationship-browser.mjs",
+        "tests/ci/workbench-runtime-browser.mjs",
+        ".github/workflows/quality.yml"
       ],
       "evidence": [
-        "docs/evidence/v417/README.md"
+        "docs/evidence/v417/README.md",
+        "docs/evidence/v417/chromium.jsonl",
+        "docs/evidence/v417/webkit.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。独立工作树以 40796d0 为基线。迟到拒绝引发滚动和退场后选中旧建议均已复现并修复，继续 WebKit 对照、并列与隔离回归。"
+      "next": "已实现待验证。1cb78ab8… 双内核狐狸和三并列通过。控制页与报告在 Linux WebKit 均无原生复制事件，保留选区核对。继续托管两套制品和隔离。"
+    },
+    {
+      "id": "MQD-229",
+      "stage": "V4.18",
+      "title": "幸福反思分清试新和自主，不把期待当作相处经历",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "同为探索 9 分可以尝试与本次选择相关的事，只表达愿望的人不被预设已有经历。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "162e18d499b3202974aac1a5033c5e8429acbc8d",
+      "tested_code": null,
+      "acceptance": [
+        "143112 和 214223 同分不同情境与行动，混合依据不漏掉未展开的主分选项，不更改任何权重",
+        "检查 134121、344134 和三份既定探索答卷。并列只改变相关方向，愿望与辅分不写成既有经历",
+        "旧摘要、普通稿、续答、工作台迁移和独立制品均兼容，复制按需提供且不扩充历史和分享字段"
+      ],
+      "files": [
+        "js/productContent.js",
+        "js/productStorage.js",
+        "js/productView.js",
+        "scripts/content-workbench/editor.js"
+      ],
+      "evidence": [
+        "docs/evidence/v418/README.md"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "在 MQD-228 制品 1cb78ab8… 实答两组对照。继续七份答卷、版本与全题纸独立回归。"
     }
   ]
 }

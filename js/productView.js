@@ -338,6 +338,11 @@ function reportEntry(test, winner, format, tied) {
     const content = key === 'evidence' ? reportEvidence(test, winner.evidence, winner.basis) : `<p>${text(winner[key])}</p>`;
     return `<section class="mq-report-block${key === 'action' ? ' mq-action-note' : ''}" data-report-block="${key}">
         <h4>${heading}</h4>${content}
+        ${key === 'action' && winner.sceneFrom ? `
+          <div class="mq-copy-action">
+            <button type="button" class="mq-link" data-action="candidate-copy-action" aria-label="复制这条建议 · ${text(winner.name)}">复制这条建议</button>
+            <span class="mq-hint" role="status"></span>
+          </div>` : ''}
       </section>`;
   }
   const context = ([key]) => key === 'strength' || key === 'limitation';
@@ -420,6 +425,7 @@ export function renderCandidateResult(test, report, container, { saved = false, 
       <div class="mq-report-entries">${winners.map(winner => reportEntry(test, winner, format, tied)).join('')}
         ${reportNear(test, near)}
         <div class="mq-report-tools">
+          ${winners.some(winner => winner.sceneFrom) ? '<p class="mq-hint">历史只显示通用建议。本次建议可单独复制。</p>' : ''}
           <div class="mq-summary-check" hidden>
             <button type="button" class="mq-link" data-check-summary aria-expanded="false" aria-controls="mq-local-summary">核对本机历史</button>
             <p id="mq-local-summary" class="mq-hint" aria-live="polite" aria-atomic="true"></p>

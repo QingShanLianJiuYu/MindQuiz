@@ -504,6 +504,10 @@ body.mq-product {
 .mq-product .mq-evidence-list span { display: block; color: var(--mq-muted); font-size: .82rem; }
 .mq-product .mq-evidence-list .mq-weight { color: var(--mq-accent); font-weight: 660; }
 .mq-product .mq-action-note { border-left: 3px solid var(--mq-accent); padding: 10px 13px; background: var(--mq-wash); }
+.mq-product .mq-copy-action { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; }
+.mq-product .mq-copy-action [aria-disabled] { cursor: progress; }
+/* Keep the longest receipt in flow, even when it wraps below the button. */
+.mq-product .mq-copy-action [role="status"] { min-inline-size: 5em; min-block-size: 1lh; }
 .mq-product .mq-near-results {
   margin-top: 16px;
   padding: clamp(16px, 3vw, 27px);

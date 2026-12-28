@@ -65,6 +65,43 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
     }
   }
 
+  async function copyAction(attempt, button, isCurrentAttempt) {
+    const current = () => isCurrentAttempt(attempt) && attempt.screen === 'report' && modalContent.contains(button);
+    if (!current()) return;
+    const key = button.closest('[data-result-key]')?.dataset.resultKey;
+    const winner = attempt.report.winners.find(row => row.key === key);
+    if (!winner?.sceneFrom) return;
+    const block = button.closest('.mq-action-note');
+    const message = block.querySelector('[role="status"]');
+    // Serialize writes even across tied characters. A new render has its own controls.
+    const buttons = modalContent.querySelectorAll('[data-action="candidate-copy-action"]');
+    if (button.hasAttribute('aria-disabled')) return;
+    for (const control of buttons) {
+      control.setAttribute('aria-disabled', 'true');
+      control.nextElementSibling.textContent = '';
+    }
+    button.focus({ preventScroll: true });
+    const selection = window.getSelection();
+    const initial = selection?.toString();
+    message.textContent = '复制中';
+    try {
+      await navigator.clipboard.writeText(winner.action);
+      if (current()) message.textContent = '已复制';
+    } catch {
+      if (!current()) return;
+      message.textContent = '请手动复制';
+      // A late permission response must not change another selection.
+      if (document.activeElement === button && selection && selection.toString() === initial) {
+        const range = document.createRange();
+        range.selectNodeContents(block.querySelector('p'));
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+    } finally {
+      for (const control of buttons) control.removeAttribute('aria-disabled');
+    }
+  }
+
   function goToTop(attempt) {
     if (attempt.screen !== 'report') return;
     focusHeading();
@@ -78,5 +115,5 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
     action?.scrollIntoView({ block: 'center', behavior: 'instant' });
   }
 
-  return { show, remember, jumpToWinner, goToTop, goToActions };
+  return { show, remember, jumpToWinner, copyAction, goToTop, goToActions };
 }

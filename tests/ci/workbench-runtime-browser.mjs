@@ -70,7 +70,7 @@ async function check(viewport, touch) {
       await image.evaluate(img => img.decode());
       assert.equal(new URL(await image.getAttribute('src')).pathname, path);
     };
-    const absent = '[data-action="candidate-draft"],[data-action="candidate-save"],[data-action="candidate-share"],[data-action="open-recommend"]';
+    const absent = '[data-action="candidate-draft"],[data-action="candidate-save"],[data-action="candidate-copy-action"],[data-action="candidate-share"],[data-action="open-recommend"]';
 
     await checkImage('.mq-intro-art img', '/assets/p02-r02/everyday.webp');
     await noOverflow();

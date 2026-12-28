@@ -935,6 +935,8 @@ async function handleCandidateCompleteAction(action, target) {
   const attempt = attemptLifecycle.current;
   if (!isCurrentAttempt(attempt) || attempt.phase !== 'complete' || !attempt.report) return;
   switch (action) {
+    case 'candidate-copy-action':
+      return product.reportPresentation.copyAction(attempt, target, isCurrentAttempt);
     case 'candidate-report-jump':
       product.reportPresentation.jumpToWinner(attempt, target.dataset.winnerKey);
       break;
@@ -958,7 +960,9 @@ async function handleCandidateCompleteAction(action, target) {
         if (!active()) return;
         attempt.saved = status === 'saved';
         attempt.reportNotice = {
-          saved: '已保存结果摘要到本机历史。用同一浏览器和地址打开，可查看同版小行动。',
+          saved: attempt.report.winners.some(winner => winner.sceneFrom)
+            ? '已保存结果摘要到本机历史。用同一浏览器和地址打开，可查看角色的通用建议。'
+            : '已保存结果摘要到本机历史。用同一浏览器和地址打开，可查看同版小行动。',
           ambiguous: '本机历史里有这项测试的多条摘要。为保留原记录，本次没有保存。',
           partial: '部分摘要无法识别。为保留原记录，本次没有保存。',
           full: '本机历史已满。现有记录都已保留，本次没有保存。',

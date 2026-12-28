@@ -107,6 +107,7 @@ async function run({ viewport, touch, name }) {
         node.dataset.relationshipCount, node.textContent.trim(),
       ])), keys.map((key, index) => [key, `${scores[index]} 次`]));
       assert.equal(await action(page, 'candidate-save').count(), 0);
+      assert.equal(await action(page, 'candidate-copy-action').count(), 0);
       assert.match(await page.locator('.mq-report-entries').innerText(), /下次可以提议[\s\S]+这次你选过的安排[\s\S]+什么时候修改或停下/u);
     };
     const share = async () => {

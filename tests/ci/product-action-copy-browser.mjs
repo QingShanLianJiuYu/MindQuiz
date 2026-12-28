@@ -1,0 +1,273 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const [artifact, source, ...extra] = process.argv.slice(2);
+assert.ok(artifact && !extra.length, 'Usage: node tests/ci/product-action-copy-browser.mjs <artifact> [source]');
+const root = resolve(artifact);
+const internal = existsSync(resolve(root, 'internal-manifest.json'));
+const manifest = await readFile(resolve(root, internal ? 'internal-manifest.json' : 'artifact-manifest.json'));
+const scripts = source ? pathToFileURL(resolve(source, 'scripts') + '/') : new URL('../../scripts/', import.meta.url);
+const requireBrowser = createRequire(process.env.QA_BROWSER_DIR
+  ? resolve(process.env.QA_BROWSER_DIR, 'package.json') : import.meta.url);
+const { chromium, webkit } = requireBrowser('playwright');
+const engine = process.env.MQ_INTERNAL_WEBKIT === '1' ? webkit : chromium;
+const executablePath = engine === webkit ? process.env.MQ_WEBKIT_EXECUTABLE : process.env.MQ_CHROMIUM_EXECUTABLE;
+const site = internal
+  ? await (await import(new URL('serve-internal-candidate.mjs', scripts))).startInternalCandidate(root, { profile: 'v32' })
+  : await (await import(new URL('serve-candidate-artifact.mjs', scripts))).startCandidateArtifact({ root });
+
+const catalog = site.origin + '/candidate/';
+const history = catalog + '#history-section';
+const read = page => page.evaluate(() => localStorage.getItem('mindquiz.p02-r01.history'));
+// Install before any application code. Never request permission, inspect the
+// system clipboard, or allow even a keyboard copy to write to it.
+function installClipboard() {
+  const state = window.copyTest = { mode: 'ok', writes: [], attempts: [], manual: [] };
+  const fake = {
+    writeText(value) {
+      state.writes.push(value);
+      if (state.mode === 'wait') return new Promise((_, reject) => { state.reject = reject; });
+      if (state.mode === 'deny') return Promise.reject(new DOMException('Denied', 'NotAllowedError'));
+      return Promise.resolve();
+    },
+  };
+  for (const name of ['read', 'readText', 'write']) {
+    Object.defineProperty(fake, name, { get() { state.attempts.push(name); throw new Error(name); } });
+  }
+  Object.defineProperty(navigator, 'clipboard', { get: () => state.mode === 'absent' ? undefined : fake });
+  window.addEventListener('copy', event => {
+    event.preventDefault();
+    state.manual.push(getSelection().toString());
+  }, true);
+}
+
+async function check(browser, answers, winners) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 }, locale: 'zh-CN',
+    hasTouch: true, reducedMotion: 'reduce' });
+  page.setDefaultTimeout(45000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const modal = page.locator('#modal-content');
+  const action = name => modal.locator('[data-action="' + name + '"]');
+  const press = name => action(name).press('Enter');
+  const setMode = value => page.evaluate(mode => { window.copyTest.mode = mode; }, value);
+  const expected = [], rows = [];
+  const verifyWrites = async () => assert.deepEqual(await page.evaluate(() => {
+    const { writes, attempts } = window.copyTest;
+    return { writes, attempts };
+  }), { writes: expected, attempts: [] });
+  async function later(other) {
+    await setMode('wait');
+    await rows[0].button.press('Enter');
+    expected.push(rows[0].text);
+    await verifyWrites();
+    await other();
+    // Compare actual focus and selection after the user's new action, including
+    // WebKit's different pointer focus convention. Never force focus back.
+    await page.evaluate(async () => {
+      const settled = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+      await settled();
+      const before = document.activeElement, selection = getSelection().toString();
+      const panel = document.querySelector('#modal-content'), top = panel.scrollTop;
+      window.copyTest.reject(new DOMException('Late denial', 'NotAllowedError'));
+      await settled();
+      if (document.activeElement !== before || getSelection().toString() !== selection || panel.scrollTop !== top)
+        throw new Error('Late denial disturbed the next action');
+    });
+  }
+  try {
+    await page.addInitScript(installClipboard);
+    await page.goto(catalog + 'tests/spirit-animal');
+    await press('start-test');
+    for (const letter of answers) {
+      await modal.locator('[data-option-id$="-' + letter + '"]').press('Enter');
+      await press('next-question');
+    }
+    const cards = modal.locator('[data-result-key]');
+    await cards.first().waitFor();
+    assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(n => n.dataset.resultKey)), winners);
+    assert.equal(await action('candidate-copy-action').count(), winners.length);
+    for (const key of winners) {
+      const note = modal.locator('[data-result-key="' + key + '"] .mq-action-note[data-report-block=action]');
+      const button = note.locator('button[data-action=candidate-copy-action]');
+      const status = note.locator('[role=status]');
+      const text = await note.locator('p').first().innerText();
+      assert.ok(text.trim());
+      assert.equal(await button.count(), 1);
+      assert.ok(await button.evaluate(node => !node.disabled && node.tabIndex >= 0));
+      assert.equal(await status.count(), 1);
+      rows.push({ button, status, text });
+    }
+    assert.equal(new Set(rows.map(row => row.text)).size, winners.length);
+    await verifyWrites();
+    const { button, status, text } = rows[0];
+    for (const [index, row] of rows.entries()) {
+      if (index === 0) {
+        await row.button.focus();
+        await page.keyboard.press('Shift+Tab');
+        await page.keyboard.press('Tab');
+        assert.ok(await row.button.evaluate(node => node === document.activeElement));
+        await page.keyboard.down('Enter');
+        await page.keyboard.down('Enter');
+        await page.keyboard.up('Enter');
+      } else await row.button.tap();
+      expected.push(row.text);
+      await row.status.filter({ hasText: /已复制/ }).waitFor();
+      for (const laterRow of rows.slice(index + 1)) assert.doesNotMatch(await laterRow.status.innerText(), /已复制/);
+      await verifyWrites();
+    }
+
+    if (winners.length === 1) {
+      await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+      for (const mode of ['deny', 'absent']) {
+        await setMode(mode);
+        await page.evaluate(() => getSelection().removeAllRanges());
+        if (mode === 'deny') {
+          await button.press('Enter');
+          expected.push(text);
+        } else await button.tap();
+        await status.filter({ hasText: /手动/ }).waitFor();
+        assert.equal(await page.evaluate(() => getSelection().toString()), text);
+        assert.ok(await modal.locator('.mq-action-note p').first().evaluate(node => {
+          const style = getComputedStyle(node);
+          return style.userSelect !== 'none' && style.webkitUserSelect !== 'none' && style.webkitTouchCallout !== 'none';
+        }), 'The selected suggestion must also permit manual touch selection');
+        assert.ok(await button.evaluate(node => {
+          const { width, left, right } = node.getBoundingClientRect();
+          return width > 0 && left >= 0 && right <= innerWidth && node.closest('#modal-content').scrollWidth <= innerWidth;
+        }));
+        await verifyWrites();
+        if (mode === 'deny') {
+          await page.keyboard.press('Control+c');
+          const events = await page.evaluate(() => window.copyTest.manual);
+          if (engine === webkit && !events.length) {
+            // Linux WebKit may omit the copy event even on a plain page.
+            // Compare the same key on an isolated, fully selected control.
+            const control = await browser.newPage({ hasTouch: true });
+            try {
+              await control.addInitScript(installClipboard);
+              await control.goto('data:text/html,<p>reference</p>');
+              await control.evaluate(() => getSelection().selectAllChildren(document.querySelector('p')));
+              await control.keyboard.press('Control+c');
+              assert.deepEqual(await control.evaluate(() => [getSelection().toString(), window.copyTest.manual]), ['reference', []]);
+              assert.equal(await page.evaluate(() => getSelection().toString()), text);
+              console.log(JSON.stringify({ manualSelection: true, nativeCopyEvent: 'unavailable on control and report' }));
+            } finally { await control.close(); }
+          } else assert.deepEqual(events, [text]);
+        }
+      }
+      await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+      await setMode('ok');
+      await button.press('Enter');
+      expected.push(text);
+      await status.filter({ hasText: /已复制/ }).waitFor();
+      await verifyWrites();
+      await later(() => modal.locator('.mq-versions summary').click());
+      await later(() => modal.locator('.mq-result-entry h3').evaluate(heading => {
+        const range = document.createRange();
+        range.selectNodeContents(heading);
+        getSelection().removeAllRanges();
+        getSelection().addRange(range);
+      }));
+    } else {
+      await later(async () => {
+        await rows[1].button.press('Enter');
+        await verifyWrites();
+      });
+      await setMode('ok');
+      await rows[1].button.press('Enter');
+      expected.push(rows[1].text);
+      await rows[1].status.filter({ hasText: /已复制/ }).waitFor();
+      await verifyWrites();
+    }
+    await later(async () => {
+      await press('candidate-share');
+      await modal.locator('.mq-share-preview canvas').waitFor();
+    });
+    const toggle = action('candidate-share-toggle');
+    assert.ok(!await toggle.isChecked());
+    for (const include of [false, true]) {
+      if (include) await toggle.press('Space');
+      await modal.locator('.mq-share-preview canvas').waitFor();
+      assert.equal(await toggle.isChecked(), include);
+      assert.equal(await action('candidate-copy-action').count(), 0);
+      const preview = await modal.innerText();
+      for (const row of rows) assert.ok(!preview.includes(row.text));
+    }
+    await press('candidate-share-back');
+    await action('candidate-save').waitFor();
+    assert.match(await modal.locator('.mq-report-tools > .mq-hint').innerText(), /通用建议/);
+    assert.equal(await read(page), null);
+    await press('candidate-save');
+    const receipt = modal.locator('.mq-report-tools [role=status]');
+    await receipt.filter({ hasText: /已保存/ }).waitFor();
+    assert.match(await receipt.innerText(), /通用建议/);
+    const raw = await read(page);
+    const [record] = JSON.parse(raw);
+    assert.deepEqual(Object.keys(record).sort(), ['completedAt','testId','testName','version','winners']);
+    assert.equal(record.version.report, 'spirit-animal-p02-r02-report-v4');
+    assert.deepEqual(Object.keys(record.version).sort(), ['content', 'report', 'scoring']);
+    assert.deepEqual(record.winners.map(w => w.key), winners);
+    for (const winner of record.winners) assert.deepEqual(Object.keys(winner).sort(), ['key','name']);
+    for (const row of rows) assert.ok(!raw.includes(row.text));
+    await setMode('wait');
+    await rows[0].button.press('Enter');
+    expected.push(rows[0].text);
+    await verifyWrites();
+    // Reject during the closing animation, before the panel removes its controls.
+    await page.evaluate(() => {
+      window.addEventListener('keydown', () => {
+        const state = window.copyTest;
+        const panel = document.querySelector('#test-modal');
+        const status = panel.querySelector('.mq-action-note [role=status]');
+        state.leaving = panel.classList.contains('modal-leave');
+        const initial = [status.innerText, getSelection().toString()];
+        state.reject(new DOMException('Late denial', 'NotAllowedError'));
+        queueMicrotask(() => {
+          state.closeCheck = { initial, final: [status.innerText, getSelection().toString()] };
+        });
+      }, { once: true });
+    });
+    await page.keyboard.press('Escape');
+    const { leaving, closeCheck } = await page.evaluate(() => {
+      const { leaving, closeCheck } = window.copyTest;
+      return { leaving, closeCheck };
+    });
+    assert.ok(leaving);
+    assert.deepEqual(closeCheck.final, closeCheck.initial);
+    await page.goto(history);
+    await page.locator('[data-action=candidate-history][data-record-id=spirit-animal]').press('Enter');
+    const reader = modal.locator('.mq-history-reader');
+    const practices = reader.locator('button[data-history-practice]');
+    await practices.first().waitFor();
+    assert.equal(await practices.count(), winners.length);
+    assert.equal(await action('candidate-copy-action').count(), 0);
+    for (const [index, row] of rows.entries()) {
+      await practices.nth(index).press('Enter');
+      const visible = await reader.innerText();
+      assert.match(visible, /通用建议/);
+      assert.ok(!visible.includes(row.text));
+      if (winners[index] === 'fox') assert.match(visible, /除了等回复，我还能找谁确认/);
+    }
+    assert.equal(await read(page), raw);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ winners, writes: expected.length, history: true, share: true }));
+  } finally { await page.close(); }
+}
+
+let browser;
+try {
+  browser = await engine.launch({ executablePath });
+  console.log(JSON.stringify({ scope: internal ? 'C' : 'A', engine: engine.name(), version: browser.version(),
+    digest: createHash('sha256').update(manifest).digest('hex') }));
+  await check(browser, 'CDBADBBCAC', ['fox']);
+  await check(browser, 'AAAAAAAACB', ['owl', 'dolphin', 'lion']);
+} finally {
+  await browser?.close();
+  await site.close();
+}
