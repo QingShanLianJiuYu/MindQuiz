@@ -1,5 +1,9 @@
 # MindQuiz 统一问题台账
 
+## V4.27 · 历史确认
+
+P1 [MQD-244](evidence/v427/README.md) 两处删除操作在底部会滚到原点，已实测误删。P1 MQD-241 与 P2 MQD-240 在 5ac6102 的[集成通过](evidence/v425/README.md)，范围为答题进度。P2 [MQD-243](evidence/v426/README.md) 修复同分时开头误述实际选择，集成待核。
+
 ## V4.25 · 进度入口
 
 - P1 [MQD-241](evidence/v425/README.md) 目录滚动后，连续点击同一点会清除进度。已复现鼠标和触摸，核对两个入口与显式清除。

@@ -1,0 +1,131 @@
+{
+  "job": 161734776982,
+  "run": 52297174719,
+  "source": "5ac61022a22fe007146bbb35eb44dcc68894c257",
+  "groups": [
+    [
+      {
+        "scope": "A",
+        "engine": "chromium",
+        "version": "141.0.7390.37",
+        "digest": "02a1d6a0d4a2966935829bfb083dad7e29e64a665559863204cfbd23e8e892bc"
+      },
+      {
+        "cancelled": 2,
+        "removed": 1,
+        "focusRechecked": true,
+        "batchInvalidated": true,
+        "draftPreserved": true
+      },
+      {
+        "draftLookup": true,
+        "initialReads": 0,
+        "queried": 5,
+        "resumable": 2,
+        "partial": true,
+        "invalidated": [
+          "update",
+          "same-page",
+          "remove",
+          "reload",
+          "expiry"
+        ],
+        "resumed": 2,
+        "writes": 0
+      }
+    ],
+    [
+      {
+        "scope": "A",
+        "engine": "webkit",
+        "version": "26.0",
+        "digest": "02a1d6a0d4a2966935829bfb083dad7e29e64a665559863204cfbd23e8e892bc"
+      },
+      {
+        "cancelled": 2,
+        "removed": 1,
+        "focusRechecked": true,
+        "batchInvalidated": true,
+        "draftPreserved": true
+      },
+      {
+        "draftLookup": true,
+        "initialReads": 0,
+        "queried": 5,
+        "resumable": 2,
+        "partial": true,
+        "invalidated": [
+          "update",
+          "same-page",
+          "remove",
+          "reload",
+          "expiry"
+        ],
+        "resumed": 2,
+        "writes": 0
+      }
+    ],
+    [
+      {
+        "scope": "C",
+        "engine": "chromium",
+        "version": "141.0.7390.37",
+        "digest": "4eef5d08cd2907505b76aeceb267a358a0dfce6cb872fc07ef84f748a5e0640c"
+      },
+      {
+        "cancelled": 2,
+        "removed": 1,
+        "focusRechecked": true,
+        "batchInvalidated": true,
+        "draftPreserved": true
+      },
+      {
+        "draftLookup": true,
+        "initialReads": 0,
+        "queried": 5,
+        "resumable": 2,
+        "partial": true,
+        "invalidated": [
+          "update",
+          "same-page",
+          "remove",
+          "reload",
+          "expiry"
+        ],
+        "resumed": 2,
+        "writes": 0
+      }
+    ],
+    [
+      {
+        "scope": "C",
+        "engine": "webkit",
+        "version": "26.0",
+        "digest": "4eef5d08cd2907505b76aeceb267a358a0dfce6cb872fc07ef84f748a5e0640c"
+      },
+      {
+        "cancelled": 2,
+        "removed": 1,
+        "focusRechecked": true,
+        "batchInvalidated": true,
+        "draftPreserved": true
+      },
+      {
+        "draftLookup": true,
+        "initialReads": 0,
+        "queried": 5,
+        "resumable": 2,
+        "partial": true,
+        "invalidated": [
+          "update",
+          "same-page",
+          "remove",
+          "reload",
+          "expiry"
+        ],
+        "resumed": 2,
+        "writes": 0
+      }
+    ]
+  ]
+}

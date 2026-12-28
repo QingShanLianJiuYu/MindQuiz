@@ -8291,7 +8291,7 @@
       "priority": "P2",
       "user_value": "保存几项后忘了测试名字，能一次找回可继续的项目。在共用电脑上默认不暴露哪些测试做过。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "cac48f4a98dd0b909da23ba30a9fb4439dd2875e",
       "tested_code": "5ac61022a22fe007146bbb35eb44dcc68894c257",
       "acceptance": [
@@ -8315,12 +8315,15 @@
         "docs/evidence/v425/five-chromium.jsonl",
         "docs/evidence/v425/v32-webkit.jsonl",
         "docs/evidence/v425/final-five-chromium.jsonl",
-        "docs/evidence/v425/final-v32-webkit.jsonl"
+        "docs/evidence/v425/final-v32-webkit.jsonl",
+        "docs/evidence/v425/hosted.json",
+        "docs/evidence/v425/views.json",
+        "docs/evidence/v425/lookup.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。两页五项 Chromium 与十二项 WebKit 通过。十二项初次等待狐狸超时，原门限重跑通过。十个文件 178 项通过，核对全量集成与固定体验。 受测 5ac6102，集成 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52297174719 。"
+      "next": "受测 5ac6102，52297174719 六组通过。查找和进度连击已核对。摘要删除确认另见 MQD-244，待修复后统一固定。"
     },
     {
       "id": "MQD-241",
@@ -8330,7 +8333,7 @@
       "priority": "P1",
       "user_value": "只想打开介绍时，重复点击同一点不应清掉已保存的答卷。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "cac48f4a98dd0b909da23ba30a9fb4439dd2875e",
       "tested_code": "5ac61022a22fe007146bbb35eb44dcc68894c257",
       "acceptance": [
@@ -8351,12 +8354,15 @@
         "docs/evidence/v425/double-first/README.md",
         "docs/evidence/v425/double-paired/README.md",
         "docs/evidence/v425/double-final/README.md",
-        "docs/evidence/v425/recommend/README.md"
+        "docs/evidence/v425/recommend/README.md",
+        "docs/evidence/v425/hosted.json",
+        "docs/evidence/v425/views.json",
+        "docs/evidence/v425/lookup.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。五项 02a1d6a0 双内核八组命中清除、回焦与 Enter 均通过，推荐四组成功，待核对完整集成与固定体验。 受测 5ac6102，集成 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52297174719 。"
+      "next": "受测 5ac6102，52297174719 六组通过。查找和进度连击已核对。摘要删除确认另见 MQD-244，待修复后统一固定。"
     },
     {
       "id": "MQD-242",
@@ -8368,7 +8374,9 @@
       "depends_on": [
         "MQD-239",
         "MQD-240",
-        "MQD-241"
+        "MQD-241",
+        "MQD-243",
+        "MQD-244"
       ],
       "status": "RUNNING",
       "started_from": "5ac61022a22fe007146bbb35eb44dcc68894c257",
@@ -8392,7 +8400,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "5ac6102 已干净重建六套，双目录全树一致。同源回退三次恢复，核对产品检查后固定并按指南启动。"
+      "next": "5ac6102 已重建六套、同址回退及集成。新增摘要连击误删风险，固定目标改为含修复和新版沟通报告的实测提交。重新核对全部交付证据。"
     },
     {
       "id": "MQD-243",
@@ -8404,7 +8412,7 @@
       "depends_on": [],
       "status": "RUNNING",
       "started_from": "5ac61022a22fe007146bbb35eb44dcc68894c257",
-      "tested_code": null,
+      "tested_code": "6aff0ba8b1738bc0ff7945dda67d9bee96fdfb80",
       "acceptance": [
         "134333 与 412111 各方向分数相同，开头能区分私聊和询问。144332 与 111121 同分，分清举例和感受。另核 333333、444314、121141 及并列",
         "按 24 个选项独立复核 4096 份理论输入，区分主辅分和最高、接近，不根据辅分虚构对话内容，题版和分数不改",
@@ -8429,7 +8437,37 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。沟通 v5 五项 1c637369 与十二项 0f23f9a1，182 项、独立 4096 份理论输入、两引擎抽测通过。工作台真实导入及完整集成待验。"
+      "next": "已实现待验证。沟通 v5 五项 1c637369 与十二项 0f23f9a1，182 项、独立 4096 份理论输入、两引擎抽测通过。工作台真实导入及完整集成待验。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52300303200"
+    },
+    {
+      "id": "MQD-244",
+      "stage": "V4.27",
+      "title": "历史滚动后不能把连点移除当成确认清空",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "在屏幕底端打开删除确认时，重复点按仍有机会取消，保住已存摘要。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "6aff0ba8b1738bc0ff7945dda67d9bee96fdfb80",
+      "tested_code": null,
+      "acceptance": [
+        "重放 375 × 812 的真实鼠标与触屏输入，覆盖默认字号清空和双倍字号单条。确认第二击确实打到确认控件，摘要字节和进度都不变",
+        "被拦后 Enter 安全，取消、显式键盘与另行点击确认仍能操作。跨页更新不能删除替换的记录",
+        "两内核、两个目录、原答题连击和工作台隔离通过，检查固定启动及回退前不以旧制品代验"
+      ],
+      "files": [
+        "js/productHistory.js",
+        "js/quizModal.js",
+        "tests/ci/product-history-remove-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v427/README.md",
+        "docs/evidence/v427/before.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "6aff0ba 已实测四组均误删。在确认面板与原按钮间核对本次指针输入和位置，并为拦截后的键盘回焦增加回归。"
     }
   ]
 }

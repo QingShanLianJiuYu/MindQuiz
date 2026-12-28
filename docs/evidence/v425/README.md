@@ -65,3 +65,5 @@ node --test --test-concurrency=1 tests/ci/{quiz-attempt-lifecycle,product-storag
 ## 交付复核
 
 从 [5ac6102](https://github.com/QingShanLianJiuYu/MindQuiz/commit/5ac61022a22fe007146bbb35eb44dcc68894c257) 独立检出，离线安装锁定构建依赖，六份制品均构建并验证，五项和十二项逐文件与实测目录一致。[同址回退](rollback/README.md)检查四次启动的 36 个资源。三次恢复到第 3 题。回退到 6bdeba8 可打开 v3 摘要，显示名称和版本，旧版不提供新版小行动。回到 5ac6102 又可展开同版通用建议。没有跨地址搬运记录。[产品回归](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52297174719)与启动脚本、Windows 和本人验收分开核对。
+
+[5ac6102 的六组检查](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52297174719)均通过。核对五项和十二项各两内核的清单。[查找](lookup.json)均初始零读取、主动查五项、零写入、两次恢复。[并发](hosted.json)每组 44 项通过。[报告与迁移](views.json)含两个浏览器各 24 份迁移。此轮没有测试历史摘要删除确认按钮随滚动移位，后续已[复现误清](../v427/README.md)。MQD-242 保留原起点，将在修复后重新固定并实测。
