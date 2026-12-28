@@ -35,3 +35,7 @@ node docs/evidence/v432/cues.mjs "$FIVE" "$NEW" after
 node docs/evidence/v432/cues.mjs "$V32" "$LARGE" after webkit
 node docs/evidence/v432/edges.mjs "$FIVE"
 ```
+
+## 托管确认
+
+[e418e06 的六项工作](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52319107354/job/161808976747)均已通过。五项 351d85d8、十二项 87c842c5，两者都与本地实测清单一致。[视图与旧稿](views.json)、[进度并发](hosted.json)、[查找](lookup.json)、[角色预览](preview.json)、[工作台](progress.json)及[历史收起](disclosure.json)由该次托管日志分别核对。该次只覆盖已加入的长按回车断言，松开空格和鼠标的跨页问题另查 MQD-253。

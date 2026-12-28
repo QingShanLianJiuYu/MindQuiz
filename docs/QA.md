@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## 跨版本核验与 V4.33
+
+[V4.27 回退和再升 V4.31](evidence/v431/rollback/README.md) 41 条记录，四次实际下载。V4.32 托管六项通过。[V4.33 直达和封面错误回退](evidence/v433/README.md)检查首帧、响应字节、滚动、焦点和 503。首次 WebKit 画面曾出现下层目录，已复验。
+
 ## 固定版三入口实启
 
 [五项、十二项与工作台](evidence/v431/README.md)均在独立临时目录按固定命令重建并实际操作，Ctrl+C 后检查进程、监听和临时目录。[增补实屏与实际下载](evidence/v431/launch/probes/README.md)。Linux PowerShell 7，托管 Windows 记录另见同页。

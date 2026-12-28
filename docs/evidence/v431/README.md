@@ -49,3 +49,7 @@ MQ_INTERNAL_WEBKIT=1 node tests/ci/product-summary-conflicts-browser.mjs "$V32" 
 - [五项 Chromium](launch/five-chromium.jsonl)、[五项 WebKit](launch/five-webkit.jsonl)及[十二项 Chromium](launch/v32-chromium.jsonl)核对实际响应、答题、结果、历史、分享和返回。狐狸 7 分为 2、2、1、1、1 五笔辅分。另核对[沟通](launch/five-communication-v5.jsonl)、[社交](launch/five-social.jsonl)、[团队与续答](launch/five-team-progress.jsonl)及[历史确认](launch/five-history-confirm.jsonl)。
 - [工作台资源](launch/workbench-assets.json)与[操作日志](launch/workbench-v5.jsonl)核对版本、复制、改权重、导入和恢复。使用虚构草稿，正式配置未动。
 - 补查旧版发生过的误触。[实际邀请卡](launch/probes/invite.png)与[主动加入狐狸后的文件](launch/probes/role.png)都与各自画布相同。撤回后回到原邀请卡。[持续按住](launch/probes/retracted.png)没有重新显示摘要，[重新按键](launch/probes/five-explicit.png)才显示。工作台拒收下载后再次点击，同一位置命中核对按钮但仍保留未核对状态。[增补记录](launch/probes/README.md)列出核验范围。早期预检曾将脚本响应路径写成带有 candidate 前缀的地址，修正为实际的根路径后才开始上述三次固定启动。
+
+## 真实同址进退
+
+[五项回退与再升级](rollback/README.md)独立执行 V4.27、V4.31、V4.27、V4.31 四次载入。每次实际响应都与对应入口、清单和共用模块一致。旧摘要、进度与到期时间保留，完成后进度清除。三次重复按键都保持收起。四份下载与同次画布相同，也与前台启动时对应类型的两个文件相同。此处未跨页替换，按住空格或鼠标准备收起时被另一页更新仍有风险，另见 MQD-253。

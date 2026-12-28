@@ -183,9 +183,13 @@ export function createQuizModal(panel, content) {
     }
     const view = ++revision;
     panel.classList.remove('hidden', 'modal-active', 'modal-leave');
-    panel.classList.add('modal-enter');
+    // A direct link replaces the startup panel. Starting transparent would
+    // briefly expose the underlying catalog and local history before paint.
+    const initial = panel.ownerDocument.getElementById('mq-candidate-boot');
+    panel.classList.add(initial ? 'modal-active' : 'modal-enter');
     document.body.style.overflow = 'hidden';
     focusHeading();
+    if (initial) return;
 
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {

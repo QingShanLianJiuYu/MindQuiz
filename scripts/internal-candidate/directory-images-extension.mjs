@@ -7,7 +7,13 @@ function replace(files, path, marker, replacement) {
 }
 
 const directoryImages = `
+import { whenCatalogVisible } from './productRoutes.js';
+
 export function mountDirectoryImages() {
+  whenCatalogVisible(loadDirectoryImages);
+}
+
+function loadDirectoryImages() {
   const images = document.querySelectorAll('#test-cards-grid img[data-catalog-src]');
   const load = (image, visible = false) => {
     if (visible) image.setAttribute('fetchpriority', 'high');
@@ -35,11 +41,15 @@ export function mountDirectoryImages() {
 
 function adaptFiles(files, catalogPages) {
   const view = 'js/productView.js';
-  replace(files, view, "function cover(url, className, alt = '')",
-    "function cover(url, className, alt = '', sourceAttribute = 'src')");
-  replace(files, view, 'src="${text(url)}" alt="${text(alt)}"', '${sourceAttribute}="${text(url)}" alt="${text(alt)}"');
-  replace(files, view, `<span class="mq-card-art" aria-hidden="true">\${cover(topic.cover, 'mq-cover')}</span>`,
-    `<span class="mq-card-art" aria-hidden="true">\${cover(topic.cover, 'mq-cover', '', 'data-catalog-src')}</span>`);
+  // Discovery groups the cards after mount, then selects visible covers by priority.
+  replace(files, view, "import { whenCatalogVisible } from './productRoutes.js';\n", '');
+  replace(files, view, `  whenCatalogVisible(() => {
+    for (const image of container.querySelectorAll('img[data-catalog-src]')) {
+      image.src = image.dataset.catalogSrc;
+      delete image.dataset.catalogSrc;
+      artworkFallback(image.closest('.mq-test'));
+    }
+  });`, '  artworkFallback(container);');
   replace(files, view, 'if (image.complete && !image.naturalWidth) removeFailedImage();',
     "if (image.hasAttribute('src') && image.complete && !image.naturalWidth) removeFailedImage();");
 

@@ -1,5 +1,20 @@
 const catalogPath = '/candidate/';
 
+// The initial route opens its modal synchronously after the cards are built.
+// A brief exit transition can still be cancelled by Forward or another intro.
+export function whenCatalogVisible(load) {
+  queueMicrotask(() => {
+    const modal = document.getElementById('test-modal');
+    if (!modal || modal.classList.contains('hidden')) return load();
+    const observer = new MutationObserver(() => {
+      if (!modal.classList.contains('hidden')) return;
+      observer.disconnect();
+      load();
+    });
+    observer.observe(modal, { attributes: true, attributeFilter: ['class'] });
+  });
+}
+
 export function candidateDetailPath(testId) {
   return `${catalogPath}tests/${encodeURIComponent(testId)}/`;
 }

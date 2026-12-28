@@ -192,11 +192,44 @@ async function check(browser, scenario) {
         await action('start-test').press('Enter');
         await modal.locator('[data-quiz-current]').waitFor();
       } else {
+        const covers = new Set();
+        page.on('request', request => {
+          if (request.url().endsWith('.webp')) covers.add(new URL(request.url()).pathname);
+        });
+        await page.addInitScript(() => {
+          const observer = new MutationObserver(() => {
+            const dialog = document.querySelector('#test-modal:not(.hidden)');
+            if (!dialog || document.getElementById('mq-candidate-boot')) return;
+            observer.disconnect();
+            window.initialOpacity = getComputedStyle(dialog).opacity;
+          });
+          observer.observe(document, { childList: true, subtree: true });
+        });
         await page.reload();
         await plainIntro(target);
+        assert.equal(await page.evaluate(() => window.initialOpacity), '1');
+        await modal.locator('.mq-intro-art img').evaluate(image => image.decode());
+        const images = page.locator('#test-cards-grid .mq-card-art img');
+        assert.equal(await images.count(), internal ? 12 : 5);
+        assert.equal(await page.locator('#test-cards-grid .mq-card-art img[src]').count(), 0);
+        assert.deepEqual([...covers], ['/assets/p02-r02/everyday.webp']);
       }
       await page.goBack();
       await plainIntro(original);
+      if (scenario === 'reload') {
+        await page.keyboard.press('Escape');
+        await modal.waitFor({ state: 'hidden' });
+        await checkRoute(page);
+        await page.waitForFunction(isInternal => {
+          const images = [...document.querySelectorAll('#test-cards-grid .mq-card-art img')];
+          if (images.length !== (isInternal ? 12 : 5)) return false;
+          const expected = isInternal ? images.filter(img => {
+            const box = img.getBoundingClientRect();
+            return box.bottom > 0 && box.top < innerHeight;
+          }) : images;
+          return expected.length > 0 && expected.every(img => img.naturalWidth > 0);
+        }, internal);
+      }
     }
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ scenario, passed: true }));

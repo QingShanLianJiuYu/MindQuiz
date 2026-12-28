@@ -38,6 +38,20 @@ try {
     const isWebp=r=>r.url().endsWith('.webp');
     page.on('request',r=>{if(isWebp(r)) requests.push(new URL(r.url()).pathname);});
     page.on('response',r=>{if(isWebp(r)) responses.push(r);});
+    // At the first frame after removing the startup panel the destination must
+    // already cover the directory, even before the first two animation frames.
+    await page.addInitScript(() => {
+      const observer = new MutationObserver(() => {
+        const dialog = document.getElementById('test-modal');
+        if (!dialog || document.getElementById('mq-candidate-boot') ||
+            !dialog.querySelector('.mq-intro-grid')) return;
+        observer.disconnect();
+        const state = () => ({ className:dialog.className, opacity:getComputedStyle(dialog).opacity });
+        window.introFrames=[state()];
+        requestAnimationFrame(()=>window.introFrames.push(state()));
+      });
+      observer.observe(document,{childList:true,subtree:true});
+    });
     await page.goto(catalog+'tests/'+id+(id==='meeting-role'?'/':''));
     const modal=page.locator('#test-modal');
     const close=modal.locator('[data-action="close-modal"]').first();
@@ -63,6 +77,11 @@ try {
       assert.equal(requests.length,1);
       assert.equal(extraBytes,0);
     }
+    await page.waitForFunction(()=>window.introFrames?.length===2);
+    const frames=await page.evaluate(()=>window.introFrames);
+    await log({id,frames});
+    await page.waitForFunction(()=>getComputedStyle(document.getElementById('test-modal')).opacity==='1');
+    if(stage==='after') assert.deepEqual(frames.map(f=>f.opacity),['1','1']);
     if(id==='meeting-role') await page.screenshot({path:resolve(output,'intro.png')});
     if(id==='meeting-role') await close.press('Enter');
     else await page.keyboard.press('Escape');

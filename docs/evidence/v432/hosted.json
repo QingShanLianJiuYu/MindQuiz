@@ -1,0 +1,82 @@
+{
+  "source": "e418e06acc184ad7d77c2bc3d17b352612bdd229",
+  "job": 161808976747,
+  "groups": [
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "digest": "351d85d80f8bc995402db11bac6185bfe7329ec09eb215f11978013efc0597b2",
+      "verified": 44
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "digest": "351d85d80f8bc995402db11bac6185bfe7329ec09eb215f11978013efc0597b2",
+      "verified": 44
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "digest": "87c842c58a1c735abea526c904059c2ac3ef34662470e8ea07b71a1ef42a24c1",
+      "verified": 44
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "digest": "87c842c58a1c735abea526c904059c2ac3ef34662470e8ea07b71a1ef42a24c1",
+      "verified": 44
+    }
+  ],
+  "scenarios": [
+    "busy-save",
+    "busy-clear",
+    "busy-newer",
+    "busy-removed",
+    "busy-complete",
+    "update-denied",
+    "pending-off",
+    "pending-exit",
+    "pending-resave",
+    "pending-newer",
+    "pending-finish",
+    "removed-at-finish",
+    "expired-stale-start",
+    "expired-refused",
+    "busy-intro",
+    "busy-confirm",
+    "expired-local",
+    "expired-open",
+    "expired-replaced",
+    "save-again",
+    "idle-clear",
+    "idle-edit",
+    "intro",
+    "finish",
+    "finish-saved",
+    "edit",
+    "go-back",
+    "next-question",
+    "disable",
+    "restart",
+    "repeat-restart",
+    "revised-restart",
+    "revised-resume",
+    "cleared-resume",
+    "exit-continue",
+    "exit-confirm",
+    "exit-repeat",
+    "large-exit",
+    "exit-large",
+    "large-receipt",
+    "refused-clear",
+    "refused-replaced",
+    "refused-finish",
+    "late-removal"
+  ],
+  "relationship": [
+    "ok 1 - chromium relationship preview actual keyboard, privacy and identical invite at desktop",
+    "ok 2 - chromium relationship preview actual touch, short viewport, privacy and different outcome",
+    "ok 1 - webkit relationship preview actual keyboard, privacy and identical invite at desktop",
+    "ok 2 - webkit relationship preview actual touch, short viewport, privacy and different outcome"
+  ]
+}

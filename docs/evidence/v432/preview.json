@@ -1,0 +1,31 @@
+{
+  "source": "e418e06acc184ad7d77c2bc3d17b352612bdd229",
+  "run": 52319107354,
+  "job": 161808976747,
+  "cases": [
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "scope": "A",
+      "manifest": "351d85d80f8bc995402db11bac6185bfe7329ec09eb215f11978013efc0597b2",
+      "roles": 9,
+      "withdrawn": true,
+      "failureInView": true,
+      "pendingPreview": "fox",
+      "fallback": true,
+      "png": "93dc381e6959175476e356ae26fe33a00c1622aaa0a9204c6a4dd914564234fe"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "scope": "A",
+      "manifest": "351d85d80f8bc995402db11bac6185bfe7329ec09eb215f11978013efc0597b2",
+      "roles": 9,
+      "withdrawn": true,
+      "failureInView": true,
+      "pendingPreview": "fox",
+      "fallback": true,
+      "png": "1f49322e27e6c38c7799e6aa7b0dd57c6f615b603781cc43dfac4394ade0e982"
+    }
+  ]
+}

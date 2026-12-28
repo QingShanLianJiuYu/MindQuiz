@@ -1,0 +1,211 @@
+{
+  "job": 161808976747,
+  "run": 52319107354,
+  "source": "e418e06acc184ad7d77c2bc3d17b352612bdd229",
+  "groups": [
+    [
+      {
+        "scope": "A",
+        "engine": "chromium",
+        "version": "141.0.7390.37",
+        "digest": "351d85d80f8bc995402db11bac6185bfe7329ec09eb215f11978013efc0597b2"
+      },
+      {
+        "repeatRemoval": "clear-history",
+        "size": 100,
+        "x": 131,
+        "y": 760,
+        "clicks": [
+          "candidate-clear-history",
+          "candidate-remove-confirm"
+        ]
+      },
+      {
+        "repeatRemoval": "remove-one",
+        "size": 200,
+        "x": 296,
+        "y": 752,
+        "clicks": [
+          "candidate-remove-one",
+          "candidate-remove-confirm"
+        ]
+      },
+      {
+        "cancelled": 2,
+        "removed": 1,
+        "focusRechecked": true,
+        "batchInvalidated": true,
+        "draftPreserved": true
+      },
+      {
+        "draftLookup": true,
+        "initialReads": 0,
+        "queried": 5,
+        "resumable": 2,
+        "partial": true,
+        "invalidated": [
+          "update",
+          "same-page",
+          "remove",
+          "reload",
+          "expiry"
+        ],
+        "resumed": 2,
+        "writes": 0
+      }
+    ],
+    [
+      {
+        "scope": "A",
+        "engine": "webkit",
+        "version": "26.0",
+        "digest": "351d85d80f8bc995402db11bac6185bfe7329ec09eb215f11978013efc0597b2"
+      },
+      {
+        "repeatRemoval": "clear-history",
+        "size": 100,
+        "x": 133,
+        "y": 760,
+        "clicks": [
+          "candidate-clear-history",
+          "candidate-remove-confirm"
+        ]
+      },
+      {
+        "repeatRemoval": "remove-one",
+        "size": 200,
+        "x": 295,
+        "y": 752,
+        "clicks": [
+          "candidate-remove-one",
+          "candidate-remove-confirm"
+        ]
+      },
+      {
+        "cancelled": 2,
+        "removed": 1,
+        "focusRechecked": true,
+        "batchInvalidated": true,
+        "draftPreserved": true
+      },
+      {
+        "draftLookup": true,
+        "initialReads": 0,
+        "queried": 5,
+        "resumable": 2,
+        "partial": true,
+        "invalidated": [
+          "update",
+          "same-page",
+          "remove",
+          "reload",
+          "expiry"
+        ],
+        "resumed": 2,
+        "writes": 0
+      }
+    ],
+    [
+      {
+        "scope": "C",
+        "engine": "chromium",
+        "version": "141.0.7390.37",
+        "digest": "87c842c58a1c735abea526c904059c2ac3ef34662470e8ea07b71a1ef42a24c1"
+      },
+      {
+        "repeatRemoval": "clear-history",
+        "size": 100,
+        "x": 131,
+        "y": 760,
+        "clicks": [
+          "candidate-clear-history",
+          "candidate-remove-confirm"
+        ]
+      },
+      {
+        "repeatRemoval": "remove-one",
+        "size": 200,
+        "x": 296,
+        "y": 752,
+        "clicks": [
+          "candidate-remove-one",
+          "candidate-remove-confirm"
+        ]
+      },
+      {
+        "cancelled": 2,
+        "removed": 1,
+        "focusRechecked": true,
+        "batchInvalidated": true,
+        "draftPreserved": true
+      },
+      {
+        "draftLookup": true,
+        "initialReads": 0,
+        "queried": 5,
+        "resumable": 2,
+        "partial": true,
+        "invalidated": [
+          "update",
+          "same-page",
+          "remove",
+          "reload",
+          "expiry"
+        ],
+        "resumed": 2,
+        "writes": 0
+      }
+    ],
+    [
+      {
+        "scope": "C",
+        "engine": "webkit",
+        "version": "26.0",
+        "digest": "87c842c58a1c735abea526c904059c2ac3ef34662470e8ea07b71a1ef42a24c1"
+      },
+      {
+        "repeatRemoval": "clear-history",
+        "size": 100,
+        "x": 133,
+        "y": 760,
+        "clicks": [
+          "candidate-clear-history",
+          "candidate-remove-confirm"
+        ]
+      },
+      {
+        "repeatRemoval": "remove-one",
+        "size": 200,
+        "x": 295,
+        "y": 752,
+        "clicks": [
+          "candidate-remove-one",
+          "candidate-remove-confirm"
+        ]
+      },
+      {
+        "cancelled": 2,
+        "removed": 1,
+        "focusRechecked": true,
+        "batchInvalidated": true,
+        "draftPreserved": true
+      },
+      {
+        "draftLookup": true,
+        "initialReads": 0,
+        "queried": 5,
+        "resumable": 2,
+        "partial": true,
+        "invalidated": [
+          "update",
+          "same-page",
+          "remove",
+          "reload",
+          "expiry"
+        ],
+        "resumed": 2,
+        "writes": 0
+      }
+    ]
+  ]
+}

@@ -1,4 +1,5 @@
 /** UI rendering for the isolated MindQuiz candidate. The app owns actions and state. */
+import { whenCatalogVisible } from './productRoutes.js';
 import { candidateCharacterArt, candidateTopic } from './productArt.js';
 import { candidateWordmark, installCandidateBrand } from './productBrand.js';
 import { candidateCardLabel, candidateCardFields, candidatePublicUrl, renderCandidateCardPreview } from './productShare.js';
@@ -94,13 +95,19 @@ export function renderCandidateCatalog(tests, container) {
     const teaser = test.id === 'spirit-animal' && test.reportKind === 'character'
       ? '森林里天色渐暗，来时的路已经看不清。你会怎么走？' : test.summary;
     return `<button type="button" class="test-card mq-test${topic ? '' : ' mq-test-no-cover'}" data-action="open-intro" data-topic="${text(test.id)}" data-test-id="${text(test.id)}">
-      ${topic ? `<span class="mq-card-art" aria-hidden="true">${cover(topic.cover, 'mq-cover')}</span>` : ''}
+      ${topic ? `<span class="mq-card-art" aria-hidden="true"><img class="mq-cover" data-catalog-src="${text(topic.cover)}" alt="" width="780" height="520" decoding="async"></span>` : ''}
       <span class="mq-test-text"><span class="mq-category">${text(test.claimStatus)}</span><strong>${text(test.name)}</strong><span>${text(teaser)}</span></span>
       <span class="mq-metadata">${test.questions.length} 题 · 约 ${text(test.duration)} 分钟</span>
       <span class="mq-arrow" aria-hidden="true">→</span>
     </button>`;
   }).join('');
-  artworkFallback(container);
+  whenCatalogVisible(() => {
+    for (const image of container.querySelectorAll('img[data-catalog-src]')) {
+      image.src = image.dataset.catalogSrc;
+      delete image.dataset.catalogSrc;
+      artworkFallback(image.closest('.mq-test'));
+    }
+  });
 }
 
 export function stageBar(action = 'close-modal', label = '返回测试目录') {

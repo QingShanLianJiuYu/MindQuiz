@@ -8663,7 +8663,7 @@
         "MQD-248",
         "MQD-250"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "79ff2b11a16a5fe55a767e3e9bbbb50fb433fefb",
       "tested_code": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
       "acceptance": [
@@ -8690,12 +8690,13 @@
         "docs/evidence/v431/launch/five-webkit.jsonl",
         "docs/evidence/v431/launch/v32-chromium.jsonl",
         "docs/evidence/v431/launch/workbench-v5.jsonl",
-        "docs/evidence/v431/launch/probes/receipt.json"
+        "docs/evidence/v431/launch/probes/receipt.json",
+        "docs/evidence/v431/rollback/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "三入口前台实启、停止与资源核对通过。V4.27 ↔ V4.29 实测已保留，另做 V4.31 同址进退验证。本人验收独立。"
+      "next": "5dafa30 指南与 24a0428 的固定版 7f9d26f 三入口前台实启、托管 Windows 八入口与同址进退已核。MQD-116 仍阻塞，松键更新问题由 MQD-253 跟进。"
     },
     {
       "id": "MQD-250",
@@ -8751,7 +8752,7 @@
         "MQD-221",
         "MQD-229"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
       "tested_code": "e418e06acc184ad7d77c2bc3d17b352612bdd229",
       "acceptance": [
@@ -8773,12 +8774,18 @@
         "docs/evidence/v432/after/edges.jsonl",
         "docs/evidence/v432/large/events.jsonl",
         "docs/evidence/v432/independent/comparison.jsonl",
-        "docs/evidence/v432/independent/projected.jsonl"
+        "docs/evidence/v432/independent/projected.jsonl",
+        "docs/evidence/v432/hosted.json",
+        "docs/evidence/v432/views.json",
+        "docs/evidence/v432/lookup.json",
+        "docs/evidence/v432/disclosure.json",
+        "docs/evidence/v432/preview.json",
+        "docs/evidence/v432/progress.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "核对托管六项、回归证据及清单。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52319107354"
+      "next": "e418e06 两个清单与托管一致，六项均通过。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52319107354"
     },
     {
       "id": "MQD-252",
@@ -8800,18 +8807,53 @@
         "js/productView.js",
         "js/productRoutes.js",
         "scripts/internal-candidate/directory-images-extension.mjs",
-        "tests/ci/product-report-return-browser.mjs"
+        "tests/ci/product-report-return-browser.mjs",
+        "js/quizModal.js"
       ],
       "evidence": [
         "docs/evidence/v433/README.md",
         "docs/evidence/v433/before/five/events.jsonl",
         "docs/evidence/v433/before/v32/events.jsonl",
-        "docs/evidence/v433/before/preview-six.jsonl"
+        "docs/evidence/v433/before/preview-six.jsonl",
+        "docs/evidence/v433/after/five-chromium/events.jsonl",
+        "docs/evidence/v433/after/v32-chromium/events.jsonl",
+        "docs/evidence/v433/after/five-webkit/events.jsonl",
+        "docs/evidence/v433/after/v32-webkit/events.jsonl",
+        "docs/evidence/v433/after/six-503.jsonl",
+        "docs/evidence/v433/after/v32-503.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实测发现多请求并完成修复。六项内部版初稿收到 503 时重复解绑，已修复，续查两内核返回和快捷重开。"
+      "next": "两内核八组直达、两次503、Node 61 与两份 reload 路径通过。待核托管全套。"
+    },
+    {
+      "id": "MQD-253",
+      "stage": "V4.34",
+      "title": "收起本机摘要期间另一页替换结果，松键或释放指针仍应收起",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "核对旧结果后即使中途发生跨页更新，也不会因为松开同一次操作而意外展示新摘要。",
+      "depends_on": [
+        "MQD-250"
+      ],
+      "status": "RUNNING",
+      "started_from": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
+      "tested_code": null,
+      "acceptance": [
+        "两页虚构答卷，分别按住空格、鼠标准备收起，另一页真实替换。记录存储事件、焦点、按钮状态、释放后文本和历史原文。",
+        "若复现，首次操作保持撤回，另一次主动核对仍能打开。核对正常开关、按键重复、更新与取消。",
+        "复查焦点轮廓对提示行的影响。保留原有保存、清除、分享与评分语义。"
+      ],
+      "files": [],
+      "evidence": [
+        "docs/evidence/v434/README.md",
+        "docs/evidence/v434/before/record.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "固定体验复现两个受信任的松开点击重新展开狼。隔离初稿两次保持收起。继续检查修饰键、进度查找和主动开关。"
     }
   ]
 }
