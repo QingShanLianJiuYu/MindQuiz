@@ -2,7 +2,7 @@
 
 ## V4.23 · 取消保存
 
-[清除回执](evidence/v423/README.md)核对立即改选、拒绝删除和锁占用。保留[旧版历史断言失败](evidence/v422/README.md)与 [969d6a4 六组通过](evidence/v421/README.md)的独立记录。
+[最后一次选择](evidence/v423/intent/README.md)核对锁内拒绝、延迟回执和无锁返回值。[清除回执](evidence/v423/README.md)核对立即改选、拒绝删除和锁占用。保留[旧版历史断言失败](evidence/v422/README.md)与 [969d6a4 六组通过](evidence/v421/README.md)的独立记录。
 
 ## V4.22 · 社交恢复
 

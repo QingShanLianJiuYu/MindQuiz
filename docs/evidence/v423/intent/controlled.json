@@ -1,0 +1,197 @@
+{
+  "manifest": "8c283438855ef04da67db0d4f2aadc8222b6e5d06b2efa32a7846b6391063e05",
+  "node": "v22.24.0",
+  "realTimer": false,
+  "tests": [
+    "spirit-animal",
+    "communication-style",
+    "happiness-source",
+    "ei-person",
+    "meeting-role"
+  ],
+  "cases": [
+    {
+      "tests": 5,
+      "overlapping": 5,
+      "affected": 0,
+      "timing": "active",
+      "mode": "off",
+      "shared": true,
+      "selected": 1,
+      "retained": null,
+      "consent": false,
+      "checked": false,
+      "enabled": false,
+      "retry": false,
+      "ops": [
+        "write",
+        "clear"
+      ],
+      "receipt": "已清除本机草稿，仅限当前地址。",
+      "exit": "本次答题未保存的选择会在退出后丢失。",
+      "issue": []
+    },
+    {
+      "tests": 5,
+      "overlapping": 5,
+      "affected": 0,
+      "timing": "active",
+      "mode": "off-on",
+      "shared": true,
+      "selected": 2,
+      "retained": 2,
+      "consent": true,
+      "checked": true,
+      "enabled": true,
+      "retry": false,
+      "ops": [
+        "write",
+        "clear",
+        "write"
+      ],
+      "receipt": "本机已保存进度。同一地址可续答 24 小时。",
+      "exit": "已保存的本机进度若未改变，可以在测试介绍页继续。退出前会再次核对。",
+      "issue": []
+    },
+    {
+      "tests": 5,
+      "overlapping": 5,
+      "affected": 0,
+      "timing": "pending",
+      "mode": "off",
+      "shared": true,
+      "selected": 1,
+      "retained": null,
+      "consent": false,
+      "checked": false,
+      "enabled": false,
+      "retry": false,
+      "ops": [
+        "clear"
+      ],
+      "receipt": "已清除本机草稿，仅限当前地址。",
+      "exit": "本次答题未保存的选择会在退出后丢失。",
+      "issue": []
+    },
+    {
+      "tests": 5,
+      "overlapping": 5,
+      "affected": 0,
+      "timing": "pending",
+      "mode": "off-on",
+      "shared": true,
+      "selected": 2,
+      "retained": 2,
+      "consent": true,
+      "checked": true,
+      "enabled": true,
+      "retry": false,
+      "ops": [
+        "write"
+      ],
+      "receipt": "本机已保存进度。同一地址可续答 24 小时。",
+      "exit": "已保存的本机进度若未改变，可以在测试介绍页继续。退出前会再次核对。",
+      "issue": []
+    },
+    {
+      "tests": 5,
+      "overlapping": 5,
+      "affected": 5,
+      "timing": "active",
+      "mode": "denied-save-off",
+      "shared": true,
+      "selected": 2,
+      "retained": 1,
+      "consent": false,
+      "checked": false,
+      "enabled": false,
+      "retry": true,
+      "ops": [
+        "write",
+        "denied-write"
+      ],
+      "receipt": "旧进度未能清除。本页已停止保存。",
+      "exit": "未能清除旧进度。可继续答题并重试清除。未保存的选择会在退出后丢失。",
+      "issue": [
+        "latest-removal-not-applied"
+      ]
+    },
+    {
+      "tests": 5,
+      "overlapping": 5,
+      "affected": 5,
+      "timing": "active",
+      "mode": "denied-off-on",
+      "shared": true,
+      "selected": 2,
+      "retained": 1,
+      "consent": true,
+      "checked": false,
+      "enabled": false,
+      "retry": false,
+      "ops": [
+        "write",
+        "denied-clear"
+      ],
+      "receipt": "当前浏览器不能保存进度。可在本次会话完成测试。",
+      "exit": "本次答题未保存的选择会在退出后丢失。如有已保存的进度，可在测试介绍页查看。",
+      "issue": [
+        "latest-save-not-applied"
+      ]
+    },
+    {
+      "tests": 5,
+      "overlapping": 5,
+      "affected": 0,
+      "timing": "pending",
+      "mode": "other-changed",
+      "shared": true,
+      "selected": 1,
+      "retained": 3,
+      "consent": false,
+      "checked": false,
+      "enabled": false,
+      "retry": false,
+      "ops": [],
+      "receipt": "进度已在其他页面更改或清除。本页已停止保存。",
+      "exit": "本次答题未保存的选择会在退出后丢失。如有已保存的进度，可在测试介绍页查看。",
+      "issue": []
+    },
+    {
+      "tests": 5,
+      "overlapping": 5,
+      "affected": 0,
+      "timing": "pending",
+      "mode": "other-removed",
+      "shared": true,
+      "selected": 1,
+      "retained": null,
+      "consent": false,
+      "checked": false,
+      "enabled": false,
+      "retry": false,
+      "ops": [],
+      "receipt": "进度已在其他页面更改或清除。本页已停止保存。",
+      "exit": "本次答题未保存的选择会在退出后丢失。如有已保存的进度，可在测试介绍页查看。",
+      "issue": []
+    },
+    {
+      "tests": 5,
+      "overlapping": 5,
+      "affected": 0,
+      "timing": "pending",
+      "mode": "busy",
+      "shared": true,
+      "selected": 1,
+      "retained": 0,
+      "consent": false,
+      "checked": false,
+      "enabled": false,
+      "retry": true,
+      "ops": [],
+      "receipt": "本机进度正忙，未能清除。本页已停止保存，请稍后重试。",
+      "exit": "未能清除旧进度。可继续答题并重试清除。未保存的选择会在退出后丢失。",
+      "issue": []
+    }
+  ]
+}

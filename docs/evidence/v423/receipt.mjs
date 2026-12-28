@@ -11,7 +11,7 @@ assert.ok(artifact, 'Provide a standalone candidate directory and optionally its
 const root = resolve(artifact);
 const internal = existsSync(resolve(root, 'internal-manifest.json'));
 const manifest = await readFile(resolve(root, internal ? 'internal-manifest.json' : 'artifact-manifest.json'));
-const scripts = source ? pathToFileURL(resolve(source, 'scripts') + '/') : new URL('../../scripts/', import.meta.url);
+const scripts = source ? pathToFileURL(resolve(source, 'scripts') + '/') : new URL('../../../scripts/', import.meta.url);
 const server = internal
   ? await (await import(new URL('serve-internal-candidate.mjs', scripts))).startInternalCandidate(root, { profile: 'v32' })
   : await (await import(new URL('serve-candidate-artifact.mjs', scripts))).startCandidateArtifact({ root });

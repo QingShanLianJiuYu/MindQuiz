@@ -8125,7 +8125,8 @@
       "depends_on": [
         "MQD-234",
         "MQD-235",
-        "MQD-237"
+        "MQD-237",
+        "MQD-238"
       ],
       "status": "RUNNING",
       "started_from": "fd8bae75efe075b3906013b09dcdfd728466b861",
@@ -8161,7 +8162,7 @@
       "depends_on": [],
       "status": "RUNNING",
       "started_from": "94beb912e93019ef1240dc2133ab684ceb45d01c",
-      "tested_code": null,
+      "tested_code": "4a626e0e86bba382cf8c31b1a5de4270e25acbda",
       "acceptance": [
         "先保存再改选，上一写入未结束时取消，成功后显示已清除，失败或占用时提示并可重试，不残留忙状态",
         "两页核对字节、确认弹窗和刷新续答，确保其他页的新进度不被删除，保留只按最新意愿操作",
@@ -8182,7 +8183,41 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。五项 8c283438 双内核各三条及 35 条模拟通过。核查托管四组各 44 条、历史与实际交付。"
+      "next": "已实现待验证。4a626e0 已能显示清除结果。下一步验含 MQD-238 的两种制品与四组 44 条。"
+    },
+    {
+      "id": "MQD-238",
+      "stage": "V4.23",
+      "title": "同一把锁中前一次操作被拒后，仍执行最后一次明确选择",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "改选时一次写入失败，再取消仍应尝试清除。删除被拒后重新勾选仍应能保存。保护另一页的新值。",
+      "depends_on": [
+        "MQD-237"
+      ],
+      "status": "RUNNING",
+      "started_from": "4a626e0e86bba382cf8c31b1a5de4270e25acbda",
+      "tested_code": null,
+      "acceptance": [
+        "在真实浏览器中控制锁释放时点，复现单次写入拒绝后再清除和单次清除拒绝后再保存",
+        "最后要求清除则刷新无草稿，重新勾选则续答最后选择。新请求才允许再次提交，真实冲突或失锁绝不覆盖",
+        "补无锁、删除或改写、原值恢复对照，核对五项模拟、两内核与静态制品"
+      ],
+      "files": [
+        "js/productStorage.js",
+        "tests/ci/product-storage.test.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v423/intent/README.md",
+        "docs/evidence/v423/intent/chromium.jsonl",
+        "docs/evidence/v423/intent/webkit.jsonl",
+        "docs/evidence/v423/intent/after.json",
+        "docs/evidence/v423/intent/edges.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。4a626e0 改后五项 b5d68898，两内核均能真正清除或续答 D。核对完整托管、原命令与换版情况。"
     }
   ]
 }

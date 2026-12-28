@@ -53,7 +53,18 @@ async function run(test,mode) {
   assert.equal(state().retained,0);
   assert.match(receipt.textContent,/已保存/);
   queued=mode.startsWith('pending');
-  select(1);
+  // A slow host can deschedule the test itself past the release timer.
+  // Hold that timer in the active cases only. Keep the overlap assertion.
+  let release;
+  const timer = globalThis.setTimeout;
+  if (mode.startsWith('active')) {
+    globalThis.setTimeout = (callback, ms) => {
+      assert.equal(ms, 16);
+      release = callback;
+    };
+  }
+  try { select(1); } finally { globalThis.setTimeout = timer; }
+  if (mode.startsWith('active')) assert.equal(typeof release, 'function');
   const afterChange=state();
   const change=a.draftWrite;
   if(mode.startsWith('settled'))await change;
@@ -64,6 +75,7 @@ async function run(test,mode) {
   const clearing=toggle(false);
   const shared=change===a.draftWrite;
   if(queued)lock();
+  release?.();
   assert.equal(shared,!mode.startsWith('settled'));
   await Promise.all([clearing,change]);
   const final=state();

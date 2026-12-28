@@ -73,8 +73,14 @@ function updateDraft(test, cursor, next) {
   if (!cursor || cursor.raw === undefined) return false;
   if (cursor.conflict) return 'changed';
   const key = draftPrefix + test.id;
+  function matches() {
+    if (localStorage.getItem(key) === cursor.raw) return true;
+    // A new call can arrive before the lock manager delivers this result.
+    cursor.conflict = true;
+    return false;
+  }
   function commit() {
-    if (localStorage.getItem(key) !== cursor.raw) return 'changed';
+    if (!matches()) return 'changed';
     if (next !== null) localStorage.setItem(key, next);
     else if (cursor.raw !== null) {
       localStorage.removeItem(key);
@@ -89,7 +95,7 @@ function updateDraft(test, cursor, next) {
   if (cursor.batch) {
     const batch = cursor.batch;
     batch.commit = commit;
-    if (batch.active) batch.flush();
+    if (batch.holding && batch.result !== 'changed') batch.flush();
     return batch.done;
   }
   const batch = {
@@ -100,13 +106,15 @@ function updateDraft(test, cursor, next) {
       } catch {
         this.result = false;
       }
-      this.active = this.result === true;
     },
   };
   cursor.batch = batch;
   async function write() {
     const locks = globalThis.navigator?.locks;
     if (!locks) {
+      // Synchronous fallback. A second call needs its own receipt even
+      // before the microtask returning this result has run.
+      delete cursor.batch;
       batch.flush();
       return batch.result;
     }
@@ -116,12 +124,15 @@ function updateDraft(test, cursor, next) {
       // Missing this lock says nothing about the bytes. Stop this attempt
       // to write, but let an explicit retry compare the same original value.
       if (!lock) return 'busy';
+      // A refused operation does not release the lock. Only a new request
+      // may try again, comparing bytes again. A conflict ends all writes.
+      batch.holding = true;
       batch.flush();
-      if (batch.active) await new Promise(resolve => setTimeout(resolve, 16));
-      batch.active = false;
+      if (batch.result === true) await new Promise(resolve => setTimeout(resolve, 16));
+      batch.holding = false;
       delete cursor.batch;
       if (batch.result !== true) return batch.result;
-      return localStorage.getItem(key) === cursor.raw ? true : 'changed';
+      return matches() ? true : 'changed';
     });
   }
   batch.done = write().catch(() => false).then(result => {
