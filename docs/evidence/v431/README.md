@@ -35,3 +35,9 @@ MQ_INTERNAL_WEBKIT=1 node tests/ci/product-summary-conflicts-browser.mjs "$V32" 
 ```
 
 十二项 WebKit 完整脚本第二轮也过五组，replace 和 saved-replace 在点击「开始答题」时超时，尚未执行对应替换。两轮均保留 8000 ms。读取失败后重试的 saved-unreadable 两轮均过。不能把两个局部通过组合成完整通过。
+
+## 托管复查
+
+[7f9d26f 六项通过](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52315134266/job/161795332471)。提取同一任务日志，交叉核对五项 8bd6e330 和十二项 c03e877a，Chromium 141 与 WebKit 26 各一组。每一组[单项与并列历史、七种摘要冲突](disclosure.json)均完整通过。连续按键期间收起，主动再按才显示狼。保留上面本地两次超时的记录，托管结果不能说明本地超时的成因。
+
+同次运行还核对了[进度并发](hosted.json)、[续答核对](lookup.json)、[报告视图](views.json)、[角色下载](preview.json)和[工作台重复导出](progress.json)。[指南 5dafa30 对应的托管 Windows](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52317749705/job/161804308176) 八个入口均按[各自固定来源与摘要](windows.json)核对。首页 200、外部 Host 403、POST 405，仅回环。工作台以十二项为底座，同屏练习保持独立来源。负责人验收仍独立待办。

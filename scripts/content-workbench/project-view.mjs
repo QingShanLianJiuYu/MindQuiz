@@ -55,6 +55,8 @@ const reportFormats = {
   change("test.reportKind === 'character'", "test.reportKind === 'workbench'", 3);
   change("test.reportKind === 'communication'", "test.reportKind === 'workbench'");
   change('candidateCharacterArt(winner.key)', 'candidateTopic(winner.asset)?.cover');
+  // D has no reflection reports and does not project their citation helper.
+  change("key === 'example' ? recallSource(test, winner) : ''", "''");
   change('的原创角色插画', '的主题插画');
   change('草稿和摘要需主动保存到本机。浏览器后退或刷新时，未保存的选择会丢失。', '本次作答仅在当前页面有效。退出或刷新后清除。');
   const tools = view.match(/<div class="mq-report-tools">[\s\S]*?\$\{notice\(message\)\}\s*<\/div>/gu);

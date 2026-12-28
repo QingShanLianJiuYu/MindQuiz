@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.32 研发与 V4.31 固定版
+
+[V4.32 本地](evidence/v432/README.md) 44 项、4096 种理论答卷、60 次旧版渲染与两内核实答。三份独立测试制品不变。[V4.31 托管](evidence/v431/README.md)六项及 Windows 八入口通过。本地十二项 WebKit 两次各过五组的结果单列。
+
 ## V4.31 固定前检查
 
 两条指南断言已通过。[清单](evidence/v431/profiles.json)固定到 7f9d26f，工作台核对编辑器 947047a9。独立制品 [52315134266](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52315134266) 增加了十二项的完整摘要冲突。WebKit 两次本地记录均有超时，见[运行记录](evidence/v431/README.md)。

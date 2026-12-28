@@ -8684,12 +8684,13 @@
         "docs/evidence/v430/compare.json",
         "docs/evidence/v431/compare.json",
         "docs/evidence/v431/profiles.json",
-        "docs/evidence/v431/owner-guide.json"
+        "docs/evidence/v431/owner-guide.json",
+        "docs/evidence/v431/windows.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。核对 7f9d26f、脚本 24a0428 和指南的对应关系，再核托管 Windows 八入口及五项、十二项、工作台实际启动、回退与停止。MQD-116 独立继续。"
+      "next": "5dafa30 Windows 八入口已过。按 24a0428 检查 7f9d26f 的五项、十二项及工作台启动和停止。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52317749705"
     },
     {
       "id": "MQD-250",
@@ -8699,7 +8700,7 @@
       "priority": "P1",
       "user_value": "用键盘收起历史或另一页更新结果后，松键前不会意外再次公开旧摘要或换入的新摘要。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "52b3aaa3f5ac62206858c3bdd241721dcb84f7fd",
       "tested_code": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
       "acceptance": [
@@ -8721,12 +8722,18 @@
         "docs/evidence/v431/local/v32-chromium.jsonl",
         "docs/evidence/v431/compare.json",
         "docs/evidence/v431/local/history-chromium.jsonl",
-        "docs/evidence/v431/local/history-webkit.jsonl"
+        "docs/evidence/v431/local/history-webkit.jsonl",
+        "docs/evidence/v431/hosted.json",
+        "docs/evidence/v431/disclosure.json",
+        "docs/evidence/v431/lookup.json",
+        "docs/evidence/v431/views.json",
+        "docs/evidence/v431/preview.json",
+        "docs/evidence/v431/progress.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。7f9d26f 工作台无变动。核对 WebKit 首轮等待超时、单独重跑及两目录托管。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52315134266"
+      "next": "7f9d26f 托管两目录两内核的七项摘要冲突、历史收起和主动再按完整通过。本地十二项 WebKit 两轮各五项通过，开始答题超时保留独立记录。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52315134266"
     },
     {
       "id": "MQD-251",
@@ -8756,12 +8763,17 @@
       "evidence": [
         "docs/evidence/v432/README.md",
         "docs/evidence/v432/before/events.jsonl",
-        "docs/evidence/v432/before/choices.jsonl"
+        "docs/evidence/v432/before/choices.jsonl",
+        "docs/evidence/v432/after/events.jsonl",
+        "docs/evidence/v432/after/edges.jsonl",
+        "docs/evidence/v432/large/events.jsonl",
+        "docs/evidence/v432/independent/comparison.jsonl",
+        "docs/evidence/v432/independent/projected.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。隔离副本中报告和独立投影两处修改，新增断言由红转绿。待实跑改后报告、对照 4096 种组合、工作台和独立测试。"
+      "next": "本地对照 4096、旧版 60、独立 23、Node 44、两内核各六份与另两份复制下载历史已验。待核本次提交托管与清单。"
     }
   ]
 }

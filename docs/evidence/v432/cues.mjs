@@ -22,7 +22,7 @@ const site = internal
 const pairs=[
   ['121323','121221','achievement',6,'一件事情有了进展',12],
   ['112423','112213','serenity',5,'从容做完之后还能停下来休息',9],
-  ['134121','134232','relational',6,'和熟悉的人自在相处',null],
+  ['134121','134232','relational',6,'和熟悉的人自在相处',9],
 ];
 try {
   const errors=[];
@@ -74,6 +74,19 @@ try {
       assert.ok(dimensions[1]<=dimensions[0]);
       await list.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
       await page.screenshot({path:resolve(out,code+'.png')});
+      if (expected) {
+        await block.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+        const layout=await cue.evaluate(el=>{
+          const r=el.getBoundingClientRect();
+          const range=new Range();
+          range.selectNodeContents(el.firstChild);
+          const rects=[...range.getClientRects()];
+          return {top:r.top,bottom:r.bottom,lines:rects.length,inWindow:r.top>=0&&r.bottom<=innerHeight};
+        });
+        assert.ok(layout.inWindow);
+        assert.equal(layout.lines,1);
+        if (internal) await page.screenshot({path:resolve(out,code+'-cue.png')});
+      }
       await detail.locator('summary').press('Enter');
       const breakdown=await detail.locator('li').allInnerTexts();
       if (code===recall) assert.ok(breakdown.some(s=>s.includes(choice)&&s.includes('主分 +3')));

@@ -18,6 +18,8 @@ test('D preserves the product engine, attempt lifecycle and report builder verba
   assert.ok(content.startsWith(source.slice(fn.start, fn.end)));
   assert.doesNotMatch(content, /candidateTests|defineCandidate|createSocialRecovery|createTeamContribution/);
   assert.doesNotMatch(files.get('js/productView.js').toString(), /candidate-(?:save|share)|renderCandidateHistory/);
+  // The standalone view has no question bank or memory citation helper.
+  assert.doesNotMatch(files.get('js/productView.js').toString(), /recallSource|data-recall-source/);
   assert.deepEqual([...files.keys()].filter(path => path.endsWith('.webp')).sort(),
     ['assets/p02-r02/everyday.webp', 'assets/p03-r01/social-recovery.webp']);
   for (const [path, bytes] of files) {
@@ -37,5 +39,6 @@ test('D rejects projection drift and an unregistered illustration', async () => 
   assert.throws(() => projectContent('export function other() {}'), /buildCandidateReport/);
   assert.throws(() => projectView(view.replace('candidateCharacterArt(winner.key)', 'null')), /Unexpected product view/);
   assert.throws(() => projectView(view.replace('class="mq-report-tools"', 'class="tools"')), /Unexpected report tools/);
+  assert.throws(() => projectView(view.replace('recallSource(test, winner) :', 'unexpectedCue() :')), /Unexpected product view/);
   await assert.rejects(runtimeFiles(['../assets/p02-r02/everyday.webp']), assert.AssertionError);
 });

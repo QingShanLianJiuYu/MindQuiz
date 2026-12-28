@@ -14,3 +14,24 @@
 node docs/evidence/v432/check.mjs "$FIVE"
 node docs/evidence/v432/cues.mjs "$FIVE" "$NEW" before
 ```
+
+## 修改后
+
+回看提示只补一条缺少的回忆主分，已在前两条里的不重复。若第 5、6 题都能佐证，按题序展示第 5 题。探索方向原有的选择提示不变。修改只涉及幸福来源第五版的显示，不改答卷、题库、报告对象或存储格式。
+
+- [推进 121221](after/121221.png)、[安静 112213](after/112213.png)、[连接 134232](after/134232.png) 可直接看见题号、主分和所选原文。[原型](independent/first-layout.png)中分值被单独挤到下一行，改成题号和分值在同一行，选项另起一行。[大字推进](large/121221-cue.png)、[安静](large/112213-cue.png)、[连接](large/134232-cue.png) 均已检查。
+- [Chromium 141 五项](after/events.jsonl) 375 × 812 和 [WebKit 26 十二项](large/events.jsonl) 320 × 640、根字号 200%，各完成六份，详情可用回车展开和收起。窄屏题号与分值在同一行，选择不截断。两组无脚本异常、未写存储。
+- [另两次键盘实答](after/edges.jsonl)核对并列报告的复制按钮，模拟剪贴板仅收到行动正文。两个真实下载均与各自画布逐字节相同，也与对方相同，文件名 mindquiz-happiness-source.png。返回后主动保存第二份，重新加载本机历史，两个并列方向与通用建议仍可读，摘要没有新增选项，打开两条建议均未改写摘要。
+- [独立对照](independent/comparison.jsonl)的 4096 种理论答卷中，624 份正文各补一条，357 次第 5 题、267 次第 6 题。去掉新增引用后全部页面一致，其余 3472 份原样。报告对象不变。另以 15 份答卷分别渲染第一至四版，共 60 次旧版输出未变。
+- 初次新增断言在原实现的 121221 上失败。工作台独立测试只提取部分函数，直接套用会在[全部 23 个用例](independent/initial.jsonl)引用未定义函数。投影时严格去掉这一个调用，标记漂移则构建失败。[复核](independent/projected.jsonl)三份独立测试共 23 例与旧版相同。另行构建、校验并逐文件比较三套独立制品，均与 7f9d26f 相同。四套 Node 测试合计 44 通过。
+
+在源码根目录，用 7f9d26f 检出目录作为 OLD，新构建目录作为 FIVE 和 V32，NEW 与 LARGE 使用未创建的新路径。
+
+```sh
+node --test --test-concurrency=1 tests/ci/{product-content,workbench-runtime,workbench-build,workbench-isolation}.test.mjs
+node docs/evidence/v432/independent/lookback.mjs "$OLD" .
+node docs/evidence/v432/independent/projected-check.mjs "$OLD" .
+node docs/evidence/v432/cues.mjs "$FIVE" "$NEW" after
+node docs/evidence/v432/cues.mjs "$V32" "$LARGE" after webkit
+node docs/evidence/v432/edges.mjs "$FIVE"
+```

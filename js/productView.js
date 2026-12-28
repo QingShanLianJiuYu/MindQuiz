@@ -325,6 +325,17 @@ function reportArtwork(winner) {
   return art ? `<figure class="mq-result-art">${cover(art, 'mq-cover', `${winner.name}的原创角色插画`)}</figure>` : '';
 }
 
+// The first two examples can both be wishes. Show the memory behind
+// the look-back prompt without changing the saved report or ranking.
+function recallSource(test, winner) {
+  if (test.versions?.report !== 'happiness-source-p02-r02-report-v5' ||
+      winner.key === 'freedom' || winner.preferenceOnly || winner.secondaryRecall) return '';
+  const memory = winner.basis?.contributions.find(row =>
+    row.primary && ['H-01', 'H-05', 'H-06'].includes(row.questionId));
+  if (!memory || winner.evidence.some(row => row.optionId === memory.optionId)) return '';
+  return `<span class="mq-hint" data-recall-source>第 ${memory.questionNumber} 题 · 主分 +${memory.weight}<br>你选了「${text(memory.text)}」。</span>`;
+}
+
 function reportEntry(test, winner, format, tied) {
   const roleCaption = test.reportKind === 'character' && winner.headline !== winner.name ? winner.headline : '';
   const score = winner.basis && scoreExplanation(test, winner);
@@ -359,7 +370,7 @@ function reportEntry(test, winner, format, tied) {
       winner.basis.contributions.find(row => row.primary && row.questionId === winner.decisionFrom);
     const source = decision
       ? `<span class="mq-hint" data-decision-source>第 ${decision.questionNumber} 题也选了「${text(decision.text)}」，主分 +${decision.weight}。</span>`
-      : '';
+      : key === 'example' ? recallSource(test, winner) : '';
     const content = key === 'evidence' ? reportEvidence(test, winner.evidence, winner.basis) :
       `<p${key === 'action' && choices ? ' aria-live="polite" aria-atomic="true"' : ''}>${text(winner[key])}</p>`;
     return `<section class="mq-report-block${key === 'action' ? ' mq-action-note' : ''}" data-report-block="${key}">

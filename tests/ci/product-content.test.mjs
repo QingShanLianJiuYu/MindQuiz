@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { allTests } from '../../js/data.js';
+import { renderCandidateResult } from '../../js/productView.js';
 import { candidateTopic } from '../../js/productArt.js';
 import { buildCandidateReport, getCandidateTest, listCandidateTests } from '../../js/productContent.js';
 import { candidateCardFields, candidateConversation } from '../../js/productShare.js';
@@ -475,6 +476,43 @@ test('a character scene starts with a visible contribution, even for a tie or a 
   assert.deepEqual(shared.map(x => x.key), ['dolphin', 'lion']);
   assert.notEqual(shared[0].action, shared[1].action);
   assert.notEqual(shared[0].example, shared[1].example);
+});
+
+test('reflection cites the first unshown primary memory only when asking to look back', () => {
+  function show(digits, key, edition = 5) {
+    const quiz = getCandidateTest('happiness-source');
+    const letters = [...digits].map((d, i) => quiz.questions[i].options[Number(d) - 1].id.at(-1)).join('');
+    const { engine, result } = complete({ testId: quiz.id, letters });
+    const source = { ...quiz, versions: { ...quiz.versions, report: 'happiness-source-p02-r02-report-v' + edition } };
+    const report = buildCandidateReport(source, result, engine.answers);
+    const container = { dataset: {}, querySelectorAll: () => [] };
+    const before = structuredClone(report);
+    renderCandidateResult(source, report, container);
+    assert.deepEqual(report, before);
+    const section = container.innerHTML.split('data-result-key="' + key + '">')[1].split('</article>')[0];
+    return section.split('<details')[0];
+  }
+  for (const [wish, memory, key, item, answer] of [
+    ['121323', '121221', 'achievement', 6, '一件事情有了进展'],
+    ['112423', '112213', 'serenity', 5, '从容做完之后还能停下来休息'],
+    ['134121', '134232', 'relational', 6, '和熟悉的人自在相处'],
+  ]) {
+    const prior = show(wish, key);
+    const current = show(memory, key);
+    assert.match(prior, /想象一个你期待的片段/);
+    assert.doesNotMatch(prior, /data-recall-source/);
+    assert.equal(current.match(/data-recall-source/g)?.length, 1, memory);
+    assert.match(current, new RegExp('回看一个近期片段.*?第 ' + item + ' 题 · 主分 [+]3<br>你选了「' + answer + '」', 's'));
+    assert.deepEqual(current.match(/data-option-id="[^"]+"/g), prior.match(/data-option-id="[^"]+"/g));
+    assert.doesNotMatch(show(memory, key, 4), /data-recall-source/);
+  }
+  const both = show('111331', 'achievement');
+  assert.match(both, /data-recall-source[^>]*>第 5 题/);
+  assert.doesNotMatch(both, /一件事情有了进展/);
+  assert.doesNotMatch(show('311414', 'serenity'), /data-recall-source/);
+  const separate = show('143113', 'freedom');
+  assert.match(separate, /data-decision-source/);
+  assert.doesNotMatch(separate, /data-recall-source/);
 });
 
 test('reflection v5 distinguishes novelty, choice and a mix, including primary answers below the fold', () => {
