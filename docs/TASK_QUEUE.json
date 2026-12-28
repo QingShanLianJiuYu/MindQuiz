@@ -8379,9 +8379,9 @@
         "MQD-243",
         "MQD-244"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "5ac61022a22fe007146bbb35eb44dcc68894c257",
-      "tested_code": null,
+      "tested_code": "0fcd48d78d82debf7073eaaa824b8e966c83016c",
       "acceptance": [
         "从干净提交重建并校验六套清单，五项和十二项与实测目录全部一致，工作台来源和同屏练习隔离，历史及进度同源回退可重进",
         "保留上一版精确脚本与指南，当前远端脚本及其摘要、受测产品和浏览器资源一致，实启、实答、下载、停止并检查清理",
@@ -8401,12 +8401,16 @@
         "docs/evidence/v427/README.md",
         "docs/evidence/v427/profiles.json",
         "docs/evidence/v427/owner-guide.json",
-        "docs/evidence/v427/windows.json"
+        "docs/evidence/v427/windows.json",
+        "docs/evidence/v427/launch/five-webkit.jsonl",
+        "docs/evidence/v427/launch/five-history-confirm.jsonl",
+        "docs/evidence/v427/launch/v32-chromium.jsonl",
+        "docs/evidence/v427/launch/workbench-v5.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。0fcd48d，脚本 cee9cf2，指南 79c912f。Windows 八入口通过，继续核对 Linux 原命令下载、实答和清理。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52307156702"
+      "next": "0fcd48d / cee9cf2 / 79c912f。托管 Windows 八入口和 Linux 原命令的五项、十二项及工作台实启、答题和停止通过。新发现的工作台误核对另查 MQD-248，交付结论不代替本人验收。"
     },
     {
       "id": "MQD-243",
@@ -8522,7 +8526,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。184 项与两内核实下载、撤回和重试通过。对照本次产品提交检查托管与干净复建。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52304794179"
+      "next": "已实现待验证。d2dd111 托管第一次五组通过，独立制品安装依赖 21 分 23 秒，浏览器首项被取消。只重跑该任务。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52304794179"
     },
     {
       "id": "MQD-246",
@@ -8534,7 +8538,7 @@
       "depends_on": [],
       "status": "RUNNING",
       "started_from": "d2dd1112e1fc8a125feea75bcfc9c81f9ac9d0b3",
-      "tested_code": null,
+      "tested_code": "79ff2b11a16a5fe55a767e3e9bbbb50fb433fefb",
       "acceptance": [
         "已保存后改选，新锁尚未获得时只有等待提示。已选内容、忙状态和实际旧字节保持一致，清除意愿变更时不被覆盖",
         "真实写入成功后恢复新选项，另一页持锁或写入前刷新恢复原选项。锁忙时明确没有保存本次选择",
@@ -8554,7 +8558,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。js/main.js、js/productStorage.js 与两份测试。190 项通过，五项 29055d4a 和十二项 2e42260a 原文及界面核对通过。待托管、WebKit 宽屏反序对照及同址回退。"
+      "next": "已实现待验证。js/main.js、js/productStorage.js 与两份测试。190 项通过，五项 29055d4a 和十二项 2e42260a 原文及界面核对通过。待托管、WebKit 宽屏反序对照及同址回退。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52308323832"
     },
     {
       "id": "MQD-247",
@@ -8566,7 +8570,7 @@
       "depends_on": [],
       "status": "RUNNING",
       "started_from": "d2dd1112e1fc8a125feea75bcfc9c81f9ac9d0b3",
-      "tested_code": null,
+      "tested_code": "79ff2b11a16a5fe55a767e3e9bbbb50fb433fefb",
       "acceptance": [
         "延迟交还已经释放的锁结果，另一页实际改写或清除，旧页收到可信事件后不显示保存成功、取消保留勾选，本页作答保留",
         "先收到回执再变动的对照仍撤下提示。刷新实际恢复另一页的值或无草稿，旧页不覆盖另一页",
@@ -8586,7 +8590,36 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。js/main.js、js/productStorage.js 与两份测试。190 项通过，五项 29055d4a 和十二项 2e42260a 原文及界面核对通过。待托管、WebKit 宽屏反序对照及同址回退。"
+      "next": "已实现待验证。js/main.js、js/productStorage.js 与两份测试。190 项通过，五项 29055d4a 和十二项 2e42260a 原文及界面核对通过。待托管、WebKit 宽屏反序对照及同址回退。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52308323832"
+    },
+    {
+      "id": "MQD-248",
+      "stage": "V4.30",
+      "title": "别让另存时的第二次点击替作者核对下载",
+      "track": "B",
+      "priority": "P1",
+      "user_value": "即使下载被阻止，重复点按另存后仍有机会取消切换并找回编辑内容。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "79ff2b11a16a5fe55a767e3e9bbbb50fb433fefb",
+      "tested_code": null,
+      "acceptance": [
+        "320×568 校验失败后同位置两击，第二击确实命中核对按钮仍保持待核对、离开保护和切换警告，取消后两个字段完整",
+        "核对真实鼠标、触摸、禁用下载、单击对照和连续三次。允许下载时原件可读，单独明确核对后可正常切换。保留完整稿与旧快照的核对能力",
+        "工作台两种内核及编辑、校验、导出、重载回归。确认默认五项、十二项、独立制品不带编辑器修改"
+      ],
+      "files": [
+        "scripts/content-workbench/editor.js",
+        "tests/ci/workbench-progress-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v430/before/README.md",
+        "docs/evidence/v430/before/pair.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已在 79ff2b1 复现 161 ms 误核对。先增加导出未完成稿的失败断言，再拦截同点重复核对，保持另一次有意确认。"
     }
   ]
 }

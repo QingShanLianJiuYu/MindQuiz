@@ -72,3 +72,10 @@ node --test --test-concurrency=1 tests/ci/{quiz-attempt-lifecycle,product-storag
 该体验不含后续[分享修复](../v428/README.md)和[保存回执改动](../v429/README.md)。请等预览加载完成后再下载，改选后通过站内退出核对进度，避免在两页同时编辑同一题。
 
 [Windows 52307156702](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52307156702) 实际检出 [79c912f](https://github.com/QingShanLianJiuYu/MindQuiz/commit/79c912faf5ad6f0f8f4cdee5b80b394b07f7d475)。PowerShell 7.6.11，核对[八组输出](windows.json)的产品、清单、入口、文件数及 HTTP 200、403、405。默认五项构建的是 0fcd48d，46 个文件。未代签负责人实机。
+
+## 原命令实启
+
+对照 [79c912f 指南](https://github.com/QingShanLianJiuYu/MindQuiz/blob/79c912faf5ad6f0f8f4cdee5b80b394b07f7d475/docs/RC15.md)。Linux PowerShell 7 在三个新的临时目录按原命令下载并核对脚本，用普通启动参数，分别选择 five、v32、workbench。每次确认检出、制品清单、资源字节和页面，最后向原终端发送 Ctrl+C。三组均退出码 0，监听关闭并清理临时目录，见[实启回执](owner-guide.json)。
+
+- 五项 [Chromium](launch/five-chromium.jsonl)、[WebKit](launch/five-webkit.jsonl) 与[内部十二项](launch/v32-chromium.jsonl)实答、分享、撤回、历史及续答。对照清单核对实际脚本和样式。另查[沟通](launch/five-communication-v5.jsonl)、[社交恢复](launch/five-social.jsonl)、[团队和进度](launch/five-team-progress.jsonl)、[连点确认](launch/five-history-confirm.jsonl)。
+- [工作台编辑器资源](launch/workbench-assets.json)及[旧稿迁移](launch/workbench-v5.jsonl)已核对。本次交付不含后续发现的[误核对保护](../v430/before/README.md)。另存时避免连续点击，切换前请实际打开导出文件检查。
