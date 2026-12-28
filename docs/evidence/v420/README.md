@@ -41,3 +41,11 @@ node tests/ci/product-draft-conflicts-browser.mjs "$FIVE"
 [干净恢复与回退](rollback/README.md)完整历史检出 c898c36，核对两版各 46 个文件及同地址切换时的 24 份实际响应。V4.18 读取新摘要[仅显示版本与名称](rollback/418-v4-history.png)，再升回 V4.20 [恢复通用行动](rollback/420-v4-history.png)，三次续答的两题选择与过期时间不变。
 
 固定命令第一次 five 启动中的回答、两份下载与历史已跑完两内核，补验在创建第二页时报 Playwright 的 Please use browser.newContext()，未走到正常 Ctrl+C。补验独立创建同源上下文后 v32 已验证六份实际资源、持锁后主动重试、两题续答及换句，正常停止。保留首次失败，five 重新下载启动后再计。
+
+### 最终固定命令复测
+
+[Windows 八入口](windows.json)逐项核对回环、外部 Host 拒绝、POST 拒绝及静态文件数。[三次前台启动](owner-guide.json)用指南 c898c36 的原始代码块，只替换范围。在 Linux PowerShell 7.4.19 的中文空格目录下载并校验，实际回环 GET 返回 200。逐次发 Ctrl+C，进程返回 0，端口关闭，测试临时目录移除。五项记录取新建目录重跑，未合并第一次失败过程。
+
+- 五项 [Chromium](launch/five-chromium.jsonl)、[WebKit](launch/five-webkit.jsonl) 各实答、修改、恢复两题，核实狐狸纯辅 7 分、保存摘要与两张实际下载图。[十二项 Chromium](launch/v32-chromium.jsonl)核对独立目录和续答。三次各检查浏览器收到的 7 份样式及脚本。
+- [五项](launch/five-retry.jsonl)和[十二项](launch/v32-retry.jsonl)另各核 6 份响应，真实双页锁释放后主动重试、刷新续答两题，交卷清稿。444314 的[第六题练习](launch/opener.png)使用替身剪贴板，分享预览不显示练习，历史只保留通用建议。
+- [工作台](launch/workbench.jsonl)核查入口与脚本字节、错误权重拒绝、旧稿操作、真实导出与恢复。开发版后续变动不在本次启动范围。MQD-116、真机和正式批准保持原状态。
