@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.16 · 从答卷到固定入口
+
+在 40796d0 干净检出运行 `npm ci --prefix scripts/candidate-build`，以 [RC15](RC15.md) 核对[清单](evidence/v416/profiles.json)和[脚本摘要](evidence/v416/owner-guide.json)。六套制品都已复建并回验，五项、十二项逐文件匹配对照目录。[选项覆盖](evidence/v416/README.md)与[托管 Linux](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52271121170)分开查。指南改变后运行 `node --test tests/ci/product-storage.test.mjs tests/ci/internal-candidate.test.mjs tests/ci/candidate-guide.test.mjs`。须另核 Windows 日志内的实际来源与清单，不能只看检出版本。
+
 ## V4.15 · 同一份草稿的竞争
 
 MQD-224 在下方 V4.14 命令基础上增加四个场景，每个引擎每份制品共 32 个。使用同源双页和原生锁，检查两端原文、另一页释放后更换选项并续答、最后一题删除被拒和旧介绍页重新开始。版本、失败边界及独立实测见[记录](evidence/v415/README.md)。

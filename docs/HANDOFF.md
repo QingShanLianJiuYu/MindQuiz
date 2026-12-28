@@ -4,7 +4,9 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。[V4.15](evidence/v415/README.md) 的固定脚本 5008639 指向产品 c0a22d7。MQD-224 与 225 做跨页清理和双地址范围复验，MQD-226 核对原命令与托管。下一条命令 `node --test tests/ci/product-storage.test.mjs tests/ci/internal-candidate.test.mjs tests/ci/candidate-guide.test.mjs`。MQD-227 已复现[动物报告同分同文](evidence/v416/README.md)。工作区修改和临时成果先查再接续。
+**当前断点**　codex/mindquiz-development。产品 40796d0，脚本 09050c5。[V4.16](evidence/v416/README.md) 已在干净检出复建六套。[原命令](RC15.md)的 Windows 回执、浏览器验证与本人签收分开查。下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。核对 MQD-226、227 的待验项和 [Linux 52271121170](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52271121170)，按实际返回接续。MQD-228 已复现[重开历史时的建议差异](evidence/v417/README.md)，先查在途工作树和未推送修改，再接续复制与通用建议说明。
+
+**V4.15 对照**　产品 c0a22d7，脚本 5008639。[跨页保护和地址范围](evidence/v415/README.md)已在两内核核对。8506eaa 的触屏返回检查失败，40796d0 已补回保存成功条件。
 
 **V4.14 对照**　codex/mindquiz-development。受测产品 012b97b，固定脚本 df7f69b。[V4.14](evidence/v414/README.md)复核幸福来源并列、历史兼容和过期后主动保留进度。干净重建六套，五项与十二项同受测目录逐字节一致。检查本地未推送、未提交及远端差异后，下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。继续 MQD-223 实际下载、停止及回滚。Linux 51906876935 和新指南的 Windows 作业分开核对。
 
@@ -12,7 +14,7 @@
 
 ## 当前体验与研发恢复
 
-[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v415/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
+[有效状态与版本](PROJECT_STATE.md) · [Windows 体验](RC15.md) · [实屏与核验](evidence/v416/README.md) · [任务](TASK_QUEUE.json) · [风险](ISSUES.md) · [命令](QA.md)
 
 从仓库根目录开始，先读 [AGENTS](../AGENTS.md)。比对本地、远端及其他工作树，保护脏文件和未推送提交。研发使用 `codex/mindquiz-development`，目标仓库为 QingShanLianJiuYu/MindQuiz。
 

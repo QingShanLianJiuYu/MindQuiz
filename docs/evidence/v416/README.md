@@ -19,3 +19,9 @@ node docs/evidence/v416/contrast.mjs "$NEW" wolf,fox,bear
 node docs/evidence/v416/display-coverage.mjs "$OLD" "$NEW"
 node --test tests/ci/product-content.test.mjs tests/ci/product-storage.test.mjs tests/ci/workbench-runtime.test.mjs tests/ci/candidate-guide.test.mjs
 ```
+
+## MQD-226 · 固定入口
+
+[六套清单](profiles.json)的产品 40796d0 与 c0a22d7 比较，五项、六项、十二项只有内容、存储与视图变化。三个独立原创只有共用内容与视图模块变化。目录及文件数不变。工作台另核入口响应 83d7870e…、编辑器及契约脚本。固定[脚本](owner-guide.json)为 09050c5，默认五项免费免登录，仍须分开核对托管和实际启停。MQD-116 未签收。
+
+三组本机检查（存储、隔离制品、指南）共 50 项通过，包含实际脚本摘要和 MQD-116 技术引用两项。

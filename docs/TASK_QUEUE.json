@@ -3670,7 +3670,7 @@
         "tests/ci/candidate-delivery-windows.ps1",
         "docs/RC15.md"
       ],
-      "tested_code": "c0a22d75f6a6a91d9d861d9c751b4f4fc89f019a",
+      "tested_code": "40796d084b28d5c4f8eadba64da98c94173e4ddd",
       "evidence": [
         "docs/evidence/v32/final/delivery.json",
         "docs/evidence/v32/final/private-delivery-status.json",
@@ -3688,16 +3688,17 @@
         "docs/evidence/v411/owner-guide.json",
         "docs/evidence/v413/owner-guide.json",
         "docs/evidence/v414/owner-guide.json",
-        "docs/evidence/v415/owner-guide.json"
+        "docs/evidence/v415/owner-guide.json",
+        "docs/evidence/v416/owner-guide.json"
       ],
       "attempts": 4,
       "blocker": "尚无负责人在本人 Windows 设备复建、启动与停止的实测记录。未授权向外传送 ZIP。",
       "unblock_when": "本人在获准设备按固定脚本复建，核对清单并反馈启动与停止，或明确指定内部制品、收件人和私有目的地后执行交付、核对摘要与接收。两条路径分别记录。",
       "next": "按 docs/RC15.md 首段运行 five 并依 RC10 核对本人反馈。运行反馈与外部 ZIP 接收分别记录。",
       "current_rebuild": {
-        "script": "5008639cef419e9adb41360f6553e31acb0caffd",
-        "source": "c0a22d75f6a6a91d9d861d9c751b4f4fc89f019a",
-        "checks": "docs/evidence/v415/owner-guide.json",
+        "script": "09050c5e8e3e5d7b7745632137ed87949b7c4ab3",
+        "source": "40796d084b28d5c4f8eadba64da98c94173e4ddd",
+        "checks": "docs/evidence/v416/owner-guide.json",
         "owner_received": false
       }
     },
@@ -7737,12 +7738,13 @@
         "docs/evidence/v415/profiles.json",
         "docs/evidence/v415/owner-guide.json",
         "docs/evidence/v416/README.md",
-        "docs/evidence/v416/profiles.json"
+        "docs/evidence/v416/profiles.json",
+        "docs/evidence/v416/owner-guide.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。V4.15 的 Linux 52270007248 在触屏保存提示失败。V4.16 已按 40796d0 固定六套制品及工作台摘要。下一步单独提交脚本，再用新提交和摘要更新 RC15，复验触屏、报告和交付。"
+      "next": "已实现待验证。脚本 09050c5 固定产品 40796d0。继续核对启动、触屏保存、动物报告与历史、工作台迁移、停止和托管回执。"
     },
     {
       "id": "MQD-227",
