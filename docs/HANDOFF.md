@@ -8,7 +8,7 @@
 
 **V4.15 对照**　产品 c0a22d7，脚本 5008639。[跨页保护和地址范围](evidence/v415/README.md)已在两内核核对。8506eaa 的触屏返回检查失败，40796d0 已补回保存成功条件。
 
-**V4.14 对照**　codex/mindquiz-development。受测产品 012b97b，固定脚本 df7f69b。[V4.14](evidence/v414/README.md)复核幸福来源并列、历史兼容和过期后主动保留进度。干净重建六套，五项与十二项同受测目录逐字节一致。检查本地未推送、未提交及远端差异后，下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。继续 MQD-223 实际下载、停止及回滚。Linux 51906876935 和新指南的 Windows 作业分开核对。
+**V4.14 对照**　codex/mindquiz-development。受测产品 012b97b，固定脚本 df7f69b。[V4.14](evidence/v414/README.md)复核幸福来源并列、历史兼容和过期后主动保留进度。干净重建六套，五项与十二项同受测目录逐字节一致。检查本地未推送、未提交及远端差异后，下一条命令 `node --test tests/ci/candidate-guide.test.mjs`。MQD-223 已验证八个入口的实际下载、停止及历史恢复。Linux 51906876935 和新指南的 Windows 作业分开核对。
 
 **上次固定体验**　[V4.13](evidence/v413/README.md) 产品 1b5d9db、脚本 d1b2892、指南 1c22032。托管 Linux 51903792792 六组及 Windows 51904031465 通过。MQD-116、真机和正式批准仍独立。仅有 main 的检出可先查[研发分支交接](https://github.com/QingShanLianJiuYu/MindQuiz/blob/codex/mindquiz-development/docs/HANDOFF.md)。
 

@@ -37,13 +37,46 @@
 
 ## MQD-223 · 本机体验
 
-[Windows 命令](../../RC15.md) · [各范围清单](profiles.json) · [下载记录](owner-guide.json)。固定产品 012b97b，脚本 df7f69b。干净检出重建并校验六套，五项和十二项与修复后实测目录逐文件一致。对比 1b5d9db，五项、六项和十二项各改变入口、内容、存储、视图四个脚本。三份独立测试更新了打包的内容及视图脚本，目录未变化。工作台另核对模板、五份静态文件及填入题库后的入口响应。更换启动脚本后，旧指南的两项检查均失败，同步命令和验收记录后再测。仅用虚构答卷。
+[当时的 Windows 命令](https://github.com/QingShanLianJiuYu/MindQuiz/blob/8e9de2c5de0bd049167e8a829b36f52648a2a815/docs/RC15.md) · [各范围清单](profiles.json) · [下载记录](owner-guide.json)。固定产品 012b97b，脚本 df7f69b。干净检出重建并校验六套，五项和十二项与修复后实测目录逐文件一致。对比 1b5d9db，五项、六项和十二项各改变入口、内容、存储、视图四个脚本。三份独立测试更新了打包的内容及视图脚本，目录未变化。工作台另核对模板、五份静态文件及填入题库后的入口响应。更换启动脚本后，旧指南的两项检查均失败，同步命令和验收记录后再测。仅用虚构答卷。
 
-[草稿四组回归](expiry/matrix.json)均对应 012b97b 干净复建的清单，各 28 个场景。恢复现场后逐项复核两个制品的所有文件。另有关系练习两组各 2 项通过。跨页风险中，竞争写锁期间的到期清除仍列为单独验证项。
+[草稿四组回归](expiry/matrix.json)均对应 012b97b 干净复建的清单，各 28 个场景。恢复现场后逐项复核两个制品的所有文件。另有关系练习两组各 2 项通过。此版的到期清理仍有跨页误删风险，后续单独[复现与修正](../v415/README.md)。
 
 | 研发源码 | Linux | Windows | 当时 Windows 命令实际重建 |
 | --- | --- | --- | --- |
 | 9ec39e5 | [六组通过](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51905913741) | [通过](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51905912352) | 1b5d9db |
 | 012b97b | [六组通过](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51906876935) | [通过](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/51906875624/job/160482876828) | 1b5d9db |
 
-从中断时保留的 df7f69b 继续。旧命令固定 5d33467d…，脚本实际为 e5bd33b0…，MQD-116 的来源仍指向 1b5d9db。同步 RC15、复建版本和验收记录后，两条原断言均通过。新脚本的下载启动与托管记录须另验。未取得本人实机反馈。
+从中断时保留的 df7f69b 继续。当时指南引用的脚本摘要为 5d33467d…，脚本实际为 e5bd33b0…，MQD-116 仍指向 1b5d9db。同步 RC15、复建版本和验收记录后，重新运行 `node --test tests/ci/product-storage.test.mjs tests/ci/internal-candidate.test.mjs tests/ci/candidate-guide.test.mjs`。初次通过 43 项、失败 2 项，修正后 45 项全部通过。
+
+### 8e9de2c 的实测命令与范围
+
+以下为历史对照，使用单页和虚构答卷。原文取自[固定指南](https://github.com/QingShanLianJiuYu/MindQuiz/blob/8e9de2c5de0bd049167e8a829b36f52648a2a815/docs/RC15.md)的首个命令块。另外七个入口仅更换 `$scope`。八个范围和结果见[启动与停止回执](owner-guide.json)。命令块摘要按 UTF-8、LF 及末尾换行计算。
+
+```powershell
+& {
+    $scope = 'five'
+    $scriptFile = Join-Path ([IO.Path]::GetTempPath()) ("MindQuiz-" + [guid]::NewGuid() + ".ps1")
+    $url = 'https://raw.githubusercontent.com/QingShanLianJiuYu/MindQuiz/df7f69bd5c7ce19506f1e2eb7462d0fb3d530884/scripts/candidate-delivery/Rebuild-MindQuiz.ps1'
+    $expected = 'e5bd33b0a0709d2ffde4b00dc03c099c0f39d8822d89e8d23a0ffd443a3e72fa'
+    Write-Host "本次临时脚本 $scriptFile"
+    Invoke-WebRequest -Uri $url -OutFile $scriptFile -ErrorAction Stop
+    if ((Get-FileHash -LiteralPath $scriptFile -Algorithm SHA256).Hash -ine $expected) {
+        throw '复建脚本摘要不一致，已停止。'
+    }
+    & $scriptFile -Scope $scope
+}
+```
+
+在 Linux 伪终端使用 PowerShell 7.4.19，为每次运行新建含中文和空格的目录，核验脚本摘要、来源、制品和实际入口。八个入口最终均返回 HTTP 200，发送 Ctrl+C 后 PowerShell 退出码为 0，原端口不能再连接。临时目录由外层测试工具清理。同屏练习单独固定 be2e3ad，回执中的摘要对应 15 个响应文件。工作台与十二项共用底座，另核对[工作台实际响应](combined/served.json)。
+
+[失败与重试](combined/launch-attempts.json)保留三次 200 秒启动超时。五项停在构建，工作台和雨声停在下载。将外层等待上限改为 900 秒后复验。工作台第二次完成[编辑、计分、导出、重导和恢复](combined/workbench-chromium.jsonl)，6 秒内未确认停止。第三次重新下载启动，复核页面和摘要，停止等待上限延至 120 秒，未重复编辑。各次沿用同一脚本和摘要校验。
+
+[托管 Windows 任务](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52264420818/job/161625872639)在 8e9de2c 使用检出的启动脚本。[八个范围](windows.json)中的七个重建 012b97b，同屏练习为 be2e3ad。负责人 Windows 实机、手机、Safari、读屏、MQD-116 及发行批准仍待单独验收。
+
+### 浏览器核对与限制
+
+- 五项在 [Chromium](combined/tour-chromium.jsonl) 与 [WebKit](combined/tour-webkit.jsonl) 修改首题、保存两题、重开续答，核对两项原选择，交卷后查看狐狸的五笔辅分、两种下载图及历史。两组各比对 7 个实际脚本与样式。另有 [Chromium](combined/reports-chromium.jsonl) 和 [WebKit](combined/reports-webkit.jsonl) 各 12 份答卷，覆盖五个主题及并列、接近分。344134 的回忆与愿望核验见上文 MQD-221。
+- 相同清单上的[资源与隔离](combined/gates.json)在普通和拒绝存储两种条件下分别核对 45 个资源，20 条隔离路径均不能访问。分享与撤回在 [Chromium](combined/revoke-0.jsonl) 和 [WebKit](combined/revoke-1.jsonl) 共下载 40 次，拦截 8 次失效下载。撤回和重开后的邀请图与默认图摘要一致。另有[六项本地故障恢复演练](combined/recovery.json)，以图标区分原件和对照副本，验证修复、同址重启和切回原件。
+- [十二项](combined/v32-tour-chromium.jsonl)在 Chromium 核对目录、五个练习入口、改答和续答。[雨声](combined/rain-radio-listen-chromium.jsonl)另验接近分、三向并列和刷新。六项、接续任务、小店及同屏练习此次按命令检查启动、响应和停止，未另跑完整浏览器答卷。
+
+[实屏与下载图摘要](screenshots/index.json) · [目录](screenshots/five-catalog-390.png) · [续答](screenshots/five-resume-390.png) · [完整计分](screenshots/five-report-expanded-1366.png) · [邀请](screenshots/心测-邀请卡-灵魂动物.png) · [角色](screenshots/心测-角色卡-灵魂动物.png) · [历史](screenshots/five-history-390.png) · [十二项](screenshots/v32-catalog-1366.png) · [工作台](screenshots/workbench-1366.png) · [雨声](screenshots/tied.png)

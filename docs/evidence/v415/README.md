@@ -41,3 +41,7 @@ Chromium 在持有同一测试的独占锁时，普通清除被拒绝。另一�
 node docs/evidence/v415/locks/check.mjs "$SRC" "$FIVE" webkit "$OUT/lock" busy-exit busy-open pause-remove without-expiry without-changed gated-intro denied-remove denied-read denied-save changed-open cleared-open
 node docs/evidence/v415/ports/reopen.mjs "$SRC" "$FIVE" "$OUT/ports" chromium
 ```
+
+## 原始指南在本机的启停
+
+8506eaa 的首段 PowerShell 命令分别以 five 和 v32 在 Linux 临时目录运行。两次均复核脚本和产品版本、清单、浏览器实际读取的七份脚本或样式，端口返回 200。[Ctrl+C 后退出并确认端口关闭](owner-guide.json)。五项在 [Chromium](launch/five-chromium.jsonl) 和 [WebKit](launch/five-webkit.jsonl) 改答、恢复两题，检查狐狸、两张真实下载图和历史。[十二项 Chromium](launch/v32-chromium.jsonl) 复核目录和续答。另六个入口本版仅核对托管 Windows。触屏保存提示的修正另见 [40796d0](../v416/README.md)。

@@ -1,0 +1,176 @@
+[
+  {
+    "engine": "chromium",
+    "version": "141.0.7390.37",
+    "upgrades": [
+      {
+        "from": "spirit-animal-p02-r02-report-v1",
+        "input": "test.json",
+        "sha256": "2625c0347938e2aa3a7a394e1c5915bff998b4b8b68ddf22e3f3ff2d8a9953b2"
+      },
+      {
+        "from": "spirit-animal-p02-r02-report-v1",
+        "input": "old.progress.json",
+        "sha256": "b5eeef08b579ee33886e5c046807eae503596669f21d8e48e01c70118d539ca9"
+      },
+      {
+        "from": "spirit-animal-p02-r02-report-v2",
+        "input": "test.json",
+        "sha256": "b5eeef08b579ee33886e5c046807eae503596669f21d8e48e01c70118d539ca9"
+      },
+      {
+        "from": "spirit-animal-p02-r02-report-v2",
+        "input": "old.progress.json",
+        "sha256": "306f6a29943bd5a8a20686cae739b1c138e1e51d809d4c83d55785ca9d1ff157"
+      },
+      {
+        "from": "spirit-animal-p02-r02-report-v3",
+        "input": "test.json",
+        "sha256": "b5eeef08b579ee33886e5c046807eae503596669f21d8e48e01c70118d539ca9"
+      },
+      {
+        "from": "spirit-animal-p02-r02-report-v3",
+        "input": "old.progress.json",
+        "sha256": "306f6a29943bd5a8a20686cae739b1c138e1e51d809d4c83d55785ca9d1ff157"
+      },
+      {
+        "from": "communication-style-p02-r02-report-v2",
+        "input": "test.json",
+        "sha256": "a7c6d0f27a6f5fffb64364f0bc966901eb28c6a396011f775b0a1c060d54be57"
+      },
+      {
+        "from": "communication-style-p02-r02-report-v2",
+        "input": "old.progress.json",
+        "sha256": "fe153253e6f6482f050dae502c02d47bc6c8e0feea99bf9243b84096430cf682"
+      },
+      {
+        "from": "happiness-source-p02-r02-report-v1",
+        "input": "test.json",
+        "sha256": "c15d6b99690199c2556c13389aed6bdb55cb416cf9f9ce311732c7717b024e54"
+      },
+      {
+        "from": "happiness-source-p02-r02-report-v1",
+        "input": "old.progress.json",
+        "sha256": "2d32f3a25647cf89e447da12eb105607b920bce0085f0b71255e4d14d8b60b79"
+      },
+      {
+        "from": "happiness-source-p02-r02-report-v2",
+        "input": "test.json",
+        "sha256": "c15d6b99690199c2556c13389aed6bdb55cb416cf9f9ce311732c7717b024e54"
+      },
+      {
+        "from": "happiness-source-p02-r02-report-v2",
+        "input": "old.progress.json",
+        "sha256": "2d32f3a25647cf89e447da12eb105607b920bce0085f0b71255e4d14d8b60b79"
+      },
+      {
+        "from": "happiness-source-p02-r02-report-v3",
+        "input": "happiness-source-v1.json",
+        "sha256": "15f445447b6bab282f64f867ad28dac2df61864189381ad331bd584a161876a8"
+      },
+      {
+        "from": "happiness-source-p02-r02-report-v3",
+        "input": "happiness-source-v2-6ec0ae05f0.progress.json",
+        "sha256": "b02d42be1d6891654cd40cefa98f31f758ac723988994879c3a9ec6ce64531c6"
+      },
+      {
+        "from": "meeting-role-p03-r01-report-v1",
+        "input": "test.json",
+        "sha256": "543062534369ee130ac8b6bb66751b6355e7a91a9c889b298aec3de9f0cc3fb8"
+      },
+      {
+        "from": "meeting-role-p03-r01-report-v1",
+        "input": "old.progress.json",
+        "sha256": "0c465a09015e335433eb28abf5cc66bc35cf462ff285d7b6f1e82189103436b8"
+      }
+    ],
+    "preview": "CDBADBBCAC → fox"
+  },
+  {
+    "engine": "webkit",
+    "version": "26.0",
+    "upgrades": [
+      {
+        "from": "spirit-animal-p02-r02-report-v1",
+        "input": "test.json",
+        "sha256": "2625c0347938e2aa3a7a394e1c5915bff998b4b8b68ddf22e3f3ff2d8a9953b2"
+      },
+      {
+        "from": "spirit-animal-p02-r02-report-v1",
+        "input": "old.progress.json",
+        "sha256": "b5eeef08b579ee33886e5c046807eae503596669f21d8e48e01c70118d539ca9"
+      },
+      {
+        "from": "spirit-animal-p02-r02-report-v2",
+        "input": "test.json",
+        "sha256": "b5eeef08b579ee33886e5c046807eae503596669f21d8e48e01c70118d539ca9"
+      },
+      {
+        "from": "spirit-animal-p02-r02-report-v2",
+        "input": "old.progress.json",
+        "sha256": "306f6a29943bd5a8a20686cae739b1c138e1e51d809d4c83d55785ca9d1ff157"
+      },
+      {
+        "from": "spirit-animal-p02-r02-report-v3",
+        "input": "test.json",
+        "sha256": "b5eeef08b579ee33886e5c046807eae503596669f21d8e48e01c70118d539ca9"
+      },
+      {
+        "from": "spirit-animal-p02-r02-report-v3",
+        "input": "old.progress.json",
+        "sha256": "306f6a29943bd5a8a20686cae739b1c138e1e51d809d4c83d55785ca9d1ff157"
+      },
+      {
+        "from": "communication-style-p02-r02-report-v2",
+        "input": "test.json",
+        "sha256": "a7c6d0f27a6f5fffb64364f0bc966901eb28c6a396011f775b0a1c060d54be57"
+      },
+      {
+        "from": "communication-style-p02-r02-report-v2",
+        "input": "old.progress.json",
+        "sha256": "fe153253e6f6482f050dae502c02d47bc6c8e0feea99bf9243b84096430cf682"
+      },
+      {
+        "from": "happiness-source-p02-r02-report-v1",
+        "input": "test.json",
+        "sha256": "c15d6b99690199c2556c13389aed6bdb55cb416cf9f9ce311732c7717b024e54"
+      },
+      {
+        "from": "happiness-source-p02-r02-report-v1",
+        "input": "old.progress.json",
+        "sha256": "2d32f3a25647cf89e447da12eb105607b920bce0085f0b71255e4d14d8b60b79"
+      },
+      {
+        "from": "happiness-source-p02-r02-report-v2",
+        "input": "test.json",
+        "sha256": "c15d6b99690199c2556c13389aed6bdb55cb416cf9f9ce311732c7717b024e54"
+      },
+      {
+        "from": "happiness-source-p02-r02-report-v2",
+        "input": "old.progress.json",
+        "sha256": "2d32f3a25647cf89e447da12eb105607b920bce0085f0b71255e4d14d8b60b79"
+      },
+      {
+        "from": "happiness-source-p02-r02-report-v3",
+        "input": "happiness-source-v1.json",
+        "sha256": "15f445447b6bab282f64f867ad28dac2df61864189381ad331bd584a161876a8"
+      },
+      {
+        "from": "happiness-source-p02-r02-report-v3",
+        "input": "happiness-source-v2-6ec0ae05f0.progress.json",
+        "sha256": "b02d42be1d6891654cd40cefa98f31f758ac723988994879c3a9ec6ce64531c6"
+      },
+      {
+        "from": "meeting-role-p03-r01-report-v1",
+        "input": "test.json",
+        "sha256": "543062534369ee130ac8b6bb66751b6355e7a91a9c889b298aec3de9f0cc3fb8"
+      },
+      {
+        "from": "meeting-role-p03-r01-report-v1",
+        "input": "old.progress.json",
+        "sha256": "0c465a09015e335433eb28abf5cc66bc35cf462ff285d7b6f1e82189103436b8"
+      }
+    ],
+    "preview": "CDBADBBCAC → fox"
+  }
+]

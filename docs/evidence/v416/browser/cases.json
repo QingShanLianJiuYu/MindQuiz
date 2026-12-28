@@ -1,0 +1,368 @@
+{
+  "builds": {
+    "before": {
+      "manifest": "9c393d414e8860c8af76cc0a3f863a3c59c0976b10cd34aafc090c74ddb1317f",
+      "files": 45,
+      "productContent": "79602aa390093f5884e9081dd3fd40d85413c52e6997de7965f9fcc7fbcf4293",
+      "productView": "f1d00e4dcf6289ee467dc2071cef9d6f0d91cc3c552c239b12f978cfde9b71d7",
+      "commit": "c0a22d75f6a6a91d9d861d9c751b4f4fc89f019a"
+    },
+    "after": {
+      "manifest": "afe7ecf5bd1ed4bf5fbd2788b10cf3982a65bf2e0405f180800cf33aea376265",
+      "files": 45,
+      "productContent": "d63471c015c28dce94165e1a602527bc344d9001ab80b84e92a4b564eea07bf8",
+      "productView": "39f7bd78a7d04d0e3dcda6d07f41e90e101f6b0c36d9157ed4078a82d7735215"
+    },
+    "final": {
+      "manifest": "9faea77745c79a09d769ce4a8a0ac5cdcd85887fb8edf69cbe37e820e5634fae",
+      "files": 45,
+      "productContent": "d63471c015c28dce94165e1a602527bc344d9001ab80b84e92a4b564eea07bf8",
+      "productView": "dbda1f0797fcee468783743c5969e70be471626d27843850303bdf0062aba0fe",
+      "commit": "40796d084b28d5c4f8eadba64da98c94173e4ddd"
+    }
+  },
+  "questionsSha256": "6866a98dae6ce56134aefbf658148537657e4970527f73c24d9bffb4a62986bd",
+  "recorderSha256": "fb3210f01133e67679cbf3fd125213219a025dd8b979ce20151aa837210246d2",
+  "runs": {
+    "before": {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "manifest": "9c393d414e8860c8af76cc0a3f863a3c59c0976b10cd34aafc090c74ddb1317f",
+      "completed": 11,
+      "closed": true,
+      "expanded": [
+        1366,
+        2457
+      ],
+      "matched": 20,
+      "errors": 0,
+      "servedSha256": "ee802c7e1085c27556ca0037e547c6af4886dcc2b8eaafe71e2be91ad614c001"
+    },
+    "after": {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "manifest": "afe7ecf5bd1ed4bf5fbd2788b10cf3982a65bf2e0405f180800cf33aea376265",
+      "completed": 11,
+      "closed": true,
+      "expanded": [
+        1366,
+        2457
+      ],
+      "matched": 20,
+      "errors": 0,
+      "servedSha256": "512885b3fce2d2ba07d6f00f0edfc407405fcef10946acfb61cf17d7d2e29524"
+    },
+    "webkit": {
+      "engine": "webkit",
+      "version": "26.0",
+      "manifest": "afe7ecf5bd1ed4bf5fbd2788b10cf3982a65bf2e0405f180800cf33aea376265",
+      "completed": 11,
+      "closed": true,
+      "expanded": [
+        1366,
+        2435
+      ],
+      "matched": 20,
+      "errors": 0,
+      "servedSha256": "512885b3fce2d2ba07d6f00f0edfc407405fcef10946acfb61cf17d7d2e29524"
+    }
+  },
+  "cases": {
+    "1222223241": {
+      "test": "spirit-animal",
+      "score": 8,
+      "top": [
+        "wolf"
+      ],
+      "near": [],
+      "before": "82a3d654f444bc6dd2dd18ceeada05f780e36f0e4b101da7a68a1f4bfc615388",
+      "after": "1379756cd9c9642b2959da32192d3edd10205e598bf67743af7ed73268449f19",
+      "webkit": "1379756cd9c9642b2959da32192d3edd10205e598bf67743af7ed73268449f19"
+    },
+    "2241314113": {
+      "test": "spirit-animal",
+      "score": 8,
+      "top": [
+        "wolf"
+      ],
+      "near": [],
+      "before": "9da6b06c87d7393aab02373f7bb0d5fd0a1ff105b6c01ac98d9cb986e9cf1746",
+      "after": "c3fde4a56d0ddc609759a9cedcf4a3b485c23e802aa7fc5048fc082624f32b37",
+      "webkit": "c3fde4a56d0ddc609759a9cedcf4a3b485c23e802aa7fc5048fc082624f32b37"
+    },
+    "3421422313": {
+      "test": "spirit-animal",
+      "score": 7,
+      "top": [
+        "fox"
+      ],
+      "near": [],
+      "before": "1006902db5095afa5ba5757fe74e685b3dca9e925471e2b03a519a2321b00579",
+      "after": "0a16b64184583629f40486b8b9bddfe42c737ede59c11eba23272d668e019999",
+      "webkit": "0a16b64184583629f40486b8b9bddfe42c737ede59c11eba23272d668e019999"
+    },
+    "1222223141": {
+      "test": "spirit-animal",
+      "score": 10,
+      "top": [
+        "owl"
+      ],
+      "near": [],
+      "before": "a2c260faf47a444c12122347e6b54c76a3b23e2da90b335bbb8130c9a5d7734e",
+      "after": "51c39c900552556628eb50bc3d82d79009e641292f38e068ea4132512d00c87f",
+      "webkit": "51c39c900552556628eb50bc3d82d79009e641292f38e068ea4132512d00c87f"
+    },
+    "344134": {
+      "test": "happiness-source",
+      "score": 8,
+      "top": [
+        "relational",
+        "serenity"
+      ],
+      "near": [],
+      "before": "310471408cec982c0d6d3fb9ca40bb20ba02a3d311807f69dd6a566480aac50a",
+      "after": "310471408cec982c0d6d3fb9ca40bb20ba02a3d311807f69dd6a566480aac50a",
+      "webkit": "310471408cec982c0d6d3fb9ca40bb20ba02a3d311807f69dd6a566480aac50a"
+    },
+    "11111": {
+      "test": "meeting-role",
+      "score": 1,
+      "top": [
+        "framing",
+        "alternatives",
+        "verification",
+        "coordination",
+        "handoff"
+      ],
+      "near": [],
+      "before": "9823194f4a0a8f299a06d45d677c495f662af0860803257e67b10713bb5a46ff",
+      "after": "9823194f4a0a8f299a06d45d677c495f662af0860803257e67b10713bb5a46ff",
+      "webkit": "9823194f4a0a8f299a06d45d677c495f662af0860803257e67b10713bb5a46ff"
+    },
+    "111112": {
+      "test": "communication-style",
+      "score": 7,
+      "top": [
+        "direct",
+        "expressive",
+        "amiable"
+      ],
+      "near": [],
+      "before": "d93165b89adf1cc9d46f45359dd41c730a76efe359dcaa6f13cc6fbd62036356",
+      "after": "d93165b89adf1cc9d46f45359dd41c730a76efe359dcaa6f13cc6fbd62036356",
+      "webkit": "d93165b89adf1cc9d46f45359dd41c730a76efe359dcaa6f13cc6fbd62036356"
+    },
+    "1114331": {
+      "test": "ei-person",
+      "score": 3,
+      "top": [
+        "solo"
+      ],
+      "near": [
+        "familiar",
+        "open"
+      ],
+      "before": "79cb58abd79df21f93837ecad4fc8bc588da043f61e73f6e48626c945d41d3fc",
+      "after": "79cb58abd79df21f93837ecad4fc8bc588da043f61e73f6e48626c945d41d3fc",
+      "webkit": "79cb58abd79df21f93837ecad4fc8bc588da043f61e73f6e48626c945d41d3fc"
+    },
+    "1111113311": {
+      "test": "spirit-animal",
+      "score": 8,
+      "top": [
+        "bear"
+      ],
+      "near": [],
+      "before": "42f77c8d134bbb10d2658e34da3bba42ae8d2cf3c2e8449fc12dd762b9366adf",
+      "after": "f3f32fa0dad3b8aa0d991819e36b32e9ea88157e107ddca994581cdb141eae7b",
+      "webkit": "f3f32fa0dad3b8aa0d991819e36b32e9ea88157e107ddca994581cdb141eae7b"
+    },
+    "1113113424": {
+      "test": "spirit-animal",
+      "score": 8,
+      "top": [
+        "bear"
+      ],
+      "near": [],
+      "before": "baa392215f73b2ad63052e40de50d98f33a14d59e53648abc99d94de7fe2a7c5",
+      "after": "43146183669b1c9d4f27595069856cb2d69f4a157b268e07b60b3fb1b3b17c3e",
+      "webkit": "43146183669b1c9d4f27595069856cb2d69f4a157b268e07b60b3fb1b3b17c3e"
+    },
+    "3231314444": {
+      "test": "spirit-animal",
+      "score": 7,
+      "top": [
+        "fox"
+      ],
+      "near": [],
+      "before": "ec9fcfe863a08ed95ab6d98d3bd5863e1e796d1d6d699df9f8b8b3513c5a38bd",
+      "after": "676ae47b7ffcbde309db9013980da1b7b8c1616788fbf4f315e2a75095a9d312",
+      "webkit": "676ae47b7ffcbde309db9013980da1b7b8c1616788fbf4f315e2a75095a9d312"
+    }
+  },
+  "screens": {
+    "01-after-home-375.png": {
+      "pixels": [
+        375,
+        1789
+      ],
+      "sha256": "4b8a741b14f994882818afda7ffde13db8416396fda74a1bd442683c23af4e1e",
+      "run": "after",
+      "view": "375x812 full page"
+    },
+    "02-after-question.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "sha256": "601afb03d12698fd504ef17c0753c7f160ad14612ad49cf250ffbfd0e064d7e6",
+      "run": "after",
+      "view": "390x844"
+    },
+    "03-before-1222223241-read-375.png": {
+      "pixels": [
+        339,
+        668
+      ],
+      "sha256": "607a13bc6831e01132a6a5f41e86997916ea8c48328ff50e937edc48df57f55d",
+      "run": "before",
+      "answer": "1222223241",
+      "view": "375x812 article"
+    },
+    "03-after-1222223241-read-375.png": {
+      "pixels": [
+        339,
+        668
+      ],
+      "sha256": "0b0192ad4ad084bc06d83146d205c18e5dd2fdc69421248268a21af5bc26d4d7",
+      "run": "after",
+      "answer": "1222223241",
+      "view": "375x812 article"
+    },
+    "04-before-2241314113-read-375.png": {
+      "pixels": [
+        339,
+        668
+      ],
+      "sha256": "40e3c60cbd47a2ce2f9330a92c90201eba54037fb5754e1a9c0613b80a86a3ce",
+      "run": "before",
+      "answer": "2241314113",
+      "view": "375x812 article"
+    },
+    "04-after-2241314113-read-375.png": {
+      "pixels": [
+        339,
+        642
+      ],
+      "sha256": "ccdfb3fb35a0e09aa504740b4c67a4f80afd3b74718e4b249af3a62175a7748c",
+      "run": "after",
+      "answer": "2241314113",
+      "view": "375x812 article"
+    },
+    "05-before-3421422313-read-375.png": {
+      "pixels": [
+        339,
+        668
+      ],
+      "sha256": "8701ae220631b8cb70ef4d4a6c73361181e6bed0a2e6e5e6ff8f373c6f6d9430",
+      "run": "before",
+      "answer": "3421422313",
+      "view": "375x812 article"
+    },
+    "05-webkit-3421422313-read-375.png": {
+      "pixels": [
+        339,
+        659
+      ],
+      "sha256": "eb4ea02634416c8e8f97bcf95c029be33e825087dd4af89d236a57bdcd031998",
+      "run": "webkit",
+      "answer": "3421422313",
+      "view": "375x812 article"
+    },
+    "06-after-fox-expanded.png": {
+      "pixels": [
+        1366,
+        2457
+      ],
+      "sha256": "0bd73b9eb8b525851f66ae46204db88ccd242126a21f8cded1f91a6a6e19d0a7",
+      "run": "after",
+      "answer": "3421422313",
+      "view": "1366 wide expanded report"
+    },
+    "07-after-1222223141.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "sha256": "e6f4b1b6428725474fdf540d381c93beda01176ead22a360b25e547d34e44d77",
+      "run": "after",
+      "answer": "1222223141",
+      "view": "390x844"
+    },
+    "08-after-344134.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "sha256": "6198fa08b27625b98f4520eef2e5ade815f5b3634f75ee2c8ee707d0b0f2a105",
+      "run": "after",
+      "answer": "344134",
+      "view": "390x844"
+    },
+    "09-after-11111.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "sha256": "342e5a23a0a5c1db8d6ba092c22b8aaea2a4e310f84eb39a050da4ccf60f05e7",
+      "run": "after",
+      "answer": "11111",
+      "view": "390x844"
+    },
+    "10-webkit-large-tie.png": {
+      "pixels": [
+        320,
+        568
+      ],
+      "sha256": "b6e67150880eb86a9c8f2200ea5a1231c80c4ad9f4589dbbbca5c9514af6e89f",
+      "run": "webkit",
+      "answer": "11111",
+      "view": "320x568 200% root font"
+    },
+    "11-after-1114331.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "sha256": "8197cd55eec1e4935852d233750759deb34274c58a2153e151476f082fab2eef",
+      "run": "after",
+      "answer": "1114331",
+      "view": "390x844"
+    }
+  },
+  "otherEvidence": {
+    "chromiumBeforeDownloads": {
+      "invite": {
+        "pixels": [
+          960,
+          904
+        ],
+        "sha256": "cabf86cd0ff817164d7ac8134dfaffbcafbaa18dcb15617c20d9b3d395614391"
+      },
+      "role": {
+        "pixels": [
+          960,
+          1039
+        ],
+        "sha256": "e960ac1fc0c4b6d407af9dfc2dda16072102fa4117eb85519f30f4e044c2b6ff"
+      }
+    },
+    "chromiumAfterDesktopHome": {
+      "pixels": [
+        1280,
+        1555
+      ],
+      "sha256": "21824b91da95ee303a344d58ad8092050d4b262ef8228eea5d76f45dfb66c5d7"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "scope": "five",
+    "attempt": 1,
+    "launchDeadlineSeconds": 200,
+    "status": "failed",
+    "reason": "launch deadline while building",
+    "stopDeadlineSeconds": 6
+  },
+  {
+    "scope": "five",
+    "attempt": 2,
+    "launchDeadlineSeconds": 900,
+    "status": "verified",
+    "stopDeadlineSeconds": 6
+  },
+  {
+    "scope": "six",
+    "attempt": 1,
+    "launchDeadlineSeconds": 900,
+    "status": "verified",
+    "stopDeadlineSeconds": 6
+  },
+  {
+    "scope": "v32",
+    "attempt": 1,
+    "launchDeadlineSeconds": 900,
+    "status": "verified",
+    "stopDeadlineSeconds": 120
+  },
+  {
+    "scope": "resume-task",
+    "attempt": 1,
+    "launchDeadlineSeconds": 900,
+    "status": "verified",
+    "stopDeadlineSeconds": 120
+  },
+  {
+    "scope": "night-shop",
+    "attempt": 1,
+    "launchDeadlineSeconds": 900,
+    "status": "verified",
+    "stopDeadlineSeconds": 120
+  },
+  {
+    "scope": "rain-radio",
+    "attempt": 1,
+    "launchDeadlineSeconds": 200,
+    "status": "failed",
+    "reason": "launch deadline while downloading",
+    "stopDeadlineSeconds": 6
+  },
+  {
+    "scope": "rain-radio",
+    "attempt": 2,
+    "launchDeadlineSeconds": 900,
+    "status": "verified",
+    "stopDeadlineSeconds": 6
+  },
+  {
+    "scope": "workbench",
+    "attempt": 1,
+    "launchDeadlineSeconds": 200,
+    "status": "failed",
+    "reason": "launch deadline while downloading",
+    "stopDeadlineSeconds": 6
+  },
+  {
+    "scope": "workbench",
+    "attempt": 2,
+    "launchDeadlineSeconds": 900,
+    "status": "failed",
+    "reason": "Ctrl+C was not confirmed in time",
+    "stopDeadlineSeconds": 6,
+    "browser": "workbench-chromium.jsonl"
+  },
+  {
+    "scope": "workbench",
+    "attempt": 3,
+    "launchDeadlineSeconds": 900,
+    "status": "verified",
+    "stopDeadlineSeconds": 120,
+    "coverage": "launch, inspector and workbench page digest, Ctrl+C, closed listener"
+  },
+  {
+    "scope": "pair-turn",
+    "attempt": 1,
+    "launchDeadlineSeconds": 900,
+    "status": "verified",
+    "stopDeadlineSeconds": 120
+  }
+]

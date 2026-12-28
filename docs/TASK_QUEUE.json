@@ -7617,9 +7617,9 @@
         "MQD-221",
         "MQD-222"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "012b97b07158eb99a56d45ab928537862ee97f46",
-      "tested_code": null,
+      "tested_code": "012b97b07158eb99a56d45ab928537862ee97f46",
       "acceptance": [
         "全新检出重建六套，核对工作台实际响应和清单、双引擎检查并列和过期进度",
         "入口和受测版本一致，PowerShell 固定下载八种范围，复验实屏、下载、端口停止和恢复",
@@ -7634,12 +7634,14 @@
       "evidence": [
         "docs/evidence/v414/profiles.json",
         "docs/evidence/v414/README.md",
-        "docs/evidence/v414/owner-guide.json"
+        "docs/evidence/v414/owner-guide.json",
+        "docs/evidence/v414/combined/launch-attempts.json",
+        "docs/evidence/v414/windows.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。固定脚本 df7f69b 与产品 012b97b，继续核实实际下载、回滚及托管。"
+      "next": "8e9de2c 与 df7f69b 的八个原命令已验证启动和停止，Windows 核对通过。仅作历史回退，后续使用已修复过期竞争的版本。"
     },
     {
       "id": "MQD-224",
@@ -7683,9 +7685,9 @@
       "depends_on": [
         "MQD-222"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "8e9de2c5de0bd049167e8a829b36f52648a2a815",
-      "tested_code": "c0a22d75f6a6a91d9d861d9c751b4f4fc89f019a",
+      "tested_code": "40796d084b28d5c4f8eadba64da98c94173e4ddd",
       "acceptance": [
         "同址、不同端口、换浏览器配置、停服后受控返回旧地址，进度和摘要不跨地址转移",
         "清除一边不影响另一边，区分到期与拒绝读写，提示与实际存储一致",
@@ -7701,12 +7703,13 @@
         "docs/evidence/v415/README.md",
         "docs/evidence/v415/ports/chromium.json",
         "docs/evidence/v415/ports/webkit.json",
-        "docs/evidence/v415/ports/retest.jsonl"
+        "docs/evidence/v415/ports/retest.jsonl",
+        "docs/evidence/v416/hosted.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "双内核 9 步、各 18 张改后截图和干净复建比对通过。40796d0 恢复保存成功条件，原触屏返回断言已通过，待新固定回归。"
+      "next": "在 c0a22d7 完成两内核双址实测。40796d0 补回保存成功条件，触屏返回独立复测和 Linux 52271121170 六组通过。本人 Windows 单独验收。"
     },
     {
       "id": "MQD-226",
@@ -7721,7 +7724,7 @@
       ],
       "status": "RUNNING",
       "started_from": "c0a22d75f6a6a91d9d861d9c751b4f4fc89f019a",
-      "tested_code": null,
+      "tested_code": "40796d084b28d5c4f8eadba64da98c94173e4ddd",
       "acceptance": [
         "干净检出重建六套并与受测文件核对，保留历史入口",
         "核验固定提交、产品版本、指南、脚本摘要与实际加载的资源，区分 Windows 托管与实机",
@@ -7739,12 +7742,14 @@
         "docs/evidence/v415/owner-guide.json",
         "docs/evidence/v416/README.md",
         "docs/evidence/v416/profiles.json",
-        "docs/evidence/v416/owner-guide.json"
+        "docs/evidence/v416/owner-guide.json",
+        "docs/evidence/v416/windows.json",
+        "docs/evidence/v416/hosted.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。脚本 09050c5 固定产品 40796d0。继续核对启动、触屏保存、动物报告与历史、工作台迁移、停止和托管回执。"
+      "next": "已实现待验证。指南 7c0f694，产品 40796d0，脚本 09050c5。托管 Windows 八个入口和 Linux 六组通过。继续本机完整 PowerShell、浏览器和停止回执。"
     },
     {
       "id": "MQD-227",
@@ -7754,9 +7759,9 @@
       "priority": "P1",
       "user_value": "同一角色同分，选择依据不同时，能读懂这次可以从哪里试起。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "c0a22d75f6a6a91d9d861d9c751b4f4fc89f019a",
-      "tested_code": null,
+      "tested_code": "40796d084b28d5c4f8eadba64da98c94173e4ddd",
       "acceptance": [
         "复看五项、工作台与原创，按场景对照狼、狐狸、熊同分和只改一题，幸福并列与团队五向保持正确",
         "不改变评分和题目，不靠答卷特判，不把辅分写成性格定论，并列分别解释",
@@ -7771,12 +7776,14 @@
       "evidence": [
         "docs/evidence/v416/README.md",
         "docs/evidence/v416/all.json",
-        "docs/evidence/v416/after.json"
+        "docs/evidence/v416/after.json",
+        "docs/evidence/v416/browser/cases.json",
+        "docs/evidence/v416/migrations.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。8506eaa 后灵魂动物报告 v4 已核对 67 个情境，旧摘要、题纸、主辅和角色卡字段通过。继续双引擎报告与工作台迁移和固定入口。"
+      "next": "11 例前后对照、67 个情境、旧报告和新制品托管双内核通过。继续 MQD-228，保持历史通用建议与当次行动的区别。"
     },
     {
       "id": "MQD-228",
@@ -7797,7 +7804,9 @@
       "files": [
         "js/productReportPresentation.js",
         "js/productView.js",
-        "js/main.js"
+        "js/main.js",
+        "css/product-candidate.css",
+        "tests/ci/product-action-copy-browser.mjs"
       ],
       "evidence": [
         "docs/evidence/v417/README.md"
@@ -7805,7 +7814,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "375 宽键盘完成 3421422313，保存、重开后确认两条建议不同。补显式复制和失败退路，复测并列与历史。"
+      "next": "已实现待验证。独立工作树以 40796d0 为基线。迟到拒绝引发滚动和退场后选中旧建议均已复现并修复，继续 WebKit 对照、并列与隔离回归。"
     }
   ]
 }
