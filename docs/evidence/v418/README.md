@@ -35,3 +35,5 @@ Linux PowerShell 7.4.19 的[离线对照](fetch/before.jsonl)使用本地测试�
 python3 -I docs/evidence/v418/fetch/offline.py "$OLD" --baseline
 python3 -I docs/evidence/v418/fetch/offline.py scripts/candidate-delivery/Rebuild-MindQuiz.ps1
 ```
+
+[固定脚本与摘要](owner-guide.json)由 [RC15](../../RC15.md) 引用。脚本 62154d5，产品 c4137a1。指南与任务版本检查 2 项通过。托管和原命令实测分开登记。
