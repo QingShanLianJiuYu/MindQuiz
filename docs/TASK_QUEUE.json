@@ -8701,18 +8701,20 @@
       "files": [
         "js/main.js",
         "tests/ci/product-history-practice-browser.mjs",
-        "tests/ci/product-summary-conflicts-browser.mjs"
+        "tests/ci/product-summary-conflicts-browser.mjs",
+        ".github/workflows/quality.yml"
       ],
       "evidence": [
         "docs/evidence/v431/README.md",
         "docs/evidence/v431/before/record.jsonl",
         "docs/evidence/v431/after/record.jsonl",
-        "docs/evidence/v431/assert.mjs"
+        "docs/evidence/v431/assert.mjs",
+        "docs/evidence/v431/local/v32-chromium.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。js/main.js 和两份浏览器测试未提交。五项四组实屏与历史通过。核对加强后的焦点及七项冲突，单跑十二项 WebKit 在另一页等清除按钮时的 6000 ms 超时。"
+      "next": "已实现待验证。js/main.js 新增弹窗展开控件保护，两份历史测试加强，十二项加入完整摘要冲突测试。五项 Chromium 独立四组通过，十二项 Chromium 加强焦点后七项通过。WebKit 等待开始答题和清除按钮超时，继续核对原参数独跑和托管。"
     }
   ]
 }

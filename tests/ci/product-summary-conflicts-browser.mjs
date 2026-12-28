@@ -209,8 +209,33 @@ async function afterSave(tabs, replace, denyRead = false) {
       };
     }, historyKey);
   }
+  // A repeat during the same press must not reopen a comparison
+  // that a storage event revoked, even after a different result arrives.
+  const hold = replace && !denyRead;
+  const comparison = first.locator('#mq-local-summary');
+  const toggle = first.locator('[data-check-summary]');
+  if (hold) {
+    await first.bringToFront();
+    await toggle.focus();
+    await first.keyboard.down('Enter');
+    assert.match(await comparison.innerText(), /海豚/);
+  }
   const latest = await changeFromOtherTab(second, replace);
   await first.bringToFront();
+  if (hold) {
+    await comparison.filter({ hasText: '请重新核对' }).waitFor();
+    assert.ok(await toggle.evaluate(button => button === document.activeElement));
+    await first.keyboard.down('Enter');
+    await first.keyboard.up('Enter');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    assert.doesNotMatch(await comparison.innerText(), /狼|海豚/);
+    assert.ok(await toggle.evaluate(button => button === document.activeElement));
+    await first.keyboard.press('Enter');
+    assert.match(await comparison.innerText(), /狼/);
+    await first.keyboard.press('Enter');
+    assert.deepEqual(await readBoth(tabs), latest);
+    log('held-lookup', { retracted: true, explicit: latest.key });
+  }
   if (denyRead) {
     await first.locator('#history-container [role=status]').filter({ hasText: '无法读取' }).waitFor({ state: 'attached' });
     const receipt = await feedback(first);
@@ -227,7 +252,17 @@ async function afterSave(tabs, replace, denyRead = false) {
     assert.match(await tools.innerText(), /狼/);
     assert.doesNotMatch(await tools.innerText(), /无法确认/, 'Successful retry must retire the failed read notice');
     assert.equal(await first.locator('[data-result-key="dolphin"]').count(), 1);
-    await tools.getByRole('button', { name: '收起本机摘要' }).press('Enter');
+    const close = tools.getByRole('button', { name: '收起本机摘要' });
+    assert.ok(await close.evaluate(button => button === document.activeElement));
+    await first.keyboard.down('Enter');
+    assert.doesNotMatch(await tools.innerText(), /狼/);
+    await first.keyboard.down('Enter');
+    await first.keyboard.up('Enter');
+    assert.doesNotMatch(await tools.innerText(), /狼/, 'A held key cannot grant another lookup');
+    assert.ok(await lookup.evaluate(button => button === document.activeElement));
+    await first.keyboard.press('Enter');
+    assert.match(await tools.innerText(), /狼/);
+    await first.keyboard.press('Enter');
     assert.doesNotMatch(await tools.innerText(), /狼/);
     assert.equal(await history(first), initial, 'An explicit lookup must be read-only');
     assert.equal(await lookup.evaluate(element => element === document.activeElement), true);

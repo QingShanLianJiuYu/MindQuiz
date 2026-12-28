@@ -1499,8 +1499,10 @@ function initKeyboardShortcuts() {
     if (testModal.classList.contains('hidden') || testModal.classList.contains('modal-leave')) return;
     // A held Enter may auto-activate a newly focused confirmation or a
     // download button that was re-enabled while the key was still down.
+    // A disclosure can also be retracted by a storage event. Require a
+    // fresh press before revealing the updated local result.
     if (event.repeat && event.key === 'Enter' &&
-        event.target?.closest?.('.confirm-dialog button, button[data-action], details > summary')) {
+        event.target?.closest?.('.confirm-dialog button, button[data-action], #modal-content button[aria-expanded], details > summary')) {
       event.preventDefault();
       return;
     }

@@ -84,8 +84,13 @@ async function check(browser, answers, winners) {
       await page.keyboard.press('Enter');
       await verify(i);
     }
-    await page.keyboard.press('Enter');
+    // Holding Enter to collapse a practice must not open it again.
+    await page.keyboard.down('Enter');
     await verify(-1);
+    await page.keyboard.down('Enter');
+    await page.keyboard.up('Enter');
+    await verify(-1);
+    assert.ok(await buttons.last().evaluate(node => document.activeElement === node));
     await page.keyboard.press('Enter');
     await verify(winners.length - 1);
     const other = await context.newPage();
