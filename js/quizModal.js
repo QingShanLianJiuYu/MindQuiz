@@ -13,7 +13,7 @@ const touchGuardedPanels = new WeakSet();
 export const repeatWindowMs = 350;
 const repeatRadiusPx = 6;
 // Two touch clicks 406 ms apart reached Clear after opening an introduction
-// in WebKit. Only this destructive handoff needs the longer interval.
+// in WebKit. Reserve this longer interval for destructive actions.
 const clearAfterOpeningMs = 500;
 
 function sameTouchPoint(first, second) {
@@ -25,6 +25,34 @@ function trustedPress(down, event) {
   if (down.pointerType !== 'touch') return event.detail > 0 && sameTouchPoint(down, event);
   return event.pointerType === 'touch'
     ? down.pointerId === event.pointerId : sameTouchPoint(down, event);
+}
+
+// Scrolling a confirmation into view can put it directly under the opening
+// press. Retain coordinates only, scoped to that confirmation by its caller.
+export function trackConfirmationPresses(container) {
+  let down;
+  container.addEventListener('pointerdown', event => {
+    const { clientX, clientY, pointerId, pointerType } = event;
+    down = event.isTrusted ? { clientX, clientY, pointerId, pointerType } : undefined;
+  }, true);
+  container.addEventListener('pointercancel', () => { down = undefined; }, true);
+  container.addEventListener('keydown', () => { down = undefined; }, true);
+  return event => {
+    const point = down;
+    down = undefined;
+    if (trustedPress(point, event)) {
+      return { clientX: point.clientX, clientY: point.clientY, timeStamp: event.timeStamp, detail: event.detail };
+    }
+  };
+}
+
+export function consumeRepeatedClear(opening, point, click = point) {
+  if (!opening || !point || !sameTouchPoint(opening, point)) return false;
+  if (!(click.detail > 1 || click.timeStamp - opening.timeStamp <= clearAfterOpeningMs)) return false;
+  // WebKit reports taps in a series as separate single clicks. Extend time
+  // after each blocked tap but never follow the finger to a new position.
+  opening.timeStamp = click.timeStamp;
+  return true;
 }
 
 // Chromium can snap a touch click to a nearby button. Pair by pointer ID
@@ -89,9 +117,11 @@ export function guardQuizAdvanceTap(content, openerSelector) {
       (trustedTouch && question && previousMove && !previousMove.opener && previousMove.question !== question);
     // A system double-click may span more than the touch window.
     const repeatedOpener = previousMove?.opener && event.detail > 1;
-    const limit = previousMove?.opener && action === 'restart-test' ? clearAfterOpeningMs : repeatWindowMs;
-    if (moved && (repeatedOpener || event.timeStamp - previousMove.timeStamp <= limit)
-        && sameTouchPoint(previousMove, down)) {
+    const repeated = moved && (previousMove?.opener && action === 'restart-test'
+      ? consumeRepeatedClear(previousMove, down, event)
+      : (repeatedOpener || event.timeStamp - previousMove.timeStamp <= repeatWindowMs)
+          && sameTouchPoint(previousMove, down));
+    if (repeated) {
       event.preventDefault();
       event.stopImmediatePropagation();
       // Pointerdown may already have focused Clear. Do not leave the next

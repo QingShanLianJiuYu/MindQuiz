@@ -1,3 +1,4 @@
+import { trackConfirmationPresses, consumeRepeatedClear } from './quizModal.js';
 import { readCandidateDraft, observeCandidateDrafts, candidateHistoryPractices, hasCandidateSummary, observeCandidateHistory, removeCandidateSummaries, readCandidateHistory } from './productStorage.js';
 import { getCandidateTest } from './productContent.js';
 import { localSummaryText, renderCandidateHistory, renderRemovalPrompt } from './productView.js';
@@ -165,6 +166,7 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
   let knownIds = new Set();
   let pending = null;
   let removing = false;
+  const readPress = trackConfirmationPresses(container);
 
   // Keep a first-time report free of unnecessary controls. Once offered,
   // keep the button in place for this view, including when a row disappears.
@@ -274,6 +276,7 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
   });
 
   container.addEventListener('click', async (event) => {
+    const press = readPress(event);
     const button = event.target.closest('button');
     if (!button || removing) return;
     const { action } = button.dataset;
@@ -281,6 +284,12 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
     if (action === 'candidate-remove-cancel') return cancelRemoval(true);
     if (action === 'candidate-remove-confirm') {
       if (!pending?.panel.contains(button)) return;
+      if (consumeRepeatedClear(pending.opening, press)) {
+        event.preventDefault();
+        // Pointerdown may already have moved keyboard focus onto Confirm.
+        pending.panel.querySelector('[data-action="candidate-remove-cancel"]').focus();
+        return;
+      }
       const { row, total, expected } = pending;
       removing = true;
       const removed = await removeCandidateSummaries(expected, row?.index ?? null);
@@ -303,7 +312,7 @@ export function mountCandidateHistory(container, openRecord, lifecycle, modalCon
       if (action === 'candidate-remove-one' && !row) return;
       const total = container.querySelectorAll('[data-action="candidate-history"]').length;
       const panel = renderRemovalPrompt(button, row, total);
-      pending = { panel, button, row, total, expected: displayedHistory };
+      pending = { panel, button, row, total, expected: displayedHistory, opening: press };
       return;
     }
     const saved = event.target.closest('[data-action="candidate-history"]');

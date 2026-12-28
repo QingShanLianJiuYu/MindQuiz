@@ -8453,21 +8453,29 @@
       "acceptance": [
         "重放 375 × 812 的真实鼠标与触屏输入，覆盖默认字号清空和双倍字号单条。确认第二击确实打到确认控件，摘要字节和进度都不变",
         "被拦后 Enter 安全，取消、显式键盘与另行点击确认仍能操作。跨页更新不能删除替换的记录",
-        "两内核、两个目录、原答题连击和工作台隔离通过，检查固定启动及回退前不以旧制品代验"
+        "两内核、两个目录、原答题连击和工作台隔离通过，检查固定启动及回退前不以旧制品代验",
+        "三次真实触摸，每相邻两击在窗口内且首尾超过 500 毫秒时，移除与清空都能取消，目录和进度查找均不误清。保持原点，不跟随手指漂移。"
       ],
       "files": [
         "js/productHistory.js",
         "js/quizModal.js",
-        "tests/ci/product-history-remove-browser.mjs"
+        "tests/ci/product-history-remove-browser.mjs",
+        "tests/ci/quiz-attempt-lifecycle.test.mjs"
       ],
       "evidence": [
         "docs/evidence/v427/README.md",
-        "docs/evidence/v427/before.jsonl"
+        "docs/evidence/v427/before.jsonl",
+        "docs/evidence/v427/first/triple.jsonl",
+        "docs/evidence/v427/final/triple.jsonl",
+        "docs/evidence/v427/final/intro/events.jsonl",
+        "docs/evidence/v427/final/five-single.jsonl",
+        "docs/evidence/v427/final/v32-single.jsonl",
+        "docs/evidence/v427/assert.mjs"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "6aff0ba 已实测四组均误删。在确认面板与原按钮间核对本次指针输入和位置，并为拦截后的键盘回焦增加回归。"
+      "next": "已实现待验证。五项 cff588e6 与十二项 13ed27af，184 项、八组双击和双触、四组三触及双页回归通过。全量质量检查和干净检出待验，另核对分享预览在途下载。"
     }
   ]
 }

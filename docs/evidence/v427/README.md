@@ -12,3 +12,45 @@ MQD-244，P1。上次修复保护的是答题进度。这次从「本机历史�
 node docs/evidence/v427/align.mjs "$FIVE" .
 SHOTS="$SHOTS" node docs/evidence/v427/strike.mjs "$FIVE" .
 ```
+
+## 确认支持取消，三连按仍需核对
+
+把原操作加入 product-history-remove-browser，在当前浏览器先测确认面板的实际位置，取消后调整滚动，再发出鼠标双击。检查两次受信点击的真实目标。在 1c637369 上于 (131, 760) 复现全清，确认面板应仍显示的断言失败，退出 1。独立测量的大字单条位置为 (295, 752)。
+
+[第一稿](first/five-after.jsonl)让移除确认沿用清除进度的按下与点击配对方法。只在当前删除面板记住开启动作的位置和时间。移动不超过 6 像素，且不超过 500 毫秒或被浏览器认作连击时，拦下确认并把焦点放回取消。其他按钮不锁定，键盘操作不必等待。存储、授权、锁和比对方式不变。五项 dbab0427、十二项 3d4ab570 的 [Chromium 两页](first/five-single.jsonl)与[WebKit 两页](first/v32-single.jsonl)和[两种输入](first/v32-after.jsonl)通过。
+
+独立审查提出连续三次点按的风险，实测为真。WebKit 的连续触摸随后产生三个独立的鼠标点击，detail 都是 1。[全清](first/clear-history-touch-result.png)相邻相差 280 和 468 毫秒，[单条](first/remove-one-touch-result.png)相差 283 和 274 毫秒。第二击被拦，第三击距首次已过 500 毫秒，[两份均误删](first/triple.jsonl)。加入实际时间序列后，八项单测中第三击用例失败，退出 1。
+
+[目录的沟通卡](first/intro/catalog-touch-before.png)与进度查找也能用同一原理误清。真实作答前两题，主动保存后得到 201 字节。两次都在第二击拦住后由第三击触发「清除进度并重答」，[目录](first/intro/catalog-touch-after.png)和[查找](first/intro/lookup-touch-after.png)重回第一题，[记录消失](first/intro/events.jsonl)。三触回归退出 1。MQD-241 的两击记录仍成立，三击此前未验。
+
+## 连续误触也要有机会取消
+
+只在拦截清除动作时更新比对时刻。保留最初的坐标，后续点击不能把保护区逐步带到另一个按钮。超过相邻时间范围且浏览器不判为连击、或在其他位置发出的操作仍按普通输入处理。答题等操作原来的 350 毫秒范围不变。
+
+- 十二项 WebKit [三触](final/triple.jsonl)，[全部](final/clear-history-touch-result.png)及[单条](final/remove-one-touch-result.png)都保留两份原始摘要，下一次 Enter 取消。键盘重新开启并确认仍可移除。
+- 五项 WebKit [实测事件](final/intro/events.jsonl)核对三次均为可信点按，第二、三次均落在清除上，两次间隔各不超过 500 毫秒，首尾超过 500 毫秒。三击后再按 Enter，[目录](final/intro/catalog-touch-enter.png)和[查找](final/intro/lookup-touch-enter.png)都停在介绍，仍能续答，201 字节的进度原文及其 SHA-256 均未变。之后[单独主动清除](final/intro/lookup-touch-deliberate.png)进入第 1 题。
+- 五项 Chromium 与十二项 WebKit 的 [双击与双触](final/five-after.jsonl)按[同一组坐标](final/v32-after.jsonl)复测，第二击确实落在确认按钮上，[全清](final/clear-history-mouse-result.png)与[大字单条](final/remove-one-touch-result.png)均可取消。
+
+### 复验
+
+以改后清单为准，五项 cff588e6、十二项 13ed27af。使用已安装的 Playwright，ROOT 为仓库根目录，FIVE、V32 为对应制品，DIGEST 为五项清单 SHA-256，OUT 为新建的空目录。WebKit 自动化不能代替 Safari、设备或读屏。跨越时间范围的手动点击、设备输入法与个人操作习惯仍需分别验证。
+
+```sh
+cd "$ROOT"
+node tests/ci/product-history-remove-browser.mjs "$FIVE" .
+MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-remove-browser.mjs "$V32" .
+mkdir "$OUT/five" "$OUT/v32" "$OUT/triple"
+PROTECTED=1 SHOTS="$OUT/five" node docs/evidence/v427/strike.mjs "$FIVE" .
+PROTECTED=1 MQ_INTERNAL_WEBKIT=1 SHOTS="$OUT/v32" node docs/evidence/v427/strike.mjs "$V32" .
+PROTECTED=1 MQ_INTERNAL_WEBKIT=1 SHOTS="$OUT/triple" node docs/evidence/v427/triple.mjs "$V32" .
+node docs/evidence/v427/intro-three.mjs "$FIVE" . "$OUT/intro" "$DIGEST" webkit '.*' 310
+node docs/evidence/v427/assert.mjs
+```
+
+最后一条读取入仓的受测记录。复跑前三触时需核对各次真实间隔与命中位置，时钟随机器负载变化。没有命中、两次相隔超过 500 毫秒或从第一击到第三击总长不足的样本不能作为上述边界通过的证据。
+
+[五项 Chromium 两页](final/five-single.jsonl)与[十二项 WebKit 两页](final/v32-single.jsonl)均通过。包括另一页同数目替换时取消删除、刷新回焦、首次读取前不查进度、过期撤回和续答。十个文件 184 项通过，包括独立工作台隔离和连续点击的时刻与位置。独立复核检查了键盘、按下后取消、原始触点与 WebKit 产生的鼠标点击。未改变正式计分、保存结构或跨页存储比对。
+
+```sh
+node --test --test-concurrency=1 tests/ci/{quiz-attempt-lifecycle,product-storage,product-content,product-expansion,candidate-guide,candidate-build,workbench-contract,workbench-isolation,workbench-runtime,workbench-build}.test.mjs
+```

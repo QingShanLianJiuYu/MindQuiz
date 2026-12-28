@@ -44,6 +44,56 @@ const keep = {
   'unrelated.setting': 'keep this value',
 };
 
+async function checkRepeatRemoval(page, action, write) {
+  const confirm = action('remove-confirm');
+  const storage = () => page.evaluate(() => ({ ...localStorage }));
+  for (const [name, size] of [['clear-history', 100], ['remove-one', 200]]) {
+    await write(initial);
+    await action('history').filter({ hasText: '狐狸' }).waitFor();
+    const button = action(name).first();
+    // Measure where the real prompt scrolls, then close it before using the mouse.
+    const before = await button.evaluate(async (node, size) => {
+      document.documentElement.style.fontSize = size + '%';
+      await document.fonts.ready;
+      node.scrollIntoView({ block: 'end', behavior: 'instant' });
+      return node.getBoundingClientRect().toJSON();
+    }, size);
+    await button.press('Enter');
+    const after = await confirm.evaluate(node => node.getBoundingClientRect().toJSON());
+    await page.keyboard.press('Escape');
+    const left = Math.max(before.left, after.left);
+    const right = Math.min(before.right, after.right);
+    assert.ok(right - left > 2, JSON.stringify({ name, before, after }));
+    const x = Math.round((left + right) / 2);
+    const y = Math.round(after.top + after.height / 2);
+    await button.evaluate((node, y) => {
+      const r = node.getBoundingClientRect();
+      scrollBy({ top: r.top + r.height / 2 - y, behavior: 'instant' });
+      window.removalClicks = [];
+      document.addEventListener('click', function record(event) {
+        if (event.isTrusted) window.removalClicks.push(event.target.closest('button')?.dataset.action);
+        if (window.removalClicks.length === 2) document.removeEventListener('click', record, true);
+      }, true);
+    }, y);
+    await page.mouse.dblclick(x, y, { delay: 30 });
+    const clicks = await page.evaluate(() => window.removalClicks);
+    console.log(JSON.stringify({ repeatRemoval: name, size, x, y, clicks }));
+    assert.deepEqual(clicks, ['candidate-' + name, 'candidate-remove-confirm']);
+    assert.ok(await confirm.isVisible());
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.action), 'candidate-remove-cancel');
+    const unchanged = { ...keep, [historyKey]: initial };
+    assert.deepEqual(await storage(), unchanged);
+    await page.keyboard.press('Enter');
+    assert.ok(await confirm.isHidden());
+    assert.deepEqual(await storage(), unchanged);
+    // A fresh deliberate confirmation must still work.
+    await button.press('Enter');
+    await confirm.press('Enter');
+    await confirm.waitFor({ state: 'hidden' });
+    assert.deepEqual(await storage(), name === 'clear-history' ? keep : { ...keep, [historyKey]: JSON.stringify([fox]) });
+  }
+}
+
 async function check(browser) {
   const localStorage = Object.entries({ ...keep, [historyKey]: initial }).map(([name, value]) => ({ name, value }));
   const context = await browser.newContext({
@@ -122,6 +172,7 @@ async function check(browser) {
     await cancel.waitFor({ state: 'hidden' });
     assert.equal(await section.locator('h2:focus, [role="status"]:focus, [data-action="candidate-history"]:focus').count(), 1);
     await verify(changed);
+    await checkRepeatRemoval(page, action, write);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ cancelled: 2, removed: 1, focusRechecked: true, batchInvalidated: true, draftPreserved: true }));
   } finally {

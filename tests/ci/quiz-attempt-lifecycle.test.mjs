@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createQuizAttemptLifecycle } from '../../js/quizAttemptLifecycle.js';
-import { guardQuizAdvanceTap } from '../../js/quizModal.js';
+import { guardQuizAdvanceTap, consumeRepeatedClear, trackConfirmationPresses } from '../../js/quizModal.js';
 
 function captureTimers(mock) {
   const scheduled = [];
@@ -167,4 +167,40 @@ test('an external opener cannot deliver the repeat of its pointer gesture to a n
     { shift: 7 }, { delay: 351, action: 'resume-test' }, { delay: 501 }, { type: 'mouse', detail: 0 }, { action: 'close-modal' }]) {
     assert.equal(repeat(options), false, JSON.stringify(options));
   }
+});
+
+test('a confirmation scrolled under an opening press distinguishes repeated taps from a separate choice', () => {
+  const listeners = {};
+  const read = trackConfirmationPresses({
+    addEventListener(name, listener) { listeners[name] = listener; },
+  });
+  function activated(x, timeStamp, { type = 'touch', detail = 1, fallback = false, interrupt } = {}) {
+    const down = { clientX: x, clientY: 350, pointerId: timeStamp, pointerType: type, isTrusted: true };
+    listeners.pointerdown(down);
+    if (interrupt) listeners[interrupt]();
+    return read({ ...down, detail, timeStamp, ...(fallback
+      ? { pointerType: 'mouse', pointerId: 1 }
+      : { clientY: type === 'touch' ? 340 : 350 }) });
+  }
+  const opening = activated(80, 100);
+  assert.ok(opening);
+  assert.ok(consumeRepeatedClear({ ...opening }, activated(86, 600, { fallback: true })));
+  assert.ok(consumeRepeatedClear({ ...opening }, activated(80, 760, { type: 'mouse', detail: 2 })));
+  assert.equal(consumeRepeatedClear({ ...opening }, activated(80, 601)), false);
+  assert.equal(consumeRepeatedClear({ ...opening }, activated(87, 220)), false);
+  for (const interrupt of ['keydown', 'pointercancel']) {
+    assert.equal(activated(80, 200, { interrupt }), undefined);
+  }
+  assert.equal(read({ isTrusted: true, detail: 0 }), undefined);
+  assert.equal(consumeRepeatedClear(undefined, opening), false);
+  assert.equal(consumeRepeatedClear(opening, undefined), false);
+});
+
+test('a third press extends the protected time at the original location without drifting', () => {
+  const point = (timeStamp, clientX) => ({ timeStamp, clientX, clientY: 762, detail: 1 });
+  const opening = point(4061, 131);
+  assert.ok(consumeRepeatedClear(opening, point(4341, 137)));
+  assert.ok(consumeRepeatedClear(opening, point(4809, 131)));
+  assert.equal(consumeRepeatedClear(opening, point(4810, 138)), false);
+  assert.equal(consumeRepeatedClear(opening, point(5310, 131)), false);
 });
