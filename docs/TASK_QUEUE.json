@@ -8400,12 +8400,13 @@
         "docs/evidence/v427/rollback/README.md",
         "docs/evidence/v427/README.md",
         "docs/evidence/v427/profiles.json",
-        "docs/evidence/v427/owner-guide.json"
+        "docs/evidence/v427/owner-guide.json",
+        "docs/evidence/v427/windows.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。脚本 cee9cf2 固定产品 0fcd48d，指南已更新。继续核对八入口、进度主动查找与清理、目录、查找列表及单条或全部删除的连点保护、沟通 v5 的同分不同解释、团队 v3 的记录与复制、旧摘要和工作台迁移、同源回退、停止与托管回执。"
+      "next": "已实现待验证。0fcd48d，脚本 cee9cf2，指南 79c912f。Windows 八入口通过，继续核对 Linux 原命令下载、实答和清理。 https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52307156702"
     },
     {
       "id": "MQD-243",
@@ -8545,12 +8546,15 @@
       ],
       "evidence": [
         "docs/evidence/v429/README.md",
-        "docs/evidence/v429/before/events.jsonl"
+        "docs/evidence/v429/before/events.jsonl",
+        "docs/evidence/v429/assert.mjs",
+        "docs/evidence/v429/five/events.jsonl",
+        "docs/evidence/v429/v32/events.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实测三组 B 仍标已保存但实际是 A。先在现有锁等待断言检查状态，再原位更新已有提示。"
+      "next": "已实现待验证。js/main.js、js/productStorage.js 与两份测试。190 项通过，五项 29055d4a 和十二项 2e42260a 原文及界面核对通过。待托管、WebKit 宽屏反序对照及同址回退。"
     },
     {
       "id": "MQD-247",
@@ -8574,12 +8578,15 @@
       ],
       "evidence": [
         "docs/evidence/v429/late/README.md",
-        "docs/evidence/v429/late/before/events.jsonl"
+        "docs/evidence/v429/late/before/events.jsonl",
+        "docs/evidence/v429/assert.mjs",
+        "docs/evidence/v429/late/five/events.jsonl",
+        "docs/evidence/v429/late/v32/events.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "两组改前真实通知早于回执，旧页仍报成功。先做锁释放后的字节变化断言，再同 246 复验。"
+      "next": "已实现待验证。js/main.js、js/productStorage.js 与两份测试。190 项通过，五项 29055d4a 和十二项 2e42260a 原文及界面核对通过。待托管、WebKit 宽屏反序对照及同址回退。"
     }
   ]
 }

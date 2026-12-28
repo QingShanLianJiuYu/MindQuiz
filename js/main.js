@@ -793,6 +793,9 @@ async function persistCandidateDraft(attempt, announce = false) {
   const write = product.storage.writeCandidateDraft(attempt.test, engine, attempt.draftCursor);
   attempt.draftWrite = write;
   modalContent.querySelector('.mq-draft')?.setAttribute('aria-busy', 'true');
+  // A visible receipt belongs to the previous answer until this write settles.
+  const receipt = modalContent.querySelector('[data-candidate-draft-status]');
+  if (receipt && receipt.textContent !== '正在保存本机进度…') receipt.textContent = '正在保存本机进度…';
   const saved = await write;
   // Changing an answer and opting out can share one lock and one promise.
   // Once saving is off, leave that promise for the removal's receipt.
@@ -812,7 +815,7 @@ async function persistCandidateDraft(attempt, announce = false) {
   }
   stopDraftSaving(attempt, saved === 'changed'
     ? '本机进度已在别处更改。本页已停止保存，仍可继续答题。'
-    : '当前浏览器不能保存进度。可在本次会话完成测试。');
+    : '无法确认最新进度。本页不能保存后续选择。请回到测试介绍页核对。');
 }
 
 function stopDraftSaving(attempt, message) {

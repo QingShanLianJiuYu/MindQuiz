@@ -23,7 +23,7 @@ const executablePath=engine===webkit?process.env.MQ_WEBKIT_EXECUTABLE:process.en
 const site=internal ? await (await import(new URL('serve-internal-candidate.mjs',scripts))).startInternalCandidate(root,{profile:'v32'})
   : await (await import(new URL('serve-candidate-artifact.mjs',scripts))).startCandidateArtifact({root});
 const key='mindquiz.p02-r01.draft.spirit-animal', path='/candidate/tests/spirit-animal';
-const viewport={width:1180,height:920}, errors=[], failures=[];
+const viewport=process.env.MQ_NARROW==='1'?{width:390,height:844}:{width:1180,height:920}, errors=[], failures=[];
 const say=async row=>{
   const line=JSON.stringify({utc:new Date().toISOString(),...row});
   console.log(line);

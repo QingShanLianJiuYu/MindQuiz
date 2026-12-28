@@ -21,3 +21,19 @@ before 断言两个迟到场景的旧成功回执仍可见。after 要求两个�
 ## MQD-247
 
 d2dd111 Chromium [改前事件](before/events.jsonl)。第二页已改选 C 或取消保留，第一页分别在收到变动 456 和 408 毫秒后才收到先前 B 的回执，仍会[显示成功](before/replace-settled.png)，[刷新却恢复 C](before/replace-recovered.png)。[清空后](before/clear-settled.png)刷新无草稿。站内退出有二次检查。反序对照正常。未见覆盖第二页字节。受控顺序下确有错误，尚无自然频率证据。和等待态共用这次交付，单列结算验收。
+
+## 结算和再次写入
+
+收到浏览器锁管理器返回的成功结果后，再核对一次当前原文。读取失败不显示已保存或已清除。更新被拒时提示回介绍页核对。真实变动会使旧页停止保存，下一次写入真正执行前也要检查冲突。本页成功改答后旧回执迟到会和最新的本页原文比较，避免误判。
+
+新增 Node 测试先复现四种错误成功，涵盖改写、移除、清除后另存和拒读。初版修正后，独立复核提出一个顺序。第一笔清空后释放锁，第二笔已经申请。别页临时写入，第一笔迟到的结果识别了冲突。别页再次清空，第二笔拿到锁时原文又相同，此前会错误写回。新增断言先红后绿，另验同页正常后写先返回时仍能再次主动清除。包含无锁降级在内的存储文件共 69 项通过。交错顺序由测试控制。
+
+[Chromium](five/events.jsonl) 三组实测。旧页保留 [B，停止保存](five/replace-settled.png)，刷新[恢复另一页的 C](five/replace-recovered.png)。[另一页清空](five/clear-settled.png)后不再显示续答。反序对照也会撤下提示。
+
+[WebKit](v32/events.jsonl) 十二项，390 × 844，三组完整通过。更早的 1180 × 920 实测在完成改写、清空和重载后，反序对照点击「开始答题」前等待稳定超时。限制 CPU 核心和调整渲染线程的两次定位均在第一组相同按钮超时。窄屏组只变更视口大小，保留 10000 ms 和鼠标点击，结果不替代宽屏的反序对照。保留原入口和所有断言，可选择两种尺寸。
+
+```sh
+node docs/evidence/v429/late/settle.mjs "$FIVE" . "$OUT3" after
+MQ_NARROW=1 MQ_INTERNAL_WEBKIT=1 node docs/evidence/v429/late/settle.mjs "$V32" . "$OUT4" after
+node docs/evidence/v429/assert.mjs
+```

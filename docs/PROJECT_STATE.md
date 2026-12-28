@@ -1,5 +1,9 @@
 # MindQuiz 持续研发状态
 
+## 研发 · V4.29
+
+[写入前的等待](evidence/v429/README.md)和[跨页迟到的回执](evidence/v429/late/README.md)已修。固定 Windows 仍是 0fcd48d，八入口已核对。新版的托管和交付分开验。
+
 ## 固定体验与研发版
 
 [V4.27 指南](RC15.md)固定 0fcd48d，脚本 cee9cf2。产品质量六组、六套干净制品与同址回退通过，[实启与托管 Windows](evidence/v427/README.md)单独核验。开发版 d2dd111 另修预览，尚在查改选提示。本人、真机、Safari、读屏和发行批准独立。

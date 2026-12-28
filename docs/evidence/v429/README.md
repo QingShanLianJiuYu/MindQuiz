@@ -26,3 +26,18 @@ WebKit 复核时使用 MQ_INTERNAL_WEBKIT=1 和对应的 MQ_WEBKIT_EXECUTABLE。
 ## 取舍
 
 优先处理可以让用户误以为可以放心刷新的旧提示。三组均可重放，原位更新即可，风险小于修改锁或存储。站内退出、另一页在锁释放后改写和同页导航时的行为分别核对。这里的等待提示限于已经显示回执的答题页。
+
+## 修复与验证
+
+从 [d2dd111](https://github.com/QingShanLianJiuYu/MindQuiz/commit/d2dd1112e1fc8a125feea75bcfc9c81f9ac9d0b3) 开始。改选时在原回执位置显示等待，等当前写入完成再确认。已有等待文字不重复替换，临时文字不跨题保留。没有回执的续答或换题场景沿用忙状态。未变更授权、有效期或评分。见[锁释放后的冲突](late/README.md)。
+
+- 在五项旧制品执行新增 pending-off 断言，预期正在保存，实际为上一次的成功回执。最初用临时脚本单选一例时切错源代码位置，语法错误没有计入产品结论。修正截取位置后实测失败。最小修复后 Chromium 的六组中断和五组进行中撤回通过。之后把另一页写入后的复核一起验证。
+- 最终 five 29055d4a Chromium 和 v32 2e42260a WebKit。[五项等待](five/refresh-pending-B.png)和[十二项等待](v32/refresh-pending-B.png)时仍选中 B，状态为正在保存，草稿仍是 A。[授权写入成功](five/success-settled.png)后恢复 B，[另一页持锁](v32/busy-settled.png)或[写入前刷新](five/refresh-resumed-A.png)都恢复 A。见[五项事件](five/events.jsonl)与[十二项事件](v32/events.jsonl)。
+- WebKit 写入前探针在两个中间制品和最终制品各有一次 start-test 等待稳定超时（8000 ms），分别在第三、第一、第一组。保留[最终版失败页](v32/first-timeout.png)。原命令不和其他浏览器并行复跑，三个场景全部通过。没有证据据此推断日常耗时。
+- 合入工作树时核对从 d2dd111 起产品与用例未变，结合 79c912f 的固定指南，Node 22 十文件 190 项通过。两种正式目录构建的清单与浏览器受测清单一致。
+
+```sh
+node --test --test-concurrency=1 tests/ci/{quiz-attempt-lifecycle,product-storage,product-content,product-expansion,candidate-guide,candidate-build,workbench-contract,workbench-isolation,workbench-runtime,workbench-build}.test.mjs
+node docs/evidence/v429/pending.mjs "$FIVE" . "$OUT1" after
+MQ_INTERNAL_WEBKIT=1 node docs/evidence/v429/pending.mjs "$V32" . "$OUT2" after
+```

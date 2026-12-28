@@ -801,6 +801,11 @@ async function changeConsent(page, writer, scenario) {
   const retry = control(page, 'retry-draft-clear');
   await select(page, 'B');
   await page.waitForFunction(() => typeof window.allowWrite === 'function');
+  assert.equal(await receipt.count(), 1);
+  assert.equal(await receipt.innerText(), '正在保存本机进度…');
+  assert.equal(await page.locator('.mq-draft').getAttribute('aria-busy'), 'true');
+  assert.ok(await page.locator('[data-option-id$="-B"][aria-pressed=true]').isVisible());
+  assert.equal(await read(page), old);
   await draft(page).press('Space');
   assert.equal(await draft(page).isChecked(), false);
   assert.match(await receipt.innerText(), /正在清除/);

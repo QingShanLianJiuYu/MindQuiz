@@ -70,3 +70,5 @@ node --test --test-concurrency=1 tests/ci/{quiz-attempt-lifecycle,product-storag
 [脚本 cee9cf2](https://github.com/QingShanLianJiuYu/MindQuiz/commit/cee9cf22516bc58d85d6d86998378f510c4693bc) SHA-256 为 `0fc8987c373af4a7be5e63f0a7e05ce9162bb5174ca030f2b6bdf9ad58c787cf`。[说明](../../RC15.md)和[体验验证记录](owner-guide.json)另记原命令、Windows 和停止。MQD-116 保持外部待验。
 
 该体验不含后续[分享修复](../v428/README.md)和[保存回执改动](../v429/README.md)。请等预览加载完成后再下载，改选后通过站内退出核对进度，避免在两页同时编辑同一题。
+
+[Windows 52307156702](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52307156702) 实际检出 [79c912f](https://github.com/QingShanLianJiuYu/MindQuiz/commit/79c912faf5ad6f0f8f4cdee5b80b394b07f7d475)。PowerShell 7.6.11，核对[八组输出](windows.json)的产品、清单、入口、文件数及 HTTP 200、403、405。默认五项构建的是 0fcd48d，46 个文件。未代签负责人实机。

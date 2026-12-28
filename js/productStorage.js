@@ -74,6 +74,8 @@ function updateDraft(test, cursor, next) {
   if (cursor.conflict) return 'changed';
   const key = draftPrefix + test.id;
   function matches() {
+    // A previous lock can report a conflict after this request was started.
+    if (cursor.conflict) return false;
     if (localStorage.getItem(key) === cursor.raw) return true;
     // A new call can arrive before the lock manager delivers this result.
     cursor.conflict = true;
@@ -120,7 +122,7 @@ function updateDraft(test, cursor, next) {
     }
     // Do not queue a second page behind a competing writer. Its storage
     // cache may still contain the preceding version when a lock is granted.
-    return locks.request(key, { mode: 'exclusive', ifAvailable: true }, async lock => {
+    const result = await locks.request(key, { mode: 'exclusive', ifAvailable: true }, async lock => {
       // Missing this lock says nothing about the bytes. Stop this attempt
       // to write, but let an explicit retry compare the same original value.
       if (!lock) return 'busy';
@@ -134,6 +136,10 @@ function updateDraft(test, cursor, next) {
       if (batch.result !== true) return batch.result;
       return matches() ? true : 'changed';
     });
+    // The lock is released before its result reaches us. Another page can
+    // change the bytes while our UI still treats storage events as pending.
+    if (result !== true) return result;
+    return matches() ? true : 'changed';
   }
   batch.done = write().catch(() => false).then(result => {
     if (result === 'changed') cursor.conflict = true;

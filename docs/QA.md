@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.29
+
+[等待与实际恢复](evidence/v429/README.md)及[另一页删除、替换与反序对照](evidence/v429/late/README.md)。十文件 190 项通过。WebKit 首屏等待超时和窄屏结果分开记录。运行 `node docs/evidence/v429/assert.mjs`。
+
 ## 固定前核对
 
 [V4.27](evidence/v427/README.md) 0fcd48d 质量六组、同址回退及六套干净复建通过。与 d2dd111 分开核验。

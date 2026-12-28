@@ -738,6 +738,84 @@ for (const change of ['removed', 'replaced']) {
   });
 }
 
+for (const change of ['replace', 'remove', 'restore-after-clear', 'deny-read']) {
+  test(`a delayed draft receipt rechecks storage after the lock is released: ${change}`, async context => {
+    const key = 'mindquiz.p02-r01.draft.' + quiz.id;
+    const clearing = change === 'restore-after-clear';
+    const storage = useLocalStorage(context, clearing ? { [key]: 'reviewed' } : {});
+    const cursor = { raw: storage.getItem(key) };
+    const engine = new TestEngine();
+    engine.startTest(quiz);
+    engine.selectAnswer(0, 1);
+    let denied = 0;
+    const request = useLocks(context, async (name, _, run) => {
+      const result = await run({ name });
+      assert.equal(result, true);
+      assert.equal(storage.getItem(key), cursor.raw);
+      if (change === 'deny-read') storage.getItem = () => { denied++; throw new Error('read denied'); };
+      else if (change === 'remove') storage.removeItem(key);
+      else storage.setItem(key, 'other page');
+      return result;
+    });
+    const pending = clearing ? clearCandidateDraft(quiz, cursor) : writeCandidateDraft(quiz, engine, cursor);
+    assert.equal(await pending, change === 'deny-read' ? false : 'changed');
+    assert.equal(denied, change === 'deny-read' ? 1 : 0);
+    if (change !== 'deny-read') {
+      assert.equal(await clearCandidateDraft(quiz, cursor), 'changed');
+      assert.equal(storage.getItem(key), change === 'remove' ? null : 'other page');
+    }
+    assert.equal(request.mock.callCount(), 1);
+  });
+}
+
+for (const interleaved of [false, true]) {
+  test(`a second draft request after native release respects ${interleaved ? 'a conflict seen while queued' : 'a newer save on the same page'}`, async context => {
+    const key = 'mindquiz.p02-r01.draft.' + quiz.id;
+    const storage = useLocalStorage(context, { [key]: 'reviewed' });
+    const cursor = { raw: 'reviewed' };
+    const engine = new TestEngine();
+    engine.startTest(quiz);
+    engine.selectAnswer(0, 1);
+    const cleared = Promise.withResolvers();
+    const receipt = Promise.withResolvers();
+    const grant = Promise.withResolvers();
+    let calls = 0;
+    useLocks(context, async (name, _, run) => {
+      if (++calls === 1) {
+        cleared.resolve(await run({ name }));
+        return receipt.promise;
+      }
+      if (interleaved) await grant.promise;
+      return run({ name });
+    });
+    const first = clearCandidateDraft(quiz, cursor);
+    assert.equal(await cleared.promise, true);
+    const second = writeCandidateDraft(quiz, engine, cursor);
+    assert.notEqual(first, second);
+    assert.equal(calls, 2);
+    if (interleaved) {
+      storage.setItem(key, 'other page');
+      receipt.resolve(true);
+      assert.equal(await first, 'changed');
+      storage.removeItem(key);
+      grant.resolve();
+      assert.equal(await second, 'changed');
+      assert.equal(storage.getItem(key), null);
+      assert.equal(storage.setItem.mock.callCount(), 1);
+    } else {
+      assert.equal(await second, true);
+      const saved = storage.getItem(key);
+      assert.ok(saved);
+      receipt.resolve(true);
+      assert.equal(await first, true);
+      assert.equal(storage.getItem(key), saved);
+      assert.equal(cursor.raw, saved);
+      assert.equal(await clearCandidateDraft(quiz, cursor), true);
+      assert.equal(storage.getItem(key), null);
+    }
+  });
+}
+
 test('a conflict is final before a delayed lock receipt reaches its caller', async context => {
   const key = 'mindquiz.p02-r01.draft.' + quiz.id;
   const storage = useLocalStorage(context, { [key]: 'newer' });
