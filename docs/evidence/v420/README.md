@@ -31,3 +31,13 @@ node tests/ci/product-draft-conflicts-browser.mjs "$FIVE"
 [本地十二项 WebKit](local-v32.json) 首轮全量 31 条通过，8 条在按键或等候控件时超时。只将循环列表改成这 8 条，在同一制品、相同 4000 毫秒上限单独复测，8 条均通过。首轮与复测分列，不合计为一次全过。
 
 [指南 c898c36](https://github.com/QingShanLianJiuYu/MindQuiz/blob/c898c36ef9230367ee1cefc0523dcfdb1e9a2895/docs/RC15.md) 的 [Windows 作业](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52283643012/job/161689688172) 八个入口均通过。已从作业日志核对版本、文件数、清单及回环响应，five 为 87d6267、46 文件、a71e86e6…，工作台依托 v32。本人电脑的浏览器验证和发布批准仍未收到。
+
+### 改写后的清除重试
+
+[87d6267 Linux](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52282715320/job/161686678787) 五组通过，独立候选组失败。五项 Chromium 和 WebKit 各跑完 39 条，十二项 Chromium 在 refused-replaced 等待「其他页面」超时。该组后续 WebKit 等步骤未执行。
+
+[独立强制重叠](replacement/README.md)复现同一等待失败。保留新值可见的断言，再等锁操作已结束，复核写页勾选和新值。持锁时的拒绝路径与已完成的改写分别验证。不调整应用、时间上限或断言词。首次复测时开发树已含新键盘行为，旧制品被来源校验正确拒绝。改回 87d6267 检出后两条均在开始按钮按键超时。再把同一两个场景串行单测，[结果](replacement/recheck.jsonl)均通过。
+
+[干净恢复与回退](rollback/README.md)完整历史检出 c898c36，核对两版各 46 个文件及同地址切换时的 24 份实际响应。V4.18 读取新摘要[仅显示版本与名称](rollback/418-v4-history.png)，再升回 V4.20 [恢复通用行动](rollback/420-v4-history.png)，三次续答的两题选择与过期时间不变。
+
+固定命令第一次 five 启动中的回答、两份下载与历史已跑完两内核，补验在创建第二页时报 Playwright 的 Please use browser.newContext()，未走到正常 Ctrl+C。补验独立创建同源上下文后 v32 已验证六份实际资源、持锁后主动重试、两题续答及换句，正常停止。保留首次失败，five 重新下载启动后再计。

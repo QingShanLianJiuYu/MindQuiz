@@ -24,8 +24,9 @@ const browsers = createRequire(resolve(process.env.QA_BROWSER_DIR, 'package.json
 const browser = await browsers[engine].launch({executablePath:process.env['MQ_'+engine.toUpperCase()+'_EXECUTABLE']});
 const log = row => console.log(JSON.stringify(row));
 try {
-  const page = await browser.newPage({viewport:{width:375,height:812},locale:'zh-CN',reducedMotion:'reduce'});
-  page.setDefaultTimeout(60000);
+  const context = await browser.newContext({viewport:{width:375,height:812},locale:'zh-CN',reducedMotion:'reduce'});
+  context.setDefaultTimeout(60000);
+  const page = await context.newPage();
   const errors = [], assets = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('response', response => {
@@ -50,7 +51,7 @@ try {
   const key = 'mindquiz.p02-r01.draft.communication-style';
   const raw = () => page.evaluate(k => localStorage.getItem(k), key);
   const old = await raw();
-  const writer = await page.context().newPage();
+  const writer = await context.newPage();
   await writer.goto(url);
   await writer.evaluate(k => new Promise(ready => {
     window.hold = navigator.locks.request(k, () => new Promise(done => {window.release=done;ready();}));

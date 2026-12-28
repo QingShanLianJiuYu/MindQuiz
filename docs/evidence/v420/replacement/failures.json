@@ -1,0 +1,16 @@
+[
+  {
+    "run": 1,
+    "exitCode": 1,
+    "error": "locator.waitFor: Timeout 4000ms exceeded.",
+    "call": "locator('[data-candidate-draft-status]').filter({ hasText: '本机已保存进度' }) to be visible",
+    "at": "timing.mjs:34:100"
+  },
+  {
+    "run": 2,
+    "exitCode": 1,
+    "error": "locator.press: Timeout 4000ms exceeded.",
+    "call": "locator('#modal-content [data-action=\"start-test\"]')",
+    "at": "timing2.mjs:29:55"
+  }
+]

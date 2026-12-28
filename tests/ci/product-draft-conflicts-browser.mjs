@@ -82,6 +82,19 @@ async function lateRemoval(page) {
   assert.equal(await read(page), old);
 }
 
+// A changed value is visible before the writer's native lock is released.
+// These cases exercise a completed replacement. The busy cases separately
+// exercise retrying while the other page still holds the lock.
+async function completedReplacement(writer, optionId) {
+  await writer.waitForFunction(([key, value]) => JSON.parse(localStorage.getItem(key)).choices['A-02'] === value,
+    ['mindquiz.p02-r01.draft.' + id, optionId]);
+  await writer.locator('.mq-draft:not([aria-busy="true"])').waitFor();
+  assert.equal(await draft(writer).isChecked(), true);
+  const replacement = await read(writer);
+  assert.equal(JSON.parse(replacement).choices['A-02'], optionId);
+  return replacement;
+}
+
 async function refusedClear(first, writer, scenario) {
   const previous = await prepare(first, 2);
   await first.evaluate(key => {
@@ -124,9 +137,7 @@ async function refusedClear(first, writer, scenario) {
     await intro(writer);
     await press(writer, 'resume-test');
     await select(writer, 'A');
-    await writer.waitForFunction(key => JSON.parse(localStorage.getItem(key)).choices['A-02'] === 'A-02-A',
-      'mindquiz.p02-r01.draft.' + id);
-    const replacement = await read(writer);
+    const replacement = await completedReplacement(writer, 'A-02-A');
     assert.notEqual(replacement, previous);
     await first.bringToFront();
     await retry.press('Enter');
@@ -696,7 +707,7 @@ async function interrupted(first, writer, scenario) {
     if (removing) {
       await press(writer, 'resume-test');
       await select(writer, 'C');
-      await writer.waitForFunction(key => JSON.parse(localStorage.getItem(key)).choices['A-02'] === 'A-02-C', key);
+      await completedReplacement(writer, 'A-02-C');
     } else {
       await press(writer, 'restart-test');
       await checkProgress(writer, 1, 0);
