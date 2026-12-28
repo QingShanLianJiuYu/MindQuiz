@@ -198,7 +198,7 @@ test('new advice has its own report version and preserves completed-record names
     assert.deepEqual(quiz.versions, {
       content: `${quiz.id}-p02-r01-content-v1`,
       scoring: 'p02-r01-weighted-highest-ties-v1',
-      report: `${quiz.id}-p02-r02-report-v${id === 'communication-style' ? 3 : 4}`,
+      report: `${quiz.id}-p02-r02-report-v${id === 'communication-style' ? 3 : id === 'happiness-source' ? 5 : 4}`,
     });
 
     const results = Object.values(quiz.results);
@@ -409,7 +409,19 @@ test('reflection distinguishes secondary recall from both direct recall and wish
     assert.equal(Boolean(connection.secondaryRecall), secondary, letters);
     const v3 = { ...quiz, versions: { ...quiz.versions, report: 'happiness-source-p02-r02-report-v3' } };
     const old = buildCandidateReport(v3, result, engine.answers);
-    assert.deepEqual(report.winners.map(({ secondaryRecall, ...entry }) => entry), old.winners);
+    const v4 = { ...quiz, versions: { ...quiz.versions, report: 'happiness-source-p02-r02-report-v4' } };
+    const previous = buildCandidateReport(v4, result, engine.answers);
+    assert.deepEqual(previous.winners.map(({ secondaryRecall, ...entry }) => entry), old.winners);
+    for (const [index, winner] of report.winners.entries()) {
+      const prior = previous.winners[index];
+      assert.equal(winner.secondaryRecall, prior.secondaryRecall);
+      assert.equal(winner.preferenceOnly, prior.preferenceOnly);
+      assert.deepEqual(winner.basis, prior.basis);
+      assert.deepEqual(winner.evidence, prior.evidence);
+      if (!winner.secondaryRecall && !winner.preferenceOnly && winner.key !== 'freedom') {
+        assert.deepEqual(winner, prior);
+      }
+    }
     if (letters === 'DCAABD') {
       assert.deepEqual(report.winners.map(w => [w.key, w.basis.score, Boolean(w.secondaryRecall)]),
         [['relational', 8, true], ['serenity', 8, false]]);
@@ -463,4 +475,59 @@ test('a character scene starts with a visible contribution, even for a tie or a 
   assert.deepEqual(shared.map(x => x.key), ['dolphin', 'lion']);
   assert.notEqual(shared[0].action, shared[1].action);
   assert.notEqual(shared[0].example, shared[1].example);
+});
+
+test('reflection v5 distinguishes novelty, choice and a mix, including primary answers below the fold', () => {
+  function read(digits) {
+    const quiz = getCandidateTest('happiness-source');
+    const letters = [...digits].map((d, i) => quiz.questions[i].options[Number(d) - 1].id.at(-1)).join('');
+    const { engine, result } = complete({ testId: quiz.id, letters });
+    const v4 = { ...quiz, versions: { ...quiz.versions, report: 'happiness-source-p02-r02-report-v4' } };
+    const old = buildCandidateReport(v4, result, engine.answers);
+    const report = buildCandidateReport(quiz, result, engine.answers);
+    for (const [index, winner] of report.winners.entries()) {
+      const previous = old.winners[index];
+      assert.equal(winner.key, previous.key);
+      assert.deepEqual(winner.basis, previous.basis);
+      assert.deepEqual(winner.evidence, previous.evidence);
+      assert.equal(winner.preferenceOnly, previous.preferenceOnly);
+      assert.equal(winner.secondaryRecall, previous.secondaryRecall);
+      assert.equal(previous.personalAction, undefined);
+      assert.equal(Boolean(winner.personalAction), winner.action !== quiz.results[winner.key].action);
+      if (winner.preferenceOnly || winner.secondaryRecall) {
+        assert.doesNotMatch(winner.example + winner.action, /回想过去|再试一次/);
+        assert.match(winner.example, /想象/);
+      }
+    }
+    for (const include of [false, true]) {
+      assert.deepEqual(candidateCardFields(quiz, report, include), candidateCardFields(v4, old, include));
+    }
+    return Object.fromEntries(report.winners.map(row => [row.key, row]));
+  }
+  const novelty = read('143112').freedom;
+  const agency = read('214223').freedom;
+  assert.equal(novelty.basis.score, 9);
+  assert.equal(agency.basis.score, 9);
+  assert.notEqual(novelty.example, agency.example);
+  assert.match(novelty.action, /没试过/);
+  assert.match(agency.action, /自己决定/);
+  assert.doesNotMatch(agency.action, /没试过/);
+  const mixed = read('143113').freedom;
+  assert.deepEqual(mixed.evidence, novelty.evidence);
+  assert.equal(mixed.decisionFrom, 'H-06');
+  assert.equal(novelty.decisionFrom, undefined);
+  assert.equal(agency.decisionFrom, undefined);
+  // With just one novelty choice, the decision is already visible.
+  assert.equal(read('114121').freedom.decisionFrom, undefined);
+  assert.match(mixed.action, /自己决定.*没试过/);
+  assert.notEqual(mixed.example, novelty.example);
+  const wish = read('134121').relational;
+  assert.equal(wish.preferenceOnly, true);
+  const tie = read('344134');
+  assert.equal(tie.relational.secondaryRecall, true);
+  assert.deepEqual([tie.relational.basis.score, tie.serenity.basis.score], [8, 8]);
+  assert.equal(tie.serenity.action, getCandidateTest('happiness-source').results.serenity.action);
+  for (const digits of ['232323', '214323', '212323']) {
+    assert.equal(read(digits).freedom.action, agency.action);
+  }
 });

@@ -360,7 +360,7 @@ const happinessSource = defineCandidate({
     example: '可以回想过去两周和在意的人相处的片刻，或想象下次见面。你最想记住哪个细节？',
     strength: '做完可以留意，让你舒服的是有人在场、被听见，还是一起做了什么。',
     limitation: '能相约的时间会变。如果这周想独处，也可以只把那个片段留在心里。',
-    action: '如果想再试一次，这周问候一个你想联系的人，发一句无需及时回复的话。',
+    action: '如果愿意，这周可以给想联系的人发一句问候，告诉对方有空再回就好。',
   },
   achievement: {
     name: '推进与完成',
@@ -389,7 +389,7 @@ const happinessSource = defineCandidate({
     limitation: '很难留出整段安静时，可以只空两分钟。休息的长短不代表生活过得好坏。',
     action: '如果今天有余力，可以留十分钟慢慢喝杯水或听一首歌。也可以先不安排。',
   },
-}, { reportRevision: 4 });
+}, { reportRevision: 5 });
 
 const candidateTests = {
   'spirit-animal': spiritAnimal,
@@ -401,6 +401,38 @@ const candidateTests = {
 
 export function getCandidateTest(id) {
   return Object.hasOwn(candidateTests, id) ? candidateTests[id] : null;
+}
+
+// Reflection v5. The two visible choices may omit a later primary answer.
+// The groups describe the wording of those answers, never additional scores.
+function reflectOnChoices(winner, primary) {
+  const wishes = winner.preferenceOnly || winner.secondaryRecall;
+  if (winner.key === 'freedom') {
+    const novelty = ['H-01', 'H-02', 'H-03'].some(id => primary.has(id));
+    const agency = ['H-04', 'H-05', 'H-06'].find(id => primary.has(id));
+    if (novelty && agency) {
+      // Retain the two strongest examples in their original order. Cite the
+      // choice behind the other part of this suggestion if it fell below them.
+      if (!winner.evidence.some(row => row.questionId === agency)) winner.decisionFrom = agency;
+      winner.example = '想象有十分钟完全由你安排。要是想给熟悉的事添一点新鲜感，你会换掉哪一步？';
+      winner.action = '愿意的话，自己决定给哪件日常小事换个没试过的做法。只改一项，随时可以停。';
+    } else if (novelty) {
+      winner.example = '想象下次路过一条熟悉的街，发现一家没留意过的小店。什么会让你想停下来看看？';
+      winner.action = '愿意的话，给常走的路加个没试过的小游戏，找三扇样子不同的窗。只改一项就好。';
+    } else if (agency) {
+      winner.example = '想象今天有两件小事要做，都不赶时间。如果顺序由你来定，你想先做哪一件？';
+      winner.action = '愿意的话，自己决定下一段空闲时间怎么用。只改一项就好，比如把休息放到前面。';
+    }
+  } else if (wishes) {
+    if (winner.key === 'relational') {
+      winner.example = '想象和熟悉的人有一小段不赶时间的谈话。你更想先听听近况，还是讲件自己的小事？';
+      winner.action = '如果愿意，给想聊天的人留一句「哪天有空，聊聊近况吗？」不急着定时间。';
+    } else if (winner.key === 'achievement') {
+      winner.example = '想象手边一件搁置的事终于往前挪了一步。你希望先看见什么变化？';
+    } else if (winner.key === 'serenity') {
+      winner.example = '想象接下来有一会儿不用赶时间。哪件事可以先放下，让自己歇一歇？';
+    }
+  }
 }
 
 export function listCandidateTests() {
@@ -537,6 +569,7 @@ export function buildCandidateReport(test, result, answers) {
     (test.reportKind === 'communication' && test.versions?.report === 'communication-style-p02-r02-report-v3') ||
     (test.reportKind === 'reflection' && [
       'happiness-source-p02-r02-report-v2', 'happiness-source-p02-r02-report-v3', 'happiness-source-p02-r02-report-v4',
+      'happiness-source-p02-r02-report-v5',
     ].includes(test.versions?.report));
   const explainWeights = numbered || (test.reportKind === 'character' &&
     test.versions?.report === 'spirit-animal-p02-r02-report-v2');
@@ -569,12 +602,16 @@ export function buildCandidateReport(test, result, answers) {
     // each winner separately, without interpreting a scoring link as an event.
     if (test.reportKind === 'reflection' && evidence.length && [
       'happiness-source-p02-r02-report-v3', 'happiness-source-p02-r02-report-v4',
+      'happiness-source-p02-r02-report-v5',
     ].includes(test.versions?.report)) {
       const recall = evidence.filter(row => ['H-01', 'H-05', 'H-06'].includes(row.questionId));
       if (!recall.length) winner.preferenceOnly = true;
-      else if (test.versions.report === 'happiness-source-p02-r02-report-v4' &&
+      else if (test.versions.report !== 'happiness-source-p02-r02-report-v3' &&
           primary.size && recall.every(row => !primary.has(row.questionId))) {
         winner.secondaryRecall = true;
+      }
+      if (test.versions.report === 'happiness-source-p02-r02-report-v5') {
+        reflectOnChoices(winner, primary);
       }
     }
     if (explainWeights) {
@@ -605,6 +642,7 @@ export function buildCandidateReport(test, result, answers) {
         })),
       };
     }
+    if (winner.action !== test.results[key].action) winner.personalAction = true;
     return winner;
   }
   const winners = winnerKeys.map(entry);

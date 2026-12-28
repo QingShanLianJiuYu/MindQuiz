@@ -21,7 +21,7 @@ try {
   const modal = page.locator('#modal-content');
   const press = x=>modal.locator('[data-action="'+x+'"]').press('Enter');
   const reports = {};
-  for (const digits of ['143112','214223','134121','344134','232323','214323','212323']) {
+  for (const digits of ['143112','214223','134121','344134','143113','114121','232323','214323','212323']) {
     await page.goto(site.url+'tests/happiness-source');
     await press('start-test');
     for (const d of digits) {
@@ -35,6 +35,8 @@ try {
       score:node.querySelector('.mq-score-note')?.textContent,
       context:node.querySelector('.mq-preference-note')?.textContent,
       options:[...node.querySelectorAll('li[data-option-id]')].map(row=>row.dataset.optionId),
+      decision:node.querySelector('[data-decision-source]')?.textContent,
+      heading:node.querySelector('[data-report-block=example] h4').textContent,
       example:node.querySelector('[data-report-block=example] p').textContent,
       action:node.querySelector('[data-report-block=action] p').textContent,
     })));
@@ -52,6 +54,13 @@ try {
   assert.ok(a.options.length && b.options.length && !a.options.some(x=>b.options.includes(x)));
   assert.notEqual(a.example,b.example);
   assert.notEqual(a.action,b.action);
+  assert.match(reports['143113'].freedom.decision, /第 6 题.*自己决定怎么用一段时间.*主分 \+3/);
+  assert.equal(reports['114121'].freedom.decision, undefined);
+  for (const result of Object.values(reports)) {
+    for (const row of Object.values(result)) {
+      if (row.example.startsWith('想象')) assert.equal(row.heading,'想象一个你期待的片段');
+    }
+  }
   for (const x of ['134121','344134']) {
     const row=reports[x].relational;
     assert.ok(row.context);

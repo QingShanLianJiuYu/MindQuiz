@@ -260,11 +260,57 @@ async function check(browser, answers, winners) {
   } finally { await page.close(); }
 }
 
+async function reflection(browser, digits, key) {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 }, locale: 'zh-CN', reducedMotion: 'reduce' });
+  page.setDefaultTimeout(45000);
+  try {
+    await page.addInitScript(installClipboard);
+    const modal = page.locator('#modal-content');
+    const press = action => modal.locator('[data-action="' + action + '"]').press('Enter');
+    await page.goto(catalog + 'tests/happiness-source');
+    await press('start-test');
+    for (const d of digits) {
+      await modal.locator('[data-option-index="' + (Number(d) - 1) + '"]').press('Enter');
+      await press('next-question');
+    }
+    const entry = modal.locator('[data-result-key="' + key + '"]');
+    const example = entry.locator('[data-report-block=example]');
+    assert.equal(await example.locator('h4').innerText(), '想象一个你期待的片段');
+    assert.match(await example.locator('p').innerText(), /^想象/);
+    const text = await entry.locator('.mq-action-note p').innerText();
+    assert.equal(await modal.locator('[data-action=candidate-copy-action]').count(), 1);
+    if (key === 'relational') {
+      assert.equal(await modal.locator('[data-result-key=serenity] .mq-action-note').count(), 1);
+      assert.match(text, /聊聊近况/);
+    } else assert.match(text, /没试过/);
+    await entry.locator('[data-action=candidate-copy-action]').press('Enter');
+    assert.deepEqual(await page.evaluate(() => window.copyTest.writes), [text]);
+    await press('candidate-share');
+    await modal.locator('.mq-share-preview canvas').waitFor();
+    assert.equal(await modal.locator('[data-action=candidate-share-toggle]').count(), 0);
+    assert.ok(!(await modal.innerText()).includes(text));
+    await press('candidate-share-back');
+    await press('candidate-save');
+    await modal.locator('.mq-report-tools [role=status]').filter({ hasText: /已保存.*通用建议/ }).waitFor();
+    const raw = await read(page);
+    assert.equal(JSON.parse(raw)[0].version.report, 'happiness-source-p02-r02-report-v5');
+    assert.ok(!raw.includes(text));
+    await page.goto(history);
+    await page.locator('[data-action=candidate-history][data-record-id=happiness-source]').press('Enter');
+    await modal.locator('button[data-history-practice]').first().press('Enter');
+    assert.match(await modal.innerText(), key === 'relational' ? /有空再回就好/ : /为一次散步或休息/);
+    assert.ok(!(await modal.innerText()).includes(text));
+    console.log(JSON.stringify({ reflection: digits, key, history: true, invitationOnly: true }));
+  } finally { await page.close(); }
+}
+
 let browser;
 try {
   browser = await engine.launch({ executablePath });
   console.log(JSON.stringify({ scope: internal ? 'C' : 'A', engine: engine.name(), version: browser.version(),
     digest: createHash('sha256').update(manifest).digest('hex') }));
+  await reflection(browser, '143112', 'freedom');
+  await reflection(browser, '344134', 'relational');
   await check(browser, 'CDBADBBCAC', ['fox']);
   await check(browser, 'AAAAAAAACB', ['owl', 'dolphin', 'lion']);
 } finally {

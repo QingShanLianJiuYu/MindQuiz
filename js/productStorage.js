@@ -179,7 +179,7 @@ export function readCandidateHistory({ forClear = false } = {}) {
   }
 }
 
-// Exact public actions from a9c5c2b, 88f2ebd and 1b5d9db. These editions are only for reading
+// Exact public actions from a9c5c2b, 88f2ebd, 1b5d9db, c0a22d7 and 40796d0. These editions are only for reading
 // summaries, never for reconstructing answers or authorizing a new save.
 function freezePracticeEdition(id, name, versions, results) {
   for (const result of Object.values(results)) Object.freeze(result);
@@ -222,7 +222,7 @@ const previousPracticeEditions = Object.freeze([
     expressive: { name: '先说感受与意图', action: '可以说「我有点担心时间太紧，因为人数还没确认。我们先确认谁能来吗？」' },
     amiable: { name: '先听清彼此需求', action: '可以问「现在你想我先听一会儿，还是一起想一个下一步？」' },
   }),
-  ...[1, 2, 3].map(revision => freezePracticeEdition('happiness-source', '你的幸福感来源于什么？', {
+  ...[1, 2, 3, 4].map(revision => freezePracticeEdition('happiness-source', '你的幸福感来源于什么？', {
     content: 'happiness-source-p02-r01-content-v1',
     scoring: 'p02-r01-weighted-highest-ties-v1',
     report: `happiness-source-p02-r02-report-v${revision}`,

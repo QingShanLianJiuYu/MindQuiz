@@ -46,3 +46,7 @@ node --test tests/ci/product-content.test.mjs tests/ci/product-storage.test.mjs 
 - [迁移来源和重导摘要](migrations.json)来自同一作业的工作台。每个内核 16 个文件，其中动物 v1 至 v3 各含普通稿和进度。另核延迟加载、误导入拒绝、旧快照保留以及狐狸预览。托管通过仍需区分原命令启停和本人 Windows。
 
 [托管 Windows](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52273018165/job/161654405910)检出 7c0f694，PowerShell 7.6.11。逐项核对[八个原始响应的摘录](windows.json)。五项、六项、十二项、工作台和三份独立原创的实际来源均为 40796d0，文件数和清单与本轮复建一致。同屏练习沿用 be2e3ad，15 文件。全部入口只监听本机，首页返回 200，外来 Host 返回 403，POST 返回 405。
+
+原版 [7c0f694 的命令](https://github.com/QingShanLianJiuYu/MindQuiz/blob/7c0f694c2b3c52909c493176c7462a65f71bbc62/docs/RC15.md) 在 Linux PowerShell 7.4.19 新目录实际下载。五项 [Chromium](launch/five-chromium.jsonl) 和 [WebKit](launch/five-webkit.jsonl) 核对[改答后续答](screenshots/five-resume-390.png)、[狐狸](screenshots/five-report-390.png)、[展开分数](screenshots/five-report-expanded-1366.png)、两份真实下载与[历史](screenshots/five-history-390.png)。[十二项](launch/v32-chromium.jsonl)另核目录、练习和恢复两项选择。三组各比对七个实际加载资源。[中止和端口关闭](owner-guide.json)另查。
+
+五项 Chromium 的[邀请卡](../v414/screenshots/心测-邀请卡-灵魂动物.png)和[角色卡](../v414/screenshots/心测-角色卡-灵魂动物.png)均与 V4.14 原图逐字节相同。工作台首次运行在 Git 下载阶段出现交互式用户名提示，未输入凭据，900 秒后验证端停止该次尝试。保留原指南，在新的临时目录关闭终端询问后重试。

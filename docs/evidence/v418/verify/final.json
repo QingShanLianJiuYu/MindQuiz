@@ -1,0 +1,148 @@
+{
+  "before": "1cb78ab802fd4d85cca2ba493a2e1ae3f07b0722f7b34de8e45c7eae90efbaef",
+  "after": "f97d2c0eec82c956880ed0caa2f989b0924e839693f72687e749972c8e8ee4c1",
+  "questions": "c1db58c163f4f716c01979433c25c77dece4576db133ec59894fa0c67025c99f",
+  "counts": {
+    "sheets": 4096,
+    "winners": 5336,
+    "ties": 1240,
+    "wishes": 91,
+    "secondaryRecall": 544,
+    "noRecallRelational": 146,
+    "personalEntries": 1560,
+    "personalSheets": 1548,
+    "multiplePersonal": 12,
+    "headingMismatch": 0
+  },
+  "classes": {
+    "mixed": {
+      "count": 1072,
+      "singlePrimary": 0,
+      "tied": 387,
+      "hiddenType": 370,
+      "chatSecondary": 187,
+      "example": "想象有十分钟完全由你安排。要是想给熟悉的事添一点新鲜感，你会换掉哪一步？",
+      "action": "愿意的话，自己决定给哪件日常小事换个没试过的做法。只改一项，随时可以停。"
+    },
+    "novelty": {
+      "count": 171,
+      "singlePrimary": 0,
+      "tied": 132,
+      "hiddenType": 0,
+      "chatSecondary": 15,
+      "example": "想象下次路过一条熟悉的街，发现一家没留意过的小店。什么会让你想停下来看看？",
+      "action": "愿意的话，给常走的路加个没试过的小游戏，找三扇样子不同的窗。只改一项就好。"
+    },
+    "agency": {
+      "count": 171,
+      "singlePrimary": 0,
+      "tied": 101,
+      "hiddenType": 0,
+      "chatSecondary": 54,
+      "example": "想象今天有两件小事要做，都不赶时间。如果顺序由你来定，你想先做哪一件？",
+      "action": "愿意的话，自己决定下一段空闲时间怎么用。只改一项就好，比如把休息放到前面。"
+    }
+  },
+  "examples": {
+    "134121": [
+      {
+        "key": "relational",
+        "score": 9,
+        "primary": [
+          "H-02-A",
+          "H-03-A",
+          "H-04-A"
+        ],
+        "shown": [
+          "H-02-A",
+          "H-03-A"
+        ],
+        "heading": "想象一个你期待的片段",
+        "action": "如果愿意，给想聊天的人留一句「哪天有空，聊聊近况吗？」不急着定时间。"
+      }
+    ],
+    "143112": [
+      {
+        "key": "freedom",
+        "score": 9,
+        "primary": [
+          "H-01-C",
+          "H-02-C",
+          "H-03-C"
+        ],
+        "shown": [
+          "H-01-C",
+          "H-02-C"
+        ],
+        "heading": "想象一个你期待的片段",
+        "action": "愿意的话，给常走的路加个没试过的小游戏，找三扇样子不同的窗。只改一项就好。"
+      }
+    ],
+    "143113": [
+      {
+        "key": "freedom",
+        "score": 12,
+        "primary": [
+          "H-01-C",
+          "H-02-C",
+          "H-03-C",
+          "H-06-C"
+        ],
+        "shown": [
+          "H-01-C",
+          "H-02-C"
+        ],
+        "heading": "想象一个你期待的片段",
+        "action": "愿意的话，自己决定给哪件日常小事换个没试过的做法。只改一项，随时可以停。"
+      }
+    ],
+    "214223": [
+      {
+        "key": "freedom",
+        "score": 9,
+        "primary": [
+          "H-04-C",
+          "H-05-C",
+          "H-06-C"
+        ],
+        "shown": [
+          "H-04-C",
+          "H-05-C"
+        ],
+        "heading": "想象一个你期待的片段",
+        "action": "愿意的话，自己决定下一段空闲时间怎么用。只改一项就好，比如把休息放到前面。"
+      }
+    ],
+    "344134": [
+      {
+        "key": "relational",
+        "score": 8,
+        "primary": [
+          "H-03-A",
+          "H-04-A"
+        ],
+        "shown": [
+          "H-03-A",
+          "H-04-A"
+        ],
+        "heading": "想象一个你期待的片段",
+        "action": "如果愿意，给想聊天的人留一句「哪天有空，聊聊近况吗？」不急着定时间。"
+      },
+      {
+        "key": "serenity",
+        "score": 8,
+        "primary": [
+          "H-01-D",
+          "H-06-D"
+        ],
+        "shown": [
+          "H-01-D",
+          "H-06-D"
+        ],
+        "heading": "回看一个近期片段",
+        "action": "如果今天有余力，可以留十分钟慢慢喝杯水或听一首歌。也可以先不安排。"
+      }
+    ]
+  },
+  "conflicts": []
+}

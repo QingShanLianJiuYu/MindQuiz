@@ -2,6 +2,27 @@
   "source": "40796d084b28d5c4f8eadba64da98c94173e4ddd",
   "script": "09050c5e8e3e5d7b7745632137ed87949b7c4ab3",
   "sha256": "2edc9ef664f7509fdda8ae79725336db341539f84f6ae5360967233e50a24776",
-  "checks": [],
+  "checks": [
+    {
+      "scope": "five",
+      "manifest": "9faea77745c79a09d769ce4a8a0ac5cdcd85887fb8edf69cbe37e820e5634fae",
+      "response": 200,
+      "script_sha256": "2edc9ef664f7509fdda8ae79725336db341539f84f6ae5360967233e50a24776",
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    },
+    {
+      "scope": "v32",
+      "manifest": "8994a21cbd57cd59b81061edcd2ccd27c5fd7cb30b73354a93f1b52011ae92ba",
+      "response": 200,
+      "script_sha256": "2edc9ef664f7509fdda8ae79725336db341539f84f6ae5360967233e50a24776",
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    }
+  ],
   "owner_received": false
 }

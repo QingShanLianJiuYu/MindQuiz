@@ -71,7 +71,26 @@ async function verifyReport(page, fixture) {
   const last = action(page, 'close-modal').last();
   assert.equal(await modal(page).getByRole('button', { name: '核对本机历史' }).count(), 0,
     'An empty readable history must not add a report tab stop');
-  await moveTo(page, summary);
+  if (fixture.tied) {
+    // Verify every stop before Versions, including each new per-character action.
+    const next = async (control, name) => {
+      await page.keyboard.press('Tab');
+      await assertFocus(control, name);
+    };
+    await next(action(page, 'candidate-report-actions'), 'Shortcut to share and save');
+    const keys = ['owl', 'dolphin', 'lion'];
+    for (const key of keys) await next(modal(page).locator('[data-winner-key="' + key + '"]'), key);
+    for (const key of keys) {
+      const entry = modal(page).locator('[data-result-key="' + key + '"]');
+      await next(entry.locator('[data-action=candidate-copy-action]'), key + ' copy');
+      await next(entry.locator('.mq-context summary'), key + ' context');
+      await next(entry.locator('.mq-breakdown summary'), key + ' breakdown');
+      await next(entry.locator('[data-action=candidate-report-top]'), key + ' back to results');
+    }
+    await next(action(page, 'candidate-share'), 'Share');
+    await next(save, 'Save');
+    await next(summary, label);
+  } else await moveTo(page, summary);
   assert.equal(await summary.evaluate(node => node.parentElement.open), false);
   await page.keyboard.press('Shift+Tab');
   await assertFocus(save, `${label}, closed Shift+Tab returns to Save`);

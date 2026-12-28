@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.17 与 V4.18 · 并列和行动
+
+[复制与选区](evidence/v417/README.md)在 dbfa15e 实测，两内核的原生 copy 事件支持不同。旧版版本焦点的托管失败与本地复现均保留。对[反思报告](evidence/v418/README.md)先比较三轮全量数据，再按校验说明实答九例。内容、存储和指南共 75 项通过。工作台迁移与本人签收分开。
+
 ## V4.16 · 从答卷到固定入口
 
 在 40796d0 干净检出运行 `npm ci --prefix scripts/candidate-build`，以 [RC15](RC15.md) 核对[清单](evidence/v416/profiles.json)和[脚本摘要](evidence/v416/owner-guide.json)。六套制品都已复建并回验，五项、十二项逐文件匹配对照目录。[选项覆盖](evidence/v416/README.md)与[托管 Linux](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52271121170)分开查。指南改变后运行 `node --test tests/ci/product-storage.test.mjs tests/ci/internal-candidate.test.mjs tests/ci/candidate-guide.test.mjs`。须另核 Windows 日志内的实际来源与清单，不能只看检出版本。

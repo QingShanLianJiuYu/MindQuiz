@@ -7749,7 +7749,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。指南 7c0f694，产品 40796d0，脚本 09050c5。托管 Windows 八个入口和 Linux 六组通过。继续本机完整 PowerShell、浏览器和停止回执。"
+      "next": "已实现待验证。Windows 八项及本机 five、v32 启停通过。workbench 首次下载停在用户名提示后超时，未提供凭据。继续新目录非交互重试。"
     },
     {
       "id": "MQD-227",
@@ -7795,7 +7795,7 @@
       "depends_on": [],
       "status": "RUNNING",
       "started_from": "40796d084b28d5c4f8eadba64da98c94173e4ddd",
-      "tested_code": null,
+      "tested_code": "dbfa15ef2e002f3ef921f4eceb3f9394fbe19892",
       "acceptance": [
         "提示在保存前和回执中说清区别，重开历史仍有原通用建议，储存和分享不增加本次建议或答卷",
         "仅在主动操作时写入本条建议，不读剪贴板。并列角色能分别使用，不串项，拒绝和不可用时能手动复制",
@@ -7809,17 +7809,19 @@
         "tests/ci/product-action-copy-browser.mjs",
         "tests/ci/product-relationship-browser.mjs",
         "tests/ci/workbench-runtime-browser.mjs",
-        ".github/workflows/quality.yml"
+        ".github/workflows/quality.yml",
+        "tests/ci/product-version-focus-browser.mjs"
       ],
       "evidence": [
         "docs/evidence/v417/README.md",
         "docs/evidence/v417/chromium.jsonl",
-        "docs/evidence/v417/webkit.jsonl"
+        "docs/evidence/v417/webkit.jsonl",
+        "docs/evidence/v417/tab-order.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。1cb78ab8… 双内核狐狸和三并列通过。控制页与报告在 Linux WebKit 均无原生复制事件，保留选区核对。继续托管两套制品和隔离。"
+      "next": "已实现待验证。dbfa15e 在 52274892199 的版本焦点第 74 行失败，原上限遗漏三次复制停靠。原版同样失败，改后逐个核对 19 项，平板已通过，继续新版完整回归。"
     },
     {
       "id": "MQD-229",
@@ -7844,12 +7846,49 @@
         "scripts/content-workbench/editor.js"
       ],
       "evidence": [
+        "docs/evidence/v418/README.md",
+        "docs/evidence/v418/verify/proven.json",
+        "docs/evidence/v418/chromium.jsonl",
+        "docs/evidence/v418/initial-migration.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。基于 dbfa15e 的 6a67a564… 通过 4096 份组合核对和 Chromium 九例。继续最终 WebKit、旧稿迁移和复制回归。"
+    },
+    {
+      "id": "MQD-230",
+      "stage": "V4.18",
+      "title": "固定可复制建议与新版反思，处理启动时的登录询问",
+      "track": "C",
+      "priority": "P1",
+      "user_value": "负责人从原版命令就能核对新版报告，下载失败时能看到原因，不必把账号信息填入体验命令。",
+      "depends_on": [
+        "MQD-228",
+        "MQD-229"
+      ],
+      "status": "RUNNING",
+      "started_from": "dbfa15ef2e002f3ef921f4eceb3f9394fbe19892",
+      "tested_code": null,
+      "acceptance": [
+        "干净目录复建六份制品，比对实际受测五项与十二项和工作台入口，独立练习保留原固定来源",
+        "覆盖 Git 交互阻断，失败立即停止且不修改原终端配置，不绕过固定提交和摘要校验",
+        "核对八项托管 Windows 与本机原命令启停，核实真实加载资源与先前回退路径，不代签本人验收"
+      ],
+      "files": [
+        "docs/RC15.md",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml"
+      ],
+      "evidence": [
+        "docs/evidence/v416/README.md",
         "docs/evidence/v418/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "在 MQD-228 制品 1cb78ab8… 实答两组对照。继续七份答卷、版本与全题纸独立回归。"
+      "next": "从 7c0f694 workbench 提示用户名超时的记录和隔离复现出发，复核无凭据失败退路。将已验产品在干净检出重建后分开固定脚本和指南。"
     }
   ]
 }

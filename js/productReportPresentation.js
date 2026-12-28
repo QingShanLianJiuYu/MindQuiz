@@ -70,7 +70,7 @@ export function createCandidateReportPresentation(modalContent, focusHeading, re
     if (!current()) return;
     const key = button.closest('[data-result-key]')?.dataset.resultKey;
     const winner = attempt.report.winners.find(row => row.key === key);
-    if (!winner?.sceneFrom) return;
+    if (!winner?.personalAction) return;
     const block = button.closest('.mq-action-note');
     const message = block.querySelector('[role="status"]');
     // Serialize writes even across tied characters. A new render has its own controls.

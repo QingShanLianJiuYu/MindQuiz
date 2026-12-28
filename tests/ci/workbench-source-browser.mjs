@@ -159,6 +159,21 @@ async function migrations(browser) {
   assert.equal(happinessV3.source.versions.report, 'happiness-source-p02-r02-report-v3');
   assert.equal(happinessV3.versions.content, 'happiness-source-workbench-content-f9c718085bef70e779e8fe49659eb27672f6b31cfc3036e090ab8b6663311a85');
   assert.deepEqual(v3Files[1].buffer, progress({ ...happinessV3, name: '', revision: 2 }).buffer);
+  // Reconstruct the v414/migration downloads, not a copy of the current test.
+  // The partial file still carries the last completed draft's versions (v3 source).
+  const happinessV4 = structuredClone(happinessV3);
+  happinessV4.revision++;
+  happinessV4.source.versions.report = 'happiness-source-p02-r02-report-v4';
+  happinessV4.versions.content = 'happiness-source-workbench-content-691cc2fad6272224aadc0b8320886c75e2087f7a1f6132746934bd4a390eab9f';
+  const v4Partial = { ...happinessV4, name: '', revision: 3, versions: happinessV3.versions };
+  const v4Files = [
+    { ...json(happinessV4), name: 'happiness-source-v2.json' },
+    { ...progress(v4Partial), name: 'happiness-source-v3-e9b16aaea0.progress.json' },
+  ];
+  assert.equal(sha(v4Files[0].buffer), '15f445447b6bab282f64f867ad28dac2df61864189381ad331bd584a161876a8');
+  assert.equal(sha(v4Files[1].buffer), 'a0d740aadda19bdb9524f6d3820d3cfd33d9ac953e53bc598a28f0e55cdf9541');
+  assert.equal(sha(JSON.stringify({ ...happinessV4, revision: 3 })), 'b02d42be1d6891654cd40cefa98f31f758ac723988994879c3a9ec6ce64531c6');
+  assert.notEqual(happinessV4.results.relational.action, getCandidateTest('happiness-source').results.relational.action);
   const previousTeam = await archivedFile('53bcfe4', 'previous-team-v1.json',
     '0aa75701b308e2e33d393055fcc26eec16159138d558c3363024465b38618399');
   const team = JSON.parse(previousTeam.buffer);
@@ -171,6 +186,9 @@ async function migrations(browser) {
     [happinessV3, { content: 'happiness-source-p02-r01-content-v2' }],
     [happinessV3, { scoring: 'p02-r01-weighted-highest-ties-v2' }],
     [happinessV3, { report: 'spirit-animal-p02-r02-report-v2' }],
+    [happinessV4, { content: 'happiness-source-p02-r01-content-v2' }],
+    [happinessV4, { scoring: 'p02-r01-weighted-highest-ties-v2' }],
+    [happinessV4, { report: 'spirit-animal-p02-r02-report-v3' }],
     [animalV3, { content: 'spirit-animal-p02-r01-content-v2' }],
     [animalV3, { scoring: 'p02-r01-weighted-highest-ties-v2' }],
     [animalV3, { report: 'happiness-source-p02-r02-report-v3' }],
@@ -184,20 +202,23 @@ async function migrations(browser) {
       assert.deepEqual(prompts, []);
     }
   }
-  const happyContent = 'happiness-source-workbench-content-691cc2fad6272224aadc0b8320886c75e2087f7a1f6132746934bd4a390eab9f';
+  assert.match(await page.locator('details').filter({ has: page.locator('#upgrade-file') }).innerText(),
+    /幸福来源报告 v1、v2、v3、v4/);
+  const happyContent = 'happiness-source-workbench-content-f57d6672fc2e2a82a99c5db63b6f9c9ef7a995a68ffad6760d56a63253ad9e92';
   for (const [old, version, content] of [
     [original, 4, expected.versions.content], [archivedV2, 4, expected.versions.content],
     [animalV3, 4, expected.versions.content],
     [communication, 3, 'previous-conversation-workbench-content-2a10e69e8d9ac913cdfc201d9f01e7bc5a1c8df6823c291a7a5eeff22f62c466'],
-    [happiness, 4, happyContent], [happinessV2, 4, happyContent], [happinessV3, 4, happyContent],
+    [happiness, 5, happyContent], [happinessV2, 5, happyContent],
+    [happinessV3, 5, happyContent], [happinessV4, 5, happyContent],
     [team, 2, 'previous-team-workbench-content-ba2aeb980394786c09c0ad5d2acb4baf38484da50b81e824bfc0d1b767e22b1e'],
   ]) {
     const next = structuredClone(old);
     next.revision++;
     next.source.versions.report = old.source.versions.report.replace(/v\d+$/u, 'v' + version);
     next.versions.content = content;
-    const unfinished = { ...old, name: '', revision: old.revision + 1 };
-    const inputs = old === happinessV3 ? v3Files : [json(old), progress(unfinished)];
+    const unfinished = old === happinessV4 ? v4Partial : { ...old, name: '', revision: old.revision + 1 };
+    const inputs = old === happinessV3 ? v3Files : old === happinessV4 ? v4Files : [json(old), progress(unfinished)];
     if (old === animalV3) {
       assert.equal(sha(inputs[1].buffer), 'a580e01f044035d42239de9a6be0e15ec4aad401f87a6e93caa183aac4629143');
     }
@@ -232,8 +253,12 @@ async function migrations(browser) {
           assert.equal(sha(saved.buffer), '8f76b97d77a3d07d5b55e8c16be99c0c1207267ca93ccb07c03ebefc3063f5a5');
         }
         if (old === happinessV3) {
-          assert.equal(saved.name, 'happiness-source-v3-e9b16aaea0.progress.json');
-          assert.equal(sha(saved.buffer), 'a0d740aadda19bdb9524f6d3820d3cfd33d9ac953e53bc598a28f0e55cdf9541');
+          assert.equal(saved.name, 'happiness-source-v3-6673d2c7f7.progress.json');
+          assert.equal(sha(saved.buffer), '840aa7f0d1d4685dc19038637b65828d21ad1999458ae84f3aab3b8f4ae8553e');
+        }
+        if (old === happinessV4) {
+          assert.equal(saved.name, 'happiness-source-v4-409a7e53df.progress.json');
+          assert.equal(sha(saved.buffer), '65f46c11cc21da637aac660c80e80b97604d006ab0caa647cd5f1ed464c45d17');
         }
         await page.reload();
         await choose(page, '#import-file', saved);
@@ -249,15 +274,20 @@ async function migrations(browser) {
       }
       if (old === happinessV3) {
         assert.equal(sha(full.buffer), input === v3Files[0]
-          ? '15f445447b6bab282f64f867ad28dac2df61864189381ad331bd584a161876a8'
-          : 'b02d42be1d6891654cd40cefa98f31f758ac723988994879c3a9ec6ce64531c6');
+          ? 'be19aee9dfe9920435967a9ca5a0de5af54208952174dbf8360ba08ff46bb189'
+          : '88a00ab54632a648b3e77306fe19a35d56baf54b0b83dc5675d8afbf4e5af417');
+      }
+      if (old === happinessV4) {
+        assert.equal(sha(full.buffer), input === v4Files[0]
+          ? '88a00ab54632a648b3e77306fe19a35d56baf54b0b83dc5675d8afbf4e5af417'
+          : 'ac7d93d2466392e7bc96320a6edeea201b47ccfb85267d3d3197c96325f8d571');
       }
       results.push({ from: old.source.versions.report, input: input.name, sha256: sha(full.buffer) });
       await page.reload();
       await choose(page, '#import-file', full);
       assert.match(await status(page), /草稿.*文件已核对/);
       assert.deepEqual((await download(page)).buffer, full.buffer);
-      if (old === happinessV3 || old === animalV3) {
+      if (old === happinessV3 || old === happinessV4 || old === animalV3) {
         await choose(page, '#upgrade-file', full);
         assert.match(await feedback(page), /当前版本请使用普通导入/);
         assert.deepEqual(prompts, []);

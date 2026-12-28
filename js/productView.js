@@ -334,11 +334,19 @@ function reportEntry(test, winner, format, tied) {
       heading = `从第 ${cue.questionNumber} 题续写一幕${cue.primary ? '' : '（辅分）'}`;
     }
     if (key === 'action' && winner.sceneFrom) heading = '想试试这一招吗？';
-    if (key === 'example' && (winner.preferenceOnly || winner.secondaryRecall)) heading = '想象一个你期待的片段';
+    if (key === 'example' && test.reportKind === 'reflection' &&
+        (winner.preferenceOnly || winner.secondaryRecall || winner.personalAction)) {
+      heading = '想象一个你期待的片段';
+    }
+    const decision = key === 'example' && winner.decisionFrom &&
+      winner.basis.contributions.find(row => row.primary && row.questionId === winner.decisionFrom);
+    const source = decision
+      ? `<span class="mq-hint" data-decision-source>第 ${decision.questionNumber} 题也选了「${text(decision.text)}」，主分 +${decision.weight}。</span>`
+      : '';
     const content = key === 'evidence' ? reportEvidence(test, winner.evidence, winner.basis) : `<p>${text(winner[key])}</p>`;
     return `<section class="mq-report-block${key === 'action' ? ' mq-action-note' : ''}" data-report-block="${key}">
-        <h4>${heading}</h4>${content}
-        ${key === 'action' && winner.sceneFrom ? `
+        <h4>${heading}</h4>${source}${content}
+        ${key === 'action' && winner.personalAction ? `
           <div class="mq-copy-action">
             <button type="button" class="mq-link" data-action="candidate-copy-action" aria-label="复制这条建议 · ${text(winner.name)}">复制这条建议</button>
             <span class="mq-hint" role="status"></span>
@@ -425,7 +433,7 @@ export function renderCandidateResult(test, report, container, { saved = false, 
       <div class="mq-report-entries">${winners.map(winner => reportEntry(test, winner, format, tied)).join('')}
         ${reportNear(test, near)}
         <div class="mq-report-tools">
-          ${winners.some(winner => winner.sceneFrom) ? '<p class="mq-hint">历史只显示通用建议。本次建议可单独复制。</p>' : ''}
+          ${winners.some(winner => winner.personalAction) ? '<p class="mq-hint">历史只显示通用建议。本次建议可单独复制。</p>' : ''}
           <div class="mq-summary-check" hidden>
             <button type="button" class="mq-link" data-check-summary aria-expanded="false" aria-controls="mq-local-summary">核对本机历史</button>
             <p id="mq-local-summary" class="mq-hint" aria-live="polite" aria-atomic="true"></p>

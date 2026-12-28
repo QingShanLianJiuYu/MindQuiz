@@ -960,8 +960,8 @@ async function handleCandidateCompleteAction(action, target) {
         if (!active()) return;
         attempt.saved = status === 'saved';
         attempt.reportNotice = {
-          saved: attempt.report.winners.some(winner => winner.sceneFrom)
-            ? '已保存结果摘要到本机历史。用同一浏览器和地址打开，可查看角色的通用建议。'
+          saved: attempt.report.winners.some(winner => winner.personalAction)
+            ? '已保存结果摘要到本机历史。用同一浏览器和地址打开，可查看通用建议。'
             : '已保存结果摘要到本机历史。用同一浏览器和地址打开，可查看同版小行动。',
           ambiguous: '本机历史里有这项测试的多条摘要。为保留原记录，本次没有保存。',
           partial: '部分摘要无法识别。为保留原记录，本次没有保存。',

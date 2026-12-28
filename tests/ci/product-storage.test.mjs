@@ -151,7 +151,7 @@ test('history practices require a complete, unambiguous match with the bundled e
 });
 
 // SHA-256 of JSON [key, name, action] rows sorted by key, extracted from
-// a9c5c2b, 88f2ebd, 1b5d9db and c0a22d7. No current action is the source of an old one.
+// a9c5c2b, 88f2ebd, 1b5d9db, c0a22d7 and 40796d0. No current action is the source of an old one.
 for (const [id, revision, digest] of [
   ['spirit-animal', 2, '34a33daf48604bda74a088f767776cb3742967d4b55e1783fb639e5b77b5021a'],
   ['spirit-animal', 3, '34a33daf48604bda74a088f767776cb3742967d4b55e1783fb639e5b77b5021a'],
@@ -159,12 +159,13 @@ for (const [id, revision, digest] of [
   ['happiness-source', 1, '5a9da1c60b559b3768c7c00e56a9a903b0918af002a1e0cbf1f24d931f4747b1'],
   ['happiness-source', 2, '5a9da1c60b559b3768c7c00e56a9a903b0918af002a1e0cbf1f24d931f4747b1'],
   ['happiness-source', 3, '5a9da1c60b559b3768c7c00e56a9a903b0918af002a1e0cbf1f24d931f4747b1'],
+  ['happiness-source', 4, '5a9da1c60b559b3768c7c00e56a9a903b0918af002a1e0cbf1f24d931f4747b1'],
   ['meeting-role', 1, '04a8a67bc1154d513f42dee66bdb6ba955dbc4bee26912d656e537ddd0590e5a'],
 ]) {
   const current = getCandidateTest(id);
   const team = id === 'meeting-role';
   const series = team ? 'p03-r01' : 'p02-r02';
-  const currentRevision = team ? 2 : id === 'communication-style' ? 3 : 4;
+  const currentRevision = team ? 2 : id === 'communication-style' ? 3 : id === 'happiness-source' ? 5 : 4;
   const firstRevision = team || id === 'happiness-source' ? 1 : 2;
   const version = {
     content: `${id}-${team ? 'p03' : 'p02'}-r01-content-v1`,
@@ -192,7 +193,11 @@ for (const [id, revision, digest] of [
     const tie = { ...stored, winners: [winners[1], winners[0]] };
     assert.deepEqual(candidateHistoryPractices(tie, current), [archived[1], archived[0]]);
     const revised = { ...stored, version: current.versions };
-    assert.deepEqual(candidateHistoryPractices(revised, current), archived);
+    const expected = archived.map((practice, index) =>
+      id === 'happiness-source' && winners[index].key === 'relational'
+        ? { ...practice, action: '如果愿意，这周可以给想联系的人发一句问候，告诉对方有空再回就好。' }
+        : practice);
+    assert.deepEqual(candidateHistoryPractices(revised, current), expected);
     assert.equal(hasCandidateSummary(revised), false);
     assert.equal(saveCandidateReport(current, stored), false);
     assert.equal(storage.setItem.mock.callCount(), 0);
