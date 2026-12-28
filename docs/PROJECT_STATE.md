@@ -1,5 +1,9 @@
 # MindQuiz 持续研发状态
 
+## 固定体验 · V4.31
+
+[指南](RC15.md)固定 7f9d26f、脚本 24a0428。五项 8bd6e330、十二项 c03e877a。两份摘要与实测目录一致。[实屏与验证](evidence/v431/README.md)。托管 Windows、实际启动和本人签收单列。幸福来源 [MQD-251](evidence/v432/README.md) 在隔离副本，未带入指南。
+
 ## 研发 · V4.31
 
 [本机摘要键盘](evidence/v431/README.md)已复现，首轮修改后 Chromium 四组通过，十二项待复核。固定入口仍是 V4.27。V4.28、V4.29 两轮托管均六组通过。[工作台隔离](evidence/v430/compare.json)已核。

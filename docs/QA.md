@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.31 固定前检查
+
+两条指南断言已通过。[清单](evidence/v431/profiles.json)固定到 7f9d26f，工作台核对编辑器 947047a9。独立制品 [52315134266](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52315134266) 增加了十二项的完整摘要冲突。WebKit 两次本地记录均有超时，见[运行记录](evidence/v431/README.md)。
+
 ## V4.28 至 V4.31
 
 [角色卡下载](evidence/v428/preview.json)、[进度冲突](evidence/v429/hosted.json)、[工作台复建隔离](evidence/v430/compare.json)和[长按对照](evidence/v431/README.md)分别注明制品版本。五项即使无并列也应能收起。

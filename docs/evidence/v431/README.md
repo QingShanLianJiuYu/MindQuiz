@@ -33,3 +33,5 @@ node tests/ci/product-summary-conflicts-browser.mjs "$FIVE" .
 MQ_INTERNAL_WEBKIT=1 node tests/ci/product-history-practice-browser.mjs "$V32" .
 MQ_INTERNAL_WEBKIT=1 node tests/ci/product-summary-conflicts-browser.mjs "$V32" .
 ```
+
+十二项 WebKit 完整脚本第二轮也过五组，replace 和 saved-replace 在点击「开始答题」时超时，尚未执行对应替换。两轮均保留 8000 ms。读取失败后重试的 saved-unreadable 两轮均过。不能把两个局部通过组合成完整通过。

@@ -3670,7 +3670,7 @@
         "tests/ci/candidate-delivery-windows.ps1",
         "docs/RC15.md"
       ],
-      "tested_code": "0fcd48d78d82debf7073eaaa824b8e966c83016c",
+      "tested_code": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
       "evidence": [
         "docs/evidence/v32/final/delivery.json",
         "docs/evidence/v32/final/private-delivery-status.json",
@@ -3693,16 +3693,17 @@
         "docs/evidence/v418/owner-guide.json",
         "docs/evidence/v420/owner-guide.json",
         "docs/evidence/v423/owner-guide.json",
-        "docs/evidence/v427/owner-guide.json"
+        "docs/evidence/v427/owner-guide.json",
+        "docs/evidence/v431/owner-guide.json"
       ],
       "attempts": 4,
       "blocker": "尚无负责人在本人 Windows 设备复建、启动与停止的实测记录。未授权向外传送 ZIP。",
       "unblock_when": "本人在获准设备按固定脚本复建，核对清单并反馈启动与停止，或明确指定内部制品、收件人和私有目的地后执行交付、核对摘要与接收。两条路径分别记录。",
       "next": "按 docs/RC15.md 首段运行 five 并依 RC10 核对本人反馈。运行反馈与外部 ZIP 接收分别记录。",
       "current_rebuild": {
-        "script": "cee9cf22516bc58d85d6d86998378f510c4693bc",
-        "source": "0fcd48d78d82debf7073eaaa824b8e966c83016c",
-        "checks": "docs/evidence/v427/owner-guide.json",
+        "script": "24a0428c62c7add22c6f56587e810f516fdc2da7",
+        "source": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
+        "checks": "docs/evidence/v431/owner-guide.json",
         "owner_received": false
       }
     },
@@ -8682,12 +8683,13 @@
         "docs/evidence/v430/README.md",
         "docs/evidence/v430/compare.json",
         "docs/evidence/v431/compare.json",
-        "docs/evidence/v431/profiles.json"
+        "docs/evidence/v431/profiles.json",
+        "docs/evidence/v431/owner-guide.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。7f9d26f 固定脚本摘要 17c80fd6b93ca2bfef83d1254f251a904c3914a53446b53ff96d03d44ba70931。下次提交再写入脚本固定链接及指南，复核托管运行和三次独立启动。"
+      "next": "已实现待验证。核对 7f9d26f、脚本 24a0428 和指南的对应关系，再核托管 Windows 八入口及五项、十二项、工作台实际启动、回退与停止。MQD-116 独立继续。"
     },
     {
       "id": "MQD-250",
