@@ -23,3 +23,18 @@ Node 22 下运行 node --test tests/ci/product-storage.test.mjs（70 项通过�
 taps 下 before 为 183e4c3，after 为修复工作树，0 是 Chromium，1 是 WebKit。hits 记录目标、点击次数、是否受信任、相对时间及坐标。两种输入各试标签、直接勾选和下载，共 12 组。WebKit 触摸的第二下可能仍为单击。复用原有同点判定，先在捕获阶段拦住第二次操作，焦点放回预览标题。[改后](taps/invitation.png)没有勾选或下载。
 
 运行 node tests/ci/product-role-journey-browser.mjs "$FIVE" 并用 MQ_INTERNAL_WEBKIT=1 运行第二遍。回归还要确认两下真实命中目标、接着按回车无副作用、稍后在原位置主动选择生效，空格仍能撤回，下载恰好一次，存储为空。node --test --test-concurrency=1 tests/ci/candidate-build.test.mjs tests/ci/internal-candidate.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs tests/ci/product-storage.test.mjs 共 100 项通过。
+
+## MQD-258 固定体验
+
+产品 9132d66，脚本 f50e00d，首份指南 3fd2b61。Windows 运行 52568519518 的[八项回执](windows.json)与[清单](profiles.json)逐个核对。同屏练习独立取自 be2e3ad。用 node docs/evidence/v435/review/sample.mjs "$FIVE" 在新制品实答[五份答卷](sample.jsonl)。[同址进退](rollback/events.jsonl)顺序是 V4.35、V4.36、V4.35、V4.36，四次真实下载、两份摘要和两题续答通过。
+
+## MQD-260 验源临时空间
+
+Linux 空目录运行指南，首次未拿到地址，第二次在 tar 解包出现 Cannot mkdir 与 No space left on device。当时文件系统可用约 1.1 GB。复测先预留 2 GB。固定脚本仍使用原流程。当前研发把第二次展开的内容限定为构建器、模板、锁、样式、资源与 JS。原始检出、提交树校验和逐文件核对全部保留。缺少构建输入会直接失败。
+
+在 9132d66 上用下列两条命令测得 338257920 与 3676160 字节。只计未压缩 tar，不代表总磁盘峰值。node --test tests/ci/candidate-provenance.test.mjs 通过 7 项，含干净与修改后检出、错误提交、指定来源、缺失、替换和重排清单。
+
+```sh
+git archive --format=tar 9132d66 | wc -c
+git archive --format=tar 9132d66 -- assets css js scripts/build-candidate.mjs scripts/candidate-build | wc -c
+```

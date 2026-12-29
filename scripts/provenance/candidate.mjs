@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, realpath, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -60,7 +60,12 @@ export async function verifyCandidateProvenance({ commit, artifact, checkout = c
     const archive = join(temp, 'source.tar');
     const rebuilt = join(temp, 'rebuilt');
     await mkdir(source);
-    await git(root, 'archive', '--format=tar', '--output', archive, commit);
+    // Only the five-test builder runs in this second checkout. Keep its
+    // inputs from the pinned tree, without unpacking the QA gallery and
+    // historic ZIP a second time. Missing dependencies must fail the build.
+    await git(root, 'archive', '--format=tar', '--output', archive, commit, '--',
+      'assets', 'css', 'js', buildPath, 'scripts/candidate-build');
+    const sourceArchiveBytes = (await stat(archive)).size;
     await run('tar', ['-xf', archive, '-C', source]);
 
     const lockBytes = await readFile(join(source, lockPath));
@@ -93,7 +98,7 @@ export async function verifyCandidateProvenance({ commit, artifact, checkout = c
       version: 1,
       source: { commit, tree, checkoutDirty: dirty },
       build: { node: process.version, npm: npmVersion.trim(), publicOrigin: expectedOrigin,
-        lockPath, lockSha256: sha256(lockBytes), packages },
+        sourceArchiveBytes, lockPath, lockSha256: sha256(lockBytes), packages },
       artifact: { comparedFiles, manifestSha256: sha256(await readFile(join(rebuilt, candidateManifestFile))) },
     };
   } finally {

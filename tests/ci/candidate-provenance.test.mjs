@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { appendFile, cp, mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
+import { appendFile, cp, mkdtemp, readFile, realpath, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -37,6 +37,12 @@ test('independently checks candidate bytes against the caller-approved checkout 
     const receipt = await verify();
     const gitTree = (await run('git', ['rev-parse', 'HEAD^{tree}'], options)).stdout.trim();
     assert.deepEqual(receipt.source, { commit, tree: gitTree, checkoutDirty: false });
+    // Independent size check catches accidentally archiving the evidence gallery
+    // or the legacy site ZIP again, without a budget tied to today's artwork.
+    const reference = join(scratch, 'build-inputs.tar');
+    await run('git', ['archive', '--format=tar', '--output', reference, commit, '--',
+      'assets', 'css', 'js', cli, 'scripts/candidate-build'], options);
+    assert.equal(receipt.build.sourceArchiveBytes, (await stat(reference)).size);
     assert.equal(receipt.build.node, process.version);
     assert.match(receipt.build.npm, /^\d+\.\d+\.\d+$/);
     assert.equal(receipt.build.publicOrigin, null);

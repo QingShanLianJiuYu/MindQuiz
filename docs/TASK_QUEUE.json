@@ -9069,12 +9069,13 @@
       "evidence": [
         "docs/evidence/v436/profiles.json",
         "docs/evidence/v436/rollback/events.jsonl",
-        "docs/evidence/v436/owner-guide.json"
+        "docs/evidence/v436/owner-guide.json",
+        "docs/evidence/v436/windows.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。9132d66 六套清单、工作台七响应、同址进退已核。查 52568165084，读回 f50e00d 远端字节，核指南提交的 Windows 八入口和三条真实启动命令。"
+      "next": "已实现待验证。9132d66 配套指南 3fd2b61 Windows 52568519518 通过八入口，待核质量 52568165084 及 Linux 三入口。"
     },
     {
       "id": "MQD-259",
@@ -9103,6 +9104,29 @@
       "blocker": null,
       "unblock_when": null,
       "next": "已实现待验证。以 js/productRoutes.js 最近提交为准，待核恢复连续路径后的 quality.yml 六组。两个旧运行 52563659768、52565059754 在关系练习刷新失败。分段实验 52566585611 不能替代复验。"
+    },
+    {
+      "id": "MQD-260",
+      "stage": "V4.36",
+      "title": "减少本地验源重复解包占用",
+      "track": "C",
+      "priority": "P1",
+      "user_value": "按指南留约 1 GB 后实际复建仍因 tar 写满失败，优先消除重复的历史附件。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "3fd2b61ad8e079df0fc6cbed9d2abcbca2c42e4b",
+      "tested_code": null,
+      "acceptance": [
+        "比对同一提交改前与改后实际 tar 字节，去掉无关历史证据和旧压缩包。",
+        "保留完整提交、树、锁、模板和制品字节复核，脏工作树和篡改负例继续生效。",
+        "实际复建 five、six、v32，核对原清单及固定体验是否需更新。"
+      ],
+      "files": [],
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。scripts/provenance/candidate.mjs 及对应测试本地 7/7。下一步从本次提交用 node scripts/package-candidate.mjs 实包 five、six、v32，并核 Windows。"
     }
   ]
 }
