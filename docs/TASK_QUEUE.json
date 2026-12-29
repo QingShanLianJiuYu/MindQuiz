@@ -9189,7 +9189,7 @@
       ],
       "status": "RUNNING",
       "started_from": "2019c6ed38222f865b18590735d60ef4deef3385",
-      "tested_code": null,
+      "tested_code": "b099ba6b68ae8b22913b442d6cb9daa8c9bd2986",
       "acceptance": [
         "鼠标、触摸在同一坐标返回结果后重复按到目录按钮，报告仍可读，Enter 不意外退出。",
         "稍后同点主动返回可离开，键盘 Esc、后退、默认邀请及原连点保护均保留。",
@@ -9206,6 +9206,35 @@
       "blocker": null,
       "unblock_when": null,
       "next": "核对 quality.yml 新提交并评估固定体验。"
+    },
+    {
+      "id": "MQD-263",
+      "stage": "V4.38",
+      "title": "固定分享返回保护与横屏焦点修复",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "旧固定命令仍会在连点后丢失报告，横屏大字看不全焦点框。",
+      "depends_on": [
+        "MQD-261",
+        "MQD-262"
+      ],
+      "status": "RUNNING",
+      "started_from": "b099ba6b68ae8b22913b442d6cb9daa8c9bd2986",
+      "tested_code": null,
+      "acceptance": [
+        "干净复建六套并逐文件比对，核对工作台资源和独立同屏来源。",
+        "从最终命令验证 Windows 八入口及本地三入口，区分托管和本人验收。",
+        "保留旧命令和风险，核实分享返回、焦点和进度回退。"
+      ],
+      "files": [
+        "docs/RC15.md",
+        "docs/evidence/v438/profiles.json"
+      ],
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "从 b099ba6 验清单，分开固定脚本及指南。"
     }
   ]
 }

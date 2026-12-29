@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。MQD-262 基于 2019c6ed38222f865b18590735d60ef4deef3385，分享返回连点已修，five/v32 双核 product-role-journey-browser.mjs 通过，见 docs/evidence/v438。先 git log -3 核对修复是否已推，再 gh run view 52573230801 并按修复提交查重 quality.yml。固定仍 V4.37，待复建。
+**当前断点**　codex/mindquiz-development。MQD-262 已推 b099ba6b68ae8b22913b442d6cb9daa8c9bd2986，quality.yml 52574889820 在途，前一轮 2019c6e 的 52573230801 分开核对。MQD-263 正在干净复建六套，下一步 node --test tests/ci/candidate-guide.test.mjs，待核对八入口。
 
 **V4.25 实测**　查看[进度和连点](evidence/v425/README.md)，先查分支、工作树和在途运行。执行 `node --test tests/ci/product-storage.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs` 和 `node docs/evidence/v425/lookup/assert.mjs`。核对 MQD-240 与 241 两内核和清单再固定新版。旧版原目录仍可能同点误清。
 
