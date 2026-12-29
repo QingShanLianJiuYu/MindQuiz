@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。MQD-260 减少独立验源临时空间。产品 8d2ccf1，脚本 09d78c7，配套指南用 git log -1 --format=%H -- docs/RC15.md 定位。下一步 gh run view 52569703732 及 gh run list --workflow windows-delivery.yml。MQD-258 原运行 52568165084 安装阶段较慢，三入口回执分开核对。
+**当前断点**　codex/mindquiz-development。MQD-258、260 的 Linux 三入口和 Windows 八入口均有独立回执，当前固定产品 8d2ccf1、脚本 09d78c7、指南 8fa27a8。node docs/evidence/v437/assert.mjs 仅核归档。下一步 gh run view 52569703732 和 gh run view 52568165084，后者安装浏览器迟滞。本人 Windows、真机及批准独立保留。
 
 **V4.25 实测**　查看[进度和连点](evidence/v425/README.md)，先查分支、工作树和在途运行。执行 `node --test tests/ci/product-storage.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs` 和 `node docs/evidence/v425/lookup/assert.mjs`。核对 MQD-240 与 241 两内核和清单再固定新版。旧版原目录仍可能同点误清。
 

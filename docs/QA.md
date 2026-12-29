@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## 固定命令与空间
+
+[V4.36](evidence/v436/launch/plan.json) 在 Linux PowerShell 实启三个入口，五项、十二项、工作台均已核端口、停止和清理。[V4.37](evidence/v437/README.md) 仅改变验源和交付，比较六套清单、实际 ZIP 中 190 个文件及工作台响应。Windows 运行 [52570129081](evidence/v437/windows.json) 已核八入口。本人签收另计。
+
 ## 分享预览的真实连点
 
 [MQD-259](evidence/v436/README.md) 测了两个内核、鼠标和触摸、标签和勾选框与下载。检查实际下载事件、焦点、回车及再次主动操作。

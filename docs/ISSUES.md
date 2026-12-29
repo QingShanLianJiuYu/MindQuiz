@@ -1,24 +1,24 @@
 # MindQuiz 统一问题台账
 
-## 预览邀请时的连续点击
+## 本机复建临时空间
 
-P1 [MQD-259](evidence/v436/README.md)。固定版 8bb886d 连点可能勾选角色或触发下载。请只点一次，核对卡面。未见外发。研发修复已实测，待固定。
+[MQD-260](evidence/v437/README.md) 已缩小二次验源的归档。旧命令可能在剩余约 1.1 GB 时解包失败。当前建议预留 2 GB。
 
-## 固定版 8bb886d 的退出风险
+## 分享与退出
 
-P1 [MQD-256/257](evidence/v436/README.md)。在固定版请等报告出现再退出，分享请用页内返回或 Esc。研发分支已有修复，等待集成与固定体验更新。V4.31 仍有跨页松键风险。
+[MQD-256、257、259](evidence/v436/README.md) 针对 8bb886d 上的误勾选、误下载、返回丢报告及提交中退出丢进度。9132d66 和 8d2ccf1 已带修复。Linux WebKit 多级导航后刷新仍有崩溃样本，见 [MQD-119](evidence/v436/webkit/README.md)。建议用页内返回或 Esc。
 
 ## 跳转位置与下一次点按
 
-[MQD-254](evidence/v435/README.md) 初稿在桌面误存摘要，窄屏误复制，未进入固定入口。修复后两内核各 5 组通过。当前固定版 7f9d26f 仍缺 [MQD-253](evidence/v434/README.md) 的跨页保护，优先在 MQD-255 复核。
+[MQD-254](evidence/v435/README.md) 初稿在桌面误存摘要，窄屏误复制，未进入固定入口。修复后两内核各 5 组通过。旧版 7f9d26f 缺 [MQD-253](evidence/v434/README.md) 的跨页保护。MQD-255 已核 8bb886d。
 
 ## 跨页松键与建议定位
 
-P1 [MQD-253](evidence/v434/README.md) 覆盖了进度列表和重复空格。研发已修，固定版仍要避开同时操作。P2 [MQD-254](evidence/v435/README.md) 的复制提示紧跟没有按钮的行动，需能从末尾认出并回看可复制的原文。
+P1 [MQD-253](evidence/v434/README.md) 覆盖了进度列表和重复空格。8bb886d 起包含修复。P2 [MQD-254](evidence/v435/README.md) 已将建议回看定位到可复制的原文。
 
 ## 按下和松开之间收到跨页更新
 
-P1 [MQD-253](evidence/v434/README.md)。核对按钮已经收起，释放原空格或鼠标会重新展示更新后的摘要。固定版仍有此风险。
+P1 [MQD-253](evidence/v434/README.md)。核对按钮已经收起，释放原空格或鼠标会重新展示更新后的摘要。旧版 7f9d26f 有此风险。
 
 ## 直达介绍时的额外封面请求
 

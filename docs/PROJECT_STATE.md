@@ -1,16 +1,16 @@
 # MindQuiz 持续研发状态
 
-## 固定体验更新前的补测
+## V4.37 固定体验
 
-[MQD-259](evidence/v436/README.md) 在预览时挡住误勾选和误下载。MQD-258 需要从包含这项修复的提交重新构建。
+[RC15](RC15.md) 目前使用产品 8d2ccf1、脚本 09d78c7。[MQD-260](evidence/v437/README.md) 减少验源临时文件，保留六套制品原有字节。托管 Windows 八入口 52570129081 已验。质量与本机检查进度见 [HANDOFF](HANDOFF.md)。
 
-## 研发 · V4.36
+## V4.36
 
-[保护退出前的保存进度与分享返回](evidence/v436/README.md)已做双核专项。固定体验 [V4.35](RC15.md) 的 Windows 八入口和 Linux 三入口均过，未包含本次两项修复。
+[进度保护、分享返回和防误触](evidence/v436/README.md)已进入 9132d66，脚本 f50e00d，命令 3fd2b61。托管 Windows 八项、Linux 三入口和同址进退均已核验。Linux WebKit 多级后退刷新风险保留 MQD-119。
 
 ## 研发 · V4.35
 
-[可复制的建议](evidence/v435/README.md)按方向回看当前句子，复制仍要主动操作。两内核已复核同点连击。[V4.33](evidence/v433/README.md) 托管已过。[V4.34](evidence/v434/README.md) 55efe6d 含松键保护。MQD-255 正核对新固定入口。[RC15](RC15.md) 已指向 8bb886d，待指南实启及托管回执。V4.31 仅限隔离回退，跨页松键可能展开摘要。
+[可复制的建议](evidence/v435/README.md)按方向回看当前句子，复制仍要主动操作。两内核已复核同点连击。[V4.33](evidence/v433/README.md) 托管已过。[V4.34](evidence/v434/README.md) 55efe6d 含松键保护。MQD-255 的 8bb886d 已核对指南实启及托管回执，仅供历史回退。V4.31 仅限隔离回退，跨页松键可能展开摘要。
 
 ## 研发 · V4.34
 

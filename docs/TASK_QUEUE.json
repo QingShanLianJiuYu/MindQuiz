@@ -9071,12 +9071,14 @@
         "docs/evidence/v436/profiles.json",
         "docs/evidence/v436/rollback/events.jsonl",
         "docs/evidence/v436/owner-guide.json",
-        "docs/evidence/v436/windows.json"
+        "docs/evidence/v436/windows.json",
+        "docs/evidence/v436/launch/plan.json",
+        "docs/evidence/v437/assert.mjs"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。9132d66 配套指南 3fd2b61 Windows 52568519518 通过八入口，待核质量 52568165084 及 Linux 三入口。"
+      "next": "已实现待验证。9132d66 配套指南 3fd2b61 Windows 52568519518 和 Linux 三入口均通过，质量 52568165084 安装浏览器迟滞。"
     },
     {
       "id": "MQD-259",
@@ -9108,7 +9110,7 @@
     },
     {
       "id": "MQD-260",
-      "stage": "V4.36",
+      "stage": "V4.37",
       "title": "减少本地验源重复解包占用",
       "track": "C",
       "priority": "P1",
@@ -9130,12 +9132,15 @@
       "evidence": [
         "docs/evidence/v437/packages.json",
         "docs/evidence/v437/profiles.json",
-        "docs/evidence/v437/owner-guide.json"
+        "docs/evidence/v437/owner-guide.json",
+        "docs/evidence/v437/windows.json",
+        "docs/evidence/v437/launch/plan.json",
+        "docs/evidence/v437/assert.mjs"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。8d2ccf1 真实打包 190 个文件与原制品相同。查 52569703732、52569507672 及新指南的 Windows 八项，实跑脚本 09d78c7 三入口。"
+      "next": "已实现待验证。8d2ccf1 的 Windows 52569507672、指南 8fa27a8 的 Windows 52570129081 和 Linux 三入口通过。待核质量 52569703732。"
     }
   ]
 }

@@ -38,3 +38,5 @@ Linux 空目录运行指南，首次未拿到地址，第二次在 tar 解包出
 git archive --format=tar 9132d66 | wc -c
 git archive --format=tar 9132d66 -- assets css js scripts/build-candidate.mjs scripts/candidate-build | wc -c
 ```
+
+从首份指南 3fd2b61 在 Linux PowerShell 7.4.19 真正执行三个入口。[计划](launch/plan.json)固定命令、探针和清单。[回执](owner-guide.json)核验本次进程、HTTP 200、Ctrl+C、退出码、端口关闭和清理。使用虚构答卷，见 [five](launch/five/tour-chromium.jsonl)、[v32](launch/v32/tour-chromium.jsonl) 和[工作台](launch/workbench/workbench-v5-chromium.jsonl)。首次无地址、第二次空间不足，保留失败说明。回收本轮干净临时检出后执行三条命令通过。
