@@ -3670,7 +3670,7 @@
         "tests/ci/candidate-delivery-windows.ps1",
         "docs/RC15.md"
       ],
-      "tested_code": "8bb886dab44804659335f539dbdd5cbe3f39043f",
+      "tested_code": "9132d66b841736d07a73e1110ae99e4e31117d01",
       "evidence": [
         "docs/evidence/v32/final/delivery.json",
         "docs/evidence/v32/final/private-delivery-status.json",
@@ -3695,16 +3695,17 @@
         "docs/evidence/v423/owner-guide.json",
         "docs/evidence/v427/owner-guide.json",
         "docs/evidence/v431/owner-guide.json",
-        "docs/evidence/v435/owner-guide.json"
+        "docs/evidence/v435/owner-guide.json",
+        "docs/evidence/v436/owner-guide.json"
       ],
       "attempts": 4,
       "blocker": "尚无负责人在本人 Windows 设备复建、启动与停止的实测记录。未授权向外传送 ZIP。",
       "unblock_when": "本人在获准设备按固定脚本复建，核对清单并反馈启动与停止，或明确指定内部制品、收件人和私有目的地后执行交付、核对摘要与接收。两条路径分别记录。",
       "next": "按 docs/RC15.md 首段运行 five 并依 RC10 核对本人反馈。运行反馈与外部 ZIP 接收分别记录。",
       "current_rebuild": {
-        "script": "9ee4eaccdea16fb5d7811f471ad8ae25e1f9d66e",
-        "source": "8bb886dab44804659335f539dbdd5cbe3f39043f",
-        "checks": "docs/evidence/v435/owner-guide.json",
+        "script": "f50e00d42003ac2cab79169f1da950ab2cbeea8c",
+        "source": "9132d66b841736d07a73e1110ae99e4e31117d01",
+        "checks": "docs/evidence/v436/owner-guide.json",
         "owner_received": false
       }
     },
@@ -9053,18 +9054,27 @@
       ],
       "status": "RUNNING",
       "started_from": "a2dc8f73d00d1c92303057cefb56b0a61bc72e6c",
-      "tested_code": null,
+      "tested_code": "9132d66b841736d07a73e1110ae99e4e31117d01",
       "acceptance": [
         "干净重建六套，核验每个新增差异与工作台、独立同屏练习。",
         "区分产品、脚本与指南，核固定地址、三入口启动退出、同址进退和托管八入口。",
         "保留旧体验风险与独立回退，未代签本人或正式批准。"
       ],
-      "files": [],
-      "evidence": [],
+      "files": [
+        "docs/RC15.md",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml"
+      ],
+      "evidence": [
+        "docs/evidence/v436/profiles.json",
+        "docs/evidence/v436/rollback/events.jsonl",
+        "docs/evidence/v436/owner-guide.json"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "用包含路由修复的提交干净复建六套，再核对工作台、同址进退与脚本指南。保留 MQD-119 风险。"
+      "next": "已实现待验证。9132d66 六套清单、工作台七响应、同址进退已核。查 52568165084，读回 f50e00d 远端字节，核指南提交的 Windows 八入口和三条真实启动命令。"
     },
     {
       "id": "MQD-259",
