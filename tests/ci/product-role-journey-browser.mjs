@@ -255,9 +255,82 @@ async function largeShare(browser) {
   }
 }
 
+// Measure each actual preview target, return, then scroll the report so
+// the same coordinates open the preview. No special layout or fake input.
+async function repeatedShare(browser, touch, role) {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 },
+    hasTouch: touch, isMobile: touch, reducedMotion: 'reduce' });
+  const modal = page.locator('#modal-content');
+  const action = key => modal.locator('[data-action="' + key + '"]');
+  const share = action('candidate-share');
+  const toggle = action('candidate-share-toggle');
+  const downloads = [];
+  page.on('download', item => downloads.push(item.suggestedFilename()));
+  try {
+    const id = role ? 'spirit-animal' : 'happiness-source';
+    await page.goto(site.origin + '/candidate/tests/' + id);
+    await action('start-test').press('Enter');
+    for (const choice of role ? '3421422313' : '344134') {
+      await modal.locator('[data-option-index="' + (choice - 1) + '"]').press('Enter');
+      await action('next-question').press('Enter');
+    }
+    await page.evaluate(() => document.addEventListener('click', event => {
+      if (event.isTrusted) window.shareClicks?.push(event.target.closest('[data-action]')?.dataset.action || event.target.tagName);
+    }, true));
+    for (const target of role ? ['LABEL', 'candidate-share-toggle'] : ['candidate-download']) {
+      await share.press('Enter');
+      await modal.locator('.mq-share-preview canvas').waitFor();
+      const box = await (target === 'LABEL' ? modal.locator('.mq-share-select') : action(target)).boundingBox();
+      await action('candidate-share-back').press('Enter');
+      const y = Math.round(box.y + box.height / 2);
+      const x = await share.evaluate((el, { y, box }) => {
+        const panel = el.closest('#modal-content');
+        const rect = el.getBoundingClientRect();
+        panel.scrollTop += rect.top + rect.height / 2 - y;
+        const left = Math.max(rect.left, box.x);
+        const right = Math.min(rect.right, box.x + box.width);
+        window.shareClicks = [];
+        return Math.round((left + right) / 2);
+      }, { y, box });
+      const press = () => touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y);
+      if (touch) {
+        await press();
+        await press();
+      } else await page.mouse.dblclick(x, y);
+      await modal.locator('.mq-share-preview canvas').waitFor();
+      assert.deepEqual(await page.evaluate(() => window.shareClicks), ['candidate-share', target]);
+      assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => document.activeElement === el));
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(550); // Beyond the 500 ms repeated-press window.
+      assert.deepEqual(downloads, []);
+      if (role) {
+        assert.equal(await toggle.isChecked(), false);
+        await press();
+        assert.equal(await toggle.isChecked(), true);
+        await toggle.press('Space');
+        assert.equal(await toggle.isChecked(), false);
+      } else {
+        const [file] = await Promise.all([page.waitForEvent('download'), press()]);
+        assert.equal(file.suggestedFilename(), 'mindquiz-happiness-source.png');
+        assert.equal(downloads.length, 1);
+      }
+      assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+      console.log(JSON.stringify({ repeatedShare: target, touch, x, y, explicit: true, downloads: downloads.length }));
+      await action('candidate-share-back').press('Enter');
+      await share.waitFor();
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 let browser;
 try {
   browser = await engine.launch({ executablePath });
+  for (const touch of [false, true]) {
+    await repeatedShare(browser, touch, true);
+    await repeatedShare(browser, touch, false);
+  }
   await largeShare(browser);
   await journey(browser, { width: 320, height: 568 });
   await journey(browser, { width: 1440, height: 900 });

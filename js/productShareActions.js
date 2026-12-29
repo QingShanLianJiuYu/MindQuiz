@@ -1,3 +1,4 @@
+import { trackConfirmationPresses, consumeRepeatedClear as consumeRepeat } from './quizModal.js';
 import { candidatePublicUrl, downloadCandidateCard } from './productShare.js';
 import { renderCandidateCopyFeedback, renderCandidateDownloadFeedback, renderCandidateShare } from './productView.js';
 
@@ -5,6 +6,22 @@ export function createCandidateShareActions(modalContent, { isCurrentAttempt, fo
   const previews = new WeakMap();
   let latestCopy;
   let keyboardToggle;
+
+  // A preview can put the consent label or Download under the same finger.
+  // Intercept the label itself before it forwards a click to the checkbox.
+  const readPress = trackConfirmationPresses(modalContent);
+  let opening;
+  modalContent.addEventListener('keydown', () => { opening = undefined; }, true);
+  modalContent.addEventListener('click', event => {
+    const point = readPress(event);
+    if (opening && modalContent.querySelector('.mq-share-preview') && consumeRepeat(opening, point)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      modalContent.querySelector('[data-quiz-heading]')?.focus({ preventScroll: true });
+      return;
+    }
+    opening = event.target.closest('[data-action="candidate-share"]') ? point : undefined;
+  }, true);
 
   // A checkbox can retain :focus-visible after Tab and then receive a
   // pointer tap. A click forwarded by its label can even have detail=0.

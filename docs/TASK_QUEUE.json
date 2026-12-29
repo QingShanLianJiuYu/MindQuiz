@@ -8982,7 +8982,7 @@
       "depends_on": [],
       "status": "RUNNING",
       "started_from": "d8d52fe8bceab294847c502052b1503b12136ec9",
-      "tested_code": null,
+      "tested_code": "a2dc8f73d00d1c92303057cefb56b0a61bc72e6c",
       "acceptance": [
         "锁申请前暂停生成结果，Esc、关闭或浏览器后退后放行，原进度和期限逐字节不变，能续答至报告。",
         "正常完成仍清除，撤回保存仍生效，迟到的操作不覆盖其他页面。两内核及独立构建复核。"
@@ -9012,7 +9012,7 @@
       "depends_on": [],
       "status": "RUNNING",
       "started_from": "969ccacca5bc9465348719e6790b4b26a3606946",
-      "tested_code": null,
+      "tested_code": "183e4c3b64ddfc1f0f8bc72103c1e44acf872832",
       "acceptance": [
         "页内返回、Esc、浏览器后退恢复当前报告与焦点。再打开仍默认邀请。",
         "地址与历史状态不含结果或答案，不产生写入。前进、关闭、刷新、直接进入与继续探索不泄漏报告。"
@@ -9043,7 +9043,8 @@
       "depends_on": [
         "MQD-255",
         "MQD-256",
-        "MQD-257"
+        "MQD-257",
+        "MQD-259"
       ],
       "status": "RUNNING",
       "started_from": "a2dc8f73d00d1c92303057cefb56b0a61bc72e6c",
@@ -9058,7 +9059,35 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "从远端检出受测提交，逐文件比较 V4.35。待产品回归通过再更新固定入口。"
+      "next": "从包含 MQD-259 的远端提交重新构建六套。与 183e4c3 比较，三个目录范围只应多变更 productShareActions.js 和清单。另测工作台、同址进退、三项实启和 Windows 八入口。"
+    },
+    {
+      "id": "MQD-259",
+      "stage": "V4.36",
+      "title": "预览邀请卡的第二次点按不能替用户附加角色或下载",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "保护默认邀请和主动授权边界。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "183e4c3b64ddfc1f0f8bc72103c1e44acf872832",
+      "tested_code": null,
+      "acceptance": [
+        "两核鼠标与触摸分别命中角色标签、勾选框、下载按钮，重复操作不附加结果、不下载、不留下可误按的焦点。",
+        "稍后同点主动操作仍有效。保留键盘、撤回、下载图及浏览器后退语义。"
+      ],
+      "files": [
+        "js/productShareActions.js",
+        "tests/ci/product-role-journey-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v436/README.md",
+        "docs/evidence/v436/taps/fixed435.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。两核 12 组及主动操作和 100 项测试已过。下一步全量、干净复建及固定体验。"
     }
   ]
 }
