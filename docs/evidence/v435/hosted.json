@@ -1,0 +1,288 @@
+{
+  "conclusion": "success",
+  "event": "workflow_dispatch",
+  "head_branch": "codex/mindquiz-development",
+  "head_sha": "969ccacca5bc9465348719e6790b4b26a3606946",
+  "id": 52562659077,
+  "path": ".github/workflows/quality.yml",
+  "run_attempt": 1,
+  "status": "completed",
+  "jobs": [
+    {
+      "conclusion": "success",
+      "databaseId": 162633699358,
+      "name": "Quiz data and scoring"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 162633699766,
+      "name": "Opted-in research browser"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 162633699798,
+      "name": "Legacy staged desktop and mobile browser"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 162633700008,
+      "name": "Standalone candidate build and browser"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 162633700014,
+      "name": "Guarded candidate and isolated accounts browser"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 162633700046,
+      "name": "Isolated SQLite API smoke"
+    }
+  ],
+  "standalone": [
+    {
+      "name": "five Chromium",
+      "records": [
+        {
+          "reflectionJumps": "344134",
+          "scores": [
+            8,
+            8
+          ],
+          "suggestion": "relational"
+        },
+        {
+          "draftRelease": [
+            "space-shift",
+            "mouse",
+            "space-rebuild-repeat"
+          ],
+          "additionalReads": 0
+        },
+        {
+          "event": "lock-setup",
+          "timing": {
+            "started": 1798561565558,
+            "holderMs": 19,
+            "loadedMs": 39,
+            "initiallyVisible": false,
+            "clickedMs": 149
+          },
+          "failures": [],
+          "path": "/candidate/tests/spirit-animal",
+          "startVisible": false
+        },
+        {
+          "event": "pass",
+          "scenario": "held-lock"
+        },
+        {
+          "event": "pass",
+          "scenario": "saved-unreadable"
+        },
+        {
+          "scenario": "pending-finish",
+          "passed": true
+        },
+        {
+          "winners": [
+            "fox"
+          ],
+          "writes": 7,
+          "history": true,
+          "share": true
+        },
+        {
+          "cancelled": 2,
+          "removed": 1,
+          "focusRechecked": true,
+          "batchInvalidated": true,
+          "draftPreserved": true
+        }
+      ]
+    },
+    {
+      "name": "five WebKit",
+      "records": [
+        {
+          "reflectionJumps": "344134",
+          "scores": [
+            8,
+            8
+          ],
+          "suggestion": "relational"
+        },
+        {
+          "draftRelease": [
+            "space-shift",
+            "mouse",
+            "space-rebuild-repeat"
+          ],
+          "additionalReads": 0
+        },
+        {
+          "event": "lock-setup",
+          "timing": {
+            "started": 1798561585089,
+            "holderMs": 44,
+            "loadedMs": 85,
+            "initiallyVisible": false,
+            "clickedMs": 421
+          },
+          "failures": [],
+          "path": "/candidate/tests/spirit-animal",
+          "startVisible": false
+        },
+        {
+          "event": "pass",
+          "scenario": "held-lock"
+        },
+        {
+          "event": "pass",
+          "scenario": "saved-unreadable"
+        },
+        {
+          "scenario": "pending-finish",
+          "passed": true
+        },
+        {
+          "winners": [
+            "fox"
+          ],
+          "writes": 7,
+          "history": true,
+          "share": true
+        },
+        {
+          "cancelled": 2,
+          "removed": 1,
+          "focusRechecked": true,
+          "batchInvalidated": true,
+          "draftPreserved": true
+        }
+      ]
+    },
+    {
+      "name": "v32 Chromium",
+      "records": [
+        {
+          "reflectionJumps": "344134",
+          "scores": [
+            8,
+            8
+          ],
+          "suggestion": "relational"
+        },
+        {
+          "draftRelease": [
+            "space-shift",
+            "mouse",
+            "space-rebuild-repeat"
+          ],
+          "additionalReads": 0
+        },
+        {
+          "event": "lock-setup",
+          "timing": {
+            "started": 1798562007405,
+            "holderMs": 32,
+            "loadedMs": 73,
+            "initiallyVisible": false,
+            "clickedMs": 185
+          },
+          "failures": [],
+          "path": "/candidate/tests/spirit-animal",
+          "startVisible": false
+        },
+        {
+          "event": "pass",
+          "scenario": "held-lock"
+        },
+        {
+          "event": "pass",
+          "scenario": "saved-unreadable"
+        },
+        {
+          "scenario": "pending-finish",
+          "passed": true
+        },
+        {
+          "winners": [
+            "fox"
+          ],
+          "writes": 7,
+          "history": true,
+          "share": true
+        },
+        {
+          "cancelled": 2,
+          "removed": 1,
+          "focusRechecked": true,
+          "batchInvalidated": true,
+          "draftPreserved": true
+        }
+      ]
+    },
+    {
+      "name": "v32 WebKit",
+      "records": [
+        {
+          "reflectionJumps": "344134",
+          "scores": [
+            8,
+            8
+          ],
+          "suggestion": "relational"
+        },
+        {
+          "draftRelease": [
+            "space-shift",
+            "mouse",
+            "space-rebuild-repeat"
+          ],
+          "additionalReads": 0
+        },
+        {
+          "event": "lock-setup",
+          "timing": {
+            "started": 1798562027603,
+            "holderMs": 42,
+            "loadedMs": 91,
+            "initiallyVisible": false,
+            "clickedMs": 420
+          },
+          "failures": [],
+          "path": "/candidate/tests/spirit-animal",
+          "startVisible": false
+        },
+        {
+          "event": "pass",
+          "scenario": "held-lock"
+        },
+        {
+          "event": "pass",
+          "scenario": "saved-unreadable"
+        },
+        {
+          "scenario": "pending-finish",
+          "passed": true
+        },
+        {
+          "winners": [
+            "fox"
+          ],
+          "writes": 7,
+          "history": true,
+          "share": true
+        },
+        {
+          "cancelled": 2,
+          "removed": 1,
+          "focusRechecked": true,
+          "batchInvalidated": true,
+          "draftPreserved": true
+        }
+      ]
+    }
+  ]
+}

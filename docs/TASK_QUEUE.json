@@ -3790,19 +3790,21 @@
       "files": [
         "scripts/internal-candidate/stable-boot-extension.mjs",
         "tests/ci/product-history-focus-browser.mjs",
-        ".github/workflows/quality.yml"
+        ".github/workflows/quality.yml",
+        "tests/ci/product-relationship-browser.mjs"
       ],
       "tested_code": "cafe356347ac5fd4afbd5f37ed499ceb89abdea9",
       "evidence": [
         "docs/evidence/v32/layout/rapid-native-focus/",
         "docs/evidence/v32/layout/mqd119/README.md",
         "docs/evidence/v33/navigation/README.md",
-        "docs/evidence/v412/webkit-control.json"
+        "docs/evidence/v412/webkit-control.json",
+        "docs/evidence/v436/webkit/README.md"
       ],
-      "attempts": 3,
-      "blocker": "Linux WebKit 26 在两种连续刷新组合中崩溃，冻结版和独立 HTML 均复现。真实 Safari 待验。",
+      "attempts": 4,
+      "blocker": "Linux WebKit 26 多级同文档后退后刷新崩溃。关系练习、原始静态夹具和不加载产品的三按钮页面均复现。真实 Safari 待验。",
       "unblock_when": "锁定浏览器环境修正或确认支持版本后重验两个刷新组合及三组夹具。设备单列 MQD-017。",
-      "next": "2b7d26b 的独立 HTML 在锁定引擎仍报 page.reload: Page crashed。保留既有回归、两项刷新组合和设备条件。",
+      "next": "用 MQ_UNINTERRUPTED_HISTORY=1 MQ_INTERNAL_WEBKIT=1 node --test tests/ci/product-relationship-browser.mjs 保留整段复现。分段通过不算该项通过。",
       "resumed_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
       "track": "A"
     },
@@ -8845,7 +8847,7 @@
       "depends_on": [
         "MQD-250"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
       "tested_code": "55efe6d248207dd26f07143f3dcd2b761c880d20",
       "acceptance": [
@@ -8872,12 +8874,13 @@
         "docs/evidence/v434/local/touch.jsonl",
         "docs/evidence/v434/local/webkit-draft-release.jsonl",
         "docs/evidence/v434/local/webkit-release.jsonl",
-        "docs/evidence/v435/recovery.jsonl"
+        "docs/evidence/v435/recovery.jsonl",
+        "docs/evidence/v435/hosted.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。6317f79 托管五项双核通过，独立扩展 WebKit 导航失败。核对改用目录点击后的质量工作流和十二项。"
+      "next": "55efe6d 的更新保护在 8bb886d 复核。52562659077 双核四组持锁和读写通过。原启动超时根因未定，保留诊断。"
     },
     {
       "id": "MQD-254",
@@ -8889,7 +8892,7 @@
       "depends_on": [
         "MQD-251"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "2efd8c2f13065f6b2a4f35809df1afc5921c7e17",
       "tested_code": "8bb886dab44804659335f539dbdd5cbe3f39043f",
       "acceptance": [
@@ -8923,12 +8926,13 @@
         "docs/evidence/v435/after/webkit.jsonl",
         "docs/evidence/v435/after/v32-history.jsonl",
         "docs/evidence/v435/after/double-webkit.jsonl",
-        "docs/evidence/v435/recovery.jsonl"
+        "docs/evidence/v435/recovery.jsonl",
+        "docs/evidence/v435/hosted.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。6317f79 托管五项双核通过，独立扩展 WebKit 导航失败。核对改用目录点击后的质量工作流和十二项。"
+      "next": "8bb886d。969ccac 托管六组通过，四次 344134 各 8 分，复核建议、分享和历史。后续分享返回由 MQD-257 另核。"
     },
     {
       "id": "MQD-255",
@@ -8943,7 +8947,7 @@
         "MQD-253",
         "MQD-254"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "55efe6d248207dd26f07143f3dcd2b761c880d20",
       "tested_code": "8bb886dab44804659335f539dbdd5cbe3f39043f",
       "acceptance": [
@@ -8965,12 +8969,13 @@
         "docs/evidence/v435/windows.json",
         "docs/evidence/v435/launch/plan.json",
         "docs/evidence/v435/rollback/events.jsonl",
-        "docs/evidence/v435/review/five-samples.jsonl"
+        "docs/evidence/v435/review/five-samples.jsonl",
+        "docs/evidence/v435/hosted.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。指南 d8d52fe Windows 52560888236 八入口及 Linux 三项实启清理过，等相关产品回归。"
+      "next": "8bb886d、脚本 9ee4eac、指南 d8d52fe。两次托管 52562659077、52560888236 和三项 Linux 实启、同址进退通过。本人 MQD-116 未签。换版看 MQD-258。"
     },
     {
       "id": "MQD-256",
@@ -9000,7 +9005,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。a2dc8f7 的锁内保护待与分享返回共同跑全量。"
+      "next": "已实现待验证。核对 90a86d5 的质量运行 52565059754 及增加 WebKit 分段后的完整 CI。原始多级历史刷新仍列 MQD-119。"
     },
     {
       "id": "MQD-257",
@@ -9031,7 +9036,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。五项 Chromium、十二项 WebKit 全文件通过。跟踪同提交全量和固定体验复建。"
+      "next": "已实现待验证。核对 90a86d5 的质量运行 52565059754 及增加 WebKit 分段后的完整 CI。原始多级历史刷新仍列 MQD-119。"
     },
     {
       "id": "MQD-258",
@@ -9059,7 +9064,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "从包含 MQD-259 的远端提交重新构建六套。与 183e4c3 比较，三个目录范围只应多变更 productShareActions.js 和清单。另测工作台、同址进退、三项实启和 Windows 八入口。"
+      "next": "90a86d5 已干净复建六套并验证工作台七请求和同址进退。待核验质量、单独固定脚本和 RC15，再跑三入口和托管八入口。"
     },
     {
       "id": "MQD-259",
@@ -9087,7 +9092,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。两核 12 组及主动操作和 100 项测试已过。下一步全量、干净复建及固定体验。"
+      "next": "已实现待验证。核对 90a86d5 的质量运行 52565059754 及增加 WebKit 分段后的完整 CI。原始多级历史刷新仍列 MQD-119。"
     }
   ]
 }

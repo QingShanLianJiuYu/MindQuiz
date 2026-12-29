@@ -1,0 +1,42 @@
+TAP version 13
+# Subtest: webkit relationship preview actual keyboard, privacy and identical invite at desktop
+not ok 1 - webkit relationship preview actual keyboard, privacy and identical invite at desktop
+  ---
+  duration_ms: 23722.359944
+  type: 'test'
+  location: 'tests/ci/product-relationship-browser.mjs:222:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.reload: Page crashed
+    Call log:
+      - waiting for navigation until "load"
+
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    run (tests/ci/product-relationship-browser.mjs:207:16)
+  ...
+# Subtest: webkit relationship preview actual touch, short viewport, privacy and different outcome
+not ok 2 - webkit relationship preview actual touch, short viewport, privacy and different outcome
+  ---
+  duration_ms: 11663.539787
+  type: 'test'
+  location: 'tests/ci/product-relationship-browser.mjs:225:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.reload: Page crashed
+    Call log:
+      - waiting for navigation until "load"
+
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    run (tests/ci/product-relationship-browser.mjs:207:16)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 38708.853481
