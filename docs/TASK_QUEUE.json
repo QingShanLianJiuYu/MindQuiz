@@ -3801,7 +3801,8 @@
         "docs/evidence/v32/layout/mqd119/README.md",
         "docs/evidence/v33/navigation/README.md",
         "docs/evidence/v412/webkit-control.json",
-        "docs/evidence/v436/webkit/README.md"
+        "docs/evidence/v436/webkit/README.md",
+        "docs/evidence/v438/webkit，2019c6e 上 WebKit 26 与 27.2 对照，保留阻塞。"
       ],
       "attempts": 4,
       "blocker": "Linux WebKit 26 多级同文档后退后刷新崩溃。关系练习、原始静态夹具和不加载产品的三按钮页面均复现。真实 Safari 待验。",
@@ -9175,6 +9176,36 @@
       "blocker": null,
       "unblock_when": null,
       "next": "已实现待验证。查 tests/ci/product-draft-conflicts-browser.mjs 最近提交的 quality.yml。52568165084 安装取消，52569703732 v32 WebKit 测试锁拦截丢失。本项已过双核两套报告返回和触摸专项。"
+    },
+    {
+      "id": "MQD-262",
+      "stage": "V4.38",
+      "title": "分享返回的第二下不能关闭完整报告",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "返回结果与返回测试目录同位，连续点击会直接丢掉刚完成且无法恢复的完整报告。",
+      "depends_on": [
+        "MQD-257"
+      ],
+      "status": "RUNNING",
+      "started_from": "2019c6ed38222f865b18590735d60ef4deef3385",
+      "tested_code": null,
+      "acceptance": [
+        "鼠标、触摸在同一坐标返回结果后重复按到目录按钮，报告仍可读，Enter 不意外退出。",
+        "稍后同点主动返回可离开，键盘 Esc、后退、默认邀请及原连点保护均保留。",
+        "五项、十二项各双核实测，不写入或下载。"
+      ],
+      "files": [
+        "js/productShareActions.js",
+        "tests/ci/product-role-journey-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v438/README.md，2019c6e 四组连点退出，改后八组通过。"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "核对 quality.yml 新提交并评估固定体验。"
     }
   ]
 }

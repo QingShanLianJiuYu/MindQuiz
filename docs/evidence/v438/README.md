@@ -34,3 +34,15 @@ MQ_INTERNAL_WEBKIT=1 node tests/ci/product-report-return-browser.mjs "$V32"
 MQ_INTERNAL_WEBKIT=1 node tests/ci/product-draft-conflicts-browser.mjs "$V32"
 node tests/ci/product-draft-conflicts-browser.mjs "$FIVE"
 ```
+
+## MQD-262
+
+实答 3421422313 后在[预览](return/start.png)按两次右上角。2019c6e 下，第二次可信点击落到返回测试目录，500 ms 后四组均已[退出](return/before.png)，本地没有记录可找回。仅为从分享页回报告的过渡复用同点判定。相同位置的第二下仍命中退出控件，改后四组均[保留狐狸报告](return/after.png)。对照 [改前](return/before.jsonl) 和 [改后](return/after.jsonl)。从对应源码运行 `node docs/evidence/v438/return.mjs "$FIVE" "$OUT"`，目录须已创建。两内核[回车长按](return/key.jsonl)未重开预览。
+
+独立回归 product-role-journey-browser.mjs 在 V4.37 旧制品未通过报告标题焦点断言。工作区 five、v32 各以 MQ_INTERNAL_WEBKIT=0、1 运行全文件均退出 0。repeatedReturn 分别以鼠标和触屏核对两次命中、报告标题焦点、回车后正文、550 ms 后主动返回、存储与下载。未更改计分和存储。
+
+## 托管失败与内核对照
+
+2019c6e 的草稿冲突用例补验 8d2ccf1 固定制品。[five Chromium](locks/five-chromium.jsonl) 和 [v32 WebKit](locks/v32-webkit.jsonl) 各 47 项，[专项](locks/targeted.jsonl) 10 项通过。
+
+MQD-119 仍挂起。2019c6e 同清单，复用 [V4.36 脚本](../v436/webkit/) 单跑 WebKit。Playwright 1.56.1 WebKit 26 在 [继续探索后返回](webkit/pinned-related.jsonl)、[从刷新或前进回到父记录](webkit/pinned-reload-parent.jsonl) 再刷新共三例崩溃，历史焦点脚本的 --forward-reload 和 --reopen-reload 也在刷新崩溃。隔离 Playwright 1.66.0 WebKit 27.2 build 2405 [继续探索](webkit/second-related.jsonl)、[父记录](webkit/second-reload-parent.jsonl)、[前进](webkit/forward-reload.jsonl)、[重开](webkit/reopen-reload.jsonl) 均通过。没有替换锁定版本，尚缺 Safari 真机结论。

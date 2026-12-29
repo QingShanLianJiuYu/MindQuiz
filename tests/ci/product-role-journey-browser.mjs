@@ -324,10 +324,61 @@ async function repeatedShare(browser, touch, role) {
   }
 }
 
+// The top-right control changes from returning to a report to discarding it.
+async function repeatedReturn(browser, touch) {
+  const page = await browser.newPage({ viewport: touch ? { width: 375, height: 812 } : { width: 1280, height: 800 },
+    hasTouch: touch, reducedMotion: 'reduce' });
+  const modal = page.locator('#modal-content');
+  const action = key => modal.locator('[data-action="' + key + '"]');
+  const events = [];
+  page.on('download', () => events.push('download'));
+  page.on('pageerror', error => events.push(error.message));
+  try {
+    await page.goto(site.origin + '/candidate/');
+    await page.locator('.mq-test[data-test-id="spirit-animal"]').press('Enter');
+    await action('start-test').press('Enter');
+    for (const n of '3421422313') {
+      await modal.locator('[data-option-index="' + (Number(n) - 1) + '"]').press('Enter');
+      await action('next-question').press('Enter');
+    }
+    const fox = modal.locator('[data-result-key="fox"]');
+    const body = await fox.textContent();
+    await action('candidate-share').press('Enter');
+    await modal.locator('.mq-share-preview canvas').waitFor();
+    const box = await action('candidate-share-back').boundingBox();
+    const x = Math.floor(box.x + box.width / 2);
+    const y = Math.floor(box.y + box.height / 2);
+    await page.evaluate(() => {
+      window.backHits = [];
+      document.addEventListener('click', e => {
+        if (e.isTrusted) window.backHits.push(e.target.closest('[data-action]')?.dataset.action);
+      }, true);
+    });
+    const press = () => touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y);
+    await press();
+    await press();
+    assert.deepEqual(await page.evaluate(() => window.backHits), ['candidate-share-back', 'close-modal']);
+    assert.ok(await fox.isVisible(), 'Repeated return dismissed the report');
+    assert.ok(await modal.locator('.mq-report-heading [data-quiz-heading]').evaluate(el => el === document.activeElement));
+    await page.keyboard.press('Enter');
+    assert.equal(await fox.textContent(), body);
+    await page.waitForTimeout(550);
+    await press();
+    await page.locator('#test-modal').waitFor({ state: 'hidden' });
+    assert.equal(new URL(page.url()).pathname, '/candidate/');
+    assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+    assert.deepEqual(events, []);
+    console.log(JSON.stringify({ repeatedReturn: true, touch, x, y, deliberateExit: true }));
+  } finally {
+    await page.close();
+  }
+}
+
 let browser;
 try {
   browser = await engine.launch({ executablePath });
   for (const touch of [false, true]) {
+    await repeatedReturn(browser, touch);
     await repeatedShare(browser, touch, true);
     await repeatedShare(browser, touch, false);
   }

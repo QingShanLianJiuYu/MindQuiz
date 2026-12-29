@@ -10,17 +10,21 @@ export function createCandidateShareActions(modalContent, { isCurrentAttempt, fo
   // A preview can put the consent label or Download under the same finger.
   // Intercept the label itself before it forwards a click to the checkbox.
   const readPress = trackConfirmationPresses(modalContent);
-  let opening;
-  modalContent.addEventListener('keydown', () => { opening = undefined; }, true);
+  // On return, the catalog exit can replace Back at the very same point.
+  let transition;
+  modalContent.addEventListener('keydown', () => { transition = undefined; }, true);
   modalContent.addEventListener('click', event => {
     const point = readPress(event);
-    if (opening && modalContent.querySelector('.mq-share-preview') && consumeRepeat(opening, point)) {
+    if (transition && modalContent.querySelector(transition.destination) && consumeRepeat(transition.point, point)) {
       event.preventDefault();
       event.stopImmediatePropagation();
       modalContent.querySelector('[data-quiz-heading]')?.focus({ preventScroll: true });
       return;
     }
-    opening = event.target.closest('[data-action="candidate-share"]') ? point : undefined;
+    const action = event.target.closest('[data-action]')?.dataset.action;
+    const destination = action === 'candidate-share' ? '.mq-share-preview'
+      : action === 'candidate-share-back' ? '.mq-report-heading' : null;
+    transition = point && destination ? { point, destination } : undefined;
   }, true);
 
   // A checkbox can retain :focus-visible after Tab and then receive a
