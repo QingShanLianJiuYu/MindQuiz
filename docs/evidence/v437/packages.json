@@ -1,0 +1,118 @@
+[
+  {
+    "zipSha256": "b9f4ff4c7d788233566b80f70190821ba14ea6207c6ea40a617e3240ee1c4a0f",
+    "profile": "five",
+    "manifestProfile": null,
+    "manifestFile": "artifact-manifest.json",
+    "manifestSha256": "0c0cd1848ced6a450d1ede3c9753c73ce6b9e60ae84f5b6da679c94f10f73ace",
+    "source": {
+      "commit": "8d2ccf1de00ceb91becd9747de5b0890819d0d08",
+      "tree": "ce05904f2a869156882ef224c1b8cd09957f5cac",
+      "checkoutDirty": false
+    },
+    "build": {
+      "node": "v22.24.0",
+      "npm": "11.19.1",
+      "publicOrigin": null,
+      "sourceArchiveBytes": 3676160,
+      "lockPath": "scripts/candidate-build/package-lock.json",
+      "lockSha256": "90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258",
+      "packages": [
+        {
+          "path": "node_modules/acorn",
+          "version": "8.15.0",
+          "integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg=="
+        }
+      ]
+    },
+    "baseFiveManifestSha256": "0c0cd1848ced6a450d1ede3c9753c73ce6b9e60ae84f5b6da679c94f10f73ace",
+    "testIds": [
+      "spirit-animal",
+      "communication-style",
+      "happiness-source",
+      "ei-person",
+      "meeting-role"
+    ],
+    "staticFileCount": 46
+  },
+  {
+    "zipSha256": "6107ded6ce581a562c1cc1ecbe2f0ac5a26a83dbf3892de500d4c3a89f28c0bf",
+    "profile": "six",
+    "manifestProfile": "mindquiz-internal-six-v1",
+    "manifestFile": "internal-manifest.json",
+    "manifestSha256": "7da537ffc071aa541a3276ec1e4190cf61f970573854e505a54f7f66ac22b88a",
+    "source": {
+      "commit": "8d2ccf1de00ceb91becd9747de5b0890819d0d08",
+      "tree": "ce05904f2a869156882ef224c1b8cd09957f5cac",
+      "checkoutDirty": false
+    },
+    "build": {
+      "node": "v22.24.0",
+      "npm": "11.19.1",
+      "publicOrigin": null,
+      "sourceArchiveBytes": 3676160,
+      "lockPath": "scripts/candidate-build/package-lock.json",
+      "lockSha256": "90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258",
+      "packages": [
+        {
+          "path": "node_modules/acorn",
+          "version": "8.15.0",
+          "integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg=="
+        }
+      ]
+    },
+    "baseFiveManifestSha256": "0c0cd1848ced6a450d1ede3c9753c73ce6b9e60ae84f5b6da679c94f10f73ace",
+    "testIds": [
+      "spirit-animal",
+      "communication-style",
+      "happiness-source",
+      "ei-person",
+      "meeting-role",
+      "tide-letter-story"
+    ],
+    "staticFileCount": 52
+  },
+  {
+    "zipSha256": "b7a0c0ec6a402036af2e1825a531fd7a652c1c03c357da7d21cae05806f02f29",
+    "profile": "v32",
+    "manifestProfile": "mindquiz-internal-v32-v1",
+    "manifestFile": "internal-manifest.json",
+    "manifestSha256": "55c769b77d1bf1521bd5c1b7bfa32c1fb0e33c0d3819f1feffaa67510aeecb9d",
+    "source": {
+      "commit": "8d2ccf1de00ceb91becd9747de5b0890819d0d08",
+      "tree": "ce05904f2a869156882ef224c1b8cd09957f5cac",
+      "checkoutDirty": false
+    },
+    "build": {
+      "node": "v22.24.0",
+      "npm": "11.19.1",
+      "publicOrigin": null,
+      "sourceArchiveBytes": 3676160,
+      "lockPath": "scripts/candidate-build/package-lock.json",
+      "lockSha256": "90098fb7c2ed373834372de3ebf1e8702dbf5ffe9c5d2cff8be57df92a6d7258",
+      "packages": [
+        {
+          "path": "node_modules/acorn",
+          "version": "8.15.0",
+          "integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg=="
+        }
+      ]
+    },
+    "baseFiveManifestSha256": "0c0cd1848ced6a450d1ede3c9753c73ce6b9e60ae84f5b6da679c94f10f73ace",
+    "testIds": [
+      "spirit-animal",
+      "communication-style",
+      "happiness-source",
+      "ei-person",
+      "meeting-role",
+      "relationship-plans",
+      "twilight-station-story",
+      "logic-challenge",
+      "sequence-memory",
+      "study-recall-practice",
+      "observation-challenge",
+      "tide-letter-story"
+    ],
+    "staticFileCount": 92
+  }
+]

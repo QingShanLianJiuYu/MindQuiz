@@ -3670,7 +3670,7 @@
         "tests/ci/candidate-delivery-windows.ps1",
         "docs/RC15.md"
       ],
-      "tested_code": "9132d66b841736d07a73e1110ae99e4e31117d01",
+      "tested_code": "8d2ccf1de00ceb91becd9747de5b0890819d0d08",
       "evidence": [
         "docs/evidence/v32/final/delivery.json",
         "docs/evidence/v32/final/private-delivery-status.json",
@@ -3696,16 +3696,17 @@
         "docs/evidence/v427/owner-guide.json",
         "docs/evidence/v431/owner-guide.json",
         "docs/evidence/v435/owner-guide.json",
-        "docs/evidence/v436/owner-guide.json"
+        "docs/evidence/v436/owner-guide.json",
+        "docs/evidence/v437/owner-guide.json"
       ],
       "attempts": 4,
       "blocker": "尚无负责人在本人 Windows 设备复建、启动与停止的实测记录。未授权向外传送 ZIP。",
       "unblock_when": "本人在获准设备按固定脚本复建，核对清单并反馈启动与停止，或明确指定内部制品、收件人和私有目的地后执行交付、核对摘要与接收。两条路径分别记录。",
       "next": "按 docs/RC15.md 首段运行 five 并依 RC10 核对本人反馈。运行反馈与外部 ZIP 接收分别记录。",
       "current_rebuild": {
-        "script": "f50e00d42003ac2cab79169f1da950ab2cbeea8c",
-        "source": "9132d66b841736d07a73e1110ae99e4e31117d01",
-        "checks": "docs/evidence/v436/owner-guide.json",
+        "script": "09d78c70cf762c8b28ad59ffee9889a76079ca8e",
+        "source": "8d2ccf1de00ceb91becd9747de5b0890819d0d08",
+        "checks": "docs/evidence/v437/owner-guide.json",
         "owner_received": false
       }
     },
@@ -9115,18 +9116,26 @@
       "depends_on": [],
       "status": "RUNNING",
       "started_from": "3fd2b61ad8e079df0fc6cbed9d2abcbca2c42e4b",
-      "tested_code": null,
+      "tested_code": "8d2ccf1de00ceb91becd9747de5b0890819d0d08",
       "acceptance": [
         "比对同一提交改前与改后实际 tar 字节，去掉无关历史证据和旧压缩包。",
         "保留完整提交、树、锁、模板和制品字节复核，脏工作树和篡改负例继续生效。",
         "实际复建 five、six、v32，核对原清单及固定体验是否需更新。"
       ],
-      "files": [],
-      "evidence": [],
+      "files": [
+        "scripts/provenance/candidate.mjs",
+        "tests/ci/candidate-provenance.test.mjs",
+        "docs/RC15.md"
+      ],
+      "evidence": [
+        "docs/evidence/v437/packages.json",
+        "docs/evidence/v437/profiles.json",
+        "docs/evidence/v437/owner-guide.json"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。scripts/provenance/candidate.mjs 及对应测试本地 7/7。下一步从本次提交用 node scripts/package-candidate.mjs 实包 five、six、v32，并核 Windows。"
+      "next": "已实现待验证。8d2ccf1 真实打包 190 个文件与原制品相同。查 52569703732、52569507672 及新指南的 Windows 八项，实跑脚本 09d78c7 三入口。"
     }
   ]
 }
