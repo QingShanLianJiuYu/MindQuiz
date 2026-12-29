@@ -69,7 +69,7 @@ export function candidateDraftChanged(event, test, cursor) {
 
 // Only the browser storage record is persistent. An attempt keeps the exact
 // value it last saw, including expiry, and can only replace that version.
-function updateDraft(test, cursor, next) {
+function updateDraft(test, cursor, next, accept) {
   if (!cursor || cursor.raw === undefined) return false;
   if (cursor.conflict) return 'changed';
   const key = draftPrefix + test.id;
@@ -82,6 +82,9 @@ function updateDraft(test, cursor, next) {
     return false;
   }
   function commit() {
+    // A report can be dismissed while this batch waits for the lock.
+    // Check at mutation time, including when replacing a queued save.
+    if (accept && !accept()) return false;
     if (!matches()) return 'changed';
     if (next !== null) localStorage.setItem(key, next);
     else if (cursor.raw !== null) {
@@ -167,8 +170,8 @@ export function writeCandidateDraft(test, engine, cursor) {
   }
 }
 
-export function clearCandidateDraft(test, cursor) {
-  return updateDraft(test, cursor, null);
+export function clearCandidateDraft(test, cursor, accept = () => true) {
+  return updateDraft(test, cursor, null, accept);
 }
 
 export function observeCandidateDrafts(ids, retract) {

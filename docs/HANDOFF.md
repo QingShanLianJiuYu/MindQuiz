@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。MQD-253/254 用 gh run list --workflow quality.yml 追踪独立扩展导航修复。原 52560274159 未跑到十二项。[MQD-255](evidence/v435/README.md) 实启和托管八入口过。MQD-256 未随此提交推送，需查工作区或后继提交，再执行 node --test tests/ci/product-storage.test.mjs。分享预览浏览器后退会丢失报告，待接续。
+**当前断点**　codex/mindquiz-development。MQD-253–255 跟踪 969ccacca5bc9465348719e6790b4b26a3606946 的 gh run view 52562659077。MQD-256 [退出保护](evidence/v436/README.md) 两核两范围专项过，独立提交后核全量。MQD-257 已复现浏览器后退丢报告，下一步 node tests/ci/product-report-return-browser.mjs "$FIVE"。固定命令仍为 8bb886d。
 
 **V4.25 实测**　查看[进度和连点](evidence/v425/README.md)，先查分支、工作树和在途运行。执行 `node --test tests/ci/product-storage.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs` 和 `node docs/evidence/v425/lookup/assert.mjs`。核对 MQD-240 与 241 两内核和清单再固定新版。旧版原目录仍可能同点误清。
 

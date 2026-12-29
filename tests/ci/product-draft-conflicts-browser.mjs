@@ -40,8 +40,8 @@ async function checkProgress(page, question, answered, selected = null) {
   else assert.equal(await picked.count(), 0);
 }
 
-async function prepare(page, count, retain = true, test = id) {
-  await intro(page, test);
+async function prepare(page, count, retain = true, test = id, navigate = true) {
+  if (navigate) await intro(page, test);
   await press(page, 'start-test');
   for (let i = 0; i < count; i++) {
     if (i) await press(page, 'next-question');
@@ -743,10 +743,7 @@ async function interrupted(first, writer, scenario) {
 
 // Pause only the request for the finishing page. The second page uses
 // the actual restart flow and both pages still acquire native locks.
-async function removedAtFinish(first, writer) {
-  await prepare(first, 10);
-  await intro(writer);
-  await control(writer, 'resume-test').waitFor();
+async function pauseFinish(first) {
   await first.evaluate(key => {
     const locks = navigator.locks;
     const request = locks.request.bind(locks);
@@ -754,12 +751,45 @@ async function removedAtFinish(first, writer) {
       if (name !== key) return request(name, ...args);
       delete locks.request;
       return new Promise(resolve => {
-        window.allowFinish = () => resolve(request(name, ...args));
+        window.allowFinish = () => {
+          const receipt = request(name, ...args);
+          resolve(receipt);
+          return receipt;
+        };
       });
     };
   }, 'mindquiz.p02-r01.draft.' + id);
   await press(first, 'next-question');
   await first.waitForFunction(() => typeof window.allowFinish === 'function');
+}
+
+const exits = ['finish-escape', 'finish-close', 'finish-back'];
+async function exitAtFinish(first, scenario) {
+  await first.goto(server.origin + '/candidate/');
+  await first.locator('.mq-test[data-test-id="' + id + '"]').press('Enter');
+  const old = await prepare(first, 10, true, id, false);
+  await pauseFinish(first);
+  if (scenario === 'finish-back') await first.goBack();
+  else if (scenario === 'finish-close') await press(first, 'close-modal');
+  else await first.keyboard.press('Escape');
+  await first.locator('.analyzing-overlay').waitFor({ state: 'hidden' });
+  await first.evaluate(() => window.allowFinish());
+  const unchanged = await read(first) === old;
+  console.log(JSON.stringify({ scenario, unchanged }));
+  assert.ok(unchanged, 'A dismissed report must not clear a saved draft');
+  await intro(first);
+  await press(first, 'resume-test');
+  await checkProgress(first, 10, 10, fox[9]);
+  await press(first, 'next-question');
+  await control(first, 'candidate-save').waitFor();
+  assert.equal(await read(first), null);
+}
+
+async function removedAtFinish(first, writer) {
+  await prepare(first, 10);
+  await intro(writer);
+  await control(writer, 'resume-test').waitFor();
+  await pauseFinish(first);
   await press(writer, 'restart-test');
   await checkProgress(writer, 1, 0);
   assert.equal(await read(writer), null);
@@ -870,7 +900,7 @@ const interruptions = ['busy-save', 'busy-clear', 'busy-newer', 'busy-removed', 
 console.log(JSON.stringify({ engine: engine.name(), version: browser.version(),
   digest: createHash('sha256').update(manifest).digest('hex') }));
 try {
-  for (const scenario of [...interruptions, ...overlap, 'removed-at-finish', 'expired-stale-start', 'expired-refused', 'busy-intro', 'busy-confirm', 'expired-local', 'expired-open', 'expired-replaced', 'save-again', 'idle-clear', 'idle-edit', 'intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
+  for (const scenario of [...interruptions, ...overlap, ...exits, 'removed-at-finish', 'expired-stale-start', 'expired-refused', 'busy-intro', 'busy-confirm', 'expired-local', 'expired-open', 'expired-replaced', 'save-again', 'idle-clear', 'idle-edit', 'intro', 'finish', 'finish-saved', 'edit', 'go-back', 'next-question', 'disable', 'restart', 'repeat-restart',
     'revised-restart', 'revised-resume', 'cleared-resume', 'exit-continue', 'exit-confirm', 'exit-repeat', 'large-exit', 'exit-large', 'large-receipt',
     'refused-clear', 'refused-replaced', 'refused-finish', 'late-removal']) {
     const viewport = scenario === 'large-exit' ? { width: 320, height: 568 }
@@ -883,6 +913,7 @@ try {
       const writer = await context.newPage();
       if (interruptions.includes(scenario)) await interrupted(first, writer, scenario);
       else if (overlap.includes(scenario)) await changeConsent(first, writer, scenario);
+      else if (exits.includes(scenario)) await exitAtFinish(first, scenario);
       else if (scenario === 'removed-at-finish') await removedAtFinish(first, writer);
       else if (scenario === 'expired-stale-start') await staleEmptyIntro(first, writer);
       else if (scenario === 'expired-refused') await refusedExpiry(first);

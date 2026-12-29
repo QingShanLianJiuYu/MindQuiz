@@ -62,8 +62,8 @@ function adaptFiles(files) {
     `export function readCandidateDraft(test, expectedRaw) {\n  if (test?.id === '${id}') return { draft: null, notice: '' };`);
   replace(files, storage, 'export function writeCandidateDraft(test, engine, cursor) {',
     `export function writeCandidateDraft(test, engine, cursor) {\n  if (test?.id === '${id}') return false;`);
-  replace(files, storage, 'export function clearCandidateDraft(test, cursor) {',
-    `export function clearCandidateDraft(test, cursor) {\n  if (test?.id === '${id}') return true;`);
+  replace(files, storage, 'export function clearCandidateDraft(test, cursor, accept = () => true) {',
+    `export function clearCandidateDraft(test, cursor, accept = () => true) {\n  if (test?.id === '${id}') return true;`);
   replace(files, storage, 'export function saveCandidateReport(test, report, accept = () => true) {',
     `export function saveCandidateReport(test, report, accept = () => true) {\n  if (test?.id === '${id}') return false;`);
 

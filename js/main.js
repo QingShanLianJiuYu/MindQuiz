@@ -929,8 +929,10 @@ async function publishCandidateReport(attempt, result) {
   // that decision without issuing another write or retrying implicitly.
   if (attempt.draftExpiry) await attempt.draftExpiry;
   let cleared = !attempt.draftClearFailed;
-  if (attempt.draftEnabled) cleared = await product.storage.clearCandidateDraft(attempt.test, attempt.draftCursor);
-  else if (attempt.draftWrite) cleared = await attempt.draftWrite;
+  if (attempt.draftEnabled) {
+    cleared = await product.storage.clearCandidateDraft(attempt.test, attempt.draftCursor,
+      () => isCurrentAttempt(attempt) && attempt.phase === 'submitting');
+  } else if (attempt.draftWrite) cleared = await attempt.draftWrite;
   if (!isCurrentAttempt(attempt)) return;
   attempt.phase = 'complete';
   attempt.report = report;

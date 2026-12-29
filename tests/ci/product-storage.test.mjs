@@ -561,6 +561,32 @@ test('a busy draft lock rejects changes without touching storage', async context
   assert.equal(storage.removeItem.mock.callCount(), 0);
 });
 
+test('a dismissed report cannot remove an earlier draft from a delayed batch', async context => {
+  const key = 'mindquiz.p02-r01.draft.' + quiz.id;
+  const storage = useLocalStorage(context, { [key]: 'previous' });
+  let acquire;
+  useLocks(context, (name, options, run) => new Promise(resolve => {
+    acquire = () => resolve(run({ name }));
+  }));
+  const engine = new TestEngine();
+  engine.startTest(quiz);
+  const cursor = { raw: 'previous' };
+  const save = writeCandidateDraft(quiz, engine, cursor);
+  let viewing = true;
+  assert.equal(clearCandidateDraft(quiz, cursor, () => viewing), save);
+  viewing = false;
+  acquire();
+  assert.equal(await save, false);
+  assert.equal(cursor.raw, 'previous');
+  assert.equal(storage.getItem(key), cursor.raw);
+  assert.equal(storage.removeItem.mock.callCount(), 0);
+  assert.equal(storage.setItem.mock.callCount(), 0);
+  const explicit = clearCandidateDraft(quiz, cursor);
+  acquire();
+  assert.equal(await explicit, true);
+  assert.equal(storage.getItem(key), null);
+});
+
 test('fast edits and opting out share one in-flight lock and never recreate a cleared draft', async context => {
   const storage = useLocalStorage(context);
   const request = useLocks(context, (name, options, run) => run({ name }));

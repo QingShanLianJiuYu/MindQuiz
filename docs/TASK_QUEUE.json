@@ -8987,12 +8987,44 @@
         "锁申请前暂停生成结果，Esc、关闭或浏览器后退后放行，原进度和期限逐字节不变，能续答至报告。",
         "正常完成仍清除，撤回保存仍生效，迟到的操作不覆盖其他页面。两内核及独立构建复核。"
       ],
-      "files": [],
-      "evidence": [],
+      "files": [
+        "js/main.js",
+        "js/productStorage.js",
+        "scripts/internal-candidate/relationship-extension.mjs",
+        "tests/ci/product-draft-conflicts-browser.mjs",
+        "tests/ci/product-storage.test.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v436/README.md"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。工作区 js/main.js、js/productStorage.js 和内部投影已改，锁内复核提交是否有效。双核两范围退出与续答通过，待单独提交和全量验证。"
+      "next": "已实现待验证。用 git log -1 -- tests/ci/product-draft-conflicts-browser.mjs 定位受测提交，跟踪全量回归。"
+    },
+    {
+      "id": "MQD-257",
+      "stage": "V4.36",
+      "title": "从分享预览后退一次仍能读到这次报告",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "避免用户按系统返回键后必须重答。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "969ccacca5bc9465348719e6790b4b26a3606946",
+      "tested_code": null,
+      "acceptance": [
+        "页内返回、Esc、浏览器后退恢复当前报告与焦点。再打开仍默认邀请。",
+        "地址与历史状态不含结果或答案，不产生写入。前进、关闭、刷新、直接进入与继续探索不泄漏报告。"
+      ],
+      "files": [],
+      "evidence": [
+        "docs/evidence/v436/share-before.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "用真实目录入口写三条返回回归，核对历史边界。"
     }
   ]
 }
