@@ -251,12 +251,15 @@ async function reflectionJumps(browser) {
       await page.keyboard.press(key);
       await modal.locator('[data-action=next-question]').press('Enter');
     }
-    await modal.locator('[data-winner-key=relational]').waitFor();
+    const jump = key => modal.locator('[data-action="candidate-report-jump"][data-winner-key="' + key + '"]');
+    await jump('relational').waitFor();
+    assert.equal(await modal.locator('.mq-tie-score').innerText(), '2 个方向各得 8 分');
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
     await page.evaluate(() => document.fonts.ready);
     for (const key of ['relational', 'serenity']) {
       const card = modal.locator('[data-result-key="' + key + '"]');
-      await modal.locator('[data-winner-key="' + key + '"]').press('Enter');
+      assert.match(await card.locator('.mq-score-note').innerText(), /的 8 分/);
+      await jump(key).press('Enter');
       await card.locator('[data-result-heading]:focus').waitFor();
       const note = card.locator('.mq-preference-note');
       const heading = await card.locator('[data-report-block=example] h4').innerText();
@@ -279,6 +282,16 @@ async function reflectionJumps(browser) {
       }
       await card.locator('[data-action=candidate-report-top]').press('Enter');
     }
+    const find = modal.locator('[data-action=candidate-find-action]');
+    assert.equal(await find.count(), 1);
+    await modal.locator('[data-action=candidate-find-action][data-winner-key=relational]').press('Enter');
+    const entry = modal.locator('[data-result-key=relational]');
+    await entry.locator('.mq-action-note > p:focus').waitFor();
+    await page.keyboard.press('Tab');
+    await entry.locator('[data-action=candidate-copy-action]:focus').waitFor();
+    assert.equal(await page.evaluate(() => localStorage.length), 0);
+    assert.equal(await modal.locator('.mq-share-preview').count(), 0);
+    console.log(JSON.stringify({ reflectionJumps: '344134', scores: [8, 8], suggestion: 'relational' }));
   } finally { await page.close(); }
 }
 

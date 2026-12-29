@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-28",
+  "updated_on": "2026-12-30",
   "timezone": "Asia/Shanghai",
   "branch": "codex/mindquiz-development",
   "status_values": [
@@ -8870,12 +8870,13 @@
         "docs/evidence/v434/local/rebuilt.jsonl",
         "docs/evidence/v434/local/touch.jsonl",
         "docs/evidence/v434/local/webkit-draft-release.jsonl",
-        "docs/evidence/v434/local/webkit-release.jsonl"
+        "docs/evidence/v434/local/webkit-release.jsonl",
+        "docs/evidence/v435/recovery.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。55efe6d 五项两内核松键实答与历史大字通过。回查 52326949748 的五项与十二项检查。"
+      "next": "已实现待验证。8bb886d 十二项 WebKit 原版单跑及整套均通过。隔离准备页面的测试通过持锁单测，原超时未复现。查全套托管。"
     },
     {
       "id": "MQD-254",
@@ -8889,7 +8890,7 @@
       ],
       "status": "RUNNING",
       "started_from": "2efd8c2f13065f6b2a4f35809df1afc5921c7e17",
-      "tested_code": null,
+      "tested_code": "8bb886dab44804659335f539dbdd5cbe3f39043f",
       "acceptance": [
         "用独立计分和报告按钮核对同分不同建议的幸福来源 111122、114121、111112、114111 及 112213。核查社交恢复 1111112、团队协作 11112 的接近分。",
         "仅部分有按钮时按实际方向点名并可定位原文。无按钮不提示，全有按钮保持原样。主动复制仍只给当前建议，不把建议或选择写入历史或分享。",
@@ -8904,7 +8905,8 @@
         "css/product-candidate.css",
         "tests/ci/product-action-copy-browser.mjs",
         "tests/ci/product-content.test.mjs",
-        "tests/ci/quiz-attempt-lifecycle.test.mjs"
+        "tests/ci/quiz-attempt-lifecycle.test.mjs",
+        "tests/ci/product-report-return-browser.mjs"
       ],
       "evidence": [
         "docs/evidence/v435/before/pairs.jsonl",
@@ -8919,12 +8921,13 @@
         "docs/evidence/v435/after/matrix.json",
         "docs/evidence/v435/after/webkit.jsonl",
         "docs/evidence/v435/after/v32-history.jsonl",
-        "docs/evidence/v435/after/double-webkit.jsonl"
+        "docs/evidence/v435/after/double-webkit.jsonl",
+        "docs/evidence/v435/recovery.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。55efe6d 上八个实现和测试文件。179 项本地测试、28228 组矩阵、两内核 36 组实答布局和十组同点连击通过。继续核对托管和干净检出。"
+      "next": "已实现待验证。344134 旧测试定位命中两个按钮，按操作和方向定位后五项报告返回通过。待测四组全流程。"
     },
     {
       "id": "MQD-255",
@@ -8955,7 +8958,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "先核对固定入口风险与 2eeb2d1c、d098e2a1 的对应行为，再从产品提交干净检出，运行 node docs/evidence/v435/assert.mjs 后重建。"
+      "next": "8bb886d 六套构建和校验记录一致，复核工作台响应及同址进退 55 条记录。下一步固定脚本、指南及八入口。"
     }
   ]
 }

@@ -44,3 +44,9 @@ node tests/ci/product-action-copy-browser.mjs "$FIVE" .
 ```
 
 [十二项 WebKit 五组连击](after/double-webkit.jsonl)也通过。三组触摸收到的第二次点击次数都是 1，仍在同点被拦截。每组都测试随后按回车和 600 ms 后单独点击。复现用 `MQ_INTERNAL_WEBKIT=1 node docs/evidence/v435/same-point.mjs "$V32" . "$OUT4" verify`。运行 `node docs/evidence/v435/assert.mjs` 离线核对 V4.33 至 V4.35 的记录。该检查不重新运行浏览器。
+
+## 中断后复查
+
+[55efe6d 的十二项 WebKit](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52326949748/job/161835819652)在申请锁之前等待 start-test 超过 8000 ms。[8bb886d](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52329154697/job/161843443619)提前在 reflectionJumps 第 254 行失败，未覆盖持锁。均为首次手动触发的质量检查。
+
+[本地复核](recovery.jsonl)的产品为 8bb886d。五项 Chromium 用 344134 复现 relational 匹配两个按钮。改按操作和方向定位后，在 320 × 568 大字检查两项各 8 分、标题、正文及下一焦点，完整报告返回通过。十二项 WebKit 的原始持锁单测和完整七组均过，超时未复现，不能确定根因。仅把持锁用例的双页导航分开，保留真实独占锁、并行首次保存及 8000 ms 期限。新单测发现导航结束时开始按钮尚不可见，点击成功，未观察到资源或控制台错误。持锁未写入，释放后重试保存狐狸成功。

@@ -45,9 +45,15 @@ const summary = raw => {
   assert.equal(record.winners.length, 1);
   return { key: record.winners[0].key, hash: sha(raw) };
 };
-async function answer(tab, key, testId = id) {
+async function answer(tab, key, testId = id, probe) {
   await tab.goto(url + 'tests/' + testId);
-  await control(tab, 'start-test').click();
+  const start = control(tab, 'start-test');
+  if (probe) {
+    probe.loadedMs = Date.now() - probe.started;
+    probe.initiallyVisible = await start.isVisible();
+  }
+  await start.click();
+  if (probe) probe.clickedMs = Date.now() - probe.started;
   for (const letter of answers[key]) {
     await tab.locator('#modal-content [data-option-id$="-' + letter + '"]').click();
     await control(tab, 'next-question').click();
@@ -363,7 +369,26 @@ async function firstSaves(tabs) {
 
 async function heldLock(tabs) {
   const [writer, holder] = tabs;
-  await Promise.all([answer(writer, 'fox'), holder.goto(url)]);
+  // Only the lock and the save need to overlap. Keep parallel navigation
+  // in the first-save race, but isolate this case's setup from catalog work.
+  const timing = { started: Date.now() };
+  const failures = [];
+  for (const tab of tabs) {
+    tab.on('response', response => {
+      if (response.status() >= 400) failures.push([new URL(response.url()).pathname, response.status()]);
+    });
+    tab.on('requestfailed', request => failures.push([new URL(request.url()).pathname, 'failed']));
+    tab.on('pageerror', error => failures.push(['page', error.name]));
+    tab.on('console', entry => { if (entry.type() === 'error') failures.push(['console', 'error']); });
+  }
+  await holder.goto(url);
+  timing.holderMs = Date.now() - timing.started;
+  try {
+    await answer(writer, 'fox', id, timing);
+  } finally {
+    log('lock-setup', { timing, failures,
+      path: new URL(writer.url()).pathname, startVisible: await control(writer, 'start-test').isVisible() });
+  }
   assert.equal(await readBoth(tabs), null);
   // An actual exclusive Web Lock in another tab. No storage or API stubs.
   const lock = await holder.evaluateHandle(name => new Promise((acquired, reject) => {

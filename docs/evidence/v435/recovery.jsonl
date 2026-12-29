@@ -1,0 +1,30 @@
+{"case": "held", "event": "start", "engine": "webkit", "version": "26.0", "digest": "d098e2a146f0807553c12cb62122046b2dd872dfc8760a885e3043664fef7eef"}
+{"case": "held", "event": "held-lock", "notice": {"message": "其他页面正在更新摘要，请稍后再保存。", "enabled": true, "success": false}, "stored": null}
+{"case": "held", "event": "readback", "title": "狐狸", "stored": {"key": "fox", "hash": "63f6abdbe50e8581f21fa93305b00a74129ad3ea1af999028c3ded0ff53eec06"}}
+{"case": "held", "event": "after-release-retry", "notice": {"message": "已保存结果摘要到本机历史。用同一浏览器和地址打开，可查看通用建议。", "enabled": false, "success": true}, "stored": {"key": "fox", "hash": "63f6abdbe50e8581f21fa93305b00a74129ad3ea1af999028c3ded0ff53eec06"}}
+{"case": "held", "event": "pass", "scenario": "held-lock"}
+{"case": "full", "event": "start", "engine": "webkit", "version": "26.0", "digest": "d098e2a146f0807553c12cb62122046b2dd872dfc8760a885e3043664fef7eef"}
+{"case": "full", "event": "pass", "scenario": "clear"}
+{"case": "full", "event": "pass", "scenario": "replace"}
+{"case": "full", "event": "pass", "scenario": "first"}
+{"case": "full", "event": "pass", "scenario": "held-lock"}
+{"case": "full", "event": "pass", "scenario": "saved-clear"}
+{"case": "full", "event": "pass", "scenario": "saved-replace"}
+{"case": "full", "event": "pass", "scenario": "saved-unreadable"}
+{"case": "isolated", "event": "start", "engine": "webkit", "version": "26.0", "digest": "d098e2a146f0807553c12cb62122046b2dd872dfc8760a885e3043664fef7eef"}
+{"case": "isolated", "event": "lock-setup", "timing": {"started": 1798560485179, "holderMs": 923, "loadedMs": 1838, "initiallyVisible": false, "clickedMs": 5368}, "failures": [], "path": "/candidate/tests/spirit-animal", "startVisible": false}
+{"case": "isolated", "event": "held-lock", "notice": {"message": "其他页面正在更新摘要，请稍后再保存。", "enabled": true, "success": false}, "stored": null}
+{"case": "isolated", "event": "readback", "title": "狐狸", "stored": {"key": "fox", "hash": "69f199cef5a975823334698856d569cd44c995f4eb1308112610b7053c75e9d4"}}
+{"case": "isolated", "event": "after-release-retry", "notice": {"message": "已保存结果摘要到本机历史。用同一浏览器和地址打开，可查看通用建议。", "enabled": false, "success": true}, "stored": {"key": "fox", "hash": "69f199cef5a975823334698856d569cd44c995f4eb1308112610b7053c75e9d4"}}
+{"case": "isolated", "event": "pass", "scenario": "held-lock"}
+{"case": "fixed", "scope": "A", "engine": "chromium", "version": "141.0.7390.37", "digest": "2eeb2d1ce46835af41b3c6a3a9a2b7d783720f2c9c29bc6d65e00901462bd2e2"}
+{"case": "fixed", "scenario": "secondary-recall-jump", "top": 14.28125, "bottom": 560.453125, "height": 568, "passed": true}
+{"case": "fixed", "reflectionJumps": "344134", "scores": [8, 8], "suggestion": "relational"}
+{"case": "fixed", "scenario": "reverse-from-report", "passed": true}
+{"case": "fixed", "scenario": "escape", "passed": true}
+{"case": "fixed", "scenario": "button", "passed": true}
+{"case": "fixed", "scenario": "back", "passed": true}
+{"case": "fixed", "scenario": "catalog", "passed": true}
+{"case": "fixed", "scenario": "start", "passed": true}
+{"case": "fixed", "scenario": "reload", "passed": true}
+{"case": "fixed", "scenario": "short", "passed": true}

@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。先运行 `node docs/evidence/v435/assert.mjs`，回查 [55efe6d 托管](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52326949748)。MQD-254 改后五项 2eeb2d1c、十二项 d098e2a1，见[实答与连击](evidence/v435/README.md)。MQD-255 下一步从产品提交独立复建。固定入口仍是 V4.31。
+**当前断点**　codex/mindquiz-development。产品 8bb886d。先运行 node docs/evidence/v435/assert.mjs，另看[托管失败与补验](evidence/v435/README.md)。用 git log -1 -- tests/ci/product-report-return-browser.mjs 找到独立回归提交，按该 SHA 查 quality.yml。MQD-255 已找回六套及回退结果，仍需更新 V4.31 固定入口。
 
 **V4.25 实测**　查看[进度和连点](evidence/v425/README.md)，先查分支、工作树和在途运行。执行 `node --test tests/ci/product-storage.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs` 和 `node docs/evidence/v425/lookup/assert.mjs`。核对 MQD-240 与 241 两内核和清单再固定新版。旧版原目录仍可能同点误清。
 
