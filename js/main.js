@@ -1000,7 +1000,15 @@ async function handleCandidateCompleteAction(action, target) {
       }
       break;
     default:
-      if (action === 'candidate-share') product.reportPresentation.remember(attempt);
+      if (action === 'candidate-share') {
+        product.reportPresentation.remember(attempt);
+        product.routes.previewShare(attempt.test.id, () => {
+          if (!isCurrentAttempt(attempt) || attempt.screen !== 'share') return false;
+          product.handleShareAction('candidate-share-back', null, attempt);
+          return true;
+        });
+      }
+      if (action === 'candidate-share-back' && product.routes.returnFromShare()) return;
       return product.handleShareAction(action, target, attempt);
   }
 }

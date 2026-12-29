@@ -128,6 +128,7 @@ async function refusedClear(first, writer, scenario) {
     assert.match(await warning.innerText(), /介绍页/);
     await press(first, 'candidate-share');
     await press(first, 'candidate-share-back');
+    await warning.waitFor();
     assert.equal(await warning.count(), 1);
     assert.equal(await read(first), previous);
     return;

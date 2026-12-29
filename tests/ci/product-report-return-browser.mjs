@@ -125,8 +125,16 @@ async function check(browser, scenario) {
       await action('candidate-share').press('Enter');
       await action('candidate-share-toggle').press('Space');
       assert.ok(await action('candidate-share-toggle').isChecked());
-      if (scenario === 'escape') await escapePreview(action('candidate-share'));
+      assert.deepEqual(await page.evaluate(() => history.state), {
+        mindquizCandidateRoute: { path: new URL(page.url()).pathname, distance: 2 },
+      });
+      if (scenario === 'back') await page.goBack();
+      else if (scenario === 'escape') await escapePreview(action('candidate-share'));
       else await action('candidate-share-back').press('Enter');
+      await report.waitFor();
+      await checkRoute(page, original);
+      assert.equal(await report.textContent(), body);
+      assert.ok(await action('candidate-share').evaluate(node => document.activeElement === node));
       assert.deepEqual(await expanded(), reading, 'preserve only open sections after share');
       await action('candidate-share').press('Enter');
       assert.equal(await action('candidate-share-toggle').isChecked(), false);
@@ -238,6 +246,45 @@ async function check(browser, scenario) {
   }
 }
 
+// An address opened directly has no preceding in-app catalog entry.
+// History navigation alone must never re-create the role card or report.
+async function directShare(browser, reload) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 } });
+  page.setDefaultTimeout(6000);
+  const url = catalog + 'tests/' + original;
+  const modal = page.locator('#modal-content');
+  const action = name => modal.locator('[data-action="' + name + '"]');
+  const state = async () => {
+    assert.equal(page.url(), url);
+    assert.deepEqual(await page.evaluate(() => [history.state, localStorage.length, sessionStorage.length]), [null, 0, 0]);
+  };
+  try {
+    await page.goto(url);
+    await action('start-test').press('Enter');
+    for (const letter of 'CDBADBBCAC') {
+      await modal.locator('[data-option-id$="-' + letter + '"]').press('Enter');
+      await action('next-question').press('Enter');
+    }
+    await action('candidate-share').press('Enter');
+    await action('candidate-share-toggle').check();
+    await state();
+    if (reload) await page.reload();
+    else {
+      await page.goBack();
+      await modal.locator('[data-result-key="fox"]').waitFor();
+      assert.ok(await action('candidate-share').evaluate(el => el === document.activeElement));
+      await state();
+      await page.goForward();
+    }
+    await action('start-test').waitFor();
+    await state();
+    assert.equal(await modal.locator('[data-result-key], .mq-share-preview').count(), 0);
+    console.log(JSON.stringify({ scenario: reload ? 'share-reload' : 'share-forward', passed: true }));
+  } finally {
+    await page.close();
+  }
+}
+
 // The same tie combines wishes with secondary recall on one side and
 // direct recall with secondary wishes on the other. Check each jump.
 async function reflectionJumps(browser) {
@@ -336,6 +383,8 @@ try {
   browser = await engine.launch({ executablePath });
   console.log(JSON.stringify({ scope: internal ? 'C' : 'A', engine: engine.name(), version: browser.version(),
     digest: createHash('sha256').update(manifest).digest('hex') }));
+  await directShare(browser, false);
+  await directShare(browser, true);
   await reflectionJumps(browser);
   await reverseFromReport(browser);
   for (const scenario of ['escape', 'button', 'back', 'catalog', 'start', 'reload', 'short']) await check(browser, scenario);

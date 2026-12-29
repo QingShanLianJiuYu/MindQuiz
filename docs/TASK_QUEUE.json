@@ -9000,7 +9000,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。用 git log -1 -- tests/ci/product-draft-conflicts-browser.mjs 定位受测提交，跟踪全量回归。"
+      "next": "已实现待验证。a2dc8f7 的锁内保护待与分享返回共同跑全量。"
     },
     {
       "id": "MQD-257",
@@ -9017,14 +9017,48 @@
         "页内返回、Esc、浏览器后退恢复当前报告与焦点。再打开仍默认邀请。",
         "地址与历史状态不含结果或答案，不产生写入。前进、关闭、刷新、直接进入与继续探索不泄漏报告。"
       ],
-      "files": [],
+      "files": [
+        "js/main.js",
+        "js/productRoutes.js",
+        "tests/ci/product-report-return-browser.mjs",
+        "tests/ci/product-draft-conflicts-browser.mjs"
+      ],
       "evidence": [
-        "docs/evidence/v436/share-before.jsonl"
+        "docs/evidence/v436/share-before.jsonl",
+        "docs/evidence/v436/share-after.jsonl",
+        "docs/evidence/v436/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "用真实目录入口写三条返回回归，核对历史边界。"
+      "next": "已实现待验证。五项 Chromium、十二项 WebKit 全文件通过。跟踪同提交全量和固定体验复建。"
+    },
+    {
+      "id": "MQD-258",
+      "stage": "V4.36",
+      "title": "将进度保护与分享返回带到固定体验",
+      "track": "C",
+      "priority": "P1",
+      "user_value": "避免按已发布给体验者的命令启动仍会丢失进度或报告的版本。",
+      "depends_on": [
+        "MQD-255",
+        "MQD-256",
+        "MQD-257"
+      ],
+      "status": "RUNNING",
+      "started_from": "a2dc8f73d00d1c92303057cefb56b0a61bc72e6c",
+      "tested_code": null,
+      "acceptance": [
+        "干净重建六套，核验每个新增差异与工作台、独立同屏练习。",
+        "区分产品、脚本与指南，核固定地址、三入口启动退出、同址进退和托管八入口。",
+        "保留旧体验风险与独立回退，未代签本人或正式批准。"
+      ],
+      "files": [],
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "从远端检出受测提交，逐文件比较 V4.35。待产品回归通过再更新固定入口。"
     }
   ]
 }

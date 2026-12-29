@@ -65,3 +65,5 @@ node tests/ci/product-action-copy-browser.mjs "$FIVE" .
 
 质量 52560274159 attempt 1 的 6317f79 已过五项双核，含 344134 和持锁。第 162625394932 作业在独立扩展 WebKit 桌面日常练习返回后，立即 goto 幸福来源时报内部错误（原第 134、53 行），尚未执行十二项。改为从返回的目录点击对应卡片，验证目标 URL 再实答。两核桌面和短屏本地通过，见 review/extension-*（本地包含 MQD-256 的工作区修复）。托管另核。没有证明旧 WebKit 偶发错误的根因。
 launch/focus.mjs 为入库去掉了末尾一个空行。复核 plan.json 中运行时摘要时在文件末尾补一个 LF。
+
+用 8bb886d 干净检出路径作为第二个源码参数，十二项回归见 review/product-*.jsonl，0 为 Chromium，1 为 WebKit，WebKit 摘要全组为 review/summary-webkit.jsonl。第一次误用已经改动的 4.36 工作树作为制品来源时，清单校验正确拒绝启动，未计入产品结果。改用匹配检出后十项全部通过。摘要日志只去掉环回端口。

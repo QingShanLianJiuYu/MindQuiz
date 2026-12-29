@@ -9,3 +9,9 @@ Node 22 下运行 node --test tests/ci/product-storage.test.mjs（70 项通过�
 ## 接续
 
 [分享预览](share-before.jsonl)用 8bb886d，从目录实答狐狸后主动附加结果。页内返回和 Esc 都能回到报告并聚焦原按钮。浏览器后退直接回目录，未保存的完整报告消失。优先修复该路径，保留隐私默认值和明确关闭能力。
+
+## MQD-257 分享预览的返回层级
+
+打开预览时为当前地址增加一个同文档历史项，沿用原路由的路径和目录距离。直达时状态为 null。只在当前文档中短暂持有恢复动作。后退、页内返回和 Esc 均用该动作重新呈现当前报告，再聚焦分享入口。打开的计分明细保留，附加角色选择清空。离开文档或完成返回后丢弃该动作，前进或刷新只能重新看到介绍。若浏览器拒绝 pushState，页内返回和 Esc 仍可使用。
+
+[改后](share-after.jsonl)与改前用同一虚构答卷。node tests/ci/product-report-return-browser.mjs "$FIVE" 的 [Chromium 五项](report-five-chromium.jsonl)及 MQ_INTERNAL_WEBKIT=1 node tests/ci/product-report-return-browser.mjs "$V32" 的 [WebKit 十二项](report-v32-webkit.jsonl)均核对重新预览、历史状态、直接进入、刷新、前进、继续探索和退出。另核保存失败提示，恢复是异步导航，回归测试先等待提示可见，再核对数量。

@@ -35,8 +35,35 @@ export function createCandidateRoutes(introPath) {
   // One visit to a related introduction, in this document only. Never put a
   // report, an attempt, or a result identifier in history.state or the URL.
   let preview = null;
+  let share = null;
+
+  // Stack one same-address view. Only the live document knows how to
+  // return to this report. Reload and Forward must not reconstruct it.
+  function previewShare(testId, restore) {
+    if (share || returningToCatalog || location.pathname !== introPath + testId) return;
+    const distance = catalogDistance();
+    const state = distance === null ? null : {
+      mindquizCandidateRoute: { path: location.pathname, distance: distance + 1 },
+    };
+    try {
+      history.pushState(state, '', location.href);
+      share = { href: location.href, restore, returning: false };
+    } catch {
+      // The on-page return button still works if the browser denies pushState.
+    }
+  }
+
+  function returnFromShare() {
+    if (!share || location.href !== share.href) return false;
+    if (!share.returning) {
+      share.returning = true;
+      history.back();
+    }
+    return true;
+  }
 
   function endPreview() {
+    share = null;
     preview?.control?.remove();
     preview = null;
   }
@@ -70,9 +97,11 @@ export function createCandidateRoutes(introPath) {
   function mount({ openIntro, showMissing, showCatalog, beforeNavigation, research }) {
     function followRoute() {
       returningToCatalog = false;
+      const card = share;
       const previous = preview;
       endPreview();
       beforeNavigation?.();
+      if (card?.href === location.href && card.restore()) return;
       const path = location.pathname;
       if (path === research?.path) {
         openIntro(research.testId, false);
@@ -119,5 +148,5 @@ export function createCandidateRoutes(introPath) {
     return true;
   }
 
-  return { mount, pushIntro, returnToCatalog, previewIntro, attachReturn, endPreview };
+  return { mount, previewShare, returnFromShare, pushIntro, returnToCatalog, previewIntro, attachReturn, endPreview };
 }
