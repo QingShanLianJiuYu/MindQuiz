@@ -3670,7 +3670,7 @@
         "tests/ci/candidate-delivery-windows.ps1",
         "docs/RC15.md"
       ],
-      "tested_code": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
+      "tested_code": "8bb886dab44804659335f539dbdd5cbe3f39043f",
       "evidence": [
         "docs/evidence/v32/final/delivery.json",
         "docs/evidence/v32/final/private-delivery-status.json",
@@ -3694,16 +3694,17 @@
         "docs/evidence/v420/owner-guide.json",
         "docs/evidence/v423/owner-guide.json",
         "docs/evidence/v427/owner-guide.json",
-        "docs/evidence/v431/owner-guide.json"
+        "docs/evidence/v431/owner-guide.json",
+        "docs/evidence/v435/owner-guide.json"
       ],
       "attempts": 4,
       "blocker": "尚无负责人在本人 Windows 设备复建、启动与停止的实测记录。未授权向外传送 ZIP。",
       "unblock_when": "本人在获准设备按固定脚本复建，核对清单并反馈启动与停止，或明确指定内部制品、收件人和私有目的地后执行交付、核对摘要与接收。两条路径分别记录。",
       "next": "按 docs/RC15.md 首段运行 five 并依 RC10 核对本人反馈。运行反馈与外部 ZIP 接收分别记录。",
       "current_rebuild": {
-        "script": "24a0428c62c7add22c6f56587e810f516fdc2da7",
-        "source": "7f9d26f2d22a3ed611a89b8f00d97bf4bf0d9e7a",
-        "checks": "docs/evidence/v431/owner-guide.json",
+        "script": "9ee4eaccdea16fb5d7811f471ad8ae25e1f9d66e",
+        "source": "8bb886dab44804659335f539dbdd5cbe3f39043f",
+        "checks": "docs/evidence/v435/owner-guide.json",
         "owner_received": false
       }
     },
@@ -8944,21 +8945,28 @@
       ],
       "status": "RUNNING",
       "started_from": "55efe6d248207dd26f07143f3dcd2b761c880d20",
-      "tested_code": null,
+      "tested_code": "8bb886dab44804659335f539dbdd5cbe3f39043f",
       "acceptance": [
         "7f9d26f 可复现意外展开。以修复后的干净检出独立构建并逐文件比较五、六、十二及三份独立候选，单核工作台与同屏练习。",
         "在校验产品后固定脚本及摘要，独立固定指南。核对托管八入口和本机 PowerShell 可复制说明，区分托管与本人实机。",
         "按指南实际启动五项、十二项、工作台，核对默认免费入口、资源、退出清理和同址进退。保留 MQD-116 阻塞和原有发布边界。"
       ],
-      "files": [],
+      "files": [
+        "docs/RC15.md",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1",
+        "tests/ci/rebuild-candidate.ps1",
+        ".github/workflows/windows-delivery.yml"
+      ],
       "evidence": [
         "docs/evidence/v434/before/record.jsonl",
-        "docs/evidence/v435/README.md"
+        "docs/evidence/v435/README.md",
+        "docs/evidence/v435/profiles.json",
+        "docs/evidence/v435/owner-guide.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "8bb886d 六套构建和校验记录一致，复核工作台响应及同址进退 55 条记录。下一步固定脚本、指南及八入口。"
+      "next": "已逐字节核验固定下载。跟踪指南 push 的 Windows 八入口，从空目录逐一实启 five、v32 和 workbench，归档同址进退。"
     }
   ]
 }

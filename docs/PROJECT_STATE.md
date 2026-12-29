@@ -2,7 +2,7 @@
 
 ## 研发 · V4.35
 
-[可复制的建议](evidence/v435/README.md)按方向回看当前句子，复制仍要主动操作。两内核已复核同点连击。[V4.33](evidence/v433/README.md) 托管已过。[V4.34](evidence/v434/README.md) 55efe6d 含松键保护。MQD-255 正核对新固定入口。现有指南仍是 V4.31。
+[可复制的建议](evidence/v435/README.md)按方向回看当前句子，复制仍要主动操作。两内核已复核同点连击。[V4.33](evidence/v433/README.md) 托管已过。[V4.34](evidence/v434/README.md) 55efe6d 含松键保护。MQD-255 正核对新固定入口。[RC15](RC15.md) 已指向 8bb886d，待指南实启及托管回执。V4.31 仅限隔离回退，跨页松键可能展开摘要。
 
 ## 研发 · V4.34
 
