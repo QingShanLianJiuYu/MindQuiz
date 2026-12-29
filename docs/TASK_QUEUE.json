@@ -3804,7 +3804,7 @@
       "attempts": 4,
       "blocker": "Linux WebKit 26 多级同文档后退后刷新崩溃。关系练习、原始静态夹具和不加载产品的三按钮页面均复现。真实 Safari 待验。",
       "unblock_when": "锁定浏览器环境修正或确认支持版本后重验两个刷新组合及三组夹具。设备单列 MQD-017。",
-      "next": "用 MQ_UNINTERRUPTED_HISTORY=1 MQ_INTERNAL_WEBKIT=1 node --test tests/ci/product-relationship-browser.mjs 保留整段复现。分段通过不算该项通过。",
+      "next": "node docs/evidence/v436/webkit/related.mjs \"$FIVE\" 复验 Linux WebKit 26 在第二份报告分享后退再刷新崩溃。另验设备 Safari。关系练习已恢复连续操作。",
       "resumed_from": "88ad931188ad04a1eaab490e167144fd4a151fbe",
       "track": "A"
     },
@@ -9005,7 +9005,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。核对 90a86d5 的质量运行 52565059754 及增加 WebKit 分段后的完整 CI。原始多级历史刷新仍列 MQD-119。"
+      "next": "已实现待验证。以 js/productRoutes.js 最近提交为准，待核恢复连续路径后的 quality.yml 六组。两个旧运行 52563659768、52565059754 在关系练习刷新失败。分段实验 52566585611 不能替代复验。"
     },
     {
       "id": "MQD-257",
@@ -9036,7 +9036,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。核对 90a86d5 的质量运行 52565059754 及增加 WebKit 分段后的完整 CI。原始多级历史刷新仍列 MQD-119。"
+      "next": "已实现待验证。以 js/productRoutes.js 最近提交为准，待核恢复连续路径后的 quality.yml 六组。两个旧运行 52563659768、52565059754 在关系练习刷新失败。分段实验 52566585611 不能替代复验。"
     },
     {
       "id": "MQD-258",
@@ -9064,7 +9064,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "90a86d5 已干净复建六套并验证工作台七请求和同址进退。待核验质量、单独固定脚本和 RC15，再跑三入口和托管八入口。"
+      "next": "用包含路由修复的提交干净复建六套，再核对工作台、同址进退与脚本指南。保留 MQD-119 风险。"
     },
     {
       "id": "MQD-259",
@@ -9092,7 +9092,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。核对 90a86d5 的质量运行 52565059754 及增加 WebKit 分段后的完整 CI。原始多级历史刷新仍列 MQD-119。"
+      "next": "已实现待验证。以 js/productRoutes.js 最近提交为准，待核恢复连续路径后的 quality.yml 六组。两个旧运行 52563659768、52565059754 在关系练习刷新失败。分段实验 52566585611 不能替代复验。"
     }
   ]
 }

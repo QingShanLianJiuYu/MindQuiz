@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。MQD-253–255 工程验证完成，见 [52562659077](evidence/v435/hosted.json)。产品 90a86d5fa54074497e5fad0d43a85f9056101bb1 已复建六套并同址进退。MQD-256–259 先查 gh run view 52565059754，再按 git log -1 -- tests/ci/product-relationship-browser.mjs 查改后质量回执。原 WebKit 多级历史刷新仍 [BLOCKED](evidence/v436/webkit/README.md)。待更新 RC15 前按 8bb886d 的风险说明体验。
+**当前断点**　codex/mindquiz-development。MQD-257 从 2173f84 恢复连续关系练习，分享复用已有路径。第二份报告分享后退再刷新仍见 MQD-119，见 docs/evidence/v436/webkit。下一步 gh run list --workflow quality.yml --commit "$(git log -1 --format=%H -- js/productRoutes.js)" 核对对应六组，并继续 MQD-258。固定体验仍是 V4.35。
 
 **V4.25 实测**　查看[进度和连点](evidence/v425/README.md)，先查分支、工作树和在途运行。执行 `node --test tests/ci/product-storage.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs` 和 `node docs/evidence/v425/lookup/assert.mjs`。核对 MQD-240 与 241 两内核和清单再固定新版。旧版原目录仍可能同点误清。
 

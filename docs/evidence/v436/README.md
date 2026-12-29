@@ -12,7 +12,7 @@ Node 22 下运行 node --test tests/ci/product-storage.test.mjs（70 项通过�
 
 ## MQD-257 分享预览的返回层级
 
-打开预览时为当前地址增加一个同文档历史项，沿用原路由的路径和目录距离。直达时状态为 null。只在当前文档中短暂持有恢复动作。后退、页内返回和 Esc 均用该动作重新呈现当前报告，再聚焦分享入口。打开的计分明细保留，附加角色选择清空。离开文档或完成返回后丢弃该动作，前进或刷新只能重新看到介绍。若浏览器拒绝 pushState，页内返回和 Esc 仍可使用。
+从目录或另一份报告打开测试时，在内存中记住上一页地址。预览邀请卡复用当前历史项，Esc 和页内返回直接关闭卡面。浏览器后退到已知上一页时，仅重开本次报告一次，再后退可离开。直达介绍时另加一个同地址空状态历史项。历史和地址里不放答案或结果。返回时保留计分明细，清空角色选择。刷新或前进只能看介绍。[连续返回与刷新复验](webkit/README.md)记录 Linux WebKit 26 的剩余风险。
 
 [改后](share-after.jsonl)与改前用同一虚构答卷。node tests/ci/product-report-return-browser.mjs "$FIVE" 的 [Chromium 五项](report-five-chromium.jsonl)及 MQ_INTERNAL_WEBKIT=1 node tests/ci/product-report-return-browser.mjs "$V32" 的 [WebKit 十二项](report-v32-webkit.jsonl)均核对重新预览、历史状态、直接进入、刷新、前进、继续探索和退出。另核保存失败提示，恢复是异步导航，回归测试先等待提示可见，再核对数量。
 

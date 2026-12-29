@@ -154,19 +154,6 @@ async function run({ viewport, touch, name }) {
     assert.equal(await action(page, 'resume-test').count(), 0);
     assert.equal(new URL(page.url()).pathname, detail);
     assert.deepEqual(await page.evaluate(() => window.relationshipStorageOperations), []);
-    // MQD-119: a reload after nested same-document traversal crashes even
-    // on the three-button, product-free Linux WebKit 26 control. Exercise
-    // direct entry in this same context before answering both attempts.
-    // The original uninterrupted journey remains available for diagnosis.
-    if (engine === webkit && process.platform === 'linux' && browser.version() === '26.0' &&
-        process.env.MQ_UNINTERRUPTED_HISTORY !== '1') {
-      const response = await page.goto(origin.origin + detail);
-      assert.equal(response.status(), 200);
-      await start.waitFor();
-      assert.equal(await action(page, 'resume-test').count(), 0);
-      assert.deepEqual(await page.evaluate(() => window.relationshipStorageOperations), []);
-      console.log(JSON.stringify({ name, directEntryBeforeAttempts: true, blocked: 'MQD-119' }));
-    }
     await activate(start);
     await assertQuestion(1);
     assert.equal(await page.locator('.mq-option[aria-pressed="true"]').count(), 0);

@@ -36,12 +36,18 @@ export function createCandidateRoutes(introPath) {
   // report, an attempt, or a result identifier in history.state or the URL.
   let preview = null;
   let share = null;
+  let parentRoute = null;
 
-  // Stack one same-address view. Only the live document knows how to
-  // return to this report. Reload and Forward must not reconstruct it.
+  // Only this document can restore the report. When we know the
+  // immediate parent, reuse the existing route: traversing a second
+  // same-document entry can crash Linux WebKit 26 on the next reload.
   function previewShare(testId, restore) {
     if (share || returningToCatalog || location.pathname !== introPath + testId) return;
     const distance = catalogDistance();
+    if (parentRoute?.child === location.href || distance === 1) {
+      share = { href: location.href, restore, testId, parent: parentRoute?.child === location.href ? parentRoute.href : null };
+      return;
+    }
     const state = distance === null ? null : {
       mindquizCandidateRoute: { path: location.pathname, distance: distance + 1 },
     };
@@ -55,6 +61,11 @@ export function createCandidateRoutes(introPath) {
 
   function returnFromShare() {
     if (!share || location.href !== share.href) return false;
+    if (share.testId) {
+      // The on-page Back button and Escape need no history traversal.
+      share = null;
+      return false;
+    }
     if (!share.returning) {
       share.returning = true;
       history.back();
@@ -101,6 +112,16 @@ export function createCandidateRoutes(introPath) {
       const previous = preview;
       endPreview();
       beforeNavigation?.();
+      // A native Back dismissed the card. Consume that action once, only
+      // when returning to the app route that opened this introduction.
+      parentRoute = null;
+      if (card?.testId && (card.parent ? location.href === card.parent : catalogDistance() === 0)) {
+        try {
+          pushIntro(card.testId);
+        } catch {
+          // Fall through to the actual route if pushState is denied.
+        }
+      }
       if (card?.href === location.href && card.restore()) return;
       const path = location.pathname;
       if (path === research?.path) {
@@ -133,7 +154,9 @@ export function createCandidateRoutes(introPath) {
     const distance = catalogDistance();
     // App-created details can return to the actual catalog entry that preceded them.
     const state = distance === null ? null : { mindquizCandidateRoute: { path, distance: distance + 1 } };
+    const href = location.href;
     history.pushState(state, '', path);
+    parentRoute = { href, child: location.href };
   }
 
   function returnToCatalog() {

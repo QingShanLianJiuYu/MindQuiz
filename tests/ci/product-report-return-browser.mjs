@@ -83,6 +83,32 @@ async function check(browser, scenario) {
     await checkRoute(page, original);
     const body = await report.textContent();
     assert.ok(body.includes('辅分') && body.includes('7 分'));
+    if (scenario === 'share-refresh' || scenario === 'share-exit') {
+      const depth = await page.evaluate(() => history.length);
+      await action('candidate-share').press('Enter');
+      await action('candidate-share-toggle').check();
+      await checkRoute(page, original);
+      await page.goBack();
+      await report.waitFor();
+      await checkRoute(page, original);
+      assert.equal(await report.textContent(), body);
+      assert.equal(await page.evaluate(() => history.length), depth);
+      assert.ok(await action('candidate-share').evaluate(el => el === document.activeElement));
+      if (scenario === 'share-exit') {
+        await page.goBack();
+        await modal.waitFor({ state: 'hidden' });
+        await checkRoute(page);
+        assert.ok(await opener.evaluate(node => document.activeElement === node));
+        await page.goForward();
+      } else {
+        await page.reload();
+      }
+      await plainIntro(original);
+      assert.equal(await modal.locator('.mq-share-preview').count(), 0);
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify({ scenario, passed: true }));
+      return;
+    }
     if (scenario === 'short') {
       await page.setViewportSize({ width: 320, height: 568 });
       const id = internal ? 'twilight-station-story' : 'meeting-role';
@@ -125,9 +151,7 @@ async function check(browser, scenario) {
       await action('candidate-share').press('Enter');
       await action('candidate-share-toggle').press('Space');
       assert.ok(await action('candidate-share-toggle').isChecked());
-      assert.deepEqual(await page.evaluate(() => history.state), {
-        mindquizCandidateRoute: { path: new URL(page.url()).pathname, distance: 2 },
-      });
+      await checkRoute(page, original);
       if (scenario === 'back') await page.goBack();
       else if (scenario === 'escape') await escapePreview(action('candidate-share'));
       else await action('candidate-share-back').press('Enter');
@@ -387,7 +411,7 @@ try {
   await directShare(browser, true);
   await reflectionJumps(browser);
   await reverseFromReport(browser);
-  for (const scenario of ['escape', 'button', 'back', 'catalog', 'start', 'reload', 'short']) await check(browser, scenario);
+  for (const scenario of ['share-refresh', 'share-exit', 'escape', 'button', 'back', 'catalog', 'start', 'reload', 'short']) await check(browser, scenario);
 } finally {
   await browser?.close();
   await site.close();
