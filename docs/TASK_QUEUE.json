@@ -8877,7 +8877,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。8bb886d 十二项 WebKit 原版单跑及整套均通过。隔离准备页面的测试通过持锁单测，原超时未复现。查全套托管。"
+      "next": "已实现待验证。6317f79 托管五项双核通过，独立扩展 WebKit 导航失败。核对改用目录点击后的质量工作流和十二项。"
     },
     {
       "id": "MQD-254",
@@ -8928,7 +8928,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。344134 旧测试定位命中两个按钮，按操作和方向定位后五项报告返回通过。待测四组全流程。"
+      "next": "已实现待验证。6317f79 托管五项双核通过，独立扩展 WebKit 导航失败。核对改用目录点击后的质量工作流和十二项。"
     },
     {
       "id": "MQD-255",
@@ -8961,12 +8961,38 @@
         "docs/evidence/v434/before/record.jsonl",
         "docs/evidence/v435/README.md",
         "docs/evidence/v435/profiles.json",
-        "docs/evidence/v435/owner-guide.json"
+        "docs/evidence/v435/owner-guide.json",
+        "docs/evidence/v435/windows.json",
+        "docs/evidence/v435/launch/plan.json",
+        "docs/evidence/v435/rollback/events.jsonl",
+        "docs/evidence/v435/review/five-samples.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已逐字节核验固定下载。跟踪指南 push 的 Windows 八入口，从空目录逐一实启 five、v32 和 workbench，归档同址进退。"
+      "next": "已实现待验证。指南 d8d52fe Windows 52560888236 八入口及 Linux 三项实启清理过，等相关产品回归。"
+    },
+    {
+      "id": "MQD-256",
+      "stage": "V4.36",
+      "title": "退出结果生成页后，迟到的锁请求不得删除仍可续答的进度",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "保存过的十题在报告未出现就退出时仍可续答。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "d8d52fe8bceab294847c502052b1503b12136ec9",
+      "tested_code": null,
+      "acceptance": [
+        "锁申请前暂停生成结果，Esc、关闭或浏览器后退后放行，原进度和期限逐字节不变，能续答至报告。",
+        "正常完成仍清除，撤回保存仍生效，迟到的操作不覆盖其他页面。两内核及独立构建复核。"
+      ],
+      "files": [],
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。工作区 js/main.js、js/productStorage.js 和内部投影已改，锁内复核提交是否有效。双核两范围退出与续答通过，待单独提交和全量验证。"
     }
   ]
 }

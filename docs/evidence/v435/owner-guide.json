@@ -2,6 +2,37 @@
   "source": "8bb886dab44804659335f539dbdd5cbe3f39043f",
   "script": "9ee4eaccdea16fb5d7811f471ad8ae25e1f9d66e",
   "sha256": "af4514fe4111eaef9fc5aa1908547d0e98dc630220490342abe8bea058bd75ba",
-  "checks": [],
+  "checks": [
+    {
+      "scope": "five",
+      "manifest": "2eeb2d1ce46835af41b3c6a3a9a2b7d783720f2c9c29bc6d65e00901462bd2e2",
+      "response": 200,
+      "script_sha256": "af4514fe4111eaef9fc5aa1908547d0e98dc630220490342abe8bea058bd75ba",
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    },
+    {
+      "scope": "v32",
+      "manifest": "d098e2a146f0807553c12cb62122046b2dd872dfc8760a885e3043664fef7eef",
+      "response": 200,
+      "script_sha256": "af4514fe4111eaef9fc5aa1908547d0e98dc630220490342abe8bea058bd75ba",
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    },
+    {
+      "scope": "workbench",
+      "manifest": "d098e2a146f0807553c12cb62122046b2dd872dfc8760a885e3043664fef7eef",
+      "response": 200,
+      "script_sha256": "af4514fe4111eaef9fc5aa1908547d0e98dc630220490342abe8bea058bd75ba",
+      "ctrlC": true,
+      "pwshExit": 0,
+      "listenerClosed": true,
+      "scratchRemoved": true
+    }
+  ],
   "owner_received": false
 }

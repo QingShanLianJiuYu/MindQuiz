@@ -50,3 +50,18 @@ node tests/ci/product-action-copy-browser.mjs "$FIVE" .
 [55efe6d 的十二项 WebKit](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52326949748/job/161835819652)在申请锁之前等待 start-test 超过 8000 ms。[8bb886d](https://github.com/QingShanLianJiuYu/MindQuiz/actions/runs/52329154697/job/161843443619)提前在 reflectionJumps 第 254 行失败，未覆盖持锁。均为首次手动触发的质量检查。
 
 [本地复核](recovery.jsonl)的产品为 8bb886d。五项 Chromium 用 344134 复现 relational 匹配两个按钮。改按操作和方向定位后，在 320 × 568 大字检查两项各 8 分、标题、正文及下一焦点，完整报告返回通过。十二项 WebKit 的原始持锁单测和完整七组均过，超时未复现，不能确定根因。仅把持锁用例的双页导航分开，保留真实独占锁、并行首次保存及 8000 ms 期限。新单测发现导航结束时开始按钮尚不可见，点击成功，未观察到资源或控制台错误。持锁未写入，释放后重试保存狐狸成功。
+
+## 固定体验与回退
+
+[产品](profiles.json) 8bb886d 的六套清单来自干净检出，构建后分别 verify。[脚本](owner-guide.json) 9ee4eac 的固定下载与仓库逐字节一致。其 push 52560677469 仍带旧版指南，两条一致性检查失败。配套指南 d8d52fe 的 [Windows 八入口](windows.json) 52560888236 attempt 1 全过，工作台核十二项，同屏练习单独来自 be2e3ad。没有本人签收。
+
+按 RC15 的 PowerShell 命令每次新建空目录，替换 scope，其余不动。[实启记录](launch/plan.json) 对应 Linux PowerShell 的 five、v32、workbench。各目录包含浏览器资源、实答和工作台记录。停止后逐一核对退出码、端口和清理。五项、十二项的 cards.json 记录了默认邀请、主动附加和撤回，两张实际下载图与[同址进退](rollback/events.jsonl)中的邀请和角色摘要一致。旧版仅供隔离回退，另一页改动时松键可能误展。
+
+[回退脚本](rollback/rollback.mjs) 与中断前日志的脚本摘要一致。输入两套独立目录，按文件头的顺序传入 V4.35、完整产品 SHA、five 清单摘要和全新输出目录。55 条记录覆盖 4.31 → 4.35 → 4.31 → 4.35，复核原期限、历史和进度。[松开](rollback/return-released.png)后仍收起，[重新主动操作](rollback/return-reopened.png)可见。用 v434 的 release、draft-release、replacement 和触摸模式复验新 five，结果见 review。
+
+在匹配产品的源码根目录运行 node docs/evidence/v435/review/sample.mjs "$FIVE"。独立合计选项并与[实答](review/five-samples.jsonl)比对。狐狸 7 分来自 5 次辅分，344134 两项各 8 分，11111 五项各 1 分。112421、323214 同为 3、5、7、9。前者用愿望引导想象，后者列出第 1、5 题经历。两者均为通用休息建议，无个人复制按钮，保留原设计。
+
+## 托管中断
+
+质量 52560274159 attempt 1 的 6317f79 已过五项双核，含 344134 和持锁。第 162625394932 作业在独立扩展 WebKit 桌面日常练习返回后，立即 goto 幸福来源时报内部错误（原第 134、53 行），尚未执行十二项。改为从返回的目录点击对应卡片，验证目标 URL 再实答。两核桌面和短屏本地通过，见 review/extension-*（本地包含 MQD-256 的工作区修复）。托管另核。没有证明旧 WebKit 偶发错误的根因。
+launch/focus.mjs 为入库去掉了末尾一个空行。复核 plan.json 中运行时摘要时在文件末尾补一个 LF。

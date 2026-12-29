@@ -50,7 +50,14 @@ async function checkBoundary(five, seven, extension) {
 
 const action = (page, name) => page.locator(`#modal-content [data-action="${name}"]`);
 async function result(page, click, origin, id, prefix, vector) {
-  await page.goto(origin + testPath(id));
+  // After following the return link, exercise the hydrated catalog instead
+  // of immediately replacing that document with a second navigation.
+  if (page.url() === origin + directory) {
+    await click(page.locator('.mq-test[data-test-id="' + id + '"]'));
+    await page.waitForURL(origin + testPath(id));
+  } else {
+    await page.goto(origin + testPath(id));
+  }
   await click(action(page, 'start-test'));
   for (const [index, option] of [...vector].entries()) {
     const key = `${prefix}-${String(index + 1).padStart(2, '0')}-${option}`;
