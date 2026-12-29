@@ -9002,12 +9002,13 @@
         "tests/ci/product-storage.test.mjs"
       ],
       "evidence": [
-        "docs/evidence/v436/README.md"
+        "docs/evidence/v436/README.md",
+        "docs/evidence/v438/README.md"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。以 js/productRoutes.js 最近提交为准，待核恢复连续路径后的 quality.yml 六组。两个旧运行 52563659768、52565059754 在关系练习刷新失败。分段实验 52566585611 不能替代复验。"
+      "next": "已实现待验证。查 tests/ci/product-draft-conflicts-browser.mjs 最近提交的 quality.yml。52568165084 安装取消，52569703732 v32 WebKit 测试锁拦截丢失。保留原固定提交与制品证据。"
     },
     {
       "id": "MQD-257",
@@ -9033,12 +9034,13 @@
       "evidence": [
         "docs/evidence/v436/share-before.jsonl",
         "docs/evidence/v436/share-after.jsonl",
-        "docs/evidence/v436/README.md"
+        "docs/evidence/v436/README.md",
+        "docs/evidence/v438/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。以 js/productRoutes.js 最近提交为准，待核恢复连续路径后的 quality.yml 六组。两个旧运行 52563659768、52565059754 在关系练习刷新失败。分段实验 52566585611 不能替代复验。"
+      "next": "已实现待验证。查 tests/ci/product-draft-conflicts-browser.mjs 最近提交的 quality.yml。52568165084 安装取消，52569703732 v32 WebKit 测试锁拦截丢失。保留原固定提交与制品证据。"
     },
     {
       "id": "MQD-258",
@@ -9073,12 +9075,13 @@
         "docs/evidence/v436/owner-guide.json",
         "docs/evidence/v436/windows.json",
         "docs/evidence/v436/launch/plan.json",
-        "docs/evidence/v437/assert.mjs"
+        "docs/evidence/v437/assert.mjs",
+        "docs/evidence/v438/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。9132d66 配套指南 3fd2b61 Windows 52568519518 和 Linux 三入口均通过，质量 52568165084 安装浏览器迟滞。"
+      "next": "已实现待验证。查 tests/ci/product-draft-conflicts-browser.mjs 最近提交的 quality.yml。52568165084 安装取消，52569703732 v32 WebKit 测试锁拦截丢失。保留原固定提交与制品证据。"
     },
     {
       "id": "MQD-259",
@@ -9101,12 +9104,13 @@
       ],
       "evidence": [
         "docs/evidence/v436/README.md",
-        "docs/evidence/v436/taps/fixed435.jsonl"
+        "docs/evidence/v436/taps/fixed435.jsonl",
+        "docs/evidence/v438/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。以 js/productRoutes.js 最近提交为准，待核恢复连续路径后的 quality.yml 六组。两个旧运行 52563659768、52565059754 在关系练习刷新失败。分段实验 52566585611 不能替代复验。"
+      "next": "已实现待验证。查 tests/ci/product-draft-conflicts-browser.mjs 最近提交的 quality.yml。52568165084 安装取消，52569703732 v32 WebKit 测试锁拦截丢失。保留原固定提交与制品证据。"
     },
     {
       "id": "MQD-260",
@@ -9135,12 +9139,42 @@
         "docs/evidence/v437/owner-guide.json",
         "docs/evidence/v437/windows.json",
         "docs/evidence/v437/launch/plan.json",
-        "docs/evidence/v437/assert.mjs"
+        "docs/evidence/v437/assert.mjs",
+        "docs/evidence/v438/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。8d2ccf1 的 Windows 52569507672、指南 8fa27a8 的 Windows 52570129081 和 Linux 三入口通过。待核质量 52569703732。"
+      "next": "已实现待验证。查 tests/ci/product-draft-conflicts-browser.mjs 最近提交的 quality.yml。52568165084 安装取消，52569703732 v32 WebKit 测试锁拦截丢失。保留原固定提交与制品证据。"
+    },
+    {
+      "id": "MQD-261",
+      "stage": "V4.38",
+      "title": "横屏大字下保留分享和探索返回的完整焦点框",
+      "track": "A",
+      "priority": "P2",
+      "user_value": "键盘用户返回时看清下一次回车的目标。两内核在 568×320 及 200% 字号下截断下边框。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "3a23cc24241906588c5b530c22f6360bdac9d67e",
+      "tested_code": null,
+      "acceptance": [
+        "分享返回及继续探索后第一次 Tab，焦点框四边完整且能命中。",
+        "两内核复测默认五项和十二项，保留原键盘顺序、报告与触摸行为。"
+      ],
+      "files": [
+        "css/product-candidate.css",
+        "tests/ci/product-report-return-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v438/README.md",
+        "docs/evidence/v438/before/events.jsonl",
+        "docs/evidence/v438/after/events.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。查 tests/ci/product-draft-conflicts-browser.mjs 最近提交的 quality.yml。52568165084 安装取消，52569703732 v32 WebKit 测试锁拦截丢失。本项已过双核两套报告返回和触摸专项。"
     }
   ]
 }

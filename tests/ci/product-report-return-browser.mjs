@@ -109,6 +109,46 @@ async function check(browser, scenario) {
       console.log(JSON.stringify({ scenario, passed: true }));
       return;
     }
+    if (scenario === 'focus-ring') {
+      await page.setViewportSize({ width: 568, height: 320 });
+      await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+      const visibleRing = async control => {
+        const box = await control.evaluate(async node => {
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          const rect = node.getBoundingClientRect();
+          const panel = node.closest('#modal-content').getBoundingClientRect();
+          const style = getComputedStyle(node);
+          return {
+            focused: node === document.activeElement && node.matches(':focus-visible'),
+            hit: node.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)),
+            ring: parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset),
+            space: Math.min(rect.top - Math.max(0, panel.top), Math.min(innerHeight, panel.bottom) - rect.bottom,
+              rect.left - Math.max(0, panel.left), Math.min(innerWidth, panel.right) - rect.right),
+          };
+        });
+        assert.ok(box.focused && box.hit && box.ring > 0 && box.space >= box.ring, JSON.stringify(box));
+        return box.space;
+      };
+      await action('candidate-share').press('Enter');
+      await modal.locator('.mq-share-preview canvas').waitFor();
+      await page.keyboard.press('Escape');
+      await report.waitFor();
+      const share = await visibleRing(action('candidate-share'));
+      await sourceLink.press('Enter');
+      await back.waitFor();
+      await page.keyboard.press('Tab');
+      const intro = await visibleRing(back);
+      await page.keyboard.press('Tab');
+      await visibleRing(action('start-test'));
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Enter');
+      await report.waitFor();
+      assert.equal(await report.textContent(), body);
+      await checkRoute(page, original);
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify({ scenario, share, intro, passed: true }));
+      return;
+    }
     if (scenario === 'short') {
       await page.setViewportSize({ width: 320, height: 568 });
       const id = internal ? 'twilight-station-story' : 'meeting-role';
@@ -411,7 +451,7 @@ try {
   await directShare(browser, true);
   await reflectionJumps(browser);
   await reverseFromReport(browser);
-  for (const scenario of ['share-refresh', 'share-exit', 'escape', 'button', 'back', 'catalog', 'start', 'reload', 'short']) await check(browser, scenario);
+  for (const scenario of ['focus-ring', 'share-refresh', 'share-exit', 'escape', 'button', 'back', 'catalog', 'start', 'reload', 'short']) await check(browser, scenario);
 } finally {
   await browser?.close();
   await site.close();

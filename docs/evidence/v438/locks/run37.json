@@ -1,0 +1,42 @@
+{
+  "conclusion": "failure",
+  "event": "workflow_dispatch",
+  "head_branch": "codex/mindquiz-development",
+  "head_sha": "8d2ccf1de00ceb91becd9747de5b0890819d0d08",
+  "id": 52569703732,
+  "path": ".github/workflows/quality.yml",
+  "run_attempt": 1,
+  "status": "completed",
+  "jobs": [
+    {
+      "conclusion": "success",
+      "databaseId": 162658311561,
+      "name": "Quiz data and scoring"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 162658311870,
+      "name": "Isolated SQLite API smoke"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 162658311942,
+      "name": "Opted-in research browser"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 162658311949,
+      "name": "Guarded candidate and isolated accounts browser"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 162658312119,
+      "name": "Legacy staged desktop and mobile browser"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 162658312466,
+      "name": "Standalone candidate build and browser"
+    }
+  ]
+}

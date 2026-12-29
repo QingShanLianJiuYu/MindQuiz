@@ -56,9 +56,23 @@ async function prepare(page, count, retain = true, test = id, navigate = true) {
   return raw;
 }
 
+// WebKit can collect the LockManager wrapper (and its own request method)
+// between two Playwright calls. Hold the exact wrapper through the input,
+// then release it. Each hook still restores the native method on first use.
+async function triggerWithLockHook(page, manager, trigger) {
+  try {
+    await page.requestGC();
+    assert.ok(await manager.evaluate(locks =>
+      locks === navigator.locks && Object.hasOwn(locks, 'request')), 'Lost the draft lock hook before input');
+    await trigger();
+  } finally {
+    await manager.dispose();
+  }
+}
+
 async function lateRemoval(page) {
   const old = await prepare(page, fox.length);
-  await page.evaluate(key => {
+  const manager = await page.evaluateHandle(key => {
     const locks = navigator.locks;
     const request = locks.request.bind(locks);
     locks.request = (name, ...args) => {
@@ -68,8 +82,9 @@ async function lateRemoval(page) {
         window.denyRemoval = () => reject(new DOMException('Removal denied', 'SecurityError'));
       });
     };
+    return locks;
   }, 'mindquiz.p02-r01.draft.' + id);
-  await draft(page).press('Space');
+  await triggerWithLockHook(page, manager, () => draft(page).press('Space'));
   await page.waitForFunction(() => typeof window.denyRemoval === 'function');
   await press(page, 'next-question');
   assert.equal(await control(page, 'candidate-save').count(), 0);
@@ -745,7 +760,7 @@ async function interrupted(first, writer, scenario) {
 // Pause only the request for the finishing page. The second page uses
 // the actual restart flow and both pages still acquire native locks.
 async function pauseFinish(first) {
-  await first.evaluate(key => {
+  const manager = await first.evaluateHandle(key => {
     const locks = navigator.locks;
     const request = locks.request.bind(locks);
     locks.request = (name, ...args) => {
@@ -759,8 +774,9 @@ async function pauseFinish(first) {
         };
       });
     };
+    return locks;
   }, 'mindquiz.p02-r01.draft.' + id);
-  await press(first, 'next-question');
+  await triggerWithLockHook(first, manager, () => press(first, 'next-question'));
   await first.waitForFunction(() => typeof window.allowFinish === 'function');
 }
 
@@ -810,7 +826,7 @@ async function changeConsent(page, writer, scenario) {
   const finish = scenario === 'pending-finish';
   const old = await prepare(page, finish ? fox.length : 1);
   const key = 'mindquiz.p02-r01.draft.' + id;
-  await page.evaluate(({ key, refuse }) => {
+  const manager = await page.evaluateHandle(({ key, refuse }) => {
     const request = navigator.locks.request.bind(navigator.locks);
     navigator.locks.request = (name, options, fn) => {
       if (name !== key) return request(name, options, fn);
@@ -827,10 +843,11 @@ async function changeConsent(page, writer, scenario) {
         throw new DOMException('Refuse once', 'SecurityError');
       };
     }
+    return navigator.locks;
   }, { key, refuse: finish || scenario === 'pending-exit' });
   const receipt = page.locator('[data-candidate-draft-status]');
   const retry = control(page, 'retry-draft-clear');
-  await select(page, 'B');
+  await triggerWithLockHook(page, manager, () => select(page, 'B'));
   await page.waitForFunction(() => typeof window.allowWrite === 'function');
   assert.equal(await receipt.count(), 1);
   assert.equal(await receipt.innerText(), '正在保存本机进度…');
