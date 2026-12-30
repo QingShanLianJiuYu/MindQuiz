@@ -31,13 +31,14 @@ function trustedPress(down, event) {
 // Chromium can deliver both touch releases before either click. Keep only
 // coordinates and IDs, never nodes from a previous question. Some presses
 // (for example on disabled controls) have no click, so bound the pending set.
-function trackPointerDowns(container) {
+function trackPointerDowns(container, selector) {
   const pending = new Map();
   container.addEventListener('pointerdown', event => {
     if (!event.isTrusted) return;
     const { clientX, clientY, pointerId, pointerType } = event;
     if (pointerType !== 'touch') pending.clear();
     pending.delete(pointerId);
+    if (selector && !event.target.closest(selector)) return;
     pending.set(pointerId, { clientX, clientY, pointerId, pointerType });
     if (pending.size > 16) pending.delete(pending.keys().next().value);
   }, true);
@@ -96,22 +97,23 @@ export function guardQuizAdvanceTap(content, openerSelector) {
   if (touchGuardedPanels.has(content)) return;
   touchGuardedPanels.add(content);
   const takeDown = trackPointerDowns(content);
+  const retargeted = new WeakMap();
   let previousMove;
   // A catalog control and the new introduction can occupy the same pixels.
   // The opener is outside this panel. Remember just the raw point, never
   // the element or test, and only after an actual activation.
   if (openerSelector) {
     const root = content.ownerDocument;
-    let opening;
-    root.addEventListener('pointerdown', event => {
-      opening = event.isTrusted && event.target.closest(openerSelector)
-        ? { clientX: event.clientX, clientY: event.clientY, pointerId: event.pointerId, pointerType: event.pointerType } : undefined;
-    }, true);
-    root.addEventListener('pointercancel', () => { opening = undefined; }, true);
+    const takeOpening = trackPointerDowns(root, openerSelector);
     root.addEventListener('click', event => {
-      const point = opening;
-      opening = undefined;
-      if (!trustedPress(point, event) || !event.target.closest(openerSelector)) return;
+      const point = takeOpening(event);
+      if (!trustedPress(point, event)) return;
+      // Both downs may belong to the catalog, yet the second click lands
+      // on Clear inside the newly opened panel. Match only that same event.
+      if (!event.target.closest(openerSelector)) {
+        if (previousMove?.opener) retargeted.set(event, point);
+        return;
+      }
       previousMove = { ...point, entry: true, opener: true, timeStamp: event.timeStamp };
     }, true);
   }
@@ -123,7 +125,7 @@ export function guardQuizAdvanceTap(content, openerSelector) {
   });
 
   content.addEventListener('click', event => {
-    const down = takeDown(event);
+    const down = takeDown(event) ?? retargeted.get(event);
     if (!trustedPress(down, event)) {
       previousMove = undefined;
       return;

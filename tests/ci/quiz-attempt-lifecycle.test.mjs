@@ -128,7 +128,7 @@ test('a rapid repeat on Next compares raw touch positions even when the click is
 
 test('an external opener cannot deliver the repeat of its pointer gesture to a new introduction', () => {
   function repeat({ type = 'touch', action = 'restart-test', detail = 1, delay = 130,
-    shift = 0, key = false, cancel = false, clicked = true, trusted = true, webkit = false, within = false } = {}) {
+    shift = 0, key = false, cancel = false, clicked = true, trusted = true, webkit = false, within = false, queued = false } = {}) {
     const inside = {}, outside = {};
     let focusedHeading = false;
     const heading = { focus: () => { focusedHeading = true; } };
@@ -143,19 +143,25 @@ test('an external opener cannot deliver the repeat of its pointer gesture to a n
     if (within) initial.target = { closest: () => ({ dataset: { action: 'open-recommend' } }) };
     const opener = within ? inside : outside;
     opener.pointerdown(initial);
+    if (queued) outside.pointerdown({ ...initial, pointerId: 6, clientY: 191 + shift });
     if (cancel) opener.pointercancel(initial);
     const fallback = webkit ? { pointerType: 'mouse', pointerId: 1 } : {};
     if (clicked) opener.click({ ...initial, ...fallback, clientY: webkit || type === 'mouse' ? 191 : 200 });
     if (key) inside.keydown({ key: 'Tab' });
     const down = { ...initial, isTrusted: true, pointerId: 6, clientY: 191 + shift,
-      target: { closest: () => ({ dataset: { action } }) }, timeStamp: 100 + delay };
-    inside.pointerdown(down);
+      target: { closest: selector => selector === '.opener' ? null : ({ dataset: { action } }) }, timeStamp: 100 + delay };
+    if (!queued) inside.pointerdown(down);
     let stopped = false;
-    inside.click({ ...down, ...fallback, detail, preventDefault() {}, stopImmediatePropagation() { stopped = true; } });
+    const click = { ...down, ...fallback, detail, preventDefault() {}, stopImmediatePropagation() { stopped = true; } };
+    if (queued) outside.click(click);
+    inside.click(click);
     assert.equal(focusedHeading, stopped, 'a blocked click must not leave Enter on a destructive action');
     return stopped;
   }
   assert.ok(repeat());
+  assert.ok(repeat({ queued: true }), 'second click retargeted from catalog to Clear');
+  assert.equal(repeat({ queued: true, cancel: true }), false);
+  assert.equal(repeat({ queued: true, shift: 7 }), false);
   assert.ok(repeat({ type: 'mouse', delay: 449, detail: 2 }));
   assert.ok(repeat({ webkit: true, delay: 308 }), 'touch presses followed by mouse clicks');
   assert.ok(repeat({ webkit: true, delay: 406 }), 'observed second touch reaching Clear');

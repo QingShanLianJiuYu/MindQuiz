@@ -1,0 +1,83 @@
+{
+  "command": "node docs/evidence/v440/catalog.mjs \"$FIVE\"",
+  "script": "2180946aba1c6c3d0534349598a822f4bcf53e81ac9bfcd912ef2b47c53ed414",
+  "manifest": "b9f8e3343ef7f2f948fbb95946cd3ba635e1d2ed2a5ebe7d798642c30091cabb",
+  "exit": 1,
+  "events": [
+    {
+      "loaded": "1f04d3dd76d7dd6f1267c8f813c35cab07eb644c859ef9dcb2331b664cf912eb",
+      "engine": "141.0.7390.37",
+      "trace": [
+        {
+          "type": "pointerdown",
+          "id": 2,
+          "time": 1835.3999999999069,
+          "action": "open-intro",
+          "x": 189,
+          "y": 191,
+          "pointer": "touch",
+          "detail": 0,
+          "focus": "BODY"
+        },
+        {
+          "type": "pointerup",
+          "id": 2,
+          "time": 1835.3999999999069,
+          "action": "open-intro",
+          "x": 189,
+          "y": 191,
+          "pointer": "touch",
+          "detail": 0,
+          "focus": "BODY"
+        },
+        {
+          "type": "pointerdown",
+          "id": 3,
+          "time": 1836.3000000002794,
+          "action": "open-intro",
+          "x": 189,
+          "y": 191,
+          "pointer": "touch",
+          "detail": 0,
+          "focus": "BODY"
+        },
+        {
+          "type": "pointerup",
+          "id": 3,
+          "time": 1836.3000000002794,
+          "action": "open-intro",
+          "x": 189,
+          "y": 191,
+          "pointer": "touch",
+          "detail": 0,
+          "focus": "BODY"
+        },
+        {
+          "type": "click",
+          "id": 2,
+          "time": 1835.3999999999069,
+          "action": "open-intro",
+          "x": 189,
+          "y": 191,
+          "pointer": "touch",
+          "detail": 1,
+          "focus": "BUTTON"
+        },
+        {
+          "type": "click",
+          "id": 3,
+          "time": 1836.3000000002794,
+          "action": "restart-test",
+          "x": 189,
+          "y": 191,
+          "pointer": "touch",
+          "detail": 2,
+          "focus": "BUTTON"
+        }
+      ],
+      "heading": true,
+      "deleted": true,
+      "same": false
+    }
+  ]
+}

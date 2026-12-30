@@ -9365,6 +9365,39 @@
       "blocker": null,
       "unblock_when": null,
       "next": "Windows 52711091104 八入口通过。核对 Linux 三入口和同址升降级。"
+    },
+    {
+      "id": "MQD-267",
+      "stage": "V4.40",
+      "title": "目录卡片的两次抬起都先于点击时保留原草稿",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "只想打开灵魂动物介绍却丢失已答两题。MQD-241 顺序点击与 MQD-265 面板内部保护未覆盖此路径。",
+      "depends_on": [
+        "MQD-241",
+        "MQD-265"
+      ],
+      "status": "RUNNING",
+      "started_from": "424d59f7f92f81de5baa131f1cd278ab32d414a9",
+      "tested_code": null,
+      "acceptance": [
+        "两次按下都在目录且第二次点击实际到达清除按钮，原答案和期限逐字节保留。",
+        "焦点回到标题，回车不误清，主动重开可用。取消、异位、顺序和交错点击分开复验。",
+        "验证五项及 v32 既有草稿冲突路径，核对 CI 与固定体验。"
+      ],
+      "files": [
+        "js/quizModal.js",
+        "tests/ci/quiz-attempt-lifecycle.test.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v440/catalog.mjs",
+        "docs/evidence/v440/old.json",
+        "docs/evidence/v440/new.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "本地 Chromium 320 × 568 修前删除，修后原样保留，主动重开成功。查新产品 CI 和固定体验。"
     }
   ]
 }
