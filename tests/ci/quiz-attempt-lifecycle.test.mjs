@@ -269,3 +269,47 @@ test('question repeat time slides, radius stays anchored and only native mouse m
   assert.deepEqual(series('mouse', [[100, 0, 1]]), [false]);
   assert.deepEqual(series('mouse', [[100, 7, 2]]), [false]);
 });
+
+test('queued touch clicks keep their own press through a redraw', () => {
+  const listeners = {};
+  const question = { textContent: '1' };
+  let focused = false;
+  guardQuizAdvanceTap({
+    addEventListener(name, listener) { listeners[name] = listener; },
+    querySelector(selector) {
+      return selector === '[data-quiz-heading]' ? { focus() { focused = true; } } : question;
+    },
+  });
+  const touch = pointerId => ({ pointerId, pointerType: 'touch', isTrusted: true,
+    clientX: 60, clientY: 434, timeStamp: 100 + pointerId });
+  for (const id of [2, 3, 4]) listeners.pointerdown(touch(id));
+  listeners.pointercancel(touch(4));
+  const click = (id, action) => {
+    let stopped = false;
+    listeners.click({ ...touch(id), target: { closest: () => ({ dataset: { action } }) },
+      preventDefault() {}, stopImmediatePropagation() { stopped = true; } });
+    return stopped;
+  };
+  assert.equal(click(2, 'next-question'), false);
+  question.textContent = '2';
+  assert.equal(click(3, 'select-option'), true);
+  assert.ok(focused);
+  assert.equal(click(4, 'select-option'), false);
+});
+
+test('confirmation presses pair once by ID and discard cancelled and keyboard-interrupted input', () => {
+  const handlers = {};
+  const read = trackConfirmationPresses({
+    addEventListener(name, listener) { handlers[name] = listener; },
+  });
+  const touch = pointerId => ({ isTrusted: true, pointerId, clientX: 100 + pointerId, clientY: 20,
+    pointerType: 'touch', detail: 1, timeStamp: 200 });
+  for (const id of [2, 3, 4, 5]) handlers.pointerdown(touch(id));
+  handlers.pointercancel(touch(4));
+  assert.equal(read(touch(2))?.clientX, 102);
+  assert.equal(read(touch(3))?.clientX, 103);
+  assert.equal(read(touch(3)), undefined);
+  assert.equal(read(touch(4)), undefined);
+  handlers.keydown();
+  assert.equal(read(touch(5)), undefined);
+});

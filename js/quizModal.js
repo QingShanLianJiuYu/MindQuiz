@@ -28,19 +28,41 @@ function trustedPress(down, event) {
     ? down.pointerId === event.pointerId : sameTouchPoint(down, event);
 }
 
-// Scrolling a confirmation into view can put it directly under the opening
-// press. Retain coordinates only, scoped to that confirmation by its caller.
-export function trackConfirmationPresses(container) {
-  let down;
+// Chromium can deliver both touch releases before either click. Keep only
+// coordinates and IDs, never nodes from a previous question. Some presses
+// (for example on disabled controls) have no click, so bound the pending set.
+function trackPointerDowns(container) {
+  const pending = new Map();
   container.addEventListener('pointerdown', event => {
+    if (!event.isTrusted) return;
     const { clientX, clientY, pointerId, pointerType } = event;
-    down = event.isTrusted ? { clientX, clientY, pointerId, pointerType } : undefined;
+    if (pointerType !== 'touch') pending.clear();
+    pending.delete(pointerId);
+    pending.set(pointerId, { clientX, clientY, pointerId, pointerType });
+    if (pending.size > 16) pending.delete(pending.keys().next().value);
   }, true);
-  container.addEventListener('pointercancel', () => { down = undefined; }, true);
-  container.addEventListener('keydown', () => { down = undefined; }, true);
+  container.addEventListener('pointercancel', event => {
+    if (event?.pointerId == null) pending.clear();
+    else pending.delete(event.pointerId);
+  }, true);
+  container.addEventListener('keydown', () => pending.clear(), true);
   return event => {
-    const point = down;
-    down = undefined;
+    if (event.pointerType === 'touch') {
+      const point = pending.get(event.pointerId);
+      pending.delete(event.pointerId);
+      return point;
+    }
+    // WebKit may follow a touch with a compatibility mouse click.
+    const point = Array.from(pending.values()).at(-1);
+    pending.clear();
+    return point;
+  };
+}
+
+export function trackConfirmationPresses(container) {
+  const takeDown = trackPointerDowns(container);
+  return event => {
+    const point = takeDown(event);
     if (trustedPress(point, event)) {
       return { clientX: point.clientX, clientY: point.clientY, timeStamp: event.timeStamp, detail: event.detail };
     }
@@ -73,7 +95,7 @@ export function reportJumpTarget(content, winnerKey) {
 export function guardQuizAdvanceTap(content, openerSelector) {
   if (touchGuardedPanels.has(content)) return;
   touchGuardedPanels.add(content);
-  let pointerDown;
+  const takeDown = trackPointerDowns(content);
   let previousMove;
   // A catalog control and the new introduction can occupy the same pixels.
   // The opener is outside this panel. Remember just the raw point, never
@@ -100,13 +122,8 @@ export function guardQuizAdvanceTap(content, openerSelector) {
     }
   });
 
-  content.addEventListener('pointerdown', event => {
-    pointerDown = event.isTrusted ? event : undefined;
-  }, { capture: true });
-  content.addEventListener('pointercancel', () => { pointerDown = undefined; }, { capture: true });
   content.addEventListener('click', event => {
-    const down = pointerDown;
-    pointerDown = undefined;
+    const down = takeDown(event);
     if (!trustedPress(down, event)) {
       previousMove = undefined;
       return;

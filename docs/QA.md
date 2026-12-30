@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## 窄窗口连续输入
+
+[MQD-264、265](evidence/v439/README.md) 分开核对正常连点和两次抬起都早于第一次点击的情形。已复现误选、误加入角色及本地误下载。V4.38 固定体验请单击。旧触屏续答失败没有完整时间证据，保持未归因。
+
 ## V4.38 工程复核
 
 node --test tests/ci/candidate-guide.test.mjs 通过 2/2。node docs/evidence/v438/assert.mjs 通过。两轮质量检查与八入口回执的范围和历史失败见[记录](evidence/v438/README.md)。

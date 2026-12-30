@@ -9314,16 +9314,19 @@
       ],
       "files": [
         "js/quizModal.js",
-        "tests/ci/product-candidate-touch-browser.mjs",
-        "tests/ci/quiz-attempt-lifecycle.test.mjs"
+        "tests/ci/quiz-attempt-lifecycle.test.mjs",
+        "docs/evidence/v439/queued-resume.mjs"
       ],
       "evidence": [
-        "docs/evidence/v439/pointer-order.jsonl"
+        "docs/evidence/v439/pointer-order.jsonl",
+        "docs/evidence/v439/queued-resume.json",
+        "docs/evidence/v439/share-after.jsonl",
+        "docs/evidence/v439/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "核对延后点击的实际编号及分享是否受影响，再作局部修复。"
+      "next": "已实现待验证。三组交错已保住 B 和草稿，需最终顺序矩阵、两页冲突、分享及更新固定体验。"
     }
   ]
 }
