@@ -12,3 +12,5 @@
 第一次将旧 v32 交给新服务时，两内核都因基础清单不符在启动前退出 1。没有计为复现。在相同命令末尾追加 dddcbfd 干净检出的源码目录，才得到上述旧版 v32 结果。仅为浏览器自动化。
 
 [Windows 八入口](windows.json) 为 a69db83 的 push 52715823370 首次运行，托管作业 163149058186。固定产品 1c2b095 和脚本 db5e71a，独立同屏练习仍取 be2e3ad。[同址升降级](rollback/events.jsonl) 依次使用 V4.40、V4.41、V4.40、V4.41，核验历史、进度、期限和四次下载。脚本以 v436/rollback/rollback.mjs 为基础应用 [差异](rollback/previous.patch)。
+
+[三入口前台实启](launch/plan.json) 逐个核对脚本摘要、实际制品、本机监听、Ctrl+C、退出 0、端口关闭和临时目录清理。运行 `node docs/evidence/v441/assert.mjs` 仅检查归档。实机、本人签收和发行批准仍独立。

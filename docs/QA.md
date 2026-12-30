@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.41 横屏与草稿
+
+运行 `node docs/evidence/v441/assert.mjs` 核对修前和修后八组记录，以及三入口、八入口和同址回退。MQD-269 的退出确认另查 [双核记录](evidence/v442/held.json)。
+
 ## V4.40 目录保护与横屏返回
 
 [固定体验](RC15.md) 使用 dddcbfd、脚本 40ecc47、指南 71482c3。[复验记录](evidence/v440/README.md) 区分三入口实启、同址回退与 Windows 八入口。MQD-268 跟进横屏退出时进度和历史入口虽获焦却不在视口的问题。
