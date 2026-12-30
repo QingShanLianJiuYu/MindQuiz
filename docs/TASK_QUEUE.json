@@ -9589,6 +9589,30 @@
       "unblock_when": null,
       "next": "已实现待验证。修后四组和 52723013930 在途，复核重复触摸和两套交付清单。",
       "tested_code": "85d3dc2114ae4a22fcbbe7b1a88c0798506a47e8"
+    },
+    {
+      "id": "MQD-273",
+      "stage": "V4.44",
+      "title": "完整检出拒绝未随指南提交交付的脚本与产品引用",
+      "track": "A",
+      "priority": "P2",
+      "user_value": "本地存在但分支历史中没有的同字节脚本，现有两项测试都会通过。接手人仅凭分支可能无法取得固定文件。分两次推送还会暴露过渡的不匹配状态。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "f6c261a8934d167eec3699644905d78f31eac913",
+      "acceptance": [
+        "完整检出拒绝游离的同字节脚本或产品，正常 V4.43 与 V4.44 指南保持可验。",
+        "以隔离引用模拟脚本和指南保持独立提交、一次快进，复查固定字节和历史关系。保留案发日志，浅检出明确边界。"
+      ],
+      "files": [
+        "tests/ci/candidate-guide.test.mjs",
+        "docs/QA.md"
+      ],
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "补核脚本属于指南所在提交历史且产品属于脚本历史。保留旧版失败样本。"
     }
   ]
 }

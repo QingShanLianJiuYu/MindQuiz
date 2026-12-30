@@ -34,6 +34,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Verify that both pinned commits travel with the guide.
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:

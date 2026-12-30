@@ -66,3 +66,18 @@ test('owner acceptance task references the same rebuild and its verification rec
   assert.equal(record.source, current.source);
   assert.equal(record.sha256, field(command, 'expected'));
 });
+
+// A local object can have exactly the expected bytes and still be missing
+// from a fresh checkout of the guide branch. Check the actual delivery chain.
+test('the guide carries the launcher and its product in its Git history', {
+  skip: git('rev-parse', '--is-shallow-repository').toString().trim() === 'true'
+    ? 'Ancestry requires a full checkout. The guide and inventory checks still run.' : false,
+}, () => {
+  const pin = new URL(field(command, 'url')).pathname.split('/')[3];
+  const source = field(script, 'commit');
+  for (const id of [pin, source]) assert.match(id, /^[0-9a-f]{40}$/);
+  for (const [ancestor, tip] of [[pin, 'HEAD'], [source, pin]]) {
+    assert.equal(git('merge-base', ancestor, tip).toString().trim(), ancestor,
+      'Missing pinned commit ' + ancestor + ' from the history of ' + tip);
+  }
+});
