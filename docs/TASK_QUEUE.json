@@ -9433,7 +9433,7 @@
       "depends_on": [
         "MQD-261"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "df36c70c5fbb5f6dda0c5df5cf92fd5d860b1c8e",
       "tested_code": "1c2b09550906260e81b631e1a1ccd0e695e852fd",
       "acceptance": [
@@ -9453,12 +9453,13 @@
         "docs/evidence/v441/owner-guide.json",
         "docs/evidence/v441/windows.json",
         "docs/evidence/v441/rollback/events.jsonl",
-        "docs/evidence/v441/assert.mjs"
+        "docs/evidence/v441/assert.mjs",
+        "docs/evidence/v441/quality-52715589663.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。三入口、八入口和回退完成，查 52715589663。"
+      "next": "工程验收完成。本人设备和真机验证独立保留。"
     },
     {
       "id": "MQD-269",
@@ -9502,7 +9503,7 @@
       ],
       "status": "RUNNING",
       "started_from": "a6bad94c583190faafa373321d2b19e0c27f8966",
-      "tested_code": null,
+      "tested_code": "f35132f427126a0e4de1baec037b364a7db130e2",
       "acceptance": [
         "同一提交六个作业与超时不变，原工作台步骤完整执行，独立复建 five 与 v32 并核对清单。",
         "five、v32 双核各 16 项和角色专项有实际日志，角色脚本自动识别制品。",
@@ -9515,7 +9516,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "查重后触发质量检查，核对独立制品和研究作业的清单与交互日志。"
+      "next": "已实现待验证。查 52718259517 中 163157283872 和 163157283990 两处制品与专项。"
     }
   ]
 }
