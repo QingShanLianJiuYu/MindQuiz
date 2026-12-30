@@ -9606,13 +9606,16 @@
       ],
       "files": [
         "tests/ci/candidate-guide.test.mjs",
+        "docs/QA.md",
+        ".github/workflows/windows-delivery.yml"
+      ],
+      "evidence": [
         "docs/QA.md"
       ],
-      "evidence": [],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "补核脚本属于指南所在提交历史且产品属于脚本历史。保留旧版失败样本。"
+      "next": "已实现待验证。双负样本、双版本正对照及一次本地快进已验。检查 Windows 完整检出后 3 项与八入口。"
     }
   ]
 }
