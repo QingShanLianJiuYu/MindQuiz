@@ -51,3 +51,5 @@ v32 手动补跑 `MQ_INTERNAL_WEBKIT=0 node tests/ci/product-role-journey-browse
 [脚本](owner-guide.json) 47dbb24、指南 03e415e。[Windows 八入口](windows.json)与 [Linux 前台实启](launch/plan.json)分开核对。five、v32 和 workbench 均有实际响应、Ctrl+C、退出、端口关闭及临时目录清理记录。[同址升降级](rollback/events.jsonl)使用 V4.38、V4.39、V4.38、V4.39，保留两条历史、草稿与期限，四次下载与预览一致。复现脚本从 v436/rollback/rollback.mjs 应用 [差异](rollback/previous.patch)。运行 `node docs/evidence/v439/assert.mjs` 只核档案。
 
 **已知限制**　两次按下均在目录、第二次点击落到新开的清除按钮时，V4.39 仍可能删除原草稿。请单击打开目录卡片。见 [MQD-267 修前证据](../v440/old.json)。不代替真机和本人签收。
+
+[最终托管回归 52710678726](quality-52710678726.json) 对应 c8de662，首次 workflow_dispatch 六组成功。独立制品作业 163131878644 在 five 两内核各完成 16 项连续输入测试，five 和 v32 两内核各完成 47 项草稿冲突测试，四次持锁检查通过。

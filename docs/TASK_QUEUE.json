@@ -9312,7 +9312,7 @@
       "depends_on": [
         "MQD-178"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "cf05fc54d4d95722f85c966a59c5ce02fd74287a",
       "tested_code": "c8de662a6fd190fed7d927e40e75b178e135027d",
       "acceptance": [
@@ -9332,12 +9332,13 @@
         "docs/evidence/v439/final-first.json",
         "docs/evidence/v439/final.json",
         "docs/evidence/v439/role-v32-0.jsonl",
-        "docs/evidence/v439/role-v32-1.jsonl"
+        "docs/evidence/v439/role-v32-1.jsonl",
+        "docs/evidence/v439/quality-52710678726.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "v32 WebKit 181 ms 同脚本全组通过，首轮 492 ms 未覆盖保留。核对 52710678726 的冲突与回归。"
+      "next": "工程验收完成。目录连续触摸另见 MQD-267。本人 Windows、Safari 真机与正式批准独立保留。"
     },
     {
       "id": "MQD-266",
@@ -9350,7 +9351,7 @@
         "MQD-264",
         "MQD-265"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "c8de662a6fd190fed7d927e40e75b178e135027d",
       "tested_code": "c8de662a6fd190fed7d927e40e75b178e135027d",
       "acceptance": [
@@ -9369,12 +9370,13 @@
         "docs/evidence/v439/owner-guide.json",
         "docs/evidence/v439/launch/plan.json",
         "docs/evidence/v439/rollback/events.jsonl",
-        "docs/evidence/v439/assert.mjs"
+        "docs/evidence/v439/assert.mjs",
+        "docs/evidence/v439/quality-52710678726.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "三入口和回退通过，待 52710678726 的两页冲突证据。目录交错触摸风险另见 MQD-267。"
+      "next": "工程验收完成。目录连续触摸另见 MQD-267。本人 Windows、Safari 真机与正式批准独立保留。"
     },
     {
       "id": "MQD-267",
@@ -9402,12 +9404,17 @@
       "evidence": [
         "docs/evidence/v440/catalog.mjs",
         "docs/evidence/v440/old.json",
-        "docs/evidence/v440/new.json"
+        "docs/evidence/v440/new.json",
+        "docs/evidence/v440/v32-input.json",
+        "docs/evidence/v440/role-v32-0.jsonl",
+        "docs/evidence/v440/role-v32-1.jsonl",
+        "docs/evidence/v440/windows.json",
+        "docs/evidence/v440/profiles.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "本地 Chromium 320 × 568 修前删除，修后原样保留，主动重开成功。查新产品 CI 和固定体验。"
+      "next": "产品 dddcbfd、脚本 40ecc47、指南 71482c3。Windows 52713523132 八项通过，待 Linux 实启归档与 52712725909。"
     }
   ]
 }
