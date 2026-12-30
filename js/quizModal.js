@@ -2,14 +2,18 @@
 // to orientation changes, with one listener per document and no panel references.
 globalThis.matchMedia?.('(orientation: landscape)')?.addEventListener?.('change', () => {
   const control = document.activeElement;
-  if (!control?.matches(
-    '.mq-product :is(.mq-option, .mq-quiz-actions button, [data-action="candidate-draft"]):focus-visible'
-  )) return;
+  if (!control?.matches('.mq-product :focus-visible')) return;
+  const reportAction = control.matches(
+    '[data-action="candidate-share"], [data-action="candidate-save"], ' +
+    '[data-action="candidate-share-toggle"], [data-action="candidate-download"]'
+  );
+  if (!reportAction && !control.matches('.mq-option, .mq-quiz-actions button, [data-action="candidate-draft"]')) return;
   // Bring the checkbox description into view with the input.
   const target = control.closest('label') ?? control;
   const { top, bottom } = target.getBoundingClientRect();
   if (top < 0 || bottom > innerHeight) {
-    target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+    // Leave room for the focus ring even when a fractional edge rounds down.
+    target.scrollIntoView({ block: reportAction ? 'center' : 'nearest', inline: 'nearest', behavior: 'instant' });
   }
 });
 

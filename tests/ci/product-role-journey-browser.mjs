@@ -274,9 +274,14 @@ async function repeatedShare(browser, touch, role) {
       await modal.locator('[data-option-index="' + (choice - 1) + '"]').press('Enter');
       await action('next-question').press('Enter');
     }
-    await page.evaluate(() => document.addEventListener('click', event => {
-      if (event.isTrusted) window.shareClicks?.push(event.target.closest('[data-action]')?.dataset.action || event.target.tagName);
-    }, true));
+    await page.evaluate(() => {
+      for (const type of ['pointerdown', 'click']) document.addEventListener(type, event => {
+        if (!event.isTrusted || !window.shareTrace) return;
+        const target = event.target.closest('[data-action]')?.dataset.action || event.target.tagName;
+        window.shareTrace.push({ type, target, at: event.timeStamp, pointer: event.pointerType,
+          x: event.clientX, y: event.clientY, detail: event.detail });
+      }, true);
+    });
     for (const target of role ? ['LABEL', 'candidate-share-toggle'] : ['candidate-download']) {
       await share.press('Enter');
       await modal.locator('.mq-share-preview canvas').waitFor();
@@ -289,7 +294,7 @@ async function repeatedShare(browser, touch, role) {
         panel.scrollTop += rect.top + rect.height / 2 - y;
         const left = Math.max(rect.left, box.x);
         const right = Math.min(rect.right, box.x + box.width);
-        window.shareClicks = [];
+        window.shareTrace = [];
         return Math.round((left + right) / 2);
       }, { y, box });
       const press = () => touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y);
@@ -298,7 +303,12 @@ async function repeatedShare(browser, touch, role) {
         await press();
       } else await page.mouse.dblclick(x, y);
       await modal.locator('.mq-share-preview canvas').waitFor();
-      assert.deepEqual(await page.evaluate(() => window.shareClicks), ['candidate-share', target]);
+      const trace = await page.evaluate(() => ({
+        presses: window.shareTrace, focused: document.activeElement?.dataset.action || document.activeElement?.tagName,
+      }));
+      console.log(JSON.stringify({ sharePair: target, touch, ...trace }));
+      const clicks = trace.presses.filter(event => event.type === 'click');
+      assert.deepEqual(clicks.map(event => event.target), ['candidate-share', target]);
       assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => document.activeElement === el));
       await page.keyboard.press('Enter');
       await page.waitForTimeout(550); // Beyond the 500 ms repeated-press window.
@@ -374,9 +384,74 @@ async function repeatedReturn(browser, touch) {
   }
 }
 
+// Move only by Tab. A locator click or focus after rotation could repair
+// an offscreen keyboard target and conceal the defect.
+async function rotateReport(browser, percent) {
+  const portrait = { width: 320, height: 568 };
+  const page = await browser.newPage({ viewport: portrait, reducedMotion: 'reduce' });
+  const downloads = [];
+  page.on('download', file => downloads.push(file.suggestedFilename()));
+  page.setDefaultTimeout(6000);
+  const action = name => page.locator('[data-action="' + name + '"]');
+  const misses = [];
+  try {
+    const response = page.waitForResponse(r => r.url() === site.origin + '/js/quizModal.js');
+    await page.goto(site.origin + '/candidate/tests/spirit-animal');
+    const loaded = await (await response).body();
+    assert.ok(loaded.equals(await readFile(resolve(root, 'js/quizModal.js'))));
+    await page.evaluate(n => { document.documentElement.style.fontSize = n + '%'; }, percent);
+    await page.evaluate(() => document.fonts.ready);
+    await action('start-test').press('Enter');
+    for (const letter of cases[0][0]) {
+      await page.locator('[data-option-index="' + 'ABCD'.indexOf(letter) + '"]').press('Enter');
+      await action('next-question').press('Enter');
+    }
+    await page.locator('[data-result-key="fox"]').waitFor();
+    const toggle = action('candidate-share-toggle');
+    for (const name of ['candidate-share', 'candidate-save', 'candidate-share-toggle', 'candidate-download']) {
+      if (name === 'candidate-share-toggle') {
+        await action('candidate-share').press('Enter');
+        await page.locator('canvas[data-card-variant="invite"]').waitFor();
+      }
+      const control = await action(name).elementHandle();
+      const focused = () => control.evaluate(node => node === document.activeElement && node.matches(':focus-visible'));
+      for (let n = 0; n < 60 && !await focused(); n++) await page.keyboard.press('Tab');
+      assert.ok(await focused(), name);
+      for (const viewport of [{ width: 568, height: 320 }, portrait]) {
+        await page.setViewportSize(viewport);
+        await page.waitForFunction(({ width, height }) => innerWidth === width && innerHeight === height, viewport);
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+        const box = await control.evaluate(node => {
+          const { left, width, top, bottom } = node.getBoundingClientRect();
+          const hit = node.contains(document.elementFromPoint(left + width / 2, (top + bottom) / 2));
+          return { top, bottom, hit, visible: hit && top >= 0 && bottom <= innerHeight };
+        });
+        assert.ok(await focused(), name);
+        assert.equal(await page.evaluate(() => localStorage.getItem('mindquiz.p02-r01.history')), null);
+        if (await toggle.count()) assert.equal(await toggle.isChecked(), false);
+        assert.deepEqual(downloads, []);
+        const record = { rotatedReport: name, percent, viewport, engine: engine.name(), version: browser.version(),
+          module: createHash('sha256').update(loaded).digest('hex'), ...box };
+        console.log(JSON.stringify(record));
+        if (!box.visible) misses.push(record);
+      }
+    }
+    const [file] = await Promise.all([page.waitForEvent('download'), page.keyboard.press('Enter')]);
+    assert.equal(await file.failure(), null);
+    assert.deepEqual(downloads, ['心测-邀请卡-灵魂动物.png']);
+    await page.keyboard.press('Escape');
+    await action('candidate-share').waitFor();
+    assert.ok(await action('candidate-share').evaluate(node => node === document.activeElement));
+    return misses;
+  } finally {
+    await page.close();
+  }
+}
+
 let browser;
 try {
   browser = await engine.launch({ executablePath });
+  const misses = [...await rotateReport(browser, 100), ...await rotateReport(browser, 200)];
   for (const touch of [false, true]) {
     await repeatedReturn(browser, touch);
     await repeatedShare(browser, touch, true);
@@ -385,6 +460,7 @@ try {
   await largeShare(browser);
   await journey(browser, { width: 320, height: 568 });
   await journey(browser, { width: 1440, height: 900 });
+  assert.deepEqual(misses, []);
 } finally {
   await browser?.close();
   await site.close();
