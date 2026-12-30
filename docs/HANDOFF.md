@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。MQD-264 至 266。产品 c8de662a6fd190fed7d927e40e75b178e135027d，脚本 47dbb249d20ecc23e33aa8f5c6df529822b5273b，指南测试 2/2。下一条 git log -1 -- docs/RC15.md，查 push 对应的 windows-delivery.yml、质量 52710678726 及旧产品 52708593298。V4.38 回退见 f1f4529。仍待实启、回退和完整矩阵交叉核对。
+**当前断点**　codex/mindquiz-development。MQD-264 已验，见 docs/evidence/v439/assert-input.mjs。产品 cf05fc5，测试 c47be53。MQD-265 产品 c8de662，先查 gh run view 52710678726，再查 v32 WebKit 六像素补验。MQD-266 脚本 47dbb24，指南 03e415e，Windows 52711091104 通过，实启与回退待归档。保留 V4.38 单击回退。
 
 **V4.25 实测**　查看[进度和连点](evidence/v425/README.md)，先查分支、工作树和在途运行。执行 `node --test tests/ci/product-storage.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs` 和 `node docs/evidence/v425/lookup/assert.mjs`。核对 MQD-240 与 241 两内核和清单再固定新版。旧版原目录仍可能同点误清。
 

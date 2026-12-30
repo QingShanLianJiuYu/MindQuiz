@@ -9272,14 +9272,14 @@
       "depends_on": [
         "MQD-178"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "f1f4529f036251bf64b2ca180bd74ebe759b50e6",
       "tested_code": "cf05fc54d4d95722f85c966a59c5ce02fd74287a",
       "acceptance": [
         "两内核真实双击能命中选项但不改变答案和计数，焦点不留在该选项。",
         "重复换题不跳题，稍后单击、键盘和触摸可正常作答，复验 five、v32。",
         "按页面事件核对续答完整草稿、期限、对照报告及两页冲突。",
-        "验证上一题、三连点和 350 ms、6 px 边界，两版各 四 组全文件实跑。"
+        "验证上一题、三连点和 350 ms、6 px 边界，两版各四组全文件实跑。"
       ],
       "files": [
         "js/quizModal.js",
@@ -9289,12 +9289,17 @@
       "evidence": [
         "docs/evidence/v439/README.md",
         "docs/evidence/v439/initial-before.json",
-        "docs/evidence/v439/initial-after.json"
+        "docs/evidence/v439/initial-after.json",
+        "docs/evidence/v439/before.json",
+        "docs/evidence/v439/after.json",
+        "docs/evidence/v439/assert-input.mjs",
+        "docs/evidence/v439/quality-52708593298.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。初测识别 v32 命中 A 与 WebKit 落空，完整串行复验中。"
+      "next": "工程验收完成。交错输入及最终制品分别查 MQD-265、266。",
+      "test_commit": "c47be530cdf7203915f08ea8a6d2922708ee48c2"
     },
     {
       "id": "MQD-265",
@@ -9327,7 +9332,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。三组交错已保住 B 和草稿，需最终顺序矩阵、两页冲突、分享及更新固定体验。"
+      "next": "c8de662 初次四组中 v32 WebKit 六像素样本间隔 492 ms，超出条件。保留原样本并隔离补验。查 52710678726。"
     },
     {
       "id": "MQD-266",
@@ -9342,7 +9347,7 @@
       ],
       "status": "RUNNING",
       "started_from": "c8de662a6fd190fed7d927e40e75b178e135027d",
-      "tested_code": null,
+      "tested_code": "c8de662a6fd190fed7d927e40e75b178e135027d",
       "acceptance": [
         "干净复建六套，逐文件比对，独立工作台及同屏练习分开核对。",
         "保留 V4.38 回退，核对清单、脚本、最终指南、八入口和三入口实启停。",
@@ -9359,7 +9364,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。指南测试 2/2，按 git log -1 -- docs/RC15.md 查最终 Windows 检查及三入口。"
+      "next": "Windows 52711091104 八入口通过。核对 Linux 三入口和同址升降级。"
     }
   ]
 }
