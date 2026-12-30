@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.42 退出确认与交付
+
+运行 node docs/evidence/v442/assert.mjs 复查[存档](evidence/v442/README.md)。本地 five、v32 在 Chromium 与 WebKit 各通过 47 项，核对整条草稿及跨页删除。五项续答到分享下载再后退另做 Chromium 竖屏与旋屏检查。
+
 ## V4.41 横屏与草稿
 
 运行 `node docs/evidence/v441/assert.mjs` 核对修前和修后八组记录，以及三入口、八入口和同址回退。MQD-269 的退出确认另查 [双核记录](evidence/v442/held.json)。

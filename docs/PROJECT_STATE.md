@@ -1,5 +1,9 @@
 # MindQuiz 持续研发状态
 
+## V4.42 退出确认与交付
+
+[当前固定体验](RC15.md) 产品 39f9bf0、脚本 bfe5d5d、指南 a6bad94。长按 Esc 后可读完退出确认，松开再按回到原题。Windows 托管八入口、Linux PowerShell 三入口和同址升降级均已验证。默认五项免费免登录完整报告。本人 Windows、Safari 真机与发行批准仍单列。
+
 ## V4.41 横屏返回
 
 固定产品 1c2b095，脚本 db5e71a，指南 a69db83。[实启与回退](evidence/v441/README.md) 已复核。答题时退出请轻按一次 Esc，长按可能关闭确认。研发产品 39f9bf0 正在核验此项。

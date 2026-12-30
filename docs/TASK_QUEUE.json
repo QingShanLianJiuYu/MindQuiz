@@ -9484,12 +9484,17 @@
       "evidence": [
         "docs/evidence/v442/README.md",
         "docs/evidence/v442/held.json",
-        "docs/evidence/v442/escape.mjs"
+        "docs/evidence/v442/escape.mjs",
+        "docs/evidence/v442/windows.json",
+        "docs/evidence/v442/owner-guide.json",
+        "docs/evidence/v442/local-conflicts.json",
+        "docs/evidence/v442/rollback/events.jsonl",
+        "docs/evidence/v442/assert.mjs"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。脚本 bfe5d5d，指南测试通过。先查 52716923968 和指南提交对应的 Windows 作业，核对实际启停、回退及两页冲突。"
+      "next": "本地四组各 47 项、Windows 八入口、前台三入口、同址回退已通过。核对 52716923968 六组及完整日志。"
     },
     {
       "id": "MQD-270",
@@ -9512,11 +9517,13 @@
       "files": [
         ".github/workflows/quality.yml"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/evidence/v442/README.md"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。查 52718259517 中 163157283872 和 163157283990 两处制品与专项。"
+      "next": "研究作业 163157283990 通过，清单一致，v32 两组各 16 项。等待独立制品作业并对照日志与耗时。"
     }
   ]
 }
