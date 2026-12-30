@@ -9469,7 +9469,7 @@
       "priority": "P2",
       "user_value": "一次按住就先打开又关闭确认，键盘用户可能来不及阅读草稿状态。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "a69db8374fe1ed48f04cf7289b19d71131787129",
       "tested_code": "39f9bf0af3d81d1c86dff1513389fe8dd60ea952",
       "acceptance": [
@@ -9489,12 +9489,13 @@
         "docs/evidence/v442/owner-guide.json",
         "docs/evidence/v442/local-conflicts.json",
         "docs/evidence/v442/rollback/events.jsonl",
-        "docs/evidence/v442/assert.mjs"
+        "docs/evidence/v442/assert.mjs",
+        "docs/evidence/v442/quality-52716923968.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "本地四组各 47 项、Windows 八入口、前台三入口、同址回退已通过。核对 52716923968 六组及完整日志。"
+      "next": "按新产品提交继续检查，保留外部签收边界。"
     },
     {
       "id": "MQD-270",
@@ -9506,7 +9507,7 @@
       "depends_on": [
         "MQD-264"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "a6bad94c583190faafa373321d2b19e0c27f8966",
       "tested_code": "f35132f427126a0e4de1baec037b364a7db130e2",
       "acceptance": [
@@ -9518,12 +9519,38 @@
         ".github/workflows/quality.yml"
       ],
       "evidence": [
-        "docs/evidence/v442/README.md"
+        "docs/evidence/v442/README.md",
+        "docs/evidence/v442/quality-52718259517.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "研究作业 163157283990 通过，清单一致，v32 两组各 16 项。等待独立制品作业并对照日志与耗时。"
+      "next": "按新产品提交继续检查，保留外部签收边界。"
+    },
+    {
+      "id": "MQD-271",
+      "stage": "V4.43",
+      "title": "旋屏后仍看得见键盘将激活的答题操作",
+      "track": "A",
+      "priority": "P2",
+      "user_value": "竖屏选 D 后 Tab 到下一题或保留进度，转横屏焦点仍在屏外，可盲按触发保存或翻题。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "940841ff1690f9cb2392168698d465e7f268cb6e",
+      "acceptance": [
+        "320×568 和 568×320 双向切换，常规与两倍字号，键盘焦点留在原控件，控件完整可见可命中。",
+        "旋屏不改变选项、不保存，主动按键仍可保存或前进。双核检查五项与 v32。"
+      ],
+      "files": [
+        "js/quizModal.js",
+        "tests/ci/product-short-screen-browser.mjs"
+      ],
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。查 52720886993，核对四组本地短屏、同址回退与新固定体验。",
+      "tested_code": "651ff4ec5e933a3b193ec7f0c00577c6eae74ed2"
     }
   ]
 }

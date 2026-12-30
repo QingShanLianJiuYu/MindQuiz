@@ -120,4 +120,52 @@ for (const [i, run] of local.entries()) {
   assert.equal(run.passed.length, 47);
   assert.deepEqual(run.passed, reference[i].passed);
 }
+const hosted = [json('quality-52716923968'), json('quality-52718259517')];
+for (const [index, q] of hosted.entries()) {
+  assert.equal(q.head_sha, index ? 'f35132f427126a0e4de1baec037b364a7db130e2' : current.commit);
+  assert.equal(q.id, index ? 52718259517 : 52716923968);
+  assert.equal(q.run_attempt, 1);
+  assert.equal(q.event, 'workflow_dispatch');
+  assert.equal(q.head_branch, 'codex/mindquiz-development');
+  assert.equal(q.path, '.github/workflows/quality.yml');
+  assert.equal(q.conclusion, 'success');
+  assert.equal(new Set(q.jobs.map(job => job.name)).size, 6);
+  assert.ok(q.jobs.every(job => job.conclusion === 'success'));
+  assert.deepEqual(q.heldEscape, Array(4).fill(escapeEvent));
+  assert.equal(q.rotation.length, 8);
+  assert.ok(q.rotation.every(row => row.visible && row.focused));
+  assert.equal(q.heldLock, 4);
+  assert.equal(q.returns.length, 4);
+  assert.deepEqual(q.drafts.map(({digest, engine, passed}) => ({digest, engine, passed})),
+    local.map(({digest, engine, passed}) => ({digest, engine, passed})));
+  assert.equal(q.touch.length, 2);
+  for (const item of q.touch) {
+    assert.equal(item.manifest, current.profiles[0].manifest_sha256);
+    assert.equal(item.passed.length, 16);
+    assert.equal(item.reports.length, 2);
+    assert.ok(item.reports.every(r => r.expiresUnchanged && r.identicalReport));
+  }
+}
+const extra = hosted[1].supplement;
+assert.equal(extra.job, 163157283990);
+assert.deepEqual(extra.digests, [0, 2].map(i => current.profiles[i].manifest_sha256));
+assert.deepEqual(extra.checks.map(c => c.engine), ['chromium', 'webkit']);
+for (const [i, c] of extra.checks.entries()) {
+  assert.equal(c.manifest, extra.digests[1]);
+  assert.ok(c.loadedGuard);
+  assert.deepEqual(c.passed, hosted[1].touch[i].passed);
+  assert.deepEqual(c.reports.map(r => r.mouse), [false, true]);
+  assert.ok(c.reports.every(r => r.expiresUnchanged && r.identicalReport === c.reports[0].identicalReport));
+}
+assert.deepEqual(extra.roles.map(r => r.engine), ['chromium', 'chromium', 'webkit', 'webkit']);
+assert.deepEqual(extra.roles.map(r => r.touch), [true, false, true, false]);
+assert.ok(extra.roles.every(r => r.manifest === extra.digests[1]));
+assert.equal(extra.entries.length, 16);
+for (let i = 0; i < 16; i += 4) {
+  const [back, ...presses] = extra.entries.slice(i, i + 4);
+  assert.ok(back.repeatedReturn && back.deliberateExit);
+  assert.ok(presses.every(row => row.explicit && row.touch === back.touch));
+  assert.deepEqual(presses.map(row => row.repeatedShare), ['LABEL', 'candidate-share-toggle', 'candidate-download']);
+  assert.deepEqual(presses.map(row => row.downloads), [0, 0, 1]);
+}
 console.log('Archived Escape and delivery checks passed. No new launch or approval.');

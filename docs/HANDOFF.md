@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。V4.42 产品 39f9bf0 脚本 bfe5d5d 指南 a6bad94。Windows 52717500436 八入口、Linux 三入口、回退和本地四组冲突通过。先运行 node docs/evidence/v442/assert.mjs。查 52716923968、f35132f 的 52718259517，已触发勿重复。命令行查询遇 401，按完整 SHA 查 GitHub 连接器。
+**当前断点**　codex/mindquiz-development。V4.42 两次六组、Windows 八入口与 Linux 三入口通过。MQD-271 651ff4e 已推，查 gh run view 52720886993。下一步复核双核短屏、干净重建与固定入口。
 
 **V4.25 实测**　查看[进度和连点](evidence/v425/README.md)，先查分支、工作树和在途运行。执行 `node --test tests/ci/product-storage.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs` 和 `node docs/evidence/v425/lookup/assert.mjs`。核对 MQD-240 与 241 两内核和清单再固定新版。旧版原目录仍可能同点误清。
 
