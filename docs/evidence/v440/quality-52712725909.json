@@ -1,0 +1,570 @@
+{
+  "conclusion": "success",
+  "event": "workflow_dispatch",
+  "head_branch": "codex/mindquiz-development",
+  "head_sha": "dddcbfd018f43495114c6dfc8f2f1e2996254403",
+  "id": 52712725909,
+  "path": ".github/workflows/quality.yml",
+  "run_attempt": 1,
+  "jobs": [
+    {
+      "conclusion": "success",
+      "databaseId": 163138706201,
+      "name": "Guarded candidate and isolated accounts browser"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 163138706486,
+      "name": "Isolated SQLite API smoke"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 163138706592,
+      "name": "Legacy staged desktop and mobile browser"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 163138706618,
+      "name": "Standalone candidate build and browser"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 163138706623,
+      "name": "Quiz data and scoring"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 163138706744,
+      "name": "Opted-in research browser"
+    }
+  ],
+  "drafts": [
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "digest": "2f621d274f35bc1eed9584ffae79eb84284f446bd393368c0ca68e3ed2dffece",
+      "passed": [
+        "busy-save",
+        "busy-clear",
+        "busy-newer",
+        "busy-removed",
+        "busy-complete",
+        "update-denied",
+        "pending-off",
+        "pending-exit",
+        "pending-resave",
+        "pending-newer",
+        "pending-finish",
+        "finish-escape",
+        "finish-close",
+        "finish-back",
+        "removed-at-finish",
+        "expired-stale-start",
+        "expired-refused",
+        "busy-intro",
+        "busy-confirm",
+        "expired-local",
+        "expired-open",
+        "expired-replaced",
+        "save-again",
+        "idle-clear",
+        "idle-edit",
+        "intro",
+        "finish",
+        "finish-saved",
+        "edit",
+        "go-back",
+        "next-question",
+        "disable",
+        "restart",
+        "repeat-restart",
+        "revised-restart",
+        "revised-resume",
+        "cleared-resume",
+        "exit-continue",
+        "exit-confirm",
+        "exit-repeat",
+        "large-exit",
+        "exit-large",
+        "large-receipt",
+        "refused-clear",
+        "refused-replaced",
+        "refused-finish",
+        "late-removal"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "digest": "2f621d274f35bc1eed9584ffae79eb84284f446bd393368c0ca68e3ed2dffece",
+      "passed": [
+        "busy-save",
+        "busy-clear",
+        "busy-newer",
+        "busy-removed",
+        "busy-complete",
+        "update-denied",
+        "pending-off",
+        "pending-exit",
+        "pending-resave",
+        "pending-newer",
+        "pending-finish",
+        "finish-escape",
+        "finish-close",
+        "finish-back",
+        "removed-at-finish",
+        "expired-stale-start",
+        "expired-refused",
+        "busy-intro",
+        "busy-confirm",
+        "expired-local",
+        "expired-open",
+        "expired-replaced",
+        "save-again",
+        "idle-clear",
+        "idle-edit",
+        "intro",
+        "finish",
+        "finish-saved",
+        "edit",
+        "go-back",
+        "next-question",
+        "disable",
+        "restart",
+        "repeat-restart",
+        "revised-restart",
+        "revised-resume",
+        "cleared-resume",
+        "exit-continue",
+        "exit-confirm",
+        "exit-repeat",
+        "large-exit",
+        "exit-large",
+        "large-receipt",
+        "refused-clear",
+        "refused-replaced",
+        "refused-finish",
+        "late-removal"
+      ]
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "digest": "6654263a16efd64f302e12e8200e71239e8530ea3c1480b3b8db2b04399959b3",
+      "passed": [
+        "busy-save",
+        "busy-clear",
+        "busy-newer",
+        "busy-removed",
+        "busy-complete",
+        "update-denied",
+        "pending-off",
+        "pending-exit",
+        "pending-resave",
+        "pending-newer",
+        "pending-finish",
+        "finish-escape",
+        "finish-close",
+        "finish-back",
+        "removed-at-finish",
+        "expired-stale-start",
+        "expired-refused",
+        "busy-intro",
+        "busy-confirm",
+        "expired-local",
+        "expired-open",
+        "expired-replaced",
+        "save-again",
+        "idle-clear",
+        "idle-edit",
+        "intro",
+        "finish",
+        "finish-saved",
+        "edit",
+        "go-back",
+        "next-question",
+        "disable",
+        "restart",
+        "repeat-restart",
+        "revised-restart",
+        "revised-resume",
+        "cleared-resume",
+        "exit-continue",
+        "exit-confirm",
+        "exit-repeat",
+        "large-exit",
+        "exit-large",
+        "large-receipt",
+        "refused-clear",
+        "refused-replaced",
+        "refused-finish",
+        "late-removal"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "digest": "6654263a16efd64f302e12e8200e71239e8530ea3c1480b3b8db2b04399959b3",
+      "passed": [
+        "busy-save",
+        "busy-clear",
+        "busy-newer",
+        "busy-removed",
+        "busy-complete",
+        "update-denied",
+        "pending-off",
+        "pending-exit",
+        "pending-resave",
+        "pending-newer",
+        "pending-finish",
+        "finish-escape",
+        "finish-close",
+        "finish-back",
+        "removed-at-finish",
+        "expired-stale-start",
+        "expired-refused",
+        "busy-intro",
+        "busy-confirm",
+        "expired-local",
+        "expired-open",
+        "expired-replaced",
+        "save-again",
+        "idle-clear",
+        "idle-edit",
+        "intro",
+        "finish",
+        "finish-saved",
+        "edit",
+        "go-back",
+        "next-question",
+        "disable",
+        "restart",
+        "repeat-restart",
+        "revised-restart",
+        "revised-resume",
+        "cleared-resume",
+        "exit-continue",
+        "exit-confirm",
+        "exit-repeat",
+        "large-exit",
+        "exit-large",
+        "large-receipt",
+        "refused-clear",
+        "refused-replaced",
+        "refused-finish",
+        "late-removal"
+      ]
+    }
+  ],
+  "touch": [
+    {
+      "profile": "five",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "manifest": "2f621d274f35bc1eed9584ffae79eb84284f446bd393368c0ca68e3ed2dffece",
+      "script": "2056c716235148b124f5575b3b282292bd8286ae5a4e79fb874f5aab9f1adcb7",
+      "loadedGuard": "45d6b09b8f87da802e72637efc60efc579d11ca61df1e7a72e277a327dc23cd8",
+      "passed": [
+        "mouseStart",
+        "mouseNext",
+        "heldActivation",
+        "numericShortcuts",
+        "repeatStart",
+        "repeatResume",
+        "mouseResume",
+        "repeatStaleStart",
+        "shortNext",
+        "tallNext",
+        "tallOption",
+        "back",
+        "mouseBack",
+        "triple",
+        "edge",
+        "outside"
+      ],
+      "reports": [
+        {
+          "mouse": false,
+          "identicalReport": "a9e6cb229961c9ed74ef27f1322520bb8d4790906187ae0f523c7d9d1433c9d9",
+          "expiresUnchanged": true
+        },
+        {
+          "mouse": true,
+          "identicalReport": "a9e6cb229961c9ed74ef27f1322520bb8d4790906187ae0f523c7d9d1433c9d9",
+          "expiresUnchanged": true
+        }
+      ],
+      "gaps": [
+        [
+          "start-test",
+          "mouse",
+          [
+            0
+          ]
+        ],
+        [
+          "next-question",
+          "mouse",
+          [
+            0
+          ]
+        ],
+        [
+          "start",
+          "touch",
+          [
+            19.60000000000582
+          ]
+        ],
+        [
+          "resume",
+          "touch",
+          [
+            14.300000000017462
+          ]
+        ],
+        [
+          "resume",
+          "mouse",
+          [
+            0
+          ]
+        ],
+        [
+          "stale",
+          "touch",
+          [
+            12.800000000017462
+          ]
+        ],
+        [
+          "next-320-0",
+          "touch",
+          [
+            16.699999999982538
+          ]
+        ],
+        [
+          "next-390-0",
+          "touch",
+          [
+            16.5
+          ]
+        ],
+        [
+          "next-390-14",
+          "touch",
+          [
+            16.29999999998836
+          ]
+        ],
+        [
+          "back",
+          "touch",
+          [
+            16.5
+          ]
+        ],
+        [
+          "mouseBack",
+          "mouse",
+          [
+            0
+          ]
+        ],
+        [
+          "triple",
+          "touch",
+          [
+            210.39999999999418,
+            210.10000000000582
+          ]
+        ],
+        [
+          "edge",
+          "touch",
+          [
+            22
+          ]
+        ],
+        [
+          "outside",
+          "touch",
+          [
+            20.900000000023283
+          ]
+        ]
+      ]
+    },
+    {
+      "profile": "five",
+      "engine": "webkit",
+      "version": "26.0",
+      "manifest": "2f621d274f35bc1eed9584ffae79eb84284f446bd393368c0ca68e3ed2dffece",
+      "script": "2056c716235148b124f5575b3b282292bd8286ae5a4e79fb874f5aab9f1adcb7",
+      "loadedGuard": "45d6b09b8f87da802e72637efc60efc579d11ca61df1e7a72e277a327dc23cd8",
+      "passed": [
+        "mouseStart",
+        "mouseNext",
+        "heldActivation",
+        "numericShortcuts",
+        "repeatStart",
+        "repeatResume",
+        "mouseResume",
+        "repeatStaleStart",
+        "shortNext",
+        "tallNext",
+        "tallOption",
+        "back",
+        "mouseBack",
+        "triple",
+        "edge",
+        "outside"
+      ],
+      "reports": [
+        {
+          "mouse": false,
+          "identicalReport": "a9e6cb229961c9ed74ef27f1322520bb8d4790906187ae0f523c7d9d1433c9d9",
+          "expiresUnchanged": true
+        },
+        {
+          "mouse": true,
+          "identicalReport": "a9e6cb229961c9ed74ef27f1322520bb8d4790906187ae0f523c7d9d1433c9d9",
+          "expiresUnchanged": true
+        }
+      ],
+      "gaps": [
+        [
+          "start-test",
+          "mouse",
+          [
+            0
+          ]
+        ],
+        [
+          "next-question",
+          "mouse",
+          [
+            0
+          ]
+        ],
+        [
+          "start",
+          "touch",
+          [
+            25.999999999999943
+          ]
+        ],
+        [
+          "resume",
+          "touch",
+          [
+            4.999999999999986
+          ]
+        ],
+        [
+          "resume",
+          "mouse",
+          [
+            0
+          ]
+        ],
+        [
+          "stale",
+          "touch",
+          [
+            12
+          ]
+        ],
+        [
+          "next-320-0",
+          "touch",
+          [
+            5
+          ]
+        ],
+        [
+          "next-390-0",
+          "touch",
+          [
+            5.999999999999943
+          ]
+        ],
+        [
+          "next-390-14",
+          "touch",
+          [
+            5
+          ]
+        ],
+        [
+          "back",
+          "touch",
+          [
+            4
+          ]
+        ],
+        [
+          "mouseBack",
+          "mouse",
+          [
+            0
+          ]
+        ],
+        [
+          "triple",
+          "touch",
+          [
+            211,
+            211.0000000000001
+          ]
+        ],
+        [
+          "edge",
+          "touch",
+          [
+            25
+          ]
+        ],
+        [
+          "outside",
+          "touch",
+          [
+            25
+          ]
+        ]
+      ]
+    }
+  ],
+  "returns": [
+    {
+      "repeatedReturn": true,
+      "touch": false,
+      "x": 1182,
+      "y": 35,
+      "deliberateExit": true
+    },
+    {
+      "repeatedReturn": true,
+      "touch": true,
+      "x": 322,
+      "y": 30,
+      "deliberateExit": true
+    },
+    {
+      "repeatedReturn": true,
+      "touch": false,
+      "x": 1181,
+      "y": 35,
+      "deliberateExit": true
+    },
+    {
+      "repeatedReturn": true,
+      "touch": true,
+      "x": 321,
+      "y": 30,
+      "deliberateExit": true
+    }
+  ],
+  "heldLock": 4
+}

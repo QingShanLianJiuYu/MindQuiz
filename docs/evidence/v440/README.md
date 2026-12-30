@@ -11,3 +11,5 @@ Chromium 在 320 × 568 连续触摸时，两次按下和抬起都可发生在�
 脚本 40ecc47，指南 71482c3。[Windows 八入口](windows.json) 52713523132 与 [Linux 实启](launch/plan.json) 分开验。三个前台进程实际响应正确，Ctrl+C 后退出 0、端口关闭、临时目录清除。v32 [完整输入](v32-input.json) 和角色旅程 [Chromium](role-v32-0.jsonl)、[WebKit](role-v32-1.jsonl) 均退出 0。[同址升降级](rollback/events.jsonl) 依次用 V4.39、V4.40、V4.39、V4.40。复现脚本从 v436/rollback/rollback.mjs 应用 [差异](rollback/previous.patch)。运行 `node docs/evidence/v440/assert.mjs` 只核归档。
 
 [继续探索](exploration.json) 在 Chromium 中按 3421422313、444314、344134、4141143、11111 完成五项，预览分享再返回。分别打开其余四个介绍，Esc 后原卡片获得焦点，三种布局共 60 条。另测缓存恢复，Chromium 完整浏览器报告 no-store，WebKit 也未观察到产品页 pageshow.persisted 为真。该场景未覆盖。
+
+[质量作业 52712725909](quality-52712725909.json) 为 dddcbfd 的 workflow_dispatch 首次运行。6 组成功，独立制品 163138706618。five 双核各 16 项连续输入，five 和 v32 双核各 47 项草稿冲突，4 项持锁检查。
