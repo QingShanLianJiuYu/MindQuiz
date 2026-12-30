@@ -1,0 +1,16 @@
+--- a/rollback.mjs
++++ b/rollback.mjs
+@@ -2 +2 @@
+-// Usage: node rollback.mjs <V4.35-five> <new-five> <V4.xx> <new-product-commit> <new-manifest-sha256> <fresh-out>
++// Usage: node rollback.mjs <V4.40-five> <new-five> <V4.xx> <new-product-commit> <new-manifest-sha256> <fresh-out>
+@@ -24,2 +24,2 @@
+-  old:{root:oldFive,edition:'V4.35',commit:'8bb886dab44804659335f539dbdd5cbe3f39043f',
+-    pin:'2eeb2d1ce46835af41b3c6a3a9a2b7d783720f2c9c29bc6d65e00901462bd2e2'},
++  old:{root:oldFive,edition:'V4.40',commit:'dddcbfd018f43495114c6dfc8f2f1e2996254403',
++    pin:'2f621d274f35bc1eed9584ffae79eb84284f446bd393368c0ca68e3ed2dffece'},
+@@ -30 +30 @@
+-const changes=['js/candidate-entry.js','js/productRoutes.js','js/productShareActions.js','js/productStorage.js'];
++const changes=['js/quizModal.js'];
+@@ -506 +506 @@
+-  assert.notEqual(prior.main,next.main);
++  assert.equal(prior.main,next.main);
