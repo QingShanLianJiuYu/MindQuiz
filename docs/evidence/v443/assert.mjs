@@ -112,4 +112,28 @@ for (const [i, group] of input.groups.entries()) {
   assert.equal(group.exit, stage === 'before' || (stage === 'first' && !group.engine) ? 1 : 0);
   assert.equal(Boolean(failed.length), group.exit === 1);
 }
-console.log('Archived rotation and delivery checks passed. No new launch or approval.');
+const q = json('quality-52720886993');
+assert.equal(q.head_sha, current.commit);
+assert.equal(q.id, 52720886993);
+assert.equal(q.path, '.github/workflows/quality.yml');
+assert.equal(q.run_attempt, 1);
+assert.equal(q.event, 'workflow_dispatch');
+assert.equal(q.head_branch, 'codex/mindquiz-development');
+assert.equal(q.conclusion, 'success');
+assert.equal(new Set(q.jobs.map(row => row.name)).size, 6);
+assert.ok(q.jobs.every(row => row.conclusion === 'success'));
+assert.equal(q.short.length, 16);
+for (const [i, item] of q.short.entries()) {
+  const local = input.groups[i < 8 ? 8 : 9].checks[i % 8];
+  for (const key of ['engine','target','percent','viewport','focused']) assert.deepEqual(item[key], local[key]);
+  assert.ok(item.box.visible);
+}
+const previousChecks = json('../v442/quality-52718259517');
+for (const key of ['drafts','touch']) {
+  assert.deepEqual(q[key].map(row => row.passed), previousChecks[key].map(row => row.passed));
+}
+assert.deepEqual(q.heldEscape, previousChecks.heldEscape);
+assert.deepEqual(q.supplement.digests, [0,2].map(i => current.profiles[i].manifest_sha256));
+assert.deepEqual(q.supplement.checks.map(row => row.passed), q.touch.map(row => row.passed));
+assert.equal(q.supplement.entries.length, 16);
+console.log('Archived rotation, quality and delivery checks passed. No new launch or approval.');

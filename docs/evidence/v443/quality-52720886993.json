@@ -1,0 +1,1233 @@
+{
+  "conclusion": "success",
+  "event": "workflow_dispatch",
+  "head_branch": "codex/mindquiz-development",
+  "head_sha": "651ff4ec5e933a3b193ec7f0c00577c6eae74ed2",
+  "id": 52720886993,
+  "path": ".github/workflows/quality.yml",
+  "run_attempt": 1,
+  "jobs": [
+    {
+      "conclusion": "success",
+      "databaseId": 163166090376,
+      "name": "Isolated SQLite API smoke"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 163166090785,
+      "name": "Guarded candidate and isolated accounts browser"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 163166090862,
+      "name": "Legacy staged desktop and mobile browser"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 163166090916,
+      "name": "Standalone candidate build and browser"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 163166091001,
+      "name": "Quiz data and scoring"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 163166091131,
+      "name": "Opted-in research browser"
+    }
+  ],
+  "short": [
+    {
+      "engine": "chromium",
+      "target": "next-question",
+      "percent": 100,
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "focused": true,
+      "box": {
+        "top": 268.75,
+        "bottom": 312.75,
+        "visible": true,
+        "point": [
+          497.59375,
+          290.75
+        ],
+        "height": 44
+      }
+    },
+    {
+      "engine": "chromium",
+      "target": "next-question",
+      "percent": 100,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "focused": true,
+      "box": {
+        "top": 365.796875,
+        "bottom": 409.796875,
+        "visible": true,
+        "point": [
+          265,
+          387.796875
+        ],
+        "height": 44
+      }
+    },
+    {
+      "engine": "chromium",
+      "target": "candidate-draft",
+      "percent": 100,
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "focused": true,
+      "box": {
+        "top": 289.25,
+        "bottom": 306.25,
+        "visible": true,
+        "point": [
+          40.90625,
+          297.75
+        ],
+        "height": 17
+      }
+    },
+    {
+      "engine": "chromium",
+      "target": "candidate-draft",
+      "percent": 100,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "focused": true,
+      "box": {
+        "top": 450.296875,
+        "bottom": 467.296875,
+        "visible": true,
+        "point": [
+          25.5,
+          458.796875
+        ],
+        "height": 17
+      }
+    },
+    {
+      "engine": "chromium",
+      "target": "next-question",
+      "percent": 200,
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "focused": true,
+      "box": {
+        "top": 126.859375,
+        "bottom": 187.03125,
+        "visible": true,
+        "point": [
+          476.59375,
+          156.9453125
+        ],
+        "height": 60.171875
+      }
+    },
+    {
+      "engine": "chromium",
+      "target": "next-question",
+      "percent": 200,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "focused": true,
+      "box": {
+        "top": 491.75,
+        "bottom": 551.921875,
+        "visible": true,
+        "point": [
+          244,
+          521.8359375
+        ],
+        "height": 60.171875
+      }
+    },
+    {
+      "engine": "chromium",
+      "target": "candidate-draft",
+      "percent": 200,
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "focused": true,
+      "box": {
+        "top": 231.921875,
+        "bottom": 248.921875,
+        "visible": true,
+        "point": [
+          40.90625,
+          240.421875
+        ],
+        "height": 17
+      }
+    },
+    {
+      "engine": "chromium",
+      "target": "candidate-draft",
+      "percent": 200,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "focused": true,
+      "box": {
+        "top": 506.21875,
+        "bottom": 523.21875,
+        "visible": true,
+        "point": [
+          23.5,
+          514.71875
+        ],
+        "height": 17
+      }
+    },
+    {
+      "engine": "webkit",
+      "target": "next-question",
+      "percent": 100,
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "focused": true,
+      "box": {
+        "top": 269,
+        "bottom": 313,
+        "visible": true,
+        "point": [
+          497.59375,
+          291
+        ],
+        "height": 44
+      }
+    },
+    {
+      "engine": "webkit",
+      "target": "next-question",
+      "percent": 100,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "focused": true,
+      "box": {
+        "top": 367,
+        "bottom": 411,
+        "visible": true,
+        "point": [
+          265,
+          389
+        ],
+        "height": 44
+      }
+    },
+    {
+      "engine": "webkit",
+      "target": "candidate-draft",
+      "percent": 100,
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "focused": true,
+      "box": {
+        "top": 289.5,
+        "bottom": 306.5,
+        "visible": true,
+        "point": [
+          38.90625,
+          298
+        ],
+        "height": 17
+      }
+    },
+    {
+      "engine": "webkit",
+      "target": "candidate-draft",
+      "percent": 100,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "focused": true,
+      "box": {
+        "top": 451.5,
+        "bottom": 468.5,
+        "visible": true,
+        "point": [
+          23.5,
+          460
+        ],
+        "height": 17
+      }
+    },
+    {
+      "engine": "webkit",
+      "target": "next-question",
+      "percent": 200,
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "focused": true,
+      "box": {
+        "top": 135,
+        "bottom": 195,
+        "visible": true,
+        "point": [
+          476.96875,
+          165
+        ],
+        "height": 60
+      }
+    },
+    {
+      "engine": "webkit",
+      "target": "next-question",
+      "percent": 200,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "focused": true,
+      "box": {
+        "top": 366,
+        "bottom": 426,
+        "visible": true,
+        "point": [
+          244.375,
+          396
+        ],
+        "height": 60
+      }
+    },
+    {
+      "engine": "webkit",
+      "target": "candidate-draft",
+      "percent": 200,
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "focused": true,
+      "box": {
+        "top": 239.5,
+        "bottom": 256.5,
+        "visible": true,
+        "point": [
+          38.90625,
+          248
+        ],
+        "height": 17
+      }
+    },
+    {
+      "engine": "webkit",
+      "target": "candidate-draft",
+      "percent": 200,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "focused": true,
+      "box": {
+        "top": 496.5,
+        "bottom": 513.5,
+        "visible": true,
+        "point": [
+          23.5,
+          505
+        ],
+        "height": 17
+      }
+    }
+  ],
+  "supplement": {
+    "job": 163166091131,
+    "digests": [
+      "f77c8cf2e8dc822df3cf41592be34ea01d96b5af59c96b1e28fc4228ce6d12b3",
+      "78d4988ffd871d34492727e97bb4113716834ce9a5837a835ca2a57a3ff1df55"
+    ],
+    "roles": [
+      {
+        "manifest": "78d4988ffd871d34492727e97bb4113716834ce9a5837a835ca2a57a3ff1df55",
+        "version": "141.0.7390.37",
+        "touch": true,
+        "engine": "chromium",
+        "viewport": {
+          "width": 320,
+          "height": 568
+        }
+      },
+      {
+        "manifest": "78d4988ffd871d34492727e97bb4113716834ce9a5837a835ca2a57a3ff1df55",
+        "version": "141.0.7390.37",
+        "touch": false,
+        "engine": "chromium",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "manifest": "78d4988ffd871d34492727e97bb4113716834ce9a5837a835ca2a57a3ff1df55",
+        "version": "26.0",
+        "touch": true,
+        "engine": "webkit",
+        "viewport": {
+          "width": 320,
+          "height": 568
+        }
+      },
+      {
+        "manifest": "78d4988ffd871d34492727e97bb4113716834ce9a5837a835ca2a57a3ff1df55",
+        "version": "26.0",
+        "touch": false,
+        "engine": "webkit",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      }
+    ],
+    "entries": [
+      {
+        "repeatedReturn": true,
+        "touch": false,
+        "x": 1182,
+        "y": 35,
+        "deliberateExit": true
+      },
+      {
+        "repeatedShare": "LABEL",
+        "touch": false,
+        "x": 86,
+        "y": 220,
+        "explicit": true,
+        "downloads": 0
+      },
+      {
+        "repeatedShare": "candidate-share-toggle",
+        "touch": false,
+        "x": 38,
+        "y": 220,
+        "explicit": true,
+        "downloads": 0
+      },
+      {
+        "repeatedShare": "candidate-download",
+        "touch": false,
+        "x": 67,
+        "y": 228,
+        "explicit": true,
+        "downloads": 1
+      },
+      {
+        "repeatedReturn": true,
+        "touch": true,
+        "x": 322,
+        "y": 30,
+        "deliberateExit": true
+      },
+      {
+        "repeatedShare": "LABEL",
+        "touch": true,
+        "x": 86,
+        "y": 220,
+        "explicit": true,
+        "downloads": 0
+      },
+      {
+        "repeatedShare": "candidate-share-toggle",
+        "touch": true,
+        "x": 38,
+        "y": 220,
+        "explicit": true,
+        "downloads": 0
+      },
+      {
+        "repeatedShare": "candidate-download",
+        "touch": true,
+        "x": 67,
+        "y": 228,
+        "explicit": true,
+        "downloads": 1
+      },
+      {
+        "repeatedReturn": true,
+        "touch": false,
+        "x": 1181,
+        "y": 35,
+        "deliberateExit": true
+      },
+      {
+        "repeatedShare": "LABEL",
+        "touch": false,
+        "x": 86,
+        "y": 218,
+        "explicit": true,
+        "downloads": 0
+      },
+      {
+        "repeatedShare": "candidate-share-toggle",
+        "touch": false,
+        "x": 37,
+        "y": 218,
+        "explicit": true,
+        "downloads": 0
+      },
+      {
+        "repeatedShare": "candidate-download",
+        "touch": false,
+        "x": 67,
+        "y": 226,
+        "explicit": true,
+        "downloads": 1
+      },
+      {
+        "repeatedReturn": true,
+        "touch": true,
+        "x": 321,
+        "y": 30,
+        "deliberateExit": true
+      },
+      {
+        "repeatedShare": "LABEL",
+        "touch": true,
+        "x": 86,
+        "y": 218,
+        "explicit": true,
+        "downloads": 0
+      },
+      {
+        "repeatedShare": "candidate-share-toggle",
+        "touch": true,
+        "x": 37,
+        "y": 218,
+        "explicit": true,
+        "downloads": 0
+      },
+      {
+        "repeatedShare": "candidate-download",
+        "touch": true,
+        "x": 67,
+        "y": 226,
+        "explicit": true,
+        "downloads": 1
+      }
+    ],
+    "checks": [
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "version": "141.0.7390.37",
+        "manifest": "78d4988ffd871d34492727e97bb4113716834ce9a5837a835ca2a57a3ff1df55",
+        "script": "2056c716235148b124f5575b3b282292bd8286ae5a4e79fb874f5aab9f1adcb7",
+        "loadedGuard": "de5384ffc4a705010ccac49fec7e83fb522c556ab1366f67f760c6765960684e",
+        "passed": [
+          "mouseStart",
+          "mouseNext",
+          "heldActivation",
+          "numericShortcuts",
+          "repeatStart",
+          "repeatResume",
+          "mouseResume",
+          "repeatStaleStart",
+          "shortNext",
+          "tallNext",
+          "tallOption",
+          "back",
+          "mouseBack",
+          "triple",
+          "edge",
+          "outside"
+        ],
+        "reports": [
+          {
+            "mouse": false,
+            "identicalReport": "18d21a9b96df879594bfbdbe94c50a90111437bd1da8f1b94b4e22cf6ce598d8",
+            "expiresUnchanged": true
+          },
+          {
+            "mouse": true,
+            "identicalReport": "18d21a9b96df879594bfbdbe94c50a90111437bd1da8f1b94b4e22cf6ce598d8",
+            "expiresUnchanged": true
+          }
+        ]
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "version": "26.0",
+        "manifest": "78d4988ffd871d34492727e97bb4113716834ce9a5837a835ca2a57a3ff1df55",
+        "script": "2056c716235148b124f5575b3b282292bd8286ae5a4e79fb874f5aab9f1adcb7",
+        "loadedGuard": "de5384ffc4a705010ccac49fec7e83fb522c556ab1366f67f760c6765960684e",
+        "passed": [
+          "mouseStart",
+          "mouseNext",
+          "heldActivation",
+          "numericShortcuts",
+          "repeatStart",
+          "repeatResume",
+          "mouseResume",
+          "repeatStaleStart",
+          "shortNext",
+          "tallNext",
+          "tallOption",
+          "back",
+          "mouseBack",
+          "triple",
+          "edge",
+          "outside"
+        ],
+        "reports": [
+          {
+            "mouse": false,
+            "identicalReport": "18d21a9b96df879594bfbdbe94c50a90111437bd1da8f1b94b4e22cf6ce598d8",
+            "expiresUnchanged": true
+          },
+          {
+            "mouse": true,
+            "identicalReport": "18d21a9b96df879594bfbdbe94c50a90111437bd1da8f1b94b4e22cf6ce598d8",
+            "expiresUnchanged": true
+          }
+        ]
+      }
+    ]
+  },
+  "rotation": [
+    {
+      "scenario": "rotated-return",
+      "kind": "progress",
+      "focused": true,
+      "top": 137.90625,
+      "bottom": 181.90625,
+      "visible": true
+    },
+    {
+      "scenario": "rotated-return",
+      "kind": "history",
+      "focused": true,
+      "top": 137.515625,
+      "bottom": 181.515625,
+      "visible": true
+    },
+    {
+      "scenario": "rotated-return",
+      "kind": "progress",
+      "focused": true,
+      "top": 137.71875,
+      "bottom": 181.71875,
+      "visible": true
+    },
+    {
+      "scenario": "rotated-return",
+      "kind": "history",
+      "focused": true,
+      "top": 137.71875,
+      "bottom": 181.71875,
+      "visible": true
+    },
+    {
+      "scenario": "rotated-return",
+      "kind": "progress",
+      "focused": true,
+      "top": 138.40625,
+      "bottom": 182.40625,
+      "visible": true
+    },
+    {
+      "scenario": "rotated-return",
+      "kind": "history",
+      "focused": true,
+      "top": 138.015625,
+      "bottom": 182.015625,
+      "visible": true
+    },
+    {
+      "scenario": "rotated-return",
+      "kind": "progress",
+      "focused": true,
+      "top": 138.21875,
+      "bottom": 182.21875,
+      "visible": true
+    },
+    {
+      "scenario": "rotated-return",
+      "kind": "history",
+      "focused": true,
+      "top": 138.21875,
+      "bottom": 182.21875,
+      "visible": true
+    }
+  ],
+  "heldEscape": [
+    {
+      "heldEscape": true,
+      "freshCancel": true,
+      "draftPreserved": true
+    },
+    {
+      "heldEscape": true,
+      "freshCancel": true,
+      "draftPreserved": true
+    },
+    {
+      "heldEscape": true,
+      "freshCancel": true,
+      "draftPreserved": true
+    },
+    {
+      "heldEscape": true,
+      "freshCancel": true,
+      "draftPreserved": true
+    }
+  ],
+  "drafts": [
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "digest": "f77c8cf2e8dc822df3cf41592be34ea01d96b5af59c96b1e28fc4228ce6d12b3",
+      "passed": [
+        "busy-save",
+        "busy-clear",
+        "busy-newer",
+        "busy-removed",
+        "busy-complete",
+        "update-denied",
+        "pending-off",
+        "pending-exit",
+        "pending-resave",
+        "pending-newer",
+        "pending-finish",
+        "finish-escape",
+        "finish-close",
+        "finish-back",
+        "removed-at-finish",
+        "expired-stale-start",
+        "expired-refused",
+        "busy-intro",
+        "busy-confirm",
+        "expired-local",
+        "expired-open",
+        "expired-replaced",
+        "save-again",
+        "idle-clear",
+        "idle-edit",
+        "intro",
+        "finish",
+        "finish-saved",
+        "edit",
+        "go-back",
+        "next-question",
+        "disable",
+        "restart",
+        "repeat-restart",
+        "revised-restart",
+        "revised-resume",
+        "cleared-resume",
+        "exit-continue",
+        "exit-confirm",
+        "exit-repeat",
+        "large-exit",
+        "exit-large",
+        "large-receipt",
+        "refused-clear",
+        "refused-replaced",
+        "refused-finish",
+        "late-removal"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "digest": "f77c8cf2e8dc822df3cf41592be34ea01d96b5af59c96b1e28fc4228ce6d12b3",
+      "passed": [
+        "busy-save",
+        "busy-clear",
+        "busy-newer",
+        "busy-removed",
+        "busy-complete",
+        "update-denied",
+        "pending-off",
+        "pending-exit",
+        "pending-resave",
+        "pending-newer",
+        "pending-finish",
+        "finish-escape",
+        "finish-close",
+        "finish-back",
+        "removed-at-finish",
+        "expired-stale-start",
+        "expired-refused",
+        "busy-intro",
+        "busy-confirm",
+        "expired-local",
+        "expired-open",
+        "expired-replaced",
+        "save-again",
+        "idle-clear",
+        "idle-edit",
+        "intro",
+        "finish",
+        "finish-saved",
+        "edit",
+        "go-back",
+        "next-question",
+        "disable",
+        "restart",
+        "repeat-restart",
+        "revised-restart",
+        "revised-resume",
+        "cleared-resume",
+        "exit-continue",
+        "exit-confirm",
+        "exit-repeat",
+        "large-exit",
+        "exit-large",
+        "large-receipt",
+        "refused-clear",
+        "refused-replaced",
+        "refused-finish",
+        "late-removal"
+      ]
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "digest": "78d4988ffd871d34492727e97bb4113716834ce9a5837a835ca2a57a3ff1df55",
+      "passed": [
+        "busy-save",
+        "busy-clear",
+        "busy-newer",
+        "busy-removed",
+        "busy-complete",
+        "update-denied",
+        "pending-off",
+        "pending-exit",
+        "pending-resave",
+        "pending-newer",
+        "pending-finish",
+        "finish-escape",
+        "finish-close",
+        "finish-back",
+        "removed-at-finish",
+        "expired-stale-start",
+        "expired-refused",
+        "busy-intro",
+        "busy-confirm",
+        "expired-local",
+        "expired-open",
+        "expired-replaced",
+        "save-again",
+        "idle-clear",
+        "idle-edit",
+        "intro",
+        "finish",
+        "finish-saved",
+        "edit",
+        "go-back",
+        "next-question",
+        "disable",
+        "restart",
+        "repeat-restart",
+        "revised-restart",
+        "revised-resume",
+        "cleared-resume",
+        "exit-continue",
+        "exit-confirm",
+        "exit-repeat",
+        "large-exit",
+        "exit-large",
+        "large-receipt",
+        "refused-clear",
+        "refused-replaced",
+        "refused-finish",
+        "late-removal"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "digest": "78d4988ffd871d34492727e97bb4113716834ce9a5837a835ca2a57a3ff1df55",
+      "passed": [
+        "busy-save",
+        "busy-clear",
+        "busy-newer",
+        "busy-removed",
+        "busy-complete",
+        "update-denied",
+        "pending-off",
+        "pending-exit",
+        "pending-resave",
+        "pending-newer",
+        "pending-finish",
+        "finish-escape",
+        "finish-close",
+        "finish-back",
+        "removed-at-finish",
+        "expired-stale-start",
+        "expired-refused",
+        "busy-intro",
+        "busy-confirm",
+        "expired-local",
+        "expired-open",
+        "expired-replaced",
+        "save-again",
+        "idle-clear",
+        "idle-edit",
+        "intro",
+        "finish",
+        "finish-saved",
+        "edit",
+        "go-back",
+        "next-question",
+        "disable",
+        "restart",
+        "repeat-restart",
+        "revised-restart",
+        "revised-resume",
+        "cleared-resume",
+        "exit-continue",
+        "exit-confirm",
+        "exit-repeat",
+        "large-exit",
+        "exit-large",
+        "large-receipt",
+        "refused-clear",
+        "refused-replaced",
+        "refused-finish",
+        "late-removal"
+      ]
+    }
+  ],
+  "touch": [
+    {
+      "profile": "five",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "manifest": "f77c8cf2e8dc822df3cf41592be34ea01d96b5af59c96b1e28fc4228ce6d12b3",
+      "script": "2056c716235148b124f5575b3b282292bd8286ae5a4e79fb874f5aab9f1adcb7",
+      "loadedGuard": "964e7c5090d4b67b6bc3e7a7803d75145a840df3afac5af73cc797c47ecf9b8d",
+      "passed": [
+        "mouseStart",
+        "mouseNext",
+        "heldActivation",
+        "numericShortcuts",
+        "repeatStart",
+        "repeatResume",
+        "mouseResume",
+        "repeatStaleStart",
+        "shortNext",
+        "tallNext",
+        "tallOption",
+        "back",
+        "mouseBack",
+        "triple",
+        "edge",
+        "outside"
+      ],
+      "reports": [
+        {
+          "mouse": false,
+          "identicalReport": "a9e6cb229961c9ed74ef27f1322520bb8d4790906187ae0f523c7d9d1433c9d9",
+          "expiresUnchanged": true
+        },
+        {
+          "mouse": true,
+          "identicalReport": "a9e6cb229961c9ed74ef27f1322520bb8d4790906187ae0f523c7d9d1433c9d9",
+          "expiresUnchanged": true
+        }
+      ],
+      "gaps": [
+        [
+          "start-test",
+          "mouse",
+          [
+            0.20000000001164153
+          ]
+        ],
+        [
+          "next-question",
+          "mouse",
+          [
+            0.10000000000582077
+          ]
+        ],
+        [
+          "start",
+          "touch",
+          [
+            18.199999999982538
+          ]
+        ],
+        [
+          "resume",
+          "touch",
+          [
+            17.5
+          ]
+        ],
+        [
+          "resume",
+          "mouse",
+          [
+            0
+          ]
+        ],
+        [
+          "stale",
+          "touch",
+          [
+            8
+          ]
+        ],
+        [
+          "next-320-0",
+          "touch",
+          [
+            16
+          ]
+        ],
+        [
+          "next-390-0",
+          "touch",
+          [
+            16.39999999999418
+          ]
+        ],
+        [
+          "next-390-14",
+          "touch",
+          [
+            16.79999999998836
+          ]
+        ],
+        [
+          "back",
+          "touch",
+          [
+            16.199999999982538
+          ]
+        ],
+        [
+          "mouseBack",
+          "mouse",
+          [
+            0
+          ]
+        ],
+        [
+          "triple",
+          "touch",
+          [
+            208.60000000000582,
+            210.20000000001164
+          ]
+        ],
+        [
+          "edge",
+          "touch",
+          [
+            20.900000000023283
+          ]
+        ],
+        [
+          "outside",
+          "touch",
+          [
+            21.20000000001164
+          ]
+        ]
+      ]
+    },
+    {
+      "profile": "five",
+      "engine": "webkit",
+      "version": "26.0",
+      "manifest": "f77c8cf2e8dc822df3cf41592be34ea01d96b5af59c96b1e28fc4228ce6d12b3",
+      "script": "2056c716235148b124f5575b3b282292bd8286ae5a4e79fb874f5aab9f1adcb7",
+      "loadedGuard": "964e7c5090d4b67b6bc3e7a7803d75145a840df3afac5af73cc797c47ecf9b8d",
+      "passed": [
+        "mouseStart",
+        "mouseNext",
+        "heldActivation",
+        "numericShortcuts",
+        "repeatStart",
+        "repeatResume",
+        "mouseResume",
+        "repeatStaleStart",
+        "shortNext",
+        "tallNext",
+        "tallOption",
+        "back",
+        "mouseBack",
+        "triple",
+        "edge",
+        "outside"
+      ],
+      "reports": [
+        {
+          "mouse": false,
+          "identicalReport": "a9e6cb229961c9ed74ef27f1322520bb8d4790906187ae0f523c7d9d1433c9d9",
+          "expiresUnchanged": true
+        },
+        {
+          "mouse": true,
+          "identicalReport": "a9e6cb229961c9ed74ef27f1322520bb8d4790906187ae0f523c7d9d1433c9d9",
+          "expiresUnchanged": true
+        }
+      ],
+      "gaps": [
+        [
+          "start-test",
+          "mouse",
+          [
+            0
+          ]
+        ],
+        [
+          "next-question",
+          "mouse",
+          [
+            0
+          ]
+        ],
+        [
+          "start",
+          "touch",
+          [
+            29
+          ]
+        ],
+        [
+          "resume",
+          "touch",
+          [
+            3.999999999999986
+          ]
+        ],
+        [
+          "resume",
+          "mouse",
+          [
+            0
+          ]
+        ],
+        [
+          "stale",
+          "touch",
+          [
+            13
+          ]
+        ],
+        [
+          "next-320-0",
+          "touch",
+          [
+            4
+          ]
+        ],
+        [
+          "next-390-0",
+          "touch",
+          [
+            6
+          ]
+        ],
+        [
+          "next-390-14",
+          "touch",
+          [
+            5
+          ]
+        ],
+        [
+          "back",
+          "touch",
+          [
+            4
+          ]
+        ],
+        [
+          "mouseBack",
+          "mouse",
+          [
+            0
+          ]
+        ],
+        [
+          "triple",
+          "touch",
+          [
+            210,
+            210
+          ]
+        ],
+        [
+          "edge",
+          "touch",
+          [
+            28
+          ]
+        ],
+        [
+          "outside",
+          "touch",
+          [
+            29
+          ]
+        ]
+      ]
+    }
+  ],
+  "returns": [
+    {
+      "repeatedReturn": true,
+      "touch": false,
+      "x": 1182,
+      "y": 35,
+      "deliberateExit": true
+    },
+    {
+      "repeatedReturn": true,
+      "touch": true,
+      "x": 322,
+      "y": 30,
+      "deliberateExit": true
+    },
+    {
+      "repeatedReturn": true,
+      "touch": false,
+      "x": 1181,
+      "y": 35,
+      "deliberateExit": true
+    },
+    {
+      "repeatedReturn": true,
+      "touch": true,
+      "x": 321,
+      "y": 30,
+      "deliberateExit": true
+    }
+  ],
+  "heldLock": 4
+}

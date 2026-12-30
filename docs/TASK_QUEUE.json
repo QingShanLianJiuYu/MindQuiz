@@ -9536,7 +9536,7 @@
       "priority": "P2",
       "user_value": "竖屏选 D 后 Tab 到下一题或保留进度，转横屏焦点仍在屏外，可盲按触发保存或翻题。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "940841ff1690f9cb2392168698d465e7f268cb6e",
       "acceptance": [
         "320×568 和 568×320 双向切换，常规与两倍字号，键盘焦点留在原控件，控件完整可见可命中。",
@@ -9551,12 +9551,15 @@
         "docs/evidence/v443/rotation.json",
         "docs/evidence/v443/profiles.json",
         "docs/evidence/v443/windows.json",
-        "docs/evidence/v443/rollback/events.jsonl"
+        "docs/evidence/v443/rollback/events.jsonl",
+        "docs/evidence/v443/assert.mjs",
+        "docs/evidence/v443/quality-52720886993.json",
+        "docs/evidence/v443/owner-guide.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。Windows 八入口、Linux 三入口与升降级已通过，下一条 gh run view 52720886993。",
+      "next": "固定指南 375eeed。复查 node docs/evidence/v443/assert.mjs，真机签收独立保留。",
       "tested_code": "651ff4ec5e933a3b193ec7f0c00577c6eae74ed2"
     },
     {
