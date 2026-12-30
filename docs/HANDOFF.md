@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。V4.44 已推 85d3dc2、431cb32、f6c261a。查 52723013930、52723742941 及三入口。MQD-273 查 Windows 52724304186。MQD-274 先运行 node scripts/check-handoff.mjs HEAD，再读任务队列与 git status。
+**当前断点**　codex/mindquiz-development。V4.44 产品 85d3dc2，脚本 431cb32，指南 f6c261a。托管八入口与前台三入口、回退、四组报告旋屏已通过。MQD-272 下一条 gh run view 52723013930。273、274 已验。运行 node scripts/check-handoff.mjs HEAD 和 node docs/evidence/v444/assert.mjs 反查。
 
 **V4.25 实测**　查看[进度和连点](evidence/v425/README.md)，先查分支、工作树和在途运行。执行 `node --test tests/ci/product-storage.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs` 和 `node docs/evidence/v425/lookup/assert.mjs`。核对 MQD-240 与 241 两内核和清单再固定新版。旧版原目录仍可能同点误清。
 

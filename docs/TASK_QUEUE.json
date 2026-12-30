@@ -9582,12 +9582,18 @@
         "tests/ci/product-role-journey-browser.mjs"
       ],
       "evidence": [
-        "docs/evidence/v444/README.md"
+        "docs/evidence/v444/README.md",
+        "docs/evidence/v444/assert.mjs",
+        "docs/evidence/v444/report-rotation.json",
+        "docs/evidence/v444/profiles.json",
+        "docs/evidence/v444/owner-guide.json",
+        "docs/evidence/v444/rollback/events.jsonl",
+        "docs/evidence/v444/windows.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。修后四组和 52723013930 在途，复核重复触摸和两套交付清单。",
+      "next": "已实现待验证。64 次本地旋屏、工作区前台三入口、回退和托管八入口通过。核对 52723013930 两个作业。",
       "tested_code": "85d3dc2114ae4a22fcbbe7b1a88c0798506a47e8"
     },
     {
@@ -9598,7 +9604,7 @@
       "priority": "P2",
       "user_value": "本地存在但分支历史中没有的同字节脚本，现有两项测试都会通过。接手人仅凭分支可能无法取得固定文件。分两次推送还会暴露过渡的不匹配状态。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "f6c261a8934d167eec3699644905d78f31eac913",
       "acceptance": [
         "完整检出拒绝游离的同字节脚本或产品，正常 V4.43 与 V4.44 指南保持可验。",
@@ -9610,12 +9616,14 @@
         ".github/workflows/windows-delivery.yml"
       ],
       "evidence": [
-        "docs/QA.md"
+        "docs/QA.md",
+        "docs/evidence/v444/windows-history.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。双负样本、双版本正对照及一次本地快进已验。检查 Windows 完整检出后 3 项与八入口。"
+      "next": "完整检出 3/3 和 Windows 八项已核对。仅本地新建的一对脚本、指南提交可成套快进。",
+      "tested_code": "7b7992e9c6cb8412bb451a75fbbed4401d5ab58b"
     },
     {
       "id": "MQD-274",
@@ -9625,7 +9633,7 @@
       "priority": "P2",
       "user_value": "7b7992e 的 QA 被队列覆盖，git diff --check 未拦截，导致仅凭分支难以查找旧证据。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "cfe464e8420e7412f26d0d43da4993c9117f419e",
       "acceptance": [
         "复用真实错误提交，指出 QA.md，修复版通过。",
@@ -9644,7 +9652,8 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。旧错误和修正版本、隔离索引已验。提交后从远端跟踪引用复核。"
+      "next": "交接时运行 node scripts/check-handoff.mjs --staged 和 git diff --cached --stat。",
+      "tested_code": "c861961fffb9bbb636880a8b5c0863442c078f42"
     }
   ]
 }
