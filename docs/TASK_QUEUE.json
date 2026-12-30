@@ -9307,7 +9307,7 @@
       ],
       "status": "RUNNING",
       "started_from": "cf05fc54d4d95722f85c966a59c5ce02fd74287a",
-      "tested_code": null,
+      "tested_code": "c8de662a6fd190fed7d927e40e75b178e135027d",
       "acceptance": [
         "保留顺序测试，另以真实指针编号证实双重按下先于点击，开始与续答不改答案。",
         "验证取消、键盘、不同坐标、兼容鼠标点击和分享同位控制。"
@@ -9327,6 +9327,38 @@
       "blocker": null,
       "unblock_when": null,
       "next": "已实现待验证。三组交错已保住 B 和草稿，需最终顺序矩阵、两页冲突、分享及更新固定体验。"
+    },
+    {
+      "id": "MQD-266",
+      "stage": "V4.39",
+      "title": "固定连续作答和分享保护并核对回退",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "V4.38 窄窗口连续操作可能改写答案或误选角色，需将实测修复带入固定入口。",
+      "depends_on": [
+        "MQD-264",
+        "MQD-265"
+      ],
+      "status": "RUNNING",
+      "started_from": "c8de662a6fd190fed7d927e40e75b178e135027d",
+      "tested_code": null,
+      "acceptance": [
+        "干净复建六套，逐文件比对，独立工作台及同屏练习分开核对。",
+        "保留 V4.38 回退，核对清单、脚本、最终指南、八入口和三入口实启停。",
+        "复验同址升级回退、答题、分享及两页冲突，区分托管、实机和本人签收。"
+      ],
+      "files": [
+        "docs/RC15.md",
+        "docs/evidence/v439/profiles.json",
+        "scripts/candidate-delivery/Rebuild-MindQuiz.ps1"
+      ],
+      "evidence": [
+        "docs/evidence/v439/profiles.json"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "核对固定脚本 SHA-256 和指南，按实际回执验 Windows、前台及回退。"
     }
   ]
 }
