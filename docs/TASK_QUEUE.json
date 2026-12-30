@@ -9616,6 +9616,35 @@
       "blocker": null,
       "unblock_when": null,
       "next": "已实现待验证。双负样本、双版本正对照及一次本地快进已验。检查 Windows 完整检出后 3 项与八入口。"
+    },
+    {
+      "id": "MQD-274",
+      "stage": "V4.44",
+      "title": "交接提交前直接核对暂存文档和队列",
+      "track": "A",
+      "priority": "P2",
+      "user_value": "7b7992e 的 QA 被队列覆盖，git diff --check 未拦截，导致仅凭分支难以查找旧证据。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "cfe464e8420e7412f26d0d43da4993c9117f419e",
+      "acceptance": [
+        "复用真实错误提交，指出 QA.md，修复版通过。",
+        "暂存内容和工作区不同时只检查指定快照，无写入，不装钩子。",
+        "拒绝重复任务、未知依赖和验收无证据。"
+      ],
+      "files": [
+        "scripts/check-handoff.mjs",
+        "docs/QA.md",
+        "tests/ci/handoff.test.mjs"
+      ],
+      "evidence": [
+        "docs/QA.md",
+        "tests/ci/handoff.test.mjs"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。旧错误和修正版本、隔离索引已验。提交后从远端跟踪引用复核。"
     }
   ]
 }
