@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { startInternalCandidate } from '../../scripts/serve-internal-candidate.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -6,14 +9,19 @@ import { startWorkbenchCandidate } from '../../scripts/build-workbench-candidate
 
 const [target, folder, ...extra] = process.argv.slice(2);
 const shop = target === '--candidate';
-assert.ok(target && !extra.length && (shop ? folder : !folder),
-  'Usage: node tests/ci/product-short-screen-browser.mjs <five> | --candidate <night-shop>');
+const internal = target === '--v32';
+assert.ok(target && !extra.length && (shop || internal ? folder : !folder),
+  'Usage: node tests/ci/product-short-screen-browser.mjs <five> | --v32 <v32> | --candidate <night-shop>');
 const require = createRequire(process.env.QA_BROWSER_DIR
   ? resolve(process.env.QA_BROWSER_DIR, 'package.json') : import.meta.url);
 const { chromium, webkit } = require('playwright');
 const engine = process.env.MQ_INTERNAL_WEBKIT === '1' ? webkit : chromium;
 const executablePath = engine === webkit ? process.env.MQ_WEBKIT_EXECUTABLE : process.env.MQ_CHROMIUM_EXECUTABLE;
-const site = shop ? await startWorkbenchCandidate(folder) : await startCandidateArtifact({ root: resolve(target) });
+async function serveV32() {
+  const server = await startInternalCandidate(resolve(folder), { profile: 'v32' });
+  return { ...server, url: server.origin + '/candidate/' };
+}
+const site = internal ? await serveV32() : shop ? await startWorkbenchCandidate(folder) : await startCandidateArtifact({ root: resolve(target) });
 
 // A bounding box alone misses options covered by a sticky action bar.
 function measure(target) {
@@ -249,9 +257,64 @@ async function rotate(browser) {
   }
 }
 
+// Keyboard focus must still identify the action that Space or Enter would
+// trigger. Do not scroll or refocus after changing orientation.
+async function rotateControls(browser) {
+  const portrait = { width: 320, height: 568 }, landscape = { width: 568, height: 320 };
+  const misses = [];
+  const script = await readFile(resolve(internal ? folder : target, 'js/quizModal.js'));
+  console.log(JSON.stringify({ version: browser.version(), quizModal: createHash('sha256').update(script).digest('hex') }));
+  for (const percent of [100, 200]) for (const target of ['next-question', 'candidate-draft']) {
+    const page = await browser.newPage({ viewport: portrait, reducedMotion: 'reduce' });
+    page.setDefaultTimeout(6000);
+    try {
+      const response = page.waitForResponse(r => r.url() === site.origin + '/js/quizModal.js');
+      await page.goto(site.url + 'tests/spirit-animal');
+      assert.ok(script.equals(await (await response).body()));
+      await page.evaluate(size => { document.documentElement.style.fontSize = size + '%'; }, percent);
+      await page.evaluate(() => document.fonts.ready);
+      const action = name => page.locator('[data-action="' + name + '"]');
+      await action('start-test').press('Enter');
+      const choice = page.locator('[data-option-id="A-01-D"]');
+      await choice.press('Enter');
+      await page.keyboard.press('Tab');
+      if (target === 'candidate-draft') await page.keyboard.press('Tab');
+      const control = await action(target).elementHandle();
+      const focused = () => control.evaluate(node => document.activeElement === node && node.matches(':focus-visible'));
+      assert.ok(await focused());
+      for (const viewport of [landscape, portrait]) {
+        await page.setViewportSize(viewport);
+        await page.waitForFunction(({ width, height }) => innerWidth === width && innerHeight === height, viewport);
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+        const box = await measure(control);
+        const result = { engine: engine.name(), target, percent, viewport, focused: await focused(), box };
+        console.log(JSON.stringify(result));
+        if (!result.focused || !box.visible) misses.push(result);
+        assert.equal(await choice.getAttribute('aria-pressed'), 'true');
+        assert.equal(await action('candidate-draft').isChecked(), false);
+        assert.equal(await page.evaluate(() => localStorage.getItem('mindquiz.p02-r01.draft.spirit-animal')), null);
+      }
+      if (target === 'candidate-draft') {
+        await page.keyboard.press('Space');
+        await page.getByText('本机已保存进度', { exact: false }).waitFor();
+        assert.deepEqual(await page.evaluate(() =>
+          JSON.parse(localStorage.getItem('mindquiz.p02-r01.draft.spirit-animal')).choices), { 'A-01': 'A-01-D' });
+      } else {
+        await page.keyboard.press('Enter');
+        assert.equal(await page.locator('[data-quiz-current]').innerText(), '2');
+        assert.equal(await page.locator('[data-option-index][aria-pressed=true]').count(), 0);
+      }
+    } finally {
+      await page.close();
+    }
+  }
+  assert.deepEqual(misses, []);
+}
+
 let browser;
 try {
   browser = await engine.launch({ executablePath });
+  if (!shop) await rotateControls(browser);
   await rotate(browser);
   await largeType(browser);
   for (const [width, height] of [[320, 568], [375, 667], [360, 740], [390, 844]]) await journey(browser, width, height);

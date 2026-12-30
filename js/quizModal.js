@@ -1,11 +1,15 @@
-// A resize can leave keyboard focus on an invisible answer. Limit recovery
+// A resize can leave keyboard focus on an invisible answer or action. Limit recovery
 // to orientation changes, with one listener per document and no panel references.
 globalThis.matchMedia?.('(orientation: landscape)')?.addEventListener?.('change', () => {
-  const option = document.activeElement;
-  if (!option?.matches('.mq-product .mq-option:focus-visible')) return;
-  const { top, bottom } = option.getBoundingClientRect();
+  const control = document.activeElement;
+  if (!control?.matches(
+    '.mq-product :is(.mq-option, .mq-quiz-actions button, [data-action="candidate-draft"]):focus-visible'
+  )) return;
+  // Bring the checkbox description into view with the input.
+  const target = control.closest('label') ?? control;
+  const { top, bottom } = target.getBoundingClientRect();
   if (top < 0 || bottom > innerHeight) {
-    option.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+    target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
   }
 });
 
