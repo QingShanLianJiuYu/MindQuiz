@@ -134,20 +134,27 @@ export function guardQuizAdvanceTap(content, openerSelector) {
     // the same finger or mouse. No question number changes on that path.
     const entry = !question && (action === 'start-test' || action === 'resume-test' ||
       action === 'restart-test' || action === 'retry-test');
-    const moved = previousMove?.jump || (previousMove?.entry && entry) ||
-      (trustedTouch && question && previousMove && !previousMove.opener && previousMove.question !== question);
+    // Only group native mouse multi-clicks. Two quick independent clicks
+    // can be deliberate, even when the next answer occupies the same spot.
+    const multiClick = down.pointerType === 'mouse' && event.detail > 1;
+    const changedQuestion = (trustedTouch || multiClick) && question && previousMove &&
+      !previousMove.opener && previousMove.question !== question;
+    const moved = previousMove?.jump || (previousMove?.entry && entry) || changedQuestion;
     // A system double-click may span more than the touch window.
     const repeatedOpener = previousMove?.opener && event.detail > 1;
     const repeated = moved && (previousMove?.opener && action === 'restart-test'
       ? consumeRepeatedPress(previousMove, down, event)
-      : (repeatedOpener || event.timeStamp - previousMove.timeStamp <= repeatWindowMs)
+      : (repeatedOpener || (changedQuestion && multiClick) || event.timeStamp - previousMove.timeStamp <= repeatWindowMs)
           && sameTouchPoint(previousMove, down));
     if (repeated) {
       event.preventDefault();
       event.stopImmediatePropagation();
       // Pointerdown may already have focused Clear. Do not leave the next
       // Enter on an action that the user has never deliberately selected.
-      if (previousMove.opener) content.querySelector('[data-quiz-heading]')?.focus({ preventScroll: true });
+      // Compare each tap to the last blocked one, but keep the original
+      // coordinates. A slow drift must not swallow a deliberate answer.
+      if (changedQuestion) previousMove.timeStamp = event.timeStamp;
+      if (previousMove.opener || changedQuestion) content.querySelector('[data-quiz-heading]')?.focus({ preventScroll: true });
       previousMove.jump?.focus({ preventScroll: true });
       return;
     }
@@ -156,7 +163,7 @@ export function guardQuizAdvanceTap(content, openerSelector) {
     const jump = suggestion || action === 'candidate-report-actions'
       ? reportJumpTarget(content, suggestion ? control.dataset.winnerKey : undefined) : null;
     const movesQuiz = question && (action === 'next-question' || action === 'go-back');
-    previousMove = jump || entry || (trustedTouch && movesQuiz)
+    previousMove = jump || entry || movesQuiz
       ? { question, entry, jump, suggestion, timeStamp: event.timeStamp, clientX: down.clientX, clientY: down.clientY }
       : undefined;
   }, { capture: true });

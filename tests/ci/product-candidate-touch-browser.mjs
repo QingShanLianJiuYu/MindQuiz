@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -16,6 +17,113 @@ const executablePath = engine === webkit ? process.env.MQ_WEBKIT_EXECUTABLE : pr
 const root = resolve(artifact);
 const site = profile === 'five' ? await startCandidateArtifact({ root }) : await startInternalCandidate(root, { profile });
 let browser;
+const digest = data => createHash('sha256').update(data).digest('hex');
+const guard = digest(await readFile(join(root, 'js/quizModal.js')));
+const manifest = digest(await readFile(join(root, profile === 'five' ? 'artifact-manifest.json' : 'internal-manifest.json')));
+const script = digest(await readFile(new URL(import.meta.url)));
+
+async function verifyLoaded() {
+  const page = await browser.newPage();
+  try {
+    const loaded = page.waitForResponse(r => new URL(r.url()).pathname.endsWith('/js/quizModal.js'));
+    await page.goto(site.origin + '/candidate/tests/spirit-animal/');
+    const response = await loaded;
+    assert.equal(response.status(), 200);
+    const loadedGuard = digest(await response.body());
+    assert.equal(loadedGuard, guard);
+    console.log(JSON.stringify({ profile, engine: engine.name(), version: browser.version(), manifest, script, loadedGuard }));
+  } finally { await page.close(); }
+}
+
+// Observe the actual event targets, including WebKit's compatibility mouse
+// clicks. Do not poll the browser between the presses.
+async function observe(page) {
+  await page.evaluate(() => {
+    window.presses = [];
+    const label = el => el?.closest('[data-option-id]')?.dataset.optionId ||
+      el?.closest('[data-action]')?.dataset.action || (el?.matches('[data-quiz-heading]') ? 'heading' : el?.tagName);
+    for (const type of ['pointerdown', 'click']) {
+      document.addEventListener(type, e => {
+        if (e.isTrusted) window.presses.push({
+          type, pointer: e.pointerType, detail: e.detail, x: e.clientX, y: e.clientY,
+          time: e.timeStamp, target: label(e.target), focus: label(document.activeElement),
+          question: document.querySelector('[data-quiz-current]')?.textContent ?? null,
+        });
+      }, true);
+    }
+  });
+}
+
+async function trace(page, scenario, input, count = 2) {
+  const events = await page.evaluate(() => window.presses);
+  const clicks = events.filter(e => e.type === 'click');
+  const gaps = clicks.slice(1).map((c, i) => c.time - clicks[i].time);
+  console.log(JSON.stringify({ profile, engine: engine.name(), scenario, input, events, gaps }));
+  assert.equal(events.length, count * 2, 'Missing trusted press');
+  for (let i = 0; i < count; i++) {
+    assert.equal(events[i * 2].type, 'pointerdown');
+    assert.equal(events[i * 2].pointer, input);
+    assert.equal(events[i * 2 + 1].type, 'click');
+  }
+  if (input === 'touch') assert.ok(gaps.every(ms => ms >= 0 && ms <= 350), 'Outside repeat window');
+  return clicks;
+}
+
+async function headingAndAnswer(page, question, answered, option) {
+  const modal = page.locator('#modal-content');
+  assert.equal(await modal.locator('[data-quiz-current]').innerText(), String(question));
+  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement));
+  await page.keyboard.press('Enter');
+  assert.equal(await modal.locator('[data-quiz-current]').innerText(), String(question));
+  assert.equal(await modal.locator('[data-quiz-answered]').innerText(), String(answered));
+  assert.deepEqual(await modal.locator('[data-option-id][aria-pressed=true]').evaluateAll(
+    nodes => nodes.map(n => n.dataset.optionId)), option ? [option] : []);
+}
+
+async function repeatedInput(kind) {
+  const back = kind === 'back';
+  const page = await browser.newPage({ viewport: back ? { width: 320, height: 450 } : { width: 375, height: 667 },
+    hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  try {
+    const action = key => page.locator('[data-action="' + key + '"]');
+    await page.goto(site.origin + '/candidate/tests/spirit-animal/');
+    if (back) {
+      await action('start-test').tap();
+      await page.locator('[data-option-id="A-01-C"]').tap();
+      await action('next-question').tap();
+      await page.locator('[data-option-id="A-02-B"]').tap();
+    }
+    const name = back ? 'go-back' : 'start-test';
+    const button = action(name);
+    await button.scrollIntoViewIfNeeded();
+    const box = await button.boundingBox();
+    const x = Math.floor(box.x + box.width / 2), y = Math.floor(box.y + box.height / 2);
+    const dx = kind === 'outside' ? 7 : kind === 'edge' ? 6 : 0;
+    const triple = kind === 'triple';
+    await observe(page);
+    await page.touchscreen.tap(x, y);
+    if (triple) await page.waitForTimeout(175);
+    await page.touchscreen.tap(x + dx, y);
+    if (triple) {
+      await page.waitForTimeout(175);
+      await page.touchscreen.tap(x, y);
+    }
+    const hits = await trace(page, kind, 'touch', triple ? 3 : 2);
+    assert.equal(hits[0].target, name);
+    const landed = back ? 'A-01-B' : 'A-01-D';
+    assert.ok(hits.slice(1).every(hit => hit.target === landed && hit.question === '1'));
+    if (triple) assert.ok(hits[2].time - hits[0].time > 350);
+    const option = page.locator('[data-option-id="' + landed + '"]');
+    if (dx !== 7) {
+      await headingAndAnswer(page, 1, back ? 2 : 0, back ? 'A-01-C' : null);
+      await page.waitForTimeout(410);
+      await page.touchscreen.tap(x, y);
+    }
+    assert.equal(await option.getAttribute('aria-pressed'), 'true');
+  } finally { await page.close(); }
+}
+
+
 async function heldActivation() {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   const action = name => page.locator('[data-action="' + name + '"]');
@@ -133,6 +241,43 @@ async function numericShortcuts() {
   } finally { await page.close(); }
 }
 
+// A narrow desktop window puts an answer under Start or Next on redraw.
+async function mouseAdvance(id, width, height, move) {
+  const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+  try {
+    const modal = page.locator('#modal-content');
+    const action = name => modal.locator('[data-action="' + name + '"]');
+    await page.goto(site.origin + '/candidate/tests/' + id + '/');
+    const next = move === 'next-question';
+    if (next) {
+      await action('start-test').press('Enter');
+      await modal.locator('[data-option-index="0"]').press('Enter');
+    }
+    const target = action(move);
+    await target.scrollIntoViewIfNeeded();
+    const box = await target.boundingBox();
+    const x = Math.floor(box.x + box.width / 2), y = Math.floor(box.y + box.height / 2);
+    await observe(page);
+    await page.mouse.dblclick(x, y);
+    const hits = await trace(page, move, 'mouse');
+    assert.equal(hits[0].target, move);
+    assert.equal(hits[0].detail, 1);
+    assert.equal(hits[1].detail, 2);
+    assert.match(hits[1].target, /-D$/);
+    assert.equal(hits[1].question, next ? '2' : '1');
+    assert.equal(await modal.locator('[data-quiz-current]').innerText(), next ? '2' : '1');
+    const picked = modal.locator('[data-option-index][aria-pressed="true"]');
+    assert.equal(await picked.count(), 0, 'Double-click answered a new question');
+    assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement));
+    await page.keyboard.press('Enter');
+    assert.equal(await modal.locator('[data-quiz-answered]').innerText(), next ? '1' : '0');
+    await page.mouse.click(x, y);
+    assert.equal(await picked.count(), 1);
+    assert.equal(await modal.locator('[data-quiz-answered]').innerText(), next ? '2' : '1');
+    console.log(JSON.stringify({ profile, engine: engine.name(), mouseAdvance: move, width, deliberate: true }));
+  } finally { await page.close(); }
+}
+
 async function repeatStart() {
   const viewport = { width: 375, height: 667 };
   const page = await browser.newPage({ viewport, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
@@ -158,8 +303,10 @@ async function repeatStart() {
         }, { capture: true });
       }
     }, point);
+    await observe(page);
     await page.touchscreen.tap(...point);
     await page.touchscreen.tap(...point);
+    await trace(page, 'start', 'touch');
     const events = await page.evaluate(() => window.startEvents);
     const touches = events.filter(event => event.type === 'pointerdown');
     const clicks = events.filter(event => event.type === 'click');
@@ -185,7 +332,8 @@ async function repeatStart() {
 const draftKey = 'mindquiz.p02-r01.draft.spirit-animal';
 const readDraft = page => page.evaluate(key => localStorage.getItem(key), draftKey);
 
-async function saveTwoAnswers(page) {
+async function saveTwoAnswers(page, mouse = false) {
+  const press = button => mouse ? button.click() : button.tap();
   const modal = page.locator('#modal-content');
   const action = name => modal.locator(`[data-action="${name}"]`).first();
   const option = id => modal.locator(`[data-option-id="${id}"]`);
@@ -198,40 +346,79 @@ async function saveTwoAnswers(page) {
     return raw;
   };
   await page.goto(site.origin + '/candidate/tests/spirit-animal/');
-  await action('start-test').tap();
-  await action('candidate-draft').tap();
+  await press(action('start-test'));
+  await press(action('candidate-draft'));
   // Opt-in announces success. Later questions redraw the panel, so check
   // the completed write itself after every transition.
   await modal.locator('[data-candidate-draft-status]').filter({ hasText: '本机已保存进度' }).waitFor();
   await saved('A-01', {});
-  await option('A-01-C').tap();
+  await press(option('A-01-C'));
   await saved('A-01', { 'A-01': 'A-01-C' });
-  await action('next-question').tap();
+  await press(action('next-question'));
   await saved('A-02', { 'A-01': 'A-01-C' });
-  await option('A-02-B').tap();
+  await press(option('A-02-B'));
   return saved('A-02', { 'A-01': 'A-01-C', 'A-02': 'A-02-B' });
 }
 
-async function repeatResume() {
+async function finishDraft(page, mouse) {
+  const modal = page.locator('#modal-content');
+  const press = el => mouse ? el.click() : el.tap();
+  const action = name => modal.locator('[data-action="' + name + '"]');
+  await page.reload();
+  await press(action('resume-test'));
+  const idle = () => modal.locator('.mq-draft:not([aria-busy="true"])').waitFor();
+  await idle();
+  assert.equal(await modal.locator('[data-option-id="A-02-B"]').getAttribute('aria-pressed'), 'true');
+  for (const n of '21422313') {
+    await press(action('next-question'));
+    await idle();
+    await press(modal.locator('[data-option-index="' + (Number(n) - 1) + '"]'));
+    await idle();
+  }
+  await press(action('next-question'));
+  const entry = modal.locator('[data-result-key]');
+  await modal.locator('.mq-report-heading').waitFor();
+  const report = await entry.allTextContents();
+  assert.ok(report.length && report.every(body => body.includes('分')));
+  assert.equal(await readDraft(page), null);
+  return report;
+}
+
+async function repeatResume(mouse = false) {
   const viewport = { width: 320, height: 568 };
-  const page = await browser.newPage({ viewport, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  const page = await browser.newPage({ viewport, hasTouch: !mouse, isMobile: !mouse, reducedMotion: 'reduce' });
   const modal = page.locator('#modal-content');
   try {
-    const before = await saveTwoAnswers(page);
+    const before = await saveTwoAnswers(page, mouse);
     await page.reload();
     const resume = modal.locator('[data-action="resume-test"]');
     await resume.scrollIntoViewIfNeeded();
     const box = await resume.boundingBox();
     const point = [Math.floor(box.x + box.width / 2), Math.floor(box.y + box.height - 4)];
-    await page.touchscreen.tap(...point);
-    const target = await page.evaluate(([x, y]) =>
-      document.elementFromPoint(x, y)?.closest('[data-option-id]')?.dataset.optionId, point);
-    assert.equal(target, 'A-02-A', 'the repeated touch would land on another answer');
-    await page.touchscreen.tap(...point);
+    await observe(page);
+    if (mouse) await page.mouse.dblclick(...point);
+    else {
+      await page.touchscreen.tap(...point);
+      await page.touchscreen.tap(...point);
+    }
+    const hits = await trace(page, 'resume', mouse ? 'mouse' : 'touch');
+    assert.deepEqual(hits.map(h => h.target), ['resume-test', 'A-02-A']);
+    assert.equal(hits[1].question, '2');
+    const gap = hits[1].time - hits[0].time;
+    if (mouse) assert.equal(hits[1].detail, 2);
+    else assert.ok(gap <= 350, JSON.stringify(hits));
+    await headingAndAnswer(page, 2, 2, 'A-02-B');
     await modal.locator('.mq-draft:not([aria-busy="true"])').waitFor();
-    assert.equal(await modal.locator('[data-option-id="A-02-B"]').getAttribute('aria-pressed'), 'true');
+    await page.evaluate(key => navigator.locks.request(key, () => {}), draftKey);
     assert.equal(await readDraft(page), before);
-    console.log(JSON.stringify({ profile, engine: engine.name(), viewport, repeatResume: true, draftPreserved: true, result: 'pass' }));
+    const report = await finishDraft(page, mouse);
+    const control = await browser.newPage({ viewport, hasTouch: !mouse, isMobile: !mouse, reducedMotion: 'reduce' });
+    try {
+      await saveTwoAnswers(control, mouse);
+      assert.deepEqual(report, await finishDraft(control, mouse));
+      console.log(JSON.stringify({ mouse, identicalReport: digest(JSON.stringify(report)), expiresUnchanged: true }));
+    } finally { await control.close(); }
+    console.log(JSON.stringify({ profile, engine: engine.name(), viewport, repeatResume: true, mouse, gap, draftPreserved: true, result: 'pass' }));
   } finally {
     await page.close();
   }
@@ -267,11 +454,13 @@ async function repeatStaleStart() {
       }, { capture: true });
       return [Math.floor(box.x + box.width / 2), Math.floor(box.y + box.height / 2)];
     });
+    await observe(page);
     await page.touchscreen.tap(...point);
-    const target = await page.evaluate(([x, y]) =>
-      document.elementFromPoint(x, y)?.closest('[data-action]')?.dataset.action, point);
-    assert.equal(target, 'restart-test', 'The stale Start must be replaced by the Clear action under the finger');
     await page.touchscreen.tap(...point);
+    const [first, second] = await trace(page, 'stale', 'touch');
+    const target = second.target;
+    assert.equal(first.target, 'start-test');
+    assert.equal(target, 'restart-test');
     const touches = await page.evaluate(() => window.startTouches);
     assert.deepEqual(touches.map(([action]) => action), ['start-test', 'restart-test']);
     const gap = touches[1][1] - touches[0][1];
@@ -307,12 +496,16 @@ async function repeatNext(width, height) {
   await next.scrollIntoViewIfNeeded();
   const bounds = await next.boundingBox();
   const point = [bounds.x + bounds.width / 2, bounds.y + bounds.height / 2];
+  await observe(page);
   await page.touchscreen.tap(...point);
-  const newTarget = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('[data-action]')?.dataset.action, point);
-  // The shorter screen hits a button directly. On a taller screen Chromium
-  // can adjust a touch in the gap onto the last option of the new question.
-  if (width === 320) assert.equal(newTarget, 'select-option', 'The second tap must actually hit an option in the newly drawn question.');
   await page.touchscreen.tap(...point);
+  const hits = await trace(page, 'next-' + width, 'touch');
+  assert.equal(hits[0].target, 'next-question');
+  // The taller screen may hit a gap. Only the short case proves an answer hit.
+  if (width === 320) {
+    assert.match(hits[1].target, /-D$/);
+    await headingAndAnswer(page, 2, 1, null);
+  }
   assert.equal(await question.innerText(), '2');
   assert.equal(await answered.innerText(), '1', 'A tap intended for Next must never record an answer on the newly drawn question.');
   assert.equal(await selected.count(), 0);
@@ -333,13 +526,27 @@ async function repeatNext(width, height) {
 
 try {
   browser = await engine.launch({ executablePath });
-  await heldActivation();
-  await numericShortcuts();
-  await repeatStart();
-  await repeatResume();
-  await repeatStaleStart();
-  await repeatNext(320, 600);
-  await repeatNext(390, 844);
+  await verifyLoaded();
+  const failures = [];
+  const scenarios = {
+    mouseStart: () => mouseAdvance('spirit-animal', 375, 667, 'start-test'),
+    mouseNext: () => mouseAdvance('communication-style', 320, 600, 'next-question'),
+    heldActivation, numericShortcuts, repeatStart, repeatResume,
+    mouseResume: () => repeatResume(true), repeatStaleStart,
+    shortNext: () => repeatNext(320, 600), tallNext: () => repeatNext(390, 844),
+    back: () => repeatedInput('back'), triple: () => repeatedInput('triple'),
+    edge: () => repeatedInput('edge'), outside: () => repeatedInput('outside'),
+  };
+  for (const [name, run] of Object.entries(scenarios)) {
+    try {
+      await run();
+      console.log(JSON.stringify({ name, passed: true }));
+    } catch (error) {
+      console.error(JSON.stringify({ name, passed: false, reason: error.message }));
+      failures.push(error);
+    }
+  }
+  if (failures.length) throw new AggregateError(failures, 'Candidate interaction failures');
 } finally {
   await browser?.close();
   await site.close();

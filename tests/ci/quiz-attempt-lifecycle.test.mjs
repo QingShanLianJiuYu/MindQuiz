@@ -80,7 +80,7 @@ test('a stale attempt cannot replace a new attempt timer', ({ mock }) => {
 test('a rapid repeat on Next compares raw touch positions even when the click is relocated', () => {
   function blocked({ down = {}, click = {}, cancel = false, question = '2', first = 'next-question', second = 'select-option' } = {}) {
     const listeners = {};
-    const current = { textContent: '1' };
+    const current = { textContent: '1', focus() {} };
     guardQuizAdvanceTap({
       addEventListener(name, handler) { listeners[name] = handler; },
       querySelector() { return current; },
@@ -236,4 +236,36 @@ test('a second press after locating a suggestion cannot copy, save or move focus
   assert.equal(repeat('candidate-copy-action', { delay: 600 }).stopped, false);
   assert.equal(repeat('candidate-save', { delay: 600, detail: 2 }).stopped, true);
   assert.equal(repeat('candidate-save', { from: 'candidate-report-actions' }).focused, 'tools');
+});
+
+test('question repeat time slides, radius stays anchored and only native mouse multi-clicks count', () => {
+  function series(pointerType, presses) {
+    const listeners = {};
+    const question = { textContent: '1' };
+    let focuses = 0;
+    guardQuizAdvanceTap({
+      addEventListener(name, handler) { listeners[name] = handler; },
+      querySelector(selector) {
+        if (selector === '[data-quiz-heading]') return { focus() { focuses++; } };
+        return question;
+      },
+    });
+    const result = [[0, 0, 1], ...presses].map(([timeStamp, clientX, detail], index) => {
+      let blocked = false;
+      const event = { timeStamp, clientX, clientY: 30, pointerType, pointerId: 1, detail,
+        isTrusted: true, preventDefault() {}, stopImmediatePropagation() { blocked = true; },
+        target: { closest: () => ({ dataset: { action: index ? 'select-option' : 'next-question' } }) } };
+      listeners.pointerdown(event);
+      listeners.click(event);
+      question.textContent = '2';
+      return blocked;
+    });
+    assert.equal(focuses, result.filter(Boolean).length);
+    return result.slice(1);
+  }
+  assert.deepEqual(series('touch', [[200, 3, 1], [400, 6, 1], [600, 7, 1]]), [true, true, false]);
+  assert.deepEqual(series('touch', [[350, 6, 1], [701, 6, 1]]), [true, false]);
+  assert.deepEqual(series('mouse', [[400, 6, 2], [600, 0, 3]]), [true, true]);
+  assert.deepEqual(series('mouse', [[100, 0, 1]]), [false]);
+  assert.deepEqual(series('mouse', [[100, 7, 2]]), [false]);
 });
