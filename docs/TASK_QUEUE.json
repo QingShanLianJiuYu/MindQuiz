@@ -3670,7 +3670,7 @@
         "tests/ci/candidate-delivery-windows.ps1",
         "docs/RC15.md"
       ],
-      "tested_code": "c8de662a6fd190fed7d927e40e75b178e135027d",
+      "tested_code": "dddcbfd018f43495114c6dfc8f2f1e2996254403",
       "evidence": [
         "docs/evidence/v32/final/delivery.json",
         "docs/evidence/v32/final/private-delivery-status.json",
@@ -3699,16 +3699,17 @@
         "docs/evidence/v436/owner-guide.json",
         "docs/evidence/v437/owner-guide.json",
         "docs/evidence/v438/owner-guide.json",
-        "docs/evidence/v439/owner-guide.json"
+        "docs/evidence/v439/owner-guide.json",
+        "docs/evidence/v440/owner-guide.json"
       ],
       "attempts": 4,
       "blocker": "尚无负责人在本人 Windows 设备复建、启动与停止的实测记录。未授权向外传送 ZIP。",
       "unblock_when": "本人在获准设备按固定脚本复建，核对清单并反馈启动与停止，或明确指定内部制品、收件人和私有目的地后执行交付、核对摘要与接收。两条路径分别记录。",
       "next": "按 docs/RC15.md 首段运行 five 并依 RC10 核对本人反馈。运行反馈与外部 ZIP 接收分别记录。",
       "current_rebuild": {
-        "script": "47dbb249d20ecc23e33aa8f5c6df529822b5273b",
-        "source": "c8de662a6fd190fed7d927e40e75b178e135027d",
-        "checks": "docs/evidence/v439/owner-guide.json",
+        "script": "40ecc479d6a96bd4e2fbd31207bab43a5fb3bd17",
+        "source": "dddcbfd018f43495114c6dfc8f2f1e2996254403",
+        "checks": "docs/evidence/v440/owner-guide.json",
         "owner_received": false
       }
     },
