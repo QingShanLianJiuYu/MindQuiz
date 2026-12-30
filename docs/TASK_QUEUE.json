@@ -9556,7 +9556,7 @@
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。Windows 八入口及回退通过。查 52720886993 和 Linux 三入口。",
+      "next": "已实现待验证。Windows 八入口、Linux 三入口与升降级已通过，下一条 gh run view 52720886993。",
       "tested_code": "651ff4ec5e933a3b193ec7f0c00577c6eae74ed2"
     },
     {
@@ -9577,11 +9577,14 @@
         "js/quizModal.js",
         "tests/ci/product-role-journey-browser.mjs"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/evidence/v444/README.md"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "修前五项双核均见屏外焦点。隔离补丁已构建，核对两套双核和另一次连点标题焦点异常。"
+      "next": "已实现待验证。修后四组和 52723013930 在途，复核重复触摸和两套交付清单。",
+      "tested_code": "85d3dc2114ae4a22fcbbe7b1a88c0798506a47e8"
     }
   ]
 }
