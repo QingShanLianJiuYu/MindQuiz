@@ -1,0 +1,3285 @@
+[
+  {
+    "command": "MQ_INTERNAL_WEBKIT=0 node tests/ci/product-candidate-touch-browser.mjs \"$artifact\" five",
+    "exit": 1,
+    "product": "b099ba6b68ae8b22913b442d6cb9daa8c9bd2986",
+    "sourceGuard": "2b95e25f3419afd7e56cb28884989aa93c3750d148a464bee145870167e48a06",
+    "logSha256": "268fa8fc869ec3a39fb46da5274cfa572fc1a691f1233b95cee26f2542b38aec",
+    "start": "Wed Dec 30 08:02:36 UTC 2026",
+    "end": "Wed Dec 30 08:03:37 UTC 2026",
+    "events": [
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "version": "141.0.7390.37",
+        "manifest": "553e8dd2192bee573dbe46a48a5a39ad257dcfa302115f66b9bbe9dbdceb176b",
+        "script": "e1465ae99741487f7609806cf38e118c45270ef5d3322da32424579bbe3723c0",
+        "loadedGuard": "2b95e25f3419afd7e56cb28884989aa93c3750d148a464bee145870167e48a06"
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "scenario": "start-test",
+        "input": "mouse",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 0,
+            "x": 60,
+            "y": 434,
+            "time": 2908.1999999999534,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 434,
+            "time": 2909.6999999999534,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 0,
+            "x": 60,
+            "y": 434,
+            "time": 2909.8000000000466,
+            "target": "A-01-D",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 60,
+            "y": 434,
+            "time": 2909.8000000000466,
+            "target": "A-01-D",
+            "focus": "A-01-D",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          0.10000000009313226
+        ]
+      },
+      {
+        "name": "mouseStart",
+        "passed": false,
+        "reason": "Double-click answered a new question\n\n1 !== 0\n"
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "scenario": "next-question",
+        "input": "mouse",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 0,
+            "x": 265,
+            "y": 469,
+            "time": 1918.5,
+            "target": "next-question",
+            "focus": "C-01-A",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 265,
+            "y": 469,
+            "time": 1920.5,
+            "target": "next-question",
+            "focus": "next-question",
+            "question": "1"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 0,
+            "x": 265,
+            "y": 469,
+            "time": 1920.5999999998603,
+            "target": "C-02-D",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 265,
+            "y": 469,
+            "time": 1920.5999999998603,
+            "target": "C-02-D",
+            "focus": "C-02-D",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          0.09999999986030161
+        ]
+      },
+      {
+        "name": "mouseNext",
+        "passed": false,
+        "reason": "Double-click answered a new question\n\n1 !== 0\n"
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "heldActivation": true,
+        "result": "pass"
+      },
+      {
+        "name": "heldActivation",
+        "passed": true
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "numericShortcuts": [
+          5,
+          4
+        ],
+        "result": "pass"
+      },
+      {
+        "name": "numericShortcuts",
+        "passed": true
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "scenario": "start",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 434,
+            "time": 1933.5,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 60,
+            "y": 434,
+            "time": 1933.6000000000931,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 434,
+            "time": 2044.8000000000466,
+            "target": "A-01-D",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 60,
+            "y": 434,
+            "time": 2044.9000000001397,
+            "target": "A-01-D",
+            "focus": "A-01-D",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          111.30000000004657
+        ]
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "viewport": {
+          "width": 375,
+          "height": 667
+        },
+        "repeatStart": true,
+        "underFinger": "3",
+        "gap": 111.30000000004657,
+        "result": "pass"
+      },
+      {
+        "name": "repeatStart",
+        "passed": true
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "scenario": "resume",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 209,
+            "time": 1151.7999999998137,
+            "target": "resume-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 60,
+            "y": 209,
+            "time": 1151.7999999998137,
+            "target": "resume-test",
+            "focus": "resume-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 209,
+            "time": 1181.6999999999534,
+            "target": "A-02-A",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 60,
+            "y": 209,
+            "time": 1181.7999999998137,
+            "target": "A-02-A",
+            "focus": "A-02-A",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          30
+        ]
+      },
+      {
+        "name": "repeatResume",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "scenario": "resume",
+        "input": "mouse",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 0,
+            "x": 60,
+            "y": 209,
+            "time": 1609.5,
+            "target": "resume-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 209,
+            "time": 1609.5,
+            "target": "resume-test",
+            "focus": "resume-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 0,
+            "x": 60,
+            "y": 209,
+            "time": 1609.5,
+            "target": "A-02-A",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 60,
+            "y": 209,
+            "time": 1609.5,
+            "target": "A-02-A",
+            "focus": "A-02-A",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          0
+        ]
+      },
+      {
+        "name": "mouseResume",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "scenario": "stale",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 90,
+            "y": 538,
+            "time": 4171.100000000093,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 90,
+            "y": 538,
+            "time": 4171.100000000093,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 90,
+            "y": 538,
+            "time": 4395,
+            "target": "restart-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 90,
+            "y": 538,
+            "time": 4395.199999999953,
+            "target": "restart-test",
+            "focus": "restart-test",
+            "question": null
+          }
+        ],
+        "gaps": [
+          224.0999999998603
+        ]
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "repeatStaleStart": true,
+        "point": [
+          90,
+          538
+        ],
+        "target": "restart-test",
+        "gap": 223.89999999990687,
+        "draftPreserved": true,
+        "result": "pass"
+      },
+      {
+        "name": "repeatStaleStart",
+        "passed": true
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "scenario": "next-320",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 265,
+            "y": 469.671875,
+            "time": 1355.6999999999534,
+            "target": "next-question",
+            "focus": "C-01-A",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 265,
+            "y": 470,
+            "time": 1355.7999999998137,
+            "target": "next-question",
+            "focus": "next-question",
+            "question": "1"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 265,
+            "y": 469.671875,
+            "time": 1416.5,
+            "target": "C-02-D",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 265,
+            "y": 470,
+            "time": 1420.1999999999534,
+            "target": "C-02-D",
+            "focus": "C-02-D",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          64.4000000001397
+        ]
+      },
+      {
+        "name": "shortNext",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "scenario": "next-390",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 328.5,
+            "y": 596.25,
+            "time": 1676.4000000001397,
+            "target": "next-question",
+            "focus": "C-01-A",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 329,
+            "y": 596,
+            "time": 1676.6000000000931,
+            "target": "next-question",
+            "focus": "next-question",
+            "question": "1"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 328.5,
+            "y": 596.25,
+            "time": 1717.9000000001397,
+            "target": "C-02-D",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 328,
+            "y": 587,
+            "time": 1717.9000000001397,
+            "target": "C-02-D",
+            "focus": "C-02-D",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          41.300000000046566
+        ]
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "viewport": [
+          390,
+          844
+        ],
+        "point": [
+          328.5,
+          596.25
+        ],
+        "result": "pass"
+      },
+      {
+        "name": "tallNext",
+        "passed": true
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "scenario": "back",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 55,
+            "y": 269,
+            "time": 2129.100000000093,
+            "target": "go-back",
+            "focus": "A-02-B",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 55,
+            "y": 269,
+            "time": 2129.1999999999534,
+            "target": "go-back",
+            "focus": "go-back",
+            "question": "2"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 55,
+            "y": 269,
+            "time": 2229.9000000001397,
+            "target": "A-01-B",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 55,
+            "y": 269,
+            "time": 2230.8000000000466,
+            "target": "A-01-B",
+            "focus": "A-01-B",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          101.60000000009313
+        ]
+      },
+      {
+        "name": "back",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "scenario": "triple",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 434,
+            "time": 1423.6000000000931,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 60,
+            "y": 434,
+            "time": 1423.7000000001863,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 434,
+            "time": 1681.7000000001863,
+            "target": "A-01-D",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 60,
+            "y": 434,
+            "time": 1681.8000000000466,
+            "target": "A-01-D",
+            "focus": "A-01-D",
+            "question": "1"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 434,
+            "time": 1934.2000000001863,
+            "target": "A-01-D",
+            "focus": "A-01-D",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 3,
+            "x": 60,
+            "y": 434,
+            "time": 1934.2000000001863,
+            "target": "A-01-D",
+            "focus": "A-01-D",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          258.0999999998603,
+          252.4000000001397
+        ]
+      },
+      {
+        "name": "triple",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "scenario": "edge",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 434,
+            "time": 1544.8000000000466,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 60,
+            "y": 434,
+            "time": 1544.8000000000466,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 66,
+            "y": 434,
+            "time": 1605,
+            "target": "A-01-D",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 66,
+            "y": 434,
+            "time": 1605.1000000000931,
+            "target": "A-01-D",
+            "focus": "A-01-D",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          60.300000000046566
+        ]
+      },
+      {
+        "name": "edge",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "five",
+        "engine": "chromium",
+        "scenario": "outside",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 434,
+            "time": 1362.6999999999534,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 60,
+            "y": 434,
+            "time": 1362.8000000000466,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 67,
+            "y": 434,
+            "time": 1412.6999999999534,
+            "target": "A-01-D",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 67,
+            "y": 434,
+            "time": 1413.6999999999534,
+            "target": "A-01-D",
+            "focus": "A-01-D",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          50.89999999990687
+        ]
+      },
+      {
+        "name": "outside",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-candidate-touch-browser.mjs \"$artifact\" five",
+    "exit": 1,
+    "product": "b099ba6b68ae8b22913b442d6cb9daa8c9bd2986",
+    "sourceGuard": "2b95e25f3419afd7e56cb28884989aa93c3750d148a464bee145870167e48a06",
+    "logSha256": "4c165a43b2a47c8a95f7862ee9aa85f774b9bc1eafe5c1a9c880cf1ef64ec0d8",
+    "start": "Wed Dec 30 08:03:37 UTC 2026",
+    "end": "Wed Dec 30 08:06:04 UTC 2026",
+    "events": [
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "version": "26.0",
+        "manifest": "553e8dd2192bee573dbe46a48a5a39ad257dcfa302115f66b9bbe9dbdceb176b",
+        "script": "e1465ae99741487f7609806cf38e118c45270ef5d3322da32424579bbe3723c0",
+        "loadedGuard": "2b95e25f3419afd7e56cb28884989aa93c3750d148a464bee145870167e48a06"
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "scenario": "start-test",
+        "input": "mouse",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 431,
+            "time": 6750,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 431,
+            "time": 6750,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 60,
+            "y": 431,
+            "time": 6750,
+            "target": "A-01-D",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 60,
+            "y": 431,
+            "time": 6750,
+            "target": "A-01-D",
+            "focus": "A-01-D",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          0
+        ]
+      },
+      {
+        "name": "mouseStart",
+        "passed": false,
+        "reason": "Double-click answered a new question\n\n1 !== 0\n"
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "scenario": "next-question",
+        "input": "mouse",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 265,
+            "y": 467,
+            "time": 5611,
+            "target": "next-question",
+            "focus": "C-01-A",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 265,
+            "y": 467,
+            "time": 5611,
+            "target": "next-question",
+            "focus": "next-question",
+            "question": "1"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 265,
+            "y": 467,
+            "time": 5611,
+            "target": "C-02-D",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 265,
+            "y": 467,
+            "time": 5611,
+            "target": "C-02-D",
+            "focus": "C-02-D",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          0
+        ]
+      },
+      {
+        "name": "mouseNext",
+        "passed": false,
+        "reason": "Double-click answered a new question\n\n1 !== 0\n"
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "heldActivation": true,
+        "result": "pass"
+      },
+      {
+        "name": "heldActivation",
+        "passed": true
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "numericShortcuts": [
+          5,
+          4
+        ],
+        "result": "pass"
+      },
+      {
+        "name": "numericShortcuts",
+        "passed": true
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "scenario": "start",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 431,
+            "time": 4232,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 431,
+            "time": 4263,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 431,
+            "time": 4415,
+            "target": "A-01-D",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 431,
+            "time": 4421,
+            "target": "A-01-D",
+            "focus": "A-01-D",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          158
+        ]
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "viewport": {
+          "width": 375,
+          "height": 667
+        },
+        "repeatStart": true,
+        "underFinger": "3",
+        "gap": 158,
+        "result": "pass"
+      },
+      {
+        "name": "repeatStart",
+        "passed": true
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "scenario": "resume",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 208,
+            "time": 2206,
+            "target": "resume-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 208,
+            "time": 2226,
+            "target": "resume-test",
+            "focus": "resume-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 208,
+            "time": 2263,
+            "target": "A-02-A",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 208,
+            "time": 2267,
+            "target": "A-02-A",
+            "focus": "A-02-A",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          41
+        ]
+      },
+      {
+        "name": "repeatResume",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "scenario": "resume",
+        "input": "mouse",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 208,
+            "time": 1500,
+            "target": "resume-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 208,
+            "time": 1500,
+            "target": "resume-test",
+            "focus": "resume-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 60,
+            "y": 208,
+            "time": 1500,
+            "target": "A-02-A",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 60,
+            "y": 208,
+            "time": 1500,
+            "target": "A-02-A",
+            "focus": "A-02-A",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          0
+        ]
+      },
+      {
+        "name": "mouseResume",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "scenario": "stale",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 90,
+            "y": 538,
+            "time": 7840,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 90,
+            "y": 538,
+            "time": 7861,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 90,
+            "y": 538,
+            "time": 8076.000000000001,
+            "target": "restart-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 90,
+            "y": 538,
+            "time": 8140.000000000001,
+            "target": "restart-test",
+            "focus": "restart-test",
+            "question": null
+          }
+        ],
+        "gaps": [
+          279.0000000000009
+        ]
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "repeatStaleStart": true,
+        "point": [
+          90,
+          538
+        ],
+        "target": "restart-test",
+        "gap": 236.0000000000009,
+        "draftPreserved": true,
+        "result": "pass"
+      },
+      {
+        "name": "repeatStaleStart",
+        "passed": true
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "scenario": "next-320",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 265,
+            "y": 467,
+            "time": 8413,
+            "target": "next-question",
+            "focus": "C-01-A",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 265,
+            "y": 467,
+            "time": 8444,
+            "target": "next-question",
+            "focus": "next-question",
+            "question": "1"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 265,
+            "y": 467,
+            "time": 8534,
+            "target": "C-02-D",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 265,
+            "y": 467,
+            "time": 8537,
+            "target": "C-02-D",
+            "focus": "C-02-D",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          93
+        ]
+      },
+      {
+        "name": "shortNext",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "scenario": "next-390",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 328,
+            "y": 594,
+            "time": 4405,
+            "target": "next-question",
+            "focus": "C-01-A",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 328,
+            "y": 594,
+            "time": 4414,
+            "target": "next-question",
+            "focus": "next-question",
+            "question": "1"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 328,
+            "y": 594,
+            "time": 4550,
+            "target": "DIV",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 328,
+            "y": 594,
+            "time": 4589,
+            "target": "DIV",
+            "focus": "DIV",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          175
+        ]
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "viewport": [
+          390,
+          844
+        ],
+        "point": [
+          328.5,
+          594
+        ],
+        "result": "pass"
+      },
+      {
+        "name": "tallNext",
+        "passed": true
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "scenario": "back",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 55,
+            "y": 271,
+            "time": 4033.0000000000005,
+            "target": "go-back",
+            "focus": "A-02-B",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 55,
+            "y": 271,
+            "time": 4066,
+            "target": "go-back",
+            "focus": "go-back",
+            "question": "2"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 55,
+            "y": 271,
+            "time": 4122,
+            "target": "A-01-B",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 55,
+            "y": 271,
+            "time": 4129,
+            "target": "A-01-B",
+            "focus": "A-01-B",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          63
+        ]
+      },
+      {
+        "name": "back",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "scenario": "triple",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 431,
+            "time": 3048,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 431,
+            "time": 3056,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 431,
+            "time": 3379,
+            "target": "A-01-D",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 431,
+            "time": 3387,
+            "target": "A-01-D",
+            "focus": "A-01-D",
+            "question": "1"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 431,
+            "time": 3575,
+            "target": "A-01-D",
+            "focus": "A-01-D",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 431,
+            "time": 3579,
+            "target": "A-01-D",
+            "focus": "A-01-D",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          331,
+          192
+        ]
+      },
+      {
+        "name": "triple",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "scenario": "edge",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 431,
+            "time": 4180,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 431,
+            "time": 4195,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 66,
+            "y": 431,
+            "time": 4400,
+            "target": "A-01-D",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 66,
+            "y": 431,
+            "time": 4403.000000000001,
+            "target": "A-01-D",
+            "focus": "A-01-D",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          208.0000000000009
+        ]
+      },
+      {
+        "name": "edge",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "five",
+        "engine": "webkit",
+        "scenario": "outside",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 431,
+            "time": 5739,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 431,
+            "time": 5757.000000000001,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 67,
+            "y": 431,
+            "time": 5986,
+            "target": "A-01-D",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 67,
+            "y": 431,
+            "time": 5996,
+            "target": "A-01-D",
+            "focus": "A-01-D",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          238.9999999999991
+        ]
+      },
+      {
+        "name": "outside",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "command": "MQ_INTERNAL_WEBKIT=0 node tests/ci/product-candidate-touch-browser.mjs \"$artifact\" v32",
+    "exit": 1,
+    "product": "b099ba6b68ae8b22913b442d6cb9daa8c9bd2986",
+    "sourceGuard": "2b95e25f3419afd7e56cb28884989aa93c3750d148a464bee145870167e48a06",
+    "logSha256": "7c67f53e67214647a06ae5192a603fd0f61c62144dd090b242449818cc05451b",
+    "start": "Wed Dec 30 08:06:04 UTC 2026",
+    "end": "Wed Dec 30 08:07:52 UTC 2026",
+    "events": [
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "version": "141.0.7390.37",
+        "manifest": "d74a310fd7b0490891eab829886665112530d1623af72bfbdf2aca5d521106d5",
+        "script": "e1465ae99741487f7609806cf38e118c45270ef5d3322da32424579bbe3723c0",
+        "loadedGuard": "4a40653f1d1b0ffb4db9ee835134693e18de1ef9cfcdf4ec97a413f66c8d45b1"
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "scenario": "start-test",
+        "input": "mouse",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 0,
+            "x": 60,
+            "y": 268,
+            "time": 3189.5,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 268,
+            "time": 3190.3000000000466,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 0,
+            "x": 60,
+            "y": 268,
+            "time": 3191.5,
+            "target": "A-01-A",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 60,
+            "y": 268,
+            "time": 3191.5999999998603,
+            "target": "A-01-A",
+            "focus": "A-01-A",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          1.2999999998137355
+        ]
+      },
+      {
+        "name": "mouseStart",
+        "passed": false,
+        "reason": "The input did not match the regular expression /-D$/. Input:\n\n'A-01-A'\n"
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "scenario": "next-question",
+        "input": "mouse",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 0,
+            "x": 265,
+            "y": 469,
+            "time": 4330.300000000047,
+            "target": "next-question",
+            "focus": "C-01-A",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 265,
+            "y": 469,
+            "time": 4330.40000000014,
+            "target": "next-question",
+            "focus": "next-question",
+            "question": "1"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 0,
+            "x": 265,
+            "y": 469,
+            "time": 4330.40000000014,
+            "target": "C-02-D",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 265,
+            "y": 469,
+            "time": 4330.40000000014,
+            "target": "C-02-D",
+            "focus": "C-02-D",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          0
+        ]
+      },
+      {
+        "name": "mouseNext",
+        "passed": false,
+        "reason": "Double-click answered a new question\n\n1 !== 0\n"
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "heldActivation": true,
+        "result": "pass"
+      },
+      {
+        "name": "heldActivation",
+        "passed": true
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "numericShortcuts": [
+          5,
+          4
+        ],
+        "result": "pass"
+      },
+      {
+        "name": "numericShortcuts",
+        "passed": true
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "scenario": "start",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 268,
+            "time": 3474.3000000000466,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 60,
+            "y": 268,
+            "time": 3474.399999999907,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 268,
+            "time": 3729.6999999999534,
+            "target": "A-01-A",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 60,
+            "y": 268,
+            "time": 3732,
+            "target": "A-01-A",
+            "focus": "A-01-A",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          257.60000000009313
+        ]
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "viewport": {
+          "width": 375,
+          "height": 667
+        },
+        "repeatStart": true,
+        "underFinger": "0",
+        "gap": 257.60000000009313,
+        "result": "pass"
+      },
+      {
+        "name": "repeatStart",
+        "passed": true
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "scenario": "resume",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 209,
+            "time": 2176,
+            "target": "resume-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 60,
+            "y": 209,
+            "time": 2176.100000000093,
+            "target": "resume-test",
+            "focus": "resume-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 209,
+            "time": 2527.100000000093,
+            "target": "A-02-A",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 60,
+            "y": 209,
+            "time": 2530.100000000093,
+            "target": "A-02-A",
+            "focus": "A-02-A",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          354
+        ]
+      },
+      {
+        "name": "repeatResume",
+        "passed": false,
+        "reason": "Outside repeat window"
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "scenario": "resume",
+        "input": "mouse",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 0,
+            "x": 60,
+            "y": 209,
+            "time": 2881.100000000093,
+            "target": "resume-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 209,
+            "time": 2891.5,
+            "target": "resume-test",
+            "focus": "resume-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 0,
+            "x": 60,
+            "y": 209,
+            "time": 2902.6999999999534,
+            "target": "A-02-A",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 60,
+            "y": 209,
+            "time": 2902.8000000000466,
+            "target": "A-02-A",
+            "focus": "A-02-A",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          11.300000000046566
+        ]
+      },
+      {
+        "name": "mouseResume",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "scenario": "stale",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 90,
+            "y": 538,
+            "time": 5284.300000000047,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 90,
+            "y": 538,
+            "time": 5285.59999999986,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 90,
+            "y": 538,
+            "time": 5338.09999999986,
+            "target": "restart-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 90,
+            "y": 538,
+            "time": 5338.300000000047,
+            "target": "restart-test",
+            "focus": "restart-test",
+            "question": null
+          }
+        ],
+        "gaps": [
+          52.700000000186265
+        ]
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "repeatStaleStart": true,
+        "point": [
+          90,
+          538
+        ],
+        "target": "restart-test",
+        "gap": 53.799999999813735,
+        "draftPreserved": true,
+        "result": "pass"
+      },
+      {
+        "name": "repeatStaleStart",
+        "passed": true
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "scenario": "next-320",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 265,
+            "y": 469.671875,
+            "time": 4074.4000000001397,
+            "target": "next-question",
+            "focus": "C-01-A",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 265,
+            "y": 470,
+            "time": 4074.5,
+            "target": "next-question",
+            "focus": "next-question",
+            "question": "1"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 265,
+            "y": 469.671875,
+            "time": 4150,
+            "target": "C-02-D",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 265,
+            "y": 470,
+            "time": 4150.100000000093,
+            "target": "C-02-D",
+            "focus": "C-02-D",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          75.60000000009313
+        ]
+      },
+      {
+        "name": "shortNext",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "scenario": "next-390",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 328.5,
+            "y": 596.25,
+            "time": 3588,
+            "target": "next-question",
+            "focus": "C-01-A",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 329,
+            "y": 596,
+            "time": 3588,
+            "target": "next-question",
+            "focus": "next-question",
+            "question": "1"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 328.5,
+            "y": 596.25,
+            "time": 3619.899999999907,
+            "target": "C-02-D",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 328,
+            "y": 587,
+            "time": 3619.899999999907,
+            "target": "C-02-D",
+            "focus": "C-02-D",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          31.899999999906868
+        ]
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "viewport": [
+          390,
+          844
+        ],
+        "point": [
+          328.5,
+          596.25
+        ],
+        "result": "pass"
+      },
+      {
+        "name": "tallNext",
+        "passed": true
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "scenario": "back",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 55,
+            "y": 269,
+            "time": 7173,
+            "target": "go-back",
+            "focus": "A-02-B",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 55,
+            "y": 269,
+            "time": 7173.09999999986,
+            "target": "go-back",
+            "focus": "go-back",
+            "question": "2"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 55,
+            "y": 269,
+            "time": 7394.699999999953,
+            "target": "A-01-B",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 55,
+            "y": 269,
+            "time": 7395,
+            "target": "A-01-B",
+            "focus": "A-01-B",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          221.9000000001397
+        ]
+      },
+      {
+        "name": "back",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "scenario": "triple",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 268,
+            "time": 3358.6999999999534,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 60,
+            "y": 268,
+            "time": 3364.6999999999534,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 268,
+            "time": 3702.5,
+            "target": "A-01-A",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 60,
+            "y": 268,
+            "time": 3702.600000000093,
+            "target": "A-01-A",
+            "focus": "A-01-A",
+            "question": "1"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 268,
+            "time": 3968.9000000001397,
+            "target": "A-01-A",
+            "focus": "A-01-A",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 3,
+            "x": 60,
+            "y": 268,
+            "time": 3973.3000000000466,
+            "target": "A-01-A",
+            "focus": "A-01-A",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          337.9000000001397,
+          270.69999999995343
+        ]
+      },
+      {
+        "name": "triple",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(hits.slice(1).every(hit => hit.target === landed && hit.question === '1'))\n"
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "scenario": "edge",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 268,
+            "time": 2486.4000000001397,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 60,
+            "y": 268,
+            "time": 2487.5,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 66,
+            "y": 268,
+            "time": 2591,
+            "target": "A-01-A",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 66,
+            "y": 268,
+            "time": 2591,
+            "target": "A-01-A",
+            "focus": "A-01-A",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          103.5
+        ]
+      },
+      {
+        "name": "edge",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(hits.slice(1).every(hit => hit.target === landed && hit.question === '1'))\n"
+      },
+      {
+        "profile": "v32",
+        "engine": "chromium",
+        "scenario": "outside",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 268,
+            "time": 2909,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 1,
+            "x": 60,
+            "y": 268,
+            "time": 2911.100000000093,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 67,
+            "y": 268,
+            "time": 3148.100000000093,
+            "target": "A-01-A",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "touch",
+            "detail": 2,
+            "x": 67,
+            "y": 268,
+            "time": 3148.2999999998137,
+            "target": "A-01-A",
+            "focus": "A-01-A",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          237.1999999997206
+        ]
+      },
+      {
+        "name": "outside",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(hits.slice(1).every(hit => hit.target === landed && hit.question === '1'))\n"
+      }
+    ]
+  },
+  {
+    "command": "MQ_INTERNAL_WEBKIT=1 node tests/ci/product-candidate-touch-browser.mjs \"$artifact\" v32",
+    "exit": 1,
+    "product": "b099ba6b68ae8b22913b442d6cb9daa8c9bd2986",
+    "sourceGuard": "2b95e25f3419afd7e56cb28884989aa93c3750d148a464bee145870167e48a06",
+    "logSha256": "a70d491273f98d08b9a6c90aa9099952404dfa3589463b59a48d30ecfdba70e3",
+    "start": "Wed Dec 30 08:07:52 UTC 2026",
+    "end": "Wed Dec 30 08:10:21 UTC 2026",
+    "events": [
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "version": "26.0",
+        "manifest": "d74a310fd7b0490891eab829886665112530d1623af72bfbdf2aca5d521106d5",
+        "script": "e1465ae99741487f7609806cf38e118c45270ef5d3322da32424579bbe3723c0",
+        "loadedGuard": "4a40653f1d1b0ffb4db9ee835134693e18de1ef9cfcdf4ec97a413f66c8d45b1"
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "scenario": "start-test",
+        "input": "mouse",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 267,
+            "time": 2317,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 267,
+            "time": 2322,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 60,
+            "y": 267,
+            "time": 2322,
+            "target": "A-01-A",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 60,
+            "y": 267,
+            "time": 2322,
+            "target": "A-01-A",
+            "focus": "A-01-A",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          0
+        ]
+      },
+      {
+        "name": "mouseStart",
+        "passed": false,
+        "reason": "The input did not match the regular expression /-D$/. Input:\n\n'A-01-A'\n"
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "scenario": "next-question",
+        "input": "mouse",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 265,
+            "y": 467,
+            "time": 4391,
+            "target": "next-question",
+            "focus": "C-01-A",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 265,
+            "y": 467,
+            "time": 4391,
+            "target": "next-question",
+            "focus": "next-question",
+            "question": "1"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 265,
+            "y": 467,
+            "time": 4391,
+            "target": "C-02-D",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 265,
+            "y": 467,
+            "time": 4391,
+            "target": "C-02-D",
+            "focus": "C-02-D",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          0
+        ]
+      },
+      {
+        "name": "mouseNext",
+        "passed": false,
+        "reason": "Double-click answered a new question\n\n1 !== 0\n"
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "heldActivation": true,
+        "result": "pass"
+      },
+      {
+        "name": "heldActivation",
+        "passed": true
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "numericShortcuts": [
+          5,
+          4
+        ],
+        "result": "pass"
+      },
+      {
+        "name": "numericShortcuts",
+        "passed": true
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "scenario": "start",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 267,
+            "time": 4621,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 267,
+            "time": 4661.000000000001,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 267,
+            "time": 4990,
+            "target": "A-01-A",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 267,
+            "time": 5020.000000000001,
+            "target": "A-01-A",
+            "focus": "A-01-A",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          359
+        ]
+      },
+      {
+        "name": "repeatStart",
+        "passed": false,
+        "reason": "Outside repeat window"
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "scenario": "resume",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 208,
+            "time": 1859,
+            "target": "resume-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 208,
+            "time": 1880.0000000000002,
+            "target": "resume-test",
+            "focus": "resume-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 208,
+            "time": 2030.0000000000002,
+            "target": "A-02-A",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 208,
+            "time": 2057,
+            "target": "A-02-A",
+            "focus": "A-02-A",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          176.99999999999977
+        ]
+      },
+      {
+        "name": "repeatResume",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "scenario": "resume",
+        "input": "mouse",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 208,
+            "time": 1324,
+            "target": "resume-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 208,
+            "time": 1324,
+            "target": "resume-test",
+            "focus": "resume-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 60,
+            "y": 208,
+            "time": 1324,
+            "target": "A-02-A",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 2,
+            "x": 60,
+            "y": 208,
+            "time": 1324,
+            "target": "A-02-A",
+            "focus": "A-02-A",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          0
+        ]
+      },
+      {
+        "name": "mouseResume",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "scenario": "stale",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 90,
+            "y": 538,
+            "time": 10008,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 90,
+            "y": 538,
+            "time": 10016,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 90,
+            "y": 538,
+            "time": 10100,
+            "target": "restart-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 90,
+            "y": 538,
+            "time": 10101,
+            "target": "restart-test",
+            "focus": "restart-test",
+            "question": null
+          }
+        ],
+        "gaps": [
+          85
+        ]
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "repeatStaleStart": true,
+        "point": [
+          90,
+          538
+        ],
+        "target": "restart-test",
+        "gap": 92,
+        "draftPreserved": true,
+        "result": "pass"
+      },
+      {
+        "name": "repeatStaleStart",
+        "passed": true
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "scenario": "next-320",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 265,
+            "y": 467,
+            "time": 4195,
+            "target": "next-question",
+            "focus": "C-01-A",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 265,
+            "y": 467,
+            "time": 4200,
+            "target": "next-question",
+            "focus": "next-question",
+            "question": "1"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 265,
+            "y": 467,
+            "time": 4269,
+            "target": "C-02-D",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 265,
+            "y": 467,
+            "time": 4273,
+            "target": "C-02-D",
+            "focus": "C-02-D",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          73
+        ]
+      },
+      {
+        "name": "shortNext",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "scenario": "next-390",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 328,
+            "y": 594,
+            "time": 5894,
+            "target": "next-question",
+            "focus": "C-01-A",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 328,
+            "y": 594,
+            "time": 5895.000000000001,
+            "target": "next-question",
+            "focus": "next-question",
+            "question": "1"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 328,
+            "y": 594,
+            "time": 5982,
+            "target": "DIV",
+            "focus": "heading",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 328,
+            "y": 594,
+            "time": 6006,
+            "target": "DIV",
+            "focus": "DIV",
+            "question": "2"
+          }
+        ],
+        "gaps": [
+          110.99999999999909
+        ]
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "viewport": [
+          390,
+          844
+        ],
+        "point": [
+          328.5,
+          594
+        ],
+        "result": "pass"
+      },
+      {
+        "name": "tallNext",
+        "passed": true
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "scenario": "back",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 55,
+            "y": 271,
+            "time": 5127,
+            "target": "go-back",
+            "focus": "A-02-B",
+            "question": "2"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 55,
+            "y": 271,
+            "time": 5139,
+            "target": "go-back",
+            "focus": "go-back",
+            "question": "2"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 55,
+            "y": 271,
+            "time": 5197,
+            "target": "A-01-B",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 55,
+            "y": 271,
+            "time": 5218,
+            "target": "A-01-B",
+            "focus": "A-01-B",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          79
+        ]
+      },
+      {
+        "name": "back",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(await modal.locator('[data-quiz-heading]').evaluate(el => el === document.activeElement))\n"
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "scenario": "triple",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 267,
+            "time": 5201.000000000001,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 267,
+            "time": 5219,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 267,
+            "time": 5597,
+            "target": "A-01-A",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 267,
+            "time": 5599,
+            "target": "A-01-A",
+            "focus": "A-01-A",
+            "question": "1"
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 267,
+            "time": 5808,
+            "target": "A-01-A",
+            "focus": "A-01-A",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 267,
+            "time": 5815,
+            "target": "A-01-A",
+            "focus": "A-01-A",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          380,
+          216
+        ]
+      },
+      {
+        "name": "triple",
+        "passed": false,
+        "reason": "Outside repeat window"
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "scenario": "edge",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 267,
+            "time": 5547,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 267,
+            "time": 5569,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 66,
+            "y": 267,
+            "time": 5778.000000000001,
+            "target": "A-01-A",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 66,
+            "y": 267,
+            "time": 5786.000000000001,
+            "target": "A-01-A",
+            "focus": "A-01-A",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          217.0000000000009
+        ]
+      },
+      {
+        "name": "edge",
+        "passed": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(hits.slice(1).every(hit => hit.target === landed && hit.question === '1'))\n"
+      },
+      {
+        "profile": "v32",
+        "engine": "webkit",
+        "scenario": "outside",
+        "input": "touch",
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 60,
+            "y": 267,
+            "time": 6011,
+            "target": "start-test",
+            "focus": "heading",
+            "question": null
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 60,
+            "y": 267,
+            "time": 6048,
+            "target": "start-test",
+            "focus": "start-test",
+            "question": null
+          },
+          {
+            "type": "pointerdown",
+            "pointer": "touch",
+            "detail": 0,
+            "x": 67,
+            "y": 267,
+            "time": 6484,
+            "target": "A-01-A",
+            "focus": "heading",
+            "question": "1"
+          },
+          {
+            "type": "click",
+            "pointer": "mouse",
+            "detail": 1,
+            "x": 67,
+            "y": 267,
+            "time": 6497,
+            "target": "A-01-A",
+            "focus": "A-01-A",
+            "question": "1"
+          }
+        ],
+        "gaps": [
+          449
+        ]
+      },
+      {
+        "name": "outside",
+        "passed": false,
+        "reason": "Outside repeat window"
+      }
+    ]
+  }
+]

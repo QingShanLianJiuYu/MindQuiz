@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。MQD-264 在 209a23ba215a5fb9b4e6e848dbfd339e6787fd53 上接续。V4.38 固定入口不变。原补丁三连点第三下穿透，补齐题间时间判定与焦点。单测 10/10，完整两版矩阵仍待逐组核验。先 git log -2，按最新代码提交查 quality.yml。
+**当前断点**　codex/mindquiz-development。MQD-264 产品 cf05fc54d4d95722f85c966a59c5ce02fd74287a，quality.yml 52708593298。首轮两版记录已留，第二轮修正测试真实命中，尚未签收。独立发现 MQD-265，先查 pointer-order.jsonl。V4.38 仍是固定体验。
 
 **V4.25 实测**　查看[进度和连点](evidence/v425/README.md)，先查分支、工作树和在途运行。执行 `node --test tests/ci/product-storage.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs` 和 `node docs/evidence/v425/lookup/assert.mjs`。核对 MQD-240 与 241 两内核和清单再固定新版。旧版原目录仍可能同点误清。
 

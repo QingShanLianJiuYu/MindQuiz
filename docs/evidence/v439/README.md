@@ -11,3 +11,9 @@ MQ_INTERNAL_WEBKIT="$engine" node tests/ci/product-candidate-touch-browser.mjs "
 ```
 
 0 为 Chromium，1 为 WebKit。profile 为 five 或 v32。首行记录实载 quizModal.js、测试文件、清单摘要和内核版本。触屏用 Playwright 模拟。鼠标换题前用键盘开始及答第一题的步骤属于混合输入，续答另有纯鼠标与触摸建稿。回车仅用于检查返回焦点。脚本没有替代真机或签收。
+
+## 首轮与额外输入顺序
+
+[修前](initial-before.json)和[首轮修后](initial-after.json)保留每组退出码、命令、原日志摘要和脱敏事件。外层循环即使退出 0 也不代表内层通过。five Chromium 修后 14 项通过。五项 WebKit 的数字键路径出现一次页面加载超时，若干触摸间隔超界。v32 两核开始实际打到 A，并非 five 的 D。390 宽 WebKit 下一题中心落在间隙，保留该中心测试并加按钮上缘命中 D。按入口断言精确选项，用单独进程串行复核，时间窗不变。
+
+额外压力测试曾同时发送两次 tap。[指针顺序](pointer-order.jsonl)显示 Chromium 的两个 pointerup 都发生在第一个 click 之前，后一个按下覆盖了前一个，最终误选 D。15、35、80 ms 三个样本未复现。该序列单列 MQD-265，不能算作顺序连点，也无法据此还原最早缺少时间戳的 Chromium 触摸失败。

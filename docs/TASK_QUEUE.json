@@ -9273,7 +9273,7 @@
       ],
       "status": "RUNNING",
       "started_from": "f1f4529f036251bf64b2ca180bd74ebe759b50e6",
-      "tested_code": null,
+      "tested_code": "cf05fc54d4d95722f85c966a59c5ce02fd74287a",
       "acceptance": [
         "两内核真实双击能命中选项但不改变答案和计数，焦点不留在该选项。",
         "重复换题不跳题，稍后单击、键盘和触摸可正常作答，复验 five、v32。",
@@ -9286,12 +9286,44 @@
         "tests/ci/quiz-attempt-lifecycle.test.mjs"
       ],
       "evidence": [
-        "docs/evidence/v439/README.md"
+        "docs/evidence/v439/README.md",
+        "docs/evidence/v439/initial-before.json",
+        "docs/evidence/v439/initial-after.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。核对修前修后各四组全文件回执、实际响应和两页冲突，查 quality.yml。"
+      "next": "已实现待验证。初测识别 v32 命中 A 与 WebKit 落空，完整串行复验中。"
+    },
+    {
+      "id": "MQD-265",
+      "stage": "V4.39",
+      "title": "两次抬起先于第一次点击时按指针编号核对输入",
+      "track": "A",
+      "priority": "P1",
+      "user_value": "快速按下产生的点击可能延后到新题出现，单个按下记录会被替换，导致续答改选。",
+      "depends_on": [
+        "MQD-178"
+      ],
+      "status": "RUNNING",
+      "started_from": "cf05fc54d4d95722f85c966a59c5ce02fd74287a",
+      "tested_code": null,
+      "acceptance": [
+        "保留顺序测试，另以真实指针编号证实双重按下先于点击，开始与续答不改答案。",
+        "验证取消、键盘、不同坐标、兼容鼠标点击和分享同位控制。"
+      ],
+      "files": [
+        "js/quizModal.js",
+        "tests/ci/product-candidate-touch-browser.mjs",
+        "tests/ci/quiz-attempt-lifecycle.test.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v439/pointer-order.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "核对延后点击的实际编号及分享是否受影响，再作局部修复。"
     }
   ]
 }

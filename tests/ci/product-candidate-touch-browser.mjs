@@ -17,6 +17,7 @@ const executablePath = engine === webkit ? process.env.MQ_WEBKIT_EXECUTABLE : pr
 const root = resolve(artifact);
 const site = profile === 'five' ? await startCandidateArtifact({ root }) : await startInternalCandidate(root, { profile });
 let browser;
+const startHit = profile === 'five' ? 'A-01-D' : 'A-01-A';
 const digest = data => createHash('sha256').update(data).digest('hex');
 const guard = digest(await readFile(join(root, 'js/quizModal.js')));
 const manifest = digest(await readFile(join(root, profile === 'five' ? 'artifact-manifest.json' : 'internal-manifest.json')));
@@ -37,6 +38,12 @@ async function verifyLoaded() {
 
 // Observe the actual event targets, including WebKit's compatibility mouse
 // clicks. Do not poll the browser between the presses.
+async function doubleTap(page, [x, y], dx = 0) {
+  // Await completion: concurrent touchStart events can precede both clicks.
+  await page.touchscreen.tap(x, y);
+  await page.touchscreen.tap(x + dx, y);
+}
+
 async function observe(page) {
   await page.evaluate(() => {
     window.presses = [];
@@ -55,10 +62,15 @@ async function observe(page) {
 }
 
 async function trace(page, scenario, input, count = 2) {
-  const events = await page.evaluate(() => window.presses);
+  const { events, selected, focus } = await page.evaluate(() => ({
+    events: window.presses,
+    selected: document.querySelector('[aria-pressed=true][data-option-id]')?.dataset.optionId ?? null,
+    focus: document.activeElement.matches('[data-quiz-heading]') ? 'heading' :
+      document.activeElement.dataset.optionId || document.activeElement.tagName,
+  }));
   const clicks = events.filter(e => e.type === 'click');
   const gaps = clicks.slice(1).map((c, i) => c.time - clicks[i].time);
-  console.log(JSON.stringify({ profile, engine: engine.name(), scenario, input, events, gaps }));
+  console.log(JSON.stringify({ profile, engine: engine.name(), scenario, input, events, gaps, selected, focus }));
   assert.equal(events.length, count * 2, 'Missing trusted press');
   for (let i = 0; i < count; i++) {
     assert.equal(events[i * 2].type, 'pointerdown');
@@ -81,17 +93,19 @@ async function headingAndAnswer(page, question, answered, option) {
 }
 
 async function repeatedInput(kind) {
-  const back = kind === 'back';
+  const mouse = kind === 'mouseBack';
+  const back = kind === 'back' || mouse;
   const page = await browser.newPage({ viewport: back ? { width: 320, height: 450 } : { width: 375, height: 667 },
-    hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+    hasTouch: !mouse, isMobile: !mouse, reducedMotion: 'reduce' });
   try {
     const action = key => page.locator('[data-action="' + key + '"]');
     await page.goto(site.origin + '/candidate/tests/spirit-animal/');
+    const press = el => mouse ? el.click() : el.tap();
     if (back) {
-      await action('start-test').tap();
-      await page.locator('[data-option-id="A-01-C"]').tap();
-      await action('next-question').tap();
-      await page.locator('[data-option-id="A-02-B"]').tap();
+      await press(action('start-test'));
+      await press(page.locator('[data-option-id="A-01-C"]'));
+      await press(action('next-question'));
+      await press(page.locator('[data-option-id="A-02-B"]'));
     }
     const name = back ? 'go-back' : 'start-test';
     const button = action(name);
@@ -101,23 +115,28 @@ async function repeatedInput(kind) {
     const dx = kind === 'outside' ? 7 : kind === 'edge' ? 6 : 0;
     const triple = kind === 'triple';
     await observe(page);
-    await page.touchscreen.tap(x, y);
-    if (triple) await page.waitForTimeout(175);
-    await page.touchscreen.tap(x + dx, y);
-    if (triple) {
-      await page.waitForTimeout(175);
-      await page.touchscreen.tap(x, y);
+    if (mouse) await page.mouse.dblclick(x, y);
+    else if (triple) {
+      const started = performance.now();
+      for (const offset of [0, 210, 420]) {
+        const delay = started + offset - performance.now();
+        if (delay > 0) await new Promise(resolve => setTimeout(resolve, delay));
+        await page.touchscreen.tap(x, y);
+      }
+    } else {
+      await doubleTap(page, [x, y], dx);
     }
-    const hits = await trace(page, kind, 'touch', triple ? 3 : 2);
+    const hits = await trace(page, kind, mouse ? 'mouse' : 'touch', triple ? 3 : 2);
     assert.equal(hits[0].target, name);
-    const landed = back ? 'A-01-B' : 'A-01-D';
+    const landed = back ? 'A-01-B' : startHit;
     assert.ok(hits.slice(1).every(hit => hit.target === landed && hit.question === '1'));
     if (triple) assert.ok(hits[2].time - hits[0].time > 350);
     const option = page.locator('[data-option-id="' + landed + '"]');
     if (dx !== 7) {
       await headingAndAnswer(page, 1, back ? 2 : 0, back ? 'A-01-C' : null);
       await page.waitForTimeout(410);
-      await page.touchscreen.tap(x, y);
+      if (mouse) await page.mouse.click(x, y);
+      else await page.touchscreen.tap(x, y);
     }
     assert.equal(await option.getAttribute('aria-pressed'), 'true');
   } finally { await page.close(); }
@@ -263,7 +282,7 @@ async function mouseAdvance(id, width, height, move) {
     assert.equal(hits[0].target, move);
     assert.equal(hits[0].detail, 1);
     assert.equal(hits[1].detail, 2);
-    assert.match(hits[1].target, /-D$/);
+    assert.equal(hits[1].target, next ? 'C-02-D' : startHit);
     assert.equal(hits[1].question, next ? '2' : '1');
     assert.equal(await modal.locator('[data-quiz-current]').innerText(), next ? '2' : '1');
     const picked = modal.locator('[data-option-index][aria-pressed="true"]');
@@ -283,7 +302,6 @@ async function repeatStart() {
   const page = await browser.newPage({ viewport, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   const modal = page.locator('#modal-content');
   const start = modal.locator('[data-action="start-test"]');
-  const options = modal.locator('[data-action="select-option"]');
   const answered = modal.locator('[data-quiz-answered]');
   try {
     await page.goto(site.origin + '/candidate/tests/spirit-animal/');
@@ -304,9 +322,9 @@ async function repeatStart() {
       }
     }, point);
     await observe(page);
-    await page.touchscreen.tap(...point);
-    await page.touchscreen.tap(...point);
-    await trace(page, 'start', 'touch');
+    await doubleTap(page, point);
+    const observed = await trace(page, 'start', 'touch');
+    assert.equal(observed[1].target, startHit);
     const events = await page.evaluate(() => window.startEvents);
     const touches = events.filter(event => event.type === 'pointerdown');
     const clicks = events.filter(event => event.type === 'click');
@@ -319,7 +337,7 @@ async function repeatStart() {
     assert.ok(gap <= 350, 'Expected two taps within the repeat window: ' + context);
     assert.equal(await answered.innerText(), '0', 'Repeated Start must not answer the first question: ' + context);
     assert.equal(await modal.locator('[aria-pressed="true"][data-action="select-option"]').count(), 0);
-    const deliberate = options.nth(underFinger === '0' ? 1 : 0);
+    const deliberate = modal.locator('[data-option-id="A-01-C"]');
     await deliberate.tap();
     assert.equal(await deliberate.getAttribute('aria-pressed'), 'true');
     assert.equal(await answered.innerText(), '1');
@@ -381,7 +399,9 @@ async function finishDraft(page, mouse) {
   const report = await entry.allTextContents();
   assert.ok(report.length && report.every(body => body.includes('分')));
   assert.equal(await readDraft(page), null);
-  return report;
+  const scores = await modal.locator('.mq-breakdown').allTextContents();
+  assert.ok(scores.length && scores.every(text => text.includes('分')));
+  return { report, scores, body: await modal.locator('.mq-stage').textContent() };
 }
 
 async function repeatResume(mouse = false) {
@@ -398,8 +418,7 @@ async function repeatResume(mouse = false) {
     await observe(page);
     if (mouse) await page.mouse.dblclick(...point);
     else {
-      await page.touchscreen.tap(...point);
-      await page.touchscreen.tap(...point);
+      await doubleTap(page, point);
     }
     const hits = await trace(page, 'resume', mouse ? 'mouse' : 'touch');
     assert.deepEqual(hits.map(h => h.target), ['resume-test', 'A-02-A']);
@@ -407,6 +426,11 @@ async function repeatResume(mouse = false) {
     const gap = hits[1].time - hits[0].time;
     if (mouse) assert.equal(hits[1].detail, 2);
     else assert.ok(gap <= 350, JSON.stringify(hits));
+    await modal.locator('.mq-draft:not([aria-busy="true"])').waitFor();
+    await page.evaluate(key => navigator.locks.request(key, () => {}), draftKey);
+    const unchanged = await readDraft(page) === before;
+    console.log(JSON.stringify({ input: mouse ? 'mouse' : 'touch', unchanged }));
+    assert.ok(unchanged, 'Repeated resume changed draft bytes');
     await headingAndAnswer(page, 2, 2, 'A-02-B');
     await modal.locator('.mq-draft:not([aria-busy="true"])').waitFor();
     await page.evaluate(key => navigator.locks.request(key, () => {}), draftKey);
@@ -455,8 +479,7 @@ async function repeatStaleStart() {
       return [Math.floor(box.x + box.width / 2), Math.floor(box.y + box.height / 2)];
     });
     await observe(page);
-    await page.touchscreen.tap(...point);
-    await page.touchscreen.tap(...point);
+    await doubleTap(page, point);
     const [first, second] = await trace(page, 'stale', 'touch');
     const target = second.target;
     assert.equal(first.target, 'start-test');
@@ -481,7 +504,7 @@ async function repeatStaleStart() {
   }
 }
 
-async function repeatNext(width, height) {
+async function repeatNext(width, height, inset = 0) {
   const page = await browser.newPage({ viewport: { width, height }, hasTouch: true, isMobile: true });
   const modal = page.locator('#modal-content');
   const action = name => modal.locator(`[data-action="${name}"]`).first();
@@ -495,15 +518,15 @@ async function repeatNext(width, height) {
   const next = action('next-question');
   await next.scrollIntoViewIfNeeded();
   const bounds = await next.boundingBox();
-  const point = [bounds.x + bounds.width / 2, bounds.y + bounds.height / 2];
+  const point = [bounds.x + bounds.width / 2, bounds.y + bounds.height / 2 - inset];
   await observe(page);
-  await page.touchscreen.tap(...point);
-  await page.touchscreen.tap(...point);
-  const hits = await trace(page, 'next-' + width, 'touch');
+  await doubleTap(page, point);
+  const hits = await trace(page, 'next-' + width + '-' + inset, 'touch');
   assert.equal(hits[0].target, 'next-question');
-  // The taller screen may hit a gap. Only the short case proves an answer hit.
-  if (width === 320) {
-    assert.match(hits[1].target, /-D$/);
+  // Keep the centre test for Chromium touch adjustment. On WebKit the centre
+  // hits a gap, so a second run near the top edge must hit the actual answer.
+  if (width === 320 || inset) {
+    assert.equal(hits[1].target, 'C-02-D');
     await headingAndAnswer(page, 2, 1, null);
   }
   assert.equal(await question.innerText(), '2');
@@ -534,7 +557,9 @@ try {
     heldActivation, numericShortcuts, repeatStart, repeatResume,
     mouseResume: () => repeatResume(true), repeatStaleStart,
     shortNext: () => repeatNext(320, 600), tallNext: () => repeatNext(390, 844),
-    back: () => repeatedInput('back'), triple: () => repeatedInput('triple'),
+    tallOption: () => repeatNext(390, 844, 14),
+    back: () => repeatedInput('back'), mouseBack: () => repeatedInput('mouseBack'),
+    triple: () => repeatedInput('triple'),
     edge: () => repeatedInput('edge'), outside: () => repeatedInput('outside'),
   };
   for (const [name, run] of Object.entries(scenarios)) {
