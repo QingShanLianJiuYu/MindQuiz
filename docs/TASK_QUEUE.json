@@ -9443,11 +9443,14 @@
         "js/quizModal.js",
         "tests/ci/product-history-practice-browser.mjs"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/evidence/v441/focus.json",
+        "docs/evidence/v441/README.md"
+      ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。js/quizModal.js 和 tests/ci/product-history-practice-browser.mjs 未提交。five 双核通过，v32 用对应源码核对。"
+      "next": "已实现待验证。修前 四组均复现，修后四组完整退出 0，下一步查 quality.yml 与固定体验。"
     }
   ]
 }

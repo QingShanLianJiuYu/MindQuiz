@@ -1,0 +1,563 @@
+{
+  "script": "8c6b0c9408e302e34c13db940146a2cb206e4e702fa7d9a6559a15e9222c2f4b",
+  "runs": [
+    {
+      "before": true,
+      "profile": "five",
+      "exit": 1,
+      "log": "1f6a30ead32eb3115cf694e49d7fc5776e3f93fd6d3d9cda7b0a2666b7fcaebe",
+      "guard": "45d6b09b8f87da802e72637efc60efc579d11ca61df1e7a72e277a327dc23cd8",
+      "events": [
+        {
+          "scope": "A",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "digest": "2f621d274f35bc1eed9584ffae79eb84284f446bd393368c0ca68e3ed2dffece"
+        },
+        {
+          "scenario": "large-history-heading",
+          "height": 568,
+          "rect": {
+            "top": 236.0625,
+            "bottom": 553.25,
+            "height": 317.1875
+          }
+        },
+        {
+          "scenario": "large-history-heading",
+          "height": 240,
+          "rect": {
+            "top": 0.0625,
+            "bottom": 317.25,
+            "height": 317.1875
+          }
+        },
+        {
+          "scenario": "rotated-return",
+          "kind": "progress",
+          "focused": true,
+          "top": -141.96875,
+          "bottom": -97.96875,
+          "visible": false
+        },
+        {
+          "scenario": "rotated-return",
+          "kind": "history",
+          "focused": true,
+          "top": -44.359375,
+          "bottom": -0.359375,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "before": true,
+      "profile": "five",
+      "exit": 1,
+      "log": "0172e5421d9fc34d327c265a1f756a92441ef9e2aa12237cf0acc2e8cfcc61e2",
+      "guard": "45d6b09b8f87da802e72637efc60efc579d11ca61df1e7a72e277a327dc23cd8",
+      "events": [
+        {
+          "scope": "A",
+          "engine": "webkit",
+          "version": "26.0",
+          "digest": "2f621d274f35bc1eed9584ffae79eb84284f446bd393368c0ca68e3ed2dffece"
+        },
+        {
+          "scenario": "large-history-heading",
+          "height": 568,
+          "rect": {
+            "top": 237,
+            "bottom": 552,
+            "height": 315
+          }
+        },
+        {
+          "scenario": "large-history-heading",
+          "height": 240,
+          "rect": {
+            "top": 0,
+            "bottom": 315,
+            "height": 315
+          }
+        },
+        {
+          "scenario": "rotated-return",
+          "kind": "progress",
+          "focused": true,
+          "top": -133.28125,
+          "bottom": -89.28125,
+          "visible": false
+        },
+        {
+          "scenario": "rotated-return",
+          "kind": "history",
+          "focused": true,
+          "top": 996.71875,
+          "bottom": 1040.71875,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "before": true,
+      "profile": "v32",
+      "exit": 1,
+      "log": "2e3b99e6841477166a45649a82f6084eaafa7097c51d9b8394b21107ac21839c",
+      "guard": "fa6277b1c9cb911950e661400304fcc34145b571cd0c38c201b94e1b59f215a7",
+      "events": [
+        {
+          "scope": "C",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "digest": "6654263a16efd64f302e12e8200e71239e8530ea3c1480b3b8db2b04399959b3"
+        },
+        {
+          "scenario": "large-history-heading",
+          "height": 568,
+          "rect": {
+            "top": 236.0625,
+            "bottom": 553.25,
+            "height": 317.1875
+          }
+        },
+        {
+          "scenario": "large-history-heading",
+          "height": 240,
+          "rect": {
+            "top": 0.0625,
+            "bottom": 317.25,
+            "height": 317.1875
+          }
+        },
+        {
+          "scenario": "rotated-return",
+          "kind": "progress",
+          "focused": true,
+          "top": -141.5625,
+          "bottom": -97.5625,
+          "visible": false
+        },
+        {
+          "scenario": "rotated-return",
+          "kind": "history",
+          "focused": true,
+          "top": -298.953125,
+          "bottom": -254.953125,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "before": true,
+      "profile": "v32",
+      "exit": 1,
+      "log": "aa136ff9dcb2e9444b8fd5cbb5a07999cec3f31e83580661a8997879be2c1097",
+      "guard": "fa6277b1c9cb911950e661400304fcc34145b571cd0c38c201b94e1b59f215a7",
+      "events": [
+        {
+          "scope": "C",
+          "engine": "webkit",
+          "version": "26.0",
+          "digest": "6654263a16efd64f302e12e8200e71239e8530ea3c1480b3b8db2b04399959b3"
+        },
+        {
+          "scenario": "large-history-heading",
+          "height": 568,
+          "rect": {
+            "top": 237,
+            "bottom": 552,
+            "height": 315
+          }
+        },
+        {
+          "scenario": "large-history-heading",
+          "height": 240,
+          "rect": {
+            "top": 0,
+            "bottom": 315,
+            "height": 315
+          }
+        },
+        {
+          "scenario": "rotated-return",
+          "kind": "progress",
+          "focused": true,
+          "top": -132.78125,
+          "bottom": -88.78125,
+          "visible": false
+        },
+        {
+          "scenario": "rotated-return",
+          "kind": "history",
+          "focused": true,
+          "top": -288.78125,
+          "bottom": -244.78125,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "before": false,
+      "profile": "five",
+      "exit": 0,
+      "log": "918b1b0b13b3f7d752095dd82025292d99b513762b2edac0d00b1b18d6bca5a0",
+      "guard": "f47b5c6e958c1ba31cab6dd57aadacaa6a8cd43db4bd3121c774ee4c2fe1ad6d",
+      "events": [
+        {
+          "scope": "A",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "digest": "358142ca41bf0956332a0069ef1c907219eef5c752f750b2a743e5542a94cee5"
+        },
+        {
+          "scenario": "large-history-heading",
+          "height": 568,
+          "rect": {
+            "top": 236.0625,
+            "bottom": 553.25,
+            "height": 317.1875
+          }
+        },
+        {
+          "scenario": "large-history-heading",
+          "height": 240,
+          "rect": {
+            "top": 0.0625,
+            "bottom": 317.25,
+            "height": 317.1875
+          }
+        },
+        {
+          "scenario": "rotated-return",
+          "kind": "progress",
+          "focused": true,
+          "top": 138.03125,
+          "bottom": 182.03125,
+          "visible": true
+        },
+        {
+          "scenario": "rotated-return",
+          "kind": "history",
+          "focused": true,
+          "top": 137.640625,
+          "bottom": 181.640625,
+          "visible": true
+        },
+        {
+          "winners": 1,
+          "preserved": true,
+          "cleared": true
+        },
+        {
+          "winners": 3,
+          "preserved": true,
+          "cleared": true
+        }
+      ]
+    },
+    {
+      "before": false,
+      "profile": "five",
+      "exit": 0,
+      "log": "12aae08a7b753e0bc84030007148008cb0a2d1f0c51f6bae8e1d796291ba4a2d",
+      "guard": "f47b5c6e958c1ba31cab6dd57aadacaa6a8cd43db4bd3121c774ee4c2fe1ad6d",
+      "events": [
+        {
+          "scope": "A",
+          "engine": "webkit",
+          "version": "26.0",
+          "digest": "358142ca41bf0956332a0069ef1c907219eef5c752f750b2a743e5542a94cee5"
+        },
+        {
+          "scenario": "large-history-heading",
+          "height": 568,
+          "rect": {
+            "top": 237,
+            "bottom": 552,
+            "height": 315
+          }
+        },
+        {
+          "scenario": "large-history-heading",
+          "height": 240,
+          "rect": {
+            "top": 0,
+            "bottom": 315,
+            "height": 315
+          }
+        },
+        {
+          "scenario": "rotated-return",
+          "kind": "progress",
+          "focused": true,
+          "top": 137.71875,
+          "bottom": 181.71875,
+          "visible": true
+        },
+        {
+          "scenario": "rotated-return",
+          "kind": "history",
+          "focused": true,
+          "top": 137.71875,
+          "bottom": 181.71875,
+          "visible": true
+        },
+        {
+          "winners": 1,
+          "preserved": true,
+          "cleared": true
+        },
+        {
+          "winners": 3,
+          "preserved": true,
+          "cleared": true
+        }
+      ]
+    },
+    {
+      "before": false,
+      "profile": "v32",
+      "exit": 0,
+      "log": "08e3c06abf60e07e29845d98fc408123c3a6ebca33bb5a364467ce4361376b7e",
+      "guard": "c2dd9dc15162292267fc1b2156aaebff6d317dec38ef075ff664eab15702a80b",
+      "events": [
+        {
+          "scope": "C",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "digest": "21e2f0ae7cae826ffa0fd0e4f07a99e6c3470a29448c1b34d5f988dad7bb3ee5"
+        },
+        {
+          "scenario": "large-history-heading",
+          "height": 568,
+          "rect": {
+            "top": 236.0625,
+            "bottom": 553.25,
+            "height": 317.1875
+          }
+        },
+        {
+          "scenario": "large-history-heading",
+          "height": 240,
+          "rect": {
+            "top": 0.0625,
+            "bottom": 317.25,
+            "height": 317.1875
+          }
+        },
+        {
+          "scenario": "rotated-return",
+          "kind": "progress",
+          "focused": true,
+          "top": 138.4375,
+          "bottom": 182.4375,
+          "visible": true
+        },
+        {
+          "scenario": "rotated-return",
+          "kind": "history",
+          "focused": true,
+          "top": 138.046875,
+          "bottom": 182.046875,
+          "visible": true
+        },
+        {
+          "winners": 1,
+          "preserved": true,
+          "cleared": true
+        },
+        {
+          "winners": 3,
+          "preserved": true,
+          "cleared": true
+        }
+      ]
+    },
+    {
+      "before": false,
+      "profile": "v32",
+      "exit": 0,
+      "log": "02bbe70180d27c5f96cea552cb0a3c43d5cabcfe13dbeb7e424b4447c5831ee6",
+      "guard": "c2dd9dc15162292267fc1b2156aaebff6d317dec38ef075ff664eab15702a80b",
+      "events": [
+        {
+          "scope": "C",
+          "engine": "webkit",
+          "version": "26.0",
+          "digest": "21e2f0ae7cae826ffa0fd0e4f07a99e6c3470a29448c1b34d5f988dad7bb3ee5"
+        },
+        {
+          "scenario": "large-history-heading",
+          "height": 568,
+          "rect": {
+            "top": 237,
+            "bottom": 552,
+            "height": 315
+          }
+        },
+        {
+          "scenario": "large-history-heading",
+          "height": 240,
+          "rect": {
+            "top": 0,
+            "bottom": 315,
+            "height": 315
+          }
+        },
+        {
+          "scenario": "rotated-return",
+          "kind": "progress",
+          "focused": true,
+          "top": 138.21875,
+          "bottom": 182.21875,
+          "visible": true
+        },
+        {
+          "scenario": "rotated-return",
+          "kind": "history",
+          "focused": true,
+          "top": 138.21875,
+          "bottom": 182.21875,
+          "visible": true
+        },
+        {
+          "winners": 1,
+          "preserved": true,
+          "cleared": true
+        },
+        {
+          "winners": 3,
+          "preserved": true,
+          "cleared": true
+        }
+      ]
+    }
+  ],
+  "otherViewports": {
+    "before": [
+      {
+        "w": 320,
+        "h": 568,
+        "targetW": 320,
+        "targetH": 568,
+        "top": 17.46875,
+        "bottom": 61.46875,
+        "focus": true,
+        "active": "candidate-find-drafts",
+        "scrollY": 1372,
+        "height": 568
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "targetW": 568,
+        "targetH": 320,
+        "top": -141.96875,
+        "bottom": -97.96875,
+        "focus": true,
+        "active": "candidate-find-drafts",
+        "scrollY": 1199,
+        "height": 320
+      },
+      {
+        "w": 568,
+        "h": 320,
+        "targetW": 320,
+        "targetH": 568,
+        "top": 349.46875,
+        "bottom": 393.46875,
+        "focus": true,
+        "active": "candidate-find-drafts",
+        "scrollY": 1040,
+        "height": 568
+      },
+      {
+        "w": 1366,
+        "h": 768,
+        "targetW": 390,
+        "targetH": 844,
+        "top": 267.46875,
+        "bottom": 311.46875,
+        "focus": true,
+        "active": "candidate-find-drafts",
+        "scrollY": 959,
+        "height": 844
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "targetW": 1366,
+        "targetH": 768,
+        "top": 331.390625,
+        "bottom": 375.390625,
+        "focus": true,
+        "active": "candidate-find-drafts",
+        "scrollY": 892,
+        "height": 768
+      }
+    ],
+    "after": [
+      {
+        "w": 320,
+        "h": 568,
+        "targetW": 320,
+        "targetH": 568,
+        "top": 17.46875,
+        "bottom": 61.46875,
+        "focus": true,
+        "active": "candidate-find-drafts",
+        "scrollY": 1372,
+        "height": 568
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "targetW": 568,
+        "targetH": 320,
+        "top": 138.03125,
+        "bottom": 182.03125,
+        "focus": true,
+        "active": "candidate-find-drafts",
+        "scrollY": 919,
+        "height": 320
+      },
+      {
+        "w": 568,
+        "h": 320,
+        "targetW": 320,
+        "targetH": 568,
+        "top": 349.46875,
+        "bottom": 393.46875,
+        "focus": true,
+        "active": "candidate-find-drafts",
+        "scrollY": 1040,
+        "height": 568
+      },
+      {
+        "w": 1366,
+        "h": 768,
+        "targetW": 390,
+        "targetH": 844,
+        "top": 267.46875,
+        "bottom": 311.46875,
+        "focus": true,
+        "active": "candidate-find-drafts",
+        "scrollY": 959,
+        "height": 844
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "targetW": 1366,
+        "targetH": 768,
+        "top": 331.390625,
+        "bottom": 375.390625,
+        "focus": true,
+        "active": "candidate-find-drafts",
+        "scrollY": 892,
+        "height": 768
+      }
+    ]
+  }
+}

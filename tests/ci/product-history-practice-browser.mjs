@@ -179,12 +179,76 @@ async function checkLargeHistory(browser) {
   } finally { await page.close(); }
 }
 
+// Closing returns focus without browser scrolling. Rotation can move the
+// history area above the restored catalog scroll position.
+async function checkRotatedReturn(browser) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 },
+    hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  page.setDefaultTimeout(8000);
+  const action = key => page.locator('[data-action="' + key + '"]');
+  const enter = key => action(key).press('Enter');
+  const storage = () => page.evaluate(() => [
+    localStorage.getItem('mindquiz.p02-r01.draft.spirit-animal'),
+    localStorage.getItem('mindquiz.p02-r01.history'),
+  ]);
+  const results = [];
+  try {
+    for (const kind of ['progress','history']) {
+      await page.setViewportSize({ width: 320, height: 568 });
+      await page.goto(catalog + 'tests/spirit-animal');
+      if (kind === 'progress') {
+        await enter('start-test');
+        await page.keyboard.press('3');
+        await enter('next-question');
+        await page.keyboard.press('4');
+        await action('candidate-draft').check();
+        await page.getByText('本机已保存进度', { exact: false }).waitFor();
+      } else {
+        await enter('resume-test');
+        for (const digit of '421422313') {
+          await page.keyboard.press(digit);
+          await enter('next-question');
+        }
+        await enter('candidate-save');
+        await page.getByRole('button', { name: '已保存摘要' }).waitFor();
+      }
+      const before = await storage();
+      assert.ok(before[kind === 'progress' ? 0 : 1]);
+      await page.goto(catalog);
+      const opener = action(kind === 'progress' ? 'candidate-find-drafts' : 'candidate-history');
+      const reader = page.locator('.mq-history-reader');
+      await opener.press('Enter');
+      if (kind === 'progress') {
+        await enter('candidate-draft-intro');
+        await action('resume-test').waitFor();
+      } else await reader.waitFor();
+      await page.setViewportSize({ width: 568, height: 320 });
+      await page.keyboard.press('Escape');
+      await page.locator('#test-modal').waitFor({ state: 'hidden' });
+      const result = await opener.evaluate(el => {
+        const { top, bottom, left, right } = el.getBoundingClientRect();
+        const center = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
+        return { focused: document.activeElement === el, top, bottom,
+          visible: top >= 0 && bottom <= innerHeight && el.contains(center) };
+      });
+      console.log(JSON.stringify({ scenario: 'rotated-return', kind, ...result }));
+      results.push(result);
+      await page.keyboard.press('Enter');
+      await (kind === 'progress' ? action('candidate-draft-intro') : reader).waitFor();
+      assert.deepEqual(await storage(), before);
+      await page.keyboard.press('Escape');
+    }
+    assert.ok(results.every(r => r.focused && r.visible), JSON.stringify(results));
+  } finally { await page.close(); }
+}
+
 let browser;
 try {
   browser = await engine.launch({ executablePath });
   console.log(JSON.stringify({ scope: internal ? 'C' : 'A', engine: engine.name(), version: browser.version(),
     digest: createHash('sha256').update(manifest).digest('hex') }));
   await checkLargeHistory(browser);
+  await checkRotatedReturn(browser);
   for (const [answers, winners] of cases) await check(browser, answers, winners);
 } finally {
   await browser?.close();

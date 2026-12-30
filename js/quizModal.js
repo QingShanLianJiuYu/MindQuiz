@@ -266,7 +266,8 @@ export function createQuizModal(panel, content) {
       trigger?.focus({ preventScroll: true });
       // Native history can restore a topic anchor or the top of the catalog.
       // Leave a visible opener in place, including after a change in orientation.
-      if (trigger?.matches('.mq-product .mq-test[data-test-id]')) {
+      // The draft lookup and saved history move with the catalog grid too.
+      if (trigger?.matches('.mq-product :is(.mq-test[data-test-id], #mq-find-drafts, [data-action="candidate-history"])')) {
         const { top, bottom, height } = trigger.getBoundingClientRect();
         const available = panel.ownerDocument.documentElement.clientHeight;
         if (top < 0 || bottom > available) {
