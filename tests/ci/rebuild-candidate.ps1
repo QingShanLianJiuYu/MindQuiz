@@ -9,8 +9,8 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $entry = Join-Path $PSScriptRoot '../../scripts/candidate-delivery/Rebuild-MindQuiz.ps1'
-$source = '651ff4ec5e933a3b193ec7f0c00577c6eae74ed2'
-$profiles = Get-Content (Join-Path $PSScriptRoot '../../docs/evidence/v443/profiles.json') -Raw | ConvertFrom-Json
+$source = '85d3dc2114ae4a22fcbbe7b1a88c0798506a47e8'
+$profiles = Get-Content (Join-Path $PSScriptRoot '../../docs/evidence/v444/profiles.json') -Raw | ConvertFrom-Json
 $editing = $Scope -ceq 'workbench'
 $standalone = $Scope -cin 'night-shop', 'resume-task', 'rain-radio'
 $packaged = $Scope -cin 'five', 'six', 'v32'
