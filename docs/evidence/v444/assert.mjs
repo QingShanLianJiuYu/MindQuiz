@@ -118,4 +118,58 @@ for (const [index, run] of rotations.runs.entries()) {
   }
   assert.deepEqual(run.explicit.map(e => e.downloads), [0,0,1,0,0,1]);
 }
+const followup = json('windows-history');
+assert.equal(followup.run, 52724304186);
+assert.equal(followup.checkout, '7b7992e9c6cb8412bb451a75fbbed4401d5ab58b');
+const staticFields = rows => rows.map(({ scope, source, files, manifestSha256, practiceSha256, home, privateFiles }) =>
+  ({ scope, source, files, manifestSha256, practiceSha256, home, privateFiles }));
+assert.deepEqual(staticFields(followup.checks), staticFields(json('windows').checks));
+const journeys = json('exploration');
+assert.equal(journeys.length, 2);
+for (const [i, suite] of journeys.entries()) {
+  assert.deepEqual(suite.map(row => row.id), current.profiles[0].catalog);
+  assert.deepEqual(suite.map(row => row.answers), ['3421422313','444314','344134','4141143','11111']);
+  assert.deepEqual(suite.map(row => row.headings.length), [1,1,2,1,5]);
+  for (const row of suite) {
+    assert.equal(row.eng, i === 0 ? 'chromium' : 'webkit');
+    assert.deepEqual([...row.topics].sort(), current.profiles[0].catalog.filter(id => id !== row.id).sort());
+    assert.equal(row.invite, row.id === 'spirit-animal' ? '心测-邀请卡-灵魂动物.png' : 'mindquiz-' + row.id + '.png');
+  }
+}
+const quality = json('quality-52723013930');
+assert.equal(quality.head_sha, current.commit);
+assert.equal(quality.id, 52723013930);
+assert.equal(quality.event, 'workflow_dispatch');
+assert.equal(quality.path, '.github/workflows/quality.yml');
+assert.equal(quality.head_branch, 'codex/mindquiz-development');
+assert.equal(quality.run_attempt, 1);
+assert.equal(quality.conclusion, 'success');
+assert.equal(new Set(quality.jobs.map(j => j.name)).size, 6);
+assert.ok(quality.jobs.every(job => job.conclusion === 'success'));
+assert.equal(quality.supplement.job, 163173273853);
+assert.deepEqual(quality.supplement.digests, [0,2].map(i => current.profiles[i].manifest_sha256));
+for (const [scope, group] of [quality, quality.supplement].entries()) {
+  assert.equal(group.reportActions.length, 32);
+  for (const [i, row] of group.reportActions.entries()) {
+    const sample = rotations.runs[4 + scope * 2 + Math.floor(i / 16)];
+    assert.equal(row.engine, sample.engine);
+    assert.equal(row.module, sample.loaded);
+    assert.deepEqual([row.rotatedReport, row.percent, row.viewport], sample.observations[i % 16].slice(0, 3));
+    assert.ok(row.hit && row.visible);
+  }
+  assert.equal(group.pairs.length, 12);
+  for (const pair of group.pairs) {
+    assert.equal(pair.focused, 'H2');
+    const clicks = pair.presses.filter(e => e.type === 'click');
+    assert.deepEqual(clicks.map(e => e.target), ['candidate-share', pair.sharePair]);
+  }
+}
+const previous = json('../v443/quality-52720886993');
+for (const key of ['drafts','touch']) {
+  assert.deepEqual(quality[key].map(row => row.passed), previous[key].map(row => row.passed));
+}
+assert.deepEqual(quality.supplement.checks.map(row => row.passed), quality.touch.map(row => row.passed));
+assert.equal(quality.short.length, 16);
+assert.ok(quality.short.every(row => row.focused && row.box.visible));
+assert.deepEqual(quality.heldEscape, previous.heldEscape);
 console.log('Archived report rotation and delivery checks passed. No new launch or approval.');

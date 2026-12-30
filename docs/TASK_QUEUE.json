@@ -9571,7 +9571,7 @@
       "priority": "P2",
       "user_value": "用 Tab 聚焦保存结果摘要，横屏后按钮仍可按却看不见，大字时分享预览、勾选与下载也受影响。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "375eeed62eb590ffc80efc8e8d79a54fa765b2af",
       "acceptance": [
         "正常和两倍字号四个控件双向旋屏可见且中心命中，不重置焦点。",
@@ -9588,12 +9588,14 @@
         "docs/evidence/v444/profiles.json",
         "docs/evidence/v444/owner-guide.json",
         "docs/evidence/v444/rollback/events.jsonl",
-        "docs/evidence/v444/windows.json"
+        "docs/evidence/v444/windows.json",
+        "docs/evidence/v444/quality-52723013930.json",
+        "docs/evidence/v444/exploration.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。64 次本地旋屏、工作区前台三入口、回退和托管八入口通过。核对 52723013930 两个作业。",
+      "next": "新的可信按下与点击时序、真实设备或缓存命中样本到达时再核对。旧版一次标题失焦缺少原始间隔。",
       "tested_code": "85d3dc2114ae4a22fcbbe7b1a88c0798506a47e8"
     },
     {
