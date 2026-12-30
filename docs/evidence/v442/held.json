@@ -1,0 +1,161 @@
+{
+  "script": "0a38297460d255a9e86539a6db1f5f8c5d573e269e459c57b2e7f1d4058b603e",
+  "events": [
+    {
+      "version": "141.0.7390.37",
+      "loaded": "b7e3fd6b148b232c9fdc9ffc2b722bc20784804ad8d77dc879b0d1f3b7335c7d",
+      "initial": {
+        "visible": true,
+        "focus": "cancel"
+      },
+      "repeated": {
+        "visible": false,
+        "focus": "A-02-B"
+      },
+      "fresh": {
+        "visible": true,
+        "focus": "cancel"
+      },
+      "trace": [
+        {
+          "trusted": true,
+          "repeat": false,
+          "focus": "A-02-B"
+        },
+        {
+          "trusted": true,
+          "repeat": true,
+          "focus": "cancel"
+        },
+        {
+          "trusted": true,
+          "repeat": false,
+          "focus": "A-02-B"
+        }
+      ],
+      "unchanged": true,
+      "stage": "before",
+      "manifest": "358142ca41bf0956332a0069ef1c907219eef5c752f750b2a743e5542a94cee5"
+    },
+    {
+      "version": "26.0",
+      "loaded": "b7e3fd6b148b232c9fdc9ffc2b722bc20784804ad8d77dc879b0d1f3b7335c7d",
+      "initial": {
+        "visible": true,
+        "focus": "cancel"
+      },
+      "repeated": {
+        "visible": false,
+        "focus": "A-02-B"
+      },
+      "fresh": {
+        "visible": true,
+        "focus": "cancel"
+      },
+      "trace": [
+        {
+          "trusted": true,
+          "repeat": false,
+          "focus": "A-02-B"
+        },
+        {
+          "trusted": true,
+          "repeat": true,
+          "focus": "cancel"
+        },
+        {
+          "trusted": true,
+          "repeat": false,
+          "focus": "A-02-B"
+        }
+      ],
+      "unchanged": true,
+      "stage": "before",
+      "manifest": "358142ca41bf0956332a0069ef1c907219eef5c752f750b2a743e5542a94cee5"
+    },
+    {
+      "version": "141.0.7390.37",
+      "loaded": "db326a14b6eb150d5bfd8c92872fbfe5d5d940dcc71408c34882de9424ced6f3",
+      "initial": {
+        "visible": true,
+        "focus": "cancel"
+      },
+      "repeated": {
+        "visible": true,
+        "focus": "cancel"
+      },
+      "fresh": {
+        "visible": false,
+        "focus": "A-02-B"
+      },
+      "trace": [
+        {
+          "trusted": true,
+          "repeat": false,
+          "focus": "A-02-B"
+        },
+        {
+          "trusted": true,
+          "repeat": true,
+          "focus": "cancel"
+        },
+        {
+          "trusted": true,
+          "repeat": false,
+          "focus": "cancel"
+        }
+      ],
+      "unchanged": true,
+      "stage": "after",
+      "manifest": "fe0293c28a045b50777feea235dad45298665855ba790c8b1fbd9936e04ba79a"
+    },
+    {
+      "version": "26.0",
+      "loaded": "db326a14b6eb150d5bfd8c92872fbfe5d5d940dcc71408c34882de9424ced6f3",
+      "initial": {
+        "visible": true,
+        "focus": "cancel"
+      },
+      "repeated": {
+        "visible": true,
+        "focus": "cancel"
+      },
+      "fresh": {
+        "visible": false,
+        "focus": "A-02-B"
+      },
+      "trace": [
+        {
+          "trusted": true,
+          "repeat": false,
+          "focus": "A-02-B"
+        },
+        {
+          "trusted": true,
+          "repeat": true,
+          "focus": "cancel"
+        },
+        {
+          "trusted": true,
+          "repeat": false,
+          "focus": "cancel"
+        }
+      ],
+      "unchanged": true,
+      "stage": "after",
+      "manifest": "fe0293c28a045b50777feea235dad45298665855ba790c8b1fbd9936e04ba79a"
+    }
+  ],
+  "full_script": "6a13fc309af148904dd8fc5eaad6497404375f7a829d238b0e8beb650e38a4bb",
+  "before": {
+    "exit": 1,
+    "passed": 46,
+    "failure": "exit-continue",
+    "log": "fd4ea887797104533e51e58d4bc08e83e8feedef6fb24ecd79dfd28b42adf52e"
+  },
+  "afterFiveChromium": {
+    "exit": 0,
+    "passed": 47,
+    "log": "f108929fea219d46a8da99204719df6eeccf5abc3a86734852ae581863b50be3"
+  }
+}

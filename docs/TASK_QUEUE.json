@@ -9452,6 +9452,36 @@
       "blocker": null,
       "unblock_when": null,
       "next": "已实现待验证。检查 52715589663 与最终指南 Windows 八入口、三入口与同址回退。"
+    },
+    {
+      "id": "MQD-269",
+      "stage": "V4.42",
+      "title": "长按 Esc 打开退出确认后等用户另做选择",
+      "track": "A",
+      "priority": "P2",
+      "user_value": "一次按住就先打开又关闭确认，键盘用户可能来不及阅读草稿状态。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "a69db8374fe1ed48f04cf7289b19d71131787129",
+      "tested_code": null,
+      "acceptance": [
+        "同一轮 Escape 重复不关闭答题退出确认，继续答题保留焦点。",
+        "松开再按可取消，原焦点、题号、选择和草稿字节保持，再次主动退出仍须确认。",
+        "双核验证，保留另一页修改或删除后的保护。"
+      ],
+      "files": [
+        "js/main.js",
+        "tests/ci/product-draft-conflicts-browser.mjs"
+      ],
+      "evidence": [
+        "docs/evidence/v442/README.md",
+        "docs/evidence/v442/held.json",
+        "docs/evidence/v442/escape.mjs"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。双核实测与 five Chromium 全部 47 项已通过。查产品提交、托管全量、其余本地组与固定体验。"
     }
   ]
 }

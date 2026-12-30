@@ -415,6 +415,23 @@ async function assertExitInView(page) {
 
 async function revisedExit(first, writer, scenario) {
   const original = await prepare(first, 2);
+  if (scenario === 'exit-continue') {
+    const current = first.locator('[data-option-id="A-02-D"]');
+    await current.focus();
+    const stay = first.locator('.confirm-dialog [data-confirm="cancel"]');
+    await first.keyboard.down('Escape');
+    assert.ok(await stay.evaluate(el => el === document.activeElement));
+    await first.keyboard.down('Escape');
+    await first.keyboard.up('Escape');
+    assert.ok(await stay.isVisible(), 'Holding Escape must not dismiss the exit notice');
+    assert.ok(await stay.evaluate(el => el === document.activeElement));
+    await first.keyboard.press('Escape');
+    assert.equal(await first.locator('.confirm-dialog').count(), 0);
+    assert.ok(await current.evaluate(el => el === document.activeElement));
+    await checkProgress(first, 2, 2, fox[1]);
+    assert.equal(await read(first), original);
+    console.log(JSON.stringify({ heldEscape: true, freshCancel: true, draftPreserved: true }));
+  }
   const enlarged = scenario === 'exit-large';
   if (enlarged) await first.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   await press(first, 'close-modal');

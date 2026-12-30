@@ -1541,6 +1541,12 @@ function initKeyboardShortcuts() {
     }
 
     if (dialog) {
+      // The initial Escape can open this prompt. A repeat from that same
+      // press is not a decision to return to the question.
+      if (product && event.key === 'Escape' && event.repeat && dialog.classList.contains('confirm-dialog')) {
+        event.preventDefault();
+        return;
+      }
       if (event.key === 'Escape') dialog.querySelector('[data-act="cancel"], [data-confirm="cancel"]')?.click();
       return;
     }
