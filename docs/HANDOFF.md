@@ -4,7 +4,7 @@
 
 本次在 `codex/mindquiz-development` 从 9f20476 开始。每阶段完成后自动评审，局部阻塞切换独立工作，空队列结合实际影响、证据、依赖和成本主动选题，登记后立即实施。只在既有授权范围推进，不合并、不部署、不外传。后续会话须结合当时有效授权核对。
 
-**当前断点**　codex/mindquiz-development。MQD-267 发现两次触摸都在目录时，延迟的点击可删除草稿。已补目录指针匹配，本地探针和单测通过，先按产品提交查 quality.yml。并查 52710678726 与 v439 实启、六像素补验。V4.39 使用时请单击打开目录卡片。
+**当前断点**　codex/mindquiz-development。MQD-264 已验。265、266 的 V4.39 三入口与回退已归档，下一条 gh run view 52710678726 核对冲突。目录入口请单击，避免 V4.39 误清。MQD-267 研发产品 dddcbfd 已推，查 52712725909 和 v32 专项。六套复建仅 js/quizModal.js 与清单变化，下一步核对新固定脚本。
 
 **V4.25 实测**　查看[进度和连点](evidence/v425/README.md)，先查分支、工作树和在途运行。执行 `node --test tests/ci/product-storage.test.mjs tests/ci/quiz-attempt-lifecycle.test.mjs` 和 `node docs/evidence/v425/lookup/assert.mjs`。核对 MQD-240 与 241 两内核和清单再固定新版。旧版原目录仍可能同点误清。
 

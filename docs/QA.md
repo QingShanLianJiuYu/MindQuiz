@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.39 连续输入与交付
+
+运行 `node docs/evidence/v439/assert-input.mjs` 和 `node docs/evidence/v439/assert.mjs` 核对档案。最终版 v32 WebKit 首次 6 像素项间隔 492 ms，保留退出 1，完整补测约 181 ms 通过。两份回执均可查。Windows 52711091104 与本人签收分开。
+
 ## 窄窗口连续输入
 
 [MQD-264、265](evidence/v439/README.md) 分开核对正常连点和两次抬起都早于第一次点击的情形。已复现误选、误加入角色及本地误下载。V4.38 固定体验请单击。旧触屏续答失败没有完整时间证据，保持未归因。

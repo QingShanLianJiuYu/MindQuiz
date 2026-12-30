@@ -9327,12 +9327,16 @@
         "docs/evidence/v439/pointer-order.jsonl",
         "docs/evidence/v439/queued-resume.json",
         "docs/evidence/v439/share-after.jsonl",
-        "docs/evidence/v439/README.md"
+        "docs/evidence/v439/README.md",
+        "docs/evidence/v439/final-first.json",
+        "docs/evidence/v439/final.json",
+        "docs/evidence/v439/role-v32-0.jsonl",
+        "docs/evidence/v439/role-v32-1.jsonl"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "c8de662 初次四组中 v32 WebKit 六像素样本间隔 492 ms，超出条件。保留原样本并隔离补验。查 52710678726。"
+      "next": "v32 WebKit 181 ms 同脚本全组通过，首轮 492 ms 未覆盖保留。核对 52710678726 的冲突与回归。"
     },
     {
       "id": "MQD-266",
@@ -9359,12 +9363,17 @@
         "scripts/candidate-delivery/Rebuild-MindQuiz.ps1"
       ],
       "evidence": [
-        "docs/evidence/v439/profiles.json"
+        "docs/evidence/v439/profiles.json",
+        "docs/evidence/v439/windows.json",
+        "docs/evidence/v439/owner-guide.json",
+        "docs/evidence/v439/launch/plan.json",
+        "docs/evidence/v439/rollback/events.jsonl",
+        "docs/evidence/v439/assert.mjs"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "Windows 52711091104 八入口通过。核对 Linux 三入口和同址升降级。"
+      "next": "三入口和回退通过，待 52710678726 的两页冲突证据。目录交错触摸风险另见 MQD-267。"
     },
     {
       "id": "MQD-267",
@@ -9379,7 +9388,7 @@
       ],
       "status": "RUNNING",
       "started_from": "424d59f7f92f81de5baa131f1cd278ab32d414a9",
-      "tested_code": null,
+      "tested_code": "dddcbfd018f43495114c6dfc8f2f1e2996254403",
       "acceptance": [
         "两次按下都在目录且第二次点击实际到达清除按钮，原答案和期限逐字节保留。",
         "焦点回到标题，回车不误清，主动重开可用。取消、异位、顺序和交错点击分开复验。",

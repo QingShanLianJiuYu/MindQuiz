@@ -7,7 +7,7 @@ const read = path => readFileSync(new URL(path, import.meta.url));
 const load = file => JSON.parse(read(file + '.json'));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const scripts = new Set();
-for (const version of ['before', 'after']) {
+for (const version of ['before', 'after', 'final']) {
   const rows = load(version);
   assert.deepEqual(rows.map(run => run.events[0].profile + '-' + run.events[0].engine),
     ['five-chromium', 'five-webkit', 'v32-chromium', 'v32-webkit']);
@@ -15,8 +15,8 @@ for (const version of ['before', 'after']) {
     const [meta, ...events] = run.events;
     scripts.add(meta.script);
     const { profile, engine } = meta;
-    const current = version === 'after';
-    const profiles = load(current ? 'intermediate-profiles' : '../v438/profiles');
+    const current = version !== 'before';
+    const profiles = load(version === 'final' ? 'profiles' : current ? 'intermediate-profiles' : '../v438/profiles');
     assert.equal(run.product, profiles.commit);
     assert.equal(meta.manifest, profiles.profiles.find(p => p.name === profile).manifest_sha256);
     if (profile === 'five') assert.equal(meta.loadedGuard, run.sourceGuard);
@@ -67,6 +67,13 @@ for (const version of ['before', 'after']) {
     }
   }
 }
+const initial = load('final-first');
+assert.deepEqual(initial.slice(0, 3), load('final').slice(0, 3));
+const uncovered = initial[3];
+assert.equal(uncovered.exit, 1);
+assert.deepEqual(uncovered.events[0], load('final')[3].events[0]);
+assert.deepEqual(uncovered.events.filter(e => e.passed === false).map(e => e.name), ['edge']);
+assert.ok(uncovered.events.find(e => e.scenario === 'edge').gaps[0] > 350);
 assert.equal(scripts.size, 1);
 assert.equal([...scripts][0], hash(read('../../../tests/ci/product-candidate-touch-browser.mjs')));
 console.log('Archived input matrix checked. No new device, CI or browser run.');

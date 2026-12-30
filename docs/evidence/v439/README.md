@@ -41,3 +41,13 @@ Chromium 141 中两个不同编号的 pointerdown 和 pointerup 可以都先于�
 
 [52708593298](quality-52708593298.json) 是 cf05fc5 的六组检查。工作流对 five 使用当时的 14 项测试。草稿冲突在 five 和 v32 各双核 47 项，包括持锁、覆盖、删除、旧页续答和完成退出。此轮不能代替后续产品的检查。
 旧版数字键换页另用 DEBUG=pw:api,pw:browser 跟踪同一完整脚本，数字键 5、4 通过，整组仍退出 1。该次换页异常原因未定位。
+
+## V4.39 最终制品
+
+使用 c8de662 的服务、测试和干净制品。[第一轮](final-first.json) five 双核和 v32 Chromium 均为 16/16。v32 WebKit 第一次 15/16。6 像素样本实际间隔 492 毫秒，超出预设窗口，选中 A，原命令退出 1。单独执行相同完整文件，第二次约 181 毫秒命中 A，保持未选，16/16。[覆盖记录](final.json)前三项沿用第一轮，第四项为完整补测。运行 `node docs/evidence/v439/assert-input.mjs` 检查事件、命中、时间、脚本、报告及退出码。
+
+v32 手动补跑 `MQ_INTERNAL_WEBKIT=0 node tests/ci/product-role-journey-browser.mjs "$V32"` 及引擎 1，两组退出 0。见 [Chromium](role-v32-0.jsonl) 和 [WebKit](role-v32-1.jsonl)。两种输入分别确认返回、主动加入角色及下载。托管触摸和角色专项只跑 five。
+
+[脚本](owner-guide.json) 47dbb24、指南 03e415e。[Windows 八入口](windows.json)与 [Linux 前台实启](launch/plan.json)分开核对。five、v32 和 workbench 均有实际响应、Ctrl+C、退出、端口关闭及临时目录清理记录。[同址升降级](rollback/events.jsonl)使用 V4.38、V4.39、V4.38、V4.39，保留两条历史、草稿与期限，四次下载与预览一致。复现脚本从 v436/rollback/rollback.mjs 应用 [差异](rollback/previous.patch)。运行 `node docs/evidence/v439/assert.mjs` 只核档案。
+
+**已知限制**　两次按下均在目录、第二次点击落到新开的清除按钮时，V4.39 仍可能删除原草稿。请单击打开目录卡片。见 [MQD-267 修前证据](../v440/old.json)。不代替真机和本人签收。
