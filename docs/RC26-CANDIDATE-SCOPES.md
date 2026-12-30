@@ -2,7 +2,7 @@
 
 ## 当前本机体验
 
-[固定脚本 2f3e075](RC15.md)使用产品 651ff4e。与 39f9bf0 [逐文件比较](evidence/v443/profiles.json)，六套制品均仅变更 js/quizModal.js。默认 A 五项免费免登录，展示完整报告。B 六项、C 十二项、D 接续任务、小店和雨声各用独立命令启动。三份 D 的题库未变。工作台入口与快照跟随十二项清单，模板和五份静态资源未变。同屏练习独立固定 be2e3ad。见[分享与进度](evidence/v436/README.md)和[工作台验证](evidence/v430/README.md)。
+[固定脚本 431cb32](RC15.md)使用产品 85d3dc2。与 651ff4e [逐文件比较](evidence/v444/profiles.json)，六套制品均仅变更 js/quizModal.js。默认 A 五项免费免登录，展示完整报告。B 六项、C 十二项、D 接续任务、小店和雨声各用独立命令启动。三份 D 的题库未变。工作台入口与快照跟随十二项清单，模板和五份静态资源未变。同屏练习独立固定 be2e3ad。见[分享与进度](evidence/v436/README.md)和[工作台验证](evidence/v430/README.md)。
 
 ## V4.8 与上一版
 
