@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.40 目录保护与横屏返回
+
+[固定体验](RC15.md) 使用 dddcbfd、脚本 40ecc47、指南 71482c3。[复验记录](evidence/v440/README.md) 区分三入口实启、同址回退与 Windows 八入口。MQD-268 跟进横屏退出时进度和历史入口虽获焦却不在视口的问题。
+
 ## V4.39 连续输入与交付
 
 运行 `node docs/evidence/v439/assert-input.mjs` 和 `node docs/evidence/v439/assert.mjs` 核对档案。最终版 v32 WebKit 首次 6 像素项间隔 492 ms，保留退出 1，完整补测约 181 ms 通过。两份回执均可查。Windows 52711091104 与本人签收分开。

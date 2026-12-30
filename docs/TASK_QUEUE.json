@@ -9409,12 +9409,44 @@
         "docs/evidence/v440/role-v32-0.jsonl",
         "docs/evidence/v440/role-v32-1.jsonl",
         "docs/evidence/v440/windows.json",
-        "docs/evidence/v440/profiles.json"
+        "docs/evidence/v440/profiles.json",
+        "docs/evidence/v440/launch/plan.json",
+        "docs/evidence/v440/rollback/events.jsonl",
+        "docs/evidence/v440/assert.mjs",
+        "docs/evidence/v440/exploration.json"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "产品 dddcbfd、脚本 40ecc47、指南 71482c3。Windows 52713523132 八项通过，待 Linux 实启归档与 52712725909。"
+      "next": "三入口、八入口与同址回退通过。待查质量 52712725909。"
+    },
+    {
+      "id": "MQD-268",
+      "stage": "V4.41",
+      "title": "旋转屏幕后退出进度介绍或历史，焦点回到可见入口",
+      "track": "A",
+      "priority": "P2",
+      "user_value": "横屏按 Esc 后查找进度在视口上方 98 像素，用户看不见回车会触发什么。历史入口也会离开屏幕。",
+      "depends_on": [
+        "MQD-261"
+      ],
+      "status": "RUNNING",
+      "started_from": "df36c70c5fbb5f6dda0c5df5cf92fd5d860b1c8e",
+      "tested_code": null,
+      "acceptance": [
+        "320×568 打开进度或历史后转至 568×320，退出后原控件聚焦且可见，Enter 能再次打开。",
+        "进度及历史原文未改，已可见入口不跳动，保留目录焦点保护。",
+        "应在 five 与 v32 两内核回归。"
+      ],
+      "files": [
+        "js/quizModal.js",
+        "tests/ci/product-history-practice-browser.mjs"
+      ],
+      "evidence": [],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "补入双入口实测，核对修前和修后实际位置。"
     }
   ]
 }
