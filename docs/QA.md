@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.43 短屏输入
+
+[旋屏对照](evidence/v443/README.md) 包括两版间首次修复仍有小数像素越界的样本。回看、打分、保存与两种制品的触摸旅程均按完整短屏脚本核对。
+
 ## V4.42 退出确认与交付
 
 运行 node docs/evidence/v442/assert.mjs 复查[存档](evidence/v442/README.md)。本地 five、v32 在 Chromium 与 WebKit 各通过 47 项，核对整条草稿及跨页删除。五项续答到分享下载再后退另做 Chromium 竖屏与旋屏检查。

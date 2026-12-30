@@ -1,5 +1,9 @@
 # MindQuiz 持续研发状态
 
+## V4.43 答题时旋屏
+
+[固定入口](RC15.md) 产品 651ff4e、脚本 2f3e075、指南 375eeed。V4.43 保留答题操作焦点可见。[验证范围](evidence/v443/README.md) 与 MQD-272 分开。
+
 ## V4.42 退出确认与交付
 
 [当前固定体验](RC15.md) 产品 39f9bf0、脚本 bfe5d5d、指南 a6bad94。长按 Esc 后可读完退出确认，松开再按回到原题。Windows 托管八入口、Linux PowerShell 三入口和同址升降级均已验证。默认五项免费免登录完整报告。本人 Windows、Safari 真机与发行批准仍单列。

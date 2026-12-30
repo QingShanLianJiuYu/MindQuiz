@@ -9546,12 +9546,42 @@
         "js/quizModal.js",
         "tests/ci/product-short-screen-browser.mjs"
       ],
+      "evidence": [
+        "docs/evidence/v443/README.md",
+        "docs/evidence/v443/rotation.json",
+        "docs/evidence/v443/profiles.json",
+        "docs/evidence/v443/windows.json",
+        "docs/evidence/v443/rollback/events.jsonl"
+      ],
+      "attempts": 1,
+      "blocker": null,
+      "unblock_when": null,
+      "next": "已实现待验证。Windows 八入口及回退通过。查 52720886993 和 Linux 三入口。",
+      "tested_code": "651ff4ec5e933a3b193ec7f0c00577c6eae74ed2"
+    },
+    {
+      "id": "MQD-272",
+      "stage": "V4.44",
+      "title": "报告保存与分享控件旋屏后保持键盘焦点可见",
+      "track": "A",
+      "priority": "P2",
+      "user_value": "用 Tab 聚焦保存结果摘要，横屏后按钮仍可按却看不见，大字时分享预览、勾选与下载也受影响。",
+      "depends_on": [],
+      "status": "RUNNING",
+      "started_from": "375eeed62eb590ffc80efc8e8d79a54fa765b2af",
+      "acceptance": [
+        "正常和两倍字号四个控件双向旋屏可见且中心命中，不重置焦点。",
+        "不误保存、勾选或下载，主动下载邀请卡和返回有效。five 与 v32 双核实测。"
+      ],
+      "files": [
+        "js/quizModal.js",
+        "tests/ci/product-role-journey-browser.mjs"
+      ],
       "evidence": [],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。查 52720886993，核对四组本地短屏、同址回退与新固定体验。",
-      "tested_code": "651ff4ec5e933a3b193ec7f0c00577c6eae74ed2"
+      "next": "修前五项双核均见屏外焦点。隔离补丁已构建，核对两套双核和另一次连点标题焦点异常。"
     }
   ]
 }

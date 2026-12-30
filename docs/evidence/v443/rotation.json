@@ -1,0 +1,2069 @@
+{
+  "script": "6af2b76ffbb2faf689de9b96ede7f93a9bd3f6d32d863df301582cd13670bf95",
+  "groups": [
+    {
+      "stage": "before",
+      "profile": "five",
+      "engine": 0,
+      "exit": 1,
+      "manifest": "fe0293c28a045b50777feea235dad45298665855ba790c8b1fbd9936e04ba79a",
+      "log_sha256": "00587301f2e5a06dc6bca11df78fc3dd5e94b01a1419ce02f14ad9bae676a00b",
+      "version": "141.0.7390.37",
+      "quizModal": "f47b5c6e958c1ba31cab6dd57aadacaa6a8cd43db4bd3121c774ee4c2fe1ad6d",
+      "checks": [
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 518.75,
+            "bottom": 562.75,
+            "visible": false,
+            "point": [
+              497.59375,
+              540.75
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 462.796875,
+            "bottom": 506.796875,
+            "visible": true,
+            "point": [
+              265,
+              484.796875
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 603.25,
+            "bottom": 620.25,
+            "visible": false,
+            "point": [
+              40.90625,
+              611.75
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 547.296875,
+            "bottom": 564.296875,
+            "visible": true,
+            "point": [
+              25.5,
+              555.796875
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 126.859375,
+            "bottom": 187.03125,
+            "visible": true,
+            "point": [
+              476.9609375,
+              156.9453125
+            ],
+            "height": 60.171875
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 491.75,
+            "bottom": 551.921875,
+            "visible": true,
+            "point": [
+              244.3671875,
+              521.8359375
+            ],
+            "height": 60.171875
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 231.921875,
+            "bottom": 248.921875,
+            "visible": true,
+            "point": [
+              40.90625,
+              240.421875
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 623.21875,
+            "bottom": 640.21875,
+            "visible": false,
+            "point": [
+              23.5,
+              631.71875
+            ],
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "stage": "before",
+      "profile": "five",
+      "engine": 1,
+      "exit": 1,
+      "manifest": "fe0293c28a045b50777feea235dad45298665855ba790c8b1fbd9936e04ba79a",
+      "log_sha256": "f124d4c135ea91bd18de23227dc890eb2635b7c09c8e550bfac9d8ab870cb852",
+      "version": "26.0",
+      "quizModal": "f47b5c6e958c1ba31cab6dd57aadacaa6a8cd43db4bd3121c774ee4c2fe1ad6d",
+      "checks": [
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 516,
+            "bottom": 560,
+            "visible": false,
+            "point": [
+              497.59375,
+              538
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 457,
+            "bottom": 501,
+            "visible": true,
+            "point": [
+              265,
+              479
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 600.5,
+            "bottom": 617.5,
+            "visible": false,
+            "point": [
+              38.90625,
+              609
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 541.5,
+            "bottom": 558.5,
+            "visible": true,
+            "point": [
+              23.5,
+              550
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 135,
+            "bottom": 195,
+            "visible": true,
+            "point": [
+              476.9609375,
+              165
+            ],
+            "height": 60
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 366,
+            "bottom": 426,
+            "visible": true,
+            "point": [
+              244.3671875,
+              396
+            ],
+            "height": 60
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 239.5,
+            "bottom": 256.5,
+            "visible": true,
+            "point": [
+              38.90625,
+              248
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 496.5,
+            "bottom": 513.5,
+            "visible": true,
+            "point": [
+              23.5,
+              505
+            ],
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "stage": "before",
+      "profile": "v32",
+      "engine": 0,
+      "exit": 1,
+      "manifest": "5f023b6c6c25caf14cc7d126ee233d4b423e7e29cdffd71a63ba897fd5f14b9d",
+      "log_sha256": "9dcf06ca2f304695d4eee1d4848014a64ae08915fdddcbaba8d75db33d2cb674",
+      "version": "141.0.7390.37",
+      "quizModal": "c2dd9dc15162292267fc1b2156aaebff6d317dec38ef075ff664eab15702a80b",
+      "checks": [
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 518.75,
+            "bottom": 562.75,
+            "visible": false,
+            "point": [
+              497.59375,
+              540.75
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 462.796875,
+            "bottom": 506.796875,
+            "visible": true,
+            "point": [
+              265,
+              484.796875
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 603.25,
+            "bottom": 620.25,
+            "visible": false,
+            "point": [
+              40.90625,
+              611.75
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 547.296875,
+            "bottom": 564.296875,
+            "visible": true,
+            "point": [
+              25.5,
+              555.796875
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 126.859375,
+            "bottom": 187.03125,
+            "visible": true,
+            "point": [
+              476.9609375,
+              156.9453125
+            ],
+            "height": 60.171875
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 491.75,
+            "bottom": 551.921875,
+            "visible": true,
+            "point": [
+              244.3671875,
+              521.8359375
+            ],
+            "height": 60.171875
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 231.921875,
+            "bottom": 248.921875,
+            "visible": true,
+            "point": [
+              40.90625,
+              240.421875
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 623.21875,
+            "bottom": 640.21875,
+            "visible": false,
+            "point": [
+              23.5,
+              631.71875
+            ],
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "stage": "before",
+      "profile": "v32",
+      "engine": 1,
+      "exit": 1,
+      "manifest": "5f023b6c6c25caf14cc7d126ee233d4b423e7e29cdffd71a63ba897fd5f14b9d",
+      "log_sha256": "9b8fc3352a5f6e4bf6bd9ed5c80c200c9c6a0a766961c989225b17fe08aa4355",
+      "version": "26.0",
+      "quizModal": "c2dd9dc15162292267fc1b2156aaebff6d317dec38ef075ff664eab15702a80b",
+      "checks": [
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 516,
+            "bottom": 560,
+            "visible": false,
+            "point": [
+              497.59375,
+              538
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 457,
+            "bottom": 501,
+            "visible": true,
+            "point": [
+              265,
+              479
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 600.5,
+            "bottom": 617.5,
+            "visible": false,
+            "point": [
+              38.90625,
+              609
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 541.5,
+            "bottom": 558.5,
+            "visible": true,
+            "point": [
+              23.5,
+              550
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 135,
+            "bottom": 195,
+            "visible": true,
+            "point": [
+              476.9609375,
+              165
+            ],
+            "height": 60
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 366,
+            "bottom": 426,
+            "visible": true,
+            "point": [
+              244.3671875,
+              396
+            ],
+            "height": 60
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 239.5,
+            "bottom": 256.5,
+            "visible": true,
+            "point": [
+              38.90625,
+              248
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 496.5,
+            "bottom": 513.5,
+            "visible": true,
+            "point": [
+              23.5,
+              505
+            ],
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "stage": "first",
+      "profile": "five",
+      "engine": 0,
+      "exit": 1,
+      "manifest": "4abf9c3d3daf925ed7da4140537b20cf25281284306551e85562cf788279d040",
+      "log_sha256": "31a8a2cdddb1fc4de871fbde253f24cb6de4c64a27c7aba59276c9adb3345f5f",
+      "version": "141.0.7390.37",
+      "quizModal": "e038af0a91fb9cf48d8f2b14ae992e843e2f7f98eb8743c516e015af00dbfb2c",
+      "checks": [
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 268.75,
+            "bottom": 312.75,
+            "visible": true,
+            "point": [
+              497.59375,
+              290.75
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 365.796875,
+            "bottom": 409.796875,
+            "visible": true,
+            "point": [
+              265,
+              387.796875
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 303.25,
+            "bottom": 320.25,
+            "visible": false,
+            "point": [
+              40.90625,
+              311.75
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 450.296875,
+            "bottom": 467.296875,
+            "visible": true,
+            "point": [
+              25.5,
+              458.796875
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 126.859375,
+            "bottom": 187.03125,
+            "visible": true,
+            "point": [
+              476.9609375,
+              156.9453125
+            ],
+            "height": 60.171875
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 491.75,
+            "bottom": 551.921875,
+            "visible": true,
+            "point": [
+              244.3671875,
+              521.8359375
+            ],
+            "height": 60.171875
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 231.921875,
+            "bottom": 248.921875,
+            "visible": true,
+            "point": [
+              40.90625,
+              240.421875
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 551.21875,
+            "bottom": 568.21875,
+            "visible": false,
+            "point": [
+              23.5,
+              559.71875
+            ],
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "stage": "first",
+      "profile": "five",
+      "engine": 1,
+      "exit": 0,
+      "manifest": "4abf9c3d3daf925ed7da4140537b20cf25281284306551e85562cf788279d040",
+      "log_sha256": "9e2e94d7c1e6ea0cf365fcb5961eb5fdba0214abf307e54129273fb75f2b04dd",
+      "version": "26.0",
+      "quizModal": "e038af0a91fb9cf48d8f2b14ae992e843e2f7f98eb8743c516e015af00dbfb2c",
+      "checks": [
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 269,
+            "bottom": 313,
+            "visible": true,
+            "point": [
+              497.59375,
+              291
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 367,
+            "bottom": 411,
+            "visible": true,
+            "point": [
+              265,
+              389
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 302.5,
+            "bottom": 319.5,
+            "visible": true,
+            "point": [
+              38.90625,
+              311
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 451.5,
+            "bottom": 468.5,
+            "visible": true,
+            "point": [
+              23.5,
+              460
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 135,
+            "bottom": 195,
+            "visible": true,
+            "point": [
+              476.9609375,
+              165
+            ],
+            "height": 60
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 366,
+            "bottom": 426,
+            "visible": true,
+            "point": [
+              244.3671875,
+              396
+            ],
+            "height": 60
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 239.5,
+            "bottom": 256.5,
+            "visible": true,
+            "point": [
+              38.90625,
+              248
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 496.5,
+            "bottom": 513.5,
+            "visible": true,
+            "point": [
+              23.5,
+              505
+            ],
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "stage": "first",
+      "profile": "v32",
+      "engine": 0,
+      "exit": 1,
+      "manifest": "96ab39d7e587addc2b466f82e6eab2ae9cee88b25178b6cf7335463f9def63f0",
+      "log_sha256": "59d117c270c3c40ff9a025d6cad390d213c7c435737b118a0f163554d2a661c5",
+      "version": "141.0.7390.37",
+      "quizModal": "4a134449596463ee3ccf4c7be9348044784b84171156c77277fbfd53823543db",
+      "checks": [
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 268.75,
+            "bottom": 312.75,
+            "visible": true,
+            "point": [
+              497.59375,
+              290.75
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 365.796875,
+            "bottom": 409.796875,
+            "visible": true,
+            "point": [
+              265,
+              387.796875
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 303.25,
+            "bottom": 320.25,
+            "visible": false,
+            "point": [
+              40.90625,
+              311.75
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 450.296875,
+            "bottom": 467.296875,
+            "visible": true,
+            "point": [
+              25.5,
+              458.796875
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 126.859375,
+            "bottom": 187.03125,
+            "visible": true,
+            "point": [
+              476.9609375,
+              156.9453125
+            ],
+            "height": 60.171875
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 491.75,
+            "bottom": 551.921875,
+            "visible": true,
+            "point": [
+              244.3671875,
+              521.8359375
+            ],
+            "height": 60.171875
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 231.921875,
+            "bottom": 248.921875,
+            "visible": true,
+            "point": [
+              40.90625,
+              240.421875
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 551.21875,
+            "bottom": 568.21875,
+            "visible": false,
+            "point": [
+              23.5,
+              559.71875
+            ],
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "stage": "first",
+      "profile": "v32",
+      "engine": 1,
+      "exit": 0,
+      "manifest": "96ab39d7e587addc2b466f82e6eab2ae9cee88b25178b6cf7335463f9def63f0",
+      "log_sha256": "846f1db224ae119ced9f135404b137de9f56373270fa1e8b479170dcf9ace59f",
+      "version": "26.0",
+      "quizModal": "4a134449596463ee3ccf4c7be9348044784b84171156c77277fbfd53823543db",
+      "checks": [
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 269,
+            "bottom": 313,
+            "visible": true,
+            "point": [
+              497.59375,
+              291
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 367,
+            "bottom": 411,
+            "visible": true,
+            "point": [
+              265,
+              389
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 302.5,
+            "bottom": 319.5,
+            "visible": true,
+            "point": [
+              38.90625,
+              311
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 451.5,
+            "bottom": 468.5,
+            "visible": true,
+            "point": [
+              23.5,
+              460
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 135,
+            "bottom": 195,
+            "visible": true,
+            "point": [
+              476.9609375,
+              165
+            ],
+            "height": 60
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 366,
+            "bottom": 426,
+            "visible": true,
+            "point": [
+              244.3671875,
+              396
+            ],
+            "height": 60
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 239.5,
+            "bottom": 256.5,
+            "visible": true,
+            "point": [
+              38.90625,
+              248
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 496.5,
+            "bottom": 513.5,
+            "visible": true,
+            "point": [
+              23.5,
+              505
+            ],
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "stage": "after",
+      "profile": "five",
+      "engine": 0,
+      "exit": 0,
+      "manifest": "f77c8cf2e8dc822df3cf41592be34ea01d96b5af59c96b1e28fc4228ce6d12b3",
+      "log_sha256": "95851edfbcce9d2d515d8acd3b587fd2f0b9a35c013f9eed36094c9f136dc759",
+      "version": "141.0.7390.37",
+      "quizModal": "964e7c5090d4b67b6bc3e7a7803d75145a840df3afac5af73cc797c47ecf9b8d",
+      "checks": [
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 268.75,
+            "bottom": 312.75,
+            "visible": true,
+            "point": [
+              497.59375,
+              290.75
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 365.796875,
+            "bottom": 409.796875,
+            "visible": true,
+            "point": [
+              265,
+              387.796875
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 289.25,
+            "bottom": 306.25,
+            "visible": true,
+            "point": [
+              40.90625,
+              297.75
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 450.296875,
+            "bottom": 467.296875,
+            "visible": true,
+            "point": [
+              25.5,
+              458.796875
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 126.859375,
+            "bottom": 187.03125,
+            "visible": true,
+            "point": [
+              476.9609375,
+              156.9453125
+            ],
+            "height": 60.171875
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 491.75,
+            "bottom": 551.921875,
+            "visible": true,
+            "point": [
+              244.3671875,
+              521.8359375
+            ],
+            "height": 60.171875
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 231.921875,
+            "bottom": 248.921875,
+            "visible": true,
+            "point": [
+              40.90625,
+              240.421875
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 506.21875,
+            "bottom": 523.21875,
+            "visible": true,
+            "point": [
+              23.5,
+              514.71875
+            ],
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "stage": "after",
+      "profile": "five",
+      "engine": 1,
+      "exit": 0,
+      "manifest": "f77c8cf2e8dc822df3cf41592be34ea01d96b5af59c96b1e28fc4228ce6d12b3",
+      "log_sha256": "de27c7368d81c40a80d003b13b4996572cbde5f0211757bc9caa6572f78854db",
+      "version": "26.0",
+      "quizModal": "964e7c5090d4b67b6bc3e7a7803d75145a840df3afac5af73cc797c47ecf9b8d",
+      "checks": [
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 269,
+            "bottom": 313,
+            "visible": true,
+            "point": [
+              497.59375,
+              291
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 367,
+            "bottom": 411,
+            "visible": true,
+            "point": [
+              265,
+              389
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 289.5,
+            "bottom": 306.5,
+            "visible": true,
+            "point": [
+              38.90625,
+              298
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 451.5,
+            "bottom": 468.5,
+            "visible": true,
+            "point": [
+              23.5,
+              460
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 135,
+            "bottom": 195,
+            "visible": true,
+            "point": [
+              476.9609375,
+              165
+            ],
+            "height": 60
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 366,
+            "bottom": 426,
+            "visible": true,
+            "point": [
+              244.3671875,
+              396
+            ],
+            "height": 60
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 239.5,
+            "bottom": 256.5,
+            "visible": true,
+            "point": [
+              38.90625,
+              248
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 496.5,
+            "bottom": 513.5,
+            "visible": true,
+            "point": [
+              23.5,
+              505
+            ],
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "stage": "after",
+      "profile": "v32",
+      "engine": 0,
+      "exit": 0,
+      "manifest": "78d4988ffd871d34492727e97bb4113716834ce9a5837a835ca2a57a3ff1df55",
+      "log_sha256": "ba300c97b2d998d36ce7d8afce3fba1c273e9c7909f7ff9b58e78bc2dbce36c3",
+      "version": "141.0.7390.37",
+      "quizModal": "de5384ffc4a705010ccac49fec7e83fb522c556ab1366f67f760c6765960684e",
+      "checks": [
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 268.75,
+            "bottom": 312.75,
+            "visible": true,
+            "point": [
+              497.59375,
+              290.75
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 365.796875,
+            "bottom": 409.796875,
+            "visible": true,
+            "point": [
+              265,
+              387.796875
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 289.25,
+            "bottom": 306.25,
+            "visible": true,
+            "point": [
+              40.90625,
+              297.75
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 450.296875,
+            "bottom": 467.296875,
+            "visible": true,
+            "point": [
+              25.5,
+              458.796875
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 126.859375,
+            "bottom": 187.03125,
+            "visible": true,
+            "point": [
+              476.9609375,
+              156.9453125
+            ],
+            "height": 60.171875
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 491.75,
+            "bottom": 551.921875,
+            "visible": true,
+            "point": [
+              244.3671875,
+              521.8359375
+            ],
+            "height": 60.171875
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 231.921875,
+            "bottom": 248.921875,
+            "visible": true,
+            "point": [
+              40.90625,
+              240.421875
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "chromium",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 506.21875,
+            "bottom": 523.21875,
+            "visible": true,
+            "point": [
+              23.5,
+              514.71875
+            ],
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "stage": "after",
+      "profile": "v32",
+      "engine": 1,
+      "exit": 0,
+      "manifest": "78d4988ffd871d34492727e97bb4113716834ce9a5837a835ca2a57a3ff1df55",
+      "log_sha256": "aab36f3b6a378859e5803ae05814a099b12ae68d723320ec6ba7df013234d9e6",
+      "version": "26.0",
+      "quizModal": "de5384ffc4a705010ccac49fec7e83fb522c556ab1366f67f760c6765960684e",
+      "checks": [
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 269,
+            "bottom": 313,
+            "visible": true,
+            "point": [
+              497.59375,
+              291
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 367,
+            "bottom": 411,
+            "visible": true,
+            "point": [
+              265,
+              389
+            ],
+            "height": 44
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 289.5,
+            "bottom": 306.5,
+            "visible": true,
+            "point": [
+              38.90625,
+              298
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 100,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 451.5,
+            "bottom": 468.5,
+            "visible": true,
+            "point": [
+              23.5,
+              460
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 135,
+            "bottom": 195,
+            "visible": true,
+            "point": [
+              476.9609375,
+              165
+            ],
+            "height": 60
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "next-question",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 366,
+            "bottom": 426,
+            "visible": true,
+            "point": [
+              244.3671875,
+              396
+            ],
+            "height": 60
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "focused": true,
+          "box": {
+            "top": 239.5,
+            "bottom": 256.5,
+            "visible": true,
+            "point": [
+              38.90625,
+              248
+            ],
+            "height": 17
+          }
+        },
+        {
+          "engine": "webkit",
+          "target": "candidate-draft",
+          "percent": 200,
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "focused": true,
+          "box": {
+            "top": 496.5,
+            "bottom": 513.5,
+            "visible": true,
+            "point": [
+              23.5,
+              505
+            ],
+            "height": 17
+          }
+        }
+      ]
+    }
+  ]
+}
