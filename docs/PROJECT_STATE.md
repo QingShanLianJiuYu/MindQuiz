@@ -1,5 +1,9 @@
 # MindQuiz 持续研发状态
 
+## V4.38 固定体验
+
+[RC15](RC15.md) 使用产品 b099ba6、脚本 beb3c30、指南 f1f4529。Windows 八入口和 Linux 三入口已验，见[证据](evidence/v438/README.md)。窄窗口请单击开始和换题。
+
 ## V4.37 固定体验
 
 [RC15](RC15.md) 目前使用产品 8d2ccf1、脚本 09d78c7。[MQD-260](evidence/v437/README.md) 减少验源临时文件，保留六套制品原有字节。托管 Windows 八入口 52570129081 已验。质量与本机检查进度见 [HANDOFF](HANDOFF.md)。

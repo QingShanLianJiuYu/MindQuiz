@@ -1,5 +1,9 @@
 # MindQuiz 自动化测试与回归证据
 
+## V4.38 工程复核
+
+node --test tests/ci/candidate-guide.test.mjs 通过 2/2。node docs/evidence/v438/assert.mjs 通过。两轮质量检查与八入口回执的范围和历史失败见[记录](evidence/v438/README.md)。
+
 ## 固定命令与空间
 
 [V4.36](evidence/v436/launch/plan.json) 在 Linux PowerShell 实启三个入口，五项、十二项、工作台均已核端口、停止和清理。[V4.37](evidence/v437/README.md) 仅改变验源和交付，比较六套清单、实际 ZIP 中 190 个文件及工作台响应。Windows 运行 [52570129081](evidence/v437/windows.json) 已核八入口。本人签收另计。

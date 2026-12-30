@@ -46,3 +46,11 @@ node tests/ci/product-draft-conflicts-browser.mjs "$FIVE"
 2019c6e 的草稿冲突用例补验 8d2ccf1 固定制品。[five Chromium](locks/five-chromium.jsonl) 和 [v32 WebKit](locks/v32-webkit.jsonl) 各 47 项，[专项](locks/targeted.jsonl) 10 项通过。
 
 MQD-119 仍挂起。2019c6e 同清单，复用 [V4.36 脚本](../v436/webkit/) 单跑 WebKit。Playwright 1.56.1 WebKit 26 在 [继续探索后返回](webkit/pinned-related.jsonl)、[从刷新或前进回到父记录](webkit/pinned-reload-parent.jsonl) 再刷新共三例崩溃，历史焦点脚本的 --forward-reload 和 --reopen-reload 也在刷新崩溃。隔离 Playwright 1.66.0 WebKit 27.2 build 2405 [继续探索](webkit/second-related.jsonl)、[父记录](webkit/second-reload-parent.jsonl)、[前进](webkit/forward-reload.jsonl)、[重开](webkit/reopen-reload.jsonl) 均通过。没有替换锁定版本，尚缺 Safari 真机结论。
+
+## MQD-263 固定体验
+
+产品 b099ba6、脚本 beb3c30、指南 f1f4529。[六套清单](profiles.json)对比 V4.37，六套共享焦点样式，five、six、v32 另改分享返回。工作台入口和快照跟随十二项清单。独立同屏练习固定 be2e3ad。[Windows 52575268282](windows.json) 的八项与清单、文件数和访问限制一致。Linux PowerShell 从空目录按指南实启 [five](launch/five/result.json)、[v32](launch/v32/result.json)、[workbench](launch/workbench/result.json)，端口响应、脚本哈希、Ctrl+C、监听释放、临时清理见[回执](owner-guide.json)。只用虚构答卷，不代签本人或真机。
+
+[同址进退](rollback/events.jsonl) 从 V4.37 升级、回退、再升级。首轮探针误用 V4.35 的预期，在预检第 505 行失败。将 [版本差异](rollback/previous.patch) 用 patch 应用于 V4.36 的 rollback.mjs，按实际两项变化且 main 相同重新核验。两条摘要、续答期限、按住时换页和四次下载均通过。
+
+[质量检查](quality.json) 记录两次 workflow_dispatch 的 SHA、作业和关键用例。52568165084 有取消，52569703732 的 WebKit 草稿失败，均保留原结论。2019c6e 与 b099ba6 各六组成功。触摸和角色旅程专项在工作流中仅覆盖 five。[本地角色旅程](roles.json) 从原始四份日志提取，five、v32 的制品与固定复建逐文件一致，两个内核各含鼠标和触摸重复返回。node docs/evidence/v438/assert.mjs 仅校验归档。

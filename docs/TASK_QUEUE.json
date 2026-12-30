@@ -8989,7 +8989,7 @@
       "priority": "P1",
       "user_value": "保存过的十题在报告未出现就退出时仍可续答。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "d8d52fe8bceab294847c502052b1503b12136ec9",
       "tested_code": "a2dc8f73d00d1c92303057cefb56b0a61bc72e6c",
       "acceptance": [
@@ -9005,12 +9005,15 @@
       ],
       "evidence": [
         "docs/evidence/v436/README.md",
-        "docs/evidence/v438/README.md"
+        "docs/evidence/v438/README.md",
+        "docs/evidence/v438/quality.json",
+        "docs/evidence/v438/README.md",
+        "docs/evidence/v436/README.md"
       ],
       "attempts": 2,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。查 tests/ci/product-draft-conflicts-browser.mjs 最近提交的 quality.yml。52568165084 安装取消，52569703732 v32 WebKit 测试锁拦截丢失。保留原固定提交与制品证据。"
+      "next": "工程回归已验。本人签收、Safari 真机与正式批准独立保留。"
     },
     {
       "id": "MQD-257",
@@ -9020,9 +9023,9 @@
       "priority": "P1",
       "user_value": "避免用户按系统返回键后必须重答。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "969ccacca5bc9465348719e6790b4b26a3606946",
-      "tested_code": "183e4c3b64ddfc1f0f8bc72103c1e44acf872832",
+      "tested_code": "9132d66b841736d07a73e1110ae99e4e31117d01",
       "acceptance": [
         "页内返回、Esc、浏览器后退恢复当前报告与焦点。再打开仍默认邀请。",
         "地址与历史状态不含结果或答案，不产生写入。前进、关闭、刷新、直接进入与继续探索不泄漏报告。"
@@ -9037,12 +9040,15 @@
         "docs/evidence/v436/share-before.jsonl",
         "docs/evidence/v436/share-after.jsonl",
         "docs/evidence/v436/README.md",
-        "docs/evidence/v438/README.md"
+        "docs/evidence/v438/README.md",
+        "docs/evidence/v438/quality.json",
+        "docs/evidence/v438/README.md",
+        "docs/evidence/v436/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。查 tests/ci/product-draft-conflicts-browser.mjs 最近提交的 quality.yml。52568165084 安装取消，52569703732 v32 WebKit 测试锁拦截丢失。保留原固定提交与制品证据。"
+      "next": "工程回归已验。本人签收、Safari 真机与正式批准独立保留。"
     },
     {
       "id": "MQD-258",
@@ -9057,7 +9063,7 @@
         "MQD-257",
         "MQD-259"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "a2dc8f73d00d1c92303057cefb56b0a61bc72e6c",
       "tested_code": "9132d66b841736d07a73e1110ae99e4e31117d01",
       "acceptance": [
@@ -9078,12 +9084,15 @@
         "docs/evidence/v436/windows.json",
         "docs/evidence/v436/launch/plan.json",
         "docs/evidence/v437/assert.mjs",
-        "docs/evidence/v438/README.md"
+        "docs/evidence/v438/README.md",
+        "docs/evidence/v438/quality.json",
+        "docs/evidence/v438/README.md",
+        "docs/evidence/v436/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。查 tests/ci/product-draft-conflicts-browser.mjs 最近提交的 quality.yml。52568165084 安装取消，52569703732 v32 WebKit 测试锁拦截丢失。保留原固定提交与制品证据。"
+      "next": "工程回归已验。本人签收、Safari 真机与正式批准独立保留。"
     },
     {
       "id": "MQD-259",
@@ -9093,9 +9102,9 @@
       "priority": "P1",
       "user_value": "保护默认邀请和主动授权边界。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "183e4c3b64ddfc1f0f8bc72103c1e44acf872832",
-      "tested_code": null,
+      "tested_code": "90a86d5fa54074497e5fad0d43a85f9056101bb1",
       "acceptance": [
         "两核鼠标与触摸分别命中角色标签、勾选框、下载按钮，重复操作不附加结果、不下载、不留下可误按的焦点。",
         "稍后同点主动操作仍有效。保留键盘、撤回、下载图及浏览器后退语义。"
@@ -9107,12 +9116,15 @@
       "evidence": [
         "docs/evidence/v436/README.md",
         "docs/evidence/v436/taps/fixed435.jsonl",
-        "docs/evidence/v438/README.md"
+        "docs/evidence/v438/README.md",
+        "docs/evidence/v438/quality.json",
+        "docs/evidence/v438/README.md",
+        "docs/evidence/v436/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。查 tests/ci/product-draft-conflicts-browser.mjs 最近提交的 quality.yml。52568165084 安装取消，52569703732 v32 WebKit 测试锁拦截丢失。保留原固定提交与制品证据。"
+      "next": "工程回归已验。本人签收、Safari 真机与正式批准独立保留。"
     },
     {
       "id": "MQD-260",
@@ -9122,7 +9134,7 @@
       "priority": "P1",
       "user_value": "按指南留约 1 GB 后实际复建仍因 tar 写满失败，优先消除重复的历史附件。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "3fd2b61ad8e079df0fc6cbed9d2abcbca2c42e4b",
       "tested_code": "8d2ccf1de00ceb91becd9747de5b0890819d0d08",
       "acceptance": [
@@ -9142,12 +9154,15 @@
         "docs/evidence/v437/windows.json",
         "docs/evidence/v437/launch/plan.json",
         "docs/evidence/v437/assert.mjs",
-        "docs/evidence/v438/README.md"
+        "docs/evidence/v438/README.md",
+        "docs/evidence/v438/quality.json",
+        "docs/evidence/v438/README.md",
+        "docs/evidence/v437/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。查 tests/ci/product-draft-conflicts-browser.mjs 最近提交的 quality.yml。52568165084 安装取消，52569703732 v32 WebKit 测试锁拦截丢失。保留原固定提交与制品证据。"
+      "next": "工程回归已验。本人签收、Safari 真机与正式批准独立保留。"
     },
     {
       "id": "MQD-261",
@@ -9157,9 +9172,9 @@
       "priority": "P2",
       "user_value": "键盘用户返回时看清下一次回车的目标。两内核在 568×320 及 200% 字号下截断下边框。",
       "depends_on": [],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "3a23cc24241906588c5b530c22f6360bdac9d67e",
-      "tested_code": null,
+      "tested_code": "2019c6ed38222f865b18590735d60ef4deef3385",
       "acceptance": [
         "分享返回及继续探索后第一次 Tab，焦点框四边完整且能命中。",
         "两内核复测默认五项和十二项，保留原键盘顺序、报告与触摸行为。"
@@ -9171,12 +9186,14 @@
       "evidence": [
         "docs/evidence/v438/README.md",
         "docs/evidence/v438/before/events.jsonl",
-        "docs/evidence/v438/after/events.jsonl"
+        "docs/evidence/v438/after/events.jsonl",
+        "docs/evidence/v438/quality.json",
+        "docs/evidence/v438/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "已实现待验证。查 tests/ci/product-draft-conflicts-browser.mjs 最近提交的 quality.yml。52568165084 安装取消，52569703732 v32 WebKit 测试锁拦截丢失。本项已过双核两套报告返回和触摸专项。"
+      "next": "工程回归已验。本人签收、Safari 真机与正式批准独立保留。"
     },
     {
       "id": "MQD-262",
@@ -9188,7 +9205,7 @@
       "depends_on": [
         "MQD-257"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "2019c6ed38222f865b18590735d60ef4deef3385",
       "tested_code": "b099ba6b68ae8b22913b442d6cb9daa8c9bd2986",
       "acceptance": [
@@ -9201,12 +9218,14 @@
         "tests/ci/product-role-journey-browser.mjs"
       ],
       "evidence": [
-        "docs/evidence/v438/README.md，2019c6e 四组连点退出，改后八组通过。"
+        "docs/evidence/v438/README.md，2019c6e 四组连点退出，改后八组通过。",
+        "docs/evidence/v438/quality.json",
+        "docs/evidence/v438/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "核对 quality.yml 新提交并评估固定体验。"
+      "next": "工程回归已验。本人签收、Safari 真机与正式批准独立保留。"
     },
     {
       "id": "MQD-263",
@@ -9219,9 +9238,9 @@
         "MQD-261",
         "MQD-262"
       ],
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "started_from": "b099ba6b68ae8b22913b442d6cb9daa8c9bd2986",
-      "tested_code": null,
+      "tested_code": "b099ba6b68ae8b22913b442d6cb9daa8c9bd2986",
       "acceptance": [
         "干净复建六套并逐文件比对，核对工作台资源和独立同屏来源。",
         "从最终命令验证 Windows 八入口及本地三入口，区分托管和本人验收。",
@@ -9233,12 +9252,14 @@
       ],
       "evidence": [
         "docs/evidence/v438/profiles.json",
-        "docs/evidence/v438/owner-guide.json"
+        "docs/evidence/v438/owner-guide.json",
+        "docs/evidence/v438/quality.json",
+        "docs/evidence/v438/README.md"
       ],
       "attempts": 1,
       "blocker": null,
       "unblock_when": null,
-      "next": "查指南提交对应的 windows-delivery.yml，按 RC15 启动三入口并核对退出。"
+      "next": "工程回归已验。本人签收、Safari 真机与正式批准独立保留。"
     }
   ]
 }
